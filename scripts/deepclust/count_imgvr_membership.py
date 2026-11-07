@@ -84,6 +84,8 @@ def build_index(args, report):
             else:
                 remaining-=len(block);digest.update(block)
                 text=carry+decoder.decompress(block)
+                if decoder.unused_data or (decoder.eof and remaining):
+                    raise ValueError('Trailing or concatenated gzip data requires a separate validated import')
                 lines=text.split(b'\n');carry=lines.pop()
                 for line in lines:
                     if line.startswith(b'>'):
@@ -95,6 +97,7 @@ def build_index(args, report):
                 last=time.monotonic()
         if carry.startswith(b'>'):rows.append(parse_header(carry.decode()));counts[rows[-1]['kind']]+=1
         if not decoder.eof:raise ValueError('Incomplete protein gzip stream')
+        if decoder.unused_data:raise ValueError('Trailing or concatenated gzip data requires a separate validated import')
         if digest.hexdigest()!=args.compressed_md5:raise ValueError('Protein compressed MD5 mismatch')
         flush()
     result=dict(input=identity,completed=now(),protein_headers=sum(counts.values()),

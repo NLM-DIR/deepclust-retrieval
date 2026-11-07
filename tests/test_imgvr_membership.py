@@ -60,6 +60,15 @@ class MembershipTests(unittest.TestCase):
         with self.assertRaises(ValueError):parse_header('>Ga1_123')
         self.assertEqual(parse_header('>IMGVR_a|2|legacy_123')['kind'],'legacy')
 
+    def test_concatenated_gzip_cannot_silently_drop_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);out=root/'out';out.mkdir()
+            data=gzip.compress(b'>IMGVR_a|1|Ga1_123\nMAA\n')+gzip.compress(b'>IMGVR_b|2|Ga2_456\nMKK\n')
+            path=root/'input.gz';path.write_bytes(data)
+            args=argparse.Namespace(protein_source=path,compressed_bytes=len(data),compressed_md5=hashlib.md5(data).hexdigest(),zip_member=None,release='test',output=out,batch_rows=1,read_bytes=7,poll_seconds=.01,heartbeat_seconds=1,max_wait_hours=.01)
+            with self.assertRaisesRegex(ValueError,'concatenated'):build_index(args,lambda *a,**k:None)
+            self.assertFalse((out/'protein_index_ready.json').exists())
+
     def test_release_source_must_have_identical_bytes(self):
         def file(fid,release,status,md5):
             return dict(_id=fid,file_name='dna.gz',file_size=10,md5sum=md5,file_status=status,metadata={'portal':{'display_location':[release]}})

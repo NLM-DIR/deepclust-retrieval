@@ -211,3 +211,19 @@ taxa and220802480annotatedCDS. These are catalogue totals, NOT DeepClust counts.
 Receipt: catalogue/sequence_metadata_totals_20261107.json.
 All116repository tests passed, including fournew IMG/VR tests; GitHubCI for
 bf5c80c passed. Repository commitbf5c80c contains the full-cache and count tools.
+
+
+Full corrected protein gzip finished downloading and verified12:18:43EST;
+nucleotide download then started. Full header index completed12:19:24EST:
+220799163FASTA records (202345353Ga native IDs,10047122numeric,8406688legacy),
+884Parquet parts. Published compressed MD5 passed; gzip CRC/EOF passed.
+This is3317fewer records than the sequence metadata's annotatedCDS total;
+do not equate that metadata statistic with actual FASTA membership or claim
+its cause is known. An additional full compressed-file scan found2264gzip
+magic-byte candidates, only one plausible printable FASTA gzip stream (offset0).
+Receipt: catalogue/protein_gzip_header_audit_20261107.json. Counts use the
+actual verified FASTA. Future imports explicitly reject trailing/concatenated
+gzip input rather than silently ignoring further members; this guard has a
+separate regression test. Five focusedIMG/VR tests passed after that change.
+Full DeepClust exact-ID join started after index publication; final counts
+must come from counts.json, never the partial match-file size or diagnostics.
