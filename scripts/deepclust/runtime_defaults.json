@@ -166,5 +166,16 @@
     ],
     "chunk_bytes": 2097152,
     "writer_probe_timeout": 1
+  },
+  "img_vr_full_cache.py": {
+    "retry_seconds": 60,
+    "max_wait_hours": 24
+  },
+  "count_imgvr_membership.py": {
+    "batch_rows": 1000000,
+    "read_bytes": 1048576,
+    "poll_seconds": 2,
+    "heartbeat_seconds": 60,
+    "max_wait_hours": 24
   }
 }

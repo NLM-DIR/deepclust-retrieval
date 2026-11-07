@@ -156,3 +156,42 @@ Evidence: IMG_VR_cache/catalogue/inventory_size_audit_20261107.json and
 full_cache_size_audit_20261107.json; report copy under reports/
 imgvr_full_cache_volume_20261107.json. Primary live inventory URL is
 https://files.jgi.doe.gov/search/?datasets=Custom_MPI-IMG_VR&api_version=2&x=50.
+
+
+## Exact IMG/VR membership counting (2026-11-07)
+
+Official corrected v4.1 protein headers retain a native IMG gene identifier:
+`IMGVR_UViG_3300003761_000017|3300003761|Ga0055535_10026212`.
+The three fields are UViG, IMG taxon, native gene. Another observed form is
+`IMGVR_UViG_2265129007_000001|2265129007|2265142156` (numeric gene).
+These can be joined to DeepClust's native suffix after `_JGI_` and the optional
+Aquatic_/NON_Aquatic_ biome prefix. Do not derive genes from scaffold prefix
+lengths: those lengths vary. No sequence similarity search is needed for this join.
+
+New `count_imgvr_membership.py` builds a reusable Parquet header index from the
+published protein gzip or its stored member in a growing official JGI ZIP. It
+checks gzip CRC and published compressed MD5 before marking the index complete.
+It then joins every DeepClust IMG row, reading only the ID column, and exports
+all matching accession/gene/UViG/taxon links plus distinct protein/native-ID/UViG
+counts. Ga IDs and numeric IDs are counted as exact native-ID overlap only if
+the native ID has one taxon in the official catalogue. Cross-taxon collisions and
+legacy names are reported separately. Protein count is distinct accession count,
+not the number of one-to-many links. Identifier overlap does not claim identical
+amino-acid sequences across annotation releases.
+
+Running job: IMG_VR_cache/catalogue/deepclust_membership_20261107/launch.json.
+Results: status.json, protein_index_ready.json, protein_headers/*.parquet,
+matches.parquet, counts.json. Initial index extraction consumes the actively
+written ZIP through an open descriptor, so it also survives the downloader's
+post-verification unlink. Incomplete indexing is rebuilt on restart; a completed
+index is reused only with the same input path/release/bytes/MD5/member identity.
+All input/output/executable/resource paths and release/checksum inputs are
+explicit launch arguments. Runtime batching and heartbeat defaults are external.
+
+The full-cache helper `img_vr_full_cache.py` is now running. It reuses the three
+verified metadata objects and fetches the corrected protein and identical-byte
+restored nucleotide assets. Direct download falls back to the official grouped
+ZIP. Immutable object publication requires MD5/size and SHA256 validation. It
+avoids the old import's extra source copy; the optimized source+ZIP working
+bound is approximately133.86GB, plus derived indexes. No current-example prefix
+count should be substituted for the full DeepClust native-ID membership count.

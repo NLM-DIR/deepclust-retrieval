@@ -171,5 +171,15 @@
   },
   "acquire_ranked_img_projects.py": {
     "inventory_url": "https://files.jgi.doe.gov/img_file_list/"
+  },
+  "img_vr_full_cache.py": {
+    "download_base_url": "https://files-download.jgi.doe.gov/download_files/",
+    "assets": {
+      "README.txt": "metadata",
+      "IMGVR_all_Sequence_information.tsv": "metadata",
+      "IMGVR_all_Host_information.tsv": "metadata",
+      "IMGVR_all_proteins.faa.gz": "protein_gzip",
+      "IMGVR_all_nucleotides.fna.gz": "nucleotide_gzip"
+    }
   }
 }

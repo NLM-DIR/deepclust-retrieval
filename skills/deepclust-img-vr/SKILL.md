@@ -18,7 +18,7 @@ to this repository, and keep installed source memos synchronized.
 Read [the IMG/VR procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: Metadata downloader implemented; protein membership and nucleotide retrieval are not yet a complete resolver.
+Current implementation boundary: Full-release cache downloader and exact native-ID membership counter implemented. The general per-protein nucleotide export resolver remains incomplete.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source
