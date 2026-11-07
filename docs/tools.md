@@ -75,3 +75,15 @@ Retired probes and one-experiment launchers are listed in `script-review.json`.
 | `retry_img_file.py` | Retry one queued JGI source file, verifying and reusing the shared cache. |
 | `script_config.py` | External CLI defaults and source-release metadata for DeepClust tools. |
 | `search_img_metadata.py` | Search the general IMG/GOLD metadata snapshot using SQLite full-text search. |
+
+IMG/VR full-cache tools:
+
+| Tool | Purpose |
+| --- | --- |
+| `img_vr_full_cache.py` | Cache all pinned release assets, reusing verified metadata and identical source bytes. |
+| `count_imgvr_membership.py` | Index official protein headers and count exact native-ID membership across DeepClust. |
+| `imgvr_nucleotide_index.py` | Stream nucleotide gzip into BGZF/FAI/GZI and a UViG/scaffold metadata catalogue. |
+| `imgvr_cached_contigs.py` | Retrieve exact cached nucleotide records in BLAST batches, preserving rows and provenance. |
+
+`src/deepclust/fasta_fai_tee.cpp` is the compiled streaming FASTA-offset helper.
+Build/extraction commands and sequence-kind boundaries are in [IMG/VR retrieval](imgvr-retrieval.md).

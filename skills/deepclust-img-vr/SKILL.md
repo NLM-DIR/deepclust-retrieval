@@ -18,7 +18,9 @@ to this repository, and keep installed source memos synchronized.
 Read [the IMG/VR procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: Full-release cache downloader and exact native-ID membership counter implemented. The general per-protein nucleotide export resolver remains incomplete.
+Current implementation boundary: Full source cache, native-ID membership counter, BGZF nucleotide index builder and cache-only batch resolver implemented. Check live ready receipts before extraction. Legacy-name/taxon/bin-contig ambiguities remain candidates. For proviral regions, count matching whole-scaffold IMG/VR records and optionally reuse the IMG/M cache before reporting full-host gaps.
+
+Use [the batch cache guide](references/batch-cache.md) for build/extract commands and output interpretation.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source

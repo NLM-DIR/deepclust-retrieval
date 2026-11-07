@@ -1,0 +1,196 @@
+{
+  "index_ready": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7/ready.json",
+  "results": {
+    "resolved_20261107": {
+      "completed": "2026-11-07T14:05:52.588394-05:00",
+      "release": "IMG_VR_2022-12-19_7",
+      "input_rows": 174543,
+      "mapping_rows": 174551,
+      "input_unique_proteins": 174305,
+      "requested_IMG_proteins": 109599,
+      "matched_proteins": 9196,
+      "exact_native_id_proteins": 8564,
+      "proteins_with_exported_sequences": 9196,
+      "unambiguous_exact_proteins_exported": 8564,
+      "legacy_candidate_proteins": 632,
+      "candidate_proteins": 632,
+      "proteins_with_taxon_ambiguity": 0,
+      "proviral_region_proteins": 48,
+      "proteins_with_contig_ambiguity": 0,
+      "proteins_with_failed_nucleotide_links": 0,
+      "nucleotide_records": 8075,
+      "nucleotide_bases": 164766188,
+      "host_scaffolds": {
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261107/host_scaffolds",
+        "requested_proteins": 48,
+        "found_proteins": 5,
+        "mapping_scopes_requested": 48,
+        "mapping_scopes_found": 5,
+        "full_contigs": 3,
+        "status": "finished_with_unresolved"
+      },
+      "proviral_proteins_with_full_scaffold_in_VR": 8,
+      "original_host_scaffold_pending": 35,
+      "original_scaffold_bindings_pending": 35,
+      "statuses": {
+        "not_IMG_accession": 64822,
+        "not_found_completed_IMGVR_protein_release": 100519,
+        "found_full_viral_contig": 8537,
+        "legacy_id_candidate": 632,
+        "proviral_region_original_scaffold_required": 41
+      },
+      "cache_only": true,
+      "request": {
+        "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.full_clusters.tsv",
+        "input_sha256": "de5de2829ad04a1b72328157f60a78a7db609dc4342bccc7ea07cde677c73285",
+        "protein_column": "member_id",
+        "id_format": "deepclust",
+        "fields": [
+          "qseqid",
+          "sseqid",
+          "pident",
+          "length",
+          "mismatch",
+          "gapopen",
+          "qstart",
+          "qend",
+          "sstart",
+          "send",
+          "evalue",
+          "bitscore",
+          "cluster_id",
+          "member_id",
+          "member_sequence"
+        ],
+        "input_kind": "blast",
+        "headerless": false,
+        "release": "IMG_VR_2022-12-19_7",
+        "include_candidates": true,
+        "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
+        "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
+        "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
+        "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
+        "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
+      },
+      "sequence_kind_counts": [
+        {
+          "identifier_class": "Ga",
+          "sequence_kind": "full_viral_contig",
+          "proteins": 8530
+        },
+        {
+          "identifier_class": "Ga",
+          "sequence_kind": "proviral_region",
+          "proteins": 41
+        },
+        {
+          "identifier_class": "legacy",
+          "sequence_kind": "full_viral_contig",
+          "proteins": 625
+        },
+        {
+          "identifier_class": "legacy",
+          "sequence_kind": "proviral_region",
+          "proteins": 7
+        },
+        {
+          "identifier_class": "numeric",
+          "sequence_kind": "full_viral_contig",
+          "proteins": 1
+        }
+      ],
+      "sequence_kind_record_counts": {
+        "full_viral_contig": 8034,
+        "proviral_region": 41
+      },
+      "validation": {
+        "all_original_input_fields_and_rows_preserved": true,
+        "one_to_many_multiplicity_validated": true
+      },
+      "full_original_scaffold_pending_by_identifier_class": {
+        "Ga": 28,
+        "legacy": 7
+      }
+    },
+    "direct_resolved_20261107": {
+      "completed": "2026-11-07T14:05:38.633741-05:00",
+      "release": "IMG_VR_2022-12-19_7",
+      "input_rows": 671,
+      "mapping_rows": 671,
+      "input_unique_proteins": 670,
+      "requested_IMG_proteins": 156,
+      "matched_proteins": 36,
+      "exact_native_id_proteins": 33,
+      "proteins_with_exported_sequences": 36,
+      "unambiguous_exact_proteins_exported": 33,
+      "legacy_candidate_proteins": 3,
+      "candidate_proteins": 3,
+      "proteins_with_taxon_ambiguity": 0,
+      "proviral_region_proteins": 0,
+      "proteins_with_contig_ambiguity": 0,
+      "proteins_with_failed_nucleotide_links": 0,
+      "nucleotide_records": 36,
+      "nucleotide_bases": 814956,
+      "host_scaffolds": null,
+      "proviral_proteins_with_full_scaffold_in_VR": 0,
+      "original_host_scaffold_pending": 0,
+      "original_scaffold_bindings_pending": 0,
+      "statuses": {
+        "not_IMG_accession": 515,
+        "not_found_completed_IMGVR_protein_release": 120,
+        "found_full_viral_contig": 33,
+        "legacy_id_candidate": 3
+      },
+      "cache_only": true,
+      "request": {
+        "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.tsv",
+        "input_sha256": "c7119278edac758e9c831e5547a1602e1d275e9d49756ce681c9ca810e750f4d",
+        "protein_column": "sseqid",
+        "id_format": "deepclust",
+        "fields": [
+          "qseqid",
+          "sseqid",
+          "pident",
+          "length",
+          "mismatch",
+          "gapopen",
+          "qstart",
+          "qend",
+          "sstart",
+          "send",
+          "evalue",
+          "bitscore"
+        ],
+        "input_kind": "blast",
+        "headerless": true,
+        "release": "IMG_VR_2022-12-19_7",
+        "include_candidates": true,
+        "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
+        "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
+        "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
+        "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
+        "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
+      },
+      "sequence_kind_counts": [
+        {
+          "identifier_class": "Ga",
+          "sequence_kind": "full_viral_contig",
+          "proteins": 33
+        },
+        {
+          "identifier_class": "legacy",
+          "sequence_kind": "full_viral_contig",
+          "proteins": 3
+        }
+      ],
+      "sequence_kind_record_counts": {
+        "full_viral_contig": 36
+      },
+      "validation": {
+        "all_original_input_fields_and_rows_preserved": true,
+        "one_to_many_multiplicity_validated": true
+      },
+      "full_original_scaffold_pending_by_identifier_class": {}
+    }
+  }
+}

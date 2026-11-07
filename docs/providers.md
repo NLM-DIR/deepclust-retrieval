@@ -19,7 +19,7 @@ Statuses below describe verified procedures and the example search as of
 | NovelFams UHGG | Exact original GFF with embedded full FASTA and CDS translation validation | One current NOVH3AHU member resolved |
 | NovelFams GMGB | Original genome and exact protein downloadable; family API confirms membership | Current context API omits parent contig; original GFF/neighbor mapping required |
 | NovelFams GEM | Explicit supplied-mapping adapter | NOV2M07A original-source download/mapping still unverified |
-| IMG/VR | Version-pinned metadata cached through JGI grouped ZIP downloads | General protein-membership-to-nucleotide resolver incomplete; no explicit IMG/VR-prefix hit in this example |
+| IMG/VR | Complete v4.1 source cache; 220.8 million protein-header mappings; BGZF nucleotide index and cache-only batch resolver | Native IMG gene IDs expose 33 direct subjects and 8,564 expanded members in this BLAST. Legacy names remain candidates; full host scaffolds come from matching whole IMG/VR records or the optional IMG cache. See [procedure](imgvr-retrieval.md). |
 
 Detailed per-source instructions and dated evidence live under `skills/`.
 The full DeepClust census groups the NOV-prefixed families under NovelFams and

@@ -177,5 +177,14 @@
     "poll_seconds": 2,
     "heartbeat_seconds": 60,
     "max_wait_hours": 24
+  },
+  "imgvr_nucleotide_index.py": {
+    "compression_level": 3,
+    "heartbeat_seconds": 30
+  },
+  "imgvr_cached_contigs.py": {
+    "line_width": 80,
+    "poll_seconds": 30,
+    "max_wait_hours": 24
   }
 }

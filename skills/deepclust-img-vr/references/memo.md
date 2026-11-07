@@ -264,3 +264,75 @@ The reusable header extraction took~24min31s, overlapping download. Full
 nucleotide cache acquisition remains a separate detached job.
 
 Final strong-ID membership comprises44176873Ga identifiers (44151078single-taxon +25795multi-taxon) and6399numeric identifiers. Thus44183272total exactGa/numeric identifiers;2258417legacy-name candidates. Mapping artifact46522214rows/1065708926bytes;SHA25623dab8f2bd61fe1e27ffd3ff7ecd0e25e2820d2d9c0c5f002c620c76a7cea237. Future counter output includes both membership_counts and mapping-evidence counts, with a regression assertion that taxon ambiguity does not remove exact identifier membership.
+
+
+## Complete cached nucleotide indexing and batch resolver (2026-11-07)
+
+Implemented imgvr_nucleotide_index.py, imgvr_cached_contigs.py and native
+src/deepclust/fasta_fai_tee.cpp. The build uses explicit pigz/bgzip/native helper
+paths and resource settings; extraction takes explicit samtools/input/output/
+protein-index/nucleotide-index/release/ID-format settings. Runtime defaults are
+external JSON. See references/batch-cache.md for complete reusable CLI commands.
+All source assets remain cached; no uncompressed whole FASTA is retained.
+
+Production nucleotide index completed13:48:24EST:15722824physical FASTA records,
+15677623distinctUViGs,15677623metadata rows,0records without metadata. Extra45201
+physical records represent multi-contig UViGs/bins. Index location:
+IMG_VR_cache/indexes/IMG_VR_2022-12-19_7/; ready.json gates extraction. BGZF
+48376552223B,FAI1287659311B,GZI40168472B,DuckDBcatalogue897855488B:50.60GB
+additional derived storage, with original release assets retained. A native
+stream builds64-bit FAI offsets while preserving source FASTA bytes. CRC-aware
+source decompression and BGZF writing must both succeed. Compression-ready
+receipt permits reuse after catalogue-stage failure; exclusive locks prevent
+simultaneous publication. No source downloads occur during extraction.
+
+A real sparse verification compared the first5594-nt record byte-for-byte with
+the original downloaded nucleotide gzip:identical. Source/index SHA256 of that
+sequence4cffbbb5b00f2f89ebb1f760aa3192329f16ea10630bd4409c941eefa36ce1f9.
+Receipt:index directory/sparse_validation.json. Fixtures cover multi-BGZF-block
+random access,CRLF/missing finalnewline,invalid wrapping,failed-pipeline atomic
+publication,index reuse,all BLAST columns/duplicates,one-to-many links,missing
+protein/nucleotide IDs,taxon mismatches,legacy/ambiguous and genome-bin cases.
+
+Fresh BLAST audit:156unique directIMGsubjects;33exactGa-ID matches,3legacy-name
+candidates. Expanded members109599uniqueIMGproteins;8564exactGa/numeric native
+IDs (8563Ga+1numeric),632legacy-name candidates. All36direct matched subjects
+also occur among expanded members. Prior0IMGVR-prefix result was NOT the true
+IMG/VR membership count. Audit:catalogue/blast_hits_20261107/protein_to_uvig.tsv.
+
+Final outputs use nucleotide_by_db/imgvr/direct_resolved_20261107/ and
+resolved_20261107/. Direct input671rows/670unique subjects preserved;36complete
+viral records,814956nt exported (33exact+3candidate proteins). Expanded input
+174543rows/174305unique proteins preserved with every alignment/cluster/AA field;
+174551mapping rows because8extra one-to-many links. Matched9196proteins total,
+exported8075records/164766188nt.8034records are full viral contigs;41records are
+proviral regions. No selected UViG is a multi-contig bin, and no selected gene has
+cross-taxon ambiguity. Candidate DNA was explicitly included and remains labeled.
+
+Full-contig records cover8531exact and625legacy-candidate proteins. Proviral
+regions cover41exact and7legacy proteins;8exact proteins overlap the full-contig
+set. Exact same-taxon/same-scaffold whole records already supply those8parents.
+An independent search of the entire cached sequence metadata found exactly these
+8complete parents, and no additional whole-parent records for this hit set.
+Optional --img-cache looks up the original GFF gene/scaffold relation with the
+explicit IMG/VR taxon (project-column imgvr_taxon), never a homologous sequence.
+It supplied3complete host scaffolds for5additional exact proteins.35proteins
+remain without a full original scaffold (28exact+7legacy), while their viral
+regions are available. They are listed in unresolved_original_scaffolds.tsv.
+Do not count all48proviral proteins as unresolved:8parents are already present
+in IMG/VR and5more in IMG/M. Host-scaffold links/FASTA are in host_scaffolds/.
+
+By default legacy/taxon/contig candidates are not exported. --include-candidates
+exports explicitly labeled alternatives without asserting a unique source.
+Protein->multi-contig UViG membership alone cannot identify an individual bin
+contig; this is marked multiple_contig_candidates/imgvr_contig_ambiguous and
+excluded from unambiguous DNA resolution. Proviral regions are never called full
+original scaffolds. The source taxon/scaffold/coordinates/topology are retained.
+
+Both final batches were rerun with --resume after replay receipts explicitly
+recorded parser mode from the original launch command (headerless and input_kind).
+All original BLAST field values and row multiplicities were independently checked;
+one-to-many output multiplicities were accounted for. Final summary/report copies:
+reports/imgvr_blast_retrieval_20261107.json.120tests passed locally after the final
+implementation. Source docs:docs/imgvr-retrieval.md. Live source/index receipts
+and run summaries remain authoritative for current status.
