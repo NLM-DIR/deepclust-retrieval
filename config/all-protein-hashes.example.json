@@ -1,0 +1,24 @@
+{
+  "parquet": "/path/to/joined_with_index_RowGroupFinal.parquet",
+  "sequence_column": "f1",
+  "output_dir": "/path/to/persistent/all_protein_hashes",
+  "scratch_dir": "/path/to/local/sort_scratch",
+  "workers": 16,
+  "rowgroups_per_chunk": 64,
+  "batch_size": 32768,
+  "heartbeat_seconds": 60,
+  "sort_final": true,
+  "sort_threads": 16,
+  "sort_memory": "48G",
+  "compression_threads": 8,
+  "gzip_level": 6,
+  "cxx": "/usr/bin/g++",
+  "cat": "/usr/bin/cat",
+  "sort": "/usr/bin/sort",
+  "pigz": "/usr/bin/pigz",
+  "zstd": "/usr/bin/zstd",
+  "compare_references": {
+    "20": {"label": "IPG20", "index_dir": "/path/to/IPG20/exact_index_v1"},
+    "10": {"label": "NR10", "index_dir": "/path/to/NR10/exact_index_v1"}
+  }
+}

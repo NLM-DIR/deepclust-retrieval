@@ -1,5 +1,32 @@
 # DeepClust data inspection
 
+`hash_all_deepclust.py --config /path/to/job.json` hashes **every physical row**
+of the full sequence Parquet, using the A20 and BLAST A10 encodings in one read.
+Start with [the explicit job configuration](../../config/all-protein-hashes.example.json).
+It reads amino-acid buffers directly into a native helper, writes resumable
+32-byte digest chunks, and preserves original row order within each chunk.
+Chunk receipts give source row offsets, row-group ranges, counts and checksums;
+an accession is recovered from that physical row in the immutable input Parquet.
+Duplicate proteins are hashed too. No centroid selection precedes hashing.
+
+After hashing, GNU sort with zstd-compressed spill produces
+`deepclust.all.A20.sha256.sorted.gz` and
+`deepclust.all.A10.sha256.sorted.gz`. Both contain unique lowercase hex hashes,
+one per line, sorted with `LC_ALL=C`. Receipts distinguish input protein rows
+from unique hashes. Binary chunks remain available for row-level mapping.
+Allow 64 bytes per input row for the binary pair (1.24 TB for 19.388 billion
+rows), plus compressed final files and external-sort scratch. Alphabets sort
+sequentially to bound scratch and memory use.
+
+Optional `compare_references` streams the final sets against existing binary
+reference indexes; it never hashes NR or IPG. Use an empty object to skip
+comparisons. A20/IPG20 and A10/NR10 are separate reference sets; result counts
+refer to distinct whole-sequence hashes, not accession rows or homology.
+Source/index fingerprints and alphabet provenance are pinned. Resume with the
+same configuration under nohup; completed chunks and sorted files are reused.
+Monitor `status.json`, `sort_status.json`, comparison progress and the launcher
+log. A hash-stage completion alone does not mean sorting/comparison finished.
+
 All job-specific inputs, run/protein IDs, cache/output paths, token-file paths and
 machine-specific executable paths must be passed explicitly. Scripts no longer
 select a saved experiment by default. Generic tunable defaults are in
