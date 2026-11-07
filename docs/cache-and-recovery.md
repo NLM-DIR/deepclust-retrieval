@@ -91,3 +91,8 @@ absence. See each source memo for tested recovery commands and known failures.
 ## Source checkout deployment
 
 The source-controlled checkout is `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`. Earlier live jobs continue using their recorded `/home/tolstoy/LOGAN.dir/scripts/deepclust/` paths until completion. New jobs should use this repository. Source/data cache paths remain explicit, so moving code does not relocate or duplicate downloaded databases.
+
+
+## Index memory tuning
+
+`img_project_cache.py/index_cache_kib` configures SQLite page-cache memory while building full-project indexes. Its portable default is 65,536 KiB (64 MiB). An external `--defaults-file` can raise this for a large-memory server to reduce random filesystem reads. This controls memory per indexing connection and does not change the index schema or publish partial indexes. New builds read the setting; a running build retains its existing connection settings. Measure completed build timings before claiming a speedup.

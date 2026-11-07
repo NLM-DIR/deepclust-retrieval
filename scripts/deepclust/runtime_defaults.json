@@ -102,7 +102,8 @@
     "request_interval": 0.5
   },
   "img_project_cache.py": {
-    "acquisition_mode": "scaffold_only"
+    "acquisition_mode": "scaffold_only",
+    "index_cache_kib": 65536
   },
   "img_scaffold_batch.py": {
     "protein_column": "member_id",

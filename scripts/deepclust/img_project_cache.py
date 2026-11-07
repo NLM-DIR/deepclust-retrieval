@@ -238,6 +238,10 @@ class ProjectCache:
                                 (project,gff_version,nucleotide_version)).fetchone()
         if state and state[0] == 'complete':
             return
+        cache_kib = int(default_value(__file__, 'index_cache_kib'))
+        if cache_kib <= 0:
+            raise ValueError('Index SQLite cache size must be positive')
+        self.db.execute('PRAGMA cache_size=-%d' % cache_kib)
         gff = self.cached(gff_version)
         fasta = self.cached(nucleotide_version)
         if not gff or not fasta:
