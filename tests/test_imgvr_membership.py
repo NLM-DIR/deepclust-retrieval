@@ -37,6 +37,10 @@ class MembershipTests(unittest.TestCase):
             self.assertEqual(counts['exact_native_id']['viral_sequences'],2)
             self.assertEqual(counts['ambiguous_taxon']['unique_proteins'],1)
             self.assertEqual(counts['legacy_candidate']['unique_proteins'],1)
+            membership={x['membership_class']:x for x in result['membership_counts']}
+            self.assertEqual(membership['exact_Ga_or_numeric_native_id']['unique_proteins'],2)
+            self.assertEqual(membership['exact_Ga_or_numeric_native_id']['proteins_with_multiple_taxa'],1)
+            self.assertEqual(membership['legacy_name_candidate']['unique_proteins'],1)
             con.close()
 
     def test_stored_zip_stream_checksum_and_reuse(self):

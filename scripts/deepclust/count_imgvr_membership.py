@@ -128,9 +128,12 @@ def count_membership(connection, deepclust, headers, output, id_column):
     connection.execute('COPY ('+query+') TO '+quote(output)+' (FORMAT PARQUET, COMPRESSION ZSTD)')
     counts=connection.execute('SELECT evidence,count(*) AS membership_rows,count(DISTINCT accession) AS unique_proteins,count(DISTINCT gene) AS unique_native_ids,count(DISTINCT uvig) AS viral_sequences FROM read_parquet('+quote(output)+') GROUP BY evidence ORDER BY evidence').fetchall()
     fields=['evidence','membership_rows','unique_proteins','unique_native_ids','viral_sequences']
+    membership=connection.execute("SELECT CASE WHEN kind IN ('Ga','numeric') THEN 'exact_Ga_or_numeric_native_id' ELSE 'legacy_name_candidate' END AS membership_class,count(DISTINCT accession),count(DISTINCT uvig),count(*),count(DISTINCT CASE WHEN evidence='ambiguous_taxon' THEN accession END) FROM read_parquet("+quote(output)+') GROUP BY membership_class ORDER BY membership_class').fetchall()
+    membership_fields=['membership_class','unique_proteins','viral_records','membership_rows','proteins_with_multiple_taxa']
     return dict(counts=[dict(zip(fields,row)) for row in counts],
+                membership_counts=[dict(zip(membership_fields,row)) for row in membership],
                 catalogue=connection.execute('SELECT count(*),count(DISTINCT gene),count(DISTINCT uvig) FROM vr').fetchone(),
-                interpretation='Exact native identifier overlap; no amino-acid sequence comparison. Legacy candidates and cross-taxon collisions excluded from exact counts.')
+                interpretation='Ga/numeric native-ID membership; no amino-acid comparison. Taxon ambiguity is a separate provenance flag and does not remove identifier presence. Legacy names remain candidates. The counts array groups mapping evidence; membership_counts groups protein identifier evidence.')
 
 
 def main():

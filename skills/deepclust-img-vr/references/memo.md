@@ -173,9 +173,9 @@ published protein gzip or its stored member in a growing official JGI ZIP. It
 checks gzip CRC and published compressed MD5 before marking the index complete.
 It then joins every DeepClust IMG row, reading only the ID column, and exports
 all matching accession/gene/UViG/taxon links plus distinct protein/native-ID/UViG
-counts. Ga IDs and numeric IDs are counted as exact native-ID overlap only if
-the native ID has one taxon in the official catalogue. Cross-taxon collisions and
-legacy names are reported separately. Protein count is distinct accession count,
+counts. Ga IDs and numeric IDs establish exact native-ID overlap; multiple
+taxon assignments are separately flagged as provenance ambiguities. Legacy
+name matches remain candidates. Protein count is distinct accession count,
 not the number of one-to-many links. Identifier overlap does not claim identical
 amino-acid sequences across annotation releases.
 
@@ -227,3 +227,40 @@ gzip input rather than silently ignoring further members; this guard has a
 separate regression test. Five focusedIMG/VR tests passed after that change.
 Full DeepClust exact-ID join started after index publication; final counts
 must come from counts.json, never the partial match-file size or diagnostics.
+
+
+## Full DeepClust IMG/VR identifier-overlap result (2026-11-07 12:36EST)
+
+Complete scan of DeepClust's ID column (19388011922total rows,13977237406IMG
+rows from the independent complete census) against the corrected v4.1 protein
+header index finished12:36:17EST. Exactnative-ID class:44157477distinct DeepClust
+IMG accessions/native genes,44209929gene-to-UViG links,7667460distinct UViGs.
+Legacycandidate class:2258414distinct accessions,2260689links,317049UViGs.
+Cross-taxon ambiguous class:25798distinct accessions,51596links,6912UViGs.
+The44157477count is the single-taxon mapping-evidence class. Protein membership
+is a separate question: ALL44183272exactGa/numeric-ID matches are present,
+including25795withmultiple taxon assignments. These map to7673734viral records.
+The2258417legacy-ID candidates include3cross-taxon ambiguities. A total25798
+accessions have ambiguous taxon provenance; this is an overlapping flag, not a
+third disjoint protein-membership class. Use membership_counts in summary.json
+and membership_counts.tsv for the requested protein counts. counts.json/counts.tsv
+from the initial run retain the original mapping-evidence classification. Do not
+state that the entire IMG/VR catalogue is present in DeepClust or infer absence
+for nonmatching identifiers from other annotation releases. No AA comparison
+or similarity remapping was used. Native-ID -> UViG is an official header link.
+
+Final mapping: catalogue/deepclust_membership_20261107/matches.parquet.
+Raw counts: counts.json; readable TSV: counts.tsv; annotated/provenance summary:
+summary.json. Workspace/repository report copies use the base name
+reports/imgvr_deepclust_membership_20261107.{json,tsv}. Matching links preserve
+accession,gene,uvig,taxon,kind,evidence. All46522214mapping rows are retained;
+46441689unique accessions across the three disjoint evidence classes.
+The full official FAA index has220799163membership records,220413380unique
+native gene IDs,15676664viral records with protein headers. Metadata's viral
+record count15677623is959higher; do not assume every metadata record has FAA
+entries. Counting used the actual checksum-verified protein FASTA.
+Full join+aggregation took~16min54s after the header index was completed.
+The reusable header extraction took~24min31s, overlapping download. Full
+nucleotide cache acquisition remains a separate detached job.
+
+Final strong-ID membership comprises44176873Ga identifiers (44151078single-taxon +25795multi-taxon) and6399numeric identifiers. Thus44183272total exactGa/numeric identifiers;2258417legacy-name candidates. Mapping artifact46522214rows/1065708926bytes;SHA25623dab8f2bd61fe1e27ffd3ff7ecd0e25e2820d2d9c0c5f002c620c76a7cea237. Future counter output includes both membership_counts and mapping-evidence counts, with a regression assertion that taxon ambiguity does not remove exact identifier membership.
