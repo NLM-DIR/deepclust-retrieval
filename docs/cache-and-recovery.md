@@ -86,3 +86,8 @@ source object, rather than an older selected-contig subset. Partial retrieval
 retains successful links and explicit failure reasons. Never classify a timeout,
 authentication error, missing deployment route or parse failure as biological
 absence. See each source memo for tested recovery commands and known failures.
+
+
+## Source checkout deployment
+
+The source-controlled checkout is `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`. Earlier live jobs continue using their recorded `/home/tolstoy/LOGAN.dir/scripts/deepclust/` paths until completion. New jobs should use this repository. Source/data cache paths remain explicit, so moving code does not relocate or duplicate downloaded databases.

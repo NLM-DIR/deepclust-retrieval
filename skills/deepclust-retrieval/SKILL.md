@@ -5,6 +5,16 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## Source-controlled workspace
+
+Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
+Local checkout: `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`.
+Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
+absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
+Workers already launched from that deployment may still be active; preserve
+their source files until completion. Commit substantive procedure/code updates
+to this repository, and keep installed source memos synchronized.
+
 Use the installed [drostlab/deepclust_dataretrieval](https://github.com/drostlab/deepclust_dataretrieval) tools.
 
 Use `/home/tolstoy/LOGAN.dir` as the workspace and VAST for scratch, outputs and large files. The software checkout is `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval`, pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e`. Its isolated `.venv` includes PyArrow and **DuckDB 1.5.6**. Do not upgrade this environment to DuckDB 2.0: upstream calls `con.sql(...).fetchone()`, which 2.0 removed. The main LOGAN environment may use a different DuckDB version.

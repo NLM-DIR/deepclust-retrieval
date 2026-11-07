@@ -5,6 +5,16 @@ description: "Retrieve source nucleotide records from NOVH3AHU protein accession
 
 # NOVH3AHU retrieval
 
+## Source-controlled workspace
+
+Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
+Local checkout: `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`.
+Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
+absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
+Workers already launched from that deployment may still be active; preserve
+their source files until completion. Commit substantive procedure/code updates
+to this repository, and keep installed source memos synchronized.
+
 Read [the NOVH3AHU procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
