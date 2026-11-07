@@ -116,3 +116,43 @@ Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
 --inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
 need an explicit --token-file for restoration/download. Check --help for each tool.
+
+
+## Full-cache volume and fresh hit audit (2026-11-07)
+
+Live public inventory returned42/42 files, no pagination, at11:37EST. Most
+recent listed corrected all-sequence release is IMG_VR_2022-12-19_7 (v4.1).
+Five source files total85540445801B (85.54decimalGB): nucleotide gzip
+48319030883B,protein gzip31477831962B,sequence metadata5047197637B,host
+metadata696380987B,README4332B. Metadata5743582956B already cached; additional
+sequence download79796862845B (79.80GB). Separate high-confidence subsets
+and historical releases are not needed for a complete all-sequence cache.
+All42historical inventory entries sum322744096793B; deduplicating published
+MD5+size gives248277147645B. These are source-file bytes, not uncompressed
+FASTA or derived protein-membership index sizes. Those remain unmeasured.
+
+Current ZIP->unpacked temporary->cache-fetch-copy import can peak at
+182178507567B for all five assets. A future direct-object import avoids the
+extra source copy and reduces that bound to133859476684B. Budget~200GB
+working space with the existing import, plus derived indexes/decompressed
+sequences if retained. No large sequence files downloaded during this audit.
+
+Current v4.1 nucleotide file63a22c0c3b5d0133c73fb093 reportsBACKUP_COMPLETE.
+Official v4 file632a1b312de7c323533daabd isRESTORED and has EXACT SAME published
+size and MD5 e37e6a541e10a75a88577763f75fc9cd. The official v4.1 README also
+states nucleotides are unchanged. It is a valid identical-byte source with
+explicit logical release/source-file provenance; this is not sequence remapping.
+The corrected v4.1 protein FASTA isRESTORED and must not be replaced by v4's
+uncorrected protein FASTA. Preserve published checksums and source inventory.
+
+Freshly scanned all174543 input rows and both sseqid/member_id columns for
+IMGVR/IMG_VR/UViG prefixes (case-insensitive):0explicit direct subjects,0unique
+explicit members. GPD uvig IDs are a different source. Hidden overlap of ordinary
+IMG genes with IMG/VR remains unestablished without an official gene/scaffold
+crosswalk. Provirus records contain viral regions, not complete original host
+scaffolds; full host context still requires the original IMG/M assembly.
+
+Evidence: IMG_VR_cache/catalogue/inventory_size_audit_20261107.json and
+full_cache_size_audit_20261107.json; report copy under reports/
+imgvr_full_cache_volume_20261107.json. Primary live inventory URL is
+https://files.jgi.doe.gov/search/?datasets=Custom_MPI-IMG_VR&api_version=2&x=50.
