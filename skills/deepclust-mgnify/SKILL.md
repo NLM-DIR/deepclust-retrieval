@@ -26,3 +26,5 @@ contigs with CDS or sequence-remapped newer assemblies. Record new verified step
 failed approaches in this source's memo and synchronize the installed and repository copies.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+
+For request errors, use [targeted recovery](references/error-recovery.md). Preserve classified misses and active workers; avoid broad --retry-unresolved.

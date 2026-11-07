@@ -180,3 +180,57 @@ now uses external nucleotide_common.py/state_sqlite_timeout_seconds=120
 Two parallel retrieval tests pass; live counts advanced after restart.
 Launch receipt mgnify/worker.resume_20261107.json, log worker.log.
 Do not report a live worker merely from unchanged counts; verify its PID/log.
+
+
+## Eight-request error investigation/recovery (2026-11-07 14:26EST)
+
+The eight historical error tasks had RuntimeError('HTTP retry limit: URL'):
+six individual contig GETs and two assembly-analysis listings. This message
+only arose after exhausting the client's three-attempt retry path. Original
+HTTP codes were discarded; the possible retry-path responses were429/500/502/
+503/504. Do not claim a particular historical status or confirmed rate limiting.
+All eight exact URLs returnedHTTP200 when probed, in0.67–3.49seconds. There was
+no evidence of permanent missing records. Failed protein IDs are in the audit
+snapshot and reports/mgnify_error_recovery_20261107.{json,tsv}.
+
+All8proteins recovered at14:26:31, yielding10full contigs (8records through5.0,
+2through4.1). MGYP003421521842 has3official occurrences; others have1each.
+The full lengths,SHA256,protein occurrence bounds and selected analysis pipeline
+versions were independently validated. All8live tasks now downloaded, errorcount0.
+No pending/downloaded/absent-in-release rows were reset. Mainworker2296279
+continued running throughout; shared caches and host pacing were reused.
+
+Audit root: nucleotide_by_db/mgnify/error_investigation_20261107/.
+initial_errors.json captures the original8tasks (including old error detail).
+live_probe.json captures currentHTTPstatuses;retry/summary.json and results.json
+hold retrievals and the safe merge outcome. retry/recovered_contigs.fna contains
+all10records immediately; main aggregate full_contigs.fna is refreshed when its
+normal worker finishes exporting. recovered_proteins.tsv and validation.json
+record all IDs and checks. Do not report a source download solely from a lower
+error count: all8were actually recovered and stored here.
+
+Root cause of being left unretried: Runner takes the pending list once at startup,
+and errors from that run are not requeued. Each failed request had already tried
+three times. Additionally, exhausted transient HTTP responses raised RuntimeError,
+which resolve_mgnify did not catch, aborting other official occurrences. Canonical
+Client now raises requests.HTTPError preserving finalstatus+URL, tries remaining
+occurrences, and retains a requesterror if all alternatives fail transiently.
+It does not relabel transient request errors as unavailable processed assemblies.
+HTTP attempts/timeouts/pacing/backoff/status codes now live in external defaults.
+
+New retry_mgnify_errors.py captures/retries only status=error. Explicit --snapshot,
+--root,--mgnify-cache,--output,--workers; --capture-errors refuses to overwrite a
+snapshot; --apply is required for live state updates. Short BEGIN IMMEDIATE
+transactions compare originalstatus/AA/error/links before updating; unique temp
+FASTA names avoid collisions with the active main writer, hashes detect conflicts,
+and partial links are preserved. Changed tasks are skipped. Failures retain their
+old state and audit details. An exclusive recovery lock prevents duplicate runs.
+Do not use broad --retry-unresolved for this recovery: it resets classified misses.
+
+Future source:canonical checkout scripts/deepclust/. Active Python workers retain
+loaded code; the original deployment files were preserved. Future launches should
+use the canonical updated code. This investigation did not restart the main worker
+or install an unrequested periodic retry daemon. See references/error-recovery.md
+for a reusable command.125tests cover the final code, including catchable terminal
+HTTPstatus, alternate occurrence fallback, all-occurrence transient failure,
+selective capture/no-apply mode,CAS merges and nucleotide-conflict rollback.

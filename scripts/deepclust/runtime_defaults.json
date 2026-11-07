@@ -73,7 +73,24 @@
     "mgnify_workers": 1,
     "mgnify_queue_factor": 2,
     "mgnify_progress_seconds": 30,
-    "state_sqlite_timeout_seconds": 120
+    "state_sqlite_timeout_seconds": 120,
+    "http_attempts": 3,
+    "http_timeout_seconds": [
+      15,
+      60
+    ],
+    "http_pacing_seconds": {
+      "ncbi": 0.4,
+      "default": 0.6
+    },
+    "http_transient_statuses": [
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "http_backoff_base_seconds": 1
   },
   "LOGAN.inspect_deepclust.py": {
     "threads": 4,

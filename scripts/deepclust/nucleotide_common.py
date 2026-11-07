@@ -106,9 +106,15 @@ class Client:
     def request(self, url, stream=False):
         # Share a host rate limit across all source processes, including NCBI callers.
         host = urllib.parse.urlparse(url).netloc
-        delay = 0.4 if 'ncbi.nlm.nih.gov' in host else 0.6
+        pacing=default_value(__file__,'http_pacing_seconds')
+        delay = pacing['ncbi'] if 'ncbi.nlm.nih.gov' in host else pacing['default']
         lock_path = self.cache / ('rate_' + re.sub(r'\W', '_', host))
-        for attempt in range(3):
+        attempts=default_value(__file__,'http_attempts')
+        timeout=tuple(default_value(__file__,'http_timeout_seconds'))
+        transient=default_value(__file__,'http_transient_statuses')
+        backoff=default_value(__file__,'http_backoff_base_seconds')
+        if attempts<1:raise ValueError('HTTP attempts must be positive')
+        for attempt in range(attempts):
             with lock_path.open('a+') as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 lock.seek(0)
@@ -118,19 +124,24 @@ class Client:
                 lock.truncate()
                 lock.write(str(time.time()))
                 lock.flush()
+            response=None
             try:
-                response = self.session.get(url, timeout=(15, 60), stream=stream)
-                if response.status_code in (429, 500, 502, 503, 504):
+                response = self.session.get(url, timeout=timeout, stream=stream)
+                if response.status_code in transient:
                     response.close()
-                    time.sleep(2 ** attempt)
+                    # Preserve the terminal HTTP status/URL in an exception that
+                    # source adapters catch, so other official occurrences run.
+                    if attempt==attempts-1:response.raise_for_status()
+                    time.sleep(backoff * 2 ** attempt)
                     continue
                 response.raise_for_status()
                 return response
             except requests.RequestException:
-                if attempt == 2:
+                if response is not None:response.close()
+                if attempt == attempts-1:
                     raise
-                time.sleep(2 ** attempt)
-        raise RuntimeError('HTTP retry limit: ' + url)
+                time.sleep(backoff * 2 ** attempt)
+        raise requests.HTTPError('HTTP retry limit: ' + url,response=response)
 
     def download(self, url):
         if url.startswith('file://'):
@@ -429,7 +440,10 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
         if metadata.get('sequence', '').rstrip('*') != expected.rstrip('*'):
             raise Unresolved('protein_sequence_mismatch', accession)
         locations = metadata.get('study_assembly_contigs', [])
-    results, failures = [], []
+    results, failures, transport_errors = [], [], []
+    def retryable(error):
+        status=getattr(getattr(error,'response',None),'status_code',None)
+        return isinstance(error,(requests.Timeout,requests.ConnectionError)) or status in default_value(__file__,'http_transient_statuses')
     for location in locations:
         assembly = location['assembly_accession']
         analyses_url = 'https://www.ebi.ac.uk/metagenomics/api/v1/assemblies/' + assembly + '/analyses?format=json'
@@ -461,9 +475,12 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
                     break
                 except (requests.RequestException, ValueError, Unresolved) as error:
                     failures.append(str(error))
+                    if retryable(error):transport_errors.append(error)
         except (requests.RequestException, ValueError, Unresolved) as error:
             failures.append(str(error))
+            if retryable(error):transport_errors.append(error)
     if not results:
+        if transport_errors:raise transport_errors[-1]
         raise Unresolved('needs_MGnify_processed_assembly_download', '; '.join(failures) or accession)
     return results
 

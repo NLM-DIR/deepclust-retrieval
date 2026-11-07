@@ -87,3 +87,6 @@ IMG/VR full-cache tools:
 
 `src/deepclust/fasta_fai_tee.cpp` is the compiled streaming FASTA-offset helper.
 Build/extraction commands and sequence-kind boundaries are in [IMG/VR retrieval](imgvr-retrieval.md).
+
+`retry_mgnify_errors.py` captures and retries only MGnify error tasks, safely merging
+successes while the main worker runs. See [targeted recovery](mgnify-error-recovery.md).
