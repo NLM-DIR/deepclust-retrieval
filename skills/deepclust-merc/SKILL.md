@@ -1,0 +1,17 @@
+---
+name: deepclust-merc
+description: "Retrieve source nucleotide records from MERC protein accessions in DeepClust workflows; use for MERC mapping, cache, download, or source-availability questions."
+---
+
+# MERC retrieval
+
+Read [the MERC procedure and investigation memo](references/memo.md) before acting.
+Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
+
+Current implementation boundary: All10 source SRA runs for the example14 MERC proteins are present in LOGAN (9 contig,1 unitig-only). A protein-to-specific-LOGAN-record map is not yet established.
+
+Reuse the documented cache and original release. Check live receipts before reporting status.
+Preserve all BLAST rows and official identifier mappings. Do not replace full source records with CDS. The user authorized the documented one-protein same-run LOGAN TBLASTN trial; report similarity/coverage and distinguish candidates from exact matches. Record new verified steps and
+failed approaches in this source's memo and synchronize the installed and repository copies.
+
+Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.

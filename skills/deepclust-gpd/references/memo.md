@@ -1,0 +1,66 @@
+# GPD: procedure and investigation memo
+
+Recorded: 2026-11-06. Dated observations require a live refresh before a status report.
+
+## Capability
+
+Implemented catalogue retrieval; original host scaffold is not guaranteed for prophage entries.
+
+## Local implementation and cache
+
+Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/gpd/`.
+
+Scripts:
+- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_gpd_contigs.py`
+
+Legacy run source key: `gpd`. The IMG/VR metadata helper is independent of the
+legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
+
+## Reusable procedure
+
+Strip only the documented GPD_proteome_ prefix and terminal protein suffix to obtain the catalogue genome ID. Fetch GPD_sequences.fa.gz once, decompress/index once, then match the exact FASTA header. The legacy adapter derives genome IDs but does not have an independently validated all-protein membership index.
+
+## Verified investigation, failures and limits
+
+Accession family: `GPD_proteome_…`.
+
+Example run: 2283 proteins retrieved, 1587 complete catalogue nucleotide records. This is a viral catalogue record, not automatically a full bacterial host scaffold. No dedicated global GPD cache has been created; current HTTP/FASTA index assets remain in the source run cache.
+
+## Evidence and future updates
+
+Inspect script implementations, cache receipts and live status files to confirm behavior.
+Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
+
+Provider URLs:
+
+- https://ftp.ebi.ac.uk/pub/databases/metagenomics/genome_sets/gut_phage_database/
+
+On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
+
+
+## Explicit parameters and external settings (2026-11-06)
+
+Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
+executable paths are now explicit CLI arguments. Earlier bare commands in dated
+investigation notes describe the older interface; supply the required arguments
+shown by --help. Do not reintroduce a personal run or accession as a script default.
+
+All44 original Python modules/entrypoints in scripts/deepclust were audited.
+Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
+release IDs, checksums and expected sizes/counts live in `source_releases.json`.
+Both are beside the scripts. CLI options override runtime defaults; --defaults-file
+and --sources-file accept external overrides. Job-specific inputs remain required
+and are not silently selected from these bundled generic files. Launchers propagate
+configuration-file overrides to child workers.
+
+Current explicit job parameters and30 complete example invocations are in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+This is data for review/reuse, not an automatic launcher. Executed launch histories
+were preserved rather than rewritten. Code audit record is
+`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+
+Example: `img_cached_contigs.py` needs --cache as well as input/output;
+`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
+--inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+need an explicit --token-file for restoration/download. Check --help for each tool.

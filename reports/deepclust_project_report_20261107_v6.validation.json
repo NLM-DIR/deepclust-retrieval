@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "created": "2026-11-07 10:23 EST",
+  "rows": 19388011922,
+  "sources": 12,
+  "counts": {
+    "IMG": 13977237406,
+    "SRC": 2012529592,
+    "Mgnify": 1874565078,
+    "NR": 427340415,
+    "metaclust": 425852078,
+    "AGNOSTOS": 356373247,
+    "MERC": 291254396,
+    "TOPAZ": 6997938,
+    "MetaEuk": 6232822,
+    "MGV": 4372943,
+    "GPD": 3937486,
+    "NovelFams": 1318521
+  },
+  "pdf": "/home/tolstoy/DEEPCLUST.dir/reports/deepclust_project_report_20261107_v6.pdf",
+  "tsv": "/home/tolstoy/DEEPCLUST.dir/reports/deepclust_all_source_counts_20261107.tsv",
+  "pdf_bytes": 112162,
+  "sha256": "ac3a64d6f0fd68530480b027e7affa07cc69962887b1eaf39edf912c11cd7cfb",
+  "source_totals_verified": true,
+  "all_counts_in_pdf_text": true,
+  "visual_review_pages": [
+    1
+  ],
+  "topaz_update_included": true,
+  "novh3ahu_update_included": true
+}

@@ -1,0 +1,30 @@
+{
+  "database": "/path/to/deepclust_reps",
+  "query": "/path/to/proteins.faa",
+  "diamond": "/path/to/diamond-with-blast-support",
+  "output_root": "/path/to/searches",
+  "run_prefix": "protein_search_shards",
+  "python": "/path/to/python3",
+  "threads": 8,
+  "resource_monitor": [
+    "/usr/bin/time",
+    "-v"
+  ],
+  "search_settings": {
+    "sensitivity": "very-sensitive",
+    "evalue": 0.01,
+    "max_target_seqs": 0,
+    "max_hsps": 0,
+    "block_size": 0.5,
+    "index_chunks": 4
+  },
+  "scheduler": {
+    "qsub": "qsub",
+    "project": "your-project",
+    "queue": "your-queue",
+    "shell": "/bin/bash",
+    "parallel_environment": "multicore",
+    "worker_resources": "h_rt=04:00:00,h_vmem=4G,m_mem_free=2G",
+    "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G"
+  }
+}

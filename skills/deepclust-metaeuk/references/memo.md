@@ -1,0 +1,100 @@
+# MetaEuk: procedure and investigation memo
+
+Recorded: 2026-11-06. Dated observations require a live refresh before a status report.
+
+## Capability
+
+Original 2019_11 Tara contig downloader and exact target-ID extractor implemented; acquisition status must be checked.
+
+## Local implementation and cache
+
+Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/metaeuk/`.
+
+Scripts:
+- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_metaeuk_contigs.py`
+
+Legacy run source key: `metaeuk`.
+
+## Reusable procedure
+
+The current local-FASTA parser recognizes contigs shaped like SRR/ERR/DRR followed by _k<number>_<number>. Match the entire resulting header against the original assembly. Other ID grammars require verified mapping TSV, not guessed suffix trimming.
+
+## Verified investigation, failures and limits
+
+Accession family: `MetaEuk_…`.
+
+No universal release downloader/index was implemented. Supply --fasta with the correct original assembly or --mapping. Sample identity alone does not identify the assembly version. Do not claim all MetaEuk proteins are covered by the tested parser.
+
+## Evidence and future updates
+
+Inspect script implementations, cache receipts and live status files to confirm behavior.
+Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
+
+Provider URLs:
+
+- https://github.com/soedinglab/metaeuk
+
+On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
+
+
+## Original MetaEuk Tara contig recovery: 2026-11-06
+
+The publisher provides the original full target contigs in its2019_11 release:
+https://wwwuser.gwdguser.de/~compbiol/metaeuk/2019_11/
+File `assembled_Tara_5kb_EukRep_contigs.fas.gz`,3540601826bytes, published MD5
+`346c2fe84464615af0d113f271bffe44` (MD5SUMS in the same directory). The public site
+identifies these as Tara contigs over5kb classified as eukaryotic and used for the
+MetaEuk manuscript. A ranged probe returned actual FASTA header
+`ERR868459_k119_1314194`, confirming the exact target ID grammar.
+
+New helper `/home/tolstoy/LOGAN.dir/scripts/deepclust/metaeuk_source_contigs.py`:
+
+```bash
+python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/metaeuk_source_contigs.py --root /path/to/prepared/nucleotide_by_db
+```
+
+Default permanent cache is `/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache/`.
+It verifies the original gzip's full size/MD5, stores immutable content through
+ProjectCache, streams the complete gzip, matches exact target FASTA IDs, and
+exports complete scaffolds. It preserves per-source state and all original
+BLAST/protein columns in `hits_with_nucleotides.tsv`. The input's reference protein
+prefix may itself contain an ERR accession: parse the target `ERR..._k..._...`
+immediately before `_[+-]|`, not the first ERR anywhere in the ID. Some proteins
+share target contigs; deduplicate FASTA while retaining all hit rows.
+
+The example29-protein job was launched under nohup; worker.launch.json, worker.log
+and status.json are under the permanent cache. At14:07 EST, acquisition was still
+in progress, not yet complete retrieval. Read the live status/partial object for
+current progress and final per-run state for counts. No replacement assembly or
+alignment was used. A fixture verified reference-vs-target accession parsing,
+complete contig length rather than gene interval, and preservation of BLAST fields.
+Provider range resume is supported by the shared fetch helper; an interrupted job
+can rerun with the same cache to continue the validated source version.
+
+
+## Explicit parameters and external settings (2026-11-06)
+
+Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
+executable paths are now explicit CLI arguments. Earlier bare commands in dated
+investigation notes describe the older interface; supply the required arguments
+shown by --help. Do not reintroduce a personal run or accession as a script default.
+
+All44 original Python modules/entrypoints in scripts/deepclust were audited.
+Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
+release IDs, checksums and expected sizes/counts live in `source_releases.json`.
+Both are beside the scripts. CLI options override runtime defaults; --defaults-file
+and --sources-file accept external overrides. Job-specific inputs remain required
+and are not silently selected from these bundled generic files. Launchers propagate
+configuration-file overrides to child workers.
+
+Current explicit job parameters and30 complete example invocations are in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+This is data for review/reuse, not an automatic launcher. Executed launch histories
+were preserved rather than rewritten. Code audit record is
+`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+
+Example: `img_cached_contigs.py` needs --cache as well as input/output;
+`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
+--inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+need an explicit --token-file for restoration/download. Check --help for each tool.

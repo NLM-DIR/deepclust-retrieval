@@ -1,0 +1,506 @@
+{
+  "python_scripts_audited": 44,
+  "changes": [
+    {
+      "script": "LOGAN.download_blast_representatives.py",
+      "option": "jobs",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 4
+    },
+    {
+      "script": "LOGAN.download_centroids.py",
+      "option": "jobs",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 4
+    },
+    {
+      "script": "LOGAN.hash_centroids.py",
+      "option": "alphabet",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": [
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "script": "LOGAN.hash_centroids.py",
+      "option": "threads",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 24
+    },
+    {
+      "script": "LOGAN.hash_centroids.py",
+      "option": "sort-memory",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": "24G"
+    },
+    {
+      "script": "LOGAN.reconstruct_blast_representatives.py",
+      "option": "diamond",
+      "change": "explicit_argument_required",
+      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/software/diamond_blast/diamond')"
+    },
+    {
+      "script": "LOGAN.reconstruct_blast_representatives.py",
+      "option": "prefix",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": "deepclust_reps"
+    },
+    {
+      "script": "LOGAN.reconstruct_blast_representatives.py",
+      "option": "reserve-gib",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 16
+    },
+    {
+      "script": "LOGAN.search_representatives.py",
+      "option": "threads",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 24
+    },
+    {
+      "script": "LOGAN.search_representatives.py",
+      "option": "diamond",
+      "change": "explicit_argument_required",
+      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/software/diamond_blast/diamond')"
+    },
+    {
+      "script": "agnostos_metadata.py",
+      "kind": "remove_machine_path_constant",
+      "name": "DEFAULT_CACHE"
+    },
+    {
+      "script": "agnostos_metadata.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "agnostos_metadata.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "agnostos_source_contigs.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "agnostos_source_contigs.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "audit_img_restoration.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "audit_img_restoration.py",
+      "option": "hits",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db/jgi/proteins.tsv'"
+    },
+    {
+      "script": "audit_img_restoration.py",
+      "option": "batch-size",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 15
+    },
+    {
+      "script": "check_logan_accessions.py",
+      "kind": "remove_machine_path_constant",
+      "name": "CATALOGUE"
+    },
+    {
+      "script": "check_logan_accessions.py",
+      "option": "protein-column",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": "sseqid"
+    },
+    {
+      "script": "check_logan_accessions.py",
+      "option": "catalogue",
+      "change": "explicit_argument_required",
+      "previous": "CATALOGUE"
+    },
+    {
+      "script": "check_logan_accessions.py",
+      "option": "workers",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 8
+    },
+    {
+      "script": "download_img_catalogue.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "img_cached_contigs.py",
+      "option": "protein-column",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": "sseqid"
+    },
+    {
+      "script": "img_cached_contigs.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "img_project_cache.py",
+      "kind": "remove_machine_path_constant",
+      "name": "DEFAULT_CACHE"
+    },
+    {
+      "script": "img_project_cache.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "img_vr_cache.py",
+      "kind": "remove_machine_path_constant",
+      "name": "DEFAULT_ROOT"
+    },
+    {
+      "script": "img_vr_cache.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_ROOT"
+    },
+    {
+      "script": "img_vr_cache.py",
+      "option": "release",
+      "change": "explicit_argument_required",
+      "previous": "'IMG_VR_2022-12-19_7'"
+    },
+    {
+      "script": "img_vr_cache.py",
+      "option": "token-file",
+      "change": "explicit_argument_required",
+      "previous": "Path('/netmnt/vast01/gp/home/tolstoy/IMG_cache/jgi.token')"
+    },
+    {
+      "script": "jgi_download_metadata.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "jgi_download_metadata.py",
+      "option": "limit",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 0
+    },
+    {
+      "script": "jgi_download_metadata.py",
+      "option": "project-cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "launch_nucleotide_jobs.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "manage_img_restoration.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "manage_img_restoration.py",
+      "option": "poll-seconds",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 60
+    },
+    {
+      "script": "manage_img_restoration.py",
+      "option": "max-wait-hours",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 24
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "kind": "remove_machine_path_constant",
+      "name": "DEFAULT_ROOT"
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "kind": "remove_machine_path_constant",
+      "name": "CACHE"
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "option": "proteins-tsv",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_ROOT / 'proteins.tsv'"
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "option": "protein-id",
+      "change": "explicit_argument_required",
+      "previous": "'MERC_ERR1712091_495698'"
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "CACHE"
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "option": "threads",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 8
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "option": "evalue",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 1e-05
+    },
+    {
+      "script": "merc_logan_tblastn.py",
+      "option": "seg",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": "yes"
+    },
+    {
+      "script": "metaclust_genbank.py",
+      "kind": "remove_machine_path_constant",
+      "name": "ROOT"
+    },
+    {
+      "script": "metaclust_genbank.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "ROOT"
+    },
+    {
+      "script": "metaclust_genbank.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "metaclust_jgi.py",
+      "kind": "remove_machine_path_constant",
+      "name": "ROOT"
+    },
+    {
+      "script": "metaclust_jgi.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "ROOT"
+    },
+    {
+      "script": "metaclust_jgi.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "metaclust_jgi.py",
+      "option": "project-cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "metaclust_jgi.py",
+      "option": "max-wait-hours",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 24
+    },
+    {
+      "script": "metaclust_omrgc_contigs.py",
+      "kind": "remove_machine_path_constant",
+      "name": "ROOT"
+    },
+    {
+      "script": "metaclust_omrgc_contigs.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "ROOT"
+    },
+    {
+      "script": "metaclust_omrgc_contigs.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "metaclust_omrgc_contigs.py",
+      "option": "tara-cache",
+      "change": "explicit_argument_required",
+      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache')"
+    },
+    {
+      "script": "metaclust_omrgc_contigs.py",
+      "option": "max-wait-hours",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 24
+    },
+    {
+      "script": "metaclust_omrgc_metadata.py",
+      "kind": "remove_machine_path_constant",
+      "name": "ROOT"
+    },
+    {
+      "script": "metaclust_omrgc_metadata.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "ROOT"
+    },
+    {
+      "script": "metaeuk_source_contigs.py",
+      "kind": "remove_machine_path_constant",
+      "name": "ROOT"
+    },
+    {
+      "script": "metaeuk_source_contigs.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "metaeuk_source_contigs.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "ROOT"
+    },
+    {
+      "script": "mgnify_bulk_mapping.py",
+      "kind": "remove_machine_path_constant",
+      "name": "DEFAULT_CACHE"
+    },
+    {
+      "script": "mgnify_bulk_mapping.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "mgnify_bulk_mapping.py",
+      "option": "url",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/mgy_proteins_metadata.parquet"
+    },
+    {
+      "script": "mgnify_bulk_mapping.py",
+      "option": "workers",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 4
+    },
+    {
+      "script": "mgnify_bulk_mapping.py",
+      "option": "chunk-mib",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 256
+    },
+    {
+      "script": "mgnify_bulk_mapping.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "mgv_cache.py",
+      "kind": "remove_machine_path_constant",
+      "name": "DEFAULT_CACHE"
+    },
+    {
+      "script": "mgv_cache.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "mgv_cache.py",
+      "option": "cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "mgv_cache.py",
+      "option": "protein-column",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": "sseqid"
+    },
+    {
+      "script": "nucleotide_common.py",
+      "kind": "remove_machine_path_constant",
+      "name": "DEFAULT_RUN"
+    },
+    {
+      "script": "nucleotide_common.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "nucleotide_common.py",
+      "option": "project-cache",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "nucleotide_common.py",
+      "option": "mgnify-cache",
+      "change": "explicit_argument_required",
+      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/MGnify_cache')"
+    },
+    {
+      "script": "nucleotide_common.py",
+      "option": "limit",
+      "change": "default_moved_to_runtime_defaults_json",
+      "value": 0
+    },
+    {
+      "script": "plan_img_downloads.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    },
+    {
+      "script": "prepare_nucleotide_jobs.py",
+      "option": "input",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'diamond.full_clusters.tsv'"
+    },
+    {
+      "script": "prepare_nucleotide_jobs.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_RUN / 'nucleotide_by_db'"
+    },
+    {
+      "script": "resolve_img_taxon_projects.py",
+      "option": "root",
+      "change": "explicit_argument_required",
+      "previous": "DEFAULT_CACHE"
+    }
+  ],
+  "scripts_after_shared_config_helper": 45,
+  "regression_tests_passed": 26,
+  "case_specific_path_literals_remaining": 0,
+  "external_defaults_file": "runtime_defaults.json",
+  "external_source_file": "source_releases.json",
+  "current_run_parameters_file": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json",
+  "validation": {
+    "regression_tests": 26,
+    "regression_result": "passed",
+    "personal_or_experiment_python_literals": [],
+    "cli_or_module_help_checks": 45,
+    "cli_environment_notes": "Use PyArrow environment for Parquet tools; system Python with openpyxl for GOLD catalogue downloader."
+  }
+}

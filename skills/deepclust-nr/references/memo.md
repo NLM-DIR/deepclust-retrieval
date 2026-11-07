@@ -1,0 +1,245 @@
+# NCBI NR: procedure and investigation memo
+
+Recorded: 2026-11-06. Dated observations require a live refresh before a status report.
+
+## Capability
+
+coded_by, single-accession IPG group and direct ELink retrieval implemented; a complete audit separates suppressed proteins from missing pipeline mappings.
+
+## Local implementation and cache
+
+Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/`.
+
+Scripts:
+- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_nr_contigs.py`
+
+Legacy run source key: `nr`. The IMG/VR metadata helper is independent of the
+legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
+
+## Reusable procedure
+
+Fetch the versioned protein record with NCBI EFetch (db=protein, rettype=gb, retmode=xml). If supplied amino-acid sequence differs, reject the accession record. Parse coded_by nucleotide accession(s), then fetch each complete nuccore FASTA, never just the CDS coordinates. Preserve one-to-many mappings.
+
+## Verified investigation, failures and limits
+
+Accession family: `NR_<protein accession>`.
+
+Example run: 1103 proteins retrieved, 514 no_coded_by_mapping. Lack of coded_by does not establish impossibility: NCBI IPG can map nonredundant proteins, including many WP accessions, to nucleotide occurrences. IPG batch integration still needs implementation and validation. Do not silently choose a single genome for a protein with several official occurrences. Shared Client HTTP cache is currently in the source run.
+
+## Evidence and future updates
+
+Inspect script implementations, cache receipts and live status files to confirm behavior.
+Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
+
+Provider URLs:
+
+- https://www.ncbi.nlm.nih.gov/ipg/docs/about/
+
+On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
+
+
+## Explicit parameters and external settings (2026-11-06)
+
+Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
+executable paths are now explicit CLI arguments. Earlier bare commands in dated
+investigation notes describe the older interface; supply the required arguments
+shown by --help. Do not reintroduce a personal run or accession as a script default.
+
+All44 original Python modules/entrypoints in scripts/deepclust were audited.
+Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
+release IDs, checksums and expected sizes/counts live in `source_releases.json`.
+Both are beside the scripts. CLI options override runtime defaults; --defaults-file
+and --sources-file accept external overrides. Job-specific inputs remain required
+and are not silently selected from these bundled generic files. Launchers propagate
+configuration-file overrides to child workers.
+
+Current explicit job parameters and30 complete example invocations are in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+This is data for review/reuse, not an automatic launcher. Executed launch histories
+were preserved rather than rewritten. Code audit record is
+`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+
+Example: `img_cached_contigs.py` needs --cache as well as input/output;
+`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
+--inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+need an explicit --token-file for restoration/download. Check --help for each tool.
+
+
+## Completed NR accession audit: 2026-11-06 16:23 EST
+
+All 514 previously unresolved proteins were WP RefSeq accessions. The original
+worker stopped after coded_by and therefore missed the official IPG route.
+The new nr_mapping_audit.py validates each exact protein accession/version and
+supplied AA against the cached NCBI protein record, queries IPG in batches, and
+uses individual-accession IPG requests when the requested WP row is absent.
+An individual IPG query can return only INSDC protein annotation rows from the
+same identical-protein group. Accept those official group links only for the
+validated single query; do not assign unrelated rows from a multi-query batch.
+Reject multiple-group single-query replies. N/A is not a nucleotide accession.
+
+For proteins with no IPG nucleotide location, query ELink dbfrom=protein,
+db=nuccore. Accept direct protein_nuccore/protein_nuccore_wp/mRNA relationships,
+not similarity links. Verify exact-version nucleotide metadata with ESummary;
+some WGS contigs are unindexed there but retrievable as full FASTA by EFetch.
+Network/schema errors remain incomplete checks, never absence.
+
+Result: 1617 input proteins; 1103 previously retrieved. Of 514 investigated,
+484 now have official links to 1324 unique nucleotide accessions; all 1324 were
+verified (1250 through metadata and 74 by complete-FASTA fallback). 30 have no
+IPG or direct ELink nucleotide location, and all 30 protein ESummary records
+are suppressed with the reason: no longer annotated on any genome. This does
+not prove that the historical underlying DNA never existed. There were zero
+incomplete checks. Most newly linked complete FASTAs have not been downloaded;
+the audit leaves source task state unchanged. Do not report 1587 as already
+retrieved FASTAs; it is 1103 retrieved plus 484 newly mapped proteins.
+
+Audit exports:
+/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/ipg_audit_20261106/
+- all_protein_accessions.tsv: every input protein and audit outcome.
+- no_nucleotide_found.tsv and no_nucleotide_found.accessions.txt: all 30 failures.
+- official_nucleotide_links.tsv: all retained official mapping rows.
+- protein_record_status.json: NCBI suppression/status evidence.
+- nucleotide_records.json: verified nucleotide metadata and errors.
+- hits_with_audit.tsv: all original hit columns and AA preserved.
+- summary.json, status.json, launch.json and worker.log: receipts/progress.
+
+The audit CLI requires --root (prepared nucleotide_by_db), --cache (request-cache
+parent), and --output. --batch-size and --summary-batch-size use external runtime
+configuration; provider URLs are external source settings. Existing run-root
+cache/ requests are reused when --cache points to the prepared root.
+Long audits run under nohup; a per-output audit.lock prevents concurrent exports.
+
+The reusable resolve_nr worker now follows coded_by -> single-accession IPG ->
+direct ELink, with exact version/AA validation, complete nucleotide retrieval,
+and official evidence retained. Shared strict parsers live in ncbi_protein_links.py.
+Six NR-specific tests and six existing Metaclust regression tests passed.
+These cover alternate INSDC rows, N/A rejection, multiple-group/error handling,
+exact versions, sequence mismatches, full-contig retrieval and ELink rescue.
+
+Failure-reason reporting update (2026-11-06): resolve_nr now queries the official protein status when all nucleotide-link routes are empty and emits suppressed_protein_no_nucleotide_mapping with the NCBI explanation. Other missing mappings, protein-version/AA mismatches and request errors retain separate detailed reasons in unresolved.tsv. The existing audit exports already contain provider reasons; failure_reasons.tsv is a concise accession/status/reason export for the 30 suppressed proteins. Six NR tests pass, including suppression-reason propagation and transient status errors.
+
+
+## Internal ID recovery supersedes public-only failures: 2026-11-06 16:37 EST
+
+User preference: prefer the internal ID interface when available; preserve the
+public coded_by/IPG/ELink procedure as a fallback for other environments. Do not
+remove earlier public-interface evidence or describe suppression as proof of
+unrecoverable historical DNA.
+
+The working legacy interface directory is
+/netmnt/vast01/gp/home/tolstoy/universum/interface (the old /home/tolstoy/interface
+symlink points to an absent /panfs target). FindWP.sh demonstrates the exact
+internal relation: IdMain..SeqId -> protein GI -> EntrezControl..NucWPLinks ->
+nucleotide GI -> primary nucleotide SeqId and IdMain..GI.sequence_version.
+Connect read-only using sqsh to ID_INTERNAL_16K/IdMain. The existing connection
+script supplies the guest credential; never copy its value into documentation,
+SQL, receipts or logs. Do not execute FindWP.sh as-is: it writes fixed temp files
+and launches other tools. The new CLI parses only its existing -P credential.
+
+Pin protein version with the protein GI sequence_version. Retain all returned
+NucWPLinks rows, including states 0 and 2; filtering to current annotation links
+loses the suppressed cases. Preserve raw state and update date without assuming
+state semantics. Returned nucleotide GI plus exact accession/version and length
+provide the retrieval identity. The tested 30 suppressed proteins had 33 retained
+relationships leading to 32 distinct nucleotide records; all 30 were recovered.
+States were 0 for 18 rows and 2 for 15 rows. The public IPG/ELink failure report
+remains valid as a public-interface-only observation, but is superseded for actual
+recoverability by this successful internal follow-up.
+
+Internal full-sequence retrieval works with /netopt/ncbi_tools64/bin/idfetch
+(seqfetch), explicit -id ACCESSION.VERSION -t 5 -c 1 -display-gi false, and an
+explicit config containing [genbank] loader_method=id2 and [ID2]
+CONN_SERVICE_NAME=ID2_INTERNAL. The older IdScan.ini pubseqos configuration failed
+to connect to its PUBSEQ_OS server as the configured personal user and was stopped
+after a bounded 45-second probe. No automatic public fallback was used for the
+successful 30-protein retrieval. Do not reuse the old retry=100 config blindly.
+
+Reusable script: /home/tolstoy/LOGAN.dir/scripts/deepclust/nr_internal_id.py.
+Required parameters: --root, --accessions (versioned WP list), --cache, --output,
+--connection-script, --sql-client, --fetcher, --fetcher-config. --update-run opts
+into publishing recovered tasks/contigs into the supplied NR run. Server/database/
+user and batch/timeouts are external settings with CLI overrides. All queries are
+SELECT-only; the supplied old script is never evaluated. This resolver currently
+accepts WP identifiers; non-WP proteins retain the documented public official-link
+route until an equivalent internal adapter is verified.
+
+Persistent cache: /netmnt/vast01/cbb01/tolstoy/NCBI_ID_cache/nucleotides/ contains
+ACCESSION.VERSION.fna, .json receipts with file SHA256/GI/length/fetch date, per-record
+locks and fetch logs. Validate exact FASTA ID, complete length against ID metadata,
+nucleotide alphabet and cached checksum. Reuse cached records on later searches.
+
+Results: .../nucleotide_by_db/nr/id_database_20261106/ contains internal_nucleotide_links.tsv,
+retrieval_report.tsv, recovered_full_contigs.fna (32 records), query SQL/raw receipts,
+summary.json, launch.json, internal_id2.ini and worker.log. All 30 downloaded and
+published into NR state. NR total is now 1133 retrieved proteins; the other 484
+have verified public mappings but their complete FASTAs are still pending. The
+older no_coded_by_mapping state on those 484 is historical, not evidence of no DNA.
+The NR hits_with_nucleotides.tsv preserves every original hit field and AA sequence.
+Three internal-interface tests passed (version-pinned/read-only query, historical
+states, complete-record ID/length validation, cache reuse and checksum rejection).
+
+
+## Ordered internal/public fallback implemented: 2026-11-06
+
+User-required NR order, with validated cache lookup before transfer:
+1. Find exact nucleotide accessions through internal ID relationships first.
+2. If that mapping is absent, unsupported (e.g. a non-WP accession), or the internal
+   query fails, use public protein coded_by, single-accession IPG groups, then
+   direct ELink. Public mapping validates the exact protein version and supplied AA.
+   Resolve ELink numeric UIDs to nucleotide accessions before fetching sequence.
+3. For every mapped nucleotide accession, try internal ID2/idfetch full-record
+   retrieval first, regardless of which interface supplied the mapping.
+4. If internal sequence retrieval fails, use public nuccore EFetch for the same
+   accession/version. Do not replace it with another assembly or a CDS interval.
+5. Report mapping and retrieval methods separately, preserve every successful
+   one-to-many link and full original BLAST row/AA, and record the reason for each
+   failed stage. Network/schema errors do not establish nucleotide absence.
+
+The preferred CLI nr_internal_id.py implements this complete order and accepts
+versioned NR protein IDs. Internal NucWPLinks currently supports WP IDs; other
+protein families automatically use public mapping and then internal-first sequence
+retrieval. Required --public-cache is the public request-cache parent; pass the
+prepared nucleotide_by_db root to reuse earlier NCBI requests. Other job paths,
+connection script, SQL client, idfetch and config remain explicit. --workers,
+--batch-size, --query-timeout and --fetch-timeout have external JSON defaults and
+CLI overrides. Current production run uses 8 workers explicitly.
+
+map_nr_public in nucleotide_common.py separates official accession mapping from
+sequence acquisition. The legacy retrieve_nr_contigs.py remains the public-only
+entrypoint when internal facilities are unavailable. It reuses the shared public
+mapper. The preferred internal/public CLI calls public mapping only when needed.
+
+Shared nucleotide cache entries record the actual sequence retrieval method,
+all failed/successful retrieval attempts, checksum and provenance. Verified full
+records already in the supplied NR run can be adopted without another transfer.
+Corrupt cache data are reported instead of silently accepted. Receipt publication
+precedes the atomic FASTA rename. SQL timeout/error descriptions never serialize
+credential-bearing argv. Do not copy credentials into receipts or documentation.
+
+A protein with only some linked records recovered is partially_downloaded: its
+successful records remain in FASTA, protein_to_contig.tsv and the full-row hit
+export, while unresolved.tsv retains the failed-link reasons. Output columns
+nr_mapping_method and nr_retrieval_method distinguish the two stages. Summary
+separates fully retrieved proteins from proteins with any nucleotide record.
+
+Focused validation: 9 internal/fallback tests, 7 public NR mapping tests, 6 existing
+Metaclust tests and 4 external-configuration tests passed. Cases cover both mapping
+and retrieval fallbacks in order, cache reuse, exact accession/version and full
+length, incorrect-version rejection, partial-link preservation, public mapping
+without DNA download, and sanitization of credential-bearing timeout errors.
+
+Applied under nohup to the remaining 484 NR proteins:
+.../nucleotide_by_db/nr/internal_public_fallback_20261106/
+Input is remaining_accessions.txt; state.before.sqlite preserves the initial task
+state. launch.json records all explicit arguments. Internal mapping found all 484
+proteins, 1785 relationships and 1612 distinct nucleotide records with no internal
+query errors. Consult live status.json/summary.json for completion and retrieval
+fallback counts. Do not describe this plan as completed retrieval until verified.
+
+
+Final completion verified2026-11-06: NR status.json is complete, all1,617requested
+proteins have full nucleotide records, totaling2,556unique records. All30suppressed
+public-only failures and484previously pending mapped proteins were recovered.
+Revision5 of the project PDF compares this internal/public fallback procedure with
+IMG GFF/assembly indexing and MGnify release/analysis-version resolution.

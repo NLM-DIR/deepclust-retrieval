@@ -1,0 +1,83 @@
+# LOGAN accession presence procedure and memo
+
+Recorded2026-11-06. Use this for accession availability, including DeepClust SRC
+runs, without downloading or searching nucleotide assemblies.
+
+Helper: `/home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py`.
+It accepts accession/protein lists or headered/headerless BLAST TSVs and extracts
+exact SRR/ERR/DRR runs. Use --protein-column member_id for expanded DeepClust hits;
+for headered protein tables choose --protein-column protein_id.
+
+```bash
+python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py --accessions runs_or_proteins.txt --verify-http --output new_presence_output
+python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py --blast hits.tsv --protein-column member_id --verify-http --workers 8 --output new_presence_output
+```
+
+The default catalogue is the existing1.6GB
+`/home/tolstoy/LOGAN.dir/data/catalogs/LOGAN.dir.list.txt`. rg performs an exact-run
+boundary search in one pass; absent catalogue is allowed when using live checks.
+The filtered WGS/metagenome CSV is not a complete LOGAN availability catalogue and
+must not be used to declare arbitrary SRA runs missing. Neither a full11GB SRA
+annotation download nor assembly downloads are required for presence checks.
+
+With --verify-http, HEAD both exact public S3 contig and unitig URLs.200 means
+available,404 not found,403 forbidden (not absence), and network/5xx failures remain
+unknown after bounded retries. No sequence body is downloaded. Summary distinguishes
+contigs_available_runs,unitigs_available_runs,unitigs_only_runs and combined coverage.
+Run presence does not identify which nucleotide record encodes an input protein.
+
+Outputs: request.json (input SHA/options), runs.tsv, proteins_to_logan.tsv (all
+input columns preserved), http_checks.json (complete HTTP evidence), summary.json.
+--resume continues an identical request using saved checks; it does not refresh
+old checks. For a current recheck, use a fresh output directory. Check timestamps
+are recorded separately for contigs and unitigs. Summary counts protein IDs and
+unique runs separately and marks assemblies_downloaded=0 and
+protein_to_contig_mapping_attempted=false.
+
+Initial production check:238 runs from1936 SRC proteins.205 contig objects and234
+unitig objects were available, giving29 unitig-only runs and4 absent from both.
+Available runs cover1926 proteins. Missing: SRR4028118,SRR4029077,SRR4029078,
+SRR4029079. Results are dated14:07EST2026-11-06 and should be refreshed before
+claiming current availability. Detailed SRC evidence/output path is in the
+`deepclust-src/references/memo.md` sibling skill.
+
+Official sources:
+- https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.2.md
+- https://github.com/IndexThePlanet/Logan/blob/main/SRA_list.md
+- https://s3.amazonaws.com/logan-pub/stats/logan-seqstats-contigs-v1.2.parquet
+- https://s3.amazonaws.com/logan-pub/stats/logan_accessions_v1.2_SRA2025.csv.zst
+
+Tests verify exact accession boundaries (SRR1 differs from SRR10), HTTP unknown
+versus absence, no assembly download, preserved rows/AA sequences and resume
+without repeating completed HEAD checks. Future findings should update both
+installed and repository copies of this memo.
+
+
+MERC production check at2026-11-06 14:53 EST:14 proteins ->10 unique runs;9 have contigs and all10 have unitigs. The unitig-only run is ERR1711965. All14 proteins have an available source run. No nucleotide download/mapping was attempted. Detailed evidence is in the sibling deepclust-merc memo.
+
+
+## Explicit parameters and external settings (2026-11-06)
+
+Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
+executable paths are now explicit CLI arguments. Earlier bare commands in dated
+investigation notes describe the older interface; supply the required arguments
+shown by --help. Do not reintroduce a personal run or accession as a script default.
+
+All44 original Python modules/entrypoints in scripts/deepclust were audited.
+Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
+release IDs, checksums and expected sizes/counts live in `source_releases.json`.
+Both are beside the scripts. CLI options override runtime defaults; --defaults-file
+and --sources-file accept external overrides. Job-specific inputs remain required
+and are not silently selected from these bundled generic files. Launchers propagate
+configuration-file overrides to child workers.
+
+Current explicit job parameters and30 complete example invocations are in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+This is data for review/reuse, not an automatic launcher. Executed launch histories
+were preserved rather than rewritten. Code audit record is
+`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+
+Example: `img_cached_contigs.py` needs --cache as well as input/output;
+`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
+--inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+need an explicit --token-file for restoration/download. Check --help for each tool.

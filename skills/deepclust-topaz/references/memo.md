@@ -1,0 +1,105 @@
+# TOPAZ: procedure and investigation memo
+
+Recorded: 2026-11-06. Dated observations require a live refresh before a status report.
+
+## Capability
+
+Conditional local-assembly adapter; bulk source discovery and mapping metadata not implemented.
+
+## Local implementation and cache
+
+Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/topaz/`.
+
+Scripts:
+- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_topaz_contigs.py`
+
+Legacy run source key: `topaz`. The IMG/VR metadata helper is independent of the
+legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
+
+## Reusable procedure
+
+With --fasta, strip TOPAZ_ and the terminal _gene… suffix using the existing parser, then require an exact source FASTA header. Use a verified explicit mapping TSV for any other grammar.
+
+## Verified investigation, failures and limits
+
+Accession family: `TOPAZ_…`.
+
+No verified general source inventory or shared TOPAZ cache has been downloaded. Do not infer complete batch support from the existence of a wrapper script. Keep source assembly/release and record kind explicit.
+
+## Evidence and future updates
+
+Inspect script implementations, cache receipts and live status files to confirm behavior.
+Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
+
+No verified provider download URL is recorded yet; research it before implementing bulk acquisition.
+
+On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
+
+
+## Explicit parameters and external settings (2026-11-06)
+
+Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
+executable paths are now explicit CLI arguments. Earlier bare commands in dated
+investigation notes describe the older interface; supply the required arguments
+shown by --help. Do not reintroduce a personal run or accession as a script default.
+
+All44 original Python modules/entrypoints in scripts/deepclust were audited.
+Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
+release IDs, checksums and expected sizes/counts live in `source_releases.json`.
+Both are beside the scripts. CLI options override runtime defaults; --defaults-file
+and --sources-file accept external overrides. Job-specific inputs remain required
+and are not silently selected from these bundled generic files. Launchers propagate
+configuration-file overrides to child workers.
+
+Current explicit job parameters and30 complete example invocations are in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+This is data for review/reuse, not an automatic launcher. Executed launch histories
+were preserved rather than rewritten. Code audit record is
+`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+
+Example: `img_cached_contigs.py` needs --cache as well as input/output;
+`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
+--inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+need an explicit --token-file for restoration/download. Check --help for each tool.
+
+
+## Verified public TOPAZ access and exact parent mapping (2026-11-07)
+
+Original author repository AlexanderLabWHOI/EukHeist documents OSF nodes
+gm564 (parent), c9hj5 (eukaryotes), n3v2c (prokaryotes). The parent node
+has no direct files; this does not mean the child datasets are empty. Public
+OSF v2 file APIs return200 without credentials. Eukaryotic folder
+61255aa787c8f1036cb1081f contains989 entries; follow links.next pagination.
+Prokaryotic folder61255d26d2109703566b09e6 provides individual fna.gz files.
+A ranged download of one prokaryotic fna.gz returned206 and gzip magic.
+The eukaryotic MAG folders provide original fna.gz, faa.gz, nr.gff3.gz,
+all.gff3.gz and masking/taxonomy files. Follow observed relationships.files
+links and links.download, not guessed file URLs. Cache complete inventory,
+checksums and provenance in /netmnt/vast01/cbb01/tolstoy/TOPAZ_cache.
+
+The official README maps regionIO + depthD + size20-180(3) to IOD3.
+There are14 eukaryotic IOD3 MAG folders. Searching their original nr.gff3.gz
+found BOTH requested full contig IDs and exact gene IDs in TOPAZ_IOD3_E010:
+IO-all-DCM-20-180-00_k123_9498713_gene3172 and
+IO-all-DCM-20-180-00_k123_11220781_gene356. This is exact annotation mapping,
+not sequence-based remapping to another assembly. Receipts in catalogue/
+IOD3_exact_contig_matches.json and TOPAZ_IOD3_E010.json. Download the paired
+original FNA/FAA, verify expected file sizes and gzip integrity, then compare
+exact protein IDs/AA sequences with the input. The existing retrieval wrapper
+can extract full contigs with explicit --root, --fasta and --retry-unresolved.
+A repository catalogue being accessible is distinct from a general automatic
+resolver: source selection and release reconciliation remain necessary for new
+identifiers. Earlier 'no verified provider URL' statements are superseded by
+this dated investigation.
+
+
+TOPAZ retrieval completion2026-11-07: both original FAA records matched the
+DeepClust input sequences (terminal stop normalized). Wrapper with explicit
+--fasta /netmnt/vast01/cbb01/tolstoy/TOPAZ_cache/assemblies/TOPAZ_IOD3_E010.fna.gz
+and --retry-unresolved completed2/2 proteins,2full contigs:9498713=7854nt,
+11220781=3688nt. Per-input mappings and full_contigs.fna exported in the run
+topaz directory. Original FNA/FAA sizes, gzip integrity and SHA256 verified;
+receipt catalogue/TOPAZ_IOD3_E010.validation.json. No homologous assembly was
+substituted. Access and this exact mapping are proven, while automated global
+MAG discovery is not yet implemented for all future TOPAZ inputs.

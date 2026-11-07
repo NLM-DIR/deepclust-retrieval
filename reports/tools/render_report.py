@@ -1,0 +1,59 @@
+import argparse,re
+from pathlib import Path
+from xml.sax.saxutils import escape
+import markdown
+from bs4 import BeautifulSoup
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,KeepTogether,Preformatted
+from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_LEFT
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+a=argparse.ArgumentParser(); a.add_argument('--input',required=True); a.add_argument('--output',required=True); a.add_argument('--font-dir',required=True); args=a.parse_args()
+f=Path(args.font_dir)
+for name,file in [('DejaVu','DejaVuSans.ttf'),('DejaVuBold','DejaVuSans-Bold.ttf'),('DejaVuItalic','DejaVuSans-Oblique.ttf'),('DejaVuMono','DejaVuSansMono.ttf')]: pdfmetrics.registerFont(TTFont(name,str(f/file)))
+pdfmetrics.registerFontFamily('DejaVu',normal='DejaVu',bold='DejaVuBold',italic='DejaVuItalic',boldItalic='DejaVuBold')
+styles=getSampleStyleSheet()
+for name in ['Normal','BodyText','Title','Heading1','Heading2','Heading3']:
+ styles[name].fontName='DejaVu'
+styles['BodyText'].fontSize=9; styles['BodyText'].leading=13; styles['BodyText'].spaceAfter=7
+styles['Title'].fontSize=21; styles['Title'].leading=27
+styles['Heading1'].fontSize=14;styles['Heading1'].leading=19;styles['Heading1'].spaceBefore=16
+styles['Heading2'].fontSize=11;styles['Heading2'].leading=15
+styles.add(ParagraphStyle(name='Cell',parent=styles['BodyText'],fontSize=7.5,leading=10,spaceAfter=0))
+styles.add(ParagraphStyle(name='CodeBlock',fontName='DejaVuMono',fontSize=8,leading=11,spaceAfter=9))
+s=Path(args.input).read_text(); _,meta,s=s.split('---',2)
+title=re.search(r'title: "(.*)"',meta)[1]
+author=re.search(r'author: "(.*)"',meta)[1]
+report_date=re.search(r'date: "(.*)"',meta)[1]
+soup=BeautifulSoup(markdown.markdown(s,extensions=['tables','fenced_code']),'html.parser')
+def fmt(node):
+ if isinstance(node,str): return escape(node)
+ inside=''.join(fmt(x) for x in node.children)
+ if node.name in ('strong','b'): return '<b>'+inside+'</b>'
+ if node.name in ('em','i'): return '<i>'+inside+'</i>'
+ if node.name=='code': return '<font name="DejaVuMono">'+inside+'</font>'
+ if node.name=='a': return '<a href="'+escape(node.get('href',''),{'"':'&quot;'})+'" color="#1b5685">'+inside+'</a>'
+ return inside
+story=[Paragraph(escape(title),styles['Title']),Spacer(1,12),Paragraph(escape(author+' | '+report_date),styles['BodyText']),Spacer(1,14)]
+for node in soup.children:
+ if not getattr(node,'name',None): continue
+ if node.name in ['h1','h2','h3']: story.append(Paragraph(fmt(node),styles['Heading'+node.name[1]]))
+ elif node.name=='p': story.append(Paragraph(fmt(node),styles['BodyText']))
+ elif node.name=='pre': story.append(Preformatted(node.get_text(),styles['CodeBlock'],maxLineLength=95))
+ elif node.name in ['ul','ol']:
+  for i,li in enumerate(node.find_all('li',recursive=False),1): story.append(Paragraph(('• ' if node.name=='ul' else str(i)+'. ')+fmt(li),styles['BodyText']))
+ elif node.name=='table':
+  rows=[[Paragraph(fmt(cell),styles['Cell']) for cell in tr.find_all(['th','td'])] for tr in node.find_all('tr')]
+  columns=len(rows[0])
+  widths=([80,143,143,143] if columns==4 else
+          [110,260,139] if node.find('th').get_text().strip()=='Protein accession' else [75,220,180])
+  table=Table(rows,colWidths=widths,repeatRows=1,hAlign='LEFT')
+  table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e6edf3')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),0.3,colors.HexColor('#c6cdd4')),('LEFTPADDING',(0,0),(-1,-1),6),('RIGHTPADDING',(0,0),(-1,-1),6),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+  story.extend([table,Spacer(1,10)])
+def footer(canvas,doc):
+ canvas.saveState();canvas.setFont('DejaVu',7);canvas.setFillColor(colors.grey);canvas.drawString(43,26,'DeepClust project report | '+report_date);canvas.drawRightString(552,26,str(doc.page));canvas.restoreState()
+doc=SimpleDocTemplate(args.output,pagesize=(595.28,841.89),leftMargin=43,rightMargin=43,topMargin=42,bottomMargin=43,title=title,author=author)
+doc.build(story,onFirstPage=footer,onLaterPages=footer)
+print(args.output)

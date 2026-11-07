@@ -1,0 +1,7 @@
+{
+  "base_url": "https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/",
+  "jobs": 4,
+  "attempts": 10,
+  "block_bytes": 8388608,
+  "request_timeout_seconds": 90
+}

@@ -1,0 +1,744 @@
+"""Shared persistence and exact-record retrieval for per-source contig scripts."""
+
+from script_config import ArgumentParser, default_value, source_setting
+import argparse
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from contextlib import closing
+import csv
+import datetime
+import fcntl
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import time
+import threading
+import urllib.parse
+import xml.etree.ElementTree as ET
+
+import requests
+
+SOURCES = ['jgi', 'mgnify', 'agnostos', 'mgv', 'metaclust', 'gpd', 'src', 'nr',
+           'metaeuk', 'merc', 'topaz', 'novh3ahu', 'nov2m07a']
+
+MGV_BASE = source_setting(__file__, 'MGV_BASE')
+GPD_BASE = source_setting(__file__, 'GPD_BASE')
+CONTACT_EMAIL = source_setting(__file__,'CONTACT_EMAIL')
+MGNIFY_RELEASE = source_setting('mgnify_bulk_mapping.py','RELEASE')
+
+
+def now():
+    return datetime.datetime.now().astimezone().isoformat()
+
+
+def source_of(protein):
+    if '_JGI_' in protein:
+        return 'jgi'
+    if protein.startswith('MGV-GENOME-'):
+        return 'mgv'
+    name = protein.split('_')[0].lower()
+    if name not in SOURCES:
+        raise ValueError('Unrecognized source: ' + protein)
+    return name
+
+
+def jgi_native(protein):
+    """Remove provenance and biome prefixes, preserving the native protein ID."""
+    return re.sub(r'^(?:NON_Aquatic_|Aquatic_)','',protein.split('_JGI_')[-1])
+
+
+def jgi_project(protein):
+    native=jgi_native(protein)
+    if native.startswith('loc_'):
+        return None
+    match=re.match(r'^(Ga\d+|JGI\d+J\d+)_',native)
+    return match.group(1) if match else native.rsplit('_',1)[0]
+
+
+def write_json(path, value):
+    path = Path(path)
+    temp = Path(str(path) + '.tmp')
+    temp.write_text(json.dumps(value, indent=2) + '\n')
+    temp.replace(path)
+
+
+class Unresolved(Exception):
+    def __init__(self, reason, detail=''):
+        self.reason, self.detail = reason, detail
+        super().__init__(reason + ': ' + detail)
+
+
+def fasta_records(handle):
+    header, parts = None, []
+    for line in handle:
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith('>'):
+            if header is not None:
+                yield header, ''.join(parts)
+            header, parts = line[1:], []
+        else:
+            if header is None:
+                raise ValueError('Response is not FASTA')
+            parts.append(line)
+    if header is not None:
+        yield header, ''.join(parts)
+
+
+def validate_nucleotide(sequence):
+    if not sequence or set(sequence.upper()) - set('ACGTURYSWKMBDHVN'):
+        raise ValueError('Empty or invalid nucleotide sequence')
+
+
+class Client:
+    def __init__(self, root):
+        self.root = Path(root)
+        self.cache = self.root / 'cache'
+        self.cache.mkdir(parents=True, exist_ok=True)
+        self.session = requests.Session()
+        self.session.headers['User-Agent'] = f'DeepClust-contig-retrieval/1.0 ({CONTACT_EMAIL})'
+
+    def request(self, url, stream=False):
+        # Share a host rate limit across all source processes, including NCBI callers.
+        host = urllib.parse.urlparse(url).netloc
+        delay = 0.4 if 'ncbi.nlm.nih.gov' in host else 0.6
+        lock_path = self.cache / ('rate_' + re.sub(r'\W', '_', host))
+        for attempt in range(3):
+            with lock_path.open('a+') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                lock.seek(0)
+                previous = float(lock.read() or 0)
+                time.sleep(max(0, previous + delay - time.time()))
+                lock.seek(0)
+                lock.truncate()
+                lock.write(str(time.time()))
+                lock.flush()
+            try:
+                response = self.session.get(url, timeout=(15, 60), stream=stream)
+                if response.status_code in (429, 500, 502, 503, 504):
+                    response.close()
+                    time.sleep(2 ** attempt)
+                    continue
+                response.raise_for_status()
+                return response
+            except requests.RequestException:
+                if attempt == 2:
+                    raise
+                time.sleep(2 ** attempt)
+        raise RuntimeError('HTTP retry limit: ' + url)
+
+    def download(self, url):
+        if url.startswith('file://'):
+            return Path(urllib.parse.unquote(urllib.parse.urlparse(url).path))
+        key = hashlib.sha256(url.encode()).hexdigest()
+        path = self.cache / key
+        if path.exists():
+            return path
+        partial = Path(str(path) + '.partial')
+        # Download locks prevent duplicate catalogue transfers from separate adapters.
+        with (self.cache / (key + '.lock')).open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if path.exists():
+                return path
+            response = self.request(url, stream=True)
+            size = 0
+            with partial.open('wb') as out:
+                for chunk in response.iter_content(2**20):
+                    if chunk:
+                        out.write(chunk)
+                        size += len(chunk)
+            expected = response.headers.get('Content-Length')
+            if expected and not response.headers.get('Content-Encoding') and size != int(expected):
+                raise ValueError('Incomplete download: ' + url)
+            response.close()
+            partial.replace(path)
+            write_json(self.cache / (key + '.json'), dict(url=url, bytes=size, downloaded=now()))
+        return path
+
+    def text(self, url):
+        return self.download(url).read_text()
+
+    def json(self, url):
+        return json.loads(self.text(url))
+
+
+def open_catalogue(path, compressed=False):
+    return gzip.open(path, 'rt') if compressed else Path(path).open()
+
+
+def make_catalogue_index(client, url, compressed=False):
+    """Build one SQLite byte index for an uncompressed, locally cached FASTA."""
+    downloaded = client.download(url)
+    with Path(str(downloaded)+'.index.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _make_catalogue_index(downloaded, compressed)
+
+
+def _make_catalogue_index(downloaded, compressed):
+    fasta = downloaded
+    if compressed:
+        fasta = Path(str(downloaded) + '.fna')
+        if not fasta.exists():
+            temp = Path(str(fasta) + '.partial')
+            with gzip.open(downloaded, 'rb') as src, temp.open('wb') as out:
+                import shutil
+                shutil.copyfileobj(src, out, 2**20)
+            temp.replace(fasta)
+    index = Path(str(fasta) + '.index.sqlite')
+    if not index.exists():
+        temporary = Path(str(index) + '.partial')
+        if temporary.exists():
+            temporary.unlink()
+        con = sqlite3.connect(temporary)
+        con.execute('CREATE TABLE records(id TEXT PRIMARY KEY, offset INTEGER, bytes INTEGER, length INTEGER)')
+        with fasta.open('rb') as handle:
+            key, offset, length = None, 0, 0
+            while True:
+                position = handle.tell()
+                line = handle.readline()
+                if not line or line.startswith(b'>'):
+                    if key is not None:
+                        con.execute('INSERT INTO records VALUES (?,?,?,?)', (key, offset, position-offset, length))
+                    if not line:
+                        break
+                    key, offset, length = line[1:].split()[0].decode(), position, 0
+                else:
+                    length += len(line.strip())
+        con.commit()
+        con.close()
+        temporary.replace(index)
+    return fasta, sqlite3.connect(index)
+
+
+def catalogue_record(fasta, index, identifier):
+    row = index.execute('SELECT offset, bytes, length FROM records WHERE id=?', (identifier,)).fetchone()
+    if not row:
+        raise Unresolved('missing_catalogue_record', identifier)
+    with fasta.open('rb') as handle:
+        handle.seek(row[0])
+        text = handle.read(row[1]).decode()
+    records = list(fasta_records(io.StringIO(text)))
+    if len(records) != 1 or records[0][0].split()[0] != identifier or len(records[0][1]) != row[2]:
+        raise ValueError('Catalogue index validation failed')
+    return records[0]
+
+
+def nucleotide_accession(client, accession):
+    url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?' + urllib.parse.urlencode(
+        dict(db='nuccore', id=accession, rettype='fasta', retmode='text', tool='deepclust_contigs', email=CONTACT_EMAIL))
+    records = list(fasta_records(io.StringIO(client.text(url))))
+    if len(records) != 1:
+        raise Unresolved('ambiguous_nucleotide_record', accession)
+    header, sequence = records[0]
+    return dict(nucleotide_id=header.split()[0], header=header, sequence=sequence,
+                source_url=url, sequence_kind='full_nucleotide_record', evidence='explicit_nucleotide_accession')
+
+
+def embedded_accessions(protein):
+    if protein.startswith('AGNOSTOS_'):
+        protein = re.sub(r'GC[AF]_\d+\.\d+', '', protein)
+    found = re.findall(r'(?<![A-Za-z0-9])(?:[A-Z]{2}_)?[A-Z]{0,6}\d{5,}(?:\.\d+)?(?=[_|:]|$)', protein)
+    return [x for x in dict.fromkeys(found) if not re.match(r'(?:[SED]R[RSP]|SAM[NED]|GC[AF]_)', x) and re.search('[A-Z]', x)]
+
+
+def direct_accessions(client, protein, expected):
+    if protein.startswith('metaclust_all_'):
+        # Only explicitly labelled INSDC header fields are nucleotide accessions.
+        # UniParc IDs and JGI project numbers can otherwise look like accessions.
+        accessions = list(dict.fromkeys(re.findall(
+            r'(?:gb|emb|dbj|tpg|tpe|tpd)\|([A-Z][A-Z_]*\d+\.\d+)\|', protein)))
+    elif protein.startswith('AGNOSTOS_'):
+        # Environmental C12345678 / SRS / JCVI IDs belong to source assemblies,
+        # not Entrez nuccore. Only explicit genome contig accessions go there.
+        match = re.fullmatch(r'AGNOSTOS_(?:RS|GB)_GC[AF]_\d+\.\d+_(.+)_\d+_[+-]_\d+_\d+_orf-.+', protein)
+        contig = match.group(1) if match else ''
+        accessions = [contig] if re.fullmatch(r'[A-Z][A-Z_]{0,10}\d{5,12}\.\d+', contig) else []
+    else:
+        accessions = embedded_accessions(protein)
+    if not accessions:
+        raise Unresolved('needs_assembly_contig_mapping', protein)
+    return [nucleotide_accession(client, x) for x in accessions]
+
+
+def map_nr_public(client, protein, expected):
+    """Find official nucleotide accessions without fetching nucleotide sequences."""
+    accession = protein.removeprefix('NR_')
+    url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?' + urllib.parse.urlencode(
+        dict(db='protein', id=accession, rettype='gb', retmode='xml', tool='deepclust_contigs', email=CONTACT_EMAIL))
+    root = ET.fromstring(client.text(url))
+    record = next((row for row in root.findall('.//GBSeq')
+                   if row.findtext('GBSeq_accession-version') == accession), None)
+    if record is None:
+        raise Unresolved('protein_record_unavailable',
+                         accession + ': NCBI did not return the requested protein accession/version')
+    actual = record.findtext('GBSeq_sequence', '').upper()
+    if not actual or actual.rstrip('*') != expected.upper().rstrip('*'):
+        raise Unresolved('protein_sequence_mismatch',
+                         accession + ': NCBI protein sequence does not match the supplied amino-acid sequence')
+    coded = [x.findtext('GBQualifier_value', '') for x in root.findall('.//GBQualifier')
+             if x.findtext('GBQualifier_name') == 'coded_by']
+    ids = list(dict.fromkeys(re.findall(r'([A-Z][A-Z_]*\d+(?:\.\d+)?):', ','.join(coded))))
+    ipg_rows = []
+    ipg_url = None
+    elink_url = None
+    elink_targets = []
+    if not ids:
+        # WP records represent nonredundant proteins rather than a single CDS.
+        # A historical WP ID need not appear in current IPG annotation rows.
+        from metaclust_genbank import fetch_url
+        from ncbi_protein_links import single_ipg_links
+        ipg_url = fetch_url([accession], 'ipg')
+        ipg_rows = single_ipg_links(client.text(ipg_url))
+        ids = list(dict.fromkeys(row['Nucleotide Accession'] for row in ipg_rows))
+        if not ids:
+            from ncbi_protein_links import elink_rows
+            elink_url = source_setting('nr_mapping_audit.py','ELINK') + urllib.parse.urlencode(dict(
+                dbfrom='protein',db='nuccore',id=accession,retmode='xml',
+                tool='deepclust_contigs',email=CONTACT_EMAIL))
+            elink_targets = sorted(elink_rows(client.text(elink_url)))
+            if not elink_targets:
+                summary_url = source_setting('nr_mapping_audit.py','ESUMMARY') + urllib.parse.urlencode(dict(
+                    db='protein',id=accession,retmode='json',tool='deepclust_contigs',email=CONTACT_EMAIL))
+                summary = client.json(summary_url)
+                result = summary.get('result', {})
+                if 'uids' not in result:
+                    raise ValueError('NCBI protein status check failed: ' + str(summary)[:200])
+                metadata = next((result[uid] for uid in result['uids']
+                                 if result[uid].get('accessionversion') == accession), {})
+                reason = accession + ': no nucleotide mapping found through coded_by, IPG or direct ELink'
+                if metadata.get('comment'):
+                    reason += '; NCBI: ' + metadata['comment']
+                status = ('suppressed_protein_no_nucleotide_mapping' if metadata.get('status') == 'suppressed'
+                          else 'no_coded_by_ipg_or_elink_mapping')
+                raise Unresolved(status, reason)
+            # Resolve public ELink numeric UIDs to exact nucleotide accessions
+            # before selecting an internal or public sequence retrieval method.
+            ids = []
+            for offset in range(0,len(elink_targets),default_value(__file__,'ncbi_batch_size')):
+                batch=elink_targets[offset:offset+default_value(__file__,'ncbi_batch_size')]
+                summary_url=source_setting('nr_mapping_audit.py','ESUMMARY')+urllib.parse.urlencode(dict(
+                    db='nuccore',id=','.join(batch),retmode='json',tool='deepclust_contigs',email=CONTACT_EMAIL))
+                payload=client.json(summary_url);summary=payload.get('result',{})
+                if not summary.get('uids'):
+                    raise ValueError('ELink nucleotide identifiers could not be resolved: '+str(payload)[:200])
+                for uid in summary['uids']:
+                    identifier=summary[uid].get('accessionversion','')
+                    if re.fullmatch(r'[A-Z][A-Z_]*\d+\.\d+',identifier):ids.append(identifier)
+            if not ids:raise Unresolved('nucleotide_accession_unavailable',accession+': ELink returned no versioned nucleotide accession')
+    results=[]
+    for identifier in dict.fromkeys(ids):
+        result=dict(nucleotide_accession=identifier,protein_record_url=url,coded_by=coded,
+                    evidence=('NCBI_protein_nuccore_ELink' if elink_url else
+                              'NCBI_single_accession_IPG_group' if ipg_url else 'NCBI_protein_coded_by'))
+        if elink_url:result.update(elink_url=elink_url,elink_nucleotide_uids=elink_targets)
+        elif ipg_url:result.update(ipg_url=ipg_url,ipg_rows=[row for row in ipg_rows if row['Nucleotide Accession']==identifier])
+        results.append(result)
+    return results
+
+
+def resolve_nr(client, protein, expected):
+    results=[]
+    for mapping in map_nr_public(client,protein,expected):
+        result=nucleotide_accession(client,mapping['nucleotide_accession'])
+        result.update(mapping);results.append(result)
+    return results
+
+
+def mgnify_pages(client, url):
+    seen = set()
+    while url:
+        if url in seen:
+            raise ValueError('MGnify pagination cycle')
+        seen.add(url)
+        page = client.json(url)
+        yield from page.get('data', [])
+        url = page.get('links', {}).get('next')
+
+
+def mgnify_processed_contig(client, analysis, contig, cache_root=None):
+    """Retrieve an exact complete contig from the processed assembly, never CDS."""
+    url = ('https://www.ebi.ac.uk/metagenomics/api/v1/analyses/'
+           + analysis['id'] + '/downloads?format=json')
+    for item in mgnify_pages(client, url):
+        attrs = item.get('attributes', {})
+        fmt = attrs.get('file-format', {})
+        if (attrs.get('description', {}).get('label') != 'Processed contigs'
+                or fmt.get('name', '').upper() != 'FASTA'):
+            continue
+        download_url = item['links']['self']
+        # Whole assemblies are reusable across searches and cached permanently.
+        if cache_root is None:raise ValueError('MGnify assembly cache must be supplied explicitly')
+        assembly_client = Client(cache_root)
+        fasta, index = make_catalogue_index(assembly_client, download_url,
+                                          compressed=bool(fmt.get('compression')))
+        try:
+            header, sequence = catalogue_record(fasta, index, contig)
+        finally:
+            index.close()
+        return header, sequence, download_url
+    raise Unresolved('missing_MGnify_processed_contigs', analysis['id'])
+
+
+def mgnify_bulk_locations(cache_root, accession):
+    """Only publish a protein lookup after the complete metadata scan committed it."""
+    path = Path(cache_root) / ('occurrences.'+MGNIFY_RELEASE+'.sqlite')
+    if not path.exists():
+        return None
+    match = re.fullmatch(r'MGYP(\d+)', accession)
+    if not match:
+        raise ValueError('Invalid MGYP accession: ' + accession)
+    protein_id = int(match[1])
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True, timeout=60)) as db:
+        # The database may just have been created by a running builder.
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='searched'").fetchone():
+            return None
+        searched = db.execute('SELECT occurrences FROM searched WHERE protein_id=?', (protein_id,)).fetchone()
+        if searched is None:
+            return None
+        locations = []
+        for (payload,) in db.execute('SELECT payload FROM occurrences WHERE protein_id=? ORDER BY occurrence_id', (protein_id,)):
+            row = json.loads(payload)
+            locations.append(dict(study_accession=row['study_accession'], assembly_accession=row['assembly_accession'],
+                                  contig_accession='MGYC%012d' % row['contig_id'], contig_name=row['contig_name'],
+                                  start=row['start_position'], end=row['end_position'], strand=row['strand'],
+                                  contig_length=row['contig_length'], pipeline_version=row['pipeline_version'],
+                                  occurrence_id=row['occurrence_id']))
+        return locations
+
+
+def resolve_mgnify(client, protein, expected, cache_root=None):
+    accession = protein.removeprefix('Mgnify_')
+    if cache_root is None:raise ValueError('MGnify cache must be supplied explicitly')
+    url = 'https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/' + accession
+    locations = mgnify_bulk_locations(cache_root, accession)
+    bulk = locations is not None
+    if bulk and not locations:
+        raise Unresolved('not_found_MGnify_release_metadata', accession)
+    if not bulk:
+        try:
+            metadata = client.json(url)
+        except requests.HTTPError as error:
+            if error.response.status_code == 404:
+                raise Unresolved('needs_MGnify_release_occurrence_mapping', accession)
+            raise
+        if metadata.get('sequence', '').rstrip('*') != expected.rstrip('*'):
+            raise Unresolved('protein_sequence_mismatch', accession)
+        locations = metadata.get('study_assembly_contigs', [])
+    results, failures = [], []
+    for location in locations:
+        assembly = location['assembly_accession']
+        analyses_url = 'https://www.ebi.ac.uk/metagenomics/api/v1/assemblies/' + assembly + '/analyses?format=json'
+        try:
+            for analysis in mgnify_pages(client, analyses_url):
+                version = str(analysis['attributes'].get('pipeline-version'))
+                if bulk and abs(float(version) - float(location['pipeline_version'])) > 0.0001:
+                    continue
+                contig_url = 'https://www.ebi.ac.uk/metagenomics/api/v1/analyses/' + analysis['id'] + '/contigs/' + urllib.parse.quote(location['contig_name'], safe='')
+                try:
+                    if version == '5.0':
+                        records = list(fasta_records(io.StringIO(client.text(contig_url))))
+                        if len(records) != 1 or records[0][0].split()[0] != location['contig_name']:
+                            raise ValueError('Contig response ID mismatch')
+                        header, sequence = records[0]
+                    else:
+                        header, sequence, contig_url = mgnify_processed_contig(
+                            client, analysis, location['contig_name'], cache_root)
+                    if bulk and len(sequence) != int(location['contig_length']):
+                        raise ValueError('Contig length differs from release metadata')
+                    if max(int(location['start']), int(location['end'])) > len(sequence):
+                        raise ValueError('Protein coordinates exceed contig length')
+                    results.append(dict(nucleotide_id=header.split()[0], header=header, sequence=sequence,
+                                        source_url=contig_url, protein_metadata_url=url, location=location,
+                                        analysis_accession=analysis['id'],
+                                        sequence_kind='full_assembly_contig',
+                                        metadata_release=MGNIFY_RELEASE if bulk else None,
+                                        evidence='MGnify_release_exact_accession_occurrence' if bulk else 'MGnify_exact_protein_and_occurrence'))
+                    break
+                except (requests.RequestException, ValueError, Unresolved) as error:
+                    failures.append(str(error))
+        except (requests.RequestException, ValueError, Unresolved) as error:
+            failures.append(str(error))
+    if not results:
+        raise Unresolved('needs_MGnify_processed_assembly_download', '; '.join(failures) or accession)
+    return results
+
+
+def parallel_mgnify_results(rows, args, workers):
+    """Resolve concurrently; return results to the sole SQLite-writing thread."""
+    local = threading.local()
+    clients = []
+    clients_lock = threading.Lock()
+    def resolve(row):
+        if not hasattr(local, 'client'):
+            local.client = Client(args.root)
+            with clients_lock:
+                clients.append(local.client)
+        return resolve_mgnify(local.client, row[0], row[1], args.mgnify_cache)
+    iterator = iter(rows)
+    factor = default_value(__file__, 'mgnify_queue_factor')
+    interval = default_value(__file__, 'mgnify_progress_seconds')
+    try:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            pending = {}
+            def submit():
+                row = next(iterator, None)
+                if row is None:
+                    return False
+                pending[pool.submit(resolve, row)] = row[0]
+                return True
+            for _ in range(workers*factor):
+                if not submit():
+                    break
+            while pending:
+                completed, _ = wait(pending, timeout=interval, return_when=FIRST_COMPLETED)
+                if not completed:
+                    yield None, None
+                for future in completed:
+                    protein = pending.pop(future)
+                    yield protein, future
+                    submit()
+    finally:
+        for client in clients:
+            client.session.close()
+
+
+class Runner:
+    def __init__(self, args, source):
+        self.args, self.source = args, source
+        self.directory = args.root / source
+        self.directory.mkdir(parents=True, exist_ok=True)
+        self.client = Client(args.root)
+        self.db = sqlite3.connect(self.directory / 'state.sqlite',
+                                 timeout=default_value(__file__, 'state_sqlite_timeout_seconds'))
+        self.db.execute('CREATE TABLE IF NOT EXISTS tasks(protein TEXT PRIMARY KEY, expected TEXT, priority INTEGER, status TEXT, detail TEXT, records TEXT)')
+        self.db.execute('CREATE TABLE IF NOT EXISTS contigs(id TEXT PRIMARY KEY, path TEXT, sha256 TEXT, length INTEGER, metadata TEXT)')
+        self.db.commit()
+        self.mapping = {}
+        if args.mapping:
+            with args.mapping.open() as handle:
+                for row in csv.DictReader(handle, delimiter='\t'):
+                    self.mapping.setdefault(row['protein_id'], []).append(row)
+        self.catalogue = None
+        self.img_cache = None
+
+    def load_gff_mapping(self):
+        if not self.args.gff:
+            return
+        if not self.args.fasta:
+            raise ValueError('--gff requires --fasta with full nucleotide contigs')
+        native = {}
+        for (protein,) in self.db.execute('SELECT protein FROM tasks'):
+            key = jgi_native(protein) if self.source == 'jgi' else protein
+            native[key] = protein
+        with self.args.gff.open() as handle:
+            for line in handle:
+                if line.startswith('#'):
+                    continue
+                fields = line.rstrip('\n').split('\t')
+                if len(fields) != 9 or fields[2] != 'CDS':
+                    continue
+                attributes = dict(x.split('=', 1) for x in fields[8].split(';') if '=' in x)
+                keys = []
+                for name in ['ID', 'protein_id', 'locus_tag', 'Name']:
+                    keys.extend(urllib.parse.unquote(attributes.get(name, '')).split(','))
+                for key in keys:
+                    if key in native:
+                        self.mapping.setdefault(native[key], []).append(dict(protein_id=native[key], contig_id=fields[0]))
+
+    def seed(self):
+        if self.db.execute('SELECT COUNT(*) FROM tasks').fetchone()[0]:
+            return
+        with (self.directory / 'proteins.tsv').open() as handle:
+            for row in csv.DictReader(handle, delimiter='\t'):
+                self.db.execute('INSERT INTO tasks VALUES (?,?,?,?,?,?)',
+                                (row['protein_id'], row['sequence'], int(row['priority']), 'pending', '', '[]'))
+        self.db.commit()
+
+    def resolve(self, protein, expected):
+        if protein in self.mapping:
+            results = []
+            for mapping in self.mapping[protein]:
+                if mapping.get('nucleotide_url'):
+                    records = list(fasta_records(io.StringIO(self.client.text(mapping['nucleotide_url']))))
+                    matches = [r for r in records if r[0].split()[0] == mapping['contig_id']]
+                    if len(matches) != 1:
+                        raise Unresolved('mapped_contig_not_found', mapping['contig_id'])
+                    header, sequence = matches[0]
+                    results.append(dict(nucleotide_id=mapping['contig_id'], header=header, sequence=sequence,
+                                        source_url=mapping['nucleotide_url'], evidence='supplied_verified_mapping', sequence_kind='full_mapped_contig'))
+                elif mapping.get('nucleotide_accession'):
+                    results.append(nucleotide_accession(self.client, mapping['nucleotide_accession']))
+                elif self.args.fasta:
+                    if self.catalogue is None:
+                        self.catalogue = make_catalogue_index(self.client, self.args.fasta.resolve().as_uri(), self.args.fasta.suffix == '.gz')
+                    header, sequence = catalogue_record(*self.catalogue, mapping['contig_id'])
+                    results.append(dict(nucleotide_id=mapping['contig_id'], header=header, sequence=sequence,
+                                        source_url=str(self.args.fasta), evidence='supplied_verified_mapping', sequence_kind='full_mapped_contig'))
+            if not results:
+                raise Unresolved('incomplete_mapping', protein)
+            return results
+        if self.source == 'mgnify':
+            return resolve_mgnify(self.client, protein, expected, self.args.mgnify_cache)
+        if self.source == 'nr':
+            return resolve_nr(self.client, protein, expected)
+        if self.source in ['agnostos', 'metaclust']:
+            return direct_accessions(self.client, protein, expected)
+        if self.source in ['mgv', 'gpd']:
+            if self.catalogue is None:
+                url = MGV_BASE + 'mgv_contigs.fna' if self.source == 'mgv' else GPD_BASE + 'GPD_sequences.fa.gz'
+                print(now(), 'CATALOGUE', url, flush=True)
+                self.catalogue = make_catalogue_index(self.client, url, self.source == 'gpd')
+            contig = protein.rsplit('_', 1)[0] if self.source == 'mgv' else protein.removeprefix('GPD_proteome_').rsplit('_', 1)[0]
+            header, sequence = catalogue_record(*self.catalogue, contig)
+            return [dict(nucleotide_id=contig, header=header, sequence=sequence,
+                         source_url=MGV_BASE+'mgv_contigs.fna' if self.source == 'mgv' else GPD_BASE+'GPD_sequences.fa.gz',
+                         evidence='published_catalogue_protein_genome_identifier', sequence_kind='full_catalogue_nucleotide_record')]
+        if self.source in ['src', 'merc']:
+            run = re.search(r'[SED]RR\d+', protein)
+            raise Unresolved('protein_level_assembly_no_original_nucleotide_contig', run.group() if run else protein)
+        if self.source == 'jgi':
+            from img_project_cache import ProjectCache
+            if self.img_cache is None:
+                self.img_cache=ProjectCache(self.args.project_cache)
+            cache=self.img_cache
+            native=jgi_native(protein)
+            project=jgi_project(protein)
+            records=cache.retrieve_gene(project,native) if project else []
+            if records:return records
+            raise Unresolved('needs_JGI_gene_scaffold_map_and_fna', native)
+        if self.args.fasta and self.source in ['metaeuk', 'topaz']:
+            if self.catalogue is None:
+                self.catalogue = make_catalogue_index(self.client, self.args.fasta.resolve().as_uri(), self.args.fasta.suffix == '.gz')
+            if self.source == 'metaeuk':
+                match = re.search(r'_([SED]RR\d+_k\d+_\d+)_', protein)
+                if not match:
+                    raise Unresolved('contig_id_not_parsed', protein)
+                contig = match.group(1)
+            else:
+                contig = protein.removeprefix('TOPAZ_').rsplit('_gene', 1)[0]
+            header, sequence = catalogue_record(*self.catalogue, contig)
+            return [dict(nucleotide_id=contig, header=header, sequence=sequence, source_url=str(self.args.fasta),
+                         sequence_kind='full_source_contig', evidence='exact_source_header_contig_id')]
+        raise Unresolved('needs_source_assembly_contig_mapping', protein)
+
+    def store(self, record):
+        sequence = record.pop('sequence').upper()
+        validate_nucleotide(sequence)
+        key = record['nucleotide_id']
+        digest = hashlib.sha256(sequence.encode()).hexdigest()
+        old = self.db.execute('SELECT sha256 FROM contigs WHERE id=?', (key,)).fetchone()
+        if old and old[0] != digest:
+            raise ValueError('Conflicting nucleotide sequences for ' + key)
+        folder = self.directory / 'contigs'
+        folder.mkdir(exist_ok=True)
+        target = folder / (hashlib.sha256(key.encode()).hexdigest()[:24] + '.fna')
+        if not target.exists():
+            temp = Path(str(target) + '.partial')
+            with temp.open('w') as out:
+                out.write('>' + record['header'] + '\n')
+                for i in range(0, len(sequence), 80):
+                    out.write(sequence[i:i+80] + '\n')
+            temp.replace(target)
+        record.update(length=len(sequence), sha256=digest, path=str(target))
+        self.db.execute('INSERT OR IGNORE INTO contigs VALUES (?,?,?,?,?)', (key, str(target), digest, len(sequence), json.dumps(record)))
+        return record
+
+    def snapshot(self, running=True):
+        counts = dict(self.db.execute('SELECT status, COUNT(*) FROM tasks GROUP BY status').fetchall())
+        final_status = 'complete' if set(counts).issubset({'downloaded'}) else 'finished_with_unresolved'
+        if counts.get('pending'):
+            final_status = 'partial'
+        result = dict(source=self.source, updated=now(), status='running' if running else final_status,
+                      proteins=sum(counts.values()), counts=counts,
+                      contigs=self.db.execute('SELECT COUNT(*) FROM contigs').fetchone()[0])
+        write_json(self.directory / 'status.json', result)
+        print(now(), json.dumps(result), flush=True)
+        return result
+
+    def export(self):
+        with (self.directory / 'protein_to_contig.tsv').open('w') as out, (self.directory / 'unresolved.tsv').open('w') as missing:
+            writer = csv.writer(out, delimiter='\t', lineterminator='\n')
+            writer.writerow(['protein_id', 'nucleotide_id', 'nucleotide_length', 'fasta_path', 'source_url', 'evidence'])
+            unresolved = csv.writer(missing, delimiter='\t', lineterminator='\n')
+            unresolved.writerow(['protein_id', 'status', 'reason'])
+            for protein, status, detail, records in self.db.execute('SELECT protein,status,detail,records FROM tasks ORDER BY priority'):
+                # Keep successful links from a partially retrieved protein while
+                # reporting its failed links separately in unresolved.tsv.
+                for record in json.loads(records):
+                    writer.writerow([protein, record['nucleotide_id'], record['length'], record['path'], record['source_url'], record['evidence']])
+                if status != 'downloaded':
+                    unresolved.writerow([protein, status, detail])
+        temp = self.directory / 'full_contigs.fna.partial'
+        with temp.open('wb') as out:
+            for (path,) in self.db.execute('SELECT path FROM contigs ORDER BY id'):
+                with open(path, 'rb') as inp:
+                    import shutil
+                    shutil.copyfileobj(inp, out, 2**20)
+        temp.replace(self.directory / 'full_contigs.fna')
+
+    def run(self):
+        self.seed()
+        self.load_gff_mapping()
+        if self.args.retry_unresolved:
+            self.db.execute("UPDATE tasks SET status='pending' WHERE status NOT IN ('downloaded','pending')")
+            self.db.commit()
+        rows = self.db.execute("SELECT protein,expected FROM tasks WHERE status='pending' ORDER BY priority").fetchall()
+        if self.args.limit:
+            rows = rows[:self.args.limit]
+        self.snapshot()
+        last = time.monotonic()
+        workers = getattr(self.args, 'mgnify_workers', default_value(__file__, 'mgnify_workers'))
+        parallel = self.source=='mgnify' and workers>1 and not self.mapping
+        work = parallel_mgnify_results(rows, self.args, workers) if parallel else rows
+        for protein, payload in work:
+            if protein is None:
+                self.snapshot()
+                last = time.monotonic()
+                continue
+            try:
+                resolved = payload.result() if parallel else self.resolve(protein, payload)
+                records = [self.store(dict(record)) for record in resolved]
+                if not records:
+                    raise Unresolved('no_nucleotide_records', protein)
+                status, detail = 'downloaded', ''
+            except Unresolved as error:
+                status, detail, records = error.reason, error.detail, []
+            except Exception as error:
+                status, detail, records = 'error', repr(error), []
+            self.db.execute('UPDATE tasks SET status=?,detail=?,records=? WHERE protein=?',
+                            (status, detail, json.dumps(records), protein))
+            self.db.commit()
+            if time.monotonic() - last >= 30:
+                self.snapshot()
+                last = time.monotonic()
+        self.export()
+        self.snapshot(running=False)
+
+
+def main(source):
+
+    parser = ArgumentParser(source_id=__file__, description='Retrieve full nucleotide contigs for ' + source)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--mapping', type=Path, help='TSV: protein_id, contig_id, nucleotide_url or nucleotide_accession')
+    parser.add_argument('--fasta', type=Path, help='Local full-contig FASTA paired with --mapping')
+    parser.add_argument('--gff', type=Path, help='Source GFF3: map CDS IDs to full contigs in --fasta')
+    parser.add_argument('--project-cache',type=Path,required=source == 'jgi',help='Shared persistent IMG project cache')
+    parser.add_argument('--mgnify-cache',type=Path,required=source == 'mgnify',
+                        help='Persistent MGnify metadata occurrence and assembly cache')
+    parser.add_argument('--limit', type=int, default=default_value(__file__, 'limit'), help='0 processes all proteins, in best-hit order')
+    parser.add_argument('--retry-unresolved', action='store_true')
+    parser.add_argument('--mgnify-workers',type=int,default=default_value(__file__,'mgnify_workers'),
+                        help='Concurrent MGnify retrievals; shared host pacing and assembly cache locks remain active')
+    args = parser.parse_args()
+    if args.mgnify_workers<1:
+        parser.error('--mgnify-workers must be positive')
+    lock_dir = args.root / source
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    with (lock_dir / 'worker.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        Runner(args, source).run()

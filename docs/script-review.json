@@ -1,0 +1,67 @@
+{
+  "scope": "Standalone repository cleanup before initial commit; original running-job workspace retained",
+  "removed_scripts": [
+    {
+      "path": "retry_diamond.py",
+      "decision": "deleted",
+      "reason": "One-experiment retry; superseded by manifest-based shard jobs.",
+      "sha256": "ea007cb13ef76bcc35c1af35eeb92d4255ae7ac9709ef16b7ac24cda7b8f26b0"
+    },
+    {
+      "path": "search_representatives.py",
+      "decision": "deleted",
+      "reason": "Hardcoded original query and paths; generic representative search is retained.",
+      "sha256": "d93b5bfa84a45098c9992d9ed1950cf66ab9330c31f5884971b1eb722b35dd12"
+    },
+    {
+      "path": "search_mmseqs_after.py",
+      "decision": "deleted",
+      "reason": "Abandoned one-experiment MMseqs queue wrapper.",
+      "sha256": "1b6121a7bc78fdb02849e860d1fecf8ca274ebe64bf997451f218e942f7218fc"
+    },
+    {
+      "path": "scripts/deepclust/img_chrome_session.py",
+      "decision": "deleted",
+      "reason": "Unused experimental browser-session bridge; explicit cookie files and OAuth refresh are retained.",
+      "sha256": "482354344146e215ae3b0c89b44d5baa618975239bbb1f54f94ec55a27c2f4cc"
+    },
+    {
+      "path": "scripts/deepclust/img_scaffold_job_probe.py",
+      "decision": "deleted",
+      "reason": "Completed diagnostic probe; provider limits documented in IMG memo.",
+      "sha256": "285eca3e67b9dea8878e0641519d82460a571fcd719755a0638507eb2d140c68"
+    },
+    {
+      "path": "scripts/deepclust/img_workspace_import_probe.py",
+      "decision": "deleted",
+      "reason": "Completed import experiment; failed provider FASTA service documented.",
+      "sha256": "1a322563f21c8adc98e2861cdd248018921e2abe7af433ef1cc34339e80aab43"
+    },
+    {
+      "path": "scripts/deepclust/img_workspace_job_watch.py",
+      "decision": "deleted",
+      "reason": "Poller for the retired Workspace experiment.",
+      "sha256": "ad6fc995b4592f054490751c48e7d243455870d966883bd19f63f90164b3692d"
+    },
+    {
+      "path": "scripts/deepclust/img_sequential_probe.py",
+      "decision": "deleted",
+      "reason": "Completed one-by-one diagnostic; reusable acquisition/extraction retained.",
+      "sha256": "f94dc6ba9327c9ce53a9a7c6f344666f0dcbe1a457aff57f516c93792eadb537"
+    },
+    {
+      "path": "scripts/deepclust/prune_img_assemblies.py",
+      "decision": "deleted",
+      "reason": "Destructive cache-pruning utility superseded by permanent full-project retention.",
+      "sha256": "24d1624cc9cd84587cb38656f0a9052a9dc0eea76b93380c58b157e271d2bef0"
+    }
+  ],
+  "reviewed_at": "2026-11-07T11:04:27.054137-05:00",
+  "retained_notes": [
+    "Browser catalogue exports still import IMG web/cart support; these modules remain required even though bulk scaffold exports were rejected.",
+    "Keep token renewal, grouped ZIP transport, acquisition queues, indexed cache extraction and source release configuration.",
+    "Case-specific PDF update helper moved to reports/tools; reusable renderer retained.",
+    "Decoupled centroid hash alphabets from the unrelated LOGAN NR pipeline.",
+    "Externalized shard query, DB, executable, scheduler and search settings; removed personal defaults."
+  ]
+}

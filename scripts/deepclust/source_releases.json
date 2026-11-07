@@ -1,0 +1,175 @@
+{
+  "LOGAN.download_blast_representatives.py": {
+    "BASE": "https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/"
+  },
+  "LOGAN.download_centroids.py": {
+    "BASE": "https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/"
+  },
+  "agnostos_metadata.py": {
+    "URL": "https://ndownloader.figshare.com/files/23066858",
+    "SIZE": 4115594219,
+    "MD5": "48a31fb687065f770bde4e4ecf855909",
+    "NAME": "agnostosDB_dbf02445-20200519_original-data.tar.gz"
+  },
+  "agnostos_source_contigs.py": {
+    "TARA": "https://ocean-microbiome.embl.de/data/TARA243.AssemblyGenePrediction/",
+    "GTDB": "https://data.gtdb.ecogenomic.org/releases/release86/86.0/",
+    "GOS": "https://data.cyverse.org/dav-anon/iplant/home/shared/imicrobe/projects/26/"
+  },
+  "img_vr_cache.py": {
+    "ENDPOINT": "https://files-download.jgi.doe.gov/download_files/"
+  },
+  "metaclust_genbank.py": {
+    "EFETCH": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
+  },
+  "metaclust_omrgc_metadata.py": {
+    "URL": "https://ocean-microbiome.embl.de/data/OM-RGC_seq.release.tsv.gz",
+    "MD5": "74cb7a263ba785df918210b2ec4560fe",
+    "SIZE": 8346093229,
+    "GENE_RECORDS": 40154822
+  },
+  "metaeuk_source_contigs.py": {
+    "BASE": "https://wwwuser.gwdguser.de/~compbiol/metaeuk/2019_11/",
+    "NAME": "assembled_Tara_5kb_EukRep_contigs.fas.gz",
+    "MD5": "346c2fe84464615af0d113f271bffe44",
+    "SIZE": 3540601826,
+    "RELEASE": "2019_11"
+  },
+  "mgnify_bulk_mapping.py": {
+    "DEFAULT_URL": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/mgy_proteins_metadata.parquet",
+    "RELEASE": "2026_07"
+  },
+  "mgv_cache.py": {
+    "RELEASE": "MGV_v1.0_2021_07_08",
+    "FILES": {
+      "README.txt": null,
+      "mgv_contig_info.tsv": 22236480,
+      "mgv_sample_info.tsv": 23664005,
+      "mgv_host_assignments.tsv": 17288606,
+      "mgv_pc_info.tsv": 281336520
+    },
+    "NUCLEOTIDE_BYTES": 8809657814,
+    "VIRAL_RECORDS": 189680,
+    "PROTEIN_RECORDS": 11837198
+  },
+  "nucleotide_common.py": {
+    "MGV_BASE": "https://portal.nersc.gov/MGV/MGV_v1.0_2021_07_08/",
+    "GPD_BASE": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/genome_sets/gut_phage_database/",
+    "CONTACT_EMAIL": "tolstoy@nih.gov"
+  },
+  "merc_logan_tblastn.py": {
+    "LOGAN_CONTIGS_BASE": "https://s3.amazonaws.com/logan-pub/c/"
+  },
+  "check_logan_accessions.py": {
+    "LOGAN_BASE": "https://s3.amazonaws.com/logan-pub"
+  },
+  "nr_mapping_audit.py": {
+    "ESUMMARY": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?",
+    "ELINK": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?"
+  },
+  "nr_internal_id.py": {
+    "SERVER": "ID_INTERNAL_16K",
+    "DATABASE": "IdMain",
+    "USER": "anyone"
+  },
+  "img_scaffold_retrieval.py": {
+    "base_url": "https://img.jgi.doe.gov/cgi-bin/m/main.cgi",
+    "queries": {
+      "numeric_gene_query": {
+        "section": "GeneDetail",
+        "page": "geneDetail",
+        "gene_oid": "{gene}"
+      },
+      "metagenome_gene_query": {
+        "section": "MetaGeneDetail",
+        "page": "metaGeneDetail",
+        "data_type": "assembled",
+        "taxon_oid": "{taxon}",
+        "gene_oid": "{gene}"
+      },
+      "scaffold_cart": {
+        "query": {
+          "section": "ScaffoldCart",
+          "page": "index"
+        },
+        "upload_button": "_section_ScaffoldCart_uploadScaffoldCart",
+        "export_button": "_section_ScaffoldCart_exportFasta",
+        "full_scaffold_option": [
+          "export_type",
+          "fna-scaffold"
+        ],
+        "selection_field": "scaffold_oid",
+        "selection_column": "Select",
+        "length_column": "ScaffoldNucleotideLengthbp",
+        "remove_button": "_section_ScaffoldCart_removeFromScaffoldCart",
+        "max_export_scaffolds": 10,
+        "job_button": "_section_WorkspaceScafSet_scaffoldFastaJob"
+      },
+      "gene_cart": {
+        "query": {
+          "section": "GeneCartStor",
+          "page": "geneCart"
+        },
+        "upload_button": "_section_GeneCartStor_uploadGeneCart",
+        "display_button": "_section_GeneCartStor_setGeneOutputCol",
+        "remove_button": "_section_GeneCartStor_deleteSelectedCartGenes",
+        "selection_field": "gene_oid",
+        "gene_column": "GeneID",
+        "genome_column": "GenomeID",
+        "scaffold_column": "ScaffoldID",
+        "length_column": "ScaffoldLengthbp",
+        "scaffold_options": [
+          [
+            "scaffold_field_col",
+            "scaffold_oid"
+          ],
+          [
+            "scaffold_field_col",
+            "seq_length"
+          ]
+        ]
+      },
+      "workspace_scaffold_set": {
+        "query": {
+          "section": "WorkspaceScafSet",
+          "page": "home"
+        },
+        "import_endpoint": "xml.cgi",
+        "file_field": "uploadFile",
+        "selection_field": "selected_import",
+        "job_button": "_section_WorkspaceScafSet_scaffoldSetFastaJob"
+      }
+    }
+  },
+  "img_project_cache.py": {
+    "whole_project_hosts": [
+      "files.jgi.doe.gov",
+      "files-download.jgi.doe.gov",
+      "genome.jgi.doe.gov"
+    ]
+  },
+  "img_scaffold_batch.py": {
+    "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi"
+  },
+  "jgi_zip_transport.py": {
+    "endpoint": "https://files-download.jgi.doe.gov/download_files/"
+  },
+  "jgi_token_refresh.py": {
+    "issuer": "https://auth.jgi.doe.gov/auth/realms/jgi-web",
+    "client_id": "jgi-jdp",
+    "token_endpoint": "https://auth.jgi.doe.gov/auth/realms/jgi-web/protocol/openid-connect/token"
+  },
+  "retry_img_file.py": {
+    "download_base_url": "https://files-download.jgi.doe.gov/download_files/"
+  },
+  "protein_alphabets.py": {
+    "source": "https://github.com/ncbi/ncbi-cxx-toolkit-public/blob/3bb5fe34cc549f3e48361486c5ef1a5922dbd5bb/src/algo/blast/core/blast_stat.c",
+    "groups": {
+      "10": "IJLMV AST BDENZ KQR G FY P H C W",
+      "15": "ST IJV LM KR EQZ A G BD P N F Y H C W"
+    }
+  },
+  "acquire_ranked_img_projects.py": {
+    "inventory_url": "https://files.jgi.doe.gov/img_file_list/"
+  }
+}

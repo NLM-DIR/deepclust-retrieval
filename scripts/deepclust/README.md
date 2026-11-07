@@ -1,0 +1,139 @@
+# DeepClust data inspection
+
+All job-specific inputs, run/protein IDs, cache/output paths, token-file paths and
+machine-specific executable paths must be passed explicitly. Scripts no longer
+select a saved experiment by default. Generic tunable defaults are in
+[runtime_defaults.json](runtime_defaults.json); provider release URLs, checksums,
+sizes and record counts are in [source_releases.json](source_releases.json).
+Use `--defaults-file FILE` / `--sources-file FILE` for external overrides and normal
+CLI flags for individual settings. Missing required job inputs fail before work.
+
+All 44 original Python tools/modules were audited; `script_config.py` supplies the
+shared configuration loader. See `configuration_audit.json` for changes.
+Current-run parameters and complete explicit commands are saved outside code in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+Older case notes are historical; consult `--help` for newly required arguments.
+
+The one-protein LOGAN driver is `merc_logan_tblastn.py`; pass `--proteins-tsv`,
+`--protein-id`, `--cache` and `--output`. It downloads at most the selected run,
+streams decompression into makeblastdb, validates the DB, deletes its owned
+compressed temporary input, and retains no full decompressed FASTA. Repeat queries
+reuse the shared DB without a network request and extract full hits with blastdbcmd.
+Results record alignment identity/coverage and per-stage wall timings; similar
+candidates are distinguished from full-length exact protein matches.
+
+
+[agnostos_metadata.py](agnostos_metadata.py) caches and checksum-verifies the
+published AGNOSTOS gene/contig/sample tables, filters requested proteins and
+preserves all original hit columns in mapping exports.
+[agnostos_source_contigs.py](agnostos_source_contigs.py) consumes those mappings,
+retrieves and caches original Tara assembly tables, NCBI genomic FASTAs, GTDB UBA
+genomes and GOS reads, and saves complete nucleotide records. Unsupported original
+source URLs and mismatched/reassembled contig IDs remain explicit unresolved
+records. Persistent cache: `/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/`.
+
+[mgnify_bulk_mapping.py](mgnify_bulk_mapping.py) downloads the MGnify 2026_07
+occurrence metadata with resumable parallel HTTP ranges, indexes requested MGYP
+proteins, preserves full hit rows in occurrence exports, and can hand off to
+full-contig retrieval. Persistent metadata and assemblies live under
+`/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. See
+[NUCLEOTIDE_RETRIEVAL.md](NUCLEOTIDE_RETRIEVAL.md) for launch, cache and status details.
+
+[LOGAN.inspect_deepclust.py](LOGAN.inspect_deepclust.py) validates a downloaded gzip/HTTP checksum, reads its complete eight-column TSV strictly, and reports exact identifier counts, annotation coverage, representative source prefixes, examples and annotation summaries. Its temporary DuckDB database and spill files are removed after analysis; the compressed source and small reports remain on VAST.
+
+Run from the repository root using the isolated Python environment. Supply `--output-dir`, `--scratch-dir`, and optionally `--http-headers`; existing summaries are never overwritten.
+
+The upstream retrieval tool is installed at `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval`, with launchers `/home/tolstoy/.local/bin/deepclust-find` and `/home/tolstoy/.local/bin/deepclust-extract`. Use the [retrieval skill](../../skills/deepclust-retrieval/SKILL.md) for validated command syntax, required Parquet inputs and output checks. DuckDB 1.5.6 is pinned in the tool environment because upstream uses an API removed in 2.0.
+
+## Representative databases
+
+- [LOGAN.download_centroids.py](LOGAN.download_centroids.py): Resume and verify all five published centroid FASTA zstd parts against the publisher's MD5 list.
+- [LOGAN.verify_centroid_fasta.py](LOGAN.verify_centroid_fasta.py): Stream the five parts through decompression, check the complete original FASTA MD5, and count proteins without retaining an uncompressed copy.
+- [LOGAN.download_blast_representatives.py](LOGAN.download_blast_representatives.py): Download the six `deepclust_reps_blast.tar.zst.*` parts and verify publisher MD5 metadata plus local SHA-256 digests.
+- [LOGAN.reconstruct_blast_representatives.py](LOGAN.reconstruct_blast_representatives.py): Wait for verified parts, reconstruct the BLAST database, validate BLAST/DIAMOND metadata, and publish its prefix. `--discard-archive-parts` removes verified compressed parts only after the decompressor consumes them.
+- [LOGAN.search_representatives.py](LOGAN.search_representatives.py): Wait for validated reconstruction, search a supplied protein FASTA with DIAMOND using 24 threads by default, E-value ≤0.01 and unlimited targets/HSPs, and retain the command, log, all hit rows and counts in a new output directory.
+- [LOGAN.hash_centroids.py](LOGAN.hash_centroids.py): Stream the split Zstandard FASTA into sorted unique A10/A15/A20 SHA-256 gzip lists with exactly the NR normalization and alphabet mappings. Processes alphabets sequentially (one decompression pass each) to limit simultaneous sort scratch. Uses GNU sort and a compiled streaming helper, retains counts/provenance/logs, removes temporary files, and refuses existing outputs. Requires `zstd`, `g++`, OpenSSL development headers, GNU `sort`, and gzip (uses `pigz` if installed). It does not build binary indexes or run reference comparisons.
+
+Generate comparison-ready lists using VAST for outputs and sort scratch:
+
+```bash
+.venv/bin/python scripts/deepclust/LOGAN.hash_centroids.py \
+  --input /netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031/downloads/centroids.dedup.faa.zst.{00,01,02,03,04} \
+  --output-dir /netmnt/vast01/cbb01/tolstoy/deepclust_centroid_hashes_20261031 \
+  --scratch-dir /netmnt/vast01/cbb01/tolstoy/deepclust_hash_scratch \
+  --alphabet 10 15 20 \
+  --threads 24 \
+  --sort-memory 96G \
+  --compress-sort-temp
+```
+
+Outputs are `centroids.A10.sha256.sorted.gz`, `centroids.A15.sha256.sorted.gz`, and `centroids.A20.sha256.sorted.gz`. Compare A10 with NR10, A15 with NR15, and A20 with IPG20 (or a separately supplied legacy NR20). Existing binary references can be streamed back to text with `scripts/reference_hashes/LOGAN.reference_index.py`; their original text lists need not be retained. Full processing requires capacity for the three final lists plus GNU sort spill; the command above is not a claim that current free disk suffices.
+
+`--compress-sort-temp` uses zstd-compressed GNU sort spill files. The production launch uses 96 GiB of sort memory after checking available memory; the script's portable default remains 24 GiB. Progress is logged every ten million proteins.
+
+Current job roots are `/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031` and `/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031`. Check `download.json`, `fasta_verification.json`, and `reconstruction.json` for actual completion before using outputs. DIAMOND with BLAST support is `/home/tolstoy/.local/bin/diamond-blast` (v2.2.8); the older DIAMOND on the original PATH lacks BLAST database support.
+
+
+`img_vr_cache.py --watch` prepares release-pinned IMG/VR v4.1 metadata in
+`/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/`. It uses JGI's grouped POST ZIP API
+(the single-file GET can return 404 for these files), verifies each original
+file against inventory size/MD5, and reuses checksum-addressed objects across
+searches. Run under nohup; monitor `status.json`, `metadata_download.log`, and
+`metadata_ready.json`. Authentication/network waits reload the shared JGI token;
+incomplete POST ZIP transfers restart. The three metadata files occupy 5.74 GB
+uncompressed. Protein and nucleotide FASTAs are separate assets and are not
+fetched by this metadata helper.
+
+
+Metaclust bulk acquisition uses four helpers with a shared permanent cache at
+`/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/`: `metaclust_genbank.py` follows
+UniParc -> versioned GenBank protein coded_by/IPG and PATRIC parent-scaffold links;
+`metaclust_jgi.py` inventories/registers/restores exact original JGI assembly
+FASTAs; `metaclust_omrgc_metadata.py` prepares the complete OM-RGC v1 identifier
+index; `metaclust_omrgc_contigs.py` retrieves original Tara scaffolds after that
+index is ready. Set `--root` explicitly for a new prepared hit set. Launch long
+jobs under nohup; inspect each source status/log and the common per-run task DB.
+The detailed provider procedures and limitations are in
+`skills/deepclust-metaclust/references/memo.md`.
+
+
+MGnify metadata transfer concurrency can be adjusted while running by atomically
+writing `MGnify_cache/metadata_transfer_control.json`, e.g. `{"workers": 8}`.
+Supported control values are1–32. Active ranges finish when reducing concurrency;
+verified range receipts and file identity remain unchanged. `bulk_status.json`
+reports configured/active connections and both recent/average speed. Read the
+MGnify skill memo for measured throughput and restart/recovery procedures.
+
+
+`metaeuk_source_contigs.py --root /path/to/prepared/nucleotide_by_db` retrieves
+MetaEuk's original2019_11 Tara target scaffolds from the publisher's checksum-verified
+3.54GB FASTA. Its shared cache is `/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache/`.
+It matches the target contig before strand/score, preserves complete scaffolds,
+and exports all original hit columns in `hits_with_nucleotides.tsv`.
+
+`check_logan_accessions.py --blast hits.tsv --protein-column member_id --verify-http --output fresh_output`
+checks only SRA availability in LOGAN, using the existing1.6GB catalogue and live
+HEAD requests for contigs and unitigs. It downloads no assemblies. Also accepts
+`--accessions runs_or_protein_ids.txt`. Outputs include `runs.tsv`,
+`proteins_to_logan.tsv`, HTTP evidence and a summary; `--resume` reuses the same
+request's completed checks. A fresh output directory performs a current recheck.
+See the `logan-accession-presence` skill and source-specific MetaEuk/SRC memos.
+
+NR accession investigation: `nr_mapping_audit.py --root /path/to/nucleotide_by_db --cache /path/to/request_cache_parent --output /path/to/audit`. Validates protein versions/AA, official IPG groups and direct ELink; checks nucleotide records with full-FASTA fallback, preserves all hit columns, and reports suppressed accessions separately from errors. The source task state remains unchanged.
+
+Internal NR WP retrieval: `nr_internal_id.py` uses the existing ID database relationship and ID2 full sequence fetch, with explicit connection-script/tool/config/cache/input/output paths. It preserves historical link states, validates full record IDs/lengths, and reuses checksum-verified nucleotide cache entries. Use `--update-run` to publish results. Public NR methods remain documented fallbacks.
+
+NR fallback order: `nr_internal_id.py` first maps internally, falls back to official public mapping, then retrieves full records internally with public nuccore fallback. Supply `--public-cache` explicitly to reuse public request objects; `--workers` controls parallel proteins. Mapping/retrieval evidence is separate, failures retain reasons, and partially recovered proteins retain successful records. Generic runtime defaults and provider settings remain external JSON.
+
+Selected IMG scaffolds: `img_scaffold_retrieval.py` prepares Workspace gene batches,
+retrieves full scaffolds through explicit IMG page links/export controls, and
+imports official Workspace GFF/mapping plus full FASTA into a reusable scoped cache.
+All paths, source snapshot and job inputs are explicit; BLAST rows and AA sequences
+are preserved. See [IMG_SCAFFOLDS.md](IMG_SCAFFOLDS.md). Live targeted export still
+requires validation with a usable IMG browser session; portal tokens alone did not
+authenticate the tested IMG interface.
+
+
+## Standalone repository cleanup (2026-11-07)
+
+See ../../docs/tools.md for the retained tool inventory and ../../docs/script-review.json for retired utilities. Workspace/CDP/one-by-one diagnostic probes and automatic full-cache pruning were removed. Their dated investigations remain in the source memos. Source-specific commands above are historical; the root README and --help describe the current standalone interface.

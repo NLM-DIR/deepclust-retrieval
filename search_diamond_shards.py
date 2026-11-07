@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Submit one DIAMOND job per existing BLAST volume, then validate and merge."""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import socket
+import subprocess
+import sys
+import time
+
+COLUMNS = 'qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore'.split()
+
+
+def now():
+    return datetime.datetime.now().astimezone().isoformat()
+
+
+def save(path, value):
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    temporary.write_text(json.dumps(value, indent=2) + '\n')
+    temporary.replace(path)
+
+
+def worker(run, task):
+    manifest = json.loads((run / 'manifest.json').read_text())
+    volume = manifest['volumes'][task - 1]
+    work = run / ('shard_%02d' % (task - 1))
+    work.mkdir(exist_ok=True)
+    if (work / 'complete.json').exists():
+        raise RuntimeError('Refusing to overwrite a completed shard')
+    scratch = Path(os.environ.get('TMPDIR', str(work))) / ('diamond_shard_%s' % task)
+    scratch.mkdir(parents=True, exist_ok=True)
+    settings = manifest['search_settings']
+    command = [str(run / 'diamond-blast'), 'blastp', '--db', volume['prefix'],
+               '--query', str(run / 'query.faa'), '--threads', str(manifest['threads']),
+               '--' + settings['sensitivity'], '--evalue', str(settings['evalue']), '--max-target-seqs', str(settings['max_target_seqs']),
+               '--max-hsps', str(settings['max_hsps']), '--block-size', str(settings['block_size']), '--index-chunks', str(settings['index_chunks']),
+               '--dbsize', str(manifest['full_database_letters']), '--tmpdir', str(scratch),
+               '--out', str(work / 'hits.partial.tsv'), '--outfmt', '6'] + COLUMNS
+    state = dict(status='running', task=task, volume=volume, hostname=socket.getfqdn(),
+                 job_id=os.environ.get('JOB_ID'), started=now(), command=command)
+    save(work / 'status.json', state)
+    started = time.monotonic()
+    try:
+        with (work / 'diamond.log').open('w') as log:
+            result = subprocess.run(manifest['resource_monitor'] + ['-o', str(work / 'resources.txt')] + command,
+                                    stdout=log, stderr=subprocess.STDOUT)
+        state.update(returncode=result.returncode, finished=now(), elapsed_seconds=time.monotonic() - started)
+        if result.returncode:
+            raise RuntimeError('DIAMOND exit code %s' % result.returncode)
+        rows = 0
+        digest = hashlib.sha256()
+        with (work / 'hits.partial.tsv').open('rb') as handle:
+            for line in handle:
+                if len(line.rstrip(b'\n').split(b'\t')) != len(COLUMNS):
+                    raise RuntimeError('Malformed output row')
+                rows += 1
+                digest.update(line)
+        (work / 'hits.partial.tsv').replace(work / 'hits.tsv')
+        state.update(status='complete', alignment_rows=rows, sha256=digest.hexdigest())
+        save(work / 'complete.json', state)
+    except Exception as error:
+        state.update(status='failed', error=str(error), finished=now(), elapsed_seconds=time.monotonic() - started)
+        raise
+    finally:
+        save(work / 'status.json', state)
+
+
+def merge(run):
+    manifest = json.loads((run / 'manifest.json').read_text())
+    receipts = []
+    # SGE holds wait for jobs to finish, including failed tasks: validate all receipts first.
+    for i, volume in enumerate(manifest['volumes']):
+        work = run / ('shard_%02d' % i)
+        receipt = json.loads((work / 'complete.json').read_text())
+        if receipt['status'] != 'complete' or receipt['volume'] != volume:
+            raise RuntimeError('Incomplete or mismatched shard %s' % i)
+        receipts.append(receipt)
+    started = now()
+    rows = 0
+    subjects = set()
+    combined = hashlib.sha256()
+    with (run / 'diamond.partial.tsv').open('wb') as out:
+        for i, receipt in enumerate(receipts):
+            digest = hashlib.sha256()
+            count = 0
+            with (run / ('shard_%02d' % i) / 'hits.tsv').open('rb') as handle:
+                for line in handle:
+                    fields = line.rstrip(b'\n').split(b'\t')
+                    if len(fields) != len(COLUMNS):
+                        raise RuntimeError('Malformed shard output')
+                    subjects.add(fields[1])
+                    digest.update(line)
+                    combined.update(line)
+                    out.write(line)
+                    count += 1
+            if count != receipt['alignment_rows'] or digest.hexdigest() != receipt['sha256']:
+                raise RuntimeError('Shard checksum/count mismatch')
+            rows += count
+    (run / 'diamond.partial.tsv').replace(run / 'diamond.tsv')
+    (run / 'diamond.subject_ids.txt').write_bytes(b''.join(s + b'\n' for s in sorted(subjects)))
+    (run / 'timing.tsv').write_text('task\tvolume\thost\tseconds\talignments\n' + ''.join(
+        '%s\t%s\t%s\t%.3f\t%s\n' % (r['task'], r['volume']['prefix'], r['hostname'], r['elapsed_seconds'], r['alignment_rows'])
+        for r in receipts))
+    first = min(datetime.datetime.fromisoformat(r['started']) for r in receipts)
+    last = max(datetime.datetime.fromisoformat(r['finished']) for r in receipts)
+    finished = now()
+    save(run / 'summary.json', dict(status='complete', shards=len(receipts), alignment_rows=rows,
+         distinct_subjects=len(subjects), sha256=combined.hexdigest(), merge_started=started,
+         finished=finished, compute_span_seconds=(last-first).total_seconds(),
+         total_worker_seconds=sum(r['elapsed_seconds'] for r in receipts),
+         wall_seconds_including_queue=(datetime.datetime.fromisoformat(finished)-datetime.datetime.fromisoformat(manifest['created'])).total_seconds()))
+
+
+def submit(config):
+    settings = json.loads(config.read_text())
+    database = Path(settings["database"]).resolve()
+    query = Path(settings["query"]).resolve()
+    diamond = Path(settings["diamond"]).resolve()
+    output = Path(settings["output_root"]).resolve()
+    threads = int(settings["threads"])
+    if threads < 1 or not query.is_file() or not diamond.is_file():
+        raise ValueError("Invalid threads, query or DIAMOND executable")
+    output.mkdir(parents=True, exist_ok=True)
+    # Volume metadata comes from the existing alias, never from a wildcard that could miss a volume.
+    alias = database.with_suffix('.pal').read_text()
+    names = shlex.split(re.search(r'^DBLIST\s+(.+)$', alias, re.M).group(1))
+    volumes = []
+    for name in names:
+        prefix = str(database.parent / name)
+        info = subprocess.check_output([str(diamond), 'dbinfo', '--db', prefix],
+                                       text=True, stderr=subprocess.DEVNULL)
+        volumes.append(dict(prefix=prefix, sequences=int(re.search(r'Sequences\s+(\d+)', info).group(1)),
+                            letters=int(re.search(r'Letters\s+(\d+)', info).group(1))))
+    if len(set(v['prefix'] for v in volumes)) != len(volumes):
+        raise RuntimeError('Duplicate volume in alias')
+    run = output / (settings['run_prefix'] + '_' + datetime.datetime.now().strftime('%Y%m%d_%H%M%S'))
+    run.mkdir()
+    (run / 'logs').mkdir()
+    shutil.copy2(query, run / 'query.faa')
+    shutil.copy2(__file__, run / 'runner.py')
+    shutil.copy2(diamond, run / 'diamond-blast')
+    manifest = dict(created=now(), query_source=str(query), query_sha256=hashlib.sha256(query.read_bytes()).hexdigest(),
+                    search_settings=settings['search_settings'], resource_monitor=settings['resource_monitor'],
+                    threads=threads, volumes=volumes, full_database_letters=sum(v['letters'] for v in volumes),
+                    full_database_sequences=sum(v['sequences'] for v in volumes), columns=COLUMNS)
+    save(run / 'manifest.json', manifest)
+    for mode in ['worker', 'merge']:
+        script = run / (mode + '.sh')
+        script.write_text('#!/bin/bash\nset -eu\nexec ' + shlex.quote(settings['python']) + ' ' +
+                          shlex.quote(str(run / 'runner.py')) + ' ' + mode + ' ' + shlex.quote(str(run)) + '\n')
+    scheduler = settings['scheduler']
+    base = [scheduler['qsub'], '-clear', '-terse', '-P', scheduler['project'], '-q', scheduler['queue'], '-S', scheduler['shell'],
+            '-wd', str(run), '-o', str(run / 'logs'), '-e', str(run / 'logs')]
+    array = base + ['-N', 'diamond_shards', '-t', '1-%d' % len(volumes), '-tc', str(len(volumes)),
+                    '-pe', scheduler['parallel_environment'], str(threads), '-l', scheduler['worker_resources'], str(run / 'worker.sh')]
+    array_id = subprocess.check_output(array, text=True).strip().split('.')[0]
+    save(run / 'submission.json', dict(array_job_id=array_id, array_command=array, status='array_submitted'))
+    merge_command = base + ['-N', 'diamond_merge', '-hold_jid', array_id,
+                            '-l', scheduler['merge_resources'], str(run / 'merge.sh')]
+    merge_id = subprocess.check_output(merge_command, text=True).strip()
+    save(run / 'submission.json', dict(array_job_id=array_id, merge_job_id=merge_id,
+         array_command=array, merge_command=merge_command, status='submitted'))
+    print(json.dumps(dict(run=str(run), array_job_id=array_id, merge_job_id=merge_id, shards=len(volumes),
+                          threads_per_shard=threads, total_slots=threads*len(volumes)), indent=2), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['submit', 'worker', 'merge'])
+    parser.add_argument('run', nargs='?', type=Path)
+    parser.add_argument('--config', type=Path, help='Required for submit; complete paths, scheduler and search settings')
+    args = parser.parse_args()
+    if args.mode == 'submit':
+
+        if args.config is None:parser.error('--config is required for submit')
+        submit(args.config)
+    elif args.mode == 'worker':
+        if args.run is None:parser.error('run is required for worker')
+        worker(args.run, int(os.environ['SGE_TASK_ID']))
+    else:
+        if args.run is None:parser.error('run is required for merge')
+        try:
+            merge(args.run)
+        except Exception as error:
+            save(args.run / 'summary.json', dict(status='failed', error=str(error), finished=now()))
+            raise

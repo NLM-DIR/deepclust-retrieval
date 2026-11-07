@@ -1,0 +1,68 @@
+"""Concurrent retrieval preserves links and builds shared assembly indexes once."""
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import threading
+import time
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
+import nucleotide_common as common
+
+
+class MgnifyParallelTests(unittest.TestCase):
+    def test_two_workers_share_one_decompression_and_validated_fasta_index(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);compressed=root/'assembly.gz'
+            with gzip.open(compressed,'wt') as handle:
+                handle.write('>first\nACGT\n>second\nAAAA\n')
+            client=SimpleNamespace(download=lambda url:compressed)
+            opener=gzip.open
+            def retrieve(identifier):
+                fasta,index=common.make_catalogue_index(client,'fixture',True)
+                try:return common.catalogue_record(fasta,index,identifier)
+                finally:index.close()
+            with patch('nucleotide_common.gzip.open',wraps=opener) as opened:
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    results=list(pool.map(retrieve,['first','second']))
+            self.assertEqual(results,[('first','ACGT'),('second','AAAA')])
+            self.assertEqual(opened.call_count,1)
+
+    def test_parallel_results_commit_links_on_main_thread_and_keep_failures(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);folder=root/'mgnify';folder.mkdir()
+            (folder/'proteins.tsv').write_text('protein_id\tsequence\tpriority\n'
+                +'\n'.join(f'Mgnify_MGYP{i:012d}\tMPEP\t{i}' for i in range(4))+'\n')
+            args=SimpleNamespace(root=root,mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',
+                                 retry_unresolved=False,limit=0,mgnify_workers=2)
+            counters=dict(active=0,peak=0);lock=threading.Lock()
+            def resolve(client,protein,expected,cache):
+                with lock:
+                    counters['active']+=1;counters['peak']=max(counters['peak'],counters['active'])
+                try:
+                    time.sleep(.03)
+                    number=int(protein[-1])
+                    if number==2:raise common.Unresolved('fixture_missing','exact source unavailable')
+                    identifier='shared' if number<2 else 'other'
+                    return [dict(nucleotide_id=identifier,header=identifier,sequence='ACGT',
+                                 source_url='fixture',evidence='official fixture mapping')]
+                finally:
+                    with lock:counters['active']-=1
+            runner=common.Runner(args,'mgnify')
+            with patch('nucleotide_common.resolve_mgnify',side_effect=resolve):runner.run()
+            self.assertEqual(counters['peak'],2)
+            self.assertEqual(dict(runner.db.execute('select status,count(*) from tasks group by status')),
+                             {'downloaded':3,'fixture_missing':1})
+            self.assertEqual(runner.db.execute('select count(*) from contigs').fetchone()[0],2)
+            lines=(folder/'protein_to_contig.tsv').read_text().splitlines()
+            self.assertEqual(len(lines),4)
+            self.assertIn('fixture_missing',(folder/'unresolved.tsv').read_text())
+            runner.db.close()
+
+
+if __name__=='__main__':unittest.main()

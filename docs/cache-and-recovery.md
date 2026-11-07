@@ -1,0 +1,88 @@
+# Persistent caches, authentication and recovery
+
+## IMG project cache
+
+The cache root is an explicit input. Its layout is:
+
+```text
+cache.sqlite                      project aliases, files, genes, sequences, indexes
+restoration_queue.sqlite          durable file/request states
+objects/<sha256>                  immutable verified source files
+projects/<project>/files/         links to source objects
+partial/                          resumable source/ZIP transfers
+locks/                            per-object/index locks
+catalogue/                        official inventory and audit receipts
+metadata/                         general searchable IMG/GOLD snapshots
+credentials/                      private local credentials; never in Git
+```
+
+Keep complete source bundles/assemblies and indexes for future searches.
+Restoration and transfer are distinct steps. `RESTORED`/`READY` indicates provider
+availability; cache publication requires source size and MD5 verification plus
+a local SHA-256. Successful HTTP 200 HTML is not a sequence download.
+
+`manage_img_restoration.py` durably registers/polls exact files. It reconciles
+existing requests before submitting, reloads the token, alternates eligible
+retries with new files, and backs off after repeated transient failures.
+Direct download failures can fall back to JGI's official grouped ZIP endpoint.
+Only the exact expected member is copied; source hashes are verified afterward.
+Dynamic incomplete ZIP downloads restart; verified source objects are reused.
+
+`acquire_ranked_img_projects.py` accepts a ranked project TSV, explicit rank
+range and batch size. Completed full-project indexes are reused. It validates
+the fresh exact project inventory, restores missing files when needed, downloads
+and verifies objects, and builds the corresponding full-project indexes. It
+waits for an existing cache writer before registration/indexing, avoiding the
+SQLite publication lock failure observed in an earlier parallel file trial.
+Verified staged objects are already in the checksum-addressed object directory;
+they may await SQL registration and indexing. Report that state distinctly.
+
+The original IMG queue was selected from 156 direct IMG BLAST subjects covering
+113 project labels. It resolved 98 projects; 15 labels remained unresolved.
+Cluster expansion introduced 6,447 project labels. A completed original queue
+does not mean all expanded-hit projects have been acquired. Ranked batches
+extend coverage explicitly and retain their selection/size/status receipts.
+
+## Authentication
+
+Data Portal bearer tokens and IMG browser sessions are separate. Metadata
+inventories can be public, while downloads require a valid JGI token. Normal
+IMG catalogue exports use an explicit browser cookie jar. Do not commit either.
+
+`jgi_token_refresh.py` uses the standard JGI OAuth refresh-token grant with a
+private state file and token-file destination. It imports a new login response
+only when explicitly requested, rotates private files atomically, renews before
+the earlier access/refresh expiry, and preserves manual token replacements.
+Access tokens alone cannot renew sessions. Device authorization and token
+exchange were rejected for the portal's public client. Provider session ceilings
+can still require another login; indefinite unattended login is not established.
+
+Use mode 0600 for credential files. Never put token contents, login responses,
+browser cookies or database passwords into commands, reports or Git commits.
+
+## MGnify and LOGAN
+
+MGnify's persistent cache separates release metadata, occurrence indexes,
+assemblies and exact-contig indexes. Metadata transfers use committed range
+receipts, source identity and hashes. Reuse a complete metadata scan for new
+requests where the source release matches. Pipeline 4.1 downloads a processed
+assembly once; pipeline 5 can retrieve individual contigs. Multiple workers
+share assembly download/decompression locks and one task-state writer.
+
+The MGnify example worker once stopped with a SQLite lock error. Its configured
+state connection now waits up to 120 seconds. Resuming pending tasks without
+`--retry-unresolved` preserves already classified missing records and successes.
+Check PIDs and logs; unchanged counters alone do not establish worker liveness.
+
+For LOGAN, retain the validated BLAST database and provenance, reuse it, and
+extract full contigs with `blastdbcmd`. Do not retain owned temporary compressed
+inputs or full decompressed FASTA after successful construction/validation.
+
+## Integrity and resume
+
+Keep source release IDs, inventory receipts, counts, file hashes, exact commands,
+and elapsed times. A completed source index must reference the expected complete
+source object, rather than an older selected-contig subset. Partial retrieval
+retains successful links and explicit failure reasons. Never classify a timeout,
+authentication error, missing deployment route or parse failure as biological
+absence. See each source memo for tested recovery commands and known failures.

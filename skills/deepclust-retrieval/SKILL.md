@@ -1,0 +1,90 @@
+---
+name: deepclust-retrieval
+description: Find DeepClust clusters, retrieve full protein clusters and source nucleotide contigs, reuse the persistent IMG/JGI project cache, and prepare representative sequence-search databases.
+---
+
+# DeepClust retrieval
+
+Use the installed [drostlab/deepclust_dataretrieval](https://github.com/drostlab/deepclust_dataretrieval) tools.
+
+Use `/home/tolstoy/LOGAN.dir` as the workspace and VAST for scratch, outputs and large files. The software checkout is `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval`, pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e`. Its isolated `.venv` includes PyArrow and **DuckDB 1.5.6**. Do not upgrade this environment to DuckDB 2.0: upstream calls `con.sql(...).fetchone()`, which 2.0 removed. The main LOGAN environment may use a different DuckDB version.
+
+## Locate clusters using annotations
+
+Installed launcher: `/home/tolstoy/.local/bin/deepclust-find`. It puts the isolated DuckDB CLI on PATH for the upstream annotation-search script.
+
+The annotation source is:
+
+```text
+/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/inputs/clust.dedup2.gretq5.eq_NR_id_for_centroid.with_NR_headers_and_UP_info.NR_or_UP_NOT_NA.Aug2025.txt.gz
+```
+
+Its complete-file analysis is under `/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/analysis/`. It has eight tab-separated columns: `cluster_rep`, `cluster_type`, `rep_altern`, `nr_id`, `nr_header`, `uniprot_id`, `uniprot_header`, `uniprot_keyword`; `NA` marks missing values.
+
+The original **`cluster_rep`** identifies the cluster to retrieve. `rep_altern` is an NR-linked alternate representative, not the cluster lookup key. This annotation table contains no sequences, full member lists or pair identities. Size categories are 5–9 and >=10; exact sizes require the cluster index.
+
+For a basic annotation search:
+
+```bash
+/home/tolstoy/.local/bin/deepclust-find \
+  -p '50S ribosomal protein L36' \
+  -k nr_header \
+  -o /netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/L36_search \
+  -i /netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/inputs/clust.dedup2.gretq5.eq_NR_id_for_centroid.with_NR_headers_and_UP_info.NR_or_UP_NOT_NA.Aug2025.txt.gz
+```
+
+Choose a fresh output prefix: upstream overwrites `<prefix>.tsv` and `<prefix>.id.txt`. Allowed search keys are `cluster_rep`, `nr_id`, `nr_header`, `uniprot_id`, `uniprot_header`, and `uniprot_keyword`. Matching uses case-insensitive SQL `ILIKE`, so `%` and `_` are wildcards and accession searches are not inherently exact. The script interpolates SQL and does not reliably propagate SQL errors. For exact IDs or patterns containing apostrophes, use a parameterized Python DuckDB query instead; whitelist the column name and bind the search string. Check the actual TSV and ID output before treating a search as successful. Do not interpret a zero shell exit status alone as proof of a valid search.
+
+## Retrieve full protein clusters
+
+Installed launcher: `/home/tolstoy/.local/bin/deepclust-extract` (upstream `cluster_index.py`). Confirm the large database files exist before promising real sequence extraction:
+
+- `joined_with_index_RowGroupFinal.parquet`: sequence IDs `f0`, amino-acid sequences `f1`, cluster IDs `f2`, global row numbers `f3`.
+- `clust_index_RowGroup.parquet`: `RowStart`, `NMEMBER`, `CLUSTER`, `RowGroup`.
+- Optional `SeqIdMapClustId.parquet`: maps member `SEQID` to `CLUSTERID`.
+
+These large sequence/index databases are **not included in the software installation**. Check current VAST contents before acquiring them. The annotation file alone cannot supply sequences. Use the publisher's [data index](https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/index.html) for current archives and sizes; do not initiate a multi-terabyte database download just to test installation.
+
+Pass paths using the actual upstream spellings `-path_to_DCD`, `-path_to_index`, and `-path_to_output` (single leading hyphen). Use `--centroid_file` for one original cluster ID per line, or `--centroids` for a comma-separated list. Start with `--threads 1` and `--per-clust-output 1` to preserve native FASTA IDs. Linux multi-process extraction is supported; validate every worker's output because upstream does not propagate child failures reliably.
+
+Create a fresh, empty output directory and pass it with a **trailing `/`**: upstream concatenates directory and filename strings. Per-cluster output writes `<cluster_rep>.fa`; combined output appends and prefixes IDs with an internal numeric value. Do not reuse a nonempty output directory. For large requests, set `--max_num_of_cluster_at_once` according to measured memory and requested sizes.
+
+Upstream creates a DuckDB database named `persistent` beside the index Parquet file and reuses it without checking source identity. Keep index provenance with it; use a separate index directory for a different release, and do not blindly reuse an unrelated `persistent` database.
+
+Verify that all requested IDs were found; each FASTA record count must match `NMEMBER`. Check sequence IDs and ungapped sequences, including clusters spanning multiple row groups. Record the software commit, dependency versions and source/index fingerprints. Original NR20 reports and NR10/NR15 reduced-hash clusters are separate datasets; do not relabel them as DeepClust results.
+
+## Source nucleotide contigs and IMG/JGI project cache
+
+For database-specific nucleotide retrieval, consult [the source skill/memo index](references/databases.md).
+Each of the 14 sources has a separate `deepclust-<source>` skill and memo recording
+verified procedures, persistent caches, failures and remaining implementation gaps.
+Use the [batch retrieval contract](references/batch-protocol.md) for future BLAST runs.
+Update the relevant source memo after new work; preserve dated evidence and both installed/repository copies.
+
+
+For DeepClust hit-to-contig mapping, JGI metadata, file availability, restoration,
+or cache reuse, read [references/jgi-img.md](references/jgi-img.md). It documents
+the verified APIs, native project-ID parsing, authentication, size estimation,
+and persistent cache at `/netmnt/vast01/gp/home/tolstoy/IMG_cache/`.
+Reuse cached project GFF/FNA files and gene/contig indexes across searches.
+Preserve full BLAST rows in result mappings and retrieve complete nucleotide
+contigs when requested. Protein-level SRC/MERC assemblies do not inherently
+provide original nucleotide contigs; source-specific resolvers must report
+missing mappings rather than inventing nucleotide sequences.
+
+## Representative search database operations
+
+For all centroids, distinguish `deepclust_reps_blast.tar.zst.000` through `.005` from `deepclust_all_blast.tar.zst.*`, which contains the much larger all-member database. The representative FASTA is split into `centroids.dedup.faa.zst.00` through `.04`. These are split streams: concatenate in numeric order before zstd decompression; an individual part is not an independently compressed database.
+
+Current local jobs:
+
+- BLAST: `/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031`. `reconstruction.json` must say `complete`; `database_prefix.txt` then gives the usable database prefix.
+- FASTA: `/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031`. `fasta_verification.json` records whole-stream MD5 and protein counts once complete. The five compressed source parts remain under `downloads/`; there is no permanent full uncompressed FASTA.
+
+Use the download/reconstruction/verification scripts listed in `scripts/deepclust/README.md` for resumable acquisition. Check live states rather than assuming a prior job finished. When both formats are requested, stream-extract the BLAST archive with `--discard-archive-parts` to reclaim verified compressed intermediates as they are consumed. Preserve the FASTA compressed parts and all source/checksum manifests.
+
+The installed `/home/tolstoy/.local/bin/diamond-blast` is the official DIAMOND 2.2.8 binary with BLAST support. The older DIAMOND on the original PATH reports that it lacks BLAST support. DIAMOND 2.2.8 can query BLAST databases directly; no `.dmnd` conversion or legacy `prepdb` call is needed. Its metadata and direct BLAST self-search were validated on a small fixture. Record versions when running new searches.
+
+For many HMM profiles, HMMER requires sequence input rather than BLAST index files. A useful starting point is PyHMMER `hmmsearch`: read bounded batches of representatives once, share each digital sequence block across model-search threads, and preserve the original centroid IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
+
+Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.

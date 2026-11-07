@@ -1,0 +1,169 @@
+{
+  "LOGAN.download_blast_representatives.py": {
+    "jobs": 4
+  },
+  "LOGAN.download_centroids.py": {
+    "jobs": 4
+  },
+  "LOGAN.hash_centroids.py": {
+    "alphabet": [
+      10,
+      15,
+      20
+    ],
+    "threads": 24,
+    "sort_memory": "24G"
+  },
+  "LOGAN.reconstruct_blast_representatives.py": {
+    "prefix": "deepclust_reps",
+    "reserve_gib": 16
+  },
+  "LOGAN.search_representatives.py": {
+    "threads": 24,
+    "evalue": 0.01,
+    "max_target_seqs": 0,
+    "max_hsps": 0,
+    "sensitivity": "very-sensitive"
+  },
+  "audit_img_restoration.py": {
+    "batch_size": 15
+  },
+  "check_logan_accessions.py": {
+    "protein_column": "sseqid",
+    "workers": 8
+  },
+  "img_cached_contigs.py": {
+    "protein_column": "sseqid"
+  },
+  "jgi_download_metadata.py": {
+    "limit": 0
+  },
+  "manage_img_restoration.py": {
+    "poll_seconds": 60,
+    "max_wait_hours": 24,
+    "acquisition_mode": "scaffold_only",
+    "retry_seconds": 120,
+    "failure_backoff_after": 5,
+    "failure_backoff_seconds": 300
+  },
+  "merc_logan_tblastn.py": {
+    "threads": 8,
+    "evalue": 1e-05,
+    "seg": "yes",
+    "max_target_seqs": 10000
+  },
+  "metaclust_jgi.py": {
+    "max_wait_hours": 24,
+    "acquisition_mode": "scaffold_only"
+  },
+  "metaclust_omrgc_contigs.py": {
+    "max_wait_hours": 24
+  },
+  "mgnify_bulk_mapping.py": {
+    "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/mgy_proteins_metadata.parquet",
+    "workers": 4,
+    "chunk_mib": 256
+  },
+  "mgv_cache.py": {
+    "protein_column": "sseqid"
+  },
+  "nucleotide_common.py": {
+    "limit": 0,
+    "ncbi_batch_size": 100,
+    "mgnify_workers": 1,
+    "mgnify_queue_factor": 2,
+    "mgnify_progress_seconds": 30,
+    "state_sqlite_timeout_seconds": 120
+  },
+  "LOGAN.inspect_deepclust.py": {
+    "threads": 4,
+    "memory_limit": "8GB"
+  },
+  "LOGAN.expand_diamond_hit_clusters.py": {
+    "threads": 4,
+    "memory_limit": "8GB"
+  },
+  "nr_mapping_audit.py": {
+    "batch_size": 20,
+    "summary_batch_size": 100
+  },
+  "nr_internal_id.py": {
+    "batch_size": 50,
+    "query_timeout": 45,
+    "fetch_timeout": 60,
+    "workers": 4
+  },
+  "img_scaffold_retrieval.py": {
+    "protein_column": "sseqid",
+    "timeout": 30,
+    "max_hops": 3,
+    "batch_size": 1000,
+    "progress_seconds": 60,
+    "request_interval": 0.5
+  },
+  "img_project_cache.py": {
+    "acquisition_mode": "scaffold_only"
+  },
+  "img_scaffold_batch.py": {
+    "protein_column": "member_id",
+    "batch_size": 250,
+    "max_proteins": 0,
+    "max_hops": 3,
+    "timeout": 120,
+    "request_interval": 0.5,
+    "progress_seconds": 60,
+    "max_projects_per_batch": 20,
+    "network_retries": 3,
+    "retry_seconds": 30
+  },
+  "jgi_zip_transport.py": {
+    "timeout": [
+      15,
+      180
+    ],
+    "chunk_bytes": 2097152
+  },
+  "jgi_token_refresh.py": {
+    "margin_seconds": 300,
+    "poll_seconds": 60,
+    "retry_seconds": 60,
+    "timeout": [
+      15,
+      60
+    ]
+  },
+  "catalogue_deepclust_img.py": {
+    "workers": 4,
+    "rowgroups_per_chunk": 16,
+    "checkpoint_seconds": 30,
+    "heartbeat_seconds": 30
+  },
+  "download_img_genome_list.py": {
+    "timeout_seconds": 180,
+    "request_interval": 2,
+    "mode": "search"
+  },
+  "compare_img_project_lists.py": {
+    "poll_seconds": 30,
+    "max_wait_hours": 24
+  },
+  "count_deepclust_sources.py": {
+    "workers": 4,
+    "rowgroups_per_chunk": 16,
+    "checkpoint_seconds": 30,
+    "heartbeat_seconds": 30
+  },
+  "acquire_ranked_img_projects.py": {
+    "cache_read_timeout": 120,
+    "inventory_timeout": [
+      15,
+      60
+    ],
+    "download_timeout": [
+      15,
+      120
+    ],
+    "chunk_bytes": 2097152,
+    "writer_probe_timeout": 1
+  }
+}

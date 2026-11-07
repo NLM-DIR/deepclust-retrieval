@@ -1,0 +1,80 @@
+# MGV: procedure and investigation memo
+
+Recorded: 2026-11-06. Dated observations require a live refresh before a status report.
+
+## Capability
+
+Shared release cache and exact protein-membership lookup ready; full viral record is not necessarily the original host scaffold.
+
+## Local implementation and cache
+
+Cache: `/netmnt/vast01/cbb01/tolstoy/MGV_cache`.
+
+Scripts:
+- `/home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py`
+- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_mgv_contigs.py`
+
+Legacy run source key: `mgv`. The IMG/VR metadata helper is independent of the
+legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
+
+## Reusable procedure
+
+1. Reuse `ready.json`; do not redownload an already verified release.
+2. During first preparation, fetch README, contig/sample/host/PC metadata plus full nucleotide catalogue. An existing verified FASTA/index can be adopted with `--adopt-fasta` and `--adopt-index`.
+3. Index exact protein membership from `mgv_pc_info.tsv` gene_ids. A plausible genome prefix alone is not proof that a protein belongs to this release.
+4. Export full viral records from the FASTA byte index. Join sample/contig metadata and label prophages explicitly.
+
+```bash
+python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py prepare
+python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py extract --accessions proteins.txt --output new_mgv_output
+python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py extract --blast hits.tsv --protein-column sseqid --output new_mgv_output
+```
+
+Add `--headerless` for standard outfmt6 and `--require-original-scaffold` to reject prophage records lacking original host flanks. Use a fresh output directory.
+
+## Verified investigation, failures and limits
+
+Release MGV_v1.0_2021_07_08. Prepared 2026-11-06 09:53 EST: 11837198 proteins and 189680 viral records; mgv_contigs.fna 8809657814 B, SHA256 1243a0359e9a2ab92c2960b49e0b2fbd0f23cab21fe83c0602b1328edcd149ef. Existing FASTA and byte index were hardlinked from the example run cache, avoiding duplicate download.
+
+Metadata sizes: contig22236480 B, sample23664005 B, host17288606 B, PC281336520 B. `catalogue.sqlite` contains exact protein membership and metadata, `cache.sqlite` records source objects, `objects/<sha256>` retains content, and `ready.json` pins the release and indexes. The first PC parse hit Python's default CSV field-size limit; comma-separated gene lists require `csv.field_size_limit(2**30)`, now implemented. Temporary DB publication validates final protein/record counts.
+
+MGV's README says prophage host flanks were removed. Full catalogue viral records are valid outputs but cannot be presented as the full original host scaffold. The strict option reports original_host_scaffold_not_in_catalogue instead. Outputs preserve BLAST columns in protein_to_contig.tsv and report requested/found counts in summary.json and on screen. Original example retrieval: 2356 proteins, 1620 catalogue records; these are example-run counts, not all-release counts.
+
+## Evidence and future updates
+
+Inspect script implementations, cache receipts and live status files to confirm behavior.
+Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
+
+Provider URLs:
+
+- https://portal.nersc.gov/MGV/MGV_v1.0_2021_07_08/
+
+On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
+
+
+## Explicit parameters and external settings (2026-11-06)
+
+Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
+executable paths are now explicit CLI arguments. Earlier bare commands in dated
+investigation notes describe the older interface; supply the required arguments
+shown by --help. Do not reintroduce a personal run or accession as a script default.
+
+All44 original Python modules/entrypoints in scripts/deepclust were audited.
+Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
+release IDs, checksums and expected sizes/counts live in `source_releases.json`.
+Both are beside the scripts. CLI options override runtime defaults; --defaults-file
+and --sources-file accept external overrides. Job-specific inputs remain required
+and are not silently selected from these bundled generic files. Launchers propagate
+configuration-file overrides to child workers.
+
+Current explicit job parameters and30 complete example invocations are in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+This is data for review/reuse, not an automatic launcher. Executed launch histories
+were preserved rather than rewritten. Code audit record is
+`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+
+Example: `img_cached_contigs.py` needs --cache as well as input/output;
+`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
+--inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+need an explicit --token-file for restoration/download. Check --help for each tool.

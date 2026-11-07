@@ -1,0 +1,18 @@
+---
+name: deepclust-novh3ahu
+description: "Retrieve source nucleotide records from NOVH3AHU protein accessions in DeepClust workflows; use for NOVH3AHU mapping, cache, download, or source-availability questions."
+---
+
+# NOVH3AHU retrieval
+
+Read [the NOVH3AHU procedure and investigation memo](references/memo.md) before acting.
+Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
+
+Current implementation boundary: original UHGG embedded GFF mapping and translation validation resolved one current hit to its full contig. The other GMGB genome is downloadable, but its exact parent-contig map is missing. The NovelFams context API omits contig IDs; no automatic all-release resolver exists.
+
+Reuse the documented cache and original release. Check live receipts before reporting status.
+Preserve all BLAST rows and official identifier mappings. Do not replace original source
+contigs with CDS or sequence-remapped newer assemblies. Record new verified steps and
+failed approaches in this source's memo and synchronize the installed and repository copies.
+
+Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.

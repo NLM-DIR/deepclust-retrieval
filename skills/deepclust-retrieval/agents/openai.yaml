@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepClust Retrieval"
+  short_description: "Find annotated clusters and extract full protein FASTAs"
+  default_prompt: "Use $deepclust-retrieval to find matching DeepClust clusters and retrieve their complete protein sequences."
