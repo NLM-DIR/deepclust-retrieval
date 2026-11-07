@@ -195,3 +195,19 @@ ZIP. Immutable object publication requires MD5/size and SHA256 validation. It
 avoids the old import's extra source copy; the optimized source+ZIP working
 bound is approximately133.86GB, plus derived indexes. No current-example prefix
 count should be substituted for the full DeepClust native-ID membership count.
+
+
+Real-data join validation: DeepClust rowgroup0 contains169125rows,102434IMG
+rows. Joined to the first53500000indexed IMG/VR protein headers, it yielded
+4distinct exact native-ID matches and2legacy candidates. Examples:
+Environmental_JGI_Aquatic_Ga0114918_100149168 ->
+IMGVR_UViG_3300009149_007881, taxon3300009149;
+Engineered_Metagenomes_JGI_Ga0066906_100034461 ->
+IMGVR_UViG_3300004634_000285, taxon3300004634.
+These diagnostic counts are NOT the final full-set overlap or an estimate.
+Receipt: catalogue/deepclust_membership_20261107/diagnostic/counts.json.
+The complete sequence-information table has15677623viral records,110370distinct
+taxa and220802480annotatedCDS. These are catalogue totals, NOT DeepClust counts.
+Receipt: catalogue/sequence_metadata_totals_20261107.json.
+All116repository tests passed, including fournew IMG/VR tests; GitHubCI for
+bf5c80c passed. Repository commitbf5c80c contains the full-cache and count tools.
