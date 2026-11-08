@@ -513,6 +513,249 @@
           "contig_ids": "ERZ1032473.1522-NODE-1522-length-4935-cov-8.337500"
         }
       ]
+    },
+    "NR_stop_symbol_export_validation": {
+      "cause": "BLAST percent-s output represents stop symbols as byte 0xff; percent-f outputs the correct asterisk",
+      "decoder": "Decode 0xff to * before uppercase and remove-one-terminal-stop A20 normalization; retain internal stops",
+      "verified_against": "FASTA from the identical pinned NR OID using a FIRST_OID/LAST_OID alias",
+      "known_affected_records": 5,
+      "known_encoded_stop_bytes": 19,
+      "verified_records": [
+        {
+          "volume": "nr.040",
+          "oid": 909018,
+          "length": 31,
+          "invalid_offset": 30,
+          "invalid_byte": 255,
+          "context": "b'LSSHLENKMLNL\\xff'",
+          "accessions": [
+            "BEI32010.1"
+          ],
+          "invalid_stop_bytes": 1,
+          "fasta_length": 31,
+          "raw_sequence_sha256": "2ab324c057ed002d910dfb153cf99810896f944067f7be0806dc2ad3c928c43d",
+          "fasta_sequence_sha256": "28ec5beb72adc251d79247bf8b601647613eda064320623ce3e494fba739bdb0",
+          "validated_decode": "0xff -> *; exact match with FASTA from same pinned NR OID"
+        },
+        {
+          "volume": "nr.098",
+          "oid": 9089611,
+          "length": 15,
+          "invalid_offset": 2,
+          "invalid_byte": 255,
+          "context": "b'WS\\xffAA\\xffDLRTRPCIX'",
+          "accessions": [
+            "MBN4356913.1"
+          ],
+          "invalid_stop_bytes": 2,
+          "fasta_length": 15,
+          "raw_sequence_sha256": "851e0b170beb0291b5c0d67bc4762461737c780f477eb677e7e0c8bf44b1d35b",
+          "fasta_sequence_sha256": "ac2d2c2036e4c8c54761cbb05a027d4ddf1ef8724e3767f30b89d96dfee70a0e",
+          "validated_decode": "0xff -> *; exact match with FASTA from same pinned NR OID"
+        },
+        {
+          "volume": "nr.100",
+          "oid": 4236257,
+          "length": 101,
+          "invalid_offset": 25,
+          "invalid_byte": 255,
+          "context": "b'TSQTKCRQHPPA\\xffGEYCCNQ\\xffSCA\\xff'",
+          "accessions": [
+            "YHA43306.1"
+          ],
+          "invalid_stop_bytes": 8,
+          "fasta_length": 101,
+          "raw_sequence_sha256": "19ccdcfb246345e49ac5eecd04cb736a6d669c91aea35f0491c82831f1554c85",
+          "fasta_sequence_sha256": "36aa921869c4ddaa726f3d0cd7dcb7b84c7ad9cc4b1016ca0897507349933ef1",
+          "validated_decode": "0xff -> *; exact match with FASTA from same pinned NR OID"
+        },
+        {
+          "volume": "nr.142",
+          "oid": 8436911,
+          "length": 218,
+          "invalid_offset": 173,
+          "invalid_byte": 255,
+          "context": "b'FVNDQINNTARE\\xffDCIKITQQVGVE'",
+          "accessions": [
+            "YHA43304.1"
+          ],
+          "invalid_stop_bytes": 1,
+          "fasta_length": 218,
+          "raw_sequence_sha256": "6de8bb9a9ffa0aed86f001e2548a18ef19ae5fa60c5e4899c9e58afcd86db639",
+          "fasta_sequence_sha256": "6a51086c96045c875e3ee5441a071d3757f028f33d570c294010bc3bb3a8c12a",
+          "validated_decode": "0xff -> *; exact match with FASTA from same pinned NR OID"
+        },
+        {
+          "volume": "nr.165",
+          "oid": 6320965,
+          "length": 218,
+          "invalid_offset": 173,
+          "invalid_byte": 255,
+          "context": "b'LLMTNLIKQLRN\\xffTASKLHSKLV\\xffS'",
+          "accessions": [
+            "YHA43302.1"
+          ],
+          "invalid_stop_bytes": 7,
+          "fasta_length": 218,
+          "raw_sequence_sha256": "ff0fe68f323661b963848ab2c1afc000b79070bb1b5c5eb84d9d1e4027e42229",
+          "fasta_sequence_sha256": "8c47db2db828e291b120a0148851f9537ff2ff9493b1f2d3adaa5d6fdcdf7f7f",
+          "validated_decode": "0xff -> *; exact match with FASTA from same pinned NR OID"
+        }
+      ],
+      "scope": "First failure identified in each failed volume; complete decoded-stop audit is added by the resumed full scan"
+    },
+    "nr_classification": {
+      "status": "complete",
+      "input_hashes": 787186241,
+      "input_hashes_found_in_NR": 713348078,
+      "input_hashes_absent_from_NR": 73838163,
+      "matched_input_category_counts": {
+        "Unclassified": 545810,
+        "Animals": 44626650,
+        "Plants": 22527219,
+        "Fungi": 19840298,
+        "Protists": 4625825,
+        "Bacteria": 597545635,
+        "Archaea": 18938372,
+        "Viruses": 4794926
+      },
+      "matched_input_hashes_in_multiple_categories": 96493,
+      "NR_outside_input_hash_category_counts": {
+        "Unclassified": 292552,
+        "Protists": 4623514,
+        "Animals": 37228969,
+        "Viruses": 8605126,
+        "Archaea": 9990934,
+        "Plants": 15805964,
+        "Fungi": 23623012,
+        "Bacteria": 394466891
+      },
+      "NR_outside_input_representative_rows": 494636962,
+      "representatives": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/nr_category_comparison_20261108/NR_outside_input.representatives.tsv.gz",
+        "bytes": 25035163665,
+        "mtime_ns": 1794179400240581291
+      },
+      "NR_sequences": 1207322105,
+      "NR_release": "2026-11-04T04:25:00",
+      "taxonomy_source": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz",
+        "md5": "243f370a33832c7717c7ffd57420e697",
+        "sha256": "3a71c070e0cf65e9a3b74d34e4dde6b1ae69f2a5923cd1e2a04843f56e0745f2",
+        "bytes": 80299335,
+        "headers": {
+          "ETag": null,
+          "Last-Modified": "Sun, 08 Nov 2026 16:30:31 GMT",
+          "Content-Length": "80299335"
+        },
+        "completed": 1794158129.069987
+      },
+      "categories": [
+        "Unclassified",
+        "Animals",
+        "Plants",
+        "Fungi",
+        "Protists",
+        "Bacteria",
+        "Archaea",
+        "Viruses"
+      ],
+      "blast_stop_bytes_decoded": 19,
+      "NR_records_with_decoded_stops": 5,
+      "decoded_stop_accessions": [
+        {
+          "volume": "nr.040",
+          "protein_accession": "BEI32010.1",
+          "oid": 909018,
+          "encoded_stop_bytes": 1,
+          "normalized_length": 30
+        },
+        {
+          "volume": "nr.098",
+          "protein_accession": "MBN4356913.1",
+          "oid": 9089611,
+          "encoded_stop_bytes": 2,
+          "normalized_length": 15
+        },
+        {
+          "volume": "nr.100",
+          "protein_accession": "YHA43306.1",
+          "oid": 4236257,
+          "encoded_stop_bytes": 8,
+          "normalized_length": 101
+        },
+        {
+          "volume": "nr.142",
+          "protein_accession": "YHA43304.1",
+          "oid": 8436911,
+          "encoded_stop_bytes": 1,
+          "normalized_length": 218
+        },
+        {
+          "volume": "nr.165",
+          "protein_accession": "YHA43302.1",
+          "oid": 6320965,
+          "encoded_stop_bytes": 7,
+          "normalized_length": 217
+        }
+      ],
+      "counting_unit": "Unique normalized A20 hash per classification; cross-class hashes count once in each applicable group",
+      "output_format": "tsv.gz",
+      "representative_rule": "Lexicographically smallest reported defline accession per hash/category; smallest taxid breaks ties",
+      "completed": 1794179405.3044038,
+      "classification_rules": {
+        "categories": [
+          "Unclassified",
+          "Animals",
+          "Plants",
+          "Fungi",
+          "Protists",
+          "Bacteria",
+          "Archaea",
+          "Viruses"
+        ],
+        "anchors": {
+          "33208": {
+            "category": 1,
+            "name": "Metazoa"
+          },
+          "33090": {
+            "category": 2,
+            "name": "Viridiplantae"
+          },
+          "4751": {
+            "category": 3,
+            "name": "Fungi"
+          },
+          "2759": {
+            "category": 4,
+            "name": "Eukaryota"
+          },
+          "2": {
+            "category": 5,
+            "name": "Bacteria"
+          },
+          "2157": {
+            "category": 6,
+            "name": "Archaea"
+          },
+          "10239": {
+            "category": 7,
+            "name": "Viruses"
+          },
+          "2763": {
+            "category": 2,
+            "name": "Rhodophyta"
+          },
+          "38254": {
+            "category": 2,
+            "name": "Glaucocystophyceae"
+          }
+        },
+        "plants": "All Archaeplastida: Viridiplantae + Rhodophyta + Glaucocystophyceae",
+        "protists": "Remaining classified Eukaryota outside Animals/Plants/Fungi; generic unresolved and broad ancestral taxa remain Unclassified",
+        "multiple_classifications": "Count a hash once per applicable category; retain one accession per outside-input hash/category pair"
+      }
     }
   },
   "report_validation": {
