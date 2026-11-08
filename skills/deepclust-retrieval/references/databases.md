@@ -45,10 +45,11 @@ These are retained identifier rows, not unique AA sequences or original inputs.
 No separateSMAGs prefix found; this is not proof its sequences are absent after
 deduplication or under other provenance. Published original input counts differ.
 
-add_source_counts_to_report.py waits for complete validated scan status, verifies
-row sums and builds report revision6 with all source counts/percentages, scope
-caveats and updatedTOPAZ/NOVH3AHU findings. PDF14pages112162B,counts verified
-in extracted text and page1 visually reviewed. Artifact reports/
-deepclust_project_report_20261107_v6.pdf; TSVdeepclust_all_source_counts_20261107.tsv.
-Snapshot date10:23EST. Older sections retain explicitly dated historical results.
-No email or cloud publication was performed.
+The single maintained project report is `reports/project_report.pdf`, with
+editable source `docs/project-report.md`. `data/project-evidence.json` combines
+the original source-count table, IMG project descriptors, IMG/VR statistics,
+MGnify recovery evidence and PDF validation. The source-count table remains
+available in its `tables.source_counts` section; the counts above retain their
+original scan scope/date. The obsolete report-append helper and versioned report
+copies were removed during consolidation. Use `tools/render_project_report.py`
+to rebuild the canonical PDF from its edited source; do not append older reports.

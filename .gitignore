@@ -15,7 +15,8 @@ credentials/
 .env.*
 config/local*
 config/job.json
-data/
+data/*
+!data/project-evidence.json
 cache/
 objects/
 downloads/

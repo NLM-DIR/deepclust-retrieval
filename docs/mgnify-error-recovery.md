@@ -58,4 +58,4 @@ found. The main four-worker download was not interrupted.
 
 Validation checks the recovered FASTA lengths/SHA256, occurrence-coordinate
 bounds, and the selected analysis pipeline version against the pinned occurrence
-metadata. Details: `reports/mgnify_error_recovery_20261107.{json,tsv}`.
+metadata. Details: `data/project-evidence.json (records.mgnify_error_recovery and tables.mgnify_recovered_links)`.

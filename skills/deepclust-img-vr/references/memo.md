@@ -153,8 +153,7 @@ crosswalk. Provirus records contain viral regions, not complete original host
 scaffolds; full host context still requires the original IMG/M assembly.
 
 Evidence: IMG_VR_cache/catalogue/inventory_size_audit_20261107.json and
-full_cache_size_audit_20261107.json; report copy under reports/
-imgvr_full_cache_volume_20261107.json. Primary live inventory URL is
+full_cache_size_audit_20261107.json; repository evidence in data/project-evidence.json (records.imgvr_cache_volume). Primary live inventory URL is
 https://files.jgi.doe.gov/search/?datasets=Custom_MPI-IMG_VR&api_version=2&x=50.
 
 
@@ -251,8 +250,8 @@ or similarity remapping was used. Native-ID -> UViG is an official header link.
 
 Final mapping: catalogue/deepclust_membership_20261107/matches.parquet.
 Raw counts: counts.json; readable TSV: counts.tsv; annotated/provenance summary:
-summary.json. Workspace/repository report copies use the base name
-reports/imgvr_deepclust_membership_20261107.{json,tsv}. Matching links preserve
+summary.json. Repository evidence is consolidated in data/project-evidence.json
+(records.imgvr_deepclust_membership and tables.imgvr_membership_counts). Matching links preserve
 accession,gene,uvig,taxon,kind,evidence. All46522214mapping rows are retained;
 46441689unique accessions across the three disjoint evidence classes.
 The full official FAA index has220799163membership records,220413380unique
@@ -333,6 +332,6 @@ Both final batches were rerun with --resume after replay receipts explicitly
 recorded parser mode from the original launch command (headerless and input_kind).
 All original BLAST field values and row multiplicities were independently checked;
 one-to-many output multiplicities were accounted for. Final summary/report copies:
-reports/imgvr_blast_retrieval_20261107.json.120tests passed locally after the final
+data/project-evidence.json (records.imgvr_blast_retrieval). 120 tests passed locally after the final
 implementation. Source docs:docs/imgvr-retrieval.md. Live source/index receipts
 and run summaries remain authoritative for current status.

@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Revision 7 | 2026-11-07 21:00 EST"
+date: "Updated 2026-11-07"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -29,7 +29,7 @@ Census completed 2026-11-07 10:23 EST. Every row of the installed full protein P
 
 These are counts of retained protein identifier rows by their source labels after DeepClust preprocessing. They are not the original publication input counts, unique amino-acid sequence counts, genome counts, or an overlap-aware census of every source that may contain a sequence. IMG provenance prefixes are grouped under IMG; all NOV-prefixed identifiers are grouped under NovelFams, and MGV-GENOME identifiers under MGV. Other source prefixes remain visible with their observed labels. No row is silently discarded. The per-source totals sum exactly to the full Parquet row count.
 
-The remaining sections retain the complete project description, with current results and source-specific limitations reconciled into one revision. Counts are explicitly scoped to the full database, a provider release, or the example search.
+Counts throughout this report distinguish the full installed database, a provider release and the example search.
 
 SMAGs was listed among the original published input sources, but no separately labeled SMAGs prefix was found in the installed accession column. This establishes absence of that retained label, not absence of SMAGs-derived sequences or Tara-derived proteins. Source labels may be lost when identical inputs are deduplicated.
 
@@ -205,7 +205,7 @@ All eight previously reported request errors were retried successfully, recoveri
 
 Keep four outcomes separate: a missing occurrence entry; a mapped protein whose processed assembly remains unresolved; a transport failure; and a record that fails identity/version/length validation. Current receipts place 27 proteins in the processed-assembly category; they do not establish biological sequence absence.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence is in `reports/mgnify_error_recovery_20261107.json` and the per-search task database.
+Cache: `/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence is in the consolidated evidence file (`mgnify_error_recovery` and `mgnify_recovered_links`) and the per-search task database.
 
 # IMG and IMG/VR: project discovery, bulk export failure and persistent caching
 
@@ -378,8 +378,6 @@ The IMG/GOLD search database has 460,567 GOLD analysis records and 637,738 seque
 - [MetaEuk original resources](https://wwwuser.gwdguser.de/~compbiol/metaeuk/); [MGV pinned release](https://portal.nersc.gov/MGV/MGV_v1.0_2021_07_08/).
 - [NovelFams study](https://doi.org/10.1038/s41586-023-06955-z); [versioned metadata archive](https://zenodo.org/records/10242439).
 
-Repository evidence includes the complete source-count TSV, IMG/VR membership/retrieval JSON, MGnify error recovery JSON/TSV, provider procedures and per-source memos. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
+The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
 
 The example's durable output root is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/`. NR receipts are under `nr/internal_public_fallback_20261106/`; refreshed IMG extraction is `jgi/shared_cache_extract_20261107/`; IMG/VR exact/candidate validations are under `imgvr/resolved_20261107/`. The MGnify task database distinguishes each completed and unresolved outcome. IMG server-export diagnostics remain under the project workspace's `reports/img_workspace_340_export_20261106/`.
-
-Revision 6 and its original 14-page PDF remain available as the preserved previous edition. This revision curates that full project description, removes repeated/outdated snapshots and adds verified later results; it is not a replacement with a short status note.

@@ -63,5 +63,17 @@
     "Case-specific PDF update helper moved to reports/tools; reusable renderer retained.",
     "Decoupled centroid hash alphabets from the unrelated LOGAN NR pipeline.",
     "Externalized shard query, DB, executable, scheduler and search settings; removed personal defaults."
-  ]
+  ],
+  "report_consolidation": {
+    "report": "reports/project_report.pdf",
+    "source": "docs/project-report.md",
+    "evidence": "data/project-evidence.json",
+    "renderer": "tools/render_project_report.py",
+    "removed": [
+      "versioned report copies",
+      "separate run-status report",
+      "reports/tools/add_source_counts_to_report.py"
+    ],
+    "reason": "One maintained full project report; supporting tables and evidence consolidated without dropping entries."
+  }
 }

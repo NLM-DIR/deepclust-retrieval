@@ -191,7 +191,7 @@ HTTP codes were discarded; the possible retry-path responses were429/500/502/
 503/504. Do not claim a particular historical status or confirmed rate limiting.
 All eight exact URLs returnedHTTP200 when probed, in0.67–3.49seconds. There was
 no evidence of permanent missing records. Failed protein IDs are in the audit
-snapshot and reports/mgnify_error_recovery_20261107.{json,tsv}.
+snapshot and data/project-evidence.json (records.mgnify_error_recovery and tables.mgnify_recovered_links).
 
 All8proteins recovered at14:26:31, yielding10full contigs (8records through5.0,
 2through4.1). MGYP003421521842 has3official occurrences; others have1each.
