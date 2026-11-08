@@ -1,0 +1,12 @@
+{
+  "query_receipt": "/path/to/deepclust.all.A20.sha256.sorted.json",
+  "reference_index": "/path/to/IPG20/exact_index_v1",
+  "reference_label": "IPG20",
+  "output_dir": "/path/to/reference_only_export",
+  "cxx": "/usr/bin/g++",
+  "decoder_command": ["/path/to/venv/bin/rapidgzip", "-d", "--verify", "-c", "-P", "16", "{input}"],
+  "pigz": "/usr/bin/pigz",
+  "gzip_level": 6,
+  "compression_threads": 8,
+  "heartbeat_seconds": 60
+}

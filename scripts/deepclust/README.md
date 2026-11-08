@@ -38,6 +38,22 @@ publishing completion. This avoids restarting a long active comparison. Complete
 raw hash chunks can be pruned after retaining their receipts and verified sorted
 output; do not relaunch the full hash driver against a pruned chunk directory.
 
+To retain only reference hashes absent from DeepClust, run
+`export_reference_only_hashes.py --config /path/to/job.json` using the
+[explicit export configuration](../../config/reference-only-export.example.json).
+It streams sorted DeepClust hashes against the existing sorted binary reference,
+exports only reference-minus-DeepClust, and counts both missing and shared hashes.
+There is no protein rehashing or additional sorting. Outputs are
+`reference_only.sha256.sorted.gz` and `counts.json`; the latter includes the
+reference label, common/reference-only counts, source identities and exported
+line count/checksum. Outputs stay partial until every pipeline stage succeeds,
+the complete query checksum matches its sorting receipt, and all set counts agree.
+The decoder is an explicit command array; parallel gzip decoding can use the
+optional pinned dependency in `requirements-hash-export.txt`. A plain decoder
+such as `gzip -dc {input}` also works. This export needs a fresh pass over the
+sorted query if an earlier counts-only run did not retain missing hashes.
+The original counts-only native-helper invocation remains compatible.
+
 Optional `compare_references` streams the final sets against existing binary
 reference indexes; it never hashes NR or IPG. Use an empty object to skip
 comparisons. A20/IPG20 and A10/NR10 are separate reference sets; result counts

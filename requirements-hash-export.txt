@@ -1,0 +1,2 @@
+# Optional parallel gzip decoder for large sorted-hash exports.
+rapidgzip==0.16.2
