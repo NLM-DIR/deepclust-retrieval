@@ -54,6 +54,42 @@ such as `gzip -dc {input}` also works. This export needs a fresh pass over the
 sorted query if an earlier counts-only run did not retain missing hashes.
 The original counts-only native-helper invocation remains compatible.
 
+`nr_category_compare.py --config /path/to/job.json` compares the exported
+IPG20-minus-DeepClust input hashes with a separately pinned NR BLAST snapshot.
+Use [the explicit NR configuration](../../config/nr-category-scan.example.json).
+It indexes the existing input hashes and streams each NR volume twice: once for
+OID/sequence, once for all OID/accession/taxid/leaf-taxid deflines. A sequence is
+hashed once even if it has many deflines. Scientific classification follows the
+pinned NCBI taxonomy, including merged taxids, rather than organism-name guesses.
+
+The requested groups are Animals (Metazoa), Plants (the union of Viridiplantae,
+Rhodophyta and Glaucocystophyceae, covering Archaeplastida), Fungi, Protists
+(remaining classified Eukaryota), Bacteria, Archaea and Viruses. Broad ambiguous
+ancestral taxa and unresolved generic eukaryotes remain Unclassified. The last
+group is an audit outcome, not a forced placement among the requested groups.
+Leaf-taxid evidence takes precedence over a broad primary taxid where available.
+
+Input matches produce counts only. Shared atomic bit masks count a matched input
+hash once per applicable class, even across several deflines, OIDs or volumes;
+counts across classes may overlap. NR hashes outside the input produce one
+representative per hash/class, chosen deterministically from the reported defline
+accessions. These outside-input NR records may already occur in DeepClust: the
+input itself contains only IPG20 hashes absent from DeepClust.
+
+Completed volume receipts permit restart. Source file fingerprints and taxonomy
+rules are pinned; changing classification requires fresh scan masks and volume
+outputs, while the input hash index and unchanged NR snapshot can be reused.
+Final output can be compressed TSV with `sha256`, `category`, `protein_accession`
+and `taxid` columns. The Parquet grouping intermediate is removed after verified
+TSV conversion. No complete extracted NR FASTA is retained.
+
+All repository statistics remain in `data/project-evidence.json`. The optional
+`publish_nr_statistics.py --config /path/to/job.json` waits for a validated final
+summary, merges it into that file and commits/pushes only that tracked file.
+It checks the configured branch and refuses publication if unrelated staged
+changes exist. Large representative tables and live progress remain outside Git;
+no separate per-run reports are added to the repository.
+
 Optional `compare_references` streams the final sets against existing binary
 reference indexes; it never hashes NR or IPG. Use an empty object to skip
 comparisons. A20/IPG20 and A10/NR10 are separate reference sets; result counts

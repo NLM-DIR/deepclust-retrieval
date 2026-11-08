@@ -1,6 +1,574 @@
 {
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
+  "records": {
+    "IPG20_DeepClust_A20_comparison": {
+      "reference": "IPG20",
+      "alphabet": "A20",
+      "normalization": "uppercase; remove one terminal *",
+      "input_protein_rows": 19388011922,
+      "deepclust_unique_hashes": 19094443692,
+      "IPG20_unique_hashes": 1328153131,
+      "common_unique_hashes": 540966890,
+      "IPG20_only_unique_hashes": 787186241,
+      "DeepClust_only_unique_hashes": 18553476802,
+      "exported_IPG20_only_hashes": 787186241,
+      "export_bytes": 27795330452,
+      "export_text_sha256": "12d67f26708df0311a44b5aede94241d9c72e0b934b3c890eac068baec28502c",
+      "completed": 1794156778.9171696,
+      "counting_unit": "distinct normalized whole-protein SHA-256 hashes; source-labelled accession rows are different"
+    },
+    "imgvr_deepclust_membership": {
+      "completed": "2026-11-07T12:36:17.886804-05:00",
+      "release": "IMG_VR_2022-12-19_7",
+      "index": {
+        "input": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/partial/64da2c5f5d49e8697d19c9c6975965740f935c7a2aae5aae6c1cb00b8ed9c164.partial.jgi.zip.partial",
+          "bytes": 31477831962,
+          "md5": "fff611fc3983ce2ce8e9f9a4d671ae0e",
+          "member": "IMGVR_all_proteins.faa.gz",
+          "release": "IMG_VR_2022-12-19_7"
+        },
+        "completed": "2026-11-07T12:19:24.115182-05:00",
+        "protein_headers": 220799163,
+        "header_classes": {
+          "legacy": 8406688,
+          "numeric": 10047122,
+          "Ga": 202345353
+        },
+        "parts": 884
+      },
+      "counts": [
+        {
+          "evidence": "ambiguous_taxon",
+          "membership_rows": 51596,
+          "unique_proteins": 25798,
+          "unique_native_ids": 25798,
+          "viral_sequences": 6912
+        },
+        {
+          "evidence": "exact_native_id",
+          "membership_rows": 44209929,
+          "unique_proteins": 44157477,
+          "unique_native_ids": 44157477,
+          "viral_sequences": 7667460
+        },
+        {
+          "evidence": "legacy_candidate",
+          "membership_rows": 2260689,
+          "unique_proteins": 2258414,
+          "unique_native_ids": 2258414,
+          "viral_sequences": 317049
+        }
+      ],
+      "catalogue": [
+        220799163,
+        220413380,
+        15676664
+      ],
+      "interpretation": "Ga/numeric native-ID membership; no amino-acid comparison. Taxon ambiguity is a separate provenance flag. Legacy names remain candidates. The counts array groups mapping evidence; membership_counts groups protein identifier evidence.",
+      "identifier_class_breakdown": [
+        {
+          "evidence": "ambiguous_taxon",
+          "identifier_class": "Ga",
+          "membership_rows": 51590,
+          "unique_proteins": 25795
+        },
+        {
+          "evidence": "ambiguous_taxon",
+          "identifier_class": "legacy",
+          "membership_rows": 6,
+          "unique_proteins": 3
+        },
+        {
+          "evidence": "exact_native_id",
+          "identifier_class": "Ga",
+          "membership_rows": 44203463,
+          "unique_proteins": 44151078
+        },
+        {
+          "evidence": "exact_native_id",
+          "identifier_class": "numeric",
+          "membership_rows": 6466,
+          "unique_proteins": 6399
+        },
+        {
+          "evidence": "legacy_candidate",
+          "identifier_class": "legacy",
+          "membership_rows": 2260689,
+          "unique_proteins": 2258414
+        }
+      ],
+      "mapping_file": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107/matches.parquet",
+        "bytes": 1065708926,
+        "rows": 46522214,
+        "sha256": "23dab8f2bd61fe1e27ffd3ff7ecd0e25e2820d2d9c0c5f002c620c76a7cea237"
+      },
+      "catalogue_counts": {
+        "protein_membership_records": 220799163,
+        "unique_native_gene_ids": 220413380,
+        "viral_records_with_proteins": 15676664
+      },
+      "scope": {
+        "deepclust": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+        "id_column": "f0",
+        "deepclust_total_rows": 19388011922,
+        "deepclust_img_rows": 13977237406
+      },
+      "membership_counts": [
+        {
+          "membership_class": "exact_Ga_or_numeric_native_id",
+          "unique_proteins": 44183272,
+          "viral_records": 7673734,
+          "membership_rows": 44261519,
+          "proteins_with_multiple_taxa": 25795
+        },
+        {
+          "membership_class": "legacy_name_candidate",
+          "unique_proteins": 2258417,
+          "viral_records": 317051,
+          "membership_rows": 2260695,
+          "proteins_with_multiple_taxa": 3
+        }
+      ],
+      "counting_note": "Membership is exact native-ID presence. Multiple taxon assignments affect nucleotide provenance, and are retained as an overlapping ambiguity flag. Ga/numeric IDs are the strong identifier classes; legacy name matches remain candidates. The raw counts array separates mapping-evidence classes, not disjoint membership identity classes."
+    },
+    "imgvr_cache_volume": {
+      "checked": "2026-11-07T11:39:18.681650-05:00",
+      "inventory_source": "https://files.jgi.doe.gov/search/?datasets=Custom_MPI-IMG_VR&api_version=2&x=50",
+      "release": "IMG_VR_2022-12-19_7",
+      "files": [
+        {
+          "file_name": "README.txt",
+          "file_id": "63a22c0c3b5d0133c73fb09b",
+          "bytes": 4332,
+          "GB": 4.332e-06,
+          "GiB": 4.034489393234253e-06,
+          "status": "RESTORED",
+          "already_cached": true,
+          "md5": "ba749fd171bbf5821dcddeeff3db343b"
+        },
+        {
+          "file_name": "IMGVR_all_Sequence_information.tsv",
+          "file_id": "63a22c0c3b5d0133c73fb097",
+          "bytes": 5047197637,
+          "GB": 5.047197637,
+          "GiB": 4.700569097883999,
+          "status": "RESTORED",
+          "already_cached": true,
+          "md5": "658ce076cd26729892552ed5876ad17c"
+        },
+        {
+          "file_name": "IMGVR_all_nucleotides.fna.gz",
+          "file_id": "63a22c0c3b5d0133c73fb093",
+          "bytes": 48319030883,
+          "GB": 48.319030883,
+          "GiB": 45.00060424488038,
+          "status": "BACKUP_COMPLETE",
+          "already_cached": false,
+          "md5": "e37e6a541e10a75a88577763f75fc9cd"
+        },
+        {
+          "file_name": "IMGVR_all_proteins.faa.gz",
+          "file_id": "63a22c0c3b5d0133c73fb095",
+          "bytes": 31477831962,
+          "GB": 31.477831962,
+          "GiB": 29.31601550616324,
+          "status": "RESTORED",
+          "already_cached": false,
+          "md5": "fff611fc3983ce2ce8e9f9a4d671ae0e"
+        },
+        {
+          "file_name": "IMGVR_all_Host_information.tsv",
+          "file_id": "63a22c0c3b5d0133c73fb099",
+          "bytes": 696380987,
+          "GB": 0.696380987,
+          "GiB": 0.6485553337261081,
+          "status": "RESTORED",
+          "already_cached": true,
+          "md5": "3486513594a81fd00e276e37803994e0"
+        }
+      ],
+      "total_bytes": 85540445801,
+      "already_cached_bytes": 5743582956,
+      "additional_bytes": 79796862845,
+      "optimized_peak_bytes_existing_plus_largest_ZIP": 133859476684,
+      "current_copying_import_peak_bytes": 182178507567,
+      "all_historical_inventory_bytes": 322744096793,
+      "all_historical_unique_md5_size_bytes": 248277147645,
+      "restored_identical_sources": [
+        {
+          "wanted_file": "63a22c0c3b5d0133c73fb093",
+          "restored_identical_file": "632a1b312de7c323533daabd",
+          "name": "IMGVR_all_nucleotides.fna.gz",
+          "bytes": 48319030883,
+          "md5": "e37e6a541e10a75a88577763f75fc9cd",
+          "source_release": [
+            "IMG_VR_2022-09-20_6"
+          ]
+        },
+        {
+          "wanted_file": "63a22c0c3b5d0133c73fb099",
+          "restored_identical_file": "632a1b312de7c323533daac3",
+          "name": "IMGVR_all_Host_information.tsv",
+          "bytes": 696380987,
+          "md5": "3486513594a81fd00e276e37803994e0",
+          "source_release": [
+            "IMG_VR_2022-09-20_6"
+          ]
+        }
+      ],
+      "scope": "Compressed source FASTAs and uncompressed metadata. Excludes derived indexes and decompressed FASTA; no sequence download initiated.",
+      "current_hit_audit": {
+        "input_rows": 174543,
+        "explicit_IMGVR_direct_subjects": 0,
+        "explicit_IMGVR_unique_members": 0,
+        "hidden_IMG_overlap": "Not established without official crosswalk."
+      }
+    },
+    "imgvr_blast_retrieval": {
+      "index_ready": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7/ready.json",
+      "results": {
+        "resolved_20261107": {
+          "completed": "2026-11-07T14:05:52.588394-05:00",
+          "release": "IMG_VR_2022-12-19_7",
+          "input_rows": 174543,
+          "mapping_rows": 174551,
+          "input_unique_proteins": 174305,
+          "requested_IMG_proteins": 109599,
+          "matched_proteins": 9196,
+          "exact_native_id_proteins": 8564,
+          "proteins_with_exported_sequences": 9196,
+          "unambiguous_exact_proteins_exported": 8564,
+          "legacy_candidate_proteins": 632,
+          "candidate_proteins": 632,
+          "proteins_with_taxon_ambiguity": 0,
+          "proviral_region_proteins": 48,
+          "proteins_with_contig_ambiguity": 0,
+          "proteins_with_failed_nucleotide_links": 0,
+          "nucleotide_records": 8075,
+          "nucleotide_bases": 164766188,
+          "host_scaffolds": {
+            "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261107/host_scaffolds",
+            "requested_proteins": 48,
+            "found_proteins": 5,
+            "mapping_scopes_requested": 48,
+            "mapping_scopes_found": 5,
+            "full_contigs": 3,
+            "status": "finished_with_unresolved"
+          },
+          "proviral_proteins_with_full_scaffold_in_VR": 8,
+          "original_host_scaffold_pending": 35,
+          "original_scaffold_bindings_pending": 35,
+          "statuses": {
+            "not_IMG_accession": 64822,
+            "not_found_completed_IMGVR_protein_release": 100519,
+            "found_full_viral_contig": 8537,
+            "legacy_id_candidate": 632,
+            "proviral_region_original_scaffold_required": 41
+          },
+          "cache_only": true,
+          "request": {
+            "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.full_clusters.tsv",
+            "input_sha256": "de5de2829ad04a1b72328157f60a78a7db609dc4342bccc7ea07cde677c73285",
+            "protein_column": "member_id",
+            "id_format": "deepclust",
+            "fields": [
+              "qseqid",
+              "sseqid",
+              "pident",
+              "length",
+              "mismatch",
+              "gapopen",
+              "qstart",
+              "qend",
+              "sstart",
+              "send",
+              "evalue",
+              "bitscore",
+              "cluster_id",
+              "member_id",
+              "member_sequence"
+            ],
+            "input_kind": "blast",
+            "headerless": false,
+            "release": "IMG_VR_2022-12-19_7",
+            "include_candidates": true,
+            "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
+            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
+            "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
+            "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
+            "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
+          },
+          "sequence_kind_counts": [
+            {
+              "identifier_class": "Ga",
+              "sequence_kind": "full_viral_contig",
+              "proteins": 8530
+            },
+            {
+              "identifier_class": "Ga",
+              "sequence_kind": "proviral_region",
+              "proteins": 41
+            },
+            {
+              "identifier_class": "legacy",
+              "sequence_kind": "full_viral_contig",
+              "proteins": 625
+            },
+            {
+              "identifier_class": "legacy",
+              "sequence_kind": "proviral_region",
+              "proteins": 7
+            },
+            {
+              "identifier_class": "numeric",
+              "sequence_kind": "full_viral_contig",
+              "proteins": 1
+            }
+          ],
+          "sequence_kind_record_counts": {
+            "full_viral_contig": 8034,
+            "proviral_region": 41
+          },
+          "validation": {
+            "all_original_input_fields_and_rows_preserved": true,
+            "one_to_many_multiplicity_validated": true
+          },
+          "full_original_scaffold_pending_by_identifier_class": {
+            "Ga": 28,
+            "legacy": 7
+          }
+        },
+        "direct_resolved_20261107": {
+          "completed": "2026-11-07T14:05:38.633741-05:00",
+          "release": "IMG_VR_2022-12-19_7",
+          "input_rows": 671,
+          "mapping_rows": 671,
+          "input_unique_proteins": 670,
+          "requested_IMG_proteins": 156,
+          "matched_proteins": 36,
+          "exact_native_id_proteins": 33,
+          "proteins_with_exported_sequences": 36,
+          "unambiguous_exact_proteins_exported": 33,
+          "legacy_candidate_proteins": 3,
+          "candidate_proteins": 3,
+          "proteins_with_taxon_ambiguity": 0,
+          "proviral_region_proteins": 0,
+          "proteins_with_contig_ambiguity": 0,
+          "proteins_with_failed_nucleotide_links": 0,
+          "nucleotide_records": 36,
+          "nucleotide_bases": 814956,
+          "host_scaffolds": null,
+          "proviral_proteins_with_full_scaffold_in_VR": 0,
+          "original_host_scaffold_pending": 0,
+          "original_scaffold_bindings_pending": 0,
+          "statuses": {
+            "not_IMG_accession": 515,
+            "not_found_completed_IMGVR_protein_release": 120,
+            "found_full_viral_contig": 33,
+            "legacy_id_candidate": 3
+          },
+          "cache_only": true,
+          "request": {
+            "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.tsv",
+            "input_sha256": "c7119278edac758e9c831e5547a1602e1d275e9d49756ce681c9ca810e750f4d",
+            "protein_column": "sseqid",
+            "id_format": "deepclust",
+            "fields": [
+              "qseqid",
+              "sseqid",
+              "pident",
+              "length",
+              "mismatch",
+              "gapopen",
+              "qstart",
+              "qend",
+              "sstart",
+              "send",
+              "evalue",
+              "bitscore"
+            ],
+            "input_kind": "blast",
+            "headerless": true,
+            "release": "IMG_VR_2022-12-19_7",
+            "include_candidates": true,
+            "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
+            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
+            "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
+            "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
+            "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
+          },
+          "sequence_kind_counts": [
+            {
+              "identifier_class": "Ga",
+              "sequence_kind": "full_viral_contig",
+              "proteins": 33
+            },
+            {
+              "identifier_class": "legacy",
+              "sequence_kind": "full_viral_contig",
+              "proteins": 3
+            }
+          ],
+          "sequence_kind_record_counts": {
+            "full_viral_contig": 36
+          },
+          "validation": {
+            "all_original_input_fields_and_rows_preserved": true,
+            "one_to_many_multiplicity_validated": true
+          },
+          "full_original_scaffold_pending_by_identifier_class": {}
+        }
+      }
+    },
+    "mgnify_error_recovery": {
+      "recovered_proteins": 8,
+      "verified_full_contigs": 10,
+      "pipeline_record_counts": {
+        "5.0": 8,
+        "4.1": 2
+      },
+      "all_sequence_lengths_sha256_and_pipeline_versions_valid": true,
+      "remaining_errors": 0,
+      "root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db",
+      "recovery_completed": "2026-11-07T14:26:31.274340-05:00",
+      "original_http_code": "Not retained in the historical retry-limit messages; possible retry-path statuses were 429/500/502/503/504",
+      "failed_requests_by_stage": {
+        "contig": 6,
+        "assembly_analyses": 2
+      },
+      "results": [
+        {
+          "protein": "Mgnify_MGYP003538106676",
+          "failed_stage": "contig",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 1,
+          "pipeline_versions": "5.0",
+          "contig_ids": "ERZ2272530.37960-NODE-37965-length-598-cov-1.526703"
+        },
+        {
+          "protein": "Mgnify_MGYP003432275543",
+          "failed_stage": "contig",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 1,
+          "pipeline_versions": "5.0",
+          "contig_ids": "ERZ2270419.75597-NODE-75598-length-590-cov-1.553271"
+        },
+        {
+          "protein": "Mgnify_MGYP003306566483",
+          "failed_stage": "contig",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 1,
+          "pipeline_versions": "5.0",
+          "contig_ids": "ERZ1767560.237045-NODE-237045-length-529-cov-1.261603"
+        },
+        {
+          "protein": "Mgnify_MGYP003421521842",
+          "failed_stage": "contig",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 3,
+          "pipeline_versions": "5.0",
+          "contig_ids": "ERZ2227878.47865-NODE-47867-length-880-cov-3.712727;ERZ2272469.37395-NODE-37396-length-967-cov-1.955044;ERZ2226862.43851-NODE-43853-length-1023-cov-3.109504"
+        },
+        {
+          "protein": "Mgnify_MGYP003496664311",
+          "failed_stage": "contig",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 1,
+          "pipeline_versions": "5.0",
+          "contig_ids": "ERZ2271969.59106-NODE-59109-length-780-cov-1.892414"
+        },
+        {
+          "protein": "Mgnify_MGYP002732453602",
+          "failed_stage": "assembly_analyses",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 1,
+          "pipeline_versions": "4.1",
+          "contig_ids": "ERZ1032333.8014-NODE-8014-length-1108-cov-1.737892"
+        },
+        {
+          "protein": "Mgnify_MGYP003304871377",
+          "failed_stage": "contig",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 1,
+          "pipeline_versions": "5.0",
+          "contig_ids": "ERZ1767615.189551-NODE-189551-length-586-cov-1.173258"
+        },
+        {
+          "protein": "Mgnify_MGYP002735667720",
+          "failed_stage": "assembly_analyses",
+          "probe_HTTP": 200,
+          "state": "downloaded",
+          "full_contigs": 1,
+          "pipeline_versions": "4.1",
+          "contig_ids": "ERZ1032473.1522-NODE-1522-length-4935-cov-8.337500"
+        }
+      ]
+    }
+  },
+  "report_validation": {
+    "pages": 13,
+    "full_project_description_retained": true,
+    "source_sha256": "e49ff6a21a4e2ba3d4452f3c2260d290ebe09afe8e84b05c0e2b8d13e6c4e3c8",
+    "pdf_sha256": "340f2ee3a7cb419804971174b966aa5417c0dc5d7743af2c594f4f185abfbe41",
+    "pdf_bytes": 109345,
+    "source_words": 6532,
+    "source_database_groups": 12,
+    "protein_rows": 19388011922,
+    "suppressed_examples": [
+      "WP_147321864.1",
+      "WP_152966734.1",
+      "WP_235702030.1"
+    ],
+    "deepclust_hashing_status_excluded": true,
+    "horizontal_overflow_words": [],
+    "visual_review": {
+      "all_pages_contact_sheet": true,
+      "full_size_pages_reviewed": [
+        3,
+        9,
+        12
+      ],
+      "clipping_or_overlap_found": false
+    },
+    "retained_topics": [
+      "installation and pinned software",
+      "verified extracted datasets",
+      "search/shard merge and cluster expansion",
+      "full source census",
+      "NR/IMG/MGnify comparison",
+      "per-source retrieval procedures",
+      "SRC/MERC experimental details",
+      "original assembly and record-scope limitations",
+      "IMG export diagnostics and persistent full-project policy",
+      "versioned cache/authentication rules",
+      "public/internal NR fallback and three examples",
+      "metadata inventory",
+      "references and unresolved work"
+    ],
+    "changes": [
+      "one canonical full project report",
+      "versioned/legacy report files removed",
+      "eight supporting datasets consolidated without dropping entries",
+      "obsolete append helper removed",
+      "reusable renderer relocated to tools"
+    ],
+    "report": "reports/project_report.pdf",
+    "source": "docs/project-report.md",
+    "all_supporting_assets_consolidated": true,
+    "consolidated_asset_count": 8,
+    "ranked_project_rows": 6447,
+    "content_similarity_to_curated_description": 0.990155
+  },
   "artifacts": {
     "source_counts": {
       "original_filename": "deepclust_all_source_counts_20261107.tsv",
@@ -71,6 +639,40 @@
         ["MGV","4372943","0.00022554880910909315"],
         ["GPD","3937486","0.00020308869294288233"],
         ["NovelFams","1318521","6.800702440789431e-05"]
+      ]
+    },
+    "imgvr_membership_counts": {
+      "columns": [
+        "membership_class",
+        "unique_proteins",
+        "viral_records",
+        "membership_rows",
+        "proteins_with_multiple_taxa"
+      ],
+      "rows": [
+        ["exact_Ga_or_numeric_native_id","44183272","7673734","44261519","25795"],
+        ["legacy_name_candidate","2258417","317051","2260695","3"]
+      ]
+    },
+    "mgnify_recovered_links": {
+      "columns": [
+        "protein",
+        "failed_stage",
+        "probe_HTTP",
+        "state",
+        "full_contigs",
+        "pipeline_versions",
+        "contig_ids"
+      ],
+      "rows": [
+        ["Mgnify_MGYP002732453602","assembly_analyses","200","downloaded","1","4.1","ERZ1032333.8014-NODE-8014-length-1108-cov-1.737892"],
+        ["Mgnify_MGYP002735667720","assembly_analyses","200","downloaded","1","4.1","ERZ1032473.1522-NODE-1522-length-4935-cov-8.337500"],
+        ["Mgnify_MGYP003304871377","contig","200","downloaded","1","5.0","ERZ1767615.189551-NODE-189551-length-586-cov-1.173258"],
+        ["Mgnify_MGYP003306566483","contig","200","downloaded","1","5.0","ERZ1767560.237045-NODE-237045-length-529-cov-1.261603"],
+        ["Mgnify_MGYP003421521842","contig","200","downloaded","3","5.0","ERZ2227878.47865-NODE-47867-length-880-cov-3.712727;ERZ2272469.37395-NODE-37396-length-967-cov-1.955044;ERZ2226862.43851-NODE-43853-length-1023-cov-3.109504"],
+        ["Mgnify_MGYP003432275543","contig","200","downloaded","1","5.0","ERZ2270419.75597-NODE-75598-length-590-cov-1.553271"],
+        ["Mgnify_MGYP003496664311","contig","200","downloaded","1","5.0","ERZ2271969.59106-NODE-59109-length-780-cov-1.892414"],
+        ["Mgnify_MGYP003538106676","contig","200","downloaded","1","5.0","ERZ2272530.37960-NODE-37965-length-598-cov-1.526703"]
       ]
     },
     "img_projects_ranked_by_hits": {
@@ -6554,592 +7156,6 @@
         ["6446","TB_PC08_66DRAFT","1","0","","","","","","","","","","","","","","","","","","","","unresolved","False","False","no_exact_project_mapping","2026-11-06T22:51:48.656281-05:00",""],
         ["6447","WSSedL1B2DRAFT","1","0","","","","","","","","","","","","","","","","","","","","unresolved","False","False","no_exact_project_mapping","2026-11-06T22:51:48.656436-05:00",""]
       ]
-    },
-    "imgvr_membership_counts": {
-      "columns": [
-        "membership_class",
-        "unique_proteins",
-        "viral_records",
-        "membership_rows",
-        "proteins_with_multiple_taxa"
-      ],
-      "rows": [
-        ["exact_Ga_or_numeric_native_id","44183272","7673734","44261519","25795"],
-        ["legacy_name_candidate","2258417","317051","2260695","3"]
-      ]
-    },
-    "mgnify_recovered_links": {
-      "columns": [
-        "protein",
-        "failed_stage",
-        "probe_HTTP",
-        "state",
-        "full_contigs",
-        "pipeline_versions",
-        "contig_ids"
-      ],
-      "rows": [
-        ["Mgnify_MGYP002732453602","assembly_analyses","200","downloaded","1","4.1","ERZ1032333.8014-NODE-8014-length-1108-cov-1.737892"],
-        ["Mgnify_MGYP002735667720","assembly_analyses","200","downloaded","1","4.1","ERZ1032473.1522-NODE-1522-length-4935-cov-8.337500"],
-        ["Mgnify_MGYP003304871377","contig","200","downloaded","1","5.0","ERZ1767615.189551-NODE-189551-length-586-cov-1.173258"],
-        ["Mgnify_MGYP003306566483","contig","200","downloaded","1","5.0","ERZ1767560.237045-NODE-237045-length-529-cov-1.261603"],
-        ["Mgnify_MGYP003421521842","contig","200","downloaded","3","5.0","ERZ2227878.47865-NODE-47867-length-880-cov-3.712727;ERZ2272469.37395-NODE-37396-length-967-cov-1.955044;ERZ2226862.43851-NODE-43853-length-1023-cov-3.109504"],
-        ["Mgnify_MGYP003432275543","contig","200","downloaded","1","5.0","ERZ2270419.75597-NODE-75598-length-590-cov-1.553271"],
-        ["Mgnify_MGYP003496664311","contig","200","downloaded","1","5.0","ERZ2271969.59106-NODE-59109-length-780-cov-1.892414"],
-        ["Mgnify_MGYP003538106676","contig","200","downloaded","1","5.0","ERZ2272530.37960-NODE-37965-length-598-cov-1.526703"]
-      ]
     }
-  },
-  "records": {
-    "imgvr_deepclust_membership": {
-      "completed": "2026-11-07T12:36:17.886804-05:00",
-      "release": "IMG_VR_2022-12-19_7",
-      "index": {
-        "input": {
-          "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/partial/64da2c5f5d49e8697d19c9c6975965740f935c7a2aae5aae6c1cb00b8ed9c164.partial.jgi.zip.partial",
-          "bytes": 31477831962,
-          "md5": "fff611fc3983ce2ce8e9f9a4d671ae0e",
-          "member": "IMGVR_all_proteins.faa.gz",
-          "release": "IMG_VR_2022-12-19_7"
-        },
-        "completed": "2026-11-07T12:19:24.115182-05:00",
-        "protein_headers": 220799163,
-        "header_classes": {
-          "legacy": 8406688,
-          "numeric": 10047122,
-          "Ga": 202345353
-        },
-        "parts": 884
-      },
-      "counts": [
-        {
-          "evidence": "ambiguous_taxon",
-          "membership_rows": 51596,
-          "unique_proteins": 25798,
-          "unique_native_ids": 25798,
-          "viral_sequences": 6912
-        },
-        {
-          "evidence": "exact_native_id",
-          "membership_rows": 44209929,
-          "unique_proteins": 44157477,
-          "unique_native_ids": 44157477,
-          "viral_sequences": 7667460
-        },
-        {
-          "evidence": "legacy_candidate",
-          "membership_rows": 2260689,
-          "unique_proteins": 2258414,
-          "unique_native_ids": 2258414,
-          "viral_sequences": 317049
-        }
-      ],
-      "catalogue": [
-        220799163,
-        220413380,
-        15676664
-      ],
-      "interpretation": "Ga/numeric native-ID membership; no amino-acid comparison. Taxon ambiguity is a separate provenance flag. Legacy names remain candidates. The counts array groups mapping evidence; membership_counts groups protein identifier evidence.",
-      "identifier_class_breakdown": [
-        {
-          "evidence": "ambiguous_taxon",
-          "identifier_class": "Ga",
-          "membership_rows": 51590,
-          "unique_proteins": 25795
-        },
-        {
-          "evidence": "ambiguous_taxon",
-          "identifier_class": "legacy",
-          "membership_rows": 6,
-          "unique_proteins": 3
-        },
-        {
-          "evidence": "exact_native_id",
-          "identifier_class": "Ga",
-          "membership_rows": 44203463,
-          "unique_proteins": 44151078
-        },
-        {
-          "evidence": "exact_native_id",
-          "identifier_class": "numeric",
-          "membership_rows": 6466,
-          "unique_proteins": 6399
-        },
-        {
-          "evidence": "legacy_candidate",
-          "identifier_class": "legacy",
-          "membership_rows": 2260689,
-          "unique_proteins": 2258414
-        }
-      ],
-      "mapping_file": {
-        "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107/matches.parquet",
-        "bytes": 1065708926,
-        "rows": 46522214,
-        "sha256": "23dab8f2bd61fe1e27ffd3ff7ecd0e25e2820d2d9c0c5f002c620c76a7cea237"
-      },
-      "catalogue_counts": {
-        "protein_membership_records": 220799163,
-        "unique_native_gene_ids": 220413380,
-        "viral_records_with_proteins": 15676664
-      },
-      "scope": {
-        "deepclust": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
-        "id_column": "f0",
-        "deepclust_total_rows": 19388011922,
-        "deepclust_img_rows": 13977237406
-      },
-      "membership_counts": [
-        {
-          "membership_class": "exact_Ga_or_numeric_native_id",
-          "unique_proteins": 44183272,
-          "viral_records": 7673734,
-          "membership_rows": 44261519,
-          "proteins_with_multiple_taxa": 25795
-        },
-        {
-          "membership_class": "legacy_name_candidate",
-          "unique_proteins": 2258417,
-          "viral_records": 317051,
-          "membership_rows": 2260695,
-          "proteins_with_multiple_taxa": 3
-        }
-      ],
-      "counting_note": "Membership is exact native-ID presence. Multiple taxon assignments affect nucleotide provenance, and are retained as an overlapping ambiguity flag. Ga/numeric IDs are the strong identifier classes; legacy name matches remain candidates. The raw counts array separates mapping-evidence classes, not disjoint membership identity classes."
-    },
-    "imgvr_cache_volume": {
-      "checked": "2026-11-07T11:39:18.681650-05:00",
-      "inventory_source": "https://files.jgi.doe.gov/search/?datasets=Custom_MPI-IMG_VR&api_version=2&x=50",
-      "release": "IMG_VR_2022-12-19_7",
-      "files": [
-        {
-          "file_name": "README.txt",
-          "file_id": "63a22c0c3b5d0133c73fb09b",
-          "bytes": 4332,
-          "GB": 4.332e-06,
-          "GiB": 4.034489393234253e-06,
-          "status": "RESTORED",
-          "already_cached": true,
-          "md5": "ba749fd171bbf5821dcddeeff3db343b"
-        },
-        {
-          "file_name": "IMGVR_all_Sequence_information.tsv",
-          "file_id": "63a22c0c3b5d0133c73fb097",
-          "bytes": 5047197637,
-          "GB": 5.047197637,
-          "GiB": 4.700569097883999,
-          "status": "RESTORED",
-          "already_cached": true,
-          "md5": "658ce076cd26729892552ed5876ad17c"
-        },
-        {
-          "file_name": "IMGVR_all_nucleotides.fna.gz",
-          "file_id": "63a22c0c3b5d0133c73fb093",
-          "bytes": 48319030883,
-          "GB": 48.319030883,
-          "GiB": 45.00060424488038,
-          "status": "BACKUP_COMPLETE",
-          "already_cached": false,
-          "md5": "e37e6a541e10a75a88577763f75fc9cd"
-        },
-        {
-          "file_name": "IMGVR_all_proteins.faa.gz",
-          "file_id": "63a22c0c3b5d0133c73fb095",
-          "bytes": 31477831962,
-          "GB": 31.477831962,
-          "GiB": 29.31601550616324,
-          "status": "RESTORED",
-          "already_cached": false,
-          "md5": "fff611fc3983ce2ce8e9f9a4d671ae0e"
-        },
-        {
-          "file_name": "IMGVR_all_Host_information.tsv",
-          "file_id": "63a22c0c3b5d0133c73fb099",
-          "bytes": 696380987,
-          "GB": 0.696380987,
-          "GiB": 0.6485553337261081,
-          "status": "RESTORED",
-          "already_cached": true,
-          "md5": "3486513594a81fd00e276e37803994e0"
-        }
-      ],
-      "total_bytes": 85540445801,
-      "already_cached_bytes": 5743582956,
-      "additional_bytes": 79796862845,
-      "optimized_peak_bytes_existing_plus_largest_ZIP": 133859476684,
-      "current_copying_import_peak_bytes": 182178507567,
-      "all_historical_inventory_bytes": 322744096793,
-      "all_historical_unique_md5_size_bytes": 248277147645,
-      "restored_identical_sources": [
-        {
-          "wanted_file": "63a22c0c3b5d0133c73fb093",
-          "restored_identical_file": "632a1b312de7c323533daabd",
-          "name": "IMGVR_all_nucleotides.fna.gz",
-          "bytes": 48319030883,
-          "md5": "e37e6a541e10a75a88577763f75fc9cd",
-          "source_release": [
-            "IMG_VR_2022-09-20_6"
-          ]
-        },
-        {
-          "wanted_file": "63a22c0c3b5d0133c73fb099",
-          "restored_identical_file": "632a1b312de7c323533daac3",
-          "name": "IMGVR_all_Host_information.tsv",
-          "bytes": 696380987,
-          "md5": "3486513594a81fd00e276e37803994e0",
-          "source_release": [
-            "IMG_VR_2022-09-20_6"
-          ]
-        }
-      ],
-      "scope": "Compressed source FASTAs and uncompressed metadata. Excludes derived indexes and decompressed FASTA; no sequence download initiated.",
-      "current_hit_audit": {
-        "input_rows": 174543,
-        "explicit_IMGVR_direct_subjects": 0,
-        "explicit_IMGVR_unique_members": 0,
-        "hidden_IMG_overlap": "Not established without official crosswalk."
-      }
-    },
-    "imgvr_blast_retrieval": {
-      "index_ready": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7/ready.json",
-      "results": {
-        "resolved_20261107": {
-          "completed": "2026-11-07T14:05:52.588394-05:00",
-          "release": "IMG_VR_2022-12-19_7",
-          "input_rows": 174543,
-          "mapping_rows": 174551,
-          "input_unique_proteins": 174305,
-          "requested_IMG_proteins": 109599,
-          "matched_proteins": 9196,
-          "exact_native_id_proteins": 8564,
-          "proteins_with_exported_sequences": 9196,
-          "unambiguous_exact_proteins_exported": 8564,
-          "legacy_candidate_proteins": 632,
-          "candidate_proteins": 632,
-          "proteins_with_taxon_ambiguity": 0,
-          "proviral_region_proteins": 48,
-          "proteins_with_contig_ambiguity": 0,
-          "proteins_with_failed_nucleotide_links": 0,
-          "nucleotide_records": 8075,
-          "nucleotide_bases": 164766188,
-          "host_scaffolds": {
-            "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261107/host_scaffolds",
-            "requested_proteins": 48,
-            "found_proteins": 5,
-            "mapping_scopes_requested": 48,
-            "mapping_scopes_found": 5,
-            "full_contigs": 3,
-            "status": "finished_with_unresolved"
-          },
-          "proviral_proteins_with_full_scaffold_in_VR": 8,
-          "original_host_scaffold_pending": 35,
-          "original_scaffold_bindings_pending": 35,
-          "statuses": {
-            "not_IMG_accession": 64822,
-            "not_found_completed_IMGVR_protein_release": 100519,
-            "found_full_viral_contig": 8537,
-            "legacy_id_candidate": 632,
-            "proviral_region_original_scaffold_required": 41
-          },
-          "cache_only": true,
-          "request": {
-            "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.full_clusters.tsv",
-            "input_sha256": "de5de2829ad04a1b72328157f60a78a7db609dc4342bccc7ea07cde677c73285",
-            "protein_column": "member_id",
-            "id_format": "deepclust",
-            "fields": [
-              "qseqid",
-              "sseqid",
-              "pident",
-              "length",
-              "mismatch",
-              "gapopen",
-              "qstart",
-              "qend",
-              "sstart",
-              "send",
-              "evalue",
-              "bitscore",
-              "cluster_id",
-              "member_id",
-              "member_sequence"
-            ],
-            "input_kind": "blast",
-            "headerless": false,
-            "release": "IMG_VR_2022-12-19_7",
-            "include_candidates": true,
-            "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
-            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
-            "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
-            "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
-            "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
-          },
-          "sequence_kind_counts": [
-            {
-              "identifier_class": "Ga",
-              "sequence_kind": "full_viral_contig",
-              "proteins": 8530
-            },
-            {
-              "identifier_class": "Ga",
-              "sequence_kind": "proviral_region",
-              "proteins": 41
-            },
-            {
-              "identifier_class": "legacy",
-              "sequence_kind": "full_viral_contig",
-              "proteins": 625
-            },
-            {
-              "identifier_class": "legacy",
-              "sequence_kind": "proviral_region",
-              "proteins": 7
-            },
-            {
-              "identifier_class": "numeric",
-              "sequence_kind": "full_viral_contig",
-              "proteins": 1
-            }
-          ],
-          "sequence_kind_record_counts": {
-            "full_viral_contig": 8034,
-            "proviral_region": 41
-          },
-          "validation": {
-            "all_original_input_fields_and_rows_preserved": true,
-            "one_to_many_multiplicity_validated": true
-          },
-          "full_original_scaffold_pending_by_identifier_class": {
-            "Ga": 28,
-            "legacy": 7
-          }
-        },
-        "direct_resolved_20261107": {
-          "completed": "2026-11-07T14:05:38.633741-05:00",
-          "release": "IMG_VR_2022-12-19_7",
-          "input_rows": 671,
-          "mapping_rows": 671,
-          "input_unique_proteins": 670,
-          "requested_IMG_proteins": 156,
-          "matched_proteins": 36,
-          "exact_native_id_proteins": 33,
-          "proteins_with_exported_sequences": 36,
-          "unambiguous_exact_proteins_exported": 33,
-          "legacy_candidate_proteins": 3,
-          "candidate_proteins": 3,
-          "proteins_with_taxon_ambiguity": 0,
-          "proviral_region_proteins": 0,
-          "proteins_with_contig_ambiguity": 0,
-          "proteins_with_failed_nucleotide_links": 0,
-          "nucleotide_records": 36,
-          "nucleotide_bases": 814956,
-          "host_scaffolds": null,
-          "proviral_proteins_with_full_scaffold_in_VR": 0,
-          "original_host_scaffold_pending": 0,
-          "original_scaffold_bindings_pending": 0,
-          "statuses": {
-            "not_IMG_accession": 515,
-            "not_found_completed_IMGVR_protein_release": 120,
-            "found_full_viral_contig": 33,
-            "legacy_id_candidate": 3
-          },
-          "cache_only": true,
-          "request": {
-            "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.tsv",
-            "input_sha256": "c7119278edac758e9c831e5547a1602e1d275e9d49756ce681c9ca810e750f4d",
-            "protein_column": "sseqid",
-            "id_format": "deepclust",
-            "fields": [
-              "qseqid",
-              "sseqid",
-              "pident",
-              "length",
-              "mismatch",
-              "gapopen",
-              "qstart",
-              "qend",
-              "sstart",
-              "send",
-              "evalue",
-              "bitscore"
-            ],
-            "input_kind": "blast",
-            "headerless": true,
-            "release": "IMG_VR_2022-12-19_7",
-            "include_candidates": true,
-            "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
-            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
-            "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
-            "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
-            "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
-          },
-          "sequence_kind_counts": [
-            {
-              "identifier_class": "Ga",
-              "sequence_kind": "full_viral_contig",
-              "proteins": 33
-            },
-            {
-              "identifier_class": "legacy",
-              "sequence_kind": "full_viral_contig",
-              "proteins": 3
-            }
-          ],
-          "sequence_kind_record_counts": {
-            "full_viral_contig": 36
-          },
-          "validation": {
-            "all_original_input_fields_and_rows_preserved": true,
-            "one_to_many_multiplicity_validated": true
-          },
-          "full_original_scaffold_pending_by_identifier_class": {}
-        }
-      }
-    },
-    "mgnify_error_recovery": {
-      "recovered_proteins": 8,
-      "verified_full_contigs": 10,
-      "pipeline_record_counts": {
-        "5.0": 8,
-        "4.1": 2
-      },
-      "all_sequence_lengths_sha256_and_pipeline_versions_valid": true,
-      "remaining_errors": 0,
-      "root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db",
-      "recovery_completed": "2026-11-07T14:26:31.274340-05:00",
-      "original_http_code": "Not retained in the historical retry-limit messages; possible retry-path statuses were 429/500/502/503/504",
-      "failed_requests_by_stage": {
-        "contig": 6,
-        "assembly_analyses": 2
-      },
-      "results": [
-        {
-          "protein": "Mgnify_MGYP003538106676",
-          "failed_stage": "contig",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 1,
-          "pipeline_versions": "5.0",
-          "contig_ids": "ERZ2272530.37960-NODE-37965-length-598-cov-1.526703"
-        },
-        {
-          "protein": "Mgnify_MGYP003432275543",
-          "failed_stage": "contig",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 1,
-          "pipeline_versions": "5.0",
-          "contig_ids": "ERZ2270419.75597-NODE-75598-length-590-cov-1.553271"
-        },
-        {
-          "protein": "Mgnify_MGYP003306566483",
-          "failed_stage": "contig",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 1,
-          "pipeline_versions": "5.0",
-          "contig_ids": "ERZ1767560.237045-NODE-237045-length-529-cov-1.261603"
-        },
-        {
-          "protein": "Mgnify_MGYP003421521842",
-          "failed_stage": "contig",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 3,
-          "pipeline_versions": "5.0",
-          "contig_ids": "ERZ2227878.47865-NODE-47867-length-880-cov-3.712727;ERZ2272469.37395-NODE-37396-length-967-cov-1.955044;ERZ2226862.43851-NODE-43853-length-1023-cov-3.109504"
-        },
-        {
-          "protein": "Mgnify_MGYP003496664311",
-          "failed_stage": "contig",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 1,
-          "pipeline_versions": "5.0",
-          "contig_ids": "ERZ2271969.59106-NODE-59109-length-780-cov-1.892414"
-        },
-        {
-          "protein": "Mgnify_MGYP002732453602",
-          "failed_stage": "assembly_analyses",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 1,
-          "pipeline_versions": "4.1",
-          "contig_ids": "ERZ1032333.8014-NODE-8014-length-1108-cov-1.737892"
-        },
-        {
-          "protein": "Mgnify_MGYP003304871377",
-          "failed_stage": "contig",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 1,
-          "pipeline_versions": "5.0",
-          "contig_ids": "ERZ1767615.189551-NODE-189551-length-586-cov-1.173258"
-        },
-        {
-          "protein": "Mgnify_MGYP002735667720",
-          "failed_stage": "assembly_analyses",
-          "probe_HTTP": 200,
-          "state": "downloaded",
-          "full_contigs": 1,
-          "pipeline_versions": "4.1",
-          "contig_ids": "ERZ1032473.1522-NODE-1522-length-4935-cov-8.337500"
-        }
-      ]
-    }
-  },
-  "report_validation": {
-    "pages": 13,
-    "full_project_description_retained": true,
-    "source_sha256": "e49ff6a21a4e2ba3d4452f3c2260d290ebe09afe8e84b05c0e2b8d13e6c4e3c8",
-    "pdf_sha256": "340f2ee3a7cb419804971174b966aa5417c0dc5d7743af2c594f4f185abfbe41",
-    "pdf_bytes": 109345,
-    "source_words": 6532,
-    "source_database_groups": 12,
-    "protein_rows": 19388011922,
-    "suppressed_examples": [
-      "WP_147321864.1",
-      "WP_152966734.1",
-      "WP_235702030.1"
-    ],
-    "deepclust_hashing_status_excluded": true,
-    "horizontal_overflow_words": [],
-    "visual_review": {
-      "all_pages_contact_sheet": true,
-      "full_size_pages_reviewed": [
-        3,
-        9,
-        12
-      ],
-      "clipping_or_overlap_found": false
-    },
-    "retained_topics": [
-      "installation and pinned software",
-      "verified extracted datasets",
-      "search/shard merge and cluster expansion",
-      "full source census",
-      "NR/IMG/MGnify comparison",
-      "per-source retrieval procedures",
-      "SRC/MERC experimental details",
-      "original assembly and record-scope limitations",
-      "IMG export diagnostics and persistent full-project policy",
-      "versioned cache/authentication rules",
-      "public/internal NR fallback and three examples",
-      "metadata inventory",
-      "references and unresolved work"
-    ],
-    "changes": [
-      "one canonical full project report",
-      "versioned/legacy report files removed",
-      "eight supporting datasets consolidated without dropping entries",
-      "obsolete append helper removed",
-      "reusable renderer relocated to tools"
-    ],
-    "report": "reports/project_report.pdf",
-    "source": "docs/project-report.md",
-    "all_supporting_assets_consolidated": true,
-    "consolidated_asset_count": 8,
-    "ranked_project_rows": 6447,
-    "content_similarity_to_curated_description": 0.990155
   }
 }

@@ -243,3 +243,46 @@ proteins have full nucleotide records, totaling2,556unique records. All30suppres
 public-only failures and484previously pending mapped proteins were recovered.
 Revision5 of the project PDF compares this internal/public fallback procedure with
 IMG GFF/assembly indexing and MGnify release/analysis-version resolution.
+
+
+## Protein hash classification audit (2026-11-08)
+
+This is separate from protein-to-nucleotide retrieval. The explicit input is the
+completed IPG20-minus-DeepClust A20 hash export; the comparison target is a pinned
+NR BLAST snapshot. The requested classes are Animals, Plants, Fungi, Protists,
+Bacteria, Archaea and Viruses, with unresolved taxonomy audited separately.
+Plants includes all Archaeplastida represented by Viridiplantae, Rhodophyta and
+Glaucocystophyceae. Protists is the operational remainder of classified Eukaryota;
+broad ambiguous ancestors and generic unresolved eukaryotes are not forced there.
+
+Entry point: scripts/deepclust/nr_category_compare.py --config FILE. All database,
+input, cache, output, executable, taxonomy-anchor and resource settings are explicit
+in the configuration; use config/nr-category-scan.example.json as a template.
+The input index is prepared/validated by nr_category_inputs.py, which caches the
+official taxonomy dump with published MD5 and handles merged taxids.
+
+Stream each NR volume as OID/sequence separately from all OID/accession/taxid/
+leaf-taxid deflines. BLAST prints several deflines for one OID; hashing a combined
+sequence/defline dump would repeat sequence work. Hash once per OID with the same
+uppercase/remove-one-terminal-stop normalization. Prefer leaf taxids when present.
+A shared atomic mask records every class for a matching input hash; persist masks
+before committing volume receipts. Failed or incomplete volumes cannot establish
+final absence counts. Source fingerprints prevent silent snapshot substitution.
+
+Matched inputs produce classification counts, not a matched-accession export.
+NR hashes outside the input produce one representative per hash/class, globally
+deduplicated across deflines, OIDs and volumes. Select the smallest reported
+accession, with raw taxid as tie-breaker. A hash may appear in multiple classes;
+class counts therefore overlap. Outside-input NR proteins may already occur in
+DeepClust, because the supplied input itself excludes DeepClust hashes.
+
+The final table is compressed TSV (sha256, category, protein_accession, taxid).
+Parquet is only the temporary aggregation representation and is removed after
+TSV conversion validates the row count. No full extracted NR FASTA is retained.
+Runtime checkpoints and large outputs stay outside Git. All calculated repository
+statistics go to the existing data/project-evidence.json; do not create per-run
+report files. publish_nr_statistics.py can wait for the validated summary, merge
+only that statistics section, and commit/push only the configured tracked file.
+It verifies the branch and refuses publication with unrelated staged changes.
+See scripts/deepclust/README.md for details; counts are intentionally not repeated
+in this memo.

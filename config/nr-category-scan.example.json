@@ -1,0 +1,106 @@
+{
+  "output_dir": "/path/to/nr_classification_output",
+  "db_prefix": "/path/to/pinned_NR/nr",
+  "blastdbcmd": "/path/to/blastdbcmd",
+  "input_receipt": "/path/to/IPG20_only_not_in_DeepClust/counts.json",
+  "cxx": "/path/to/g++",
+  "decoder_command": [
+    "/path/to/venv/bin/rapidgzip",
+    "-d",
+    "--verify",
+    "-c",
+    "-P",
+    "16",
+    "{input}"
+  ],
+  "prefix_bits": 24,
+  "workers": 8,
+  "progress_every": 200000,
+  "heartbeat_seconds": 60,
+  "request_timeout": 120,
+  "download_attempts": 4,
+  "retry_seconds": 5,
+  "duckdb_memory_limit": "64GB",
+  "duckdb_threads": 16,
+  "duckdb_temp_directory": "/path/to/local/duckdb_scratch",
+  "categories": [
+    "Unclassified",
+    "Animals",
+    "Plants",
+    "Fungi",
+    "Protists",
+    "Bacteria",
+    "Archaea",
+    "Viruses"
+  ],
+  "taxonomy": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz",
+    "md5_url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz.md5",
+    "cache_dir": "/path/to/pinned_taxonomy_cache/all_archaeplastida",
+    "max_taxid": 100000000,
+    "max_lineage_depth": 1000,
+    "eukaryota_taxid": 2759,
+    "major_eukaryote_taxids": [
+      33208,
+      33090,
+      4751,
+      2763,
+      38254
+    ],
+    "unresolved_name_tokens": [
+      "unclassified",
+      "uncultured",
+      "unidentified",
+      "environmental"
+    ],
+    "anchors": {
+      "33208": {
+        "category": 1,
+        "name": "Metazoa"
+      },
+      "33090": {
+        "category": 2,
+        "name": "Viridiplantae"
+      },
+      "4751": {
+        "category": 3,
+        "name": "Fungi"
+      },
+      "2759": {
+        "category": 4,
+        "name": "Eukaryota"
+      },
+      "2": {
+        "category": 5,
+        "name": "Bacteria"
+      },
+      "2157": {
+        "category": 6,
+        "name": "Archaea"
+      },
+      "10239": {
+        "category": 7,
+        "name": "Viruses"
+      },
+      "2763": {
+        "category": 2,
+        "name": "Rhodophyta"
+      },
+      "38254": {
+        "category": 2,
+        "name": "Glaucocystophyceae"
+      }
+    },
+    "plant_definition": "All Archaeplastida: Viridiplantae + Rhodophyta + Glaucocystophyceae"
+  },
+  "metadata_timeout": 120,
+  "statistics": {
+    "file": "/path/to/checkout/data/project-evidence.json",
+    "repo": "/path/to/checkout",
+    "git": "/path/to/git",
+    "email": "your-address@example.org",
+    "branch": "main",
+    "section": "nr_classification"
+  },
+  "output_format": "tsv.gz"
+}
