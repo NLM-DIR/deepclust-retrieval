@@ -1,0 +1,52 @@
+{
+  "revision": 7,
+  "pages": 13,
+  "previous_revision_pages": 14,
+  "full_project_description_retained": true,
+  "previous_pdf_preserved_byte_identical": true,
+  "previous_pdf_sha256": "ac3a64d6f0fd68530480b027e7affa07cc69962887b1eaf39edf912c11cd7cfb",
+  "source_sha256": "37fc6c27d31dc23b3bc1d78ad5b195f3e3c41816545cf8b36f622cdec4f0acb0",
+  "pdf_sha256": "0f907e2e3fa7a60ffa9a883f03ebc41ed7feef46aee886abca0d4f34b5540976",
+  "pdf_bytes": 109525,
+  "source_words": 6574,
+  "source_database_groups": 12,
+  "protein_rows": 19388011922,
+  "suppressed_examples": [
+    "WP_147321864.1",
+    "WP_152966734.1",
+    "WP_235702030.1"
+  ],
+  "deepclust_hashing_status_excluded": true,
+  "horizontal_overflow_words": [],
+  "visual_review": {
+    "all_pages_contact_sheet": true,
+    "full_size_pages_reviewed": [
+      3,
+      9,
+      12
+    ],
+    "clipping_or_overlap_found": false
+  },
+  "retained_topics": [
+    "installation and pinned software",
+    "verified extracted datasets",
+    "search/shard merge and cluster expansion",
+    "full source census",
+    "NR/IMG/MGnify comparison",
+    "per-source retrieval procedures",
+    "SRC/MERC experimental details",
+    "original assembly and record-scope limitations",
+    "IMG export diagnostics and persistent full-project policy",
+    "versioned cache/authentication rules",
+    "public/internal NR fallback and three examples",
+    "metadata inventory",
+    "references and unresolved work"
+  ],
+  "changes": [
+    "curated repeated historical snapshots",
+    "updated IMG/MGnify/IMGVR results",
+    "added NovelFams metadata availability",
+    "separated occurrence absence from protein absence",
+    "retained complete prior edition"
+  ]
+}

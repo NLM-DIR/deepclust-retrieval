@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import textwrap
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -22,6 +23,46 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class AllHashesTest(unittest.TestCase):
+    def test_parallel_controller_handoff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);output=root/'out';source=root/'proteins.parquet'
+            pq.write_table(pa.table({'f1':['ACDIKV','ACEIKV','W','ACDIKV']}),source,row_group_size=1)
+            config=dict(parquet=str(source),output_dir=str(output),sequence_column='f1',
+                        workers=2,rowgroups_per_chunk=2,batch_size=2,heartbeat_seconds=0.1,
+                        sort_final=False,sort_threads=2,sort_memory='1M',compression_threads=2,
+                        gzip_level=1,scratch_dir=str(root/'scratch'),compare_references={})
+            for key,command in [('cxx','g++'),('cat','cat'),('sort','sort'),('pigz','pigz'),('zstd','zstd')]:
+                config[key]=shutil.which(command)
+            cfg=root/'job.json';cfg.write_text(json.dumps(config))
+            subprocess.run([sys.executable,str(SCRIPT),'--config',str(cfg)],check=True,capture_output=True)
+            config['sort_final']=True;cfg.write_text(json.dumps(config))
+            controller=root/'hash_all_deepclust.py'
+            controller.write_text(textwrap.dedent('''\
+                import sys,json,threading,signal
+                from pathlib import Path
+                sys.path.insert(0,sys.argv[3])
+                from hash_all_deepclust import sort_final
+                config=json.loads(Path(sys.argv[2]).read_text());out=Path(config['output_dir'])
+                shards=[json.loads(p.read_text()) for p in sorted((out/'chunks').glob('*.json'))]
+                sort_final(config,out,20,shards,out/'bin/binary_to_hex',threading.Event())
+                signal.pause()
+                '''))
+            child=subprocess.Popen([sys.executable,str(controller),'--config',str(cfg),str(SCRIPT.parent)],
+                                   start_new_session=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            try:
+                result=subprocess.run([sys.executable,str(SCRIPT.with_name('parallel_hash_sort.py')),
+                                       '--config',str(cfg),'--original-pid',str(child.pid)],
+                                      capture_output=True,timeout=40)
+                self.assertEqual(result.returncode,0,result.stderr.decode())
+                for a in (20,10):
+                    receipt=json.loads((output/f'deepclust.all.A{a}.sha256.sorted.json').read_text())
+                    self.assertEqual(receipt['input']['sequences'],4)
+                self.assertEqual(json.loads((output/'status.json').read_text())['status'],'complete')
+                self.assertIsNotNone(child.poll())
+            finally:
+                if child.poll() is None:child.kill()
+                child.wait()
+
     def test_native_offsets_and_invalid_sequences(self):
         with tempfile.TemporaryDirectory() as tmp:
             libpath=Path(tmp)/'hash.so'

@@ -17,10 +17,12 @@ pdfmetrics.registerFontFamily('DejaVu',normal='DejaVu',bold='DejaVuBold',italic=
 styles=getSampleStyleSheet()
 for name in ['Normal','BodyText','Title','Heading1','Heading2','Heading3']:
  styles[name].fontName='DejaVu'
-styles['BodyText'].fontSize=9; styles['BodyText'].leading=13; styles['BodyText'].spaceAfter=7
+styles['BodyText'].fontSize=9; styles['BodyText'].leading=12; styles['BodyText'].spaceAfter=6
+styles['BodyText'].allowWidows=0;styles['BodyText'].allowOrphans=0
 styles['Title'].fontSize=21; styles['Title'].leading=27
 styles['Heading1'].fontSize=14;styles['Heading1'].leading=19;styles['Heading1'].spaceBefore=16
 styles['Heading2'].fontSize=11;styles['Heading2'].leading=15
+for name in ['Heading1','Heading2','Heading3']:styles[name].keepWithNext=True
 styles.add(ParagraphStyle(name='Cell',parent=styles['BodyText'],fontSize=7.5,leading=10,spaceAfter=0))
 styles.add(ParagraphStyle(name='CodeBlock',fontName='DejaVuMono',fontSize=8,leading=11,spaceAfter=9))
 s=Path(args.input).read_text(); _,meta,s=s.split('---',2)
@@ -47,8 +49,14 @@ for node in soup.children:
  elif node.name=='table':
   rows=[[Paragraph(fmt(cell),styles['Cell']) for cell in tr.find_all(['th','td'])] for tr in node.find_all('tr')]
   columns=len(rows[0])
-  widths=([80,143,143,143] if columns==4 else
-          [110,260,139] if node.find('th').get_text().strip()=='Protein accession' else [75,220,180])
+  headers=[cell.get_text().strip() for cell in node.find_all('th')]
+  if columns==4:widths=[80,143,143,143]
+  elif headers[0]=='Protein accession':widths=[110,260,139]
+  elif headers[0]=='Database / source label':widths=[170,180,159]
+  elif headers[0]=='Extracted database':widths=[250,90,169]
+  elif 'Retrieved / requested proteins' in headers:widths=[80,125,304]
+  elif 'Metadata available locally' in headers:widths=[75,210,224]
+  else:widths=[509/columns]*columns
   table=Table(rows,colWidths=widths,repeatRows=1,hAlign='LEFT')
   table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e6edf3')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),0.3,colors.HexColor('#c6cdd4')),('LEFTPADDING',(0,0),(-1,-1),6),('RIGHTPADDING',(0,0),(-1,-1),6),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
   story.extend([table,Spacer(1,10)])

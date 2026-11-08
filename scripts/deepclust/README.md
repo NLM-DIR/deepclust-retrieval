@@ -18,6 +18,17 @@ Allow 64 bytes per input row for the binary pair (1.24 TB for 19.388 billion
 rows), plus compressed final files and external-sort scratch. Alphabets sort
 sequentially to bound scratch and memory use.
 
+To add A10 while a sequential controller is actively sorting A20, use
+`parallel_hash_sort.py --config /absolute/path/to/job.json --original-pid PID`.
+Check available RAM/scratch first: each sort uses its configured buffer.
+The helper validates every completed hash chunk and the original process identity,
+sorts A10 in an isolated directory, and waits for A20's atomic completion receipt.
+It then stops the original controller/process group before its queued A10 can
+duplicate work, promotes A10's verified output and resumes the standard driver.
+Both original hash chunks and the completed A20 result are preserved. Follow
+`parallel_sort_status.json` and `parallel_A10/sort_status.json`. The handoff is
+covered by an end-to-end fixture test.
+
 Optional `compare_references` streams the final sets against existing binary
 reference indexes; it never hashes NR or IPG. Use an empty object to skip
 comparisons. A20/IPG20 and A10/NR10 are separate reference sets; result counts

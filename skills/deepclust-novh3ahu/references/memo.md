@@ -115,3 +115,34 @@ GitLab API (HTTP404). A downloaded-site link or generic-directory HTTP200 may
 return a normal homepage; validate actual file list rather than status alone.
 Remaining required artifact: original GMBC10.039_862 annotation GFF or original
 neighbor JSON retaining c. Do not mark downloaded genome as recovered parent.
+
+
+## 2026-11-07: published NovelFams metadata cached
+
+Official archive: https://zenodo.org/records/10242439 (v2, 2023-12-01).
+The eight selected assets completed at 17:20 EST: 3,148,388,377 bytes,
+verified against inventory size and published MD5. This supersedes earlier
+statements that no bulk metadata URL/cache had been verified. The cache is
+`/netmnt/vast01/cbb01/tolstoy/NovelFams_cache/`; `metadata_ready.json` records
+immutable object paths/checksums, `catalogue/metadata_plan.json` pins selection,
+and `assets/` gives original-name symlinks into checksum-addressed `objects/`.
+All selected files: FESNov_families.fasta.tar.gz,
+FESNov_families.trees.tar.gz, FESNov_fams_stats.tab,
+genome2taxonomy.r202.tab, pLDDT_values.tab,
+FESNov_fams_funct_hab_info.json.gz, plasflow.json.gz, seeker.json.gz.
+The HMM and PDB bundles were not requested. The helper is
+`scripts/deepclust/novelfams_metadata.py`; supply --cache, --inventory,
+--record, --workers and every --files name explicitly. It reuses the shared
+ProjectCache integrity/resume machinery and per-thread SQLite connections.
+
+This is a genome-derived protein-family resource, not a protein-level assembly
+like SRC/MERC. The selected Zenodo assets do not supply the complete original
+nucleotide/genome/GFF archive. The advertised website Downloads page returned
+404. Source assembly plus official native gene-to-contig mapping remains required.
+Family FAA headers retain source@genome@native_gene@taxonomy, not contig IDs.
+The inspected NOV2M07A FAA has GEM gene 3300013902_6_00463 and an exact matching
+31-aa input sequence; that identity does not establish its source contig.
+NOVH3AHU contains the documented UHGG and GMGB native identifiers. The UHGG
+original embedded GFF resolves a full 153,351-nt contig; the current GMGB and
+GEM parent-contig relationships remain unresolved. Do not sequence-remap to
+newer genomes or treat a downloaded genome as a completed gene mapping.
