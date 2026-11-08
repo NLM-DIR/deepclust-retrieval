@@ -29,6 +29,15 @@ Both original hash chunks and the completed A20 result are preserved. Follow
 `parallel_sort_status.json` and `parallel_A10/sort_status.json`. The handoff is
 covered by an end-to-end fixture test.
 
+If cancelling a queued comparison requires retiring the controller, an existing
+comparison worker can continue independently under `finish_hash_comparison.py`.
+Pass the output directory, alphabet, worker PID, Linux process start ticks and
+heartbeat interval explicitly. It checks the exact worker command and validates
+the final query checksum, unique/set counts and reference fingerprint before
+publishing completion. This avoids restarting a long active comparison. Completed
+raw hash chunks can be pruned after retaining their receipts and verified sorted
+output; do not relaunch the full hash driver against a pruned chunk directory.
+
 Optional `compare_references` streams the final sets against existing binary
 reference indexes; it never hashes NR or IPG. Use an empty object to skip
 comparisons. A20/IPG20 and A10/NR10 are separate reference sets; result counts
