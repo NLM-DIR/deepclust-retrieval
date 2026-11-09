@@ -196,22 +196,28 @@ additional collection consent; its mapping to VAST remains unverified. Public
 NCBI/NLM collection searches did not establish a destination for this cache.
 
 The user selected the existing IMG cache disk. Globus Connect Personal 3.3.2 was
-downloaded from the official Linux distribution and unpacked under
-`/home/tolstoy/.local/share/globus-connect-personal/`. Registration was started as
-`tolstoy-cbbdev12-IMG-incoming` and is waiting for the official `gcp_install`
-authorization flow. CLI login and Connect Personal registration require separate
-consent. No receiving service is running yet. Intended receiving directory:
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/globus_incoming`.
+installed under `/home/tolstoy/.local/share/globus-connect-personal/` and registered
+successfully with separate official `gcp_install` authorization.
 
-After registration, restrict `~/.globusonline/lta/config-paths` to that directory
-with sharing disabled and read/write enabled (`/absolute/incoming/path,0,1`),
-before starting the receiving service. Do not expose the default whole home
-folder, the cache credential directory or the existing source objects. Verify
-connection status and collection listing before calling the destination usable.
+| Receiving configuration | Verified value |
+|---|---|
+| Host | `cbbdev12.be-md.ncbi.nlm.nih.gov` |
+| Collection name | `tolstoy-cbbdev12-IMG-incoming` |
+| Collection UUID | `c9eb4d32-dc54-11f1-8b1d-0affd629e535` |
+| Collection-visible and local directory | `/netmnt/vast01/gp/home/tolstoy/IMG_cache/globus_incoming` |
+| Path permission | Read/write for that incoming directory, sharing disabled |
+| Background receiver | Detached `globusconnectpersonal -start`; log outside repository at `/home/tolstoy/.local/share/globus-connect-personal/receiver.log` |
+
+The receiver reported connected/idle, and an authenticated `globus ls` of the
+incoming directory succeeded. `~/.globusonline/lta/config-paths` contains only the
+incoming directory with flags `0,1`; the configuration root is mode 0700 and path
+file mode 0600. Existing source objects and credentials are outside the exposed
+path. No reboot autostart has been configured. Check receiver status after a host
+restart before submitting transfers. This configuration is for this user's
+account and does not establish a general institutional Globus service.
 See [official Linux setup and path permissions](https://docs.globus.org/globus-connect-personal/install/linux/).
 
-The next operational checks are: complete Connect Personal registration,
-restrict and verify the receiving directory, submit one
+The next operational checks are: confirm a JGI Globus staging request for one
 already-authorized JGI file through the Globus route, preserve its accepted request
 receipt, and verify staging plus transfer before scaling to the selected batch.
-This documentation change submits no restoration or transfer tasks.
+No JGI restoration or file-transfer task was submitted during receiver setup.

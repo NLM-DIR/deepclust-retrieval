@@ -898,3 +898,16 @@ limits, trace-ID handling and the absence of a documented user-side cleanup
 control are in the linked restoration-diagnostics reference. No local cache
 cleanup was performed or authorized as a solution to this provider-side problem.
 Numeric results and diagnostic receipts are consolidated in project-evidence.json.
+
+
+## Globus receiver verified (2026-11-09)
+
+Official CLI authorization succeeded as tolstoy@nih.gov. Separate Connect Personal
+registration completed for collection c9eb4d32-dc54-11f1-8b1d-0affd629e535,
+name tolstoy-cbbdev12-IMG-incoming. The detached receiver runs on cbbdev12 and
+exposes only /netmnt/vast01/gp/home/tolstoy/IMG_cache/globus_incoming with
+read/write enabled and sharing disabled. Connected status and authenticated
+directory listing were verified. Existing cache objects and credentials are not
+exposed. No JGI Globus staging/transfer has yet been demonstrated, and the earlier
+provider restoration-capacity blocker is not proved bypassed. See repository
+docs/globus-jgi.md for explicit installation paths, monitoring and cache import.
