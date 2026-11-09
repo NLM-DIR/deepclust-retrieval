@@ -148,3 +148,31 @@ agnostos directory. Read-only source probes are cached in AGNOSTOS_cache/catalog
 as other_sources_refresh_20261109_*.json and osd_alternate_host_probe_20261109_*.json.
 Consolidated evidence: agnostos_UBA_archive_recovery_20261109. Previous 14-case
 pending status above is historical and superseded by this completed retry.
+
+
+### 2026-11-09: working HMP HTML versus unavailable services
+
+The user supplied https://www.hmpdacc.org/hmp/ . A direct live GET returns
+HTTP200 with the HMP1 archive page. Its Download Instructions page at
+/hmp/resources/download/ also returns HTTP200 and documents authenticated
+ascp downloads from aspera.hmpdacc.org using a DCC username/password. Both
+aspera.hmpdacc.org and aspera.ihmpdcc.org fail DNS resolution here. No live
+Aspera transfer or credential validation was possible; do not ask for credentials
+as though that alone would repair this endpoint. The remote original assembly
+path is not verified.
+
+The legacy browser and portal HTML/JavaScript are retrievable, but that does
+not prove their backends work. The portal app's fetch_config() explicitly GETs
+/api/custom; this returns HTTP404 HTML on the same host. The old search script
+uses /ajax/node-counts-default.php, also HTTP404 HTML. Cached exact HTML/JS
+and backend response probes are in AGNOSTOS_cache/catalogue under
+hmpdacc_hmp_live_20261109.json, hmpdacc_live_routes_20261109_*.json,
+hmpdacc_live_js_20261109_*.json and hmpdacc_live_backend_20261109_*.json.
+
+Provenance correction: the S3 directory ssasm_2012 was obtained from the
+search engine indexed HMPDACC data.php page; live requests to ihmpdcc.org
+data.php timed out. The example complete object URL was constructed using
+a preserved CFDE filename, not obtained from a successful bucket listing.
+Neither that URL nor its precise key is verified. An independent anonymous
+bucket-prefix listing returns HTTP403 AllAccessDisabled. This is an access
+result, not evidence that an individual object exists at the constructed key.
