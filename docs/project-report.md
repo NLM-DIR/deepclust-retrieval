@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-08"
+date: "Updated 2026-11-09"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -372,9 +372,11 @@ The protein index contains **220,799,163 FASTA headers / 220,413,380 distinct na
 
 IMG/VR members in DeepClust usually carry **IMG/JGI identifiers**, not a separate IMG/VR prefix. Full-database matching found **44,183,272 exact native-ID memberships**, associated with **7,673,734 viral units**. An additional 2,258,417 legacy-name candidates remain a separate class. There are **25,795 exact-ID cases with multiple taxon assignments**; native-ID overlap alone is not proof of globally unambiguous taxon provenance or a release-wide amino-acid validation. These are overlap counts within IMG, not an additional source to add to the full-database census.
 
-For the original search subjects, **33 exact IMG/VR matches** were recovered; three further legacy-name candidates remain labelled. For expanded clusters, **all 8,564 exact-ID proteins have nucleotide records**. **8,536 have full original scaffolds** and **28 currently have only a viral region**. The resolver uses whole viral records when they are the source scaffold and checks cached IMG original scaffolds for missing host context. The cache supplied three additional full host scaffolds covering five exact proteins.
+For the original search subjects, **33 exact IMG/VR matches** were recovered; three further legacy-name candidates remain labelled. For expanded clusters, **all 8,564 exact-ID proteins have nucleotide records**. **8,550 now have full original scaffolds** and **14 still have only a viral region** (cache refresh 2026-11-09). The resolver uses whole viral records when they are the source scaffold and checks cached IMG original scaffolds for missing host context. The refreshed cache supplies 16 full host scaffolds covering 19 exact proteins, including 13 newly recovered scaffolds covering 14 previously unresolved proteins.
 
-The broader candidate-inclusive export contains 9,196 proteins (8,564 exact plus 632 legacy candidates), 8,075 viral nucleotide records and three supplementary host scaffolds. Candidate exports are opt-in and are not counted as confirmed exact mappings. There are 35 remaining full-scaffold gaps in that broader set: 28 exact and seven legacy cases. Original rows and fields are preserved; eight supported extra links expand 174,543 input rows to 174,551 mapping rows. FASTA lengths/checksums were validated.
+The broader candidate-inclusive export contains 9,196 proteins (8,564 exact plus 632 legacy candidates), 8,075 viral nucleotide records and 16 supplementary host scaffolds. Candidate exports are opt-in and are not counted as confirmed exact mappings. There are now 21 remaining full-scaffold gaps in that broader set: 14 exact and seven legacy cases. Original rows and fields are preserved; eight supported extra links expand 174,543 input rows to 174,551 mapping rows. FASTA lengths/checksums were validated.
+
+The targeted parent-project acquisition has 12 projects fully cached and indexed; nine project bundles remain archived with no accepted new JGI restoration request. Globus successfully transferred a tutorial file into the cache disk, but JGI Globus staging returned HTTP 500 for both archived and restored source files. An ordinary grouped download of the same restored file succeeded; the exact staging exception is not exposed. No additional IMG/VR catalogue download is needed.
 
 A full viral record is not automatically a full host scaffold. Proviral boundaries, coordinates and record kind remain explicit. For multi-record viral bins, membership alone may leave the protein's specific contig ambiguous; the generic resolver labels that outcome instead of choosing arbitrarily. No such ambiguity occurred in the selected exact-hit export.
 
@@ -474,7 +476,7 @@ The IMG/GOLD search database has 460,567 GOLD analysis records and 637,738 seque
 1. **IMG/M:** extend ranked project discovery and full-project acquisition, complete indexes and refresh hit extraction. The initial 98-project plan is smaller than the expanded input. Historical preparation left 7,973 genes without an unambiguous project/taxon; that count requires reconciliation with later cache/catalogue updates before being treated as the current unresolved total.
 2. **IMG bulk interface:** retain the provider-side BioPerl failure and small-export benchmarks as evidence. Do not confuse the 25,000-ID cart capacity with the 10-scaffold immediate FASTA limit. Persist complete source bundles and indexes; retain restoration request identities and retryable failures.
 3. **MGnify:** investigate 7,882 occurrence-release misses and the 27 processed-assembly cases. Do not describe the finished current queue as still downloading metadata, or equate portal 404s with missing proteins. Recover historical official relations where available.
-4. **IMG/VR:** the selected cache and batch resolver are complete. Recover original host scaffolds for the 28 exact cases with viral-region-only DNA, and retain taxon/bin ambiguity safeguards for future inputs.
+4. **IMG/VR:** the selected cache and batch resolver are complete. Continue recovery of original host scaffolds for the remaining 14 exact cases with viral-region-only DNA, and retain taxon/bin ambiguity safeguards for future inputs.
 5. **Other sources:** pursue original AGNOSTOS/Metaclust assemblies and official crosswalks; complete arbitrary TOPAZ and NovelFams mappings. SRC/MERC LOGAN tests remain labelled candidates, not official recovered parent relationships.
 6. Preserve original hit fields, protein sequences, duplicate rows, all official one-to-many links, exact versions and explicit failure reasons. Report proteins, relations, nucleotide records, source files and indexes separately. Do not substitute CDS, backtranslation, homologues or unverified newer assemblies for full original source records.
 
@@ -547,6 +549,8 @@ Join by full DeepClust member accession, excluding the 632 labeled IMG/VR legacy
 | Viral region only, no full original scaffold recovered | **28** |
 
 Check: 15,107 + 8,564 - 1,319 = 22,352; 22,324 + 28 = 22,352. “Checked” here covers nucleotide extraction/identity/length/integrity and official identifier links, not universal AA equality. These are the already extracted frozen results, not the newer index-eligibility totals in question 12.
+
+The table above is the frozen November 8 audit snapshot. The November 9 targeted cache refresh additionally verifies full original scaffolds for 14 of those 28 region-only proteins. This changes genomic context, not IMG/VR membership or its count of proteins with any nucleotide record. The current IMG/VR-specific totals are in the retrieval section; the historical shared-cache overlap calculation remains preserved.
 
 ## 9. What retrieved protein means, and occurrence limits
 
@@ -692,4 +696,4 @@ The references below include actual source papers and official documentation. A 
 
 The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, completed A20/IPG20 comparison and NR classification results, stop-symbol validation, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
 
-The example's durable output root is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/`. NR receipts are under `nr/internal_public_fallback_20261106/`; refreshed IMG extraction is `jgi/shared_cache_extract_20261107/`; IMG/VR exact/candidate validations are under `imgvr/resolved_20261107/`. The MGnify task database distinguishes each completed and unresolved outcome. IMG server-export diagnostics remain under the project workspace's `reports/img_workspace_340_export_20261106/`.
+The example's durable output root is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/`. NR receipts are under `nr/internal_public_fallback_20261106/`; refreshed IMG extraction is `jgi/shared_cache_extract_20261107/`; Frozen IMG/VR exact/candidate validations are under `imgvr/resolved_20261107/`; the November 9 host-context refresh is `imgvr/resolved_20261109/`, with full original scaffolds in `host_scaffolds/full_contigs.fna`. The MGnify task database distinguishes each completed and unresolved outcome. IMG server-export diagnostics remain under the project workspace's `reports/img_workspace_340_export_20261106/`.

@@ -424,3 +424,24 @@ docs/globus-jgi.md. Do not blindly retry POSTs, ask for another token without an
 authentication failure, or remove local cache data. Web and CLI collection consent
 are separate; a CLI ConsentRequired error is not JGI's staging HTTP500. The public
 tutorial path is /home/share/godata/, not /share/godata/.
+
+
+## Targeted host-scaffold refresh (2026-11-09)
+
+The complete selected IMG/VR viral release remains cached. Cache-only refresh of
+the existing expanded-hit mapping recovered additional full original scaffolds
+from newly indexed IMG/M projects. Aggregate totals and artifact fingerprints are
+in records.imgvr_host_refresh_20261109 in the one data/project-evidence.json file.
+Current output is imgvr/resolved_20261109/ beside the frozen resolved_20261107/
+result. protein_to_nucleotide.tsv and viral_records.fna reuse the frozen originals;
+new full original scaffolds and every input alignment/protein field are in
+host_scaffolds/full_contigs.fna and host_scaffolds/protein_to_contig.tsv. The
+unresolved_original_scaffolds.tsv and summary.json reflect refreshed coverage.
+
+Validation checked each found IMG contig ID against the IMG/VR original scaffold
+and its explicit taxon/project, then checked exported FASTA lengths and uppercase
+SHA-256 against mapping receipts. No found row failed these checks. Existing
+recoveries were retained. This remains identifier/sequence-integrity validation,
+not supplied-AA equality or translated-CDS validation. The selected acquisition
+is limited to the original parent-project batch; it does not acquire all source
+projects in the complete viral catalogue.

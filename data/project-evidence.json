@@ -7300,6 +7300,62 @@
         "awaiting_restoration_files": 9,
         "scope": "existing 21-project IMG/VR parent-project batch; distinct files, not distinct projects"
       }
+    },
+    "imgvr_host_refresh_20261109": {
+      "checked": "2026-11-09T11:16:19.205847-05:00",
+      "scope": "Current expanded BLAST members; exact native-ID mappings distinguished from legacy candidates. No missing-project names are added to documents.",
+      "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109",
+      "previous_exact_region_only": 28,
+      "newly_full_scaffold_proteins": 14,
+      "new_full_scaffolds": 13,
+      "exact_IMGVR_proteins": 8564,
+      "exact_full_original_scaffold_proteins": 8550,
+      "exact_region_only_remaining": 14,
+      "legacy_full_scaffold_candidates_pending": 7,
+      "cached_indexed_source_projects": 12,
+      "remaining_archived_source_projects": 9,
+      "host_scaffolds": {
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/host_scaffolds",
+        "requested_proteins": 48,
+        "found_proteins": 19,
+        "mapping_scopes_requested": 48,
+        "mapping_scopes_found": 19,
+        "full_contigs": 16,
+        "status": "finished_with_unresolved"
+      },
+      "validation": {
+        "all_found_original_scaffold_ids_and_taxa_match": true,
+        "full_scaffold_lengths_and_sha256_checked": true,
+        "original_mapping_and_viral_sequences_reused_unchanged": true,
+        "amino_acid_translation_tested": false
+      },
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/summary.json",
+          "bytes": 3859,
+          "sha256": "24f83d8705a7a7ff6b95870ab049b496281df3c8ec31affa779562f650920d16"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/host_scaffolds/summary.json",
+          "bytes": 1492,
+          "sha256": "f88d07602ab83c098a6cf8ca825f9d4f9860ed35d66facb43f70173a32471eee"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/host_scaffolds/protein_to_contig.tsv",
+          "bytes": 66726,
+          "sha256": "3405f301a3d9bf554cac051633754149ec4e0c29d96fab8270f8fad186ab29a5"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/host_scaffolds/full_contigs.fna",
+          "bytes": 2130729,
+          "sha256": "86e0c73e41faf983e4dc2e0643d4948ee0fa0e91eacca1ea2f234b16a004ec05"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/unresolved_original_scaffolds.tsv",
+          "bytes": 25470,
+          "sha256": "99ca9a9311ea28466f8c2c3b6c9e05e0a59743cf739c2498d0c51ae925e6b0e5"
+        }
+      ]
     }
   },
   "report_validation": {
