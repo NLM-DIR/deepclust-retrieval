@@ -205,7 +205,7 @@ def source_records(path, asset):
     elif fmt in ['tar.gz','tar.bz2','tar']:
         with tarfile.open(path,'r|*') as tar:
             for member in tar:
-                if not member.isfile() or not re.search(r'\.(?:fna|fa|fasta)(?:\.gz)?$',member.name,re.I):
+                if not member.isfile() or not re.search(r'\.(?:fna|fa|fasta|fsa)(?:\.gz)?$',member.name,re.I):
                     continue
                 with tar.extractfile(member) as handle:
                     raw=gzip.GzipFile(fileobj=handle) if member.name.endswith('.gz') else handle

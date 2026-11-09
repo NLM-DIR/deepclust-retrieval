@@ -120,3 +120,31 @@ Summary and fingerprints are in data/project-evidence.json under
 agnostos_contig_identifier_recovery_20261109. Preserve the pre-recovery SQLite
 backup and all source files. The generic resolver now reads official NCBI
 assembly-report aliases and supports streamed tar members without seeking.
+
+
+### 2026-11-09: all remaining UBA/GTDB cases recovered
+
+The retry recovered all 14 UBA proteins from seven genomes as 13 full contigs,
+using only the two existing MD5-verified release86 archives. In addition to
+the streaming text-reader error, the tar member filter skipped `.fsa` FASTA
+files. Add `.fsa` to the supported FASTA extensions; the fixture now exercises
+an uncompressed `.fsa` member inside a streamed tar.gz archive. All saved
+lengths and SHA256 values were checked; no translation or sequence matching.
+All 183 GTDB-derived inputs are recovered. Production now has 3,280 downloaded,
+1,643 unresolved proteins and 3,255 distinct nucleotide records (including
+original GOS reads, which must not be labelled assembly contigs).
+
+Only HMP 1,470/385 samples, Malaspina 92/33 and OSD 81/43 remain. Fresh HMP
+checks: S3 AllAccessDisabled, legacy DRS DNS failure, portal API HTTP403. The
+MPI MicroB3 website responds but tested OSD assembly paths return HTTP404;
+mb3is.megx.net fails DNS. The apex megx.net website serves unrelated content,
+not a verified mirror. The ENA analysis inventory for PRJNA330770 returns a
+header with no rows; this does not prove original Malaspina assemblies absent
+from every archive. Continue discovery of original RAY-Meta assets, not later
+MEGAHIT replacements. Keep original source/sample distinctions.
+
+Receipt: investigation_20261109/UBA_recovery.complete.json under the run's
+agnostos directory. Read-only source probes are cached in AGNOSTOS_cache/catalogue
+as other_sources_refresh_20261109_*.json and osd_alternate_host_probe_20261109_*.json.
+Consolidated evidence: agnostos_UBA_archive_recovery_20261109. Previous 14-case
+pending status above is historical and superseded by this completed retry.

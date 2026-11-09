@@ -60,7 +60,7 @@ class AgnostosTests(unittest.TestCase):
             self.assertEqual(ncbi_isolate_contig_aliases('# Isolate: UBA1\n'+report),{})
             archive=root/'source.tar.gz';body=b'>UBA739_contig_1333\nACGTACGTACGT\n'
             with tarfile.open(archive,'w:gz') as tar:
-                member=tarfile.TarInfo('GB_GCA_1.1.fna');member.size=len(body);tar.addfile(member,io.BytesIO(body))
+                member=tarfile.TarInfo('GB_GCA_1.1.fsa');member.size=len(body);tar.addfile(member,io.BytesIO(body))
             self.assertEqual(extract_records(archive,dict(url='fixture',format='tar.gz'),[row])['protein']['sequence'],'ACGTACGTACGT')
 
     def test_corrupt_exports_and_environmental_false_accessions(self):

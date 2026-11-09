@@ -2,6 +2,38 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "agnostos_UBA_archive_recovery_20261109": {
+      "completed": "2026-11-09T15:51:20.562206-05:00",
+      "recovered_proteins": 14,
+      "unique_full_contigs": 13,
+      "translation_performed": false,
+      "all_saved_lengths_and_sha256_checked": true,
+      "receipt": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/investigation_20261109/UBA_recovery.complete.json",
+        "sha256": "860b44e841b67da3d5364d502ee5cfea7224cc52a7687c74d08345313c788a0f"
+      },
+      "cause": "Streaming tar reader previously failed on seekable; FASTA member selection additionally skipped .fsa files. All 14 now recovered by original identifiers from both existing MD5-verified source bundles.",
+      "production_downloaded": 3280,
+      "production_unresolved": 1643,
+      "production_unique_records": 3255,
+      "remaining": {
+        "HMP": {
+          "proteins": 1470,
+          "samples": 385,
+          "blocker": "Original S3 HTTP403 AllAccessDisabled; legacy DRS DNS failure; portal API HTTP403"
+        },
+        "MALASPINA": {
+          "proteins": 92,
+          "samples": 33,
+          "blocker": "No verified original 116-sample RAY-Meta assembly asset; PRJNA330770 ENA analysis query returned header only, not proof of global absence"
+        },
+        "OSD": {
+          "proteins": 81,
+          "samples": 43,
+          "blocker": "Original mb3is.megx.net DNS failure; attempted alternate MPI assembly paths HTTP404; apex megx.net serves unrelated content and is not a verified data mirror"
+        }
+      }
+    },
     "agnostos_contig_identifier_recovery_20261109": {
       "proteins": 35,
       "unique_contigs": 29,
