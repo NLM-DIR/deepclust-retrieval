@@ -7642,6 +7642,319 @@
         "https://docs.mgnify.org/src/docs/mgnify-proteins-contig-sequences.html",
         "https://docs.mgnify.org/src/docs/mgnify-proteins-parquet-queries.html"
       ]
+    },
+    "mgnify_metadata_miss_investigation_20261109": {
+      "updated": "2026-11-09T13:08:04.176732-05:00",
+      "requested_metadata_misses": 7882,
+      "current_release": "2026_07",
+      "exact_sequence_membership": {
+        "found": 0,
+        "absent": 7882,
+        "positive_controls_found": 10,
+        "positive_controls_requested": 10,
+        "candidate_row_groups": 10817,
+        "compressed_ID_column_bytes": 5327013301,
+        "ID_scan_seconds": 343.61409469740465,
+        "footer_acquisition_excluded_from_scan_timer": true,
+        "source": {
+          "source": {
+            "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/mgy_protein_sequences.parquet",
+            "bytes": 1113502562012,
+            "etag": "\"10341ecb6dc-6561b4f4a4bb6\"",
+            "last_modified": "Wed, 08 Jul 2026 15:39:14 GMT"
+          },
+          "footer_sha256": "2d8f719deb5bd447abc9223bc0a87e965cc3ec9b79b7ed4ce0292a17ae188c13",
+          "column": "protein_id",
+          "input_sha256": "ef24fa44e52bd6a20e3015e83315c661e1e64487fe358c4dc4894103948b7fc2"
+        },
+        "full_sequence_file_downloaded": false
+      },
+      "input_characteristics": {
+        "n": 7882,
+        "min": 21,
+        "max": 878,
+        "median": 200.0,
+        "less_than_50": 301,
+        "less_than_100": 1304,
+        "with_X": 0,
+        "with_stop": 0,
+        "IDs": [
+          124445,
+          3835347101
+        ]
+      },
+      "historical_2019": {
+        "complete_scan": {
+          "completed": "2026-11-09T13:03:14.993849-05:00",
+          "release": "2019_05",
+          "source": {
+            "name": "mgy_assemblies.tsv.gz",
+            "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2019_05/mgy_assemblies.tsv.gz",
+            "bytes": 4328717327,
+            "md5": "ea857dce8834b95b3abdfe00a157bbe7",
+            "seed_prefix": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2019_05/partial/868a782f8bf029a6d4125ca15e79a67f80038c4c4066850b95a22ab219e42841.partial"
+          },
+          "cached_path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2019_05/range_objects/mgy_assemblies.tsv.gz/mgy_assemblies.tsv.gz",
+          "version": "ea857dce8834b95b3abdfe00a157bbe7",
+          "reused": false,
+          "scan": {
+            "input": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2019_05/range_objects/mgy_assemblies.tsv.gz/mgy_assemblies.tsv.gz",
+            "input_bytes": 4328717327,
+            "requested_ids": 7883,
+            "scanned_rows": 1106951200,
+            "uncompressed_bytes": 34343496800,
+            "matched_rows": 2177,
+            "matched_unique_ids": 2177,
+            "elapsed_seconds": 194.845
+          },
+          "ids_sha256": "c54b1d2cfb2f86eadd5ac898ef9afade9b2f1fd91a66a8d779d3e0371e3749fd",
+          "scanner_sha256": "f51e54bbc97a57cf7dd222a3f4d75a1bcf1f647d362f03353ba0a2fc6d70bc6a"
+        },
+        "matched_input_proteins": 2176,
+        "distinct_assemblies": 1467,
+        "protein_assembly_pairs": 2444,
+        "examples": [
+          {
+            "protein": "Mgnify_MGYP000883037566",
+            "assemblies": [
+              "ERZ773441"
+            ]
+          },
+          {
+            "protein": "Mgnify_MGYP000087795005",
+            "assemblies": [
+              "ERZ650847"
+            ]
+          },
+          {
+            "protein": "Mgnify_MGYP000033044648",
+            "assemblies": [
+              "ERZ509010"
+            ]
+          }
+        ],
+        "unmatched_input_proteins": 5706,
+        "positive_control": {
+          "protein": "MGYP001156465997",
+          "assembly": "ERZ841183",
+          "found": true
+        },
+        "counting_unit": "Exact original MGYP-to-assembly relations; this is not full-contig recovery",
+        "archive_validation": {
+          "completed": "2026-11-09T13:00:00.009394-05:00",
+          "source": {
+            "source": {
+              "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2019_05/mgy_assemblies.tsv.gz",
+              "bytes": 4328717327,
+              "etag": "\"10202fc0f-58b0db78c8fe4\"",
+              "last_modified": "Tue, 11 Jun 2019 15:11:53 GMT"
+            },
+            "md5": "ea857dce8834b95b3abdfe00a157bbe7",
+            "chunk_bytes": 33554432,
+            "name": "mgy_assemblies.tsv.gz"
+          },
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2019_05/range_objects/mgy_assemblies.tsv.gz/mgy_assemblies.tsv.gz",
+          "sha256": "0711fea17688fef48238277efc59ebb9d834e66c549f3ddee2eab4740c2f0b55",
+          "bytes": 4328717327
+        },
+        "assembly_separator": ",",
+        "parent_cache_audit": {
+          "assemblies": 1467,
+          "with_cached_analysis_listing": 1114,
+          "with_cached_processed_index": 942,
+          "missing_input_proteins_with_an_indexed_parent_assembly": 1271,
+          "scope": "Positive cached observations through saved listings only; no live absence or exhaustive negative cache census claim"
+        }
+      },
+      "historical_2022": {
+        "sequence_prefix": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_proteins_1.fa.gz",
+          "compressed_bytes": 33554432,
+          "headers_seen": 263391,
+          "min_id": 106,
+          "max_id": 32120065,
+          "matches": [
+            {
+              "accession": "MGYP000025871056",
+              "header": "MGYP000025871056",
+              "length": 452,
+              "supplied_AA_equal": true
+            }
+          ],
+          "scope": "Prefix only; last potentially truncated record excluded; no whole-file absence claim"
+        },
+        "occurrence_prefix": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_seq_metadata_1.tsv.gz",
+          "compressed_bytes": 33554432,
+          "scanned_complete_lines": 536841,
+          "min_id": 1,
+          "max_id": 1237402,
+          "matches": [],
+          "scope": "Prefix only; no whole-file absence claim"
+        },
+        "provider_note": "README explicitly acknowledges sequences without FL, biome or ERZ metadata. One bare-header protein MGYP000025871056 matches the supplied 452-aa sequence exactly. No causal extrapolation to all missing inputs.",
+        "sampling": "First 32 MiB of first protein and occurrence files; neither a complete historical-release scan nor a random sample",
+        "example_2019_assembly": "ERZ650754"
+      },
+      "interpretation": {
+        "current_release": "All 7,882 original accessions are absent from both current all-protein sequences and occurrence metadata; a representative API 404 was not used as absence evidence.",
+        "formal_removal_reason": "Not established for the whole set; no claim that all were suppressed, deleted biologically, or necessarily absent under different accessions.",
+        "normalization": "ID-only comparison is independent of AA normalization; all 7,882 supplied proteins contain only the standard 20 amino acids.",
+        "nucleotide_counts": "This investigation does not itself add recovered full contigs to the production resolver state."
+      },
+      "reproducibility": {
+        "canonical_probe_code_commit": "55bc254",
+        "execution": "Working-tree probes were committed as 55bc254; production ID scan started before the commit and before a diagnostic/cancellation refinement. Exact raw source/range and input fingerprints are retained.",
+        "input": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/targets.tsv",
+          "bytes": 189231,
+          "sha256": "ef24fa44e52bd6a20e3015e83315c661e1e64487fe358c4dc4894103948b7fc2"
+        },
+        "configuration": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/sequence_probe.config.json",
+            "bytes": 299,
+            "sha256": "392c596f0fe6875d6c8d077a6196f6ae7ebf22cd552d6198a61ea5ebffa03985"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_probe.config.json",
+            "bytes": 745,
+            "sha256": "2d56106e81a22cc4a14d8872617655de61efa12b75702d3fd09285643a70f300"
+          }
+        ],
+        "completion_receipts": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/membership_2026_07/complete.json",
+            "bytes": 901,
+            "sha256": "42e653c2559fd59532684dc4a93a0895777e8af5c34e84e0a88f40bf0df1527e"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/membership_2026_07/source.json",
+            "bytes": 465,
+            "sha256": "a2ca9393c89f478965064e5500641af89b43b932a0ea25f1150d99acaeac018d"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/membership_2026_07/scan.sqlite",
+            "bytes": 1069056,
+            "sha256": "d8d80bd68b862eec72c355d10d63fe25392f24cec6e7ef40802f884006d17fd0"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_2019/mgy_assemblies.tsv.gz.complete.json",
+            "bytes": 1228,
+            "sha256": "f737c2b7896429519c5d43c0e093086caaf6bd1c15180e2431fdf045dc33aee9"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2019_05/range_objects/mgy_assemblies.tsv.gz/complete.json",
+            "bytes": 682,
+            "sha256": "2c704e199ae5ef4e7b38d1652e7604d8b7199f78883bb388758f494a1851462c"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_parent_cache_audit.json",
+            "bytes": 565900,
+            "sha256": "8c145d0b13f9f5266055718c5c24ed3c85b728391c938906621c759897025ac8"
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/membership_2026_07/membership.tsv",
+            "bytes": 228607,
+            "sha256": "b74cfc2718f901c62d9f637d52613f6b34c78cc25a38cf5e40154fe446059e58"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/accession_classification.tsv",
+            "bytes": 1336303,
+            "sha256": "ffaaa0322add4147620f5a08b419cb0c213aebee129100faf3610b0cadede291"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_2019/mgy_assemblies.tsv.gz.matches.tsv",
+            "bytes": 61459,
+            "sha256": "8f8159afe05da931679cf6771573f025bac5094e48ffa07219bc44b713c8402c"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_2019/mgy_assemblies.tsv.gz.protein_assemblies.tsv",
+            "bytes": 151910,
+            "sha256": "60155751022a4b56781785156ad3d09637c383cba28a32af00bb9348f4a86170"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_2019_required_assemblies.tsv",
+            "bytes": 17650,
+            "sha256": "28a47c263f0c3d1dcf8f04818c68541e48422b81fd18544e3a677c534a3a950d"
+          }
+        ],
+        "program_sources": [
+          {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/probe_parquet_ids.py",
+            "bytes": 10063,
+            "sha256": "6a0273cf8d7574bf678bd977328b5c2b12ea1b0bacaee50ad98cdc784a9789d9"
+          },
+          {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/probe_mgnify_legacy.py",
+            "bytes": 4111,
+            "sha256": "02e8725b2f33bb951c109f00357ba5fae9bc8fa09e6248f7edca27fe2bc761f5"
+          },
+          {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/cache_http_ranges.py",
+            "bytes": 6401,
+            "sha256": "aba83e80aa13fea039c44e2421d2ef3afe0ce587982d2cf8209b3ab8039e5c30"
+          },
+          {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/src/deepclust/scan_gzip_mgyp_ids.cpp",
+            "bytes": 3526,
+            "sha256": "718c8ee6c7a5ddbb3142a72b2eb9e08ebc47dc469cff285f876a1f498ffdc7b1"
+          }
+        ],
+        "historical_documents": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2019_05.README.txt",
+            "bytes": 3315,
+            "sha256": "b9448ee095fba1884dcabc08cccab784d1526c3450190670a0def3604d7c67df"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2019_05.md5sum.txt",
+            "bytes": 1065,
+            "sha256": "08caab7af7fc4a611403df827ebb07948cfd54547b81deebe3d1b1d7fbc6f4f9"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2022_05.README.txt",
+            "bytes": 4861,
+            "sha256": "6f5884e128ea1beaeb5519fa64dd212067db43e7cb8acaee946c62a470494bbf"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2023_02.README.txt",
+            "bytes": 4661,
+            "sha256": "e0908bba1dc86c49e8f0305aa6adfa936257b5f2c5caad67a915745da15c6117"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2024_04.README.txt",
+            "bytes": 4007,
+            "sha256": "d3c00151d35160b388c7a527ecacdae7a33ac7981672504ee332465ffc8d049d"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2026_07.README.md",
+            "bytes": 32897,
+            "sha256": "a8ad73aff012e15d9db3e47153e0f997b98650a737387d806a797200a7cf8e74"
+          }
+        ],
+        "prefix_artifacts": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2022_05.proteins_1.prefix.gz.part",
+            "bytes": 33554432,
+            "sha256": "06de5f88e0af5242ac4137db30f76a64eec0dbe99b02fed66213717083fdbf24"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/2022_05.seq_metadata_1.prefix.gz.part",
+            "bytes": 33554432,
+            "sha256": "8d055ac2f0496f92d62fe67bee3ddf2836f1517d947416b14fecd65f1a59e053"
+          }
+        ],
+        "normalization_code_commit": "6915675",
+        "normalization_method": "Release-specific comma-separated 2019 assembly lists expanded to one row per parent, preserving raw source rows and duplicates; semicolon assumptions are rejected by a regression fixture."
+      },
+      "references": [
+        "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2019_05/",
+        "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt",
+        "https://docs.mgnify.org/src/docs/mgnify-proteins-parquet-queries.html"
+      ]
     }
   },
   "report_validation": {

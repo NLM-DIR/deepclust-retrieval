@@ -285,3 +285,34 @@ Configs/examples define release, URLs, transfer limits, retries and concurrency;
 pass input/cache/output/executable paths explicitly. Live investigation receipts:
 `nucleotide_by_db/mgnify/metadata_misses_20261109/` and the persistent
 `MGnify_cache/membership_2026_07/`. No source-resolver state is reset by these probes.
+
+
+### 2026-11-09: complete historical assembly-link scan
+
+The entire verified 2019_05 assembly table (1,106,951,200 rows) yields 2,176
+missing-input proteins and 2,444 distinct MGYP/ERZ relationships across 1,467
+assemblies. The remaining 5,706 inputs are absent from that table. The native
+scan completed in 194.845 seconds; one independent positive-control protein is
+excluded from these counts. All source fields and parent multiplicity survive.
+
+Important schema difference: 2019 assembly lists use commas, not the semicolons
+used in the 2022 release description. `assembly_separator` is explicit per file
+in configuration. `normalize_assemblies` validates each ERZ and preserves every
+parent and raw source row; a fixture rejects using the wrong delimiter. Do not
+carry a newer release's schema backward without inspecting the original fields.
+
+MGYP000025871056 has source assembly ERZ650754 in 2019 and a bare-header exact
+452-aa sequence in the official 2022 FASTA prefix. A full original contig has
+not yet been identified for it. Positive cached listing/index checks found 942
+processed assemblies, parents for 1,271 of the recovered 2,176 inputs. Cached
+absence is not a live/global availability result. The next mapping asset is the
+2019 gene-header dump; this investigation has not downloaded/indexed those four
+large header files and has not inflated the production nucleotide counts.
+
+Per-accession classification: live `metadata_misses_20261109/accession_classification.tsv`.
+Raw exact matches and normalized one-parent-per-row exports: `legacy_2019/`.
+Consolidated evidence, checksums, controls and source-reason limits are in
+`data/project-evidence.json` under `mgnify_metadata_miss_investigation_20261109`.
+Current-accession absence is established; formal suppression/merging reasons for
+all missing IDs are not established. Do not substitute a representative or a
+similar protein's parent.
