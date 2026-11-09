@@ -18,7 +18,14 @@ to this repository, and keep installed source memos synchronized.
 Read [the MGnify procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: the complete2026_07occurrence metadata scan mapped41,343of49,225requested proteins. Full-contig retrieval is running with four explicitly configured workers and shared assembly indexes. Pipeline4.1currently uses processed-assembly downloads;5.0can fetch individual contigs. Check live receipts for counts.
+Current implementation boundary: the complete 2026_07 occurrence scan mapped
+41,343 of 49,225 requested proteins. The original acquisition worker finished;
+check live receipts for subsequent recovery counts. Pipeline 4.1 uses reusable
+processed-assembly indexes, 5.0 supports individual full-contig retrieval, and
+missing official routes can use an explicit exact versioned ENA contig accession.
+Always audit occurrence coverage: a protein with one retrieved occurrence can
+still have other unresolved occurrences. Read the targeted recovery procedure
+before retrying old classifications.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source

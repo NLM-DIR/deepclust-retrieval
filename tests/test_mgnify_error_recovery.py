@@ -10,10 +10,14 @@ import contextlib
 import io
 
 import requests
+import gzip
+import hashlib
+from unittest.mock import MagicMock
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
 import nucleotide_common as common
 from retry_mgnify_errors import persist_recovery,run
+from audit_mgnify_occurrences import audit
 
 
 def response(status,body=b'busy'):
@@ -50,7 +54,9 @@ class ErrorRecoveryTests(unittest.TestCase):
             with patch('nucleotide_common.mgnify_bulk_locations',return_value=locations),patch.object(client,'json',return_value={'data':[{'id':'MGYA1','attributes':{'pipeline-version':'5.0'}}]}),patch.object(client.session,'get',side_effect=outcomes),patch('nucleotide_common.time.sleep'):
                 records=common.resolve_mgnify(client,'Mgnify_MGYP000000000001','A',Path(tmp))
             self.assertEqual([r['nucleotide_id'] for r in records],['good'])
-            self.assertEqual(records[0]['sequence'],'ACGT');client.session.close()
+            self.assertEqual(records[0]['sequence'],'ACGT')
+            self.assertEqual(len(records.unresolved_occurrences),1)
+            self.assertEqual(records.unresolved_occurrences[0]['reason'],'request_error');client.session.close()
 
     def test_all_occurrences_temporarily_failing_remain_request_errors(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -75,6 +81,104 @@ class ErrorRecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Conflicting'):persist_recovery(db,root,other,[bad])
             self.assertEqual(db.execute("SELECT status FROM tasks WHERE protein='other'").fetchone()[0],'error')
             self.assertIn('ACGT',Path(stored[0]['path']).read_text());db.close()
+
+    def test_stream_failure_retries_body_and_publishes_only_complete_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            client=common.Client(tmp)
+            bad=MagicMock(headers={},url='https://fixture/source')
+            def broken(size):
+                yield b'BAD'
+                raise requests.exceptions.ChunkedEncodingError('truncated')
+            bad.iter_content.side_effect=broken
+            good=MagicMock(headers={'Content-Length':'4'},url='https://fixture/source')
+            good.iter_content.return_value=iter([b'ACGT'])
+            with patch.object(client,'request',side_effect=[bad,good]) as request,patch('nucleotide_common.time.sleep'):
+                path=client.download('https://fixture/source')
+                self.assertEqual(path.read_bytes(),b'ACGT')
+                self.assertEqual(client.download('https://fixture/source'),path)
+            self.assertEqual(request.call_count,2);bad.close.assert_called_once();good.close.assert_called_once()
+            client.session.close()
+
+    def test_stream_exhaustion_and_size_limit_do_not_publish_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            client=common.Client(tmp);url='https://fixture/source'
+            bad=MagicMock(headers={},url=url)
+            bad.iter_content.side_effect=requests.exceptions.ChunkedEncodingError('truncated')
+            with patch.object(client,'request',return_value=bad),patch('nucleotide_common.time.sleep'):
+                with self.assertRaises(requests.exceptions.ChunkedEncodingError):client.download(url)
+            self.assertFalse((client.cache/hashlib.sha256(url.encode()).hexdigest()).exists())
+            good=MagicMock(headers={'Content-Length':'99'})
+            with patch.object(client,'request',return_value=good):
+                with self.assertRaisesRegex(ValueError,'byte limit'):client.download(url,max_bytes=4)
+            good.close.assert_called_once();self.assertFalse((client.cache/hashlib.sha256(url.encode()).hexdigest()).exists())
+            client.session.close()
+
+    def test_partial_recovery_deduplicates_official_occurrence_and_retains_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);db=sqlite3.connect(root/'state.sqlite')
+            db.executescript('CREATE TABLE tasks(protein TEXT PRIMARY KEY,expected TEXT,priority INTEGER,status TEXT,detail TEXT,records TEXT);CREATE TABLE contigs(id TEXT PRIMARY KEY,path TEXT,sha256 TEXT,length INTEGER,metadata TEXT);')
+            loc=dict(assembly_accession='ERZ1',contig_name='contig',start=1,end=3,strand='+')
+            record=dict(nucleotide_id='contig',header='contig',sequence='ACGT',location=loc)
+            original=dict(protein='p',status='error',expected='A',detail='old',records='[]')
+            db.execute('INSERT INTO tasks VALUES (?,?,?,?,?,?)',('p','A',1,'error','old','[]'));db.commit()
+            _,stored=persist_recovery(db,root,original,[record])
+            original.update(status='downloaded',detail='',records=json.dumps(stored))
+            updated=dict(record,location=dict(loc,strand=1),extra_metadata='new')
+            missing=[dict(location=dict(loc,contig_name='missing'),reason='request_error')]
+            applied,stored=persist_recovery(db,root,original,common.MgnifyResults([updated],missing))
+            self.assertTrue(applied);self.assertEqual(len(stored),1)
+            status,detail=db.execute('SELECT status,detail FROM tasks').fetchone()
+            self.assertEqual(status,'partially_downloaded');self.assertEqual(json.loads(detail),missing)
+            db.close()
+
+    def test_targeted_capture_preserves_unrelated_completed_and_release_misses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'mgnify').mkdir();db=sqlite3.connect(root/'mgnify/state.sqlite')
+            db.execute('CREATE TABLE tasks(protein TEXT PRIMARY KEY,expected TEXT,priority INTEGER,status TEXT,detail TEXT,records TEXT)')
+            db.executemany('INSERT INTO tasks VALUES (?,?,?,?,?,?)',[(p,'A',i,status,'','[]') for i,(p,status) in enumerate([('partial','downloaded'),('complete','downloaded'),('absent','not_found_MGnify_release_metadata')])]);db.commit()
+            ids=root/'ids.txt';ids.write_text('partial\n')
+            args=SimpleNamespace(root=root,mgnify_cache=root/'cache',snapshot=root/'snapshot.json',output=root/'audit',workers=1,apply=False,capture_errors=False,capture_status=['downloaded'],protein_list=ids)
+            with patch('retry_mgnify_errors.resolve_mgnify',return_value=[]),contextlib.redirect_stdout(io.StringIO()):summary=run(args)
+            self.assertEqual(summary['requested'],1);self.assertEqual(json.loads(args.snapshot.read_text())[0]['protein'],'partial')
+            self.assertEqual(dict(db.execute('SELECT protein,status FROM tasks')),{'partial':'downloaded','complete':'downloaded','absent':'not_found_MGnify_release_metadata'})
+            db.close()
+
+    def test_exact_ena_fallback_handles_compressed_assembly_and_rejects_wrong_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'archive.gz'
+            with gzip.open(path,'wt') as f:f.write('>ENA|UAFU01000450|UAFU01000450.1 original contig\nACGT\n>other\nAAAA\n')
+            client=SimpleNamespace(download=lambda *a,**k:path)
+            loc=dict(contig_name='ENA-UAFU01000450-UAFU01000450.1-original',contig_length=4,start=1,end=3)
+            record=common.mgnify_ena_contig(client,loc)
+            self.assertEqual(record['sequence'],'ACGT');self.assertEqual(record['ena_accession'],'UAFU01000450.1')
+            with self.assertRaises(common.Unresolved):common.mgnify_ena_contig(client,dict(loc,contig_name='ENA-UAFU01000450-UAFU01000450.2-original'))
+            with self.assertRaisesRegex(ValueError,'length'):common.mgnify_ena_contig(client,dict(loc,contig_length=5))
+            with self.assertRaisesRegex(ValueError,'coordinates'):common.mgnify_ena_contig(client,dict(loc,end=8))
+
+    def test_audit_finds_hidden_missing_occurrence_under_downloaded_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state=Path(tmp)/'state.sqlite';occ=Path(tmp)/'occ.sqlite'
+            with sqlite3.connect(state) as db:
+                db.execute('CREATE TABLE tasks(protein,status,records)')
+                db.execute('INSERT INTO tasks VALUES (?,?,?)',('Mgnify_MGYP000000000001','downloaded','[]'))
+            with sqlite3.connect(occ) as db:
+                db.executescript('CREATE TABLE occurrences(protein_id,payload);CREATE TABLE searched(protein_id,occurrences);')
+                payload=dict(assembly_accession='ERZ1',contig_name='c',start_position=1,end_position=3,strand=-1,pipeline_version=5.0)
+                db.execute('INSERT INTO searched VALUES (1,1)');db.execute('INSERT INTO occurrences VALUES (1,?)',(json.dumps(payload),))
+            result=audit(state,occ)
+            self.assertEqual(result['missing_occurrences'],1)
+            self.assertEqual(result['missing_by_task_status']['incorrectly_marked_complete'],1)
+            self.assertEqual(result['missing_proteins'],['Mgnify_MGYP000000000001'])
+
+    def test_exhausted_mgnify_transfer_can_recover_same_exact_ena_parent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            client=common.Client(tmp)
+            loc=dict(assembly_accession='ERZ1',pipeline_version=5.0,contig_name='ENA-UAFU01000450-UAFU01000450.1-original',contig_length=4,start=1,end=3)
+            record=dict(nucleotide_id=loc['contig_name'],sequence='ACGT',location=loc)
+            with patch('nucleotide_common.mgnify_bulk_locations',return_value=[loc]),patch.object(client,'json',return_value={'data':[{'id':'MGYA1','attributes':{'pipeline-version':'5.0'}}]}),patch.object(client.session,'get',side_effect=[response(503) for _ in range(3)]),patch('nucleotide_common.time.sleep'),patch('nucleotide_common.mgnify_ena_contig',return_value=record) as fallback:
+                records=common.resolve_mgnify(client,'Mgnify_MGYP000000000001','A',Path(tmp))
+            self.assertEqual(records[0]['sequence'],'ACGT');self.assertFalse(records.unresolved_occurrences)
+            fallback.assert_called_once();client.session.close()
 
 
 if __name__=='__main__':unittest.main()

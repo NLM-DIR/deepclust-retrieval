@@ -90,7 +90,8 @@
       503,
       504
     ],
-    "http_backoff_base_seconds": 1
+    "http_backoff_base_seconds": 1,
+    "mgnify_ena_max_download_bytes": 268435456
   },
   "LOGAN.inspect_deepclust.py": {
     "threads": 4,

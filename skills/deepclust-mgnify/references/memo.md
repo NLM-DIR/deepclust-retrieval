@@ -234,3 +234,15 @@ or install an unrequested periodic retry daemon. See references/error-recovery.m
 for a reusable command.125tests cover the final code, including catchable terminal
 HTTPstatus, alternate occurrence fallback, all-occurrence transient failure,
 selective capture/no-apply mode,CAS merges and nucleotide-conflict rollback.
+
+### 2026-11-09: prevent false completion and misclassified network failures
+
+Read `error-recovery.md` before retries. The original finished run had 27 failures
+(23 timeouts, three truncated downloads, one assembly with no analyses), plus
+20 missing official occurrences on 18 proteins labeled downloaded. Coverage must
+be audited at occurrence level, not inferred from protein totals. The canonical
+scripts now retry streamed bodies, preserve partial outcomes, capture explicit
+historical task subsets, merge by official occurrence keys, and support exact
+versioned ENA fallback. Regression fixtures cover these cases. All job-specific
+paths and recovery receipts remain in the live search directory; consolidated
+verified results belong in `data/project-evidence.json` and the canonical PDF.

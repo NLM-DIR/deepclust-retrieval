@@ -143,7 +143,7 @@ class Client:
                 time.sleep(backoff * 2 ** attempt)
         raise requests.HTTPError('HTTP retry limit: ' + url,response=response)
 
-    def download(self, url):
+    def download(self, url, max_bytes=None):
         if url.startswith('file://'):
             return Path(urllib.parse.unquote(urllib.parse.urlparse(url).path))
         key = hashlib.sha256(url.encode()).hexdigest()
@@ -155,20 +155,41 @@ class Client:
         with (self.cache / (key + '.lock')).open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             if path.exists():
+                if max_bytes is not None and path.stat().st_size>max_bytes:
+                    raise ValueError('Cached download exceeds explicit byte limit: '+url)
                 return path
-            response = self.request(url, stream=True)
-            size = 0
-            with partial.open('wb') as out:
-                for chunk in response.iter_content(2**20):
-                    if chunk:
-                        out.write(chunk)
-                        size += len(chunk)
-            expected = response.headers.get('Content-Length')
-            if expected and not response.headers.get('Content-Encoding') and size != int(expected):
-                raise ValueError('Incomplete download: ' + url)
-            response.close()
-            partial.replace(path)
-            write_json(self.cache / (key + '.json'), dict(url=url, bytes=size, downloaded=now()))
+            attempts=default_value(__file__,'http_attempts')
+            if attempts<1:raise ValueError('HTTP attempts must be positive')
+            for attempt in range(attempts):
+                response=None
+                try:
+                    response = self.request(url, stream=True)
+                    expected=response.headers.get('Content-Length')
+                    if max_bytes is not None and expected and int(expected)>max_bytes:
+                        raise ValueError('Download exceeds explicit byte limit: '+url)
+                    size = 0
+                    # Restart incomplete bodies; never append bytes from an
+                    # unverified source version or publish a truncated cache.
+                    with partial.open('wb') as out:
+                        for chunk in response.iter_content(2**20):
+                            if chunk:
+                                size += len(chunk)
+                                if max_bytes is not None and size>max_bytes:
+                                    raise ValueError('Download exceeds explicit byte limit: '+url)
+                                out.write(chunk)
+                        out.flush();os.fsync(out.fileno())
+                    if expected and not response.headers.get('Content-Encoding') and size != int(expected):
+                        raise requests.exceptions.ChunkedEncodingError('Incomplete download: '+url)
+                    final_url=getattr(response,'url',None) or url
+                    partial.replace(path)
+                    write_json(self.cache / (key + '.json'), dict(url=url,final_url=final_url,bytes=size,downloaded=now()))
+                    break
+                except (requests.Timeout,requests.ConnectionError,
+                        requests.exceptions.ChunkedEncodingError,requests.exceptions.ContentDecodingError):
+                    if response is None or attempt==attempts-1:raise
+                    time.sleep(default_value(__file__,'http_backoff_base_seconds')*2**attempt)
+                finally:
+                    if response is not None:response.close()
         return path
 
     def text(self, url):
@@ -385,12 +406,12 @@ def mgnify_processed_contig(client, analysis, contig, cache_root=None):
         # Whole assemblies are reusable across searches and cached permanently.
         if cache_root is None:raise ValueError('MGnify assembly cache must be supplied explicitly')
         assembly_client = Client(cache_root)
-        fasta, index = make_catalogue_index(assembly_client, download_url,
-                                          compressed=bool(fmt.get('compression')))
         try:
-            header, sequence = catalogue_record(fasta, index, contig)
-        finally:
-            index.close()
+            fasta, index = make_catalogue_index(assembly_client, download_url,
+                                              compressed=bool(fmt.get('compression')))
+            try:header, sequence = catalogue_record(fasta, index, contig)
+            finally:index.close()
+        finally:assembly_client.session.close()
         return header, sequence, download_url
     raise Unresolved('missing_MGnify_processed_contigs', analysis['id'])
 
@@ -422,6 +443,46 @@ def mgnify_bulk_locations(cache_root, accession):
         return locations
 
 
+def mgnify_location_key(location):
+    strand=str(location.get('strand',''))
+    strand='1' if strand=='+' else '-1' if strand=='-' else strand
+    return (location['assembly_accession'],location['contig_name'],
+            int(location['start']),int(location['end']),strand)
+
+
+class MgnifyResults(list):
+    def __init__(self,records,unresolved_occurrences):
+        super().__init__(records)
+        self.unresolved_occurrences=unresolved_occurrences
+
+
+def mgnify_ena_contig(client,location):
+    """Only an explicit versioned INSDC accession; never a similarity match."""
+    match=re.match(r'^ENA-(?:([A-Z]{4,6}\d+)-)?([A-Z]{4,6}\d+\.\d+)-',location['contig_name'])
+    if not match:raise Unresolved('no_MGnify_explicit_ENA_contig_accession',location['contig_name'])
+    accession=match[2]
+    if match[1] and match[1]!=accession.split('.')[0]:
+        raise ValueError('Conflicting ENA accession components in MGnify contig identifier')
+    url=source_setting(__file__,'ENA_FASTA').format(accession=accession)
+    downloaded=client.download(url,max_bytes=default_value(__file__,'mgnify_ena_max_download_bytes'))
+    with downloaded.open('rb') as inp:compressed=inp.read(2)==b'\x1f\x8b'
+    found=[]
+    with open_catalogue(downloaded,compressed) as inp:
+        for header,sequence in fasta_records(inp):
+            if accession in re.split(r'[|\s]+',header):found.append((header,sequence))
+    if len(found)!=1:raise Unresolved('MGnify_ENA_contig_missing_or_ambiguous',accession)
+    header,sequence=found[0];validate_nucleotide(sequence)
+    if len(sequence)!=int(location['contig_length']):
+        raise ValueError('ENA original contig length differs from MGnify occurrence')
+    if not 1<=min(int(location['start']),int(location['end']))<=max(int(location['start']),int(location['end']))<=len(sequence):
+        raise ValueError('ENA original contig coordinates outside sequence')
+    return dict(nucleotide_id=location['contig_name'],
+                header=location['contig_name']+' original_ENA_header='+header,
+                sequence=sequence,source_url=url,ena_accession=accession,ena_original_header=header,
+                location=location,analysis_accession=None,sequence_kind='full_assembly_contig',
+                metadata_release=MGNIFY_RELEASE,evidence='MGnify_release_exact_versioned_ENA_contig')
+
+
 def resolve_mgnify(client, protein, expected, cache_root=None):
     accession = protein.removeprefix('Mgnify_')
     if cache_root is None:raise ValueError('MGnify cache must be supplied explicitly')
@@ -440,11 +501,14 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
         if metadata.get('sequence', '').rstrip('*') != expected.rstrip('*'):
             raise Unresolved('protein_sequence_mismatch', accession)
         locations = metadata.get('study_assembly_contigs', [])
-    results, failures, transport_errors = [], [], []
+    results, failures, transport_errors,unresolved = [], [], [],[]
     def retryable(error):
         status=getattr(getattr(error,'response',None),'status_code',None)
-        return isinstance(error,(requests.Timeout,requests.ConnectionError)) or status in default_value(__file__,'http_transient_statuses')
+        return isinstance(error,(requests.Timeout,requests.ConnectionError,
+                                 requests.exceptions.ChunkedEncodingError,
+                                 requests.exceptions.ContentDecodingError)) or status in default_value(__file__,'http_transient_statuses')
     for location in locations:
+        before=len(results);attempt_errors=[];matching_analyses=0
         assembly = location['assembly_accession']
         analyses_url = 'https://www.ebi.ac.uk/metagenomics/api/v1/assemblies/' + assembly + '/analyses?format=json'
         try:
@@ -452,6 +516,7 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
                 version = str(analysis['attributes'].get('pipeline-version'))
                 if bulk and abs(float(version) - float(location['pipeline_version'])) > 0.0001:
                     continue
+                matching_analyses+=1
                 contig_url = 'https://www.ebi.ac.uk/metagenomics/api/v1/analyses/' + analysis['id'] + '/contigs/' + urllib.parse.quote(location['contig_name'], safe='')
                 try:
                     if version == '5.0':
@@ -474,15 +539,33 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
                                         evidence='MGnify_release_exact_accession_occurrence' if bulk else 'MGnify_exact_protein_and_occurrence'))
                     break
                 except (requests.RequestException, ValueError, Unresolved) as error:
-                    failures.append(str(error))
+                    failures.append(str(error));attempt_errors.append(error)
                     if retryable(error):transport_errors.append(error)
         except (requests.RequestException, ValueError, Unresolved) as error:
-            failures.append(str(error))
+            failures.append(str(error));attempt_errors.append(error)
             if retryable(error):transport_errors.append(error)
+        # Missing analyses/file relationships can still expose the exact original
+        # versioned ENA contig. Exhausted MGnify transfers may use this same
+        # authoritative parent; if both routes fail transport errors survive.
+        if bulk and len(results)==before:
+            try:
+                fallback=Client(cache_root)
+                try:results.append(mgnify_ena_contig(fallback,location))
+                finally:fallback.session.close()
+            except (requests.RequestException,ValueError,Unresolved) as error:
+                failures.append(str(error));attempt_errors.append(error)
+                if retryable(error):transport_errors.append(error)
+        if len(results)==before:
+            reason=('request_error' if any(retryable(e) for e in attempt_errors) else
+                    'no_MGnify_compatible_analysis' if not matching_analyses else
+                    'MGnify_contig_validation_failed' if any(isinstance(e,ValueError) for e in attempt_errors) else
+                    'needs_MGnify_processed_assembly_download')
+            unresolved.append(dict(location=location,reason=reason,errors=[str(e) for e in attempt_errors]))
     if not results:
         if transport_errors:raise transport_errors[-1]
-        raise Unresolved('needs_MGnify_processed_assembly_download', '; '.join(failures) or accession)
-    return results
+        raise Unresolved(unresolved[0]['reason'] if unresolved else 'needs_MGnify_processed_assembly_download',
+                         json.dumps(unresolved) if unresolved else '; '.join(failures) or accession)
+    return MgnifyResults(results,unresolved)
 
 
 def parallel_mgnify_results(rows, args, workers):
@@ -722,7 +805,8 @@ class Runner:
                 records = [self.store(dict(record)) for record in resolved]
                 if not records:
                     raise Unresolved('no_nucleotide_records', protein)
-                status, detail = 'downloaded', ''
+                missing=getattr(resolved,'unresolved_occurrences',[])
+                status, detail = ('partially_downloaded',json.dumps(missing)) if missing else ('downloaded','')
             except Unresolved as error:
                 status, detail, records = error.reason, error.detail, []
             except Exception as error:

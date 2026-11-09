@@ -55,7 +55,8 @@
   "nucleotide_common.py": {
     "MGV_BASE": "https://portal.nersc.gov/MGV/MGV_v1.0_2021_07_08/",
     "GPD_BASE": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/genome_sets/gut_phage_database/",
-    "CONTACT_EMAIL": "tolstoy@nih.gov"
+    "CONTACT_EMAIL": "tolstoy@nih.gov",
+    "ENA_FASTA": "https://www.ebi.ac.uk/ena/browser/api/fasta/{accession}?download=false"
   },
   "merc_logan_tblastn.py": {
     "LOGAN_CONTIGS_BASE": "https://s3.amazonaws.com/logan-pub/c/"

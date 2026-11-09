@@ -64,5 +64,18 @@ class MgnifyParallelTests(unittest.TestCase):
             self.assertIn('fixture_missing',(folder/'unresolved.tsv').read_text())
             runner.db.close()
 
+    def test_partial_occurrences_are_exported_and_remain_unresolved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);folder=root/'mgnify';folder.mkdir()
+            (folder/'proteins.tsv').write_text('protein_id\tsequence\tpriority\np\tM\t1\n')
+            args=SimpleNamespace(root=root,mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',retry_unresolved=False,limit=0,mgnify_workers=1)
+            runner=common.Runner(args,'mgnify')
+            records=common.MgnifyResults([dict(nucleotide_id='contig',header='contig',sequence='ACGT',source_url='fixture',evidence='official')],[dict(reason='request_error',location={'contig_name':'other'})])
+            with patch.object(runner,'resolve',return_value=records):runner.run()
+            self.assertEqual(runner.db.execute('SELECT status FROM tasks').fetchone()[0],'partially_downloaded')
+            self.assertIn('contig',(folder/'protein_to_contig.tsv').read_text())
+            self.assertIn('partially_downloaded',(folder/'unresolved.tsv').read_text())
+            runner.db.close();runner.client.session.close()
+
 
 if __name__=='__main__':unittest.main()

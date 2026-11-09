@@ -59,3 +59,62 @@ found. The main four-worker download was not interrupted.
 Validation checks the recovered FASTA lengths/SHA256, occurrence-coordinate
 bounds, and the selected analysis pipeline version against the pinned occurrence
 metadata. Details: `data/project-evidence.json (records.mgnify_error_recovery and tables.mgnify_recovered_links)`.
+
+## Body failures, hidden partial results and exact ENA fallback (2026-11-09)
+
+A completed worker is not proof of complete occurrence recovery. Audit every
+requested official occurrence, not only protein statuses. The old run mislabeled
+23 read timeouts and three interrupted response bodies as processed-assembly
+problems. Another protein had no compatible analysis. Eighteen proteins marked
+`downloaded` still lacked twenty additional official occurrences.
+
+The shared downloader now retries truncated streamed bodies, restarts their
+partial files and publishes only a completed transfer. Typed transport errors
+remain retryable. The resolver returns successful records together with failed
+occurrence diagnostics; a task with both is `partially_downloaded`. Source ID,
+full length, coordinates and pinned pipeline checks remain mandatory.
+
+For a reviewed set of historical classifications or incomplete downloaded tasks,
+write exact input protein IDs to a file, then capture only those IDs:
+
+```bash
+python scripts/deepclust/retry_mgnify_errors.py \
+  --root /data/run/nucleotide_by_db --mgnify-cache /cache/MGnify_cache \
+  --snapshot /data/recovery/selected.json \
+  --capture-status needs_MGnify_processed_assembly_download \
+  --capture-status downloaded --protein-list /data/recovery/proteins.txt \
+  --output /data/recovery/retry --workers 4 --apply
+```
+
+Capture refuses missing IDs, inappropriate states and an existing snapshot.
+Retries use a compare-and-swap against the complete captured task state. Merge
+by official occurrence identity (assembly, exact contig ID, coordinates, strand),
+not by the entire JSON metadata object. Retain existing successful relationships
+and reject conflicting sequence hashes. A partial retry remains partial.
+
+When the official MGnify route lacks an analysis/file relationship, an explicit
+versioned ENA accession embedded in the original contig identifier can recover
+the original record. Accept only that exact accession version, one unambiguous
+FASTA record, the pinned full length, valid nucleotide alphabet and coordinate
+bounds. ENA may redirect an accession request to a compressed historical assembly;
+detect gzip by its magic bytes and enforce the externally configured download
+byte limit (`mgnify_ena_max_download_bytes`). Cache that assembly for reuse. This
+is identifier-based recovery; it does not establish translated protein agreement
+and does not authorize substituting a similar or newer assembly.
+
+Audit the saved state against the pinned occurrence cache:
+
+```bash
+python scripts/deepclust/audit_mgnify_occurrences.py \
+  --state /data/run/nucleotide_by_db/mgnify/state.sqlite \
+  --occurrences /cache/MGnify_cache/occurrences.2026_07.sqlite \
+  --output /data/recovery/coverage.json --verify-files
+```
+
+This checks all requested mappings, pipeline versions and optional cached FASTA
+length/SHA256 values, and reports missing/extra occurrence keys and incorrectly
+completed tasks. Run against a quiescent writer for final reproducible counts.
+Refresh aggregate mapping/FASTA/status exports after a standalone recovery; a
+finished main worker will not refresh them automatically. Do not use a broad
+reset to retry absent-in-release proteins: a representative API 404 cannot resolve
+the distinction between missing occurrence metadata and missing protein sequence.
