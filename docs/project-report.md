@@ -214,7 +214,7 @@ The table counts expanded proteins. Sources/records can overlap: IMG/VR is a sub
 | IMG/VR overlap | 8,564 exact-ID members within the IMG request | All have nucleotide records; 8,536 have full original scaffolds, 28 only viral regions |
 | MGnify | 41,343 / 49,225 | 53,374 full contigs; all 56,306 mapped occurrences recovered; 7,882 occurrence-metadata misses |
 | NR | 1,617 / 1,617 | 2,556 unique complete records, including suppressed WP cases |
-| AGNOSTOS | 3,231 / 4,923 | 1,657 need original source assemblies; 35 contig misses; GOS supplies reads |
+| AGNOSTOS | 3,266 / 4,923 | All 35 prior contig-ID misses recovered; 1,657 source acquisitions/retries remain; GOS supplies reads |
 | Metaclust | 1,720 / 2,318 | 1,678 records; 580 assembly mappings, 17 source mappings, 1 error remain |
 | MGV | 2,356 / 2,356 | 1,620 full viral catalogue records; host flanks are not guaranteed |
 | GPD | 2,283 / 2,283 | 1,587 full viral catalogue records; host-scaffold scope is separate |
@@ -261,12 +261,15 @@ Inputs, protein ID, cache/output paths and machine-specific paths are explicit p
 
 # AGNOSTOS: mappings exist, but some original sources are inaccessible
 
-All **4,923 requested proteins** mapped through the original source metadata. The recorded pass recovered nucleotide records for 3,231 proteins; 1,657 needed verified source assemblies, and 35 had no matching contig in the inspected source files. Mapping metadata contain identifiers, not the full nucleotide sequences.
+All **4,923 requested proteins** mapped through the original source metadata. The November 9 recovery now provides nucleotide records for **3,266 proteins**. All 35 earlier contig misses were GTDB-derived naming failures and have been recovered as **29 complete contigs** from cached exact-version assemblies: 17 proteins through exact NCBI assembly-report submitter names, and 18 through the same report-declared UBA isolate prefix on contig_N. All saved record lengths and sequence SHA256 values were checked; no translation or sequence matching was performed.
+
+The remaining **1,657 proteins** comprise **1,470 HMP proteins across 385 samples**, **92 Malaspina proteins across 33 samples**, **81 OSD proteins across 43 samples**, and **14 GTDB proteins across seven genomes**. The 14 GTDB cases are a local streaming archive-reader failure, not unavailable source bundles; both original archives are cached. The reader fix has a regression fixture, but the full 14-protein retry has not been completed. Mapping metadata contain identifiers, not the full nucleotide sequences. Source evidence and recovery receipt hashes are consolidated under agnostos_contig_identifier_recovery_20261109.
 
 - **Tara:** exact original gene-to-contig-to-sample mappings and sample assembly TSV files provide a working route. Return the complete `ContigID` sequence. The provider's published MD5 applies to the uncompressed assembly table.
 - **HMP:** original S3 access returned `AllAccessDisabled`. A newer ENA assembly for a tested sample had incompatible NODE identifiers. It is not an exact replacement for the original assembly.
 - **HMP discovery evidence:** original metadata were recovered for 385 requested samples. The assembly manifest contains 627 candidates totaling roughly 25.8 GB; another manifest lists 1,706 assembly/annotation products. These are file-discovery records, not downloaded assemblies or an old-to-new crosswalk. Original DRS access remains unresolved. SOAPdenovo and IDBA-UD assembly products must remain distinct.
-- **OSD and Malaspina:** original assembly source locations remain unresolved.
+- **OSD:** the official individual-assembly guide specifies SPAdes and points to mb3is.megx.net/2014/assemblies/bySample; a fresh probe failed DNS resolution. A raw-run accession alone does not recover that original assembly.
+- **Malaspina:** AGNOSTOS methods specify 116-sample RAY-Meta assemblies. The later 58-sample MEGAHIT coassembly/MAG collection is a different asset; its availability does not establish the original ICM/MP contig mapping.
 - **GOS:** the verified original resource contains Sanger reads. Return them as full original reads, not assembled contigs. A separate assembly exists, but no verified original read-to-scaffold layout was found. Some per-sample exports had malformed concatenated headers and were rejected.
 - **Genome-derived sources:** use the exact versioned assembly or matching historical GTDB UBA bundle and retain genome identity alongside short scaffold names.
 

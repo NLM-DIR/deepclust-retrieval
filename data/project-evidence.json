@@ -2,6 +2,36 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "agnostos_contig_identifier_recovery_20261109": {
+      "proteins": 35,
+      "unique_contigs": 29,
+      "all_saved_full_records_verified": true,
+      "translation_performed": false,
+      "receipt_sha256": {
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/investigation_20261109/exact_alias_recovery.complete.json": "5eb5c795cbdad7cae01aadac190660bece100de3baf1ca4e2e97cddc53f41008",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/investigation_20261109/isolate_alias_recovery.complete.json": "80031913e6a33a76afc912e441c1e4fc6eb4b0806c0d486865dd284f85743b9f"
+      },
+      "completed": "2026-11-09T15:45:10.804146-05:00",
+      "method": "Exact-version NCBI assembly reports link submitter contig names to accession/version. For 18 proteins, only the same report-declared UBA isolate prefix is normalized on contig_N; no arbitrary suffix matching.",
+      "exact_submitter_name_proteins": 17,
+      "report_declared_isolate_prefix_proteins": 18,
+      "production_downloaded": 3266,
+      "production_unresolved": 1657,
+      "remaining_breakdown": {
+        "HMP": 1470,
+        "MALASPINA": 92,
+        "OSD": 81,
+        "GTDB_archive_reader_error": 14
+      },
+      "remaining_GTDB_archive_note": "Both source bundles cached. Streaming tar TextIOWrapper failure fixed in code; a separate inspection found one original-ID parent. Full 14-protein retry not yet performed.",
+      "HMP_access": "Fresh probe: advertised S3 object HTTP403 AllAccessDisabled; drs.hmpdacc.org DNS failed",
+      "OSD_access": "Official individual SPAdes assemblies link under mb3is.megx.net; current DNS failed",
+      "Malaspina_source": "AGNOSTOS source methods specify 116-sample RAY-Meta assemblies. The 58-sample 2021 MEGAHIT coassembly is not an interchangeable parent.",
+      "source_documentation": [
+        "https://github.com/functional-dark-side/functional-dark-side.github.io/blob/master/data.md",
+        "https://github.com/MicroB3-IS/osd-analysis/wiki/OSD-assemblies"
+      ]
+    },
     "IPG20_DeepClust_A20_comparison": {
       "reference": "IPG20",
       "alphabet": "A20",

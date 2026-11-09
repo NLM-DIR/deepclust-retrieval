@@ -11,7 +11,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
 from agnostos_metadata import map_archive
-from agnostos_source_contigs import checked_fasta,extract_records,choose_source
+from agnostos_source_contigs import checked_fasta,extract_records,choose_source,ncbi_contig_aliases,ncbi_isolate_contig_aliases
 from nucleotide_common import direct_accessions,Unresolved
 
 
@@ -42,6 +42,26 @@ class AgnostosTests(unittest.TestCase):
             asset['uncompressed_md5']='0'*32
             with self.assertRaisesRegex(ValueError,'MD5'):
                 extract_records(assembly,asset,list(found.values()))
+
+    def test_official_assembly_report_alias_and_streaming_tar(self):
+        report='UBA739_contig_1333\tunplaced-scaffold\tna\tna\tDBKX01000031.1\t<>\tna\tPrimary Assembly\t12\tna\n'
+        aliases=ncbi_contig_aliases(report)
+        row=dict(protein_id='protein',sample_id='GB_GCA_1.1',contig_id='UBA739_contig_1333',original_gene_id='gene',source='GTDB')
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);fasta=root/'original.fna';fasta.write_text('>DBKX01000031.1 description\nACGTACGTACGT\n')
+            asset=dict(url='fixture',format='fasta',contig_aliases=aliases,alias_source_url='official-report')
+            self.assertEqual(extract_records(fasta,asset,[row])['protein']['sequence'],'ACGTACGTACGT')
+            self.assertEqual(extract_records(fasta,dict(asset,contig_aliases={}),[row]),{})
+            short=dict(row,contig_id='contig_1333')
+            declared='# Isolate:  UBA739\n'+report
+            normalized=dict(asset,contig_name_aliases=ncbi_isolate_contig_aliases(declared))
+            self.assertEqual(extract_records(fasta,normalized,[short])['protein']['sequence'],'ACGTACGTACGT')
+            self.assertEqual(extract_records(fasta,asset,[short]),{})
+            self.assertEqual(ncbi_isolate_contig_aliases('# Isolate: UBA1\n'+report),{})
+            archive=root/'source.tar.gz';body=b'>UBA739_contig_1333\nACGTACGTACGT\n'
+            with tarfile.open(archive,'w:gz') as tar:
+                member=tarfile.TarInfo('GB_GCA_1.1.fna');member.size=len(body);tar.addfile(member,io.BytesIO(body))
+            self.assertEqual(extract_records(archive,dict(url='fixture',format='tar.gz'),[row])['protein']['sequence'],'ACGTACGTACGT')
 
     def test_corrupt_exports_and_environmental_false_accessions(self):
         self.assertEqual(list(checked_fasta(io.StringIO('>x description > internal\nACGT\n'))),

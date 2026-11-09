@@ -85,3 +85,38 @@ Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
 --inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
 need an explicit --token-file for restoration/download. Check --help for each tool.
+
+
+### 2026-11-09: exact NCBI contig aliases and unresolved-source partition
+
+All 35 prior source_contig_not_found tasks were GTDB-derived and are now
+recovered: 17 through exact assembly-report Sequence-Name to GenBank/RefSeq
+accession/version relations, 18 by normalizing only the same report-declared
+`# Isolate: UBA…` prefix on contig_N. Names are scoped to the exact versioned
+assembly; arbitrary suffix matches are not accepted. Full cached FASTA records
+were retained, with all 35 links / 29 unique saved records checked for length
+and sequence SHA256. No translation or protein sequence matching was performed.
+Production now has 3,266 downloaded / 1,657 unresolved proteins.
+
+Remaining partition: HMP 1,470 proteins / 385 samples; Malaspina 92 / 33;
+OSD 81 / 43; GTDB 14 / 7 genomes. The GTDB 14 failed with `_Stream` lacking
+`seekable` when TextIOWrapper wrapped a streaming tar member; use the codecs
+text reader, now regression-tested. Both UBA bundles are cached. An isolated
+original-ID inspection recovered one candidate parent, not all 14; do not call
+these missing downloads or claim that the full retry has completed.
+
+Fresh HMP probes: advertised original S3 object returns 403 AllAccessDisabled;
+drs.hmpdacc.org fails DNS. HMP SOAPdenovo originals must not be replaced by
+IDBA-UD products. OSD official guide points to original per-sample SPAdes files
+on mb3is.megx.net, currently failing DNS. AGNOSTOS methods describe 116-sample
+Malaspina RAY-Meta assemblies; the later 58-sample MEGAHIT coassembly is not an
+original parent substitute. Original AGNOSTOS source documentation is at
+https://github.com/functional-dark-side/functional-dark-side.github.io/blob/master/data.md
+and OSD guidance at https://github.com/MicroB3-IS/osd-analysis/wiki/OSD-assemblies .
+
+Live investigation receipts: nucleotide_by_db/agnostos/investigation_20261109/;
+exact_alias_recovery.complete.json and isolate_alias_recovery.complete.json.
+Summary and fingerprints are in data/project-evidence.json under
+agnostos_contig_identifier_recovery_20261109. Preserve the pre-recovery SQLite
+backup and all source files. The generic resolver now reads official NCBI
+assembly-report aliases and supports streamed tar members without seeking.

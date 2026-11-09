@@ -5,6 +5,7 @@ from script_config import ArgumentParser, default_value, source_setting
 import argparse
 from collections import defaultdict
 import csv
+import codecs
 import fcntl
 import gzip
 import hashlib
@@ -84,6 +85,34 @@ def fetch_locked(cache, url, md5=None, expected_bytes=None):
     return target
 
 
+def ncbi_contig_aliases(report):
+    """Map accession/version to exact submitter names from the assembly report."""
+    aliases={}
+    for line in report.splitlines():
+        if not line or line.startswith('#'):continue
+        fields=line.split('\t')
+        if len(fields)<9:raise ValueError('Malformed NCBI assembly report')
+        for accession in [fields[4],fields[6]]:
+            if accession=='na':continue
+            if accession in aliases and aliases[accession]!=fields[0]:
+                raise ValueError('Conflicting NCBI sequence-name mapping')
+            aliases[accession]=fields[0]
+    return aliases
+
+
+def ncbi_isolate_contig_aliases(report):
+    """Normalize only the report-declared UBA isolate prefix within its assembly."""
+    isolates=re.findall(r'^# Isolate:\s+(UBA\d+)\s*$',report,re.M)
+    if len(set(isolates))!=1:return {}
+    isolate=isolates[0];names=set(ncbi_contig_aliases(report).values());result={}
+    for name in names:
+        if re.fullmatch(re.escape(isolate)+r'_contig_\d+',name):
+            short=name[len(isolate)+1:]
+            if short in names:raise ValueError('Ambiguous isolate-prefix contig alias')
+            result[name]=[short]
+    return result
+
+
 def ncbi_asset(client, accession):
     prefix,digits=accession.split('_')
     number=digits.split('.')[0]
@@ -98,7 +127,11 @@ def ncbi_asset(client, accession):
     md5=next((line.split()[0] for line in checks.splitlines() if line.split()[-1].removeprefix('./')==filename),None)
     if not md5:
         raise ValueError('NCBI assembly FASTA checksum unavailable')
-    return dict(url=directory+filename,format='fasta.gz',md5=md5)
+    report_url=directory+exact[0].rstrip('/')+'_assembly_report.txt'
+    report_text=client.text(report_url)
+    return dict(url=directory+filename,format='fasta.gz',md5=md5,
+                contig_aliases=ncbi_contig_aliases(report_text),
+                contig_name_aliases=ncbi_isolate_contig_aliases(report_text),alias_source_url=report_url)
 
 
 def choose_source(client, rows, overrides):
@@ -176,7 +209,7 @@ def source_records(path, asset):
                     continue
                 with tar.extractfile(member) as handle:
                     raw=gzip.GzipFile(fileobj=handle) if member.name.endswith('.gz') else handle
-                    for header,sequence in checked_fasta(io.TextIOWrapper(raw)):
+                    for header,sequence in checked_fasta(codecs.getreader('utf-8')(raw)):
                         yield header,sequence,member.name
     else:
         raise ValueError('Unsupported complete-record source format: '+fmt)
@@ -193,9 +226,12 @@ def extract_records(path, asset, rows):
     found={}
     for header,sequence,member in source_records(path,asset):
         source_id=header.split()[0]
-        for row in aliases.get(source_id,[]):
+        mapped_id=asset.get('contig_aliases',{}).get(source_id,source_id)
+        source_names={mapped_id,*asset.get('contig_name_aliases',{}).get(mapped_id,[])}
+        matching={row['protein_id']:row for name in source_names for row in aliases.get(name,[])}
+        for row in matching.values():
             # Disambiguate short UBA contig names by the genome file in the bundle.
-            if len({x['sample_id'] for x in aliases[source_id]})>1 and row['sample_id'] not in Path(member).name:
+            if len({x['sample_id'] for x in matching.values()})>1 and row['sample_id'] not in Path(member).name:
                 continue
             coordinates=re.search(r'_[+-]_(\d+)_(\d+)_orf-',row['original_gene_id'])
             if coordinates and (min(map(int,coordinates.groups()))<1 or max(map(int,coordinates.groups()))>len(sequence)):
@@ -204,6 +240,8 @@ def extract_records(path, asset, rows):
             record=dict(nucleotide_id=identifier,header=identifier+' source_contig='+header,
                         sequence=sequence,source_url=asset['url'],source_contig_id=source_id,
                         source_archive_member=member,original_gene_id=row['original_gene_id'],
+                        source_alias_id=mapped_id,alias_source_url=asset.get('alias_source_url'),
+                        alias_rule='report_declared_UBA_isolate_prefix' if mapped_id not in aliases else 'exact_submitter_name',
                         sample_id=row['sample_id'],metadata_contig_id=row['contig_id'],
                         evidence='AGNOSTOS_published_exact_gene_contig_mapping',
                         sequence_kind='full_original_sanger_read' if row['source'].lower()=='gos' else 'full_source_assembly_contig')
