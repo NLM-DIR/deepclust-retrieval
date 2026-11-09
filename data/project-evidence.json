@@ -2,6 +2,91 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "HMP_AWS_TBLASTN_20261109": {
+      "requested_proteins": 7,
+      "proteins_with_candidates": 7,
+      "unique_candidate_contigs": 10,
+      "alignment_rows": 19,
+      "timings": {
+        "database_build_and_validation_seconds": 8.673713685944676,
+        "tblastn_seconds": 0.8751772730611265,
+        "total_seconds": 9.941453008912504
+      },
+      "command": [
+        "/usr/bin/tblastn",
+        "-query",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_20261109/SRS011061/queries.faa",
+        "-db",
+        "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/blastdb/HMP_AWS/SRS011061/fa5942b5669aa360c22c6cf143fde32b/db/contigs",
+        "-out",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_20261109/SRS011061/alignments.raw.tsv",
+        "-outfmt",
+        "6 qseqid sseqid pident length qstart qend sstart send evalue bitscore qlen slen sframe qcovhsp",
+        "-evalue",
+        "1e-5",
+        "-num_threads",
+        "8",
+        "-max_target_seqs",
+        "10",
+        "-seg",
+        "yes",
+        "-db_gencode",
+        "1"
+      ],
+      "tblastn_version": "tblastn: 2.17.0+\n Package: blast 2.17.0, build Jul  1 2025 10:42:59",
+      "query_sha256": "91dda8d36f1af98a9408171266c88e304de90f37e307a67ded668c36a4b18717",
+      "database_receipt_sha256": "9abf4d520e2cfa8b786272f83852dc7db3f59ac3b29d6c2f2c1598f959749732",
+      "outputs": [
+        {
+          "name": "alignments.raw.tsv",
+          "bytes": 1235,
+          "sha256": "1044f98ef39bedc4de7431fb4bf43cf9f66275f596cb5d4f9c6a93e92e00eba5"
+        },
+        {
+          "name": "alignments.tsv",
+          "bytes": 9177,
+          "sha256": "eae3f513660775bd4ed829c1d96e5fba70387b324279473ee548f468d0732654"
+        },
+        {
+          "name": "full_matching_contigs.fna",
+          "bytes": 11418,
+          "sha256": "5526868c0a9598d8ef9737182e26db70bde4cbb97096fa39e5f7ac6e0149233c"
+        },
+        {
+          "name": "matching_subjects.txt",
+          "bytes": 90,
+          "sha256": "834ce607e6c095dba6ab65c577b478ae4e9ae1df684bf552a216c89905d05d3c"
+        },
+        {
+          "name": "proteins.tsv",
+          "bytes": 2276,
+          "sha256": "974c0f2d00cd0d2c62f5cbe651a509a8dbd59b9c74fd0d66508187e0e5fc212d"
+        },
+        {
+          "name": "queries.faa",
+          "bytes": 1768,
+          "sha256": "91dda8d36f1af98a9408171266c88e304de90f37e307a67ded668c36a4b18717"
+        },
+        {
+          "name": "request.json",
+          "bytes": 1741,
+          "sha256": "b335282eda179ab77fe8109efbee174758ba6097af4fe8f38246b4bf4ff467ca"
+        }
+      ],
+      "scope": "Exploratory similarity candidates, not authoritative original parent mappings",
+      "sample": "SRS011061",
+      "full_length_100_percent_identity_proteins": 1,
+      "requested_hmp_proteins": 1470,
+      "aws_inventory_covered_proteins": 888,
+      "aws_inventory_covered_samples": 242,
+      "missing_from_aws_scaffold_inventory_proteins": 582,
+      "missing_from_aws_scaffold_inventory_samples": 143,
+      "all_sample_batch_in_progress": true,
+      "batch_root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109",
+      "db_genetic_code": 1,
+      "compressed_assembly_removed": true,
+      "full_assembly_fasta_written": false
+    },
     "AGNOSTOS_release_component_audit_20261109": {
       "release_doi": "10.6084/m9.figshare.12459056.v24",
       "release_files": 35,
@@ -9,7 +94,7 @@
       "cached_original_metadata_bytes": 4115594219,
       "cached_original_metadata_tables": 6,
       "all_requested_proteins_mapped": 4923,
-      "full_release_download_in_progress": true,
+      "full_release_download_in_progress": false,
       "release_cache": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/releases/12459056.v24",
       "inventory": {
         "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/AGNOSTOS_full_release_inventory_20261109.json",
@@ -45,7 +130,16 @@
       "configuration_examples": [
         "config/agnostos-full-release.example.json",
         "config/agnostos-retention.example.json"
-      ]
+      ],
+      "verified_files": 35,
+      "inspection_complete_files": 35,
+      "inspection_review_files": 0,
+      "inspection_failed_files": 0,
+      "retained_metadata_files": 67,
+      "retained_metadata_bytes": 120694445596,
+      "retained_nucleotide_files": 0,
+      "owned_raw_files_removed": 34,
+      "preexisting_metadata_archive_preserved": true
     },
     "HMP_stewardship_and_assembly_mirror_20261109": {
       "program_support": "NIH Common Fund 2007-2016; official program page maintained as archive; no verified recent server decommission notice found",

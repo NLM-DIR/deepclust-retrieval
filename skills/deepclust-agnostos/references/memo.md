@@ -264,3 +264,42 @@ New cleanup writes a durable complete inventory before unlinking owned raw
 assets, and resume can finish an interrupted authorized cleanup. Unknown files
 retain their source for review. Job status is separate from verified scientific
 retrieval counts, which remain 3,280 recovered / 1,643 unresolved.
+
+
+### 2026-11-09: full release finished and authorized AWS HMP TBLASTN
+
+All 35 / 295,038,812,044-byte Figshare release files are verified and inspected:
+zero errors/review cases, 67 retained metadata files / 120,694,445,596 bytes, no
+source nucleotide assemblies. The MMseqs seqDB dbtype is 0 (protein); profile
+dbtype is 2. All 34 owned raw assets were removed after retention; the earlier
+original-data metadata archive remains. The full release does not supply missing
+HMP/OSD/Malaspina original nucleotide assemblies.
+
+The user now explicitly authorizes HMP protein similarity searches against the
+AWS HMP assemblies, using the LOGAN method: stream bzip2 into makeblastdb, run
+blastdbcheck -full, cache DB/provenance only, remove named compressed assembly
+after validation, search proteins and extract full matching records via blastdbcmd.
+Scripts: assembly_tblastn.py and assembly_tblastn_batch.py; explicit job/release/
+runtime settings are in external config.json; config/assembly-tblastn.example.json
+is a template. TBLASTN is the requested translated search; no separate translation
+validation is performed. Code 1 is explicitly recorded. Similarity candidates do
+not become official original parent mappings automatically.
+
+SRS011061 first test: 7/7 proteins have candidates, 19 HSPs / 10 distinct full
+scaffolds (11,164 nt); only one has full-length 100% identity (166 aa). Search
+0.875 s, DB build/validation 8.674 s, total 9.941 s. Other best alignments:
+100% identity at 86,98,69,68,58% coverage and 73.043% identity at 78% coverage.
+The compressed 26,014,986-byte source was removed after DB validation; no full
+assembly FASTA was written. First trial receipts are under nucleotide_by_db/
+agnostos/hmp_aws_tblastn_20261109/SRS011061/.
+
+The all-HMP batch is running under nohup, root agnostos/hmp_aws_tblastn_all_20261109,
+4 samples concurrently, 8 TBLASTN threads/sample. Its external config pins 242
+AWS assembly sources covering 888/1470 proteins and reuses the SRS011061 result.
+582 proteins / 143 samples lack a scaffold file in the checked two AWS inventory
+prefixes: this is not a download denial or global archive absence. Example:
+AGNOSTOS_HMP_SRS011084-1715_+_5470_7275_orf-4|-. Missing rows are retained in
+unavailable_in_aws_inventory.tsv. Merged candidate tables retain sample IDs; merged
+FASTA IDs use sample|contig to avoid cross-sample collisions. Check live status
+and complete.json before reporting final batch counts. Reuse receipts validate
+output checksums. Existing identifier-based recoveries remain 3280/4923.

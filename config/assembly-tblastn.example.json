@@ -1,0 +1,29 @@
+{
+  "database_cache": "/path/to/cache/sample/source_md5",
+  "output": "/path/to/search/output",
+  "source_bzip2": "/path/to/verified/assembly.bz2",
+  "source_url": "https://provider/path/sample.scaffolds.fa.bz2",
+  "source_md5": "PUBLISHED_MD5",
+  "source_bytes": 123,
+  "assembly_label": "Source sample and assembly release",
+  "remove_source_after_validation": true,
+  "proteins_tsv": "/path/to/proteins.tsv",
+  "protein_ids": [
+    "EXACT_PROTEIN_ACCESSION"
+  ],
+  "remove_one_terminal_stop": true,
+  "executables": {
+    "bzip2": "/usr/local/anaconda/3-2023.07/bin/bzip2",
+    "makeblastdb": "/usr/bin/makeblastdb",
+    "blastdbcheck": "/usr/bin/blastdbcheck",
+    "blastdbcmd": "/usr/bin/blastdbcmd",
+    "tblastn": "/usr/bin/tblastn"
+  },
+  "tblastn_parameters": {
+    "evalue": "1e-5",
+    "num_threads": 8,
+    "max_target_seqs": 10,
+    "seg": "yes",
+    "db_gencode": 1
+  }
+}
