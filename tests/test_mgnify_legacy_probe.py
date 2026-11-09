@@ -8,7 +8,8 @@ import tempfile
 import unittest
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from probe_mgnify_legacy import normalize_assemblies
+from probe_mgnify_legacy import normalize_assemblies,main
+from unittest.mock import patch
 
 
 @unittest.skipUnless(shutil.which('g++'),'g++ is required')
@@ -42,6 +43,15 @@ class LegacyProbeTests(unittest.TestCase):
             self.assertEqual(len(out.read_text().splitlines()),4)
             with self.assertRaisesRegex(ValueError,'wrong release delimiter'):normalize_assemblies(source,root/'wrong.tsv',';')
             self.assertFalse((root/'wrong.tsv').exists())
+
+    def test_range_jobs_do_not_initialize_shared_project_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);out=root/'out';ids=root/'ids';ids.write_text('7\n');source=root/'source.gz';source.write_bytes(b'fixture')
+            config=root/'config.json';config.write_text(json.dumps(dict(release='fixture',range_download={},progress_seconds=60,files=[dict(name='headers.gz',url='https://fixture/source',bytes=7,md5='fixture')])) )
+            def scan(command,**kwargs):Path(command[4]).write_text(json.dumps(dict(matched_unique_ids=1)))
+            args=['probe_mgnify_legacy.py','--config',str(config),'--cache',str(root/'shared'),'--ids',str(ids),'--output',str(out),'--scanner',str(self.scanner)]
+            with patch.object(sys,'argv',args),patch('probe_mgnify_legacy.ProjectCache',side_effect=AssertionError('Unused shared metadata write')),patch('probe_mgnify_legacy.cache_ranges',return_value=source),patch('probe_mgnify_legacy.subprocess.run',side_effect=scan):main()
+            self.assertTrue((out/'headers.gz.complete.json').exists())
 
 
 if __name__=='__main__':unittest.main()

@@ -78,23 +78,27 @@ class ProjectCache:
         key = taxon_found[0] if taxon_found else found[0] if found else ('IMG_' + str(img_taxon_id) if img_taxon_id else str(alias))
         if not re.fullmatch(r'[A-Za-z0-9_.-]+', key):
             raise ValueError('Invalid project identifier')
-        self.db.execute('INSERT OR IGNORE INTO projects VALUES (?,?)', (key, json.dumps(metadata or {})))
-        if metadata:
-            self.db.execute('UPDATE projects SET metadata=? WHERE project_key=?', (json.dumps(metadata), key))
-        for value in [alias, img_taxon_id]:
-            if value is not None:
-                prior = self.db.execute('SELECT project_key FROM aliases WHERE alias=?', (str(value),)).fetchone()
-                if prior and prior[0] != key:
-                    raise ValueError('Conflicting project alias: ' + str(value))
-                self.db.execute('INSERT OR IGNORE INTO aliases VALUES (?,?)', (str(value), key))
-        self.db.commit()
-        directory = self.root / 'projects' / key
-        directory.mkdir(exist_ok=True)
-        if metadata:
-            temp = directory / 'metadata.json.tmp'
-            temp.write_text(json.dumps(metadata, indent=2) + '\n')
-            temp.replace(directory / 'metadata.json')
-        return key
+        # Serialize the SQLite metadata update and its JSON mirror per project.
+        # Parallel provider jobs must not replace the same temporary file.
+        with (self.root/'locks'/('project-'+key+'.lock')).open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            self.db.execute('INSERT OR IGNORE INTO projects VALUES (?,?)', (key, json.dumps(metadata or {})))
+            if metadata:
+                self.db.execute('UPDATE projects SET metadata=? WHERE project_key=?', (json.dumps(metadata), key))
+            for value in [alias, img_taxon_id]:
+                if value is not None:
+                    prior = self.db.execute('SELECT project_key FROM aliases WHERE alias=?', (str(value),)).fetchone()
+                    if prior and prior[0] != key:
+                        raise ValueError('Conflicting project alias: ' + str(value))
+                    self.db.execute('INSERT OR IGNORE INTO aliases VALUES (?,?)', (str(value), key))
+            self.db.commit()
+            directory = self.root / 'projects' / key
+            directory.mkdir(exist_ok=True)
+            if metadata:
+                temp = directory / 'metadata.json.tmp'
+                temp.write_text(json.dumps(metadata, indent=2) + '\n')
+                temp.replace(directory / 'metadata.json')
+            return key
 
     def record_inventory(self, project, records):
         for record in records:

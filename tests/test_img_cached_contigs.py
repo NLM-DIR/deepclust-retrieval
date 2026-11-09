@@ -7,6 +7,8 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+import time
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
@@ -66,6 +68,22 @@ class ImgCachedContigTests(unittest.TestCase):
         pinned=run(self.args(None,'pinned',accessions=file,nucleotide_version=version))
         self.assertEqual(pinned['full_contigs'],1)
         self.assertTrue((self.root/'pinned/full_contigs.fna').read_text().endswith('ACGTACGTACGA\n'))
+
+    def test_parallel_project_metadata_writers_keep_json_and_database_consistent(self):
+        original_write=Path.write_text
+        def slow_write(path,*args,**kwargs):
+            result=original_write(path,*args,**kwargs)
+            if path.name=='metadata.json.tmp':time.sleep(.003)
+            return result
+        def update(writer):
+            cache=ProjectCache(self.cache)
+            try:
+                for revision in range(6):cache.project('Ga0000001','3300000001',metadata=dict(writer=writer,revision=revision))
+            finally:cache.db.close()
+        with patch.object(Path,'write_text',slow_write),ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(update,range(6)))
+        stored=json.loads(self.writer.db.execute('SELECT metadata FROM projects WHERE project_key=?',(self.project,)).fetchone()[0])
+        mirrored=json.loads((self.cache/'projects'/self.project/'metadata.json').read_text())
+        self.assertEqual(mirrored,stored)
 
 
 if __name__=='__main__':unittest.main()

@@ -40,7 +40,10 @@ def main():
     args=parser.parse_args();config=json.loads(args.config.read_text());args.output.mkdir(parents=True,exist_ok=True)
     with (args.output/'worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        cache=ProjectCache(args.cache);project=cache.project(config['release'],metadata=dict(provider='MGnify',release=config['release']))
+        cache=project=None
+        if 'range_download' not in config:
+            cache=ProjectCache(args.cache)
+            project=cache.project(config['release'],metadata=dict(provider='MGnify',release=config['release']))
         for item in config['files']:
             print(json.dumps(dict(updated=now(),stage='caching_legacy_metadata',file=item['name'],bytes=item['bytes'])),flush=True)
             if 'range_download' in config:

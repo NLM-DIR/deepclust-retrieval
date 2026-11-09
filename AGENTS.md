@@ -5,6 +5,8 @@
   explicitly. Store configurable runtime defaults and source releases outside code.
 - Retrieve full original nucleotide contigs, not only CDS regions. Preserve every
   original BLAST field, protein sequence, duplicate and one-to-many relationship.
+- Do not translate nucleotide sequences or validate translations unless the user
+  explicitly requests it. Do not assume a genetic code for identifier-based retrieval.
 - Use official mappings. Do not silently substitute a newer assembly or infer a
   parent from a homologous sequence. SRC/MERC LOGAN trials are documented candidates.
 - Reuse the persistent IMG full-project cache and completed source indexes. Full

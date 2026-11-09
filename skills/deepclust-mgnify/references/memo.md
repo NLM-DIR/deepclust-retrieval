@@ -316,3 +316,49 @@ Consolidated evidence, checksums, controls and source-reason limits are in
 Current-accession absence is established; formal suppression/merging reasons for
 all missing IDs are not established. Do not substitute a representative or a
 similar protein's parent.
+
+
+### Translation policy clarified (2026-11-09)
+
+Retrieve complete source contigs through authoritative identifiers and coordinates.
+Do not translate or compare amino-acid sequences unless the user explicitly requests
+that validation. The historical recovery preview used code 11 as an unverified
+assumption; it was not established for each source. That preview did not update
+production state. `recover_mgnify_legacy_cached.py` now skips translation entirely
+unless explicitly invoked with `--validate-translation`; only that opt-in reads
+`policy.genetic_code`. No sequence column or genetic-code setting is required for
+ordinary identifier-based recovery. Full contigs remain intact. Do not use a
+translation mismatch to reject an authoritative mapping in ordinary retrieval.
+
+
+### Historical header indexing and cached full-parent recovery
+
+`index_mgnify_legacy_headers.py` ingests exact-ID scan matches only after the
+complete archive receipt, requested-ID fingerprint, source identity, byte count
+and matched-row count agree. Pass `--scan-complete`, `--matches`, `--ids`,
+`--archive-complete` and `--cache` explicitly. The shared SQLite index retains
+original headers, multiple parents, duplicate observations, parse failures and
+per-accession source coverage. New accession batches reuse the downloaded archive
+but require an additional exact-ID scan; selected-ID coverage is not a global index.
+
+`index_mgnify_cached_assemblies.py` inventories existing processed FASTA and
+byte-offset indexes using cached transfer receipts. Pass `--cache`, one or more
+`--metadata-cache` directories, `--workers` and `--output`. This is an inventory
+of existing files, not a new checksum validation of every cached assembly.
+
+`recover_mgnify_legacy_cached.py` accepts explicit `--config`, `--proteins`,
+`--index-cache`, `--assembly-manifest` and `--output`. Configuration provides
+`release`, the source list with archive names/MD5s, and `policy.alias_delimiters`.
+The input TSV requires `protein_id`; `sequence` is needed only for explicitly
+requested translation validation. The script exports entire source FASTA records
+using exact contig identifiers or a unique identifier prefix followed by a
+configured delimiter. It rejects ambiguous aliases and out-of-bounds coordinates;
+it never guesses the contig from a sequence ordinal or searches for a similar
+protein. The isolated output includes mappings, full FASTA and diagnostics and
+does not modify production retrieval state. Missing aliases remain unresolved.
+
+Parallel range downloads no longer initialize a shared project JSON mirror.
+Project-cache metadata updates and their JSON mirrors are serialized with a
+per-project file lock to prevent concurrent startup failures. Fixture tests cover
+the race, source coverage, ambiguous identifiers, complete-contig extraction and
+the rule that ordinary recovery never calls the translation function.
