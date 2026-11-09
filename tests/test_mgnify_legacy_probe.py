@@ -6,6 +6,9 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
+from probe_mgnify_legacy import normalize_assemblies
 
 
 @unittest.skipUnless(shutil.which('g++'),'g++ is required')
@@ -29,6 +32,16 @@ class LegacyProbeTests(unittest.TestCase):
             damaged=bytearray(source.read_bytes());damaged[-8]^=1;source.write_bytes(damaged);receipt.unlink();out.unlink()
             result=subprocess.run(command,capture_output=True,text=True)
             self.assertNotEqual(result.returncode,0);self.assertFalse(receipt.exists());self.assertFalse(out.exists())
+
+    def test_release_specific_delimiter_preserves_every_parent_and_duplicate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);source=root/'source.tsv';out=root/'normalized.tsv'
+            source.write_text('MGYP000000000007\tERZ1,ERZ2\nMGYP000000000007\tERZ1\n')
+            result=normalize_assemblies(source,out,',')
+            self.assertEqual(result,dict(proteins=1,assemblies=2,links=3,distinct_pairs=2,separator=','))
+            self.assertEqual(len(out.read_text().splitlines()),4)
+            with self.assertRaisesRegex(ValueError,'wrong release delimiter'):normalize_assemblies(source,root/'wrong.tsv',';')
+            self.assertFalse((root/'wrong.tsv').exists())
 
 
 if __name__=='__main__':unittest.main()

@@ -35,3 +35,5 @@ failed approaches in this source's memo and synchronize the installed and reposi
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
 
 For request errors, use [targeted recovery](references/error-recovery.md). Preserve classified misses and active workers; avoid broad --retry-unresolved.
+
+For pinned-release misses, use [the exact-ID and historical-metadata investigation procedure](references/metadata-misses.md).

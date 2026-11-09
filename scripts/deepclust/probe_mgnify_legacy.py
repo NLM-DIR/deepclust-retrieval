@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Cache checksum-pinned MGnify legacy TSVs and scan exact protein IDs."""
+import csv
+import re
 import fcntl
 import hashlib
 import json
@@ -13,6 +15,23 @@ from img_project_cache import ProjectCache
 from cache_http_ranges import cache as cache_ranges
 from nucleotide_common import now,write_json
 from script_config import ArgumentParser
+
+
+def normalize_assemblies(source,output,separator):
+    """Release-specific delimiters are explicit; raw rows remain untouched."""
+    if not separator:raise ValueError('Assembly separator must be explicit')
+    proteins=set();assemblies=set();pairs=set();links=0;temporary=output.with_name(output.name+'.partial')
+    with source.open() as inp,temporary.open('w') as out:
+        writer=csv.writer(out,delimiter='\t',lineterminator='\n')
+        writer.writerow(['protein_id','assembly_accession','original_source_row'])
+        for line in inp:
+            original=line.rstrip('\n');protein,values=original.split('\t',1)
+            if not re.fullmatch(r'MGYP\d{12}',protein):raise ValueError('Invalid legacy MGYP accession')
+            for assembly in values.split(separator):
+                if not re.fullmatch(r'ERZ\d+',assembly):raise ValueError('Invalid assembly field or wrong release delimiter: '+assembly)
+                writer.writerow([protein,assembly,original]);links+=1;proteins.add(protein);assemblies.add(assembly);pairs.add((protein,assembly))
+    temporary.replace(output)
+    return dict(proteins=len(proteins),assemblies=len(assemblies),links=links,distinct_pairs=len(pairs),separator=separator)
 
 
 def main():
@@ -38,7 +57,10 @@ def main():
             output=args.output/(item['name']+'.matches.tsv');receipt=args.output/(item['name']+'.scan.json')
             command=[str(args.scanner),str(path),str(args.ids),str(output),str(receipt),str(config['progress_seconds'])]
             subprocess.run(command,check=True)
-            result=dict(completed=now(),release=config['release'],source=item,cached_path=str(path),version=version,reused=reused,scan=json.loads(receipt.read_text()),ids_sha256=hashlib.sha256(args.ids.read_bytes()).hexdigest(),scanner_sha256=hashlib.sha256(args.scanner.read_bytes()).hexdigest())
+            normalized=None
+            if item.get('assembly_separator') is not None:
+                normalized=normalize_assemblies(output,args.output/(item['name']+'.protein_assemblies.tsv'),item['assembly_separator'])
+            result=dict(normalized_assemblies=normalized,completed=now(),release=config['release'],source=item,cached_path=str(path),version=version,reused=reused,scan=json.loads(receipt.read_text()),ids_sha256=hashlib.sha256(args.ids.read_bytes()).hexdigest(),scanner_sha256=hashlib.sha256(args.scanner.read_bytes()).hexdigest())
             write_json(args.output/(item['name']+'.complete.json'),result);print(json.dumps(result),flush=True)
 
 
