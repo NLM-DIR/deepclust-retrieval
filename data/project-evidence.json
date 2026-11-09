@@ -2,6 +2,158 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "AGNOSTOS_release_component_audit_20261109": {
+      "release_doi": "10.6084/m9.figshare.12459056.v24",
+      "release_files": 35,
+      "release_bytes": 295038812044,
+      "cached_original_metadata_bytes": 4115594219,
+      "cached_original_metadata_tables": 6,
+      "all_requested_proteins_mapped": 4923,
+      "full_release_download_in_progress": true,
+      "release_cache": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/releases/12459056.v24",
+      "inventory": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/AGNOSTOS_full_release_inventory_20261109.json",
+        "bytes": 17306,
+        "sha256": "f3f0c81b862c45842054b4278f61b8d31a626dd6a8043b16887b66f394b72261"
+      },
+      "member_audit": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/AGNOSTOS_original_archive_members_20261109.json",
+        "bytes": 1864,
+        "sha256": "4c811c60d679ad3a048f4869544ff25080df17ad9a75d40fd806b2ffe35d4307"
+      },
+      "limits": "Full release documents protein sequences, cluster memberships, annotations and profiles; no original nucleotide assembly bundle advertised. Full component inspection is in progress; no blanket claim about all uninspected archives.",
+      "contextual_SQLite": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/AGNOSTOS_contextual_data.sqlite",
+        "bytes": 806912,
+        "sha256": "4aaec15877fbfa4d2194a054d0a589d7da363394d05b77e1f4f55921b334c8cb",
+        "tables": [
+          "OSD_contex",
+          "Malaspina_contex",
+          "GOS_contex",
+          "contextual_data_all",
+          "TARA_contex",
+          "HMP_contex"
+        ],
+        "HMP_total_rows": 1249,
+        "HMP_requested_samples": 385,
+        "HMP_matched_samples": 385,
+        "HMP_positive_IMG_project_ids": 242,
+        "HMP_zero_IMG_project_placeholders": 143,
+        "scope": "Contextual/sample metadata; zero IMG IDs are missing-value placeholders, not projects. All 242 positive IMG IDs correspond to the 242 AWS-listed requested samples. No nucleotide table identified in this schema."
+      },
+      "retention_policy": "Metadata/DNA and protein headers retained; completed archive inspection and durable inventory precede removal of owned raw analysis payloads. Unknown assets preserved for review.",
+      "configuration_examples": [
+        "config/agnostos-full-release.example.json",
+        "config/agnostos-retention.example.json"
+      ]
+    },
+    "HMP_stewardship_and_assembly_mirror_20261109": {
+      "program_support": "NIH Common Fund 2007-2016; official program page maintained as archive; no verified recent server decommission notice found",
+      "official_program": "https://commonfund.nih.gov/hmp",
+      "ncbi_projects": {
+        "umbrella": "PRJNA43021",
+        "microbial_reference_genomes": "PRJNA28331",
+        "metagenomes": "PRJNA43017",
+        "metagenome_production": "PRJNA48479"
+      },
+      "ncbi_sample_test": {
+        "SRS": "SRS011061",
+        "BioSample": "SAMN00032498",
+        "datasets_response": "NO_ASSEMBLIES_FOR_BIOSAMPLE_IDS",
+        "scope": "One BioSample, not a global absence check"
+      },
+      "working_aws_bucket": "human-microbiome-project",
+      "official_registry": "https://registry.opendata.aws/human-microbiome-project/",
+      "requested_samples": 385,
+      "requested_proteins": 1470,
+      "listed_matching_samples": 242,
+      "listed_matching_proteins": 888,
+      "listed_matching_bytes": 7804998409,
+      "listed_objects_match_CFDE_size_and_md5": true,
+      "remaining_samples": 143,
+      "remaining_proteins": 582,
+      "payload_verified_samples": 1,
+      "payload_verified_sample": "SRS011061",
+      "sample_archive_md5": "fa5942b5669aa360c22c6cf143fde32b",
+      "sample_exact_identifier_recoveries": 0,
+      "sample_identifier_issue": "Published AGNOSTOS IDs use SRS011061-118 etc.; verified AWS file uses SRS011061_WUGC_scaffold_N. Original identifier correspondence not yet established.",
+      "coverage": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_AWS_requested_coverage_20261109.json",
+        "bytes": 95158,
+        "sha256": "c3af53b5e94b403ef0d5ef5cba026ce5f7f15535664d8251f425f7edf5336317"
+      },
+      "sample_validation": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_AWS_original_file_validation_20261109.json",
+        "bytes": 773,
+        "sha256": "62d8944384a2191f79d8b4710f320a1dff86685c4475949aaff50805c6c505fc"
+      },
+      "production_retrieval_count_changed": false
+    },
+    "HMP_LOGAN_two_protein_preflight_20261109": {
+      "requested_proteins": [
+        {
+          "protein_id": "AGNOSTOS_HMP_SRS011084-1715_+_5470_7275_orf-4|-",
+          "length": 601,
+          "sample": "SRS011084"
+        },
+        {
+          "protein_id": "AGNOSTOS_HMP_SRS011115-8398_-_577_996_orf-2|-",
+          "length": 139,
+          "sample": "SRS011115"
+        }
+      ],
+      "initial_samples": 2,
+      "initial_runs": 8,
+      "expanded_samples": 6,
+      "expanded_runs": 16,
+      "available_contig_objects": 0,
+      "available_unitig_objects": 1,
+      "nonempty_usable_assemblies": 0,
+      "empty_unitig_run": "SRR8391862",
+      "empty_unitig_compressed_bytes": 55,
+      "empty_unitig_decoded_bytes": 0,
+      "BLAST_searches_run": 0,
+      "complete": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/logan_trials_20261109/complete.json",
+        "bytes": 18640,
+        "sha256": "bebc24df394715bccfea95f27138f2fa7478c2955289c2524106c37895f98eab"
+      },
+      "scope": "No usable LOGAN sequence for the checked runs; not a failed protein alignment or global HMP absence result"
+    },
+    "OSD_Malaspina_resource_liveness_20261109": {
+      "OSD": {
+        "requested_proteins": 81,
+        "requested_samples": 43,
+        "data_portal_status": 200,
+        "data_portal": "https://data.ocean-sampling-day.org/",
+        "metadata_2014_status": 200,
+        "metadata_2014": "https://data.ocean-sampling-day.org/OSD2014/",
+        "ENA_project": "PRJEB8682",
+        "ENA_runs": 467,
+        "ENA_WGS_runs": 150,
+        "ENA_amplicon_runs": 317,
+        "ENA_analysis_rows": 0,
+        "original_assembly_host": "mb3is.megx.net",
+        "original_assembly_host_status": "DNS failure",
+        "original_SPAdes_parent_recovery": "unresolved"
+      },
+      "Malaspina": {
+        "requested_proteins": 92,
+        "requested_samples": 33,
+        "companion_site_status": 200,
+        "companion_site": "https://malaspina-public.gitlab.io/malaspina-deep-ocean-microbiome/page/data/",
+        "BioStudies": "S-BSST457",
+        "BioStudies_API_status": 200,
+        "BioStudies_file_inventory": 14,
+        "ENA_coassembly_project": "PRJEB40454",
+        "ENA_coassembly_analysis_records": 2,
+        "ENA_vertical_profiles_project": "PRJEB52452",
+        "ENA_vertical_profiles_analysis_records": 152,
+        "requested_sample_labels_matching_vertical_profiles": 24,
+        "original_RAY_Meta_parents": "unresolved; newer MEGAHIT assemblies not substituted"
+      },
+      "classification": "Reachable data resources and sequence archives; unresolved original assembly version/identifier mappings, not proof of abandoned datasets"
+    },
     "agnostos_UBA_archive_recovery_20261109": {
       "completed": "2026-11-09T15:51:20.562206-05:00",
       "recovered_proteins": 14,

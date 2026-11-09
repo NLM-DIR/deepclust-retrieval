@@ -170,3 +170,22 @@ cache receipt or completed database.
 
 Format/source references: https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/lxr/source/src/objtools/blast/seqdb_reader/seqdbtax.cpp
 and https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/doxyhtml/blastdbcheck_8cpp_source.html .
+
+
+### 2026-11-09: HMP SRS-to-run trial and empty-object caveat
+
+User-authorized HMP exploration resolved two SRS samples to eight exact
+single-sample WGS runs, none present as LOGAN contig/unitig objects. Expanded
+checks covered six HMP samples / 16 runs. No contig objects were available; one
+unitig object (SRR8391862, 55 compressed bytes, HTTP200) decompressed to an empty
+file. The other fifteen lacked unitigs. HEAD200 establishes object presence,
+not a nonempty usable assembly. Inspect suspicious objects before building a DB.
+No TBLASTN was run for HMP and no global HMP absence claim is justified.
+
+merc_logan_tblastn.py now accepts explicit --sra-accession for protein IDs without
+an encoded run; preserve the original protein accession and the authoritative
+SRS/run mapping separately. A supplied run conflicting with an embedded MERC/SRC
+run is rejected. Cached database reuse and input cleanup are unchanged. Evidence:
+AGNOSTOS run/logan_trials_20261109/, summarized in the single project evidence
+file and PDF. The default original-parent policy for other sources is unchanged;
+this similarity exploration was explicitly requested for these HMP examples.

@@ -176,3 +176,91 @@ a preserved CFDE filename, not obtained from a successful bucket listing.
 Neither that URL nor its precise key is verified. An independent anonymous
 bucket-prefix listing returns HTTP403 AllAccessDisabled. This is an access
 result, not evidence that an individual object exists at the constructed key.
+
+
+### 2026-11-09: full release, HMP mirror and LOGAN preflight
+
+The user explicitly authorized downloading the entire AGNOSTOS release and then
+retaining metadata and nucleotide sequences while removing its bundled analysis
+code/components. The pinned Figshare release is 12459056.v24 (35 files,
+295,038,812,044 bytes). The 4,115,594,219-byte original-data archive was already
+cached and checksum-verified; a complete member audit confirms exactly six
+compressed source/sample/contig/gene tables and no nucleotide FASTA. All 4,923
+requested proteins have identifier mappings. Release docs describe protein
+clusters/profiles/annotations; do not promise a nucleotide bundle before inspection.
+
+The new full-release download and retention workers run detached under nohup in
+AGNOSTOS_cache/releases/12459056.v24/. Explicit config.json pins URLs, sizes,
+publisher MD5s, concurrency and existing-file reuse; retention-policy.json defines
+kept metadata/DNA and documented protein/profile/code components. Source scripts:
+cache_release_files.py and inspect_release_cache.py. Examples are in config/.
+Each object has download.complete.json and inspection.complete.json, or an explicit
+review/error receipt. Retained metadata/DNA have SHA256 inventories. Protein FASTA
+headers are retained separately; amino-acid payloads are discarded. Unknown assets
+retain their raw source for review. Only owned raw bytes under this release job
+are removed after successful inspection/publication. The older shared cache is
+not pruned. Do not claim completion from the downloader alone: inspect retention
+receipts, unknown components, failed files and the final file count.
+
+HMP stewardship: NIH records Common Fund support in 2007-2016 and calls its
+program site an archive; no verified recent per-service shutdown notice was found.
+NCBI projects remain: PRJNA43021 (umbrella), PRJNA28331 (microbial reference
+genomes), PRJNA43017 (metagenomes), PRJNA48479 (production). SRS011061 maps to
+SAMN00032498 and run records, but the tested Datasets BioSample query returned
+no assembly; that is not a global absence check. Isolate genomes and later MAGs
+are not substitutes for original HMP metagenome scaffolds.
+
+A working official AWS Registry bucket is human-microbiome-project (us-west-2),
+independent of disabled hmpdcc. Complete HHS/HMASM/PGAs/ and
+HHS/HMASM/HMASM/PGAs/ listings contain 242 requested samples / 888 proteins,
+7,804,998,409 bytes; listed sizes/ETags match preserved CFDE MD5s. The other
+143 samples / 582 proteins are absent from these inventories, not every archive.
+One SRS011061 scaffold archive was actually downloaded, MD5 verified, and fully
+scanned (132,010 records). Native names SRS011061_WUGC_scaffold_N differ from
+AGNOSTOS names SRS011061-118 etc.; no literal requested IDs matched. Header
+correspondence still needs to be established. Do not call all 888 recovered,
+or all 242 payloads downloaded/verified. Evidence is in catalogue/HMP_AWS_*.json.
+
+The user separately authorized two HMP protein -> sample/run -> LOGAN -> TBLASTN
+trials. Initial samples SRS011084 and SRS011115 each have four single-sample WGS
+runs, all lacking both LOGAN objects. Expanded availability checks covered six
+samples / 16 runs: no contig objects; fifteen lacked unitigs; SRR8391862 had a
+55-byte unitig zstd object that decompresses to zero bytes. No TBLASTN was launched.
+This is preflight unavailability, not a negative protein alignment. Keep all
+ENA mapping rows; a sample may have several runs. merc_logan_tblastn.py now accepts
+explicit --sra-accession for arbitrary original protein IDs, refusing a conflicting
+encoded MERC/SRC run. Reuse validated LOGAN DBs, stream construction and remove
+owned temporary inputs after validation as before. Trials/receipts are under
+nucleotide_by_db/agnostos/logan_trials_20261109/.
+
+OSD: current VLIZ portal and OSD2014 metadata return HTTP200. PRJEB8682 lists
+467 runs (150 WGS / 317 amplicon), but its tested analysis-file inventory has
+no rows. Original individual SPAdes download host mb3is.megx.net fails DNS.
+Malaspina: companion site and BioStudies S-BSST457 API return HTTP200; 14
+files are advertised. PRJEB40454 has two analysis records; PRJEB52452 has 152
+analysis records, representing 24 of our 33 sample labels. These newer MEGAHIT
+assets do not establish original 116-sample RAY-Meta parents. Both datasets have
+live resources; neither an active portal nor raw-read access proves access to
+the exact AGNOSTOS assembly version. No OSD/Malaspina proteins newly recovered.
+
+The PDF and consolidated evidence now distinguish acquisition, original-ID mapping
+and exploratory similarity tests. All figures retain their dated units/scope.
+
+
+Full-release component inspection recovered contextual_data.db (806,912 bytes),
+now cached as catalogue/AGNOSTOS_contextual_data.sqlite. It has six contextual
+tables: OSD_contex, Malaspina_contex, GOS_contex, contextual_data_all, TARA_contex,
+and HMP_contex. HMP_contex contains 1,249 samples including all 385 requested
+ones. Only 242 requested rows have positive IMG_HMP_ID values; 143 are zero
+placeholders and must not be submitted as IMG project 0. The positive subset
+exactly equals the 242 AWS-listed requested samples. OSD_contex additionally
+provides ENA/BioSample identifiers. No nucleotide table was identified in this
+schema. Preserve this searchable metadata; a project/sample relationship still
+does not establish the AGNOSTOS-to-original-scaffold identifier crosswalk.
+
+Header gzip compression level is externally set to 1 in retention-policy.json.
+The inspection worker was restarted alone to apply it; downloading continued.
+New cleanup writes a durable complete inventory before unlinking owned raw
+assets, and resume can finish an interrupted authorized cleanup. Unknown files
+retain their source for review. Job status is separate from verified scientific
+retrieval counts, which remain 3,280 recovered / 1,643 unresolved.

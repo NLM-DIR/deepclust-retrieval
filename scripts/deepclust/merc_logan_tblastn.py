@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test one MERC or SRC protein against its SRA run's LOGAN nucleotide database.
+"""Test one protein against a documented SRA run's LOGAN nucleotide database.
 
 Retain only the BLAST database and provenance in the shared cache. Downloaded
 zstd data are temporary; no decompressed assembly FASTA is written to disk.
@@ -141,22 +141,26 @@ def prepare_database(args,accession,timings):
         return prefix,info,False
 
 
-def select_protein(path,protein_id):
+def select_protein(path,protein_id,sra_accession=None):
+    if sra_accession is not None and not re.fullmatch(r'[SED]RR\d+',sra_accession):
+        raise ValueError('Explicit SRA accession must be an SRR, ERR or DRR run')
     if not protein_id:raise ValueError('protein_id must be supplied explicitly')
     with path.open() as handle:
         for row in csv.DictReader(handle,delimiter='\t'):
             if row['protein_id']==protein_id:
                 match=re.fullmatch(r'(?P<catalogue>MERC|SRC)_(?P<run>[SED]RR\d+)_\d+',row['protein_id'])
-                if not match:raise ValueError('MERC/SRC accession must encode exactly one SRA run')
+                if not match and sra_accession is None:raise ValueError('Supply --sra-accession for a protein without an encoded MERC/SRC run')
+                if match and sra_accession is not None and match['run']!=sra_accession:
+                    raise ValueError('Explicit SRA run conflicts with protein accession')
                 sequence=row['sequence'].upper().rstrip('*')
                 if not sequence or not re.fullmatch('[ABCDEFGHIKLMNPQRSTVWXYZUO]+',sequence):raise ValueError('Invalid protein sequence')
-                return row,match['run'],sequence
+                return row,sra_accession or match['run'],sequence
     raise ValueError('Requested protein accession not found')
 
 
 def search(args):
     total_started=time.perf_counter();timings={}
-    row,accession,sequence=select_protein(args.proteins_tsv,args.protein_id)
+    row,accession,sequence=select_protein(args.proteins_tsv,args.protein_id,getattr(args,'sra_accession',None))
     catalogue=row['protein_id'].split('_',1)[0]
     identity=dict(protein_id=row['protein_id'],protein_sha256=hashlib.sha256(sequence.encode()).hexdigest(),
                   sra_accession=accession,evalue=args.evalue,seg=args.seg,max_target_seqs=args.max_target_seqs)
@@ -217,6 +221,7 @@ def main():
     parser=ArgumentParser(source_id=__file__, description=__doc__)
     parser.add_argument('--proteins-tsv',type=Path,required=True)
     parser.add_argument('--protein-id',required=True)
+    parser.add_argument('--sra-accession',help='Explicit documented SRR/ERR/DRR run for proteins without an embedded run accession')
     parser.add_argument('--cache',type=Path,required=True)
     parser.add_argument('--existing-contigs',type=Path,help='Reuse an existing same-run LOGAN zstd file; never delete this external file')
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--resume',action='store_true')

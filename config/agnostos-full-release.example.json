@@ -1,0 +1,265 @@
+{
+  "release": "10.6084/m9.figshare.12459056.v24",
+  "inventory_snapshot": "/path/to/AGNOSTOS_full_release_inventory.json",
+  "file_workers": 3,
+  "status_seconds": 15,
+  "ranges": {
+    "workers": 4,
+    "attempts": 5,
+    "chunk_bytes": 33554432,
+    "timeout_seconds": [
+      15,
+      90
+    ],
+    "backoff_seconds": 2,
+    "checkpoint_seconds": 15
+  },
+  "files": [
+    {
+      "id": 23066651,
+      "name": "agnostosDB_dbf02445-20200519_mmseqs_clustering.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/23066651",
+      "bytes": 72320931627,
+      "md5": "39889e0ad080a8ee0e99c23ad7739115"
+    },
+    {
+      "id": 23066858,
+      "name": "agnostosDB_dbf02445-20200519_original-data.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/23066858",
+      "bytes": 4115594219,
+      "md5": "48a31fb687065f770bde4e4ecf855909",
+      "reuse_path": "/path/to/AGNOSTOS_cache/agnostosDB_dbf02445-20200519_original-data.tar.gz"
+    },
+    {
+      "id": 23066966,
+      "name": "cluDB_name_origin_size.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23066966",
+      "bytes": 116125003,
+      "md5": "c96aafcf1bfa68f6c48014e88425b9aa"
+    },
+    {
+      "id": 23067005,
+      "name": "orf_partial_info.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23067005",
+      "bytes": 4332576040,
+      "md5": "9abfd446f38feddab44b3dc4569a2071"
+    },
+    {
+      "id": 23067071,
+      "name": "cluster_pfam_domain_architectures.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23067071",
+      "bytes": 19547181,
+      "md5": "173197f8993775af111f2247187a06f2"
+    },
+    {
+      "id": 23067074,
+      "name": "KWP_annotations.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23067074",
+      "bytes": 390252160,
+      "md5": "b8cb2b9d85bba8197327562180c4daad"
+    },
+    {
+      "id": 23067131,
+      "name": "spurious_shadow_info.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23067131",
+      "bytes": 7222905584,
+      "md5": "8e603ec53b98ffe62c2d48c0f99508c7"
+    },
+    {
+      "id": 23067137,
+      "name": "HQ_clusters.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23067137",
+      "bytes": 716018,
+      "md5": "796a280d564b1b4d5c7498af9cfbf70c"
+    },
+    {
+      "id": 23067140,
+      "name": "cluster_ids_categ.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23067140",
+      "bytes": 14901085,
+      "md5": "5d8149292f057006583d08820891d0ea"
+    },
+    {
+      "id": 23067155,
+      "name": "cluster_db_size_categ_origin.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23067155",
+      "bytes": 147192812,
+      "md5": "23aa6348df4e438591fc6221992676ad"
+    },
+    {
+      "id": 23756204,
+      "name": "Pfam-31_names_mod_01122019.tsv",
+      "url": "https://ndownloader.figshare.com/files/23756204",
+      "bytes": 290030,
+      "md5": "25a48883eb9216559937ceb1ad2c1097"
+    },
+    {
+      "id": 23756303,
+      "name": "dpd_ids_all_info.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/23756303",
+      "bytes": 7797184,
+      "md5": "f35189745ba8bfacc9f59e336f886466"
+    },
+    {
+      "id": 23756312,
+      "name": "dpd_uniprot_sprot.fasta.gz",
+      "url": "https://ndownloader.figshare.com/files/23756312",
+      "bytes": 82658680,
+      "md5": "bcecb88b574bee503c7cd097789ca05a"
+    },
+    {
+      "id": 24121865,
+      "name": "cluster_ids_categ_genes.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/24121865",
+      "bytes": 4986659205,
+      "md5": "fce127a4375dfea07d4b55c48cb610c2"
+    },
+    {
+      "id": 24171215,
+      "name": "GU_annotations.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/24171215",
+      "bytes": 236832314,
+      "md5": "671e18150e5cf860e4043b2091c6cf4d"
+    },
+    {
+      "id": 24171218,
+      "name": "K_annotations.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/24171218",
+      "bytes": 13930413,
+      "md5": "642b5951e3a1197729489abaac3e7c6d"
+    },
+    {
+      "id": 24171440,
+      "name": "pfam_name_acc_clan_multi.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/24171440",
+      "bytes": 4142482147,
+      "md5": "9fac625b5465d10e1dae42d078a4636c"
+    },
+    {
+      "id": 24745184,
+      "name": "gtdb-r89_54k.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/24745184",
+      "bytes": 40484121775,
+      "md5": "f70a875ee25ce78a04de1e56a7cac582"
+    },
+    {
+      "id": 24745751,
+      "name": "README.txt",
+      "url": "https://ndownloader.figshare.com/files/24745751",
+      "bytes": 5531,
+      "md5": "e6dfcbdf6649b5840f1fd4a65dc23006"
+    },
+    {
+      "id": 25471466,
+      "name": "cluster_communities.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/25471466",
+      "bytes": 31954502,
+      "md5": "88e2f1b93a9ed2bbef558fec87e198eb"
+    },
+    {
+      "id": 26764370,
+      "name": "agnostos_seedDB_singletons.fasta.gz",
+      "url": "https://ndownloader.figshare.com/files/26764370",
+      "bytes": 2201407442,
+      "md5": "2c74b5526fda328767ac7d62454bc011"
+    },
+    {
+      "id": 27283568,
+      "name": "ncbi_nr_euk_gtdb_taxpaths.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/27283568",
+      "bytes": 32824923,
+      "md5": "b9c4dc8b786846b9f2a3e6491890fee1"
+    },
+    {
+      "id": 27362663,
+      "name": "seedDB_gene_ncbi_gtdb_taxonomies.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/27362663",
+      "bytes": 6284962757,
+      "md5": "41fa6edc13c2d446b704759cec51016f"
+    },
+    {
+      "id": 28049844,
+      "name": "MG_filtered_samples.txt",
+      "url": "https://ndownloader.figshare.com/files/28049844",
+      "bytes": 33670,
+      "md5": "83bd0103030bccada58cae61583a474b"
+    },
+    {
+      "id": 30982720,
+      "name": "agnostosDB_dbf02445-20200519_experimental.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/30982720",
+      "bytes": 175440329,
+      "md5": "457568ec557f778ba32e0cd93035d436"
+    },
+    {
+      "id": 30982726,
+      "name": "agnostosDB_dbf02445-20200519_phylogenetic.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/30982726",
+      "bytes": 298388539,
+      "md5": "27d4b2d3446b952b8c07d2e87429e9c2"
+    },
+    {
+      "id": 30987247,
+      "name": "agnostosDB_dbf02445-20200519_mmseqs-cluseqdb.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/30987247",
+      "bytes": 22336322516,
+      "md5": "88e3a592fafe1f34c0ada409ebb88ea6"
+    },
+    {
+      "id": 30998305,
+      "name": "agnostosDB_dbf02445-20200519_mmseqs-profiles.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/30998305",
+      "bytes": 11605498749,
+      "md5": "b6f29f665fcd28d7eeeed1438460b2f1"
+    },
+    {
+      "id": 31003027,
+      "name": "agnostosDB_dbf02445-20200519_hh-suite-db.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/31003027",
+      "bytes": 111220963656,
+      "md5": "0fa355d22e4ca768ada4424447b8524f"
+    },
+    {
+      "id": 31003162,
+      "name": "cluster_category_summary_stats.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/31003162",
+      "bytes": 277161306,
+      "md5": "e9bdd0a720bc7b0cec500f243cab163d"
+    },
+    {
+      "id": 31012435,
+      "name": "singleton_cl_ids_categ_genes.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/31012435",
+      "bytes": 417937707,
+      "md5": "c121cd345d406f13a2c0b16ec3cb523e"
+    },
+    {
+      "id": 31127782,
+      "name": "Pfam-34_names_mod_20102021.tsv",
+      "url": "https://ndownloader.figshare.com/files/31127782",
+      "bytes": 331242,
+      "md5": "cf578e04ee0de94f1633cb1fe1af6ea6"
+    },
+    {
+      "id": 31369888,
+      "name": "agnostosDB_dbf02445-20200519_ecological.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/31369888",
+      "bytes": 1268722640,
+      "md5": "e12ef20aa69d6139e1f08749ced03937"
+    },
+    {
+      "id": 31670696,
+      "name": "seedDB_intra_cluster_sim_stats.tsv.gz",
+      "url": "https://ndownloader.figshare.com/files/31670696",
+      "bytes": 251330531,
+      "md5": "ae54cf8e047e9d28c31719e2a2f76cf7"
+    },
+    {
+      "id": 35904569,
+      "name": "od-seq.tar.gz",
+      "url": "https://ndownloader.figshare.com/files/35904569",
+      "bytes": 12527,
+      "md5": "bed48e672968f564e3c53b92e655fa20"
+    }
+  ]
+}

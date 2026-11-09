@@ -1,0 +1,83 @@
+{
+  "probe_bytes": 65536,
+  "copy_bytes": 8388608,
+  "remove_owned_raw": true,
+  "nucleotide_patterns": [
+    "*.fna",
+    "*.fna.gz",
+    "*.ffn",
+    "*.ffn.gz"
+  ],
+  "metadata_patterns": [
+    "*.tsv",
+    "*.tsv.gz",
+    "*.txt",
+    "*.txt.gz",
+    "*.csv",
+    "*.csv.gz",
+    "*.tab",
+    "*.tab.gz",
+    "*.json",
+    "*.yaml",
+    "*.yml",
+    "*.Rda",
+    "*.RData",
+    "*.rds",
+    "*.sqlite",
+    "*.sqlite3",
+    "*.dbtype",
+    "*.lookup",
+    "*_h",
+    "*_h.index",
+    "*.dmp",
+    "*.dmp.gz",
+    "*.nodes",
+    "*.names",
+    "*.bed",
+    "*.gff",
+    "*.gff.gz",
+    "*.gff3",
+    "README*",
+    "LICENSE*",
+    "COPYING*",
+    "cluDB",
+    "cluDB.*"
+  ],
+  "script_patterns": [
+    "*.py",
+    "*.sh",
+    "*.R",
+    "*.awk",
+    "*.pl",
+    "*.c",
+    "*.cc",
+    "*.cpp",
+    "*.h",
+    "*.o",
+    "*.so",
+    "*.exe",
+    "Makefile",
+    "CMakeLists.txt"
+  ],
+  "protein_fasta_patterns": [
+    "*.faa",
+    "*.faa.gz",
+    "*.fa",
+    "*.fa.gz",
+    "*.fasta",
+    "*.fasta.gz"
+  ],
+  "documented_protein_files": [
+    "dpd_uniprot_sprot.fasta.gz",
+    "agnostos_seedDB_singletons.fasta.gz"
+  ],
+  "documented_analysis_archives": [
+    "agnostosDB_dbf02445-20200519_mmseqs_clustering.tar.gz",
+    "agnostosDB_dbf02445-20200519_mmseqs-cluseqdb.tar.gz",
+    "agnostosDB_dbf02445-20200519_mmseqs-profiles.tar.gz",
+    "agnostosDB_dbf02445-20200519_hh-suite-db.tar.gz",
+    "gtdb-r89_54k.tar.gz",
+    "od-seq.tar.gz"
+  ],
+  "header_compression_level": 1
+}

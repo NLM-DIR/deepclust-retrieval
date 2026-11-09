@@ -31,6 +31,17 @@ class MercLoganTest(unittest.TestCase):
         environment.start()
         self.addCleanup(environment.stop)
 
+    def test_explicit_run_for_original_protein_identifier(self):
+        with tempfile.TemporaryDirectory() as temp:
+            table=Path(temp)/'proteins.tsv'
+            protein='AGNOSTOS_HMP_SRS1-7_+_1_9_orf-1|-'
+            table.write_text('protein_id\tsequence\n'+protein+'\tMKK\nMERC_ERR00001_1\tMKK\n')
+            row,run,sequence=prototype.select_protein(table,protein,'SRR123')
+            self.assertEqual((row['protein_id'],run,sequence),(protein,'SRR123','MKK'))
+            with self.assertRaisesRegex(ValueError,'Supply --sra-accession'):prototype.select_protein(table,protein)
+            with self.assertRaisesRegex(ValueError,'must be an SRR'):prototype.select_protein(table,protein,'SRS1')
+            with self.assertRaisesRegex(ValueError,'conflicts'):prototype.select_protein(table,'MERC_ERR00001_1','SRR123')
+
     def test_validation_failure_reports_reason_and_preserves_source(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);source=root/'source.fa';source.write_text('>ERR00001_7\nACGTACGTACGT\n')
