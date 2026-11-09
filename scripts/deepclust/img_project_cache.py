@@ -229,7 +229,7 @@ class ProjectCache:
                 temporary.unlink()
                 extracted[role].append((name,version))
         if not all(extracted.values()):raise ValueError('Bundle does not contain both genomic FNA and GFF')
-        selected={role:sorted(items,key=lambda x:('.assembled.' not in x[0],x[0]))[0][1] for role,items in extracted.items()}
+        selected={role:sorted(items,key=lambda x:(not ('.assembled.' in x[0] or x[0].endswith('_functional_annotation.gff')),x[0]))[0][1] for role,items in extracted.items()}
         self.index_project(project,selected['gff'],selected['nucleotide'])
         return selected
 

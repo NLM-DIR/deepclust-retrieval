@@ -5806,6 +5806,1309 @@
         "src/deepclust/nr_category_scan.cpp": "9139c3152f997eddd728991d78953bb9c9483ea8035d5fff6d3ca628ff0d21be",
         "src/deepclust/parquet_sha256.cpp": "23e06bf0c4cddaa3da81af1f641f6d4ecba3724435aa429da4b5af582d83e436"
       }
+    },
+    "imgvr_parent_project_acquisition": {
+      "scope": "28 exact-ID IMG/VR proteins with only proviral regions; acquire whole IMG/M parents",
+      "batch_root": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109",
+      "job_configuration": {
+        "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261107/unresolved_original_scaffolds.tsv",
+        "identifier_classes": [
+          "Ga",
+          "numeric"
+        ],
+        "cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
+        "token_file": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/jgi.token",
+        "workdir": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109",
+        "inventory_url": "https://files.jgi.doe.gov/img_file_list/",
+        "download_base_url": "https://files-download.jgi.doe.gov/download_files/",
+        "inventory_timeout": [
+          15,
+          90
+        ],
+        "inventory_attempts": 2,
+        "inventory_retry_seconds": 5,
+        "poll_seconds": 60,
+        "retry_seconds": 300,
+        "max_wait_hours": 96
+      },
+      "snapshot": {
+        "started": "2026-11-09T10:01:12.822382-05:00",
+        "projects_requested": 21,
+        "proteins_requested": 28,
+        "scaffolds_requested": 24,
+        "projects": {
+          "Ga0123355": {
+            "taxon": "3300009826",
+            "proteins": 1,
+            "state": "downloading",
+            "files": [
+              {
+                "file_id": "57775c0a7ded5e34bd909a0c",
+                "file_name": "3300009826.tar.gz",
+                "role": "bundle",
+                "bytes": 4518206163,
+                "md5": "8536977af5a3bb73b49a505269f79f0e",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300009826",
+                "projects": [
+                  "Ga0123355"
+                ],
+                "organism_id": "IMG_AP-1105708",
+                "top_hit": "5e4c3778211eb3bdb2b352f6"
+              }
+            ],
+            "source_bytes": 4518206163
+          },
+          "Ga0129306": {
+            "taxon": "3300010270",
+            "proteins": 4,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "57c913a67ded5e3135b9bb02",
+                "file_name": "3300010270.tar.gz",
+                "role": "bundle",
+                "bytes": 262477483,
+                "md5": "97887d050097643a200468fa257bb7ad",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300010270",
+                "projects": [
+                  "Ga0129306"
+                ],
+                "organism_id": "IMG_AP-1110764",
+                "top_hit": "5e4c4a32211eb3bdb2b36d87"
+              }
+            ],
+            "source_bytes": 262477483
+          },
+          "Ga0129314": {
+            "taxon": "3300010266",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "57c90c687ded5e3135b9badd",
+                "file_name": "3300010266.tar.gz",
+                "role": "bundle",
+                "bytes": 252147755,
+                "md5": "3275b268c7bb5f25bde07a67e8cd9ac9",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300010266",
+                "projects": [
+                  "Ga0129314"
+                ],
+                "organism_id": "IMG_AP-1110780",
+                "top_hit": "5f92a7fb47675a20c8513ed0"
+              }
+            ],
+            "source_bytes": 252147755
+          },
+          "Ga0129317": {
+            "taxon": "3300010262",
+            "proteins": 2,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "57c138227ded5e0c8713af84",
+                "file_name": "3300010262.tar.gz",
+                "role": "bundle",
+                "bytes": 223761851,
+                "md5": "e4ac751d1a4320ecea4745c705a2e1ac",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300010262",
+                "projects": [
+                  "Ga0129317"
+                ],
+                "organism_id": "IMG_AP-1110786",
+                "top_hit": "5f93acf647675a20c85150d6"
+              }
+            ],
+            "source_bytes": 223761851
+          },
+          "Ga0131853": {
+            "taxon": "3300010162",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "579a21eb7ded5e31abaac753",
+                "file_name": "3300010162.tar.gz",
+                "role": "bundle",
+                "bytes": 3188586838,
+                "md5": "4e4656c19ef8b16b98e51828d5768114",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300010162",
+                "projects": [
+                  "Ga0131853"
+                ],
+                "organism_id": "IMG_AP-1114578",
+                "top_hit": "5e4c48b8211eb3bdb2b36ba7"
+              }
+            ],
+            "source_bytes": 3188586838
+          },
+          "Ga0164294": {
+            "taxon": "3300013006",
+            "proteins": 1,
+            "state": "downloading",
+            "files": [
+              {
+                "file_id": "58837c377ded5e69567ef06e",
+                "file_name": "111479.assembled.gff",
+                "role": "gff",
+                "bytes": 649501533,
+                "md5": "f59084f235b927821b0f01afc91202bf",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300013006",
+                "projects": [
+                  "Ga0164294"
+                ],
+                "organism_id": "IMG_AP-1127226",
+                "top_hit": "58837c337ded5e69567ef065"
+              },
+              {
+                "file_id": "58837c347ded5e69567ef068",
+                "file_name": "111479.assembled.fna",
+                "role": "nucleotide",
+                "bytes": 2218970037,
+                "md5": "bd7c680a02cd080caf33937a0dd2425a",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300013006",
+                "projects": [
+                  "Ga0164294"
+                ],
+                "organism_id": "IMG_AP-1127226",
+                "top_hit": "58837c337ded5e69567ef065"
+              }
+            ],
+            "source_bytes": 2868471570
+          },
+          "Ga0187896": {
+            "taxon": "3300019371",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "59534b2d7ded5e4e5bbdd0ef",
+                "file_name": "138467.assembled.gff",
+                "role": "gff",
+                "bytes": 85805788,
+                "md5": "852a337f698547b61895df27cd618b2b",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300019371",
+                "projects": [
+                  "Ga0187896"
+                ],
+                "organism_id": "IMG_AP-1145333",
+                "top_hit": "59534b2c7ded5e4e5bbdd0ec"
+              },
+              {
+                "file_id": "59534b2a7ded5e4e5bbdd0e9",
+                "file_name": "138467.assembled.fna",
+                "role": "nucleotide",
+                "bytes": 296630524,
+                "md5": "4bba5fb4272db68b2eab372467f86102",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300019371",
+                "projects": [
+                  "Ga0187896"
+                ],
+                "organism_id": "IMG_AP-1145333",
+                "top_hit": "59534b2c7ded5e4e5bbdd0ec"
+              }
+            ],
+            "source_bytes": 382436312
+          },
+          "Ga0193708": {
+            "taxon": "3300021408",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "59fd51b67ded5e41c30655cb",
+                "file_name": "3300021408.tar.gz",
+                "role": "bundle",
+                "bytes": 130402029,
+                "md5": "fbe628374d27fcaa3ab718357b937c0e",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300021408",
+                "projects": [
+                  "Ga0193708"
+                ],
+                "organism_id": "IMG_AP-1144570",
+                "top_hit": "59fd51b97ded5e41c30655d3"
+              }
+            ],
+            "source_bytes": 130402029
+          },
+          "Ga0207866": {
+            "taxon": "3300025530",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5acf0c6864d0b33747703851",
+                "file_name": "3300025530.tar.gz",
+                "role": "bundle",
+                "bytes": 133129811,
+                "md5": "810c3bbd487db87603015f04c4fc3d16",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300025530",
+                "projects": [
+                  "Ga0207866"
+                ],
+                "organism_id": "IMG_AP-1164381",
+                "top_hit": "5f258acd9a211ae42a18e9ed"
+              }
+            ],
+            "source_bytes": 133129811
+          },
+          "Ga0209064": {
+            "taxon": "3300027542",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5af4de8164d0b33747749c0b",
+                "file_name": "3300027542.tar.gz",
+                "role": "bundle",
+                "bytes": 285774103,
+                "md5": "17d90b107d1d370b7f6aac13e4cc43c4",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300027542",
+                "projects": [
+                  "Ga0209064"
+                ],
+                "organism_id": "IMG_AP-1165579",
+                "top_hit": "5af4de8364d0b33747749c10"
+              }
+            ],
+            "source_bytes": 285774103
+          },
+          "Ga0209755": {
+            "taxon": "3300027864",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5af7ee9364d0b33747750dec",
+                "file_name": "187301.assembled.gff",
+                "role": "gff",
+                "bytes": 612486000,
+                "md5": "2691192df3300da03efbd4edb51baeb4",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300027864",
+                "projects": [
+                  "Ga0209755"
+                ],
+                "organism_id": "IMG_AP-1166271",
+                "top_hit": "5f876ba047675a20c850a4f7"
+              },
+              {
+                "file_id": "5af7ee9164d0b33747750de6",
+                "file_name": "187301.assembled.fna",
+                "role": "nucleotide",
+                "bytes": 2400963868,
+                "md5": "70935434b62ea61d69fa33166a94aba5",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300027864",
+                "projects": [
+                  "Ga0209755"
+                ],
+                "organism_id": "IMG_AP-1166271",
+                "top_hit": "5f876ba047675a20c850a4f7"
+              }
+            ],
+            "source_bytes": 3013449868
+          },
+          "Ga0209992": {
+            "taxon": "3300024344",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5ab1b35e64d0b30c136fe3e8",
+                "file_name": "3300024344.tar.gz",
+                "role": "bundle",
+                "bytes": 618086547,
+                "md5": "1153f1e587e8db721681c752ea14f35f",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300024344",
+                "projects": [
+                  "Ga0209992"
+                ],
+                "organism_id": "IMG_AP-1166508",
+                "top_hit": "5f18d42cf0b7b9e124de10db"
+              }
+            ],
+            "source_bytes": 618086547
+          },
+          "Ga0214917": {
+            "taxon": "3300022752",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5a6efb307ded5e3fe22b35fb",
+                "file_name": "3300022752.tar.gz",
+                "role": "bundle",
+                "bytes": 679337407,
+                "md5": "a5e21b463bfea2a6fc91b9bcfe58ecf8",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300022752",
+                "projects": [
+                  "Ga0214917"
+                ],
+                "organism_id": "IMG_AP-1159350",
+                "top_hit": "5f8ed6d347675a20c8510e22"
+              }
+            ],
+            "source_bytes": 679337407
+          },
+          "Ga0214919": {
+            "taxon": "3300023184",
+            "proteins": 2,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5a88813f64d0b326cdd22807",
+                "file_name": "3300023184.tar.gz",
+                "role": "bundle",
+                "bytes": 1194127481,
+                "md5": "fd81d19c2cb64beeb0aff5b497910d06",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300023184",
+                "projects": [
+                  "Ga0214919"
+                ],
+                "organism_id": "IMG_AP-1159354",
+                "top_hit": "5f8e2ba747675a20c851032a"
+              }
+            ],
+            "source_bytes": 1194127481
+          },
+          "Ga0310694": {
+            "taxon": "3300031992",
+            "proteins": 2,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5c0666db46d1e64a530f7039",
+                "file_name": "3300031992.tar.gz",
+                "role": "bundle",
+                "bytes": 2260496256,
+                "md5": "dac259b2063e52d351aded928a722560",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300031992",
+                "projects": [
+                  "Ga0310694"
+                ],
+                "organism_id": "IMG_AP-1219124",
+                "top_hit": "5f7ff3ca47675a20c84f7bc4"
+              }
+            ],
+            "source_bytes": 2260496256
+          },
+          "Ga0311333": {
+            "taxon": "3300030114",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5bc1393546d1e64cf8da5baa",
+                "file_name": "198661.assembled.gff",
+                "role": "gff",
+                "bytes": 1982739944,
+                "md5": "fb002f3c115d15f6aed321f4dafa283a",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300030114",
+                "projects": [
+                  "Ga0311333"
+                ],
+                "organism_id": "IMG_AP-1225086",
+                "top_hit": "5bc1393246d1e64cf8da5ba1"
+              },
+              {
+                "file_id": "5bc1393346d1e64cf8da5ba4",
+                "file_name": "198661.assembled.fna",
+                "role": "nucleotide",
+                "bytes": 4478625951,
+                "md5": "16af3c7fc008fff7c647388c887dae7c",
+                "file_status": "RESTORED",
+                "project_key": "IMG_3300030114",
+                "projects": [
+                  "Ga0311333"
+                ],
+                "organism_id": "IMG_AP-1225086",
+                "top_hit": "5bc1393246d1e64cf8da5ba1"
+              }
+            ],
+            "source_bytes": 6461365895
+          },
+          "Ga0335013": {
+            "taxon": "3300034284",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5cd1ce3646d1e6746825f6ef",
+                "file_name": "3300034284.tar.gz",
+                "role": "bundle",
+                "bytes": 5406962632,
+                "md5": "f13ac59cb604610110b914bc87e821cb",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300034284",
+                "projects": [
+                  "Ga0335013"
+                ],
+                "organism_id": "IMG_AP-1229757",
+                "top_hit": "5ef821411145189bcc4616aa"
+              }
+            ],
+            "source_bytes": 5406962632
+          },
+          "Ga0335027": {
+            "taxon": "3300034101",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5cb9e41e46d1e6746824dce6",
+                "file_name": "3300034101.tar.gz",
+                "role": "bundle",
+                "bytes": 5443374490,
+                "md5": "e10b3c30f6abc9ba9672463e33de0f7a",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300034101",
+                "projects": [
+                  "Ga0335027"
+                ],
+                "organism_id": "IMG_AP-1229785",
+                "top_hit": "5ef6957f1145189bcc461409"
+              }
+            ],
+            "source_bytes": 5443374490
+          },
+          "Ga0395898": {
+            "taxon": "3300037466",
+            "proteins": 2,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5e3b3c7048feb56cc51c2d4e",
+                "file_name": "3300037466.tar.gz",
+                "role": "bundle",
+                "bytes": 6262318880,
+                "md5": "59d77e46afbeefee0dbda3120882e212",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300037466",
+                "projects": [
+                  "Ga0395898"
+                ],
+                "organism_id": "IMG_AP-1251733",
+                "top_hit": "6078db3e53a8c649b0caa1de"
+              }
+            ],
+            "source_bytes": 6262318880
+          },
+          "Ga0395902": {
+            "taxon": "3300037467",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5e3b09d0f2202c91ead8aba8",
+                "file_name": "3300037467.tar.gz",
+                "role": "bundle",
+                "bytes": 5687167831,
+                "md5": "d226f9f8a6e95949655d5e74ea31d485",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300037467",
+                "projects": [
+                  "Ga0395902"
+                ],
+                "organism_id": "IMG_AP-1251741",
+                "top_hit": "5e3b09cff2202c91ead8aba1"
+              }
+            ],
+            "source_bytes": 5687167831
+          },
+          "Ga0455843": {
+            "taxon": "3300042535",
+            "proteins": 1,
+            "state": "planned",
+            "files": [
+              {
+                "file_id": "5fe00c83a78cbf22694b7891",
+                "file_name": "3300042535.tar.gz",
+                "role": "bundle",
+                "bytes": 2150906107,
+                "md5": "ff7e132907560a9a14da0f3b5829725d",
+                "file_status": "PURGED",
+                "project_key": "IMG_3300042535",
+                "projects": [
+                  "Ga0455843"
+                ],
+                "organism_id": "IMG_AP-1282930",
+                "top_hit": "5fe00c82a78cbf22694b7884"
+              }
+            ],
+            "source_bytes": 2150906107
+          }
+        },
+        "stage": "acquiring_ready_projects",
+        "updated": "2026-11-09T10:07:59.533399-05:00",
+        "selected_files": 25,
+        "source_bytes": 51422987309,
+        "queue_files": {
+          "awaiting_restoration": 9,
+          "ready": 16
+        },
+        "indexed_projects": 0,
+        "restoration_error": "500 Server Error: Internal Server Error for url: https://files.jgi.doe.gov/request_archived_files/"
+      },
+      "plan": {
+        "created": "2026-11-09T10:01:13.320202-05:00",
+        "files": [
+          {
+            "file_id": "57775c0a7ded5e34bd909a0c",
+            "file_name": "3300009826.tar.gz",
+            "role": "bundle",
+            "bytes": 4518206163,
+            "md5": "8536977af5a3bb73b49a505269f79f0e",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300009826",
+            "projects": [
+              "Ga0123355"
+            ],
+            "organism_id": "IMG_AP-1105708",
+            "top_hit": "5e4c3778211eb3bdb2b352f6"
+          },
+          {
+            "file_id": "57c913a67ded5e3135b9bb02",
+            "file_name": "3300010270.tar.gz",
+            "role": "bundle",
+            "bytes": 262477483,
+            "md5": "97887d050097643a200468fa257bb7ad",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300010270",
+            "projects": [
+              "Ga0129306"
+            ],
+            "organism_id": "IMG_AP-1110764",
+            "top_hit": "5e4c4a32211eb3bdb2b36d87"
+          },
+          {
+            "file_id": "57c90c687ded5e3135b9badd",
+            "file_name": "3300010266.tar.gz",
+            "role": "bundle",
+            "bytes": 252147755,
+            "md5": "3275b268c7bb5f25bde07a67e8cd9ac9",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300010266",
+            "projects": [
+              "Ga0129314"
+            ],
+            "organism_id": "IMG_AP-1110780",
+            "top_hit": "5f92a7fb47675a20c8513ed0"
+          },
+          {
+            "file_id": "57c138227ded5e0c8713af84",
+            "file_name": "3300010262.tar.gz",
+            "role": "bundle",
+            "bytes": 223761851,
+            "md5": "e4ac751d1a4320ecea4745c705a2e1ac",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300010262",
+            "projects": [
+              "Ga0129317"
+            ],
+            "organism_id": "IMG_AP-1110786",
+            "top_hit": "5f93acf647675a20c85150d6"
+          },
+          {
+            "file_id": "579a21eb7ded5e31abaac753",
+            "file_name": "3300010162.tar.gz",
+            "role": "bundle",
+            "bytes": 3188586838,
+            "md5": "4e4656c19ef8b16b98e51828d5768114",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300010162",
+            "projects": [
+              "Ga0131853"
+            ],
+            "organism_id": "IMG_AP-1114578",
+            "top_hit": "5e4c48b8211eb3bdb2b36ba7"
+          },
+          {
+            "file_id": "58837c377ded5e69567ef06e",
+            "file_name": "111479.assembled.gff",
+            "role": "gff",
+            "bytes": 649501533,
+            "md5": "f59084f235b927821b0f01afc91202bf",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300013006",
+            "projects": [
+              "Ga0164294"
+            ],
+            "organism_id": "IMG_AP-1127226",
+            "top_hit": "58837c337ded5e69567ef065"
+          },
+          {
+            "file_id": "58837c347ded5e69567ef068",
+            "file_name": "111479.assembled.fna",
+            "role": "nucleotide",
+            "bytes": 2218970037,
+            "md5": "bd7c680a02cd080caf33937a0dd2425a",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300013006",
+            "projects": [
+              "Ga0164294"
+            ],
+            "organism_id": "IMG_AP-1127226",
+            "top_hit": "58837c337ded5e69567ef065"
+          },
+          {
+            "file_id": "59534b2d7ded5e4e5bbdd0ef",
+            "file_name": "138467.assembled.gff",
+            "role": "gff",
+            "bytes": 85805788,
+            "md5": "852a337f698547b61895df27cd618b2b",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300019371",
+            "projects": [
+              "Ga0187896"
+            ],
+            "organism_id": "IMG_AP-1145333",
+            "top_hit": "59534b2c7ded5e4e5bbdd0ec"
+          },
+          {
+            "file_id": "59534b2a7ded5e4e5bbdd0e9",
+            "file_name": "138467.assembled.fna",
+            "role": "nucleotide",
+            "bytes": 296630524,
+            "md5": "4bba5fb4272db68b2eab372467f86102",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300019371",
+            "projects": [
+              "Ga0187896"
+            ],
+            "organism_id": "IMG_AP-1145333",
+            "top_hit": "59534b2c7ded5e4e5bbdd0ec"
+          },
+          {
+            "file_id": "59fd51b67ded5e41c30655cb",
+            "file_name": "3300021408.tar.gz",
+            "role": "bundle",
+            "bytes": 130402029,
+            "md5": "fbe628374d27fcaa3ab718357b937c0e",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300021408",
+            "projects": [
+              "Ga0193708"
+            ],
+            "organism_id": "IMG_AP-1144570",
+            "top_hit": "59fd51b97ded5e41c30655d3"
+          },
+          {
+            "file_id": "5acf0c6864d0b33747703851",
+            "file_name": "3300025530.tar.gz",
+            "role": "bundle",
+            "bytes": 133129811,
+            "md5": "810c3bbd487db87603015f04c4fc3d16",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300025530",
+            "projects": [
+              "Ga0207866"
+            ],
+            "organism_id": "IMG_AP-1164381",
+            "top_hit": "5f258acd9a211ae42a18e9ed"
+          },
+          {
+            "file_id": "5af4de8164d0b33747749c0b",
+            "file_name": "3300027542.tar.gz",
+            "role": "bundle",
+            "bytes": 285774103,
+            "md5": "17d90b107d1d370b7f6aac13e4cc43c4",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300027542",
+            "projects": [
+              "Ga0209064"
+            ],
+            "organism_id": "IMG_AP-1165579",
+            "top_hit": "5af4de8364d0b33747749c10"
+          },
+          {
+            "file_id": "5af7ee9364d0b33747750dec",
+            "file_name": "187301.assembled.gff",
+            "role": "gff",
+            "bytes": 612486000,
+            "md5": "2691192df3300da03efbd4edb51baeb4",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300027864",
+            "projects": [
+              "Ga0209755"
+            ],
+            "organism_id": "IMG_AP-1166271",
+            "top_hit": "5f876ba047675a20c850a4f7"
+          },
+          {
+            "file_id": "5af7ee9164d0b33747750de6",
+            "file_name": "187301.assembled.fna",
+            "role": "nucleotide",
+            "bytes": 2400963868,
+            "md5": "70935434b62ea61d69fa33166a94aba5",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300027864",
+            "projects": [
+              "Ga0209755"
+            ],
+            "organism_id": "IMG_AP-1166271",
+            "top_hit": "5f876ba047675a20c850a4f7"
+          },
+          {
+            "file_id": "5ab1b35e64d0b30c136fe3e8",
+            "file_name": "3300024344.tar.gz",
+            "role": "bundle",
+            "bytes": 618086547,
+            "md5": "1153f1e587e8db721681c752ea14f35f",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300024344",
+            "projects": [
+              "Ga0209992"
+            ],
+            "organism_id": "IMG_AP-1166508",
+            "top_hit": "5f18d42cf0b7b9e124de10db"
+          },
+          {
+            "file_id": "5a6efb307ded5e3fe22b35fb",
+            "file_name": "3300022752.tar.gz",
+            "role": "bundle",
+            "bytes": 679337407,
+            "md5": "a5e21b463bfea2a6fc91b9bcfe58ecf8",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300022752",
+            "projects": [
+              "Ga0214917"
+            ],
+            "organism_id": "IMG_AP-1159350",
+            "top_hit": "5f8ed6d347675a20c8510e22"
+          },
+          {
+            "file_id": "5a88813f64d0b326cdd22807",
+            "file_name": "3300023184.tar.gz",
+            "role": "bundle",
+            "bytes": 1194127481,
+            "md5": "fd81d19c2cb64beeb0aff5b497910d06",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300023184",
+            "projects": [
+              "Ga0214919"
+            ],
+            "organism_id": "IMG_AP-1159354",
+            "top_hit": "5f8e2ba747675a20c851032a"
+          },
+          {
+            "file_id": "5c0666db46d1e64a530f7039",
+            "file_name": "3300031992.tar.gz",
+            "role": "bundle",
+            "bytes": 2260496256,
+            "md5": "dac259b2063e52d351aded928a722560",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300031992",
+            "projects": [
+              "Ga0310694"
+            ],
+            "organism_id": "IMG_AP-1219124",
+            "top_hit": "5f7ff3ca47675a20c84f7bc4"
+          },
+          {
+            "file_id": "5bc1393546d1e64cf8da5baa",
+            "file_name": "198661.assembled.gff",
+            "role": "gff",
+            "bytes": 1982739944,
+            "md5": "fb002f3c115d15f6aed321f4dafa283a",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300030114",
+            "projects": [
+              "Ga0311333"
+            ],
+            "organism_id": "IMG_AP-1225086",
+            "top_hit": "5bc1393246d1e64cf8da5ba1"
+          },
+          {
+            "file_id": "5bc1393346d1e64cf8da5ba4",
+            "file_name": "198661.assembled.fna",
+            "role": "nucleotide",
+            "bytes": 4478625951,
+            "md5": "16af3c7fc008fff7c647388c887dae7c",
+            "file_status": "RESTORED",
+            "project_key": "IMG_3300030114",
+            "projects": [
+              "Ga0311333"
+            ],
+            "organism_id": "IMG_AP-1225086",
+            "top_hit": "5bc1393246d1e64cf8da5ba1"
+          },
+          {
+            "file_id": "5cd1ce3646d1e6746825f6ef",
+            "file_name": "3300034284.tar.gz",
+            "role": "bundle",
+            "bytes": 5406962632,
+            "md5": "f13ac59cb604610110b914bc87e821cb",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300034284",
+            "projects": [
+              "Ga0335013"
+            ],
+            "organism_id": "IMG_AP-1229757",
+            "top_hit": "5ef821411145189bcc4616aa"
+          },
+          {
+            "file_id": "5cb9e41e46d1e6746824dce6",
+            "file_name": "3300034101.tar.gz",
+            "role": "bundle",
+            "bytes": 5443374490,
+            "md5": "e10b3c30f6abc9ba9672463e33de0f7a",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300034101",
+            "projects": [
+              "Ga0335027"
+            ],
+            "organism_id": "IMG_AP-1229785",
+            "top_hit": "5ef6957f1145189bcc461409"
+          },
+          {
+            "file_id": "5e3b3c7048feb56cc51c2d4e",
+            "file_name": "3300037466.tar.gz",
+            "role": "bundle",
+            "bytes": 6262318880,
+            "md5": "59d77e46afbeefee0dbda3120882e212",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300037466",
+            "projects": [
+              "Ga0395898"
+            ],
+            "organism_id": "IMG_AP-1251733",
+            "top_hit": "6078db3e53a8c649b0caa1de"
+          },
+          {
+            "file_id": "5e3b09d0f2202c91ead8aba8",
+            "file_name": "3300037467.tar.gz",
+            "role": "bundle",
+            "bytes": 5687167831,
+            "md5": "d226f9f8a6e95949655d5e74ea31d485",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300037467",
+            "projects": [
+              "Ga0395902"
+            ],
+            "organism_id": "IMG_AP-1251741",
+            "top_hit": "5e3b09cff2202c91ead8aba1"
+          },
+          {
+            "file_id": "5fe00c83a78cbf22694b7891",
+            "file_name": "3300042535.tar.gz",
+            "role": "bundle",
+            "bytes": 2150906107,
+            "md5": "ff7e132907560a9a14da0f3b5829725d",
+            "file_status": "PURGED",
+            "project_key": "IMG_3300042535",
+            "projects": [
+              "Ga0455843"
+            ],
+            "organism_id": "IMG_AP-1282930",
+            "top_hit": "5fe00c82a78cbf22694b7884"
+          }
+        ]
+      },
+      "queue_files": {
+        "awaiting_restoration": 9,
+        "cached": 2,
+        "ready": 14
+      },
+      "restoration_requests": {
+        "rejected": 1,
+        "submission_uncertain": 9
+      },
+      "file_states_at_discovery": {
+        "RESTORED": 16,
+        "PURGED": 9
+      },
+      "readiness_scope": "Live selected-file inventory; whole bundles or complete GFF/FNA pairs. Source bytes exclude derived indexes and transport ZIP overhead.",
+      "validation": "Full file MD5/size then SHA-256 content addressing; parent success requires original scaffold ID and taxon; no AA/translation validation",
+      "authentication": "Fresh saved login response imported into OAuth state and download token; refresh watcher active; actual first file transfer observed",
+      "observed_at_epoch": 1794236980.509991,
+      "individual_restoration_submissions": [
+        {
+          "project": "Ga0129306",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0129314",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0129317",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0131853",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0335013",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0335027",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0395898",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0395902",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        },
+        {
+          "project": "Ga0455843",
+          "http": 500,
+          "state": "submission_uncertain",
+          "status_url": null
+        }
+      ],
+      "verified_cached_source_bytes": 5167707696,
+      "ready_source_bytes_at_discovery": 22545283442,
+      "archived_source_bytes_at_discovery": 28877703867,
+      "restoration_state_explanation": "Bulk submission returned 500 with no new request in two complete history reads; then all nine per-project submissions returned 500 and remain explicitly unconfirmed, not registered/ready. Preserve journals before retry.",
+      "target_proteins": [
+        {
+          "member_id": "HostAssociated_JGI_Ga0209064_100011136",
+          "imgvr_native_gene": "Ga0209064_100011136",
+          "imgvr_uvig": "IMGVR_UViG_3300027542_000823",
+          "imgvr_taxon": "3300027542",
+          "imgvr_original_scaffold": "Ga0209064_1000111",
+          "imgvr_original_coordinates": "2-151398",
+          "imgvr_length": "151397",
+          "imgvr_sequence_sha256": "d14f3ccbc89026be98ef6916e8f8712b9f8122fcc9cae2a1d8ad396ac32651cf",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0455843_0000079_19794_21548",
+          "imgvr_native_gene": "Ga0455843_0000079_19794_21548",
+          "imgvr_uvig": "IMGVR_UViG_3300042535_000048",
+          "imgvr_taxon": "3300042535",
+          "imgvr_original_scaffold": "Ga0455843_0000079",
+          "imgvr_original_coordinates": "11760-40827",
+          "imgvr_length": "29068",
+          "imgvr_sequence_sha256": "cc339a660ba0a45e23d8d2e92b0bb31a606ba60d5fb7f0e95bfce485a6a595d7",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_NON_Aquatic_Ga0193708_100002735",
+          "imgvr_native_gene": "Ga0193708_100002735",
+          "imgvr_uvig": "IMGVR_UViG_3300021408_000174",
+          "imgvr_taxon": "3300021408",
+          "imgvr_original_scaffold": "Ga0193708_1000027",
+          "imgvr_original_coordinates": "3790-33916",
+          "imgvr_length": "30127",
+          "imgvr_sequence_sha256": "858b2c49324cb5c9b9a7b3d900f9dad5d127ec7c19bb2d418cb41d51d7ad7783",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0335013_0000324_11254_13293",
+          "imgvr_native_gene": "Ga0335013_0000324_11254_13293",
+          "imgvr_uvig": "IMGVR_UViG_3300034284_003268",
+          "imgvr_taxon": "3300034284",
+          "imgvr_original_scaffold": "Ga0335013_0000324",
+          "imgvr_original_coordinates": "7575-41344",
+          "imgvr_length": "33770",
+          "imgvr_sequence_sha256": "b7b53cf58ff081783034fb1e780eabdf4d3ed0d29a38e1226c694a4611633ed2",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0335027_0000009_202426_204462",
+          "imgvr_native_gene": "Ga0335027_0000009_202426_204462",
+          "imgvr_uvig": "IMGVR_UViG_3300034101_006340",
+          "imgvr_taxon": "3300034101",
+          "imgvr_original_scaffold": "Ga0335027_0000009",
+          "imgvr_original_coordinates": "34377-219490",
+          "imgvr_length": "185114",
+          "imgvr_sequence_sha256": "4bdbfa2284b81bb8032b2ff29ae24b6a7b99151c17b18ec6f659cb8536f3e94d",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0164294_1000059937",
+          "imgvr_native_gene": "Ga0164294_1000059937",
+          "imgvr_uvig": "IMGVR_UViG_3300013006_002408",
+          "imgvr_taxon": "3300013006",
+          "imgvr_original_scaffold": "Ga0164294_10000599",
+          "imgvr_original_coordinates": "9568-34307",
+          "imgvr_length": "24740",
+          "imgvr_sequence_sha256": "7a5cddaada2c8f70474e75848ade7d01af1b7da8ccd46b40fe4e3d4b114dce8a",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0209992_1000117215",
+          "imgvr_native_gene": "Ga0209992_1000117215",
+          "imgvr_uvig": "IMGVR_UViG_3300024344_003767",
+          "imgvr_taxon": "3300024344",
+          "imgvr_original_scaffold": "Ga0209992_10001172",
+          "imgvr_original_coordinates": "3-26161",
+          "imgvr_length": "26159",
+          "imgvr_sequence_sha256": "28e3ec0a061896ef4c0b8bf980cb89a6ba811b4c44f11f90f22977ed2be50f6b",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0214917_1000470410",
+          "imgvr_native_gene": "Ga0214917_1000470410",
+          "imgvr_uvig": "IMGVR_UViG_3300022752_006409",
+          "imgvr_taxon": "3300022752",
+          "imgvr_original_scaffold": "Ga0214917_10004704",
+          "imgvr_original_coordinates": "2518-14993",
+          "imgvr_length": "12476",
+          "imgvr_sequence_sha256": "75a324debad95a5a68de7426d2d7b5ba2242ac2e2c27275d65da44cb98eab7db",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0214919_10000058218",
+          "imgvr_native_gene": "Ga0214919_10000058218",
+          "imgvr_uvig": "IMGVR_UViG_3300023184_009677",
+          "imgvr_taxon": "3300023184",
+          "imgvr_original_scaffold": "Ga0214919_10000058",
+          "imgvr_original_coordinates": "102680-168430",
+          "imgvr_length": "65751",
+          "imgvr_sequence_sha256": "1c76afa6102e028a2ce02f8edf8af7e07f942ece8431a15ba76069a971ed1adc",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_Aquatic_Ga0214919_10000102198",
+          "imgvr_native_gene": "Ga0214919_10000102198",
+          "imgvr_uvig": "IMGVR_UViG_3300023184_009672",
+          "imgvr_taxon": "3300023184",
+          "imgvr_original_scaffold": "Ga0214919_10000102",
+          "imgvr_original_coordinates": "72139-133338",
+          "imgvr_length": "61200",
+          "imgvr_sequence_sha256": "ccac325fcec3806d47e4437da9a10291e7c73d5bd612415284a2f6dda7162a9e",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Engineered_Metagenomes_JGI_Ga0207866_100005961",
+          "imgvr_native_gene": "Ga0207866_100005961",
+          "imgvr_uvig": "IMGVR_UViG_3300025530_000412",
+          "imgvr_taxon": "3300025530",
+          "imgvr_original_scaffold": "Ga0207866_1000059",
+          "imgvr_original_coordinates": "24749-160509",
+          "imgvr_length": "135761",
+          "imgvr_sequence_sha256": "2886886e588f0244c3e5896e37053b25b6ee654500e6cc8860f8783e307e9711",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Environmental_JGI_NON_Aquatic_Ga0311333_1000000595",
+          "imgvr_native_gene": "Ga0311333_1000000595",
+          "imgvr_uvig": "IMGVR_UViG_3300030114_000522",
+          "imgvr_taxon": "3300030114",
+          "imgvr_original_scaffold": "Ga0311333_10000005",
+          "imgvr_original_coordinates": "1-157510",
+          "imgvr_length": "157510",
+          "imgvr_sequence_sha256": "c4111c13c07d8e113ce1329d52dc60565868b2a03655338c217eb17ef2c29e39",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0129306_1000180151",
+          "imgvr_native_gene": "Ga0129306_1000180151",
+          "imgvr_uvig": "IMGVR_UViG_3300010270_000394",
+          "imgvr_taxon": "3300010270",
+          "imgvr_original_scaffold": "Ga0129306_1000180",
+          "imgvr_original_coordinates": "8553-109533",
+          "imgvr_length": "100981",
+          "imgvr_sequence_sha256": "993d3e8821e4d757631bfa1d6fa74672068cafdae675cc96bf0f09ed637b935a",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Engineered_Metagenomes_JGI_Ga0395898_0000189_86883_88517",
+          "imgvr_native_gene": "Ga0395898_0000189_86883_88517",
+          "imgvr_uvig": "IMGVR_UViG_3300037466_004574",
+          "imgvr_taxon": "3300037466",
+          "imgvr_original_scaffold": "Ga0395898_0000189",
+          "imgvr_original_coordinates": "3-110654",
+          "imgvr_length": "110652",
+          "imgvr_sequence_sha256": "148e6a9d493f2676d0f4fc8584effae85be54f8837353b3de2f74738b5cd2047",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Engineered_Metagenomes_JGI_Ga0395898_0000335_63113_64753",
+          "imgvr_native_gene": "Ga0395898_0000335_63113_64753",
+          "imgvr_uvig": "IMGVR_UViG_3300037466_004571",
+          "imgvr_taxon": "3300037466",
+          "imgvr_original_scaffold": "Ga0395898_0000335",
+          "imgvr_original_coordinates": "41849-106511",
+          "imgvr_length": "64663",
+          "imgvr_sequence_sha256": "9821dfebcedbc7a5413620d1253b2860575cd46c9185098587f2f4c827603ef9",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "Engineered_Metagenomes_JGI_Ga0395902_0000054_79591_81225",
+          "imgvr_native_gene": "Ga0395902_0000054_79591_81225",
+          "imgvr_uvig": "IMGVR_UViG_3300037467_003075",
+          "imgvr_taxon": "3300037467",
+          "imgvr_original_scaffold": "Ga0395902_0000054",
+          "imgvr_original_coordinates": "3-157827",
+          "imgvr_length": "157825",
+          "imgvr_sequence_sha256": "7d3832d0108aa315442dfa040fb0d735eaae028ee9f8282aef19101b8670c57f",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0310694_1000038570",
+          "imgvr_native_gene": "Ga0310694_1000038570",
+          "imgvr_uvig": "IMGVR_UViG_3300031992_004574",
+          "imgvr_taxon": "3300031992",
+          "imgvr_original_scaffold": "Ga0310694_10000385",
+          "imgvr_original_coordinates": "36673-58439",
+          "imgvr_length": "21767",
+          "imgvr_sequence_sha256": "e52dc00c201585680df401837dba3c2cb6fc20ab963d273f0eb2e57febfdd390",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0310694_1000038569",
+          "imgvr_native_gene": "Ga0310694_1000038569",
+          "imgvr_uvig": "IMGVR_UViG_3300031992_004574",
+          "imgvr_taxon": "3300031992",
+          "imgvr_original_scaffold": "Ga0310694_10000385",
+          "imgvr_original_coordinates": "36673-58439",
+          "imgvr_length": "21767",
+          "imgvr_sequence_sha256": "e52dc00c201585680df401837dba3c2cb6fc20ab963d273f0eb2e57febfdd390",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0209755_10000003237",
+          "imgvr_native_gene": "Ga0209755_10000003237",
+          "imgvr_uvig": "IMGVR_UViG_3300027864_001018",
+          "imgvr_taxon": "3300027864",
+          "imgvr_original_scaffold": "Ga0209755_10000003",
+          "imgvr_original_coordinates": "175268-275398",
+          "imgvr_length": "100131",
+          "imgvr_sequence_sha256": "aa2d1cd4ca008fb55c809d20365cea8c5736e89f130913dd963a411fbb03c2b4",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0187896_1000056175",
+          "imgvr_native_gene": "Ga0187896_1000056175",
+          "imgvr_uvig": "IMGVR_UViG_3300019371_000265",
+          "imgvr_taxon": "3300019371",
+          "imgvr_original_scaffold": "Ga0187896_1000056",
+          "imgvr_original_coordinates": "8835-135153",
+          "imgvr_length": "126319",
+          "imgvr_sequence_sha256": "46df9d2ef88a6c1a27a5536b5039a2f38373b62d4ad407b56053a98d9630bf72",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0131853_1000521122",
+          "imgvr_native_gene": "Ga0131853_1000521122",
+          "imgvr_uvig": "IMGVR_UViG_3300010162_000871",
+          "imgvr_taxon": "3300010162",
+          "imgvr_original_scaffold": "Ga0131853_10005211",
+          "imgvr_original_coordinates": "3435-23364",
+          "imgvr_length": "19930",
+          "imgvr_sequence_sha256": "1465b6b46e5ab815c0bb3fe187e81d0c6f88bf252315800a2329d44b278a9892",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0129317_100025155",
+          "imgvr_native_gene": "Ga0129317_100025155",
+          "imgvr_uvig": "IMGVR_UViG_3300010262_000291",
+          "imgvr_taxon": "3300010262",
+          "imgvr_original_scaffold": "Ga0129317_1000251",
+          "imgvr_original_coordinates": "12128-64383",
+          "imgvr_length": "52256",
+          "imgvr_sequence_sha256": "5fb2bc348eb817905656802765fdb7a5521195029b70bc030c3d5b713b409d17",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0123355_10000017106",
+          "imgvr_native_gene": "Ga0123355_10000017106",
+          "imgvr_uvig": "IMGVR_UViG_3300009826_001457",
+          "imgvr_taxon": "3300009826",
+          "imgvr_original_scaffold": "Ga0123355_10000017",
+          "imgvr_original_coordinates": "57760-156547",
+          "imgvr_length": "98788",
+          "imgvr_sequence_sha256": "fbc0a837466df9fe1ca51f280952e43fbb23433cf0460a0bd844df50aac1954f",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0129314_100021555",
+          "imgvr_native_gene": "Ga0129314_100021555",
+          "imgvr_uvig": "IMGVR_UViG_3300010266_000338",
+          "imgvr_taxon": "3300010266",
+          "imgvr_original_scaffold": "Ga0129314_1000215",
+          "imgvr_original_coordinates": "2545-69965",
+          "imgvr_length": "67421",
+          "imgvr_sequence_sha256": "3874795f6f81f9490efadd76a8dab1ea1ead3b9bca0d5e664329e460199d294f",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0129317_100025153",
+          "imgvr_native_gene": "Ga0129317_100025153",
+          "imgvr_uvig": "IMGVR_UViG_3300010262_000291",
+          "imgvr_taxon": "3300010262",
+          "imgvr_original_scaffold": "Ga0129317_1000251",
+          "imgvr_original_coordinates": "12128-64383",
+          "imgvr_length": "52256",
+          "imgvr_sequence_sha256": "5fb2bc348eb817905656802765fdb7a5521195029b70bc030c3d5b713b409d17",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0129306_100040421",
+          "imgvr_native_gene": "Ga0129306_100040421",
+          "imgvr_uvig": "IMGVR_UViG_3300010270_000358",
+          "imgvr_taxon": "3300010270",
+          "imgvr_original_scaffold": "Ga0129306_1000404",
+          "imgvr_original_coordinates": "280-59133",
+          "imgvr_length": "58854",
+          "imgvr_sequence_sha256": "e6a5a86d45cd7cc46382dd05963cfd24006aeeba02cbe60be5eb31ac10f8cf89",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0129306_100040422",
+          "imgvr_native_gene": "Ga0129306_100040422",
+          "imgvr_uvig": "IMGVR_UViG_3300010270_000358",
+          "imgvr_taxon": "3300010270",
+          "imgvr_original_scaffold": "Ga0129306_1000404",
+          "imgvr_original_coordinates": "280-59133",
+          "imgvr_length": "58854",
+          "imgvr_sequence_sha256": "e6a5a86d45cd7cc46382dd05963cfd24006aeeba02cbe60be5eb31ac10f8cf89",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        },
+        {
+          "member_id": "HostAssociated_JGI_Ga0129306_100040423",
+          "imgvr_native_gene": "Ga0129306_100040423",
+          "imgvr_uvig": "IMGVR_UViG_3300010270_000358",
+          "imgvr_taxon": "3300010270",
+          "imgvr_original_scaffold": "Ga0129306_1000404",
+          "imgvr_original_coordinates": "280-59133",
+          "imgvr_length": "58854",
+          "imgvr_sequence_sha256": "e6a5a86d45cd7cc46382dd05963cfd24006aeeba02cbe60be5eb31ac10f8cf89",
+          "imgvr_release": "IMG_VR_2022-12-19_7"
+        }
+      ]
     }
   },
   "report_validation": {

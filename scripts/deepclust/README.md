@@ -261,3 +261,36 @@ it copied digests without protein sequences, and upstream normalization/alphabet
 semantics are unverified. An alphabet label on a binary lookup index is not proof
 of normalization compatibility. Keep digest-set arithmetic separate from claims
 about biological protein absence.
+
+
+### Acquire IMG/M parents of IMG/VR proviral regions
+
+`acquire_imgvr_parent_projects.py --config FILE` accepts an explicit unresolved
+IMG/VR mapping TSV, identifier classes, shared cache, token-file and workdir paths,
+inventory/download URLs, timeout/retry/poll settings and a maximum wait duration.
+It deduplicates projects by verified native Ga/taxon pairs and keeps the original
+BLAST rows and AA fields in `exact_parent_hits.tsv`. It inventories every project
+before transfer, pins successful inventories across resume, and records all exact
+file IDs, checksums and source-byte estimates.
+
+The independent batch restoration queue is under the configured workdir; the
+immutable sequence/annotation objects and indexes go into the shared IMG cache.
+Ready transfers proceed independently of tape restoration. Authenticated service
+responses determine access; after rejection, the worker waits for a token-file
+change without repeatedly submitting requests. Accepted restoration requests are
+persisted and reused. Full project bundles or complete GFF/FNA pairs are retained.
+
+Inventory identity can use exact `metadata.img.analysis_project_id`,
+`gold_analysis_project_id` or `gold_id`, with conflicting Ga labels rejected and
+taxon identity checked. A bundle named exactly `<taxon>.tar.gz` is accepted only
+under that verified identity; `<taxon>_<bin>.tar.gz` is not a full project bundle.
+Prefer the complete functional_annotation GFF over feature-specific RFAM/TIGRFAM
+GFF files. Extraction only counts full-parent success when the returned scaffold
+ID equals the original IMG/VR scaffold under the same taxon. AA identity/CDS
+translation remains a separate validation level.
+
+A new login response saved in the protected credentials folder must be explicitly
+imported with `jgi_token_refresh.py --import-response ...` to update both OAuth
+state and the downloader's token file. Changing the response file alone does not
+change the existing access-token file. Once imported, the refresh watcher can
+maintain that session using the documented OAuth refresh procedure.

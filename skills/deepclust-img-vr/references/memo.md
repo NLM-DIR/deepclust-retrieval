@@ -349,3 +349,39 @@ scaffolds separately from region-only records and exclude labeled legacy
 candidates from verified exact-ID unions. All numerical audit results and the
 artifact manifest are in records.validation_provenance_audit in the one evidence
 file, rather than separate repository reports.
+
+
+## IMG/VR parent-project acquisition (2026-11-09)
+
+Whole-project acquisition for exact IMG/VR proviral parents is now implemented in
+acquire_imgvr_parent_projects.py with an external job configuration. The active
+batch root is IMG_cache/imgvr_parent_projects_20261109; its request, plan,
+restoration queue, status and nohup launch receipts are separate from the older
+shared-cache queue. Whole source projects and indexes are published to the shared
+IMG_cache. Consult this batch as well as the old queue for current IMG status.
+All numerical project/protein/scaffold/file counts are recorded in the existing
+data/project-evidence.json rather than a separate repository statistics file.
+
+The taxon-filtered img_file_list endpoint exposes newer files under exact
+gold_analysis_project_id/gold_id fields, even where the older analysis_project_id
+field is absent. Full bundles can be named exactly <taxon>.tar.gz without a
+file_type=download_bundle flag; exclude suffixed genome-bin archives. Confirm
+project/taxon identity and prefer functional_annotation GFF over feature-only GFF.
+The parent resolver inventories all projects before waiting on tape, preserves
+request identities, and extracts only matching original scaffold IDs/taxa.
+
+A fresh protected jgi_login_response.json is not itself the token used by workers.
+Import it with jgi_token_refresh.py to atomically update OAuth state and jgi.token,
+then run the authorized refresh watcher. Never print token values. Use actual
+authenticated restoration/download responses as access evidence rather than a
+public status endpoint or local expiry inspection alone.
+
+The new session was imported and actual full-file transfers succeeded. The
+request_archived_files service returned HTTP500 for the bulk submission and
+subsequent single-project probes. Complete authenticated request-history reads
+showed no new request for the bulk failure before isolated submissions. Single
+failures remain submission_uncertain in the batch journal; do not describe them
+as provider-registered tape requests. Preserve uncertainty and reconcile history
+before retrying; ready-file transfers continue independently. Exact file counts,
+source-byte totals, per-project outcomes and target mappings remain in the one
+consolidated evidence file.
