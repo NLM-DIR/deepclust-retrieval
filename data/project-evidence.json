@@ -81,11 +81,72 @@
       "aws_inventory_covered_samples": 242,
       "missing_from_aws_scaffold_inventory_proteins": 582,
       "missing_from_aws_scaffold_inventory_samples": 143,
-      "all_sample_batch_in_progress": true,
+      "all_sample_batch_in_progress": false,
       "batch_root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109",
       "db_genetic_code": 1,
       "compressed_assembly_removed": true,
-      "full_assembly_fasta_written": false
+      "full_assembly_fasta_written": false,
+      "all_sample_batch": {
+        "requested_hmp_proteins": 1470,
+        "requested_samples": 385,
+        "searched_proteins": 888,
+        "searched_samples": 242,
+        "proteins_with_candidates": 776,
+        "proteins_without_qualifying_hits": 112,
+        "proteins_with_full_length_100_percent_identity_candidate": 215,
+        "assembly_not_in_checked_aws_inventory_proteins": 582,
+        "assembly_not_in_checked_aws_inventory_samples": 143,
+        "alignment_rows": 2518,
+        "distinct_sample_contig_records": 1653,
+        "full_contig_bases": 12140502,
+        "failed_samples": 0,
+        "elapsed_seconds": 911.9869749187492,
+        "database_cache_bytes": 10833315568,
+        "compressed_source_files_remaining": 0,
+        "full_assembly_fasta_written": false,
+        "all_extracted_full_contig_lengths_verified": true,
+        "official_parent_recovery_counts_unchanged": true,
+        "artifacts": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/config.json",
+            "bytes": 439849,
+            "sha256": "5ff87f484b88f548e337dc5bd30c40f70132475573544b215413a306a8260f57"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/complete.json",
+            "bytes": 505,
+            "sha256": "84459cd2a26f885c96720a32060ecfe11a6c9e474101236fb8f7eb129fbeac95"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/protein_status.tsv",
+            "bytes": 584203,
+            "sha256": "dfaa7eecd47b8459c26612df5622e8c3534cd1d00cddd85248196c989494234d"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/alignments.tsv",
+            "bytes": 1106565,
+            "sha256": "4a595d96034b2f2b968cd51e90e831b43815a3868624150555e7a2b3dde639fe"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/full_matching_contigs.fna",
+            "bytes": 12341932,
+            "sha256": "d4e737bf15ea6fad291c9d25151ff74d66203243fa33aaea890a4fa80ff21543"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/unavailable_in_aws_inventory.tsv",
+            "bytes": 125267,
+            "sha256": "e79acc9479fb80860d416e248e545eb4a744bd130e292c6fc06bbf523a7c9d09"
+          }
+        ],
+        "classification_method": "Count distinct protein IDs in all HSP rows. Full-length identical requires pident=100, qstart=1, qend=qlen and alignment length=qlen in a single HSP. Candidate contigs are unique (sample, subject) pairs. Negative results are separated from unavailable sample assemblies.",
+        "collection_scope_evidence": {
+          "agnostos_hmp_metagenomes": 1249,
+          "aws_first_phase_qc_passed_samples": 690,
+          "individual_missing_sample_reason_not_established": true,
+          "agnostos_source": "https://github.com/functional-dark-side/functional-dark-side.github.io/blob/master/data.md",
+          "aws_source": "https://human-microbiome-project.s3.us-west-2.amazonaws.com/HHS/HMASM/README.txt"
+        }
+      }
     },
     "AGNOSTOS_release_component_audit_20261109": {
       "release_doi": "10.6084/m9.figshare.12459056.v24",

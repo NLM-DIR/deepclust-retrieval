@@ -303,3 +303,24 @@ unavailable_in_aws_inventory.tsv. Merged candidate tables retain sample IDs; mer
 FASTA IDs use sample|contig to avoid cross-sample collisions. Check live status
 and complete.json before reporting final batch counts. Reuse receipts validate
 output checksums. Existing identifier-based recoveries remain 3280/4923.
+
+
+### 2026-11-09: all available HMP AWS assemblies searched
+
+Completed 242 sample jobs / 888 proteins in 911.987 s, zero failures. Candidates
+for 776 proteins, no qualifying match for 112; 215 proteins have a single HSP
+with 100% identity, qstart=1, qend=qlen and alignment length=qlen. There are 2,518
+HSP rows and 1,653 sample-scoped full records / 12,140,502 nt. All extracted
+lengths match BLAST slen. Cached database bytes: 10,833,315,568; none of the
+242 compressed assembly inputs remains. Official parent-recovery counts are
+unchanged. Batch output includes alignments.tsv, full_matching_contigs.fna and
+protein_status.tsv (all 1470 inputs, including unavailable assemblies and no-hits).
+The 582 proteins / 143 samples absent from the two AWS scaffold inventories
+are not proven globally inaccessible. AGNOSTOS data.md explicitly describes
+1249 HMP metagenomes, but HHS/HMASM/README.txt describes 690 QC-passed samples
+from the first WGS phase. This establishes different collection scopes, not
+a per-sample omission diagnosis. Both documents are saved under catalogue/.
+The user now requests investigation of assembly locations for the 143 missing
+samples; do not substitute raw-read reassembly or another sample silently.
+CI 42722563518 passed after the BLAST integration fixture was made independent
+of machine-installed taxdb; both LOGAN and AWS tests share tests/blast_fixture.py.
