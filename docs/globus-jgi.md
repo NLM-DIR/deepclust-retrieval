@@ -190,13 +190,28 @@ the exact backend exception remains unknown. See
 [restoration diagnostics](../skills/deepclust-img/references/restoration-diagnostics.md).
 Globus has **not yet been demonstrated to bypass that admission blocker**.
 
-The user reports successful Globus browser sign-in. No chat connector or completed
-server CLI session was established in the preceding checks, and the planned CLI
-executable was absent when this guide was prepared. JGI username lookup returned
-HTTP 404; this does not prove the user's Globus account is absent.
+Server CLI authorization subsequently succeeded as `tolstoy@nih.gov`. No owned
+personal collections were returned. Listing the Biowulf collection requested
+additional collection consent; its mapping to VAST remains unverified. Public
+NCBI/NLM collection searches did not establish a destination for this cache.
 
-The next operational checks are: complete official server CLI authorization,
-confirm the exact Globus identity and writable destination mapping, submit one
+The user selected the existing IMG cache disk. Globus Connect Personal 3.3.2 was
+downloaded from the official Linux distribution and unpacked under
+`/home/tolstoy/.local/share/globus-connect-personal/`. Registration was started as
+`tolstoy-cbbdev12-IMG-incoming` and is waiting for the official `gcp_install`
+authorization flow. CLI login and Connect Personal registration require separate
+consent. No receiving service is running yet. Intended receiving directory:
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/globus_incoming`.
+
+After registration, restrict `~/.globusonline/lta/config-paths` to that directory
+with sharing disabled and read/write enabled (`/absolute/incoming/path,0,1`),
+before starting the receiving service. Do not expose the default whole home
+folder, the cache credential directory or the existing source objects. Verify
+connection status and collection listing before calling the destination usable.
+See [official Linux setup and path permissions](https://docs.globus.org/globus-connect-personal/install/linux/).
+
+The next operational checks are: complete Connect Personal registration,
+restrict and verify the receiving directory, submit one
 already-authorized JGI file through the Globus route, preserve its accepted request
 receipt, and verify staging plus transfer before scaling to the selected batch.
 This documentation change submits no restoration or transfer tasks.
