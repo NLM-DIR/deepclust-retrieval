@@ -114,8 +114,19 @@ def prepare_database(args,accession,timings):
             if build_code or decode_code:raise RuntimeError(f'BLAST database build/decompression failed: {build_code}/{decode_code}')
         timings['database_build_seconds']=time.perf_counter()-stage_started
         stage_started=time.perf_counter()
-        with (root/'blastdbcheck.log').open('w') as log:
-            execute(['blastdbcheck','-db',build/'contigs','-dbtype','nucl','-full'],stdout=log,stderr=subprocess.STDOUT)
+        validation_log=root/'blastdbcheck.log'
+        try:
+            with validation_log.open('w') as log:
+                execute(['blastdbcheck','-db',build/'contigs','-dbtype','nucl','-full'],stdout=log,stderr=subprocess.STDOUT)
+        except subprocess.CalledProcessError as error:
+            # Fixture directories may disappear during exception unwinding. Keep
+            # the validator's explanation in the exception as well as on disk.
+            with validation_log.open('rb') as log:
+                log.seek(0,os.SEEK_END)
+                log.seek(max(0,log.tell()-8192))
+                detail=log.read().decode('utf-8',errors='replace').strip()
+            raise RuntimeError('BLAST database validation failed (exit %s); %s\n%s' %
+                               (error.returncode,validation_log,detail)) from error
         database_info=subprocess.check_output(['blastdbcmd','-db',build/'contigs','-info'],text=True)
         if not re.search(r'[1-9][0-9,]* sequences',database_info):raise ValueError('Built BLAST database contains no sequences')
         info.update(created=stamp(),database_info=database_info,
