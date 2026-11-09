@@ -90,3 +90,19 @@ Build/extraction commands and sequence-kind boundaries are in [IMG/VR retrieval]
 
 `retry_mgnify_errors.py` captures and retries only MGnify error tasks, safely merging
 successes while the main worker runs. See [targeted recovery](mgnify-error-recovery.md).
+
+For missing MGnify release IDs, `probe_parquet_ids.py` checks exact accession
+membership by fetching only candidate ID-column chunks. Supply an explicit
+configuration JSON, an input TSV with numeric `protein_id`, and a persistent
+output/cache directory. It validates source identity and byte ranges, hashes
+cached chunks, journals completion and resumes without fetching sequence columns.
+Include known-present controls; a portal 404 is not a substitute for this check.
+
+`probe_mgnify_legacy.py` caches checksum-pinned official legacy TSVs and invokes
+`scan_gzip_mgyp_ids.cpp` to preserve every exact matching original source row.
+Compile the scanner with `g++ -O3 -std=c++17 ... -lz`, then pass its executable,
+config, cache, numeric-ID input and output explicitly. The optional range-download
+configuration enables `cache_http_ranges.py`; it supports a provisional contiguous
+prefix seed, per-range checksums, out-of-order resume and mandatory provider MD5
+validation before publication. Example settings live under `config/`; job paths
+and the selected release are never implicit in these tools.

@@ -1,0 +1,25 @@
+{
+  "release": "2019_05",
+  "attempts": 4,
+  "retry_seconds": 5,
+  "progress_seconds": 60,
+  "files": [
+    {
+      "name": "mgy_assemblies.tsv.gz",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2019_05/mgy_assemblies.tsv.gz",
+      "bytes": 4328717327,
+      "md5": "ea857dce8834b95b3abdfe00a157bbe7"
+    }
+  ],
+  "range_download": {
+    "workers": 8,
+    "attempts": 4,
+    "chunk_bytes": 33554432,
+    "timeout_seconds": [
+      15,
+      90
+    ],
+    "backoff_seconds": 2,
+    "checkpoint_seconds": 15
+  }
+}

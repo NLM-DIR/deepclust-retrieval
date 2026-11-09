@@ -259,3 +259,29 @@ Two full original contigs were obtained through exact versioned ENA accessions
 also exposes 1,141 historical links without a saved pipeline-version field;
 do not claim that provenance was captured for them. See consolidated evidence
 and canonical report for validation scope and input/output fingerprints.
+
+### 2026-11-09: investigation of 7,882 occurrence-release misses
+
+All 7,882 also fail exact ID membership in the 2026_07 all-protein sequence
+Parquet, while ten known-present controls succeed. This is an all-target
+selected-column scan, not an inference from representative-API 404 responses.
+It read 10,817 candidate groups and 5,327,013,301 compressed ID-column bytes
+(including controls) in about 344 seconds. The full 1.1 TB sequence file was not
+downloaded. The Parquet ID statistics are unsorted/overlapping; select every
+candidate group, never only the first min/max match. Cache provenance and per-group
+SHA256 checks make the scan resumable. `probe_parquet_ids.py` implements the check.
+
+Official 2022_05 README acknowledges proteins published without FL, biome or ERZ
+metadata. This is a documented possible historical cause, not proof that all
+7,882 have that cause. A 32 MiB prefix of 2022 sequence metadata contains 536,841
+complete rows, IDs 1..1,237,402, and no missing-input matches. This is only a prefix
+observation. The historical 2019_05 MGYP-to-ERZ table is 4,328,717,327 bytes,
+MD5 ea857dce8834b95b3abdfe00a157bbe7. Cache it and scan exact original identifiers
+before concluding that an accession has no historical assembly relationship.
+
+Reusable source-controlled tools: `probe_parquet_ids.py`, `cache_http_ranges.py`,
+`probe_mgnify_legacy.py`, and `src/deepclust/scan_gzip_mgyp_ids.cpp`.
+Configs/examples define release, URLs, transfer limits, retries and concurrency;
+pass input/cache/output/executable paths explicitly. Live investigation receipts:
+`nucleotide_by_db/mgnify/metadata_misses_20261109/` and the persistent
+`MGnify_cache/membership_2026_07/`. No source-resolver state is reset by these probes.
