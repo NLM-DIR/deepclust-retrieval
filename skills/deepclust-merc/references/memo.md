@@ -149,3 +149,24 @@ A real-tool local fixture verified a full-length translated match, extraction of
 the complete flanked contig (not only CDS), retention of DB/provenance only, and
 repeat execution with network requests prohibited. The broader configuration
 regression suite also passed (26 tests at the audit checkpoint).
+
+
+## Hermetic BLAST validation fixture (2026-11-09)
+
+GitHub's fixture failed in blastdbcheck MetaData, not in the sequence/search step.
+Reproduction with the official BLAST 2.16 binary, NCBI_DONT_USE_NCBIRC=1 and an
+empty BLASTDB path revealed Taxid 9606 not found; every sequence OID passed. The
+NCBI CMetaDataTest unconditionally calls GetTaxInfo(9606), even without the
+-must_have_taxids flag. An NCBI-configured workstation can conceal this dependency.
+
+The test now constructs a minimal, correctly formatted taxdb.bti/taxdb.btd fixture
+for Homo sapiens and supplies its directory through test-local BLASTDB/NCBI
+environment settings. It downloads no taxonomy data and changes no production
+cache or search settings. The full blastdbcheck -full gate remains mandatory.
+Validator failures now include their log tail in the exception, so a temporary
+fixture directory disappearing cannot erase the error explanation. A regression
+checks that validation failure preserves supplied source data and publishes no
+cache receipt or completed database.
+
+Format/source references: https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/lxr/source/src/objtools/blast/seqdb_reader/seqdbtax.cpp
+and https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/doxyhtml/blastdbcheck_8cpp_source.html .

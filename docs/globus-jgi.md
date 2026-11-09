@@ -268,3 +268,15 @@ to inspect its Globus staging handler and capacity reporting. Contact is
 [jdp@lbl.gov](mailto:jdp@lbl.gov). No support message has been sent. Preserve the
 runtime request journal and reconcile provider history before any further POST.
 Existing source files and project indexing remain independent of failed staging.
+
+
+## Large project listings versus selected downloads
+
+Use the complete annotation/assembly bundle for each selected taxon rather than
+selecting every file displayed under its project. Large SAM and protein-alignment
+outputs are not needed for the gene-to-scaffold index. Inventory totals can cover
+additional outputs/releases, so they are not unique assembly size estimates. The
+selected transfer totals, inventory comparison and small-file failure controls
+are documented in the main project PDF and records.imgvr_source_project_volume_20261109
+in the one evidence file. Retain room for extracted FNA/GFF and derived indexes;
+compressed source bytes alone do not establish peak local space requirements.

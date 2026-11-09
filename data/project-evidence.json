@@ -7356,6 +7356,27 @@
           "sha256": "99ca9a9311ea28466f8c2c3b6c9e05e0a59743cf739c2498d0c51ae925e6b0e5"
         }
       ]
+    },
+    "imgvr_source_project_volume_20261109": {
+      "checked": "2026-11-09T11:23:03.432231-05:00",
+      "scope": "Aggregate inventory sizes for the selected 21-project IMG/VR parent-project batch. Names of missing projects are intentionally not listed in documents.",
+      "source_transfer_files": 25,
+      "source_transfer_bytes": 51422987309,
+      "cached_files": 16,
+      "cached_source_bytes": 22545283442,
+      "cached_indexed_projects": 12,
+      "remaining_archived_bundles": 9,
+      "remaining_archived_bytes": 28877703867,
+      "remaining_bundle_min_bytes": 223761851,
+      "remaining_bundle_median_bytes": 3188586838,
+      "remaining_bundle_max_bytes": 6262318880,
+      "all_listed_unique_file_ids_for_remaining_projects": 778,
+      "all_listed_inventory_bytes": 1368644002737,
+      "alignment_output_files": 22,
+      "alignment_output_bytes": 698607077362,
+      "inventory_scope": "Deduplicated file IDs returned by nine stored source-project inventories, including other outputs/releases. Not distinct nucleotide assembly bases; only the selected bundles are acquisition targets.",
+      "local_expansion_estimate": "Not established from archive inventory; extracted FNA/GFF and indexes need extra space. All source/cache objects retained.",
+      "failure_scope": "Small restored and archived controls also failed in JGI staging. Large bundle size is not established as the cause; no staging request was confirmed."
     }
   },
   "report_validation": {

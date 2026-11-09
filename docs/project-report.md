@@ -378,6 +378,44 @@ The broader candidate-inclusive export contains 9,196 proteins (8,564 exact plus
 
 The targeted parent-project acquisition has 12 projects fully cached and indexed; nine project bundles remain archived with no accepted new JGI restoration request. Globus successfully transferred a tutorial file into the cache disk, but JGI Globus staging returned HTTP 500 for both archived and restored source files. An ordinary grouped download of the same restored file succeeded; the exact staging exception is not exposed. No additional IMG/VR catalogue download is needed.
 
+### Source-project size and the restoration failure
+
+The selected source-project plan contains 25 files totaling **51.42 GB**: complete
+bundles where available, otherwise complete annotation/assembly pairs. Of these,
+16 files totaling **22.55 GB** are cached and their 12 projects are indexed. The
+remaining nine archived bundles total **28.88 GB**, with individual sizes from
+**0.22 to 6.26 GB** and a median of **3.19 GB**. These are source transfer sizes;
+extracted FASTA/GFF and their indexes require additional space that has not been
+estimated from the archive listing.
+
+The apparently much larger projects on JGI's website include many unrequested
+outputs. The inventories for the remaining source projects list **778 distinct
+file IDs totaling 1.369 TB**. Alignment outputs alone account for **698.61 GB**,
+including large SAM and protein-alignment tables. These inventory totals can
+include additional outputs or releases; they are not counts of distinct genomic
+sequence. Selecting every file in a project would download far more than the
+bundles needed for gene-to-scaffold recovery. Our acquisition selects only the
+full annotation/assembly bundles and reuses verified cache objects.
+
+The blocking stage is JGI's acceptance/restoration/staging step. A file listed as
+PURGED is archived on tape; a local queue does not make it provider-registered.
+JGI returned generic HTTP 500 to both ordinary restoration and Globus staging
+submissions, with no new request confirmed in account history. This was reproduced
+with a **223.76 MB archived bundle** and an **85.81 MB already-restored GFF**.
+For the same restored GFF, an ordinary grouped download returned HTTP 200, but
+adding only the Globus username returned HTTP 500. Thus a large-transfer size
+threshold is not established as the cause.
+
+JGI recognizes the Globus identity, ordinary source download works, and a real
+tutorial transfer to the VAST receiver succeeded. JGI reports **zero available
+staging space** despite **10 TiB of unused personal daily allowance**. The browser's
+ordinary restoration flow treats zero staging space as a capacity blocker; the
+generic API error does not expose the actual backend exception or prove that it
+also causes the Globus failure. Provider-side log/capacity investigation is needed.
+No local cache cleanup or repeated token replacement is justified by these tests.
+The exact payloads, paired trace IDs and receipts are referenced in the single
+consolidated evidence file. Existing cached source files and indexes remain usable.
+
 A full viral record is not automatically a full host scaffold. Proviral boundaries, coordinates and record kind remain explicit. For multi-record viral bins, membership alone may leave the protein's specific contig ambiguous; the generic resolver labels that outcome instead of choosing arbitrarily. No such ambiguity occurred in the selected exact-hit export.
 
 One verified example, native gene Ga0256793_10153912, is 478 aa on a complete 2,007-nt linear source contig. The coding interval is nt 574–2,007: 573 nt upstream and no downstream extension because the source assembly ends there. The resolver does not invent flanks beyond that boundary.

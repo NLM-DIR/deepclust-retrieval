@@ -1,7 +1,9 @@
 """One-protein LOGAN matching and reuse of BLAST DB without assembly files."""
 from pathlib import Path
+import os
 import random
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -15,6 +17,20 @@ import merc_logan_tblastn as prototype
 
 @unittest.skipUnless(all(shutil.which(x) for x in ['zstd','makeblastdb','blastdbcmd','blastdbcheck','tblastn']), 'BLAST and zstd required')
 class MercLoganTest(unittest.TestCase):
+    def setUp(self):
+        # blastdbcheck's MetaData test always queries human taxon 9606,
+        # even without -must_have_taxids. Keep this fixture self-contained.
+        # Format: NCBI seqdbtax.cpp, CTaxDBFileInfo / CSeqDBTaxInfo.
+        directory=tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        taxonomy=Path(directory.name)
+        (taxonomy/'taxdb.bti').write_bytes(struct.pack('>8I',0x8739,1,0,0,0,0,9606,0))
+        (taxonomy/'taxdb.btd').write_bytes(b'Homo sapiens\thuman\tprimates\tEukaryota')
+        environment=patch.dict(os.environ,{'BLASTDB':str(taxonomy),
+                                         'NCBI':str(taxonomy),'NCBI_DONT_USE_NCBIRC':'1'})
+        environment.start()
+        self.addCleanup(environment.stop)
+
     def test_validation_failure_reports_reason_and_preserves_source(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);source=root/'source.fa';source.write_text('>ERR00001_7\nACGTACGTACGT\n')
