@@ -14,6 +14,7 @@ cache contents are external inputs.
 - [Installation and workflow](docs/workflow.md)
 - [Provider capabilities and limitations](docs/providers.md)
 - [Persistent caches, authentication and recovery](docs/cache-and-recovery.md)
+- [Globus: JGI staging, transfers and cache integration](docs/globus-jgi.md)
 - [Script cleanup review](docs/script-review.json)
 - [Full project report (PDF)](reports/project_report.pdf)
 - [Editable report source](docs/project-report.md) · [Supporting evidence and validation](data/project-evidence.json)

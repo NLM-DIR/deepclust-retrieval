@@ -1,5 +1,9 @@
 # Persistent caches, authentication and recovery
 
+For the JGI Globus route, see [authorization, staging, transfer monitoring and
+cache import](globus-jgi.md). A transfer task and a completed cache index are
+separate receipts.
+
 ## IMG project cache
 
 The cache root is an explicit input. Its layout is:
