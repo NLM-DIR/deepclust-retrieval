@@ -46,7 +46,9 @@ def main():
     while not (output/'summary.json').exists():
         if (output/'status.json').exists():
             state=json.loads((output/'status.json').read_text())
-            if state['stage'] in ('failed_volumes','interrupted'):raise RuntimeError('NR scan did not complete; no statistics published')
+            if state['stage'].startswith('failed') or state['stage']=='interrupted':
+                atomic_json(status,dict(status='waiting_for_scan_recovery',scan_stage=state['stage'],updated=time.time()))
+                time.sleep(config['heartbeat_seconds']);continue
         atomic_json(status,dict(status='waiting_for_completed_scan',updated=time.time()))
         time.sleep(config['heartbeat_seconds'])
     result=json.loads((output/'summary.json').read_text())

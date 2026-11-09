@@ -81,6 +81,8 @@ def scan_volume(config,helper,lookup,mask,volume,output,stop):
         stats=json.loads((target/'scan.json').read_text())
         if stats['sequence_records']!=volume['metadata']['number-of-sequences']:raise ValueError('NR sequence count mismatch')
         (target/'outside.tsv.gz.partial').replace(spool)
+        audit=target/'decoded_stops.tsv.partial'
+        if audit.exists():audit.replace(target/'decoded_stops.tsv')
         stats.update(output=fingerprint(spool),completed=time.time());atomic_json(receipt,stats);return stats
     finally:
         for process in processes:
@@ -127,6 +129,12 @@ def consolidate(config,output,helper,mask,volumes,index,snapshot,taxonomy):
     elif config['output_format']!='parquet':raise ValueError('Unknown output_format')
     con.close()
     hist=matched['mask_histogram'];distribution={label:sum(n for value,n in enumerate(hist) if value&(1<<code)) for code,label in enumerate(config['categories'])}
+    decoded_accessions=[]
+    for audit in sorted((output/'volumes').glob('*/decoded_stops.tsv')):
+        with audit.open() as stream:
+            for row in csv.DictReader(stream,delimiter='\t'):
+                decoded_accessions.append(dict(volume=audit.parent.name,protein_accession=row['protein_accession'],
+                    oid=int(row['oid']),encoded_stop_bytes=int(row['encoded_stop_bytes']),normalized_length=int(row['normalized_length'])))
     with (output/'classification_counts.tsv').open('w') as stream:
         writer=csv.writer(stream,delimiter='\t');writer.writerow(['category','unique_input_hashes_found_in_NR','NR_outside_input_hash_category_pairs'])
         for label in config['categories']:writer.writerow([label,distribution[label],outside.get(label,0)])
@@ -136,6 +144,9 @@ def consolidate(config,output,helper,mask,volumes,index,snapshot,taxonomy):
                 NR_outside_input_hash_category_counts=outside,NR_outside_input_representative_rows=rows,
                 representatives=fingerprint(final),NR_sequences=snapshot['metadata']['number-of-sequences'],
                 NR_release=snapshot['metadata']['last-updated'],taxonomy_source=taxonomy['source'],categories=config['categories'],
+                blast_stop_bytes_decoded=sum(v.get('blast_stop_bytes_decoded',0) for v in volumes),
+                NR_records_with_decoded_stops=sum(v.get('sequence_records_with_decoded_stops',0) for v in volumes),
+                decoded_stop_accessions=decoded_accessions,
                 counting_unit='Unique normalized A20 hash per classification; cross-class hashes count once in each applicable group',
                 output_format=config['output_format'],representative_rule='Lexicographically smallest reported defline accession per hash/category; smallest taxid breaks ties',completed=time.time())
     atomic_json(output/'summary.json',result);return result
@@ -154,7 +165,18 @@ def main():
     stage('pinning_NR');snapshot=pin_database(config,output)
     identity=dict(database=snapshot,taxonomy=taxonomy,input=index['identity'],categories=config['categories'],native_sha256=hashlib.sha256((ROOT/'src/deepclust/nr_category_scan.cpp').read_bytes()).hexdigest())
     identity_path=output/'scan_identity.json'
-    if identity_path.exists() and json.loads(identity_path.read_text())!=identity:raise ValueError('Scan source/classification identity changed')
+    if identity_path.exists():
+        previous=json.loads(identity_path.read_text())
+        if previous!=identity:
+            old=dict(previous);new=dict(identity);old_sha=old.pop('native_sha256');new_sha=new.pop('native_sha256')
+            if old!=new or old_sha not in config.get('compatible_native_decoders',[]):
+                raise ValueError('Scan source/classification identity changed')
+            # Explicit operator-approved decoder migration. The old strict
+            # parser could complete only stop-free volumes; those hash results
+            # are unchanged. Never use this to change sources or taxonomy rules.
+            atomic_json(output/'native_decoder_migration.json',dict(previous_native_sha256=old_sha,
+                new_native_sha256=new_sha,reason=config['native_decoder_migration_reason'],
+                completed_volumes_preserved=len(list((output/'volumes').glob('*/complete.json'))),updated=time.time()))
     atomic_json(identity_path,identity);mask=output/'matched_input_category_masks.uint8';expected=index['identity']['unique_hashes']
     if not mask.exists():
         if list((output/'volumes').glob('*/complete.json')):raise ValueError('Match masks missing from a checkpointed scan')

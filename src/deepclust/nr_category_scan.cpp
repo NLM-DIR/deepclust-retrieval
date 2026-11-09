@@ -11,6 +11,7 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -61,25 +62,31 @@ struct Deflines {
 void scan(const fs::path& index_dir,int bits,const fs::path& taxonomy_file,const fs::path& mask_file,int fd,const fs::path& output,uint64_t every){
  Index index(index_dir,bits);Map taxonomy(taxonomy_file),masks(mask_file,true);if(masks.size!=index.count)throw std::runtime_error("Match-mask size mismatch");auto categories=static_cast<unsigned char*>(taxonomy.data);auto matched=static_cast<unsigned char*>(masks.data);
  Deflines defs(fd);fs::create_directories(output);gzFile outside=gzopen((output/"outside.tsv.gz.partial").c_str(),"wb1");if(!outside)throw std::runtime_error("Cannot create output");gzbuffer(outside,8<<20);
- uint64_t records=0,headers=0,found=0,rows=0,missing_taxids=0;std::string line;
- auto stats=[&](const std::string& name){json_file(output/name,"{\"sequence_records\":"+std::to_string(records)+",\"defline_rows\":"+std::to_string(headers)+",\"input_matching_sequence_records\":"+std::to_string(found)+",\"outside_hash_category_rows\":"+std::to_string(rows)+",\"unmapped_taxid_references\":"+std::to_string(missing_taxids)+"}");};
+ std::ofstream stop_audit(output/"decoded_stops.tsv.partial");stop_audit<<"oid\tprotein_accession\tencoded_stop_bytes\tnormalized_length\n";
+ uint64_t records=0,headers=0,found=0,rows=0,missing_taxids=0,stop_bytes=0,stop_records=0;std::string line;
+ auto stats=[&](const std::string& name){json_file(output/name,"{\"sequence_records\":"+std::to_string(records)+",\"defline_rows\":"+std::to_string(headers)+",\"input_matching_sequence_records\":"+std::to_string(found)+",\"outside_hash_category_rows\":"+std::to_string(rows)+",\"unmapped_taxid_references\":"+std::to_string(missing_taxids)+",\"blast_stop_bytes_decoded\":"+std::to_string(stop_bytes)+",\"sequence_records_with_decoded_stops\":"+std::to_string(stop_records)+"}");};
  while(std::getline(std::cin,line)){
-  auto tab=line.find('\t');if(tab==line.npos)throw std::runtime_error("Malformed sequence row");uint64_t oid=std::stoull(line.substr(0,tab));if(oid!=records)throw std::runtime_error("Sequence OIDs are not consecutive from zero");std::string seq=line.substr(tab+1);if(!seq.empty()&&seq.back()=='*')seq.pop_back();if(seq.empty())throw std::runtime_error("Empty normalized sequence");for(char& c:seq){unsigned char x=c;if(x>127||x==' '||(x>=9&&x<=13))throw std::runtime_error("Invalid sequence byte");if(c>='a'&&c<='z')c-='a'-'A';}
+  auto tab=line.find('\t');if(tab==line.npos)throw std::runtime_error("Malformed sequence row");uint64_t oid=std::stoull(line.substr(0,tab));if(oid!=records)throw std::runtime_error("Sequence OIDs are not consecutive from zero");std::string seq=line.substr(tab+1);uint64_t decoded=0;
+  // BLAST %s can render the extended-AA stop symbol as 0xff, while %f
+  // renders '*'. Decode that representation before the normal A20 rules.
+  for(size_t i=0;i<seq.size();++i){char& c=seq[i];unsigned char x=c;if(x==255){c='*';++decoded;}else if(x>127||x==' '||(x>=9&&x<=13))throw std::runtime_error("Invalid sequence byte "+std::to_string(x)+" at OID "+std::to_string(oid)+" offset "+std::to_string(i));if(c>='a'&&c<='z')c-='a'-'A';}
+  stop_bytes+=decoded;if(decoded)++stop_records;if(!seq.empty()&&seq.back()=='*')seq.pop_back();if(seq.empty())throw std::runtime_error("Empty normalized sequence");
   Hash hash;SHA256(reinterpret_cast<const unsigned char*>(seq.data()),seq.size(),hash.data());auto position=index.find(hash);if(position!=UINT64_MAX)++found;
   if(!defs.present||defs.oid()!=oid)throw std::runtime_error("Sequence and defline OIDs disagree");
-  std::map<unsigned char,std::pair<std::string,uint64_t>> best;
+  std::map<unsigned char,std::pair<std::string,uint64_t>> best;std::set<std::string> decoded_accessions;
   while(defs.present&&defs.oid()==oid){
-   ++headers;auto accession=defs.row[1];if(accession.empty()||accession=="N/A")throw std::runtime_error("Defline has no accession");auto ids=taxids(defs.row[3]);if(ids.empty())ids=taxids(defs.row[2]);if(ids.empty())ids.push_back(0);
+   ++headers;auto accession=defs.row[1];if(accession.empty()||accession=="N/A")throw std::runtime_error("Defline has no accession");if(decoded)decoded_accessions.insert(accession);auto ids=taxids(defs.row[3]);if(ids.empty())ids=taxids(defs.row[2]);if(ids.empty())ids.push_back(0);
    for(auto taxid:ids){unsigned char category=taxid<taxonomy.size?categories[taxid]:0;if(!taxid||taxid>=taxonomy.size)++missing_taxids;if(category>7)throw std::runtime_error("Classification code exceeds mask width");auto candidate=std::make_pair(accession,taxid);auto it=best.find(category);if(it==best.end()||candidate<it->second)best[category]=candidate;}
    defs.next();
   }
+  for(const auto& accession:decoded_accessions)stop_audit<<oid<<'\t'<<accession<<'\t'<<decoded<<'\t'<<seq.size()<<'\n';
   for(auto& [category,rep]:best){
    if(position!=UINT64_MAX)__atomic_fetch_or(matched+position,static_cast<unsigned char>(1u<<category),__ATOMIC_RELAXED);
    else{std::string row=hex(hash)+'\t'+std::to_string(category)+'\t'+rep.first+'\t'+std::to_string(rep.second)+'\n';if(gzwrite(outside,row.data(),row.size())!=int(row.size()))throw std::runtime_error("Output write failed");++rows;}
   }
   ++records;if(records%every==0)stats("progress.json");
  }
- if(std::cin.bad()||defs.present)throw std::runtime_error("Truncated sequence stream or extra deflines");if(gzclose(outside)!=Z_OK)throw std::runtime_error("Output close failed");if(msync(masks.data,masks.size,MS_SYNC))throw std::runtime_error("Mask sync failed");stats("scan.json");
+ if(std::cin.bad()||defs.present)throw std::runtime_error("Truncated sequence stream or extra deflines");if(gzclose(outside)!=Z_OK)throw std::runtime_error("Output close failed");stop_audit.close();if(!stop_audit)throw std::runtime_error("Stop audit write failed");if(msync(masks.data,masks.size,MS_SYNC))throw std::runtime_error("Mask sync failed");stats("scan.json");
 }
 void summarize(const fs::path& file,const fs::path& output){Map masks(file);auto p=static_cast<unsigned char*>(masks.data);std::array<uint64_t,256> hist{};for(size_t i=0;i<masks.size;i++)++hist[p[i]];std::string json="{\"input_hashes\":"+std::to_string(masks.size)+",\"found\":"+std::to_string(masks.size-hist[0])+",\"absent\":"+std::to_string(hist[0])+",\"mask_histogram\":[";for(size_t i=0;i<256;i++){if(i)json+=',';json+=std::to_string(hist[i]);}json+="]}";json_file(output,json);}
 int main(int argc,char** argv){try{std::ios::sync_with_stdio(false);std::cin.tie(nullptr);

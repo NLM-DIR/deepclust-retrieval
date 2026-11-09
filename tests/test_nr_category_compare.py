@@ -26,13 +26,14 @@ class NRCategoryTest(unittest.TestCase):
             definitions=root/'deflines';definitions.write_text('0\tZZZ\t3\t3\n0\tAAA\t3\t3\n0\tBBB\t4\t4\n1\tCCC\t1\t1\n1\tDDD\t2\t2\n')
             output=root/'scan'
             with definitions.open('rb') as stream:
-                result=subprocess.run([str(helper),'scan',str(index),'8',str(taxonomy),str(mask),str(stream.fileno()),str(output),'1'],input=b'0\tccc\n1\taaa*\n',pass_fds=(stream.fileno(),),capture_output=True)
+                result=subprocess.run([str(helper),'scan',str(index),'8',str(taxonomy),str(mask),str(stream.fileno()),str(output),'1'],input=b'0\tccc\n1\taaa\xff\n',pass_fds=(stream.fileno(),),capture_output=True)
             self.assertEqual(result.returncode,0,result.stderr.decode())
             self.assertEqual(mask.read_bytes(),bytes([(1<<1)|(1<<5)]))
             with gzip.open(output/'outside.tsv.gz.partial','rt') as stream:rows=[line.strip().split('\t') for line in stream]
             self.assertEqual([(r[1],r[2]) for r in rows],[('3','BBB'),('4','AAA')])
             self.assertTrue(all(r[0]==hashlib.sha256(b'CCC').hexdigest() for r in rows))
             self.assertEqual(json.loads((output/'scan.json').read_text())['defline_rows'],5)
+            self.assertEqual(json.loads((output/'scan.json').read_text())['blast_stop_bytes_decoded'],1)
 
     def test_two_volume_scan_and_resume(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -48,7 +49,7 @@ class NRCategoryTest(unittest.TestCase):
                     body=text.encode();info=tarfile.TarInfo(name);info.size=len(body);tar.addfile(info,io.BytesIO(body))
             (cache/'download.json').write_text(json.dumps(dict(md5=hashlib.md5(archive.read_bytes()).hexdigest(),url='fixture')))
             entries=[ [('AAA00003.1','AAA',2),('AAA00009.1','CCC',33208),('AAA00007.1','DDD',99999),('AAA00002.1','DDD',33090)],
-                      [('AAA00001.1','AAA',2157),('AAA00005.1','DDD',99997),('AAA00006.1','DDD',4751),('AAA00010.1','EEE',10239),('AAA00004.1','FFF',99998)] ]
+                      [('AAA00001.1','AAA',2157),('AAA00005.1','DDD',99997),('AAA00006.1','DDD',4751),('AAA00010.1','EEE',10239),('AAA00004.1','FFF',99998),('AAA00012.1','AAA*',2157),('AAA00013.1','GGG*HHH*',10239)] ]
             for i,records in enumerate(entries):
                 fasta=root/f'volume{i}.faa';taxmap=root/f'volume{i}.taxids';prefix=root/f'vol.{i:03}'
                 fasta.write_text(''.join(f'>{acc}\n{seq}\n' for acc,seq,tax in records));taxmap.write_text(''.join(f'{acc}\t{tax}\n' for acc,seq,tax in records))
@@ -72,8 +73,10 @@ class NRCategoryTest(unittest.TestCase):
             self.assertEqual(result['matched_input_category_counts']['Archaea'],1)
             self.assertEqual(result['matched_input_hashes_in_multiple_categories'],1)
             rows=duckdb.sql('SELECT category,protein_accession FROM read_parquet(?)',params=[str(output/'NR_outside_input.representatives.parquet')]).fetchall()
-            self.assertEqual(dict(rows),{'Protists':'AAA00005.1','Plants':'AAA00002.1','Fungi':'AAA00006.1','Viruses':'AAA00010.1','Unclassified':'AAA00004.1'})
-            self.assertEqual(result['NR_outside_input_representative_rows'],5)
+            self.assertEqual(sorted(rows),sorted([('Protists','AAA00005.1'),('Plants','AAA00002.1'),('Fungi','AAA00006.1'),('Viruses','AAA00010.1'),('Viruses','AAA00013.1'),('Unclassified','AAA00004.1')]))
+            self.assertEqual(result['NR_outside_input_representative_rows'],6)
+            internal=duckdb.sql("SELECT sha256 FROM read_parquet(?) WHERE protein_accession='AAA00013.1'",params=[str(output/'NR_outside_input.representatives.parquet')]).fetchone()[0]
+            self.assertEqual(internal,hashlib.sha256(b'GGG*HHH').hexdigest())
             before=(output/'volumes/vol.000/complete.json').stat().st_mtime_ns
             run=subprocess.run(command,capture_output=True,timeout=60)
             self.assertEqual(run.returncode,0,run.stderr.decode())
@@ -82,7 +85,7 @@ class NRCategoryTest(unittest.TestCase):
             run=subprocess.run(command,capture_output=True,timeout=60);self.assertEqual(run.returncode,0,run.stderr.decode())
             with gzip.open(output/'NR_outside_input.representatives.tsv.gz','rt') as stream:
                 lines=stream.read().splitlines()
-            self.assertEqual(len(lines),6);self.assertEqual(lines[0],'sha256\tcategory\tprotein_accession\ttaxid')
+            self.assertEqual(len(lines),7);self.assertEqual(lines[0],'sha256\tcategory\tprotein_accession\ttaxid')
             self.assertFalse((output/'NR_outside_input.representatives.parquet').exists())
 
 
