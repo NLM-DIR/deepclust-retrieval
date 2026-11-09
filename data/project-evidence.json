@@ -759,12 +759,12 @@
     }
   },
   "report_validation": {
-    "pages": 13,
+    "pages": 16,
     "full_project_description_retained": true,
-    "source_sha256": "e49ff6a21a4e2ba3d4452f3c2260d290ebe09afe8e84b05c0e2b8d13e6c4e3c8",
-    "pdf_sha256": "340f2ee3a7cb419804971174b966aa5417c0dc5d7743af2c594f4f185abfbe41",
-    "pdf_bytes": 109345,
-    "source_words": 6532,
+    "source_sha256": "8578b5119686796578727d701f3e7a1c459a4490c5219921633915c2e1caa2c0",
+    "pdf_sha256": "b298f9b38175d287dbc7bb2b03d89917757c8d04f9642f79ec3d69deb93f938f",
+    "pdf_bytes": 119904,
+    "source_words": 8044,
     "source_database_groups": 12,
     "protein_rows": 19388011922,
     "suppressed_examples": [
@@ -778,8 +778,7 @@
       "all_pages_contact_sheet": true,
       "full_size_pages_reviewed": [
         3,
-        9,
-        12
+        4
       ],
       "clipping_or_overlap_found": false
     },
@@ -803,14 +802,17 @@
       "versioned/legacy report files removed",
       "eight supporting datasets consolidated without dropping entries",
       "obsolete append helper removed",
-      "reusable renderer relocated to tools"
+      "reusable renderer relocated to tools",
+      "Completed A20/IPG20 and NR statistics with hashing, set operations, taxonomy, representative selection and stop-decoding methods"
     ],
     "report": "reports/project_report.pdf",
     "source": "docs/project-report.md",
     "all_supporting_assets_consolidated": true,
     "consolidated_asset_count": 8,
     "ranked_project_rows": 6447,
-    "content_similarity_to_curated_description": 0.990155
+    "completed_hash_and_NR_statistics_included": true,
+    "statistics_figures_verified": 31,
+    "prior_project_content_retained_exactly": true
   },
   "artifacts": {
     "source_counts": {

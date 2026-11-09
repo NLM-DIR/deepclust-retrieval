@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-07"
+date: "Updated 2026-11-08"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -32,6 +32,115 @@ These are counts of retained protein identifier rows by their source labels afte
 Counts throughout this report distinguish the full installed database, a provider release and the example search.
 
 SMAGs was listed among the original published input sources, but no separately labeled SMAGs prefix was found in the installed accession column. This establishes absence of that retained label, not absence of SMAGs-derived sequences or Tara-derived proteins. Source labels may be lost when identical inputs are deduplicated.
+
+# Complete A20 hash comparison and NR classification
+
+Completed 2026-11-08. These are full-database sequence-hash comparisons, independent of the example BLAST search and its nucleotide-retrieval counts. The full DeepClust census above counts identifier rows; this section deduplicates normalized amino-acid sequences by SHA-256. A shared sequence can have many accessions and source labels.
+
+## Whole-protein hashing and comparison with existing IPG20
+
+Every sequence in the full installed DeepClust Parquet was processed, including all cluster members, rather than representatives alone. The native worker reads Arrow sequence buffers in resumable row-group chunks. Normalization converts lowercase to uppercase and removes exactly one terminal asterisk, if present. Internal stop symbols and other original ASCII residue symbols remain unchanged. Empty normalized sequences, whitespace and non-ASCII input are rejected. A20 here means the original uppercase sequence encoding: no reduced-alphabet translation and no splitting into 20-residue fragments. SHA-256 is computed over the normalized whole sequence, producing a 32-byte digest represented as 64 lowercase hexadecimal characters.
+
+Binary digest chunks were converted to hexadecimal and externally sorted with LC_ALL=C and unique selection. Thus duplicates within and across clusters or sources count once. Comparisons use hash identity as the sequence-equivalence criterion; no pairwise alignment is involved and no separate collision audit was performed. The existing IPG20 A20 hash index was reused; its proteins were not rehashed to build another reference. The A10 run was cancelled and its results removed at the user's request; no A10 counts contribute to these results.
+
+| Measurement / set | Count |
+|:--|--:|
+| DeepClust protein identifier / sequence rows | 19,388,011,922 |
+| DeepClust distinct A20 hashes: D | 19,094,443,692 |
+| Existing IPG20 distinct hashes: I | 1,328,153,131 |
+| Shared hashes: D intersect I | 540,966,890 |
+| IPG20 hashes absent from DeepClust: H = I minus D | 787,186,241 |
+| DeepClust hashes absent from IPG20: D minus I | 18,553,476,802 |
+
+A streaming merge of the sorted unique DeepClust hashes and existing sorted IPG20 index measured the intersection and both set differences. The reconciliation equations are:
+
+- DeepClust: 540,966,890 shared + 18,553,476,802 DeepClust-only = 19,094,443,692.
+- IPG20: 540,966,890 shared + 787,186,241 IPG20-only = 1,328,153,131.
+
+The exported IPG20-only input contains **787,186,241 hashes**, one sorted unique hexadecimal hash per line, gzip-compressed to **27,795,330,452 bytes**. Its uncompressed text SHA-256 is:
+
+`12d67f26708df0311a44b5aede94241d9c72e0b934b3c890eac068baec28502c`
+
+## NR scan scope and membership calculation
+
+Let H be the IPG20-minus-DeepClust export above and N the hashes observed in the pinned NR BLAST database. This second comparison asks which H hashes still occur in this NR snapshot. It is not a new IPG20 export and not a protein-to-nucleotide retrieval test.
+
+The pinned NR release is **2026-11-04T04:25:00**, comprising **182 volumes**, **1,207,322,105 sequence records** and **453,381,857,326 residues**. All 182 volume receipts completed successfully. Database metadata and 1,644 source-file fingerprints pin the source; successful restart requires compatible source, input, taxonomy and decoder identities.
+
+For each volume, blastdbcmd streamed OID/sequence separately from OID/accession/taxid/leaf-taxid deflines. Each sequence record was hashed once with the same normalization; all associated deflines contributed taxonomy. A digest was looked up in a sorted binary input index with prefix offsets. For input matches, an atomic eight-bit mask per hash accumulated all observed classifications across accessions, sequence records and volumes. A nonzero mask means found in NR; a zero mask after every volume completed means absent from this pinned NR snapshot. Repeated occurrences do not increase the unique input count. No full extracted NR FASTA was retained.
+
+| Input membership result | Unique hashes |
+|:--|--:|
+| Supplied input H | 787,186,241 |
+| Found in NR: H intersect N | 713,348,078 |
+| Absent from NR: H minus N | 73,838,163 |
+
+Check: 713,348,078 + 73,838,163 = 787,186,241. An absent hash establishes absence from this NR snapshot under the stated normalization, not that a protein never existed.
+
+## Taxonomy rules
+
+The official NCBI taxonomy dump was downloaded and validated against its published MD5. The pinned archive is **80,299,335 bytes**, Last-Modified **Sun, 08 Nov 2026 16:30:31 GMT**, with MD5 **243f370a33832c7717c7ffd57420e697**. Its SHA-256 is:
+
+`3a71c070e0cf65e9a3b74d34e4dde6b1ae69f2a5923cd1e2a04843f56e0745f2`
+
+Classification follows parent links in nodes.dmp, resolves historical merged taxids through merged.dmp, and validates named anchors against names.dmp. Leaf taxids are preferred when reported; otherwise the defline taxid is used. Missing, deleted-without-replacement or unresolved IDs remain Unclassified. Broad eukaryotic ancestors and generic unresolved eukaryotic placements are not forced into Protists. These requested groups mix taxonomic ranks and are operational reporting categories, rather than a single formal kingdom rank.
+
+| Classification | Lineage rule / anchor taxid |
+|:--|:--|
+| Animals | Metazoa, 33208 |
+| Plants | All Archaeplastida represented by Viridiplantae 33090, Rhodophyta 2763 and Glaucocystophyceae 38254 |
+| Fungi | Fungi, 4751 |
+| Protists | Remaining specifically classified Eukaryota, 2759, outside Animals, Plants and Fungi |
+| Bacteria | Bacteria, 2 |
+| Archaea | Archaea, 2157 |
+| Viruses | Viruses, 10239 |
+| Unclassified | Missing/unresolved taxonomy and ambiguous broad placements |
+
+## Classification results: both sides of the NR comparison
+
+The middle column counts unique input hashes with each category bit set. The last column counts globally unique (hash, category) pairs for NR hashes outside H. A hash present in several classifications contributes once to each applicable group; repeated accessions within the same group do not increase either column. An Unclassified occurrence may coexist with a classified occurrence of the same hash.
+
+| Classification | Input hashes found in NR | NR outside input: hash/category pairs |
+|:--|--:|--:|
+| Animals | 44,626,650 | 37,228,969 |
+| Plants | 22,527,219 | 15,805,964 |
+| Fungi | 19,840,298 | 23,623,012 |
+| Protists | 4,625,825 | 4,623,514 |
+| Bacteria | 597,545,635 | 394,466,891 |
+| Archaea | 18,938,372 | 9,990,934 |
+| Viruses | 4,794,926 | 8,605,126 |
+| Unclassified | 545,810 | 292,552 |
+| **Sum of category counts (overlapping)** | **713,444,735** | **494,636,962** |
+
+Exactly **96,493 input hashes** occurred in more than one category. Therefore the middle-column sum (713,444,735) exceeds the distinct matched-input total (713,348,078). The last-column total is a count of hash/category pairs, not a count of distinct hashes or all NR accessions. An overall distinct NR-outside-input hash count was not measured separately and must not be inferred from that sum.
+
+“NR outside input” means N minus H. Since H already excludes DeepClust, this output may include proteins already present in DeepClust. It must not be described as NR-minus-DeepClust. Likewise, an accession's retained DeepClust source label (for example NR) differs from its sequence being found in the newer NR snapshot.
+
+## Representative export and reproducibility
+
+For NR hashes outside H, all defline candidates were considered. Per-volume rows were globally grouped by digest and category in DuckDB, choosing the lexicographically smallest reported protein accession; the smallest reported taxid breaks accession ties. This yields one representative per (hash, classification), including representatives for every classification when the same hash spans groups. The input-matched side intentionally exports classification counts only, without a matched-accession list.
+
+The final **gzip-compressed plain-text TSV contains 494,636,962 data rows** plus its header, and occupies **25,035,163,665 bytes** (25.04 decimal GB). Columns are `sha256`, `category`, `protein_accession`, `taxid`. Temporary aggregation Parquet was removed after TSV conversion validated the row count.
+
+The NR output directory is `/netmnt/vast01/cbb01/tolstoy/nr_category_comparison_20261108/`; its representative file is `NR_outside_input.representatives.tsv.gz`. The input export directory is `/netmnt/vast01/cbb01/tolstoy/deepclust_all_hashes_20261107/results/IPG20_only_not_in_DeepClust/`; its file is `reference_only.sha256.sorted.gz`.
+
+The hash-export and NR jobs use explicit external JSON configurations, source fingerprints, completed-volume receipts and shared masks. The NR run used eight volume workers; global aggregation used 16 DuckDB threads and a configured 64-GB memory limit. Interrupted/incomplete volumes cannot establish final absence. Restart reused 177 successful volumes and replayed only five affected volumes after an explicitly validated decoder-compatible change; repeated mask updates are idempotent. Final publication verified input-count reconciliation and the representative-file fingerprint. Fixture tests cover multiple deflines, cross-category matches, merged taxids, global representative selection, restart, compressed TSV output and stop decoding.
+
+## Encoded stop-symbol correction
+
+The BLAST sequence formatter `%s` emitted byte 0xFF for stop symbols in five records, while FASTA formatter `%f` from the exact same pinned OIDs emitted asterisks. Replacing 0xFF with an asterisk produced an exact sequence match to the corresponding FASTA in every case. This is a serialization issue, not a missing protein. The corrected parser decodes that byte before normalizing, removes only one terminal asterisk, and preserves every internal stop. Deleting internal stops would change sequence identity and its hash.
+
+| Accession | Encoded stop bytes | Normalized sequence length |
+|:--|--:|--:|
+| BEI32010.1 | 1 | 30 |
+| MBN4356913.1 | 2 | 15 |
+| YHA43306.1 | 8 | 101 |
+| YHA43304.1 | 1 | 218 |
+| YHA43302.1 | 7 | 217 |
+
+The completed scan confirmed **5 affected records and 19 decoded stop bytes**, with no additional affected accessions. Every associated accession was retained in a per-volume audit. The consolidated evidence records the pinned-OID validation and final accession list.
+
+Canonical calculation entry points are `hash_all_deepclust.py`, `export_reference_only_hashes.py`, `nr_category_inputs.py`, `nr_category_compare.py` and native `nr_category_scan.cpp`, under the repository's scripts/deepclust and src/deepclust directories. Exact job settings and receipts remain with the VAST outputs; all committed numerical evidence is consolidated in `data/project-evidence.json`. The PDF includes the completed results rather than transient progress snapshots.
 
 # Project description: installation to full-contig retrieval
 
@@ -378,6 +487,6 @@ The IMG/GOLD search database has 460,567 GOLD analysis records and 637,738 seque
 - [MetaEuk original resources](https://wwwuser.gwdguser.de/~compbiol/metaeuk/); [MGV pinned release](https://portal.nersc.gov/MGV/MGV_v1.0_2021_07_08/).
 - [NovelFams study](https://doi.org/10.1038/s41586-023-06955-z); [versioned metadata archive](https://zenodo.org/records/10242439).
 
-The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
+The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, completed A20/IPG20 comparison and NR classification results, stop-symbol validation, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
 
 The example's durable output root is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/`. NR receipts are under `nr/internal_public_fallback_20261106/`; refreshed IMG extraction is `jgi/shared_cache_extract_20261107/`; IMG/VR exact/candidate validations are under `imgvr/resolved_20261107/`. The MGnify task database distinguishes each completed and unresolved outcome. IMG server-export diagnostics remain under the project workspace's `reports/img_workspace_340_export_20261106/`.
