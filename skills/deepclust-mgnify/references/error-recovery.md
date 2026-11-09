@@ -118,3 +118,10 @@ Refresh aggregate mapping/FASTA/status exports after a standalone recovery; a
 finished main worker will not refresh them automatically. Do not use a broad
 reset to retry absent-in-release proteins: a representative API 404 cannot resolve
 the distinction between missing occurrence metadata and missing protein sequence.
+
+The main worker also retains prior successful links if an explicit unresolved-task
+retry subsequently fails every remote request. Its exports keep those links while
+reporting `partially_downloaded`; no failed retry may erase recovered occurrences.
+After exhausting the MGnify transfer route, the same exact-version ENA fallback
+may be tried even when the original failure was transport-related. If both fail,
+the transport diagnostic remains available rather than becoming source absence.

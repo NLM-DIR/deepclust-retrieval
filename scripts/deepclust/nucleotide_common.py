@@ -800,17 +800,32 @@ class Runner:
                 self.snapshot()
                 last = time.monotonic()
                 continue
+            prior=self.db.execute('SELECT records FROM tasks WHERE protein=?',(protein,)).fetchone()
+            records=json.loads(prior[0]) if self.source=='mgnify' else []
             try:
                 resolved = payload.result() if parallel else self.resolve(protein, payload)
-                records = [self.store(dict(record)) for record in resolved]
+                if not resolved:raise Unresolved('no_nucleotide_records',protein)
+                for item in resolved:
+                    stored=self.store(dict(item))
+                    if self.source=='mgnify':
+                        key=mgnify_location_key(stored['location']) if stored.get('location') else (stored['nucleotide_id'],)
+                        prior_keys={mgnify_location_key(r['location']) if r.get('location') else (r['nucleotide_id'],):r for r in records}
+                        if key in prior_keys:
+                            if prior_keys[key]['sha256']!=stored['sha256']:raise ValueError('Conflicting MGnify occurrence sequence')
+                            continue
+                    records.append(stored)
                 if not records:
                     raise Unresolved('no_nucleotide_records', protein)
                 missing=getattr(resolved,'unresolved_occurrences',[])
                 status, detail = ('partially_downloaded',json.dumps(missing)) if missing else ('downloaded','')
             except Unresolved as error:
-                status, detail, records = error.reason, error.detail, []
+                status, detail = error.reason, error.detail
+                if self.source=='mgnify' and records:status='partially_downloaded'
+                elif self.source!='mgnify':records=[]
             except Exception as error:
-                status, detail, records = 'error', repr(error), []
+                status, detail = 'error', repr(error)
+                if self.source=='mgnify' and records:status='partially_downloaded'
+                elif self.source!='mgnify':records=[]
             self.db.execute('UPDATE tasks SET status=?,detail=?,records=? WHERE protein=?',
                             (status, detail, json.dumps(records), protein))
             self.db.commit()

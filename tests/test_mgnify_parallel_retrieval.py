@@ -77,5 +77,21 @@ class MgnifyParallelTests(unittest.TestCase):
             self.assertIn('partially_downloaded',(folder/'unresolved.tsv').read_text())
             runner.db.close();runner.client.session.close()
 
+    def test_main_worker_retry_keeps_prior_links_when_every_new_request_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);folder=root/'mgnify';folder.mkdir()
+            (folder/'proteins.tsv').write_text('protein_id\tsequence\tpriority\np\tM\t1\n')
+            args=SimpleNamespace(root=root,mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',retry_unresolved=False,limit=0,mgnify_workers=1)
+            runner=common.Runner(args,'mgnify');runner.seed()
+            stored=runner.store(dict(nucleotide_id='saved',header='saved',sequence='ACGT',source_url='fixture',evidence='official'))
+            import json
+            runner.db.execute("UPDATE tasks SET status='partially_downloaded',records=?",(json.dumps([stored]),));runner.db.commit()
+            args.retry_unresolved=True
+            with patch.object(runner,'resolve',side_effect=TimeoutError('fixture interrupted transfer')):runner.run()
+            status,records=runner.db.execute('SELECT status,records FROM tasks').fetchone()
+            self.assertEqual(status,'partially_downloaded');self.assertEqual(json.loads(records),[stored])
+            self.assertIn('saved',(folder/'protein_to_contig.tsv').read_text())
+            runner.db.close();runner.client.session.close()
+
 
 if __name__=='__main__':unittest.main()
