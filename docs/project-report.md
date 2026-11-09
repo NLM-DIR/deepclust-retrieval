@@ -198,7 +198,7 @@ All three workflows preserve the original protein accession and supplied amino-a
 | Sequence retrieval | Fetch the same full nucleotide accession/version internally, then publicly if needed | Download project bundle or annotation/assembly pair; extract the full indexed scaffold | Pipeline 5.0: individual contig endpoint. Pipeline 4.1: full processed assembly, then local extraction |
 | Main obstacle observed | Public suppression can hide historical links; internal retained relationships recovered them here | Missing project aliases, tape/file discovery, unavailable gene-level bulk mapping, and a broken server export worker | Huge metadata release, occurrence-release misses, API latency and first-time assembly transfers |
 | Persistent index | Protein/nucleotide relationship evidence and versioned full-record cache | Project aliases; gene-to-contig table; immutable source files; full FASTA byte offsets | Protein occurrence SQLite database and per-assembly FASTA byte indexes |
-| Current evidence | 1,617 proteins; 2,556 full records | 99 projects at extraction; 15,107 proteins; later index eligibility audited separately | 41,316 proteins; 53,328 full contigs |
+| Current evidence | 1,617 proteins; 2,556 full records | 99 projects at extraction; 15,107 proteins; later index eligibility audited separately | 41,343 proteins; 53,374 full contigs |
 
 **Why NR was easier in this environment:** its exact protein-to-nucleotide relationships could be queried in batches through internal NIH/NCBI services, and sequence retrieval was independent of mapping. This recovered retained historical WP links that the public interface did not expose. That success does not guarantee equivalent coverage from public-only access, or nucleotide parents for every accession family in NR.
 
@@ -212,7 +212,7 @@ The table counts expanded proteins. Sources/records can overlap: IMG/VR is a sub
 |:--|:--|:--|
 | IMG/M | 15,107 / 109,599 in the refreshed cache extraction | 16,347 full contigs; 99 project indexes; coverage incomplete |
 | IMG/VR overlap | 8,564 exact-ID members within the IMG request | All have nucleotide records; 8,536 have full original scaffolds, 28 only viral regions |
-| MGnify | 41,316 / 49,225 | 53,328 full contigs; 27 processed-assembly cases unresolved; 7,882 occurrence-metadata misses |
+| MGnify | 41,343 / 49,225 | 53,374 full contigs; all 56,306 mapped occurrences recovered; 7,882 occurrence-metadata misses |
 | NR | 1,617 / 1,617 | 2,556 unique complete records, including suppressed WP cases |
 | AGNOSTOS | 3,231 / 4,923 | 1,657 need original source assemblies; 35 contig misses; GOS supplies reads |
 | Metaclust | 1,720 / 2,318 | 1,678 records; 580 assembly mappings, 17 source mappings, 1 error remain |
@@ -289,7 +289,7 @@ Cache: `/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/`. JGI sources reuse the pe
 
 # MGnify: completed acquisition and remaining mapping gaps
 
-The documented example queue finished with **41,316 retrieved proteins and 53,328 full contigs**, **27** cases requiring an unresolved processed-assembly route, and **7,882** proteins absent from the selected occurrence table. No tasks remain pending and no generic request errors remain in that queue. This is not complete nucleotide coverage of all 49,225 inputs.
+The original acquisition queue finished with **41,316 retrieved proteins and 53,328 full contigs**, **27** cases then labeled as requiring an unresolved processed-assembly route, and **7,882** proteins absent from the selected occurrence table. The November 9 targeted recovery increased coverage to **41,343 proteins, 53,374 full contigs and 56,306 official occurrence links**. All occurrence-mapped inputs now have their listed occurrences recovered; the 7,882 occurrence-release misses remain unresolved. This is not complete nucleotide coverage of all 49,225 inputs.
 
 ## Complete metadata scan and what a miss establishes
 
@@ -314,9 +314,13 @@ Four retrieval workers use separate HTTP sessions, pacing and shared download/bu
 
 All eight previously reported request errors were retried successfully, recovering **10 full contigs**: eight records through 5.0 and two through 4.1. These are included in the totals above. The old worker exhausted transient retries without preserving the exact HTTP status in its final exception; a specific original status cannot now be asserted. The canonical client preserves typed HTTP failures and attempts alternative official occurrences. Selective recovery preserves successful rows and does not reset unrelated tasks.
 
-Keep four outcomes separate: a missing occurrence entry; a mapped protein whose processed assembly remains unresolved; a transport failure; and a record that fails identity/version/length validation. Current receipts place 27 proteins in the processed-assembly category; they do not establish biological sequence absence.
+Keep four outcomes separate: a missing occurrence entry; a mapped protein whose processed assembly remains unresolved; a transport failure; and a record that fails identity/version/length validation. The November 9 audit found that the old processed-assembly label concealed 23 read timeouts, three truncated response bodies and one assembly with no compatible analysis. It also found 20 missing additional occurrences on 18 proteins marked downloaded. These were transport and completeness defects, not evidence of biological sequence absence. The corrected resolver preserves partial outcomes; streamed-body retries and selected-state recovery are covered by regression fixtures.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence is in the consolidated evidence file (`mgnify_error_recovery` and `mgnify_recovered_links`) and the per-search task database.
+The targeted repair recovered all 27 previously unresolved proteins and 20 additional occurrences on 18 previously completed proteins: **47 links and 46 new distinct contigs**. Twenty-three of the 27 initially failed records were already present in indexed assembly caches. Two exact-version ENA parent records provided fallback routes, including a missing-analysis case and a repeatedly truncated MGnify assembly download. ENA returned original full contigs of 11,426 and 2,010 nt. These are authoritative accession relationships, not amino-acid translation validation.
+
+The final occurrence audit compares assembly, exact contig name, coordinates and normalized strand for every requested protein. Expected and stored distinct keys both equal **56,306**, with **zero missing or extra keys**. Exported full-contig lengths and sequence SHA256 values are checked against saved state. **1,141 historical links lack a saved pipeline-version field**; the audit reports this provenance gap rather than filling it by assumption. The new bulk resolver records the pinned version and selects a compatible analysis, or documents an exact ENA fallback. None of these checks establishes amino-acid translation agreement for every recovered protein.
+
+Cache: `/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence, configuration and output fingerprints are in the consolidated evidence file (`mgnify_complete_occurrence_recovery_20261109`, alongside historical `mgnify_error_recovery` and `mgnify_recovered_links`). Final audit code is pinned at commit `f8f8103`; the manifest distinguishes that audit from earlier working-tree recovery stages.
 
 # IMG and IMG/VR: project discovery, bulk export failure and persistent caching
 
@@ -513,7 +517,7 @@ The IMG/GOLD search database has 460,567 GOLD analysis records and 637,738 seque
 
 1. **IMG/M:** extend ranked project discovery and full-project acquisition, complete indexes and refresh hit extraction. The initial 98-project plan is smaller than the expanded input. Historical preparation left 7,973 genes without an unambiguous project/taxon; that count requires reconciliation with later cache/catalogue updates before being treated as the current unresolved total.
 2. **IMG bulk interface:** retain the provider-side BioPerl failure and small-export benchmarks as evidence. Do not confuse the 25,000-ID cart capacity with the 10-scaffold immediate FASTA limit. Persist complete source bundles and indexes; retain restoration request identities and retryable failures.
-3. **MGnify:** investigate 7,882 occurrence-release misses and the 27 processed-assembly cases. Do not describe the finished current queue as still downloading metadata, or equate portal 404s with missing proteins. Recover historical official relations where available.
+3. **MGnify:** investigate 7,882 occurrence-release misses and the 1,141 historical links without saved pipeline-version provenance; the 27 former acquisition failures have recovered. Do not describe the finished current queue as still downloading metadata, or equate portal 404s with missing proteins. Recover historical official relations where available.
 4. **IMG/VR:** the selected cache and batch resolver are complete. Continue recovery of original host scaffolds for the remaining 14 exact cases with viral-region-only DNA, and retain taxon/bin ambiguity safeguards for future inputs.
 5. **Other sources:** pursue original AGNOSTOS/Metaclust assemblies and official crosswalks; complete arbitrary TOPAZ and NovelFams mappings. SRC/MERC LOGAN tests remain labelled candidates, not official recovered parent relationships.
 6. Preserve original hit fields, protein sequences, duplicate rows, all official one-to-many links, exact versions and explicit failure reasons. Report proteins, relations, nucleotide records, source files and indexes separately. Do not substitute CDS, backtranslation, homologues or unverified newer assemblies for full original source records.
@@ -629,7 +633,7 @@ The IMG/VR receipt states explicitly that protein-to-nucleotide translation/AA i
 |:--|:--|
 | Full original assembly contigs/scaffolds | IMG/M, whole-scaffold IMG/VR, MetaEuk, TOPAZ and verified original-source routes. Entire source records are retained; an assembled contig is not necessarily a complete chromosome or genome. |
 | Full nucleotide records, molecule type not globally audited | NR: 2,556 unique records / 2,921 protein-record links. Accession/version and full length checked. DNA versus RNA/transcript type was not systematically summarized and must not be inferred from the word full. |
-| Full processed assembly contigs, molecule type not globally audited | MGnify: 53,328 unique records / 56,259 links. Full parent assembly contigs, not CDS windows; this report does not establish that every source assembly is genomic DNA rather than transcript-derived. |
+| Full processed assembly contigs, molecule type not globally audited | MGnify: 53,374 unique records / 56,306 links (November 9 recovery). Full parent assembly contigs, not CDS windows; this report does not establish that every source assembly is genomic DNA rather than transcript-derived. |
 | Complete viral catalogue records | MGV 1,620 and GPD 1,587 unique records. “Complete record” means the whole deposited sequence, not a biologically complete viral genome or full host scaffold. MGV removes host flanks. |
 | Viral regions | Frozen exact IMG union has 28 proteins with only viral-region context. The broader IMG/VR output includes 41 region records and labeled legacy candidates; it must not be summed as if every region were an extra whole scaffold. |
 | Original Sanger reads | AGNOSTOS recovers 133 protein-to-read links. These are full original GOS reads, not assemblies. Its other links are 2,964 source assembly contigs and 134 versioned nucleotide-record links. |
