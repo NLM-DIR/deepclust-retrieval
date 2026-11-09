@@ -5809,12 +5809,12 @@
     }
   },
   "report_validation": {
-    "pages": 16,
+    "pages": 25,
     "full_project_description_retained": true,
-    "source_sha256": "8578b5119686796578727d701f3e7a1c459a4490c5219921633915c2e1caa2c0",
-    "pdf_sha256": "b298f9b38175d287dbc7bb2b03d89917757c8d04f9642f79ec3d69deb93f938f",
-    "pdf_bytes": 119904,
-    "source_words": 8044,
+    "source_sha256": "9e498829519516a4e6c70bd66cd9c98b59bd2a27dc04e1ce717dbb3d4012facc",
+    "pdf_sha256": "a276d4b1933d307342ae30aa49271a6e657048ba181317313657854985df7b83",
+    "pdf_bytes": 152520,
+    "source_words": 12086,
     "source_database_groups": 12,
     "protein_rows": 19388011922,
     "suppressed_examples": [
@@ -5827,10 +5827,10 @@
     "visual_review": {
       "all_pages_contact_sheet": true,
       "full_size_pages_reviewed": [
-        3,
-        4
+        22
       ],
-      "clipping_or_overlap_found": false
+      "clipping_or_overlap_found": false,
+      "scope": "Full audit edition contact sheet plus full-size IMG reconciliation/provenance page; final amendments change immutable links and manifest counts"
     },
     "retained_topics": [
       "installation and pinned software",
@@ -5853,7 +5853,8 @@
       "eight supporting datasets consolidated without dropping entries",
       "obsolete append helper removed",
       "reusable renderer relocated to tools",
-      "Completed A20/IPG20 and NR statistics with hashing, set operations, taxonomy, representative selection and stop-decoding methods"
+      "Completed A20/IPG20 and NR statistics with hashing, set operations, taxonomy, representative selection and stop-decoding methods",
+      "Correct unverified upstream IPG normalization claim; distinguish validation gaps, exact multiplicity reconciliation, deduplicated IMG union, current eligibility, occurrence/context limits, immutable provenance and result manifest"
     ],
     "report": "reports/project_report.pdf",
     "source": "docs/project-report.md",
@@ -5862,7 +5863,13 @@
     "ranked_project_rows": 6447,
     "completed_hash_and_NR_statistics_included": true,
     "statistics_figures_verified": 31,
-    "prior_project_content_retained_exactly": true
+    "prior_project_content_retained_exactly": false,
+    "prior_project_content_retained_with_explicit_validation_corrections": true,
+    "review_questions_answered": 15,
+    "scientific_evidence_commit": "35c625e1ff24f491c6f24cae409d6392b94341de",
+    "scientific_evidence_sha256": "6e7a5490fa79301041e9efa4709bf0cd1437bdb896d7b750e86dd24c98f2ff07",
+    "artifact_manifest_entries": 378,
+    "artifact_manifest_result_groups": 19
   },
   "artifacts": {
     "source_counts": {

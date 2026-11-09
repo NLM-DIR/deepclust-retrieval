@@ -35,13 +35,15 @@ SMAGs was listed among the original published input sources, but no separately l
 
 # Complete A20 hash comparison and NR classification
 
+**Validation boundary:** the digest-set counts and full DeepClust row coverage are verified. The upstream IPG digest normalization is not verified, so biological absence claims based on that reference remain conditional. Exact native-ID nucleotide mappings are also distinct from amino-acid equality and translated-CDS validation. The numbered audit near the end documents these boundaries and reconciles the counts.
+
 Completed 2026-11-08. These are full-database sequence-hash comparisons, independent of the example BLAST search and its nucleotide-retrieval counts. The full DeepClust census above counts identifier rows; this section deduplicates normalized amino-acid sequences by SHA-256. A shared sequence can have many accessions and source labels.
 
 ## Whole-protein hashing and comparison with existing IPG20
 
 Every sequence in the full installed DeepClust Parquet was processed, including all cluster members, rather than representatives alone. The native worker reads Arrow sequence buffers in resumable row-group chunks. Normalization converts lowercase to uppercase and removes exactly one terminal asterisk, if present. Internal stop symbols and other original ASCII residue symbols remain unchanged. Empty normalized sequences, whitespace and non-ASCII input are rejected. A20 here means the original uppercase sequence encoding: no reduced-alphabet translation and no splitting into 20-residue fragments. SHA-256 is computed over the normalized whole sequence, producing a 32-byte digest represented as 64 lowercase hexadecimal characters.
 
-Binary digest chunks were converted to hexadecimal and externally sorted with LC_ALL=C and unique selection. Thus duplicates within and across clusters or sources count once. Comparisons use hash identity as the sequence-equivalence criterion; no pairwise alignment is involved and no separate collision audit was performed. The existing IPG20 A20 hash index was reused; its proteins were not rehashed to build another reference. The A10 run was cancelled and its results removed at the user's request; no A10 counts contribute to these results.
+Binary digest chunks were converted to hexadecimal and externally sorted with LC_ALL=C and unique selection. Thus duplicates within and across clusters or sources count once. Comparisons use hash identity as the sequence-equivalence criterion; no pairwise alignment is involved and no separate collision audit was performed. The existing index locally labeled IPG20 was reused without rehashing its proteins. Its upstream sequence normalization and alphabet semantics are unverified; see the validation audit below. The A20 normalization just described is established for the newly hashed DeepClust sequences, not for the imported IPG digests. The A10 run was cancelled and its results removed at the user's request; no A10 counts contribute to these results.
 
 | Measurement / set | Count |
 |:--|--:|
@@ -63,7 +65,7 @@ The exported IPG20-only input contains **787,186,241 hashes**, one sorted unique
 
 ## NR scan scope and membership calculation
 
-Let H be the IPG20-minus-DeepClust export above and N the hashes observed in the pinned NR BLAST database. This second comparison asks which H hashes still occur in this NR snapshot. It is not a new IPG20 export and not a protein-to-nucleotide retrieval test.
+Let H be the IPG20-minus-DeepClust export above and N the hashes observed in the pinned NR BLAST database. This second comparison asks which H digests occur in this NR snapshot. Because upstream IPG normalization is unverified, the result is a verified digest comparison with a conditional interpretation as protein-sequence identity. It is not a new IPG20 export and not a protein-to-nucleotide retrieval test.
 
 The pinned NR release is **2026-11-04T04:25:00**, comprising **182 volumes**, **1,207,322,105 sequence records** and **453,381,857,326 residues**. All 182 volume receipts completed successfully. Database metadata and 1,644 source-file fingerprints pin the source; successful restart requires compatible source, input, taxonomy and decoder identities.
 
@@ -75,7 +77,7 @@ For each volume, blastdbcmd streamed OID/sequence separately from OID/accession/
 | Found in NR: H intersect N | 713,348,078 |
 | Absent from NR: H minus N | 73,838,163 |
 
-Check: 713,348,078 + 73,838,163 = 787,186,241. An absent hash establishes absence from this NR snapshot under the stated normalization, not that a protein never existed.
+Check: 713,348,078 + 73,838,163 = 787,186,241. An absent digest establishes non-membership in the NR hashes calculated here. Without upstream IPG normalization validation, it cannot alone establish biological protein absence or historical removal.
 
 ## Taxonomy rules
 
@@ -183,11 +185,11 @@ Source-specific batches retain the entire original search row and amino-acid seq
 
 Job inputs, IDs, cache/output paths, executable paths and credentials are explicit parameters. Runtime defaults and pinned release settings live in external JSON. The earlier audit covered 44 modules/entrypoints. Each provider has a skill/memo with cache structure, successes, failures and reuse instructions; credentials and large live data stay outside Git.
 
-The reconciled cache/task snapshot is **2026-11-07 20:55 EST**. Download, indexing, mapping and sequence recovery are separate milestones; provider details below distinguish complete example results from release-wide coverage.
+The provider retrieval overview below retains the **2026-11-07 20:55 EST** report snapshot. The later validation audit reconciles actual per-stage timestamps and current cache eligibility; older extraction totals are not current cache-wide totals. Download, indexing, mapping and sequence recovery are separate milestones; provider details below distinguish complete example results from release-wide coverage.
 
 # Protein ID to full contig: comparison of NR, IMG and MGnify
 
-All three workflows preserve the original protein accession and supplied amino-acid sequence. The goal is to resolve official source relationships, not to identify a similar protein in a newer assembly. A coding interval is used as evidence of location; the exported nucleotide record is the complete parent contig.
+All three workflows preserve the original protein accession and supplied amino-acid sequence as output fields. Preservation does not imply that every resolver compared the supplied sequence against the source; validation levels are specified in the audit. The goal is to resolve official source relationships, not to identify a similar protein in a newer assembly. A coding interval is used as evidence of location; the exported nucleotide record is the complete parent contig.
 
 | Property | NCBI NR | JGI IMG/M | MGnify |
 |:--|:--|:--|:--|
@@ -196,7 +198,7 @@ All three workflows preserve the original protein accession and supplied amino-a
 | Sequence retrieval | Fetch the same full nucleotide accession/version internally, then publicly if needed | Download project bundle or annotation/assembly pair; extract the full indexed scaffold | Pipeline 5.0: individual contig endpoint. Pipeline 4.1: full processed assembly, then local extraction |
 | Main obstacle observed | Public suppression can hide historical links; internal retained relationships recovered them here | Missing project aliases, tape/file discovery, unavailable gene-level bulk mapping, and a broken server export worker | Huge metadata release, occurrence-release misses, API latency and first-time assembly transfers |
 | Persistent index | Protein/nucleotide relationship evidence and versioned full-record cache | Project aliases; gene-to-contig table; immutable source files; full FASTA byte offsets | Protein occurrence SQLite database and per-assembly FASTA byte indexes |
-| Current evidence | 1,617 proteins; 2,556 full records | 99 indexed projects; cache extraction recovered 15,107 proteins | 41,316 proteins; 53,328 full contigs |
+| Current evidence | 1,617 proteins; 2,556 full records | 99 projects at extraction; 15,107 proteins; later index eligibility audited separately | 41,316 proteins; 53,328 full contigs |
 
 **Why NR was easier in this environment:** its exact protein-to-nucleotide relationships could be queried in batches through internal NIH/NCBI services, and sequence retrieval was independent of mapping. This recovered retained historical WP links that the public interface did not expose. That success does not guarantee equivalent coverage from public-only access, or nucleotide parents for every accession family in NR.
 
@@ -287,7 +289,7 @@ Cache: `/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/`. JGI sources reuse the pe
 
 # MGnify: completed acquisition and remaining mapping gaps
 
-The current queue finished with **41,316 retrieved proteins and 53,328 full contigs**, **27** cases requiring an unresolved processed-assembly route, and **7,882** proteins absent from the selected occurrence table. No tasks remain pending and no generic request errors remain in that queue. This is not complete nucleotide coverage of all 49,225 inputs.
+The documented example queue finished with **41,316 retrieved proteins and 53,328 full contigs**, **27** cases requiring an unresolved processed-assembly route, and **7,882** proteins absent from the selected occurrence table. No tasks remain pending and no generic request errors remain in that queue. This is not complete nucleotide coverage of all 49,225 inputs.
 
 ## Complete metadata scan and what a miss establishes
 
@@ -476,16 +478,217 @@ The IMG/GOLD search database has 460,567 GOLD analysis records and 637,738 seque
 5. **Other sources:** pursue original AGNOSTOS/Metaclust assemblies and official crosswalks; complete arbitrary TOPAZ and NovelFams mappings. SRC/MERC LOGAN tests remain labelled candidates, not official recovered parent relationships.
 6. Preserve original hit fields, protein sequences, duplicate rows, all official one-to-many links, exact versions and explicit failure reasons. Report proteins, relations, nucleotide records, source files and indexes separately. Do not substitute CDS, backtranslation, homologues or unverified newer assemblies for full original source records.
 
+# Validation, counting and provenance audit
+
+This audit answers the fifteen review questions and separates arithmetic/reporting clarifications from checks actually performed. “Verified” below identifies the particular check, not an assertion that every aspect of a biological mapping is validated. The frozen retrieval union uses already extracted records; current index eligibility is reported separately. No provider download or NR sequence rescan was performed for this audit.
+
+## 1. IPG20 source, release and normalization: unresolved provenance
+
+IPG20 is a local label for an existing 20-alphabet reference lookup index derived from internal task ID-9406. The source was 24 headerless CSV files exported from the internal Cassandra table `ipg_storage.ipg_info`. The saved query selects only `hash`, using token ranges for partitioning; it has no additional biological filter. The upstream database's own eligibility criteria and a dated biological release are not recorded. Conversion ran from 2026-10-30 02:48:53 to 04:43:34 UTC; these are processing times, not a source release date.
+
+The original conversion manifest explicitly states: **“Input digests copied without rehashing; sequence normalization and alphabet unverified.”** The converter removes the 0x prefix, lowercases hexadecimal text, sorts uniquely and compresses it. It does not inspect or normalize amino-acid sequences. Therefore identical uppercase/terminal-stop/internal-symbol semantics have not been established for IPG. An alphabet=20 index label cannot supply that missing evidence. The earlier wording implying known equivalence is corrected in this edition.
+
+The source contained 1,328,153,134 rows: 1,328,153,131 valid unique digests, three malformed rows quarantined with source filename/row/raw bytes, and zero valid duplicates removed. No malformed digest was padded or repaired. Index content hashes and conversion receipts establish byte/procedural provenance, not sequence-normalization compatibility. The binary digest index SHA-256 is `60ac620c971ba86eee216c1f8221220378ec73217b46a48df0f5d1fbcadc1d68`; its prefix index SHA-256 is `0a554cc9409ef639cfab445ee3a69bc9105d8ab2d1c278cec305ef4a9e6d1dcc`. These are historical verified checksums, not newly rehashed index files in this audit.
+
+## 2. DeepClust full-row coverage: verified, zero skipped/rejected rows
+
+All 19,388,011,922 DeepClust rows have completed A20 digest receipts. The audit reconciled 1,816 contiguous chunks covering all 116,210 row groups, with contiguous source-row offsets and exactly 32 digest bytes per row in every chunk receipt. The sorted-output receipt also records that full input count. The native worker aborts a chunk on an invalid/null/empty sequence; it has no skip or quarantine branch. Thus the completed run has zero rejected or skipped rows, rather than an unreported reject set. The three malformed IPG digest rows above are a separate input-validation issue.
+
+Raw digest chunks were deliberately pruned after completion at the user's request; their per-chunk row counts, byte counts and SHA-256 receipts remain. This coverage audit uses those receipts and code, rather than recalculating all proteins or claiming an independent second full Parquet pass.
+
+## 3. Category multiplicity: exact reconciliation from all masks
+
+The saved final mask summary includes all 256 eight-bit mask counts. Grouping each mask by its population count gives:
+
+| Number of categories, including Unclassified | Unique input hashes |
+|:--|--:|
+| 0: absent from computed NR digest set | 73,838,163 |
+| 1 | 713,251,585 |
+| 2 | 96,329 |
+| 3 | 164 |
+| 4–8 | 0 |
+
+Multicategory hashes = 96,329 + 164 = **96,493**. Extra category memberships = 96,329 + 2 x 164 = **96,657**. Total memberships = 713,251,585 + 2 x 96,329 + 3 x 164 = **713,444,735**; distinct matched hashes = 713,251,585 + 96,329 + 164 = **713,348,078**. Thus the two previously reported figures are consistent; the 164 three-category hashes explain the difference. This is a reporting clarification, not a scan-validation failure.
+
+## 4. Purpose of NR_outside_input: implemented set versus broader goal
+
+The implemented export follows the later explicit instruction to report NR hashes not present in the supplied input list, with one accession per hash and category. With D=DeepClust digests, I=imported IPG digests, H=I minus D, it is **N minus H**, equivalently N minus (I minus D). It provides classified NR representatives outside that specific missing-IPG input for downstream inspection. It can contain DeepClust sequences and must not be used as an inventory of sequences absent from DeepClust.
+
+The broader earlier question about NR sequences absent from DeepClust is a different set, **N minus D**, which has not been calculated by this export. Answering it requires a direct membership comparison against D. No alternative set was silently substituted during this audit.
+
+## 5. Unmatched IPG digests: no original-accession investigation yet
+
+The 73,838,163 digests are absent from D and from N calculated with the stated local normalization. The imported CSVs, text list and binary index contain hashes only, without accessions or protein sequences. There is no supplied reverse map from those hashes to original accessions. SHA-256 itself is not reversible. Tracing them requires the upstream IPG/hash-to-member relationship or an original sequence/accession export, followed by same-record hash validation.
+
+No accession-based sample of these unmatched hashes has yet been investigated. Source/release differences, historical removals and incompatible normalization remain possible explanations, not measured contributions or established causes. In particular, the conversion date is insufficient to infer that a sequence was removed between two biological releases. This is a substantive validation/provenance gap.
+
+## 6. Five stop-byte records and five replayed volumes: complete stream coverage
+
+Before the correction, the native parser inspected every character of each normalized sequence and rejected any byte above 127, including 0xFF. A volume completion receipt was published only after both BLAST producers and the native scanner exited successfully and the sequence count equaled the pinned volume metadata. Therefore the 177 successful strict-parser volumes were explicitly byte-checked over their complete sequence streams and could not contain an unhandled 0xFF. They were not merely assumed clean from a sample.
+
+The five failed volumes each stopped at one offending OID. Same-pinned-OID FASTA comparisons proved the decode. Replaying all five from their beginnings with the corrected parser then audited the complete remaining streams, logging every associated accession. The replay found only those same five records and 19 encoded bytes in total. The other 177 volumes did not require a second corrected-parser scan; their old strict-completion evidence is sufficient for this specific byte condition. This establishes the formatter issue's extent in the pinned scan, not a general biological quality assessment of NR.
+
+## 7. Example query, search settings and expansion counting units
+
+The example has one query, **XPO98011.1**, “terminase [Thomasclavelia phage TR-TP1]”, **609 amino acids**. The query FASTA SHA-256 is `4640d731445cf7487e9c345e3d519f414c18ce3394005956ca81be7271a45a39`. DIAMOND 2.2.8 blastp searched all **53 representative BLAST volumes**, comprising 1,697,450,317 representative sequences and 170,880,450,020 residues. This was not a search of the all-member BLAST database; complete members were retrieved afterward from Parquet.
+
+Each shard used eight threads, `--very-sensitive`, `--evalue 0.01`, `--max-target-seqs 0`, `--max-hsps 0`, `--block-size 0.5`, `--index-chunks 4`, and the full database letter count as `--dbsize 170880450020`. No explicit minimum identity or query/subject coverage threshold was supplied. Standard engine behavior beyond these explicit settings is not recast as an extra threshold. Shard commands, return codes, alignment counts and output digests are retained.
+
+The merged output contains **671 alignment rows, 670 unique subjects and 670 cluster keys**. Cluster expansion found 566 keys in the precomputed cluster index and verified 104 additional keys directly against the sequence Parquet; the 104 were not dropped. In total there are **174,305 physical cluster-member rows and 174,305 unique member accessions**, including 62 singleton clusters. The sole repeated subject is **Mgnify_MGYP003380838101**, with two alignments and a 238-member cluster. Preserving the original alignment multiplicity produces 174,305 + 238 = **174,543 output rows**. Those extra rows do not represent 238 new proteins.
+
+## 8. Deduplicated IMG recovery totals for the frozen extracted results
+
+Join by full DeepClust member accession, excluding the 632 labeled IMG/VR legacy candidates from the verified exact-ID union. The shared-cache IMG/M set has 15,107 proteins, exact-ID IMG/VR has 8,564, and their intersection is **1,319**. The five proteins with additional host-scaffold fallback are already in the shared-cache set and add no proteins to its union.
+
+| Frozen IMG-wide protein measure | Deduplicated proteins |
+|:--|--:|
+| Any identifier-resolved, checked nucleotide record | **22,352** |
+| At least one full original scaffold | **22,324** |
+| Viral region only, no full original scaffold recovered | **28** |
+
+Check: 15,107 + 8,564 - 1,319 = 22,352; 22,324 + 28 = 22,352. “Checked” here covers nucleotide extraction/identity/length/integrity and official identifier links, not universal AA equality. These are the already extracted frozen results, not the newer index-eligibility totals in question 12.
+
+## 9. What retrieved protein means, and occurrence limits
+
+A provider summary's retrieved-protein count means **at least one valid nucleotide result for that protein**, unless the summary explicitly states stronger completion. It does not prove all possible official occurrences were recovered.
+
+| Provider / route | Occurrence selection and completeness boundary |
+|:--|:--|
+| NR | Public route uses coded_by first, consulting IPG/ELink only if needed. Internal WP route retrieves every row returned by its version-specific NucWPLinks query and records partial failures, but global all-occurrence coverage was not independently audited. A coded_by success does not imply an exhaustive IPG census. |
+| IMG/M | Returns all complete locally indexed exact gene-to-contig/version relations. Other projects/versions outside the cache are not searched exhaustively. |
+| IMG/VR | Uses all matching entries in the selected release's header index. Legacy/taxon/bin alternatives are labeled; candidate export was explicitly enabled for the recorded batch. |
+| MGnify | Completed-release lookup reads all stored occurrences for each protein. Analysis queries follow links.next; the first successful version-compatible analysis is selected per location. If at least one location succeeds, other location failures do not prevent a downloaded status and are not retained as a complete failure ledger. All-occurrence recovery is therefore not established. |
+| AGNOSTOS / MetaEuk / TOPAZ | Exact original source mapping within the selected source assets; success of the supplied parent relation is not a universal cross-database occurrence census. |
+| Metaclust | Mixed routes: embedded accession, original source crosswalk and UniParc cross-reference recovery. Enumeration/availability is route-specific; no global exhaustive occurrence guarantee. |
+| MGV / GPD | Catalogue protein/genome identifier selects the corresponding complete catalogue record, not every genomic occurrence of an identical protein. |
+| NovelFams | The recovered UHGG case follows its exact original gene and parent; remaining source mappings are unresolved. |
+| SRC / MERC | No official nucleotide-parent recovery. Two authorized alignment trials are candidates and excluded from official successful-protein counts. |
+
+The standard worker's `--limit 0` means all input proteins, not all occurrences in every provider. MGnify's representative-search endpoint is a separate discovery API with a capped single-page result; this workflow's release occurrence lookup does not use it. Counting a completed task or saved FASTA must not substitute for an occurrence-completeness audit.
+
+## 10. Amino-acid validation versus identifier and nucleotide validation
+
+| Evidence route | Supplied-protein / sequence checks established |
+|:--|:--|
+| IMG/M cache | Exact native gene attributes in GFF to scaffold; indexed nucleotide ID/length/alphabet checks. No systematic supplied-AA comparison or CDS translation. The frozen extraction used verify_objects=false; source import checksums and per-extraction contig digests are distinct evidence. |
+| All 8,564 exact-ID IMG/VR matches | Native-ID/header membership, nucleotide-header taxon agreement, no selected cross-taxon or bin/contig ambiguity, extracted record length and SHA-256 checks. **No supplied-AA equality or translated-CDS validation was performed.** |
+| MGnify | Direct protein-API path compares source protein sequence, ignoring terminal asterisks. Bulk occurrence path trusts exact release identifiers and checks nucleotide length/coordinate bounds, without comparing supplied AA. The task records distinguish 1,141 API-evidence links from 55,118 release-occurrence links; these are links, not unique proteins. |
+| NR public mapping and prior protein audit | Compares requested versioned source protein sequence with supplied AA, ignoring terminal asterisks. This establishes source-protein equality, not translation of every retrieved nucleotide occurrence. Internal NucWPLinks itself supplies authoritative relations and full-record accession/version/length checks, not a new AA/translation check. The prior audit covered the 514 unresolved-at-that-time proteins, with no incomplete checks; the earlier 1,103 followed public mapping. |
+| Metaclust UniParc routes | Source UniParc AA comparisons; GenBank protein comparisons where available; 25 BV-BRC cases additionally match AA MD5 and the original CDS nucleotide MD5 within the full scaffold. This is not a claim that every Metaclust route was translated. |
+| TOPAZ | Both recovered original FAA entries matched the supplied proteins under terminal-stop normalization. |
+| NovelFams UHGG | Original GFF CDS was translated with strand/phase and start-codon handling, and matched the supplied AA; full parent contig retained. |
+| Other original-ID routes | Authoritative identifiers and nucleotide extraction checks; no systematic per-protein AA or translation audit established for the full batch. |
+
+The IMG/VR receipt states explicitly that protein-to-nucleotide translation/AA identity was not tested. All selected exact exports had zero taxon-ambiguity flags and zero contig-ambiguity flags; exact-ID is a provenance claim, not a claim of exact AA equality across annotation releases. Full DeepClust IMG/VR membership outside this example does contain ambiguous taxa, which remain separately labeled. Source-protein equality, nucleotide integrity and CDS translation are three different validation levels.
+
+## 11. Sequence context: distinguish record kinds
+
+| Record kind | Recovered evidence and contextual limit |
+|:--|:--|
+| Full original assembly contigs/scaffolds | IMG/M, whole-scaffold IMG/VR, MetaEuk, TOPAZ and verified original-source routes. Entire source records are retained; an assembled contig is not necessarily a complete chromosome or genome. |
+| Full nucleotide records, molecule type not globally audited | NR: 2,556 unique records / 2,921 protein-record links. Accession/version and full length checked. DNA versus RNA/transcript type was not systematically summarized and must not be inferred from the word full. |
+| Full processed assembly contigs, molecule type not globally audited | MGnify: 53,328 unique records / 56,259 links. Full parent assembly contigs, not CDS windows; this report does not establish that every source assembly is genomic DNA rather than transcript-derived. |
+| Complete viral catalogue records | MGV 1,620 and GPD 1,587 unique records. “Complete record” means the whole deposited sequence, not a biologically complete viral genome or full host scaffold. MGV removes host flanks. |
+| Viral regions | Frozen exact IMG union has 28 proteins with only viral-region context. The broader IMG/VR output includes 41 region records and labeled legacy candidates; it must not be summed as if every region were an extra whole scaffold. |
+| Original Sanger reads | AGNOSTOS recovers 133 protein-to-read links. These are full original GOS reads, not assemblies. Its other links are 2,964 source assembly contigs and 134 versioned nucleotide-record links. |
+| Transcript-derived alignment candidate | MERC LOGAN trial yields a 985-nt same-run candidate; it is not an official parent mapping or genomic-flank recovery. SRC's 1,880-nt candidate is likewise not an exact official parent. |
+
+Metaclust's 1,728 successful protein-record links comprise 1,145 full nucleotide-record links and 583 original-source-scaffold links, deduplicated to 1,678 nucleotide records. Mixed/unspecified record types remain explicit until metadata establish molecule/context. There is no validated universal transcript/genomic split for all retrieved providers; forcing one would create another reporting ambiguity.
+
+## 12. Reconciled current IMG cache eligibility and unresolved stages
+
+The read-only current cache audit finds **158 distinct indexed projects and 187 complete index-version rows**, rather than the frozen extraction's 99 projects. All 109,599 requested IMG protein accessions were classified against the current exact gene/contig/file/index relations:
+
+| Current local status | Unique requested proteins |
+|:--|--:|
+| Indexed exact relation available | 15,868 |
+| Project label has no local cached project/alias | 85,567 |
+| Bare/loc identifier requires project/taxon identification | 2,557 |
+| Project exists, no completed compatible index | 236 |
+| Project indexed, requested gene has no retrievable exact contig link | 5,371 |
+| **Total** | **109,599** |
+
+There are **93,731 locally unresolved proteins**, by this relation-based test. The 15,868 eligible proteins include 761 beyond the frozen 15,107 extraction, but this audit did not re-extract or sequence-validate those new eligible relations. The corresponding current eligibility-plus-IMG/VR union is 23,059 proteins, 23,031 full-scaffold-eligible and 28 region-only; these are eligibility counts, not replacements for the frozen verified extraction totals.
+
+A missing local alias does not establish an unknown remote project. To describe the 85,567 uncached proteins more precisely, their 6,305 project labels were joined to the completed file-discovery inventory dated 2026-11-06 22:51 EST:
+
+| Dated discovery evidence for uncached projects | Proteins | Project labels |
+|:--|--:|--:|
+| No exact provider project/file mapping found then | 16,510 | 1,683 |
+| Required files reported on tape then | 37,306 | 2,994 |
+| Restored bundle available then | 20,366 | 1,069 |
+| Required files reported on disk then | 11,124 | 547 |
+| Inventory request error then | 261 | 12 |
+| **Total** | **85,567** | **6,305** |
+
+These are dated discovery subclasses, not fresh file-unavailability or tape counts. The currently enrolled restoration/download queue has **184 files, all cached**, with zero queued tape waits. That queue is only a subset of all hit requirements. The 37,306 proteins in the old tape category cannot honestly be called currently waiting on tape without a new provider readiness check; many unqueued projects remain outside acquired/indexed coverage. The 236 no-index proteins are an indexing gap; the 5,371 absent-gene links are a gene/contig or annotation-version gap, not proof of unavailable nucleotide files.
+
+The old 7,973-gene and approximately 5,962-taxon figures came from earlier mapping/audit stages and different counting units. They are not disjoint additive blockers. The explicit current partition above supersedes them for local coverage. Current remote per-file readiness and a fully reconciled request ledger for every unresolved protein have not been established; an exact present-day biological split into unavailable, tape, unrequested and inaccessible files remains a validation/operations gap.
+
+## 13. Repository and evidence versions corresponding to the reviewed PDF
+
+The reviewed 16-page PDF and its exact supporting evidence were committed together at **5afed98484273803b0601bea9b7fc8e6d8b143d3**. Their SHA-256 values are:
+
+- Reviewed PDF: `b298f9b38175d287dbc7bb2b03d89917757c8d04f9642f79ec3d69deb93f938f`.
+- Reviewed data/project-evidence.json: `b722f2eaa89410737e57eab3848f8e4cd1dd464dc6ff4083d08a1e1241488b7f`.
+
+That is the report-packaging commit, not one source-code commit from which all historical work ran. The project accumulated results from older deployed working trees and successive commits. Full DeepClust hashing code entered the canonical repository at e39b610; reference-only export at febe072; NR classification at 65eafc8; the validated final stop decoder at 8748178; IMG/VR batch retrieval at 22d3039; and MGnify recovery at fe2d75b. Execution source hashes/receipts, where available, are stronger provenance than assigning all stages to the final report commit. A single clean execution commit was not captured for every historical stage; this is a reproducibility limitation, now stated explicitly.
+
+For this revised audit edition, the frozen scientific evidence is [data/project-evidence.json at 35c625e](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/35c625e1ff24f491c6f24cae409d6392b94341de/data/project-evidence.json), SHA-256:
+
+`6e7a5490fa79301041e9efa4709bf0cd1437bdb896d7b750e86dd24c98f2ff07`
+
+This pinned evidence revision contains the audit and manifest used to render the amended report. Later report-validation metadata may change the main-branch JSON checksum; the immutable link above identifies the exact scientific-evidence snapshot without a self-referential PDF/evidence checksum cycle.
+
+## 14. Result manifest and remaining reproducibility gaps
+
+The single consolidated evidence file now embeds `records.validation_provenance_audit.artifact_manifest`, with **378 artifacts across 19 result groups**. It connects the IPG source conversion and index; full-row hashing/set comparison; NR snapshot, input index, taxonomy/scan identities, all 182 volume completion receipts and final TSV; all 53 search shard receipts; cluster expansion; frozen IMG/VR and IMG/M exports; each provider's requested proteins, mappings, FASTA and task summaries; and the current read-only cache audit. Paths, file sizes, mtimes, hashes, validation status and known gaps remain explicit. Saved invocation/configuration records are linked where present; execution_parameters.json also contains reusable invocation examples and is not by itself proof that each historical command was executed. No credentials or large sequence files are committed.
+
+The final compressed NR TSV was newly scanned in full for SHA-256:
+
+`c33f656e1444d876e54cc53a046a8af2df541e945950ed22f14d3b50140bfbca`
+
+Its size is 25,035,163,665 bytes. This file checksum is an added integrity check, separate from the production conversion's 494,636,962-row validation. The manifest includes 348 newly computed full-file checksums of selected receipts, inputs, mappings and result exports. Historical binary-IPG checksums and streamed uncompressed-text hash receipts are labeled as historical rather than falsely described as recomputed. Large original Parquet/BLAST source files remain pinned by metadata/fingerprints where full content digests were not acquired. Every configured artifact existed at audit time.
+
+A checksum proves byte identity, not source biological eligibility, molecule type, all-occurrence recovery, or AA-to-CDS correctness. A missing validation claim is retained as a gap rather than converted into a passed check. Runtime copies of the audit and manifest are under `/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261108/`; the repository keeps the results in its one consolidated evidence file. The reusable audit and manifest scripts take explicit paths/configuration and perform no provider downloads.
+
+## 15. Source literature, release identity and API documentation
+
+The references below include actual source papers and official documentation. A paper supports a source description; the selected file/receipt supports the release actually used. They are not interchangeable.
+
+| Source | Release identity established for this work |
+|:--|:--|
+| DeepClust | Installed full Parquet and representative BLAST assets, file fingerprints and archive verification; original contributing-source collection March–April 2022. Retrieval package pinned to b406fec8460d8044697c057bcb8c34f63549d98e. |
+| IPG20 local index | Internal ID-9406 digest export, converted 2026-10-30; upstream biological release and normalization unknown. |
+| NR classification / taxonomy | NR metadata timestamp 2026-11-04T04:25:00; taxonomy Last-Modified 2026-11-08 16:30:31 UTC. These are separate from the earlier targeted NR nucleotide-retrieval state. |
+| IMG/M | Per-project source file IDs, versions and checksums; no single release covers every retrieved project. Current project catalogue and dated inventories have their own snapshots. |
+| IMG/VR | IMG_VR_2022-12-19_7, selected v4.1 assets, source and derived-index receipts. |
+| MGnify | Protein occurrence release 2026_07; sequence retrieval follows the occurrence-compatible analysis/pipeline version. |
+| AGNOSTOS | agnostosDB_dbf02445-20200519 original-data archive plus exact original-source assembly identities. |
+| Metaclust | Mixed original accession/source routes; OM-RGC v1 crosswalk is pinned separately. A single unified source release was not established for all hits. |
+| MGV | MGV_v1.0_2021_07_08. |
+| GPD | Selected whole GPD_sequences.fa.gz catalogue, retained URL/cache receipts; a numbered release was not independently established. |
+| MetaEuk | Original 2019_11 target contigs, checksum-verified. |
+| TOPAZ | Original OSF/EukHeist MAG assets, exact file IDs and source checksum receipts; no numbered global release asserted. |
+| NovelFams | Versioned Zenodo record 10242439 and its eight-file inventory, with original family/source IDs. |
+| SRC / MERC | Original Plass catalogue identifiers; separate LOGAN run-specific test inputs. No exact original nucleotide-parent release recovered. |
+
 # References and durable records
 
-- [DeepClust paper and source list](https://www.nature.com/articles/s41592-026-03030-z); [retrieval software](https://github.com/drostlab/deepclust_dataretrieval).
-- [Plass SRC/MERC catalogue documentation](https://github.com/soedinglab/plass); [protein-level assembly paper](https://www.nature.com/articles/s41592-019-0437-4).
-- [NCBI IPG relationships](https://www.ncbi.nlm.nih.gov/ipg/docs/about/).
-- [JGI file search, restoration and download API tutorial](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial); [Data Portal FAQ](https://sites.google.com/lbl.gov/data-portal-help/home/faq).
-- [IMG metadata API scope](https://sites.google.com/lbl.gov/imghelp/api); [Workspace guide](https://img.jgi.doe.gov/docs/IMGWorkspaceUserGuide.pdf); [download guidance](https://sites.google.com/lbl.gov/imghelp/home/download).
-- [MGnify full-contig retrieval](https://docs.mgnify.org/src/docs/mgnify-proteins-contig-sequences.html); [Proteins API scope](https://docs.mgnify.org/src/docs/mgnify-proteins-api.html); [bulk Parquet documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-parquet-queries.html).
-- [MetaEuk original resources](https://wwwuser.gwdguser.de/~compbiol/metaeuk/); [MGV pinned release](https://portal.nersc.gov/MGV/MGV_v1.0_2021_07_08/).
-- [NovelFams study](https://doi.org/10.1038/s41586-023-06955-z); [versioned metadata archive](https://zenodo.org/records/10242439).
+- [Clustering the protein universe of life using DIAMOND DeepClust (Nature Methods, 2026)](https://doi.org/10.1038/s41592-026-03030-z).
+- [Protein-level assembly increases protein sequence recovery from metagenomic samples manyfold (Steinegger, Mirdita and Söding, 2019)](https://doi.org/10.1038/s41592-019-0437-4): Plass/SRC/MERC; [author catalogue documentation](https://github.com/soedinglab/plass).
+- [Clustering huge protein sequence sets in linear time (Steinegger and Söding, 2018)](https://doi.org/10.1038/s41467-018-04964-5): Metaclust; [author data site](https://metaclust.mmseqs.com/).
+- [Unifying the known and unknown microbial coding sequence space (Vanni et al., 2022)](https://doi.org/10.7554/eLife.67667): AGNOSTOS.
+- [IMG/VR v4: an expanded database of uncultivated virus genomes within a framework of extensive functional, taxonomic, and ecological metadata (2023)](https://doi.org/10.1093/nar/gkac1037); [official release description](https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html).
+- [The IMG/M data management and analysis system v.6.0: new tools and advanced capabilities (2021)](https://academic.oup.com/nar/article/49/D1/D751/5943189); [official download guidance](https://sites.google.com/lbl.gov/imghelp/home/download).
+- [MGnify: the microbiome sequence data analysis resource in 2023](https://doi.org/10.1093/nar/gkac1080). The [official Proteins API documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-api.html) documents representative-only details, redirects, 404 meaning and the capped search endpoint. [Bulk Parquet documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-parquet-queries.html) and [contig retrieval documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-contig-sequences.html) support distinct bulk mapping and record retrieval paths; observed pipeline-specific behavior is additionally documented in local receipts/code.
+- [Metagenomic compendium of 189,680 DNA viruses from the human gut microbiome (Nayfach et al., 2021)](https://doi.org/10.1038/s41564-021-00928-6): MGV and removal of host flanks; [selected release](https://portal.nersc.gov/MGV/MGV_v1.0_2021_07_08/).
+- [Massive expansion of human gut bacteriophage diversity (Camarillo-Guerrero et al., 2021)](https://doi.org/10.1016/j.cell.2021.01.029): GPD.
+- [MetaEuk—sensitive, high-throughput gene discovery, and annotation for large-scale eukaryotic metagenomics (2020)](https://doi.org/10.1186/s40168-020-00808-x); [selected 2019_11 assets](https://wwwuser.gwdguser.de/~compbiol/metaeuk/2019_11/).
+- [Eukaryotic genomes from a global metagenomic data set illuminate trophic modes and biogeography of ocean plankton (2023)](https://doi.org/10.1128/mbio.01676-23): TOPAZ; [author EukHeist resource](https://github.com/AlexanderLabWHOI/EukHeist); [original OSF parent](https://osf.io/gm564/).
+- [Functional and evolutionary significance of unknown genes from uncultivated taxa (Rodríguez del Río et al., 2024)](https://doi.org/10.1038/s41586-023-06955-z): NovelFams; [selected archive](https://zenodo.org/records/10242439).
+- [Official NCBI IPG description](https://www.ncbi.nlm.nih.gov/ipg/docs/about/) and [taxonomy dump](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). Public IPG documentation does not establish the eligibility or normalization of this internal hash-only export.
+- [JGI Data Portal API tutorial](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial) supports file discovery, restoration and downloads. Observed cart limits and server BioPerl failures are dated local tests, not universal API guarantees.
 
 The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, completed A20/IPG20 comparison and NR classification results, stop-symbol validation, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
 
