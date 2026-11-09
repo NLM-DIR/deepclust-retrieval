@@ -7377,6 +7377,74 @@
       "inventory_scope": "Deduplicated file IDs returned by nine stored source-project inventories, including other outputs/releases. Not distinct nucleotide assembly bases; only the selected bundles are acquisition targets.",
       "local_expansion_estimate": "Not established from archive inventory; extracted FNA/GFF and indexes need extra space. All source/cache objects retained.",
       "failure_scope": "Small restored and archived controls also failed in JGI staging. Large bundle size is not established as the cause; no staging request was confirmed."
+    },
+    "jgi_NIH_identity_refresh_20261109": {
+      "checked": "2026-11-09T11:47:33.641978-05:00",
+      "selected_identity": "tolstoy@nih.gov",
+      "profile": {
+        "email_address": "tolstoy@nih.gov",
+        "available_disk_space": 0,
+        "daily_disk_remaining": 10995116277760
+      },
+      "globus_retry": {
+        "http_status": 500,
+        "content_type": "text/html; charset=UTF-8",
+        "trace_id": "2cecc62c-6c40-4b36-980a-f92590c0c391",
+        "elapsed_seconds": 11.514,
+        "body_bytes": 145,
+        "state": "submission_unconfirmed"
+      },
+      "new_request_ids": [],
+      "interpretation": "Updated token identifies the intended NIH account; generic staging HTTP500 and no new request persist. The historical account mismatch is not a sufficient explanation. Archive warnings are not acceptance.",
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/profile.json",
+          "bytes": 111,
+          "sha256": "76c9bc8795fc61311f8f8f15cb931847288bb4f4581edca067e32c1894dc9963"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/request.receipt.json",
+          "bytes": 211,
+          "sha256": "7c2dfa1fbea32408900e1d4696c8c66ce873713469926cacaddf42ca11a26410"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/history.after.json",
+          "bytes": 3918,
+          "sha256": "d4ac6da95e1d569a18852943d833e830ff96c754a04f300ab6f8051d79979784"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/support_mail/send_receipt.json",
+          "bytes": 338,
+          "sha256": "44575cc51b32c841ee4db41010e9267e44f66934e36ddd4adca0c1a9bcc103b1"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/support_mail/copy_receipt.json",
+          "bytes": 313,
+          "sha256": "d5695b429c75b4ed78172edb16084a65622cfb65b7a6be55d571ab348fa10514"
+        }
+      ],
+      "support_email": {
+        "original": {
+          "state": "accepted_by_local_relay",
+          "started": "2026-11-09T11:41:54.309370-05:00",
+          "message_id": "<179424251430.3369659.2342365991984905885@nih.gov>",
+          "from": "tolstoy@nih.gov",
+          "to": "jdp@lbl.gov",
+          "smtp_status": 250,
+          "smtp_response": "2.0.0 Ok: queued as 7CD6D2064385",
+          "finished": "2026-11-09T11:41:54.520172-05:00"
+        },
+        "user_copy": {
+          "state": "accepted_by_local_relay",
+          "to": "tolstoy@nih.gov",
+          "message_id": "<179424278047.3372949.4315319803969631747@nih.gov>",
+          "started": "2026-11-09T11:46:20.486594-05:00",
+          "smtp_status": 250,
+          "smtp_response": "2.0.0 Ok: queued as 95DA02064385",
+          "finished": "2026-11-09T11:46:20.622306-05:00"
+        },
+        "delivery_limit": "Local relay acceptance only; delivery logs inaccessible. Original absent from local queue on check; no recipient delivery or reply verified."
+      }
     }
   },
   "report_validation": {

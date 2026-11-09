@@ -73,3 +73,47 @@ using the documented /download_files/ endpoint. Record traces and provider histo
 never accept an HTML HTTP500 as a registered request. Ordinary HTTP200/ZIP paired
 with Globus HTTP500 isolates the staging branch, not its precise internal error.
 The 2026-11-09 controlled retry reproduced that distinction.
+
+## Account identity and activating a replacement response
+
+The user's current instruction is to use tolstoy@nih.gov for JGI, Globus,
+notifications and replies. Do not choose an alternate account from historical
+ORCID/contact metadata. Check authenticated whoami/email_address after activating
+new credentials and compare with the intended identity. Use
+/globus/user_id/?username=tolstoy%40nih.gov to validate the Globus username.
+
+A replacement credentials/jgi_login_response.json is an upload, not automatically
+the live jgi.token or OAuth state. Compare file modification times without
+printing secrets. Validate that the replacement response is usable before
+changing a running renewal process. The current refresh watcher holds its OAuth
+state lock for its lifetime, so a second importer cannot run alongside it:
+
+1. Read the renewal launch receipt and verify the exact live PID/command line.
+2. Stop only that matching renewal watcher; leave download/index workers intact.
+3. Run jgi_token_refresh.py with explicit --state-file, --token-file and
+   --import-response paths to atomically activate the uploaded response.
+4. Restart --watch detached with explicit timing settings and record its launch.
+   Preserve a working renewal watcher even if import fails; do not silently lose
+   automatic renewal. Never re-import an older response after token rotation.
+5. Verify authenticated profile and request history. Reconcile uncertain prior
+   submissions before an authorized small retry; save response and trace ID.
+
+The replacement activated on 2026-11-09 identified the intended NIH account.
+Globus staging still returned generic HTTP500, staging capacity remained zero,
+personal quota remained unused, and history showed no new request. This rules out
+the previously observed account mismatch as a sufficient explanation of that
+retry. It does not identify the provider's precise server exception. Current
+receipts and numerical results are in the consolidated evidence file.
+
+The web warning about archived files and delivery taking up to a day appears
+before acceptance. It does not establish a registered restoration request.
+Require an accepted request ID/status URL and confirm it in My Requests.
+
+## Support correspondence
+
+The user explicitly authorized an email to JGI. It was submitted as Igor Tolstoy
+<tolstoy@nih.gov> to jdp@lbl.gov with Reply-To tolstoy@nih.gov through the local
+NIH relay. The send receipt and complete message are private runtime artifacts
+under the batch's globus/support_mail directory. Relay acceptance and absence
+from the local queue do not prove delivery to JGI or a support reply. Do not send
+duplicate messages or assume authorization for future correspondence.

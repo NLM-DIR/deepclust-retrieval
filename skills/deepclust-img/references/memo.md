@@ -956,3 +956,25 @@ recoveries were retained. This remains identifier/sequence-integrity validation,
 not supplied-AA equality or translated-CDS validation. The selected acquisition
 is limited to the original parent-project batch; it does not acquire all source
 projects in the complete viral catalogue.
+
+
+## NIH identity, activated credentials and support correspondence (2026-11-09)
+
+The user's current identity instruction is tolstoy@nih.gov for JGI, Globus,
+notifications and replies. Historical alternate contact metadata is not a reason
+to select another account. A newly uploaded login response was validated and
+activated after verifying/stopping only the recorded renewal watcher; detached
+renewal was restarted and download/index workers were preserved. Authenticated
+whoami now identifies the intended NIH account. The small authorized Globus
+retry still failed and no provider request was registered, so the earlier account
+mismatch does not explain that retry. See the shared restoration-diagnostics
+reference for activation, history reconciliation and archive-banner semantics.
+
+The user authorized a support email to JGI and then requested a copy at the NIH
+address. Both submissions were accepted by the local NIH relay. This is not proof
+of recipient delivery or a reply; the mail log is not readable by this account.
+Server SMTP does not automatically populate the user's mailbox Sent folder.
+Private messages/receipts remain under the batch's globus/support_mail directory.
+No credentials were included. Record future correspondence without duplicate
+sends; do not infer authorization for additional support messages. Numerical
+results, trace IDs and receipt fingerprints are consolidated in project-evidence.json.

@@ -27,6 +27,12 @@ failed approaches in this source's memo and synchronize the installed and reposi
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
 
+For this user's JGI/Globus work, use **tolstoy@nih.gov** for the account,
+Globus username, notifications and replies. Verify the active JGI profile after
+importing a replacement login response; a newly saved response is not necessarily
+the token used by workers. See the identity and token-activation procedure in
+[restoration diagnostics](references/restoration-diagnostics.md).
+
 Current user policy (2026-11-06): return to
 full project bundles/complete annotation-and-assembly pairs, re-download previously
 available deleted project data, and retain full data plus protein-to-contig and FASTA

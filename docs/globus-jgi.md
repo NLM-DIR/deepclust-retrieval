@@ -265,7 +265,10 @@ For escalation to JGI, provide the ordinary-download success trace and the paire
 Globus-failure trace from the evidence record, exact file and organism IDs, minimal
 payload with no credentials, and the successful tutorial transfer task ID. Ask JGI
 to inspect its Globus staging handler and capacity reporting. Contact is
-[jdp@lbl.gov](mailto:jdp@lbl.gov). No support message has been sent. Preserve the
+[jdp@lbl.gov](mailto:jdp@lbl.gov). An explicitly authorized support message was submitted from tolstoy@nih.gov
+and accepted by the NIH mail relay. A copy was subsequently submitted to
+tolstoy@nih.gov. Relay acceptance does not establish delivery or a JGI reply.
+Preserve the
 runtime request journal and reconcile provider history before any further POST.
 Existing source files and project indexing remain independent of failed staging.
 
@@ -280,3 +283,24 @@ selected transfer totals, inventory comparison and small-file failure controls
 are documented in the main project PDF and records.imgvr_source_project_volume_20261109
 in the one evidence file. Retain room for extracted FNA/GFF and derived indexes;
 compressed source bytes alone do not establish peak local space requirements.
+
+
+## Current account and replacement-token activation
+
+Use **tolstoy@nih.gov** for this user's JGI account, Globus username, notifications
+and replies. A newly uploaded OAuth response must be activated before workers
+use it; saving credentials/jgi_login_response.json alone does not replace
+jgi.token or the OAuth state. The replacement activated on November 9 identified
+the intended NIH address in authenticated whoami. Its authorized one-file Globus
+retry still returned HTTP 500 and created no request in history. The earlier
+account mismatch is therefore not a sufficient explanation for that failure.
+
+The renewal watcher holds the OAuth-state lock. Verify its recorded PID/command,
+stop only that watcher, import the fresh response with the existing helper, and
+restart detached renewal. Keep download/index workers and cached objects intact.
+Full procedure: [JGI restoration diagnostics](../skills/deepclust-img/references/restoration-diagnostics.md).
+
+The archive/delivery-delay banner precedes submission and is not acceptance.
+Require a request ID/status URL and confirm it in My Requests. Neither a valid
+token nor a successful Globus tutorial transfer proves that JGI has registered
+its tape request.

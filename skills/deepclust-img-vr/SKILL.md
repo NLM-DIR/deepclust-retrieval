@@ -29,6 +29,12 @@ failed approaches in this source's memo and synchronize the installed and reposi
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
 
+For this user, JGI account identity, Globus username, notifications and replies
+must use **tolstoy@nih.gov**. Keep the complete IMG/VR viral release distinct from
+the selected IMG parent-project acquisition. Refresh full-host retrieval from
+completed indexes before requesting more files. Token activation and identity
+checks are covered in the linked JGI restoration diagnostics.
+
 For failed tape-restoration submissions or missing web requests, read the
 [JGI restoration diagnostics](../deepclust-img/references/restoration-diagnostics.md). Distinguish
 provider staging capacity from personal quota and local storage. Never describe a
