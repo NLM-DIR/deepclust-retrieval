@@ -456,7 +456,7 @@ class MgnifyResults(list):
         self.unresolved_occurrences=unresolved_occurrences
 
 
-def mgnify_ena_contig(client,location):
+def mgnify_ena_contig(client,location,cached_only=False):
     """Only an explicit versioned INSDC accession; never a similarity match."""
     match=re.match(r'^ENA-(?:([A-Z]{4,6}\d+)-)?([A-Z]{4,6}\d+\.\d+)-',location['contig_name'])
     if not match:raise Unresolved('no_MGnify_explicit_ENA_contig_accession',location['contig_name'])
@@ -464,6 +464,8 @@ def mgnify_ena_contig(client,location):
     if match[1] and match[1]!=accession.split('.')[0]:
         raise ValueError('Conflicting ENA accession components in MGnify contig identifier')
     url=source_setting(__file__,'ENA_FASTA').format(accession=accession)
+    if cached_only and not (client.cache/hashlib.sha256(url.encode()).hexdigest()).is_file():
+        raise Unresolved('no_cached_exact_ENA_contig',accession)
     downloaded=client.download(url,max_bytes=default_value(__file__,'mgnify_ena_max_download_bytes'))
     with downloaded.open('rb') as inp:compressed=inp.read(2)==b'\x1f\x8b'
     found=[]
@@ -509,6 +511,12 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
                                  requests.exceptions.ContentDecodingError)) or status in default_value(__file__,'http_transient_statuses')
     for location in locations:
         before=len(results);attempt_errors=[];matching_analyses=0
+        if bulk:
+            fallback=Client(cache_root)
+            try:results.append(mgnify_ena_contig(fallback,location,cached_only=True))
+            except (ValueError,Unresolved):pass
+            finally:fallback.session.close()
+            if len(results)>before:continue
         assembly = location['assembly_accession']
         analyses_url = 'https://www.ebi.ac.uk/metagenomics/api/v1/assemblies/' + assembly + '/analyses?format=json'
         try:

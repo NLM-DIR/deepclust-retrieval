@@ -163,7 +163,7 @@ class ErrorRecoveryTests(unittest.TestCase):
                 db.execute('INSERT INTO tasks VALUES (?,?,?)',('Mgnify_MGYP000000000001','downloaded','[]'))
             with sqlite3.connect(occ) as db:
                 db.executescript('CREATE TABLE occurrences(protein_id,payload);CREATE TABLE searched(protein_id,occurrences);')
-                payload=dict(assembly_accession='ERZ1',contig_name='c',start_position=1,end_position=3,strand=-1,pipeline_version=5.0)
+                payload=dict(assembly_accession='ERZ1',contig_name='c',start_position=1,end_position=3,strand=-1,pipeline_version=5.0,contig_length=4)
                 db.execute('INSERT INTO searched VALUES (1,1)');db.execute('INSERT INTO occurrences VALUES (1,?)',(json.dumps(payload),))
             result=audit(state,occ)
             self.assertEqual(result['missing_occurrences'],1)
@@ -175,10 +175,30 @@ class ErrorRecoveryTests(unittest.TestCase):
             client=common.Client(tmp)
             loc=dict(assembly_accession='ERZ1',pipeline_version=5.0,contig_name='ENA-UAFU01000450-UAFU01000450.1-original',contig_length=4,start=1,end=3)
             record=dict(nucleotide_id=loc['contig_name'],sequence='ACGT',location=loc)
-            with patch('nucleotide_common.mgnify_bulk_locations',return_value=[loc]),patch.object(client,'json',return_value={'data':[{'id':'MGYA1','attributes':{'pipeline-version':'5.0'}}]}),patch.object(client.session,'get',side_effect=[response(503) for _ in range(3)]),patch('nucleotide_common.time.sleep'),patch('nucleotide_common.mgnify_ena_contig',return_value=record) as fallback:
+            with patch('nucleotide_common.mgnify_bulk_locations',return_value=[loc]),patch.object(client,'json',return_value={'data':[{'id':'MGYA1','attributes':{'pipeline-version':'5.0'}}]}),patch.object(client.session,'get',side_effect=[response(503) for _ in range(3)]),patch('nucleotide_common.time.sleep'),patch('nucleotide_common.mgnify_ena_contig',side_effect=[common.Unresolved('no_cached_exact_ENA_contig'),record]) as fallback:
                 records=common.resolve_mgnify(client,'Mgnify_MGYP000000000001','A',Path(tmp))
             self.assertEqual(records[0]['sequence'],'ACGT');self.assertFalse(records.unresolved_occurrences)
-            fallback.assert_called_once();client.session.close()
+            self.assertEqual(fallback.call_count,2);client.session.close()
+
+    def test_file_audit_releases_read_cursor_before_slow_file_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state=Path(tmp)/'state.sqlite';occ=Path(tmp)/'occ.sqlite';fasta=Path(tmp)/'contig.fna';fasta.write_text('>c\nACGT\n')
+            loc=dict(assembly_accession='ERZ1',contig_name='c',start=1,end=3,strand=-1,pipeline_version=5.0)
+            record=dict(nucleotide_id='c',header='c',location=loc,path=str(fasta),length=4,sha256=hashlib.sha256(b'ACGT').hexdigest())
+            with sqlite3.connect(state) as db:
+                db.execute('CREATE TABLE tasks(protein,status,records)')
+                db.executemany('INSERT INTO tasks VALUES (?,?,?)',[('Mgnify_MGYP000000000001','downloaded',json.dumps([record])),('Mgnify_MGYP000000000002','absent','[]')])
+            with sqlite3.connect(occ) as db:
+                db.executescript('CREATE TABLE occurrences(protein_id,payload);CREATE TABLE searched(protein_id,occurrences);')
+                payload=dict(loc,start_position=1,end_position=3,contig_length=4)
+                db.executemany('INSERT INTO searched VALUES (?,?)',[(1,1),(2,0)]);db.execute('INSERT INTO occurrences VALUES (1,?)',(json.dumps(payload),))
+            def reading(handle):
+                with sqlite3.connect(state,timeout=0.1) as writer:writer.execute("UPDATE tasks SET status='updated' WHERE protein='Mgnify_MGYP000000000002'")
+                return common.fasta_records(handle)
+            with patch('audit_mgnify_occurrences.fasta_records',side_effect=reading):result=audit(state,occ,verify_files=True,aggregate_fasta=fasta)
+            self.assertEqual(result['verified_contig_files'],1);self.assertEqual(result['verified_aggregate_contigs'],1);self.assertEqual(result['missing_occurrences'],0)
+            fasta.write_text('>c\nAAAA\n')
+            with self.assertRaisesRegex(ValueError,'Aggregate FASTA record differs'):audit(state,occ,aggregate_fasta=fasta)
 
 
 if __name__=='__main__':unittest.main()

@@ -108,11 +108,12 @@ Audit the saved state against the pinned occurrence cache:
 python scripts/deepclust/audit_mgnify_occurrences.py \
   --state /data/run/nucleotide_by_db/mgnify/state.sqlite \
   --occurrences /cache/MGnify_cache/occurrences.2026_07.sqlite \
-  --output /data/recovery/coverage.json --verify-files
+  --output /data/recovery/coverage.json \
+  --aggregate-fasta /data/run/nucleotide_by_db/mgnify/full_contigs.fna
 ```
 
-This checks all requested mappings, pipeline versions and optional cached FASTA
-length/SHA256 values, and reports missing/extra occurrence keys and incorrectly
+This checks all requested mappings, saved pipeline versions and optional exported
+FASTA length/SHA256 values; missing historical version fields are counted explicitly, and reports missing/extra occurrence keys and incorrectly
 completed tasks. Run against a quiescent writer for final reproducible counts.
 Refresh aggregate mapping/FASTA/status exports after a standalone recovery; a
 finished main worker will not refresh them automatically. Do not use a broad
@@ -125,3 +126,8 @@ reporting `partially_downloaded`; no failed retry may erase recovered occurrence
 After exhausting the MGnify transfer route, the same exact-version ENA fallback
 may be tried even when the original failure was transport-related. If both fail,
 the transport diagnostic remains available rather than becoming source absence.
+
+Reuse an already cached exact-version ENA source before attempting another remote
+MGnify transfer. The audit loads the requested official relations in bulk and
+releases the state database read cursor before file verification. A regression
+fixture checks that another SQLite writer can commit during the slow file check.

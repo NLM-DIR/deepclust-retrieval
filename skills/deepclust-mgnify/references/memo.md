@@ -246,3 +246,16 @@ historical task subsets, merge by official occurrence keys, and support exact
 versioned ENA fallback. Regression fixtures cover these cases. All job-specific
 paths and recovery receipts remain in the live search directory; consolidated
 verified results belong in `data/project-evidence.json` and the canonical PDF.
+
+
+### 2026-11-09: verified recovery outcome
+
+All 27 previously unresolved proteins and 20 additional occurrences on 18
+previously completed proteins recovered. Current totals: 41,343 proteins,
+53,374 full contigs, 56,306 official occurrence keys; zero missing or extra keys
+against the pinned subset. The 7,882 release-metadata misses remain separate.
+Two full original contigs were obtained through exact versioned ENA accessions
+(UAFU01000450.1 and ORVT01005226.1), never by similarity substitution. The audit
+also exposes 1,141 historical links without a saved pipeline-version field;
+do not claim that provenance was captured for them. See consolidated evidence
+and canonical report for validation scope and input/output fingerprints.
