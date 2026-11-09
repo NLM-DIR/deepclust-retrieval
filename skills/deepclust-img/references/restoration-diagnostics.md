@@ -61,3 +61,15 @@ be ruled out, so describe the boundary as "no documented cleanup control found."
 References: [JGI FAQ](https://sites.google.com/lbl.gov/data-portal-help/home/faq),
 [My Data Portal help](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/my-data-portal),
 [API tutorial](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial).
+
+
+## Controlled Globus probe
+
+See repository docs/globus-jgi.md and records.jgi_globus_diagnostics in the one
+evidence file. A successful real tutorial transfer into VAST verifies receiver
+connectivity. JGI's /globus/user_id/ lookup verifies username resolution. Compare
+the same restored file's grouped ZIP request with and without globus_user_name
+using the documented /download_files/ endpoint. Record traces and provider history;
+never accept an HTML HTTP500 as a registered request. Ordinary HTTP200/ZIP paired
+with Globus HTTP500 isolates the staging branch, not its precise internal error.
+The 2026-11-09 controlled retry reproduced that distinction.

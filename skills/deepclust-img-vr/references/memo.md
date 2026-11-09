@@ -400,3 +400,27 @@ limits, trace-ID handling and the absence of a documented user-side cleanup
 control are in the linked restoration-diagnostics reference. No local cache
 cleanup was performed or authorized as a solution to this provider-side problem.
 Numeric results and diagnostic receipts are consolidated in project-evidence.json.
+
+
+## Globus staging isolated from receiver failure (2026-11-09)
+
+Only the existing IMG/VR parent-project batch is authorized; catalogue-wide source
+acquisition was cancelled before launch. The complete pinned IMG/VR release is
+already cached. A real browser-submitted tutorial transfer into the private VAST
+receiver succeeded, confirming external receiving access.
+
+The correct JGI username validation route is /globus/user_id/?username=..., which
+resolved tolstoy@nih.gov to the expected identity. Both the browser's /filedownload/
+route and the documented /download_files/ route failed for Globus staging. A fresh
+controlled retry against /download_files/ succeeded as an ordinary grouped ZIP
+request but returned generic HTML HTTP500 when only globus_user_name was added.
+The same restored GFF and exact inventory context were used. This isolates JGI's
+Globus staging branch; it does not reveal the backend exception. JGI reported zero
+staging capacity and unused personal quota. No new staging request was confirmed.
+
+Receipts, paired trace IDs, complete task receipt and fingerprints are referenced
+in data/project-evidence.json records.jgi_globus_diagnostics; operational guide is
+docs/globus-jgi.md. Do not blindly retry POSTs, ask for another token without an
+authentication failure, or remove local cache data. Web and CLI collection consent
+are separate; a CLI ConsentRequired error is not JGI's staging HTTP500. The public
+tutorial path is /home/share/godata/, not /share/godata/.

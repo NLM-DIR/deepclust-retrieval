@@ -81,8 +81,9 @@ describes a combined restoration/staging request containing `ids`,
 `globus_user_name` and `api_version: "2"`. Organism context includes `file_ids`
 and `top_hit`; obtain these from inventory, never derive them from a taxon number.
 The download host is `https://files-download.jgi.doe.gov`. The current public
-browser client uses `/filedownload/`; recheck the live specification/browser
-request before automation. Save the returned request ID and status URL. Poll that
+browser client uses `/filedownload/`; the live public API specification documents
+`POST /download_files/` with `globus_user_name`. Both routes were tested below.
+Recheck the live specification/browser request before automation. Save the returned request ID and status URL. Poll that
 URL until ready; `globus_download_url` can appear before staging finishes. JGI
 states include NEW, STAGING, PENDING, READY and EXPIRED. The tutorial inconsistently
 mentions `send_email` in prose and `send_mail` in its payload; verify accepted
@@ -217,7 +218,53 @@ restart before submitting transfers. This configuration is for this user's
 account and does not establish a general institutional Globus service.
 See [official Linux setup and path permissions](https://docs.globus.org/globus-connect-personal/install/linux/).
 
-The next operational checks are: confirm a JGI Globus staging request for one
-already-authorized JGI file through the Globus route, preserve its accepted request
-receipt, and verify staging plus transfer before scaling to the selected batch.
-No JGI restoration or file-transfer task was submitted during receiver setup.
+## Confirmed JGI Globus failure and controlled retry
+
+The acquisition scope is **only the source IMG projects for the example proviral
+parent-scaffold gap**. The full selected IMG/VR viral catalogue remains cached;
+its referenced source taxon IDs are a different dataset. The proposed acquisition
+of every source taxon in the entire catalogue was cancelled before launch.
+
+A browser-submitted transfer from Globus Tutorial Collection 1 to our receiver
+completed successfully, and its output was verified on VAST. This verifies the
+external receiving data path. The correct public tutorial directory is
+`/home/share/godata/`, not `/share/godata/`. Tutorial storage warnings describe
+the demonstration source, not our cache.
+
+Web-app consent and CLI consent are client-specific. A browser approval does not
+necessarily grant the CLI a collection's `data_access` scope. A local-copy trial
+within the unsubscribed Connect Personal collection was rejected with
+`NotLicensedException`; this did not prevent the successful external tutorial
+transfer and does not establish a need to purchase a subscription for JGI transfer.
+
+JGI's identity check is `GET /globus/user_id/?username=...`, not the default
+`/globus/username/` route with an added username parameter. It successfully resolved
+the NIH username to the same Globus identity used by our CLI. The earlier 404
+lookup therefore did not establish a missing account.
+
+Fresh JGI inventory confirmed the exact archived bundle and restored GFF used in
+the tests. Ordinary direct and grouped downloads of the restored GFF returned
+success. An isolated comparison then used identical JSON against the documented
+`POST https://files-download.jgi.doe.gov/download_files/` endpoint: ordinary
+request succeeded, while adding only `globus_user_name` produced generic HTML
+HTTP 500. The archived-file Globus request and browser-route request also failed.
+No new JGI request was confirmed in history. Numerical results, task ID, request
+trace IDs, exact runtime receipts and their fingerprints are consolidated in
+[project-evidence.json](../data/project-evidence.json), record
+`jgi_globus_diagnostics`.
+
+This localizes the observed failure to JGI's Globus staging path. It rules out a
+broken receiving directory and an unrecognized Globus username in these tests.
+JGI also reports no staging capacity while personal daily quota remains unused.
+The generic errors do not reveal whether that capacity state or another backend
+fault causes the exception. Additional log access from JGI is required to establish
+the exact exception. Replacing tokens or reinstalling the receiver is not supported
+by the successful identity and ordinary-download controls.
+
+For escalation to JGI, provide the ordinary-download success trace and the paired
+Globus-failure trace from the evidence record, exact file and organism IDs, minimal
+payload with no credentials, and the successful tutorial transfer task ID. Ask JGI
+to inspect its Globus staging handler and capacity reporting. Contact is
+[jdp@lbl.gov](mailto:jdp@lbl.gov). No support message has been sent. Preserve the
+runtime request journal and reconcile provider history before any further POST.
+Existing source files and project indexing remain independent of failed staging.
