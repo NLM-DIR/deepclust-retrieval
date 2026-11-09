@@ -4,7 +4,6 @@ import fcntl
 import fnmatch
 import gzip
 import hashlib
-import codecs
 import json
 from pathlib import Path, PurePosixPath
 import shutil
@@ -84,10 +83,10 @@ def inspect(download, policy, output, release_root):
             temporary = destination.with_name('.retaining.'+destination.name)
             raw = gzip.GzipFile(fileobj=stream) if name.endswith('.gz') else stream
             records = 0
-            with codecs.getreader('utf-8')(raw) as inp, gzip.open(temporary, 'wt', compresslevel=policy['header_compression_level']) as out:
+            with raw as inp, gzip.open(temporary, 'wb', compresslevel=policy['header_compression_level']) as out:
                 for line in inp:
-                    if line.startswith('>'):
-                        out.write(line.rstrip('\r\n')+'\n'); records += 1
+                    if line.startswith(b'>'):
+                        out.write(line.rstrip(b'\r\n')+b'\n'); records += 1
             if not records:
                 raise ValueError('Documented protein FASTA contains no headers')
             temporary.replace(destination)
