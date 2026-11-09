@@ -28,3 +28,8 @@ contigs with CDS or sequence-remapped newer assemblies. Record new verified step
 failed approaches in this source's memo and synchronize the installed and repository copies.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+
+For failed tape-restoration submissions or missing web requests, read the
+[JGI restoration diagnostics](../deepclust-img/references/restoration-diagnostics.md). Distinguish
+provider staging capacity from personal quota and local storage. Never describe a
+local queue as accepted by JGI without a provider request ID.

@@ -181,5 +181,8 @@
       "IMGVR_all_proteins.faa.gz": "protein_gzip",
       "IMGVR_all_nucleotides.fna.gz": "nucleotide_gzip"
     }
+  },
+  "manage_img_restoration.py": {
+    "capacity_url": "https://files.jgi.doe.gov/whoami/"
   }
 }

@@ -55,15 +55,42 @@ def json_request(session,method,url,**kwargs):
     return response.json()
 
 
+
+class RestorationCapacityUnavailable(RuntimeError):
+    pass
+
+
+def check_restoration_capacity(session, required_bytes):
+    """Use the same live capacity gate as JGI's browser; unknown is not zero."""
+    result=json_request(session,'GET',source_setting(__file__,'capacity_url'))
+    values={}
+    for name in ['available_disk_space','daily_disk_remaining']:
+        value=result.get(name)
+        if isinstance(value,bool) or not isinstance(value,(int,float)) or value<0:
+            raise ValueError('JGI capacity response lacks a valid '+name)
+        values[name]=value
+    if values['available_disk_space']<required_bytes:
+        raise RestorationCapacityUnavailable('JGI staging capacity insufficient: available_disk_space='+str(values['available_disk_space'])+', requested_bytes='+str(required_bytes)+', daily_disk_remaining='+str(values['daily_disk_remaining']))
+    if values['daily_disk_remaining']<required_bytes:
+        raise RestorationCapacityUnavailable('JGI daily restoration quota insufficient: remaining='+str(values['daily_disk_remaining'])+', requested_bytes='+str(required_bytes))
+    return values
+
+
 def restore(args,db,session):
     plan=json.loads((args.root/'download_plan.json').read_text())
     for file in plan['files']:
         state='ready' if file['file_status']=='RESTORED' else 'awaiting_restoration'
         db.execute('INSERT OR IGNORE INTO files VALUES (?,?,?,?,?,?)',(file['file_id'],json.dumps(file),state,'','',time.time()))
     db.commit()
+    locally_cached={r[0] for r in db.execute("SELECT file_id FROM files WHERE state='cached'")}
+    accepted=set(locally_cached)
+    for (payload,) in db.execute("SELECT payload FROM requests WHERE state IN ('registered','ready')"):
+        for group in json.loads(payload)['ids'].values():accepted.update(group['file_ids'])
+    unregistered=[f for f in plan['files'] if f['file_status']!='RESTORED' and f['file_id'] not in accepted]
+    if unregistered:check_restoration_capacity(session,sum(f['bytes'] for f in unregistered))
     uncertain=db.execute("SELECT COUNT(*) FROM requests WHERE state IN ('submitting','submission_uncertain')").fetchone()[0]
     if uncertain:raise RuntimeError('Prior submission outcome is uncertain; inspect authenticated request history before retrying')
-    issued=set()
+    issued=set(locally_cached)
     for (payload,) in db.execute("SELECT payload FROM requests WHERE state NOT IN ('rejected','auth_required')"):
         for group in json.loads(payload)['ids'].values():issued.update(group['file_ids'])
     files=[file for file in plan['files'] if file['file_status']!='RESTORED' and file['file_id'] not in issued]

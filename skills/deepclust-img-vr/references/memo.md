@@ -385,3 +385,18 @@ as provider-registered tape requests. Preserve uncertainty and reconcile history
 before retrying; ready-file transfers continue independently. Exact file counts,
 source-byte totals, per-project outcomes and target mappings remain in the one
 consolidated evidence file.
+
+
+## Restoration retry and capacity diagnosis (2026-11-09)
+
+A fresh authorized retry with the minimal documented payload still failed with a
+generic HTML HTTP500. The publicly served browser client uses /filerestore/ rather
+than the tutorial's /request_archived_files/; that route also failed and is not a
+validated workaround. Authenticated whoami/history and downloads remained usable.
+The browser gates restoration on available_disk_space separately from the user's
+daily quota; live capacity reporting established a provider staging-space blocker.
+The generic response did not reveal its internal exception. Detailed steps,
+limits, trace-ID handling and the absence of a documented user-side cleanup
+control are in the linked restoration-diagnostics reference. No local cache
+cleanup was performed or authorized as a solution to this provider-side problem.
+Numeric results and diagnostic receipts are consolidated in project-evidence.json.

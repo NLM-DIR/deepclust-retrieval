@@ -6724,12 +6724,12 @@
       },
       "queue_files": {
         "awaiting_restoration": 9,
-        "cached": 2,
-        "ready": 14
+        "cached": 14,
+        "ready": 2
       },
       "restoration_requests": {
         "rejected": 1,
-        "submission_uncertain": 9
+        "submission_uncertain": 11
       },
       "file_states_at_discovery": {
         "RESTORED": 16,
@@ -6738,7 +6738,7 @@
       "readiness_scope": "Live selected-file inventory; whole bundles or complete GFF/FNA pairs. Source bytes exclude derived indexes and transport ZIP overhead.",
       "validation": "Full file MD5/size then SHA-256 content addressing; parent success requires original scaffold ID and taxon; no AA/translation validation",
       "authentication": "Fresh saved login response imported into OAuth state and download token; refresh watcher active; actual first file transfer observed",
-      "observed_at_epoch": 1794236980.509991,
+      "observed_at_epoch": 1794237571.9748623,
       "individual_restoration_submissions": [
         {
           "project": "Ga0129306",
@@ -6795,7 +6795,7 @@
           "status_url": null
         }
       ],
-      "verified_cached_source_bytes": 5167707696,
+      "verified_cached_source_bytes": 16083917547,
       "ready_source_bytes_at_discovery": 22545283442,
       "archived_source_bytes_at_discovery": 28877703867,
       "restoration_state_explanation": "Bulk submission returned 500 with no new request in two complete history reads; then all nine per-project submissions returned 500 and remain explicitly unconfirmed, not registered/ready. Preserve journals before retry.",
@@ -7108,7 +7108,79 @@
           "imgvr_sequence_sha256": "e6a5a86d45cd7cc46382dd05963cfd24006aeeba02cbe60be5eb31ac10f8cf89",
           "imgvr_release": "IMG_VR_2022-12-19_7"
         }
-      ]
+      ],
+      "restoration_diagnosis_record": "records.jgi_restoration_retry_diagnostics"
+    },
+    "jgi_restoration_retry_diagnostics": {
+      "observed_at_epoch": 1794237571.4792523,
+      "result": "Restoration retry failed; no successful workaround established",
+      "whoami_url": "https://files.jgi.doe.gov/whoami/",
+      "available_disk_space": 0,
+      "daily_disk_remaining": 10995116277760,
+      "capacity_scope": "JGI provider staging, separate from user daily allowance and local disk",
+      "legacy_endpoint_probe": {
+        "http_status": 500,
+        "elapsed_seconds": 11.108025550842285,
+        "headers": {
+          "Date": "Mon, 09 Nov 2026 15:12:38 GMT",
+          "Content-Type": "text/html; charset=UTF-8",
+          "Transfer-Encoding": "chunked",
+          "Connection": "keep-alive",
+          "Server": "cloudflare",
+          "strict-transport-security": "max-age=15724800; includeSubDomains",
+          "jgidp-api-version": "202610.192120.26",
+          "http_x_request_id": "2dff96bc-7883-491a-ab68-c5cbcd3395d0",
+          "x-frame-options": "DENY",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "same-origin",
+          "vary": "Origin",
+          "jgidp-nginx-version": "BUILD_VERSION",
+          "cf-cache-status": "DYNAMIC",
+          "CF-RAY": "a57dc17cfdeda124-IAD"
+        },
+        "response_bytes": 145,
+        "file_id": "57c913a67ded5e3135b9bb02",
+        "project": "Ga0129306",
+        "html_title": [
+          "Server Error (500)"
+        ]
+      },
+      "browser_endpoint_probe": {
+        "http_status": 500,
+        "elapsed_seconds": 11.056588172912598,
+        "headers": {
+          "Date": "Mon, 09 Nov 2026 15:14:27 GMT",
+          "Content-Type": "text/html; charset=UTF-8",
+          "Transfer-Encoding": "chunked",
+          "Connection": "keep-alive",
+          "Server": "cloudflare",
+          "strict-transport-security": "max-age=15724800; includeSubDomains",
+          "jgidp-api-version": "202610.192120.26",
+          "http_x_request_id": "1013bb99-5dc1-497b-b52a-a297e2e52fbc",
+          "x-frame-options": "DENY",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "same-origin",
+          "vary": "Origin",
+          "jgidp-nginx-version": "BUILD_VERSION",
+          "cf-cache-status": "DYNAMIC",
+          "CF-RAY": "a57dc427cd64d6b0-IAD"
+        },
+        "response": {
+          "response_format": "non_JSON"
+        },
+        "response_bytes": 145
+      },
+      "request_history_count": 16,
+      "new_requests_on_batch_date": [],
+      "frontend_evidence": {
+        "url": "https://data.jgi.doe.gov/static/js/main.cbda27ac.js",
+        "sha256": "9805f9e170c704a70cf9e175753b26248a24201d84636a1ed5dc83b3759abe8a",
+        "behavior": "whoami.available_disk_space == 0 selects disk-full RESTORE_DISK_SPACE branch; daily quota has separate branch; browser restoration route is /filerestore/"
+      },
+      "conclusion": "Reported staging capacity is a confirmed submission blocker. Generic HTML500 does not disclose its precise backend exception; physical disk fullness versus capacity-reporting fault is not established.",
+      "cache_policy": "No local cache cleanup or pruning; existing authorized downloads continue",
+      "artifacts_root": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/retry_diagnostics",
+      "checks": "6 capacity tests, 3 existing restoration/download tests, 8 parent-acquisition tests passed; IMG and IMG/VR skill validation passed"
     }
   },
   "report_validation": {

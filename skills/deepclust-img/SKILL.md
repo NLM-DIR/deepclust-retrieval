@@ -34,3 +34,8 @@ byte-offset indexes persistently for future BLAST runs. This authorization also
 covers the Metaclust JGI bridge using the shared cache. Use explicit
 --acquisition-mode whole_project; preserve and reconcile restoration receipts.
 The earlier deletion was intentional but its retention policy has now changed.
+
+For failed tape-restoration submissions or missing web requests, read the
+[JGI restoration diagnostics](references/restoration-diagnostics.md). Distinguish
+provider staging capacity from personal quota and local storage. Never describe a
+local queue as accepted by JGI without a provider request ID.
