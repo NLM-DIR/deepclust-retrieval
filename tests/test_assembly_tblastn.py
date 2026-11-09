@@ -11,11 +11,15 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/deepclust'))
 from assembly_tblastn import run
+from blast_fixture import install_taxonomy_fixture
 
 
 @unittest.skipUnless(all(shutil.which(x) for x in ['bzip2', 'makeblastdb', 'blastdbcheck', 'blastdbcmd', 'tblastn']),
                      'BLAST fixture executables unavailable')
 class AssemblySearchTests(unittest.TestCase):
+    def setUp(self):
+        install_taxonomy_fixture(self)
+
     def test_full_record_extraction_cleanup_and_database_reuse(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

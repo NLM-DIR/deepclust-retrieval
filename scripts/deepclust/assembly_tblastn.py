@@ -66,8 +66,12 @@ def run(config):
                 build_code = builder.wait(); decode_code = decoder.wait()
                 if build_code or decode_code:
                     raise RuntimeError(f'Build/decode failed: {build_code}/{decode_code}')
-            with (cache / 'validation.log').open('w') as log:
-                execute([tools['blastdbcheck'], '-db', build / 'contigs', '-dbtype', 'nucl', '-full'], stdout=log, stderr=subprocess.STDOUT)
+            try:
+                with (cache / 'validation.log').open('w') as log:
+                    execute([tools['blastdbcheck'], '-db', build / 'contigs', '-dbtype', 'nucl', '-full'], stdout=log, stderr=subprocess.STDOUT)
+            except subprocess.CalledProcessError as error:
+                detail = (cache / 'validation.log').read_text(errors='replace')[-8192:]
+                raise RuntimeError('BLAST database validation failed: ' + detail) from error
             dbinfo = subprocess.check_output([tools['blastdbcmd'], '-db', str(build / 'contigs'), '-info'], text=True)
             info = dict(source=identity, database_info=dbinfo,
                         source_sha256=digest(source), database_files=[dict(name=p.name, bytes=p.stat().st_size,
