@@ -236,3 +236,28 @@ authenticate the tested IMG interface.
 ## Standalone repository cleanup (2026-11-07)
 
 See ../../docs/tools.md for the retained tool inventory and ../../docs/script-review.json for retired utilities. Workspace/CDP/one-by-one diagnostic probes and automatic full-cache pruning were removed. Their dated investigations remain in the source memos. Source-specific commands above are historical; the root README and --help describe the current standalone interface.
+
+
+### Audit the report evidence without provider downloads
+
+`audit_report_evidence.py` requires explicit `--search`, `--hash-run`, `--nr-run`,
+`--ipg`, `--img-cache`, `--img-inventory`, `--repo` and `--output` paths. It derives
+the category-multiplicity histogram from the saved mask histogram, validates
+contiguous full-row hashing receipts, joins frozen IMG/VR and IMG/M protein sets,
+and audits current indexed eligibility using read-only SQLite queries. Eligibility
+is deliberately separate from extracted/validated sequences, and a dated file
+inventory is deliberately separate from current provider readiness.
+
+`build_result_manifest.py --config FILE` fingerprints only the artifacts listed in
+the external JSON configuration. Each result has an `artifacts` array containing
+`path`, optional `role`, `compute_sha256` and `expected_sha256`; the configuration
+also supplies `output`. Missing files, historical checksums, metadata-only
+fingerprints and freshly verified full-file checksums are separate outcomes.
+Large source caches are not silently rehashed. Runtime audit/manifest JSON files
+stay beside the data; commit their evidence within `data/project-evidence.json`.
+
+The existing IPG20 conversion receipt is authoritative about its limitations:
+it copied digests without protein sequences, and upstream normalization/alphabet
+semantics are unverified. An alphabet label on a binary lookup index is not proof
+of normalization compatibility. Keep digest-set arithmetic separate from claims
+about biological protein absence.

@@ -834,3 +834,16 @@ current_img,gold_analysis,gold_sequencing,all. Querygroundwater,current_img,
 limit3 live-tested. Source snapshot paths and counts are stored in the
 snapshot table and JSON sidecar. Existing GOLD metadata are reused; this
 build does not download assemblies.
+
+
+## Validation/provenance audit (2026-11-08)
+
+A dated extraction count must not be reported as current cache coverage after
+additional project indexes complete. Audit current exact gene/contig/file/index
+relations read-only and distinguish eligible relations from newly extracted and
+validated nucleotide sequences. A missing local project alias is not proof that
+the project is unidentified or unavailable remotely. Dated inventory flags for
+tape/file discovery are not live readiness; a fully cached restoration queue
+covers only enrolled files. Do not infer all remaining protein blockers from that
+queue alone. Current and frozen counts, dated inventory subclasses and validation
+limitations are consolidated in records.validation_provenance_audit.

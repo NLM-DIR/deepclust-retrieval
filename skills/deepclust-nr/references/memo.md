@@ -286,3 +286,27 @@ only that statistics section, and commit/push only the configured tracked file.
 It verifies the branch and refuses publication with unrelated staged changes.
 See scripts/deepclust/README.md for details; counts are intentionally not repeated
 in this memo.
+
+
+## Validation/provenance audit (2026-11-08)
+
+The original IPG digest conversion manifest explicitly records upstream sequence
+normalization and alphabet as unverified. IPG20 is a local label on the internal
+ID-9406 hash-only export, not proof of a dated public release or identical
+normalization. Keep verified digest-set arithmetic separate from biological
+protein-absence conclusions. Source query and provenance gaps are preserved in
+records.validation_provenance_audit of data/project-evidence.json.
+
+The complete mask histogram supports exact category multiplicity reconciliation.
+Use audit_report_evidence.py with explicit paths; no NR rescan is necessary.
+Strict pre-fix scanning inspected every sequence byte and rejected 0xFF; a
+completed volume therefore cannot contain it. Completed sequence counts match
+BLAST metadata. Only failed volumes required decoder replay. `%f` from the same
+pinned OID validates `%s` 0xFF as `*`; preserve internal stops. Targeted aliases use
+DBLIST pointing to the original volume and FIRST_OID/LAST_OID equal to OID+1
+(1-based inclusive). Never substitute a newer public protein sequence.
+
+Retrieval success means at least one full record, not a proven all-occurrence
+census. Public mapping validates supplied protein sequence; internal NucWPLinks
+does not independently translate each nucleotide CDS. Do not conflate source
+protein equality, nucleotide byte integrity, and translation validation.

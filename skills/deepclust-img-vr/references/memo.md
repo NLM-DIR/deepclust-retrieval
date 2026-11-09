@@ -335,3 +335,17 @@ one-to-many output multiplicities were accounted for. Final summary/report copie
 data/project-evidence.json (records.imgvr_blast_retrieval). 120 tests passed locally after the final
 implementation. Source docs:docs/imgvr-retrieval.md. Live source/index receipts
 and run summaries remain authoritative for current status.
+
+
+## Validation/provenance audit (2026-11-08)
+
+Exact native-ID membership is not amino-acid equality. The example resolver did
+not compare the supplied proteins to the IMG/VR FAA or translate every CDS. It
+checks header membership, taxon agreement, ambiguity, full nucleotide IDs, lengths
+and checksums. Preserve these as separate validation levels. Frozen IMG/M and
+IMG/VR mapping sets must be joined by accession before adding recovered-protein
+counts; host fallbacks may already be in the shared-cache set. Reconcile full
+scaffolds separately from region-only records and exclude labeled legacy
+candidates from verified exact-ID unions. All numerical audit results and the
+artifact manifest are in records.validation_provenance_audit in the one evidence
+file, rather than separate repository reports.
