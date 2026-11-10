@@ -90,8 +90,15 @@ reconciled before delayed retries; exhausted retries or validation failures stop
 the job.
 `download_img_scaffold_cart.py` consumes an explicit frozen cart snapshot and
 external settings; it checks all full records before any configured removal.
-These helpers overlap with the end-to-end retriever; there is no separate
-standalone mapping-only command yet. The saved browser cookie jar currently
+For an explicit complete mapping pass without cart mutations, use
+`map_img_requested_proteins.py --config /absolute/job.json`. This command
+consumes every input protein rather than stopping at a scaffold-count target.
+Its external configuration specifies the input/output, source settings, browser
+session, concurrency, retries and permanent mapping cache. Each relationship is
+saved in that shared cache before the window checkpoint advances. Use `--resume`
+with unchanged input fingerprint and configuration after a stopped job; the
+interrupted window is replayed through the cache. Batch JSONL files are audit
+exports only. Mapping completion does not mean nucleotide download completion. The saved browser cookie jar currently
 contains imported session cookies without an explicit expiry. Copy as cURL
 does not carry original cookie-expiry attributes; their absence in the jar is
 an import convention, not proof of the original browser-cookie lifetime. Do

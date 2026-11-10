@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Map an explicit protein list into the permanent cache without cart mutations."""
+import argparse
+import csv
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+
+from img_parallel_mapping import ParallelMapper
+from nucleotide_common import Unresolved, now, write_json
+
+
+def run(cfg, resume=False):
+    out = Path(cfg['output'])
+    out.mkdir(parents=True, exist_ok=True)
+    with (out/'worker.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        raw = Path(cfg['input']).read_bytes()
+        request = dict(config=cfg, input_sha256=hashlib.sha256(raw).hexdigest())
+        with Path(cfg['input']).open() as f:
+            reader = csv.DictReader(f, delimiter='\t')
+            if not {'protein', 'native', 'taxon'} <= set(reader.fieldnames or []):
+                raise ValueError('Input requires protein, native and taxon columns')
+            rows = list(reader)
+        if any(not r['protein'] or not r['native'] or not r['taxon'].isdigit() for r in rows):
+            raise ValueError('Every input must have an exact protein/native ID and numeric taxon')
+        if len({r['protein'] for r in rows}) != len(rows):
+            raise ValueError('Input must contain unique proteins')
+        if not cfg.get('mapping_cache') or cfg['mapping_workers'] < 1:
+            raise ValueError('Explicit mapping cache and positive worker count are required')
+        state = dict(started=now(), requested_proteins=len(rows), processed_proteins=0,
+                     mapping_cache_hits=0, mapped_relationships=0)
+        if (out/'request.json').exists():
+            if not resume or json.loads((out/'request.json').read_text()) != request:
+                raise ValueError('Resume requires identical configuration and input fingerprint')
+            state = json.loads((out/'status.json').read_text())
+            for key in ('failure', 'failure_detail'):
+                state.pop(key, None)
+            state['resumed'] = now()
+        else:
+            if resume:
+                raise ValueError('No existing job to resume')
+            write_json(out/'request.json', request)
+        if not 0 <= state['processed_proteins'] <= len(rows):
+            raise ValueError('Checkpoint exceeds input')
+        def report(stage):
+            state.update(stage=stage, updated=now(), mapping_workers=cfg['mapping_workers'])
+            write_json(out/'status.json', state)
+            print(json.dumps(state), flush=True)
+        settings = json.loads(Path(cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
+        mapper = ParallelMapper(cfg, settings, cfg['mapping_workers'])
+        try:
+            with (out/'mapping_observations.jsonl').open('a') as evidence:
+                while state['processed_proteins'] < len(rows):
+                    start = state['processed_proteins']
+                    window = rows[start:start+cfg['mapping_workers']]
+                    state['current_window_first_protein'] = window[0]['protein']
+                    report('mapping')
+                    results = mapper.map_rows(window)
+                    for result in results:
+                        evidence.write(json.dumps(result)+'\n')
+                    evidence.flush()
+                    os.fsync(evidence.fileno())
+                    # Every relationship is already durable in the shared mapping cache.
+                    # Replay an interrupted window through that cache; never skip inputs.
+                    state['processed_proteins'] += len(window)
+                    state['mapping_cache_hits'] += sum(bool(r.get('mapping_cache_hit')) for r in results)
+                    state['mapped_relationships'] += sum(len(r['links']) for r in results)
+                    report('mapped')
+            report('complete')
+            write_json(out/'completion.json', dict(state, input_sha256=request['input_sha256']))
+        except Exception as error:
+            state['failure'] = error.reason if isinstance(error, Unresolved) else type(error).__name__
+            if isinstance(error, Unresolved):
+                state['failure_detail'] = error.detail
+            report('stopped_on_problem')
+            raise
+        finally:
+            mapper.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--resume', action='store_true')
+    args = parser.parse_args()
+    run(json.loads(args.config.read_text()), args.resume)
