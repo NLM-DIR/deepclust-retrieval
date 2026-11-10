@@ -2,6 +2,83 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_interface_call_reference_20261110": {
+      "schema_manifest": {
+        "checked": "2026-11-10T10:53:01.336867-05:00",
+        "schemas": [
+          {
+            "url": "https://files.jgi.doe.gov/apidoc/?format=openapi",
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/interface_reference_20261110/files_openapi.json",
+            "sha256": "2dda55aa299d15394f0925e8dd02ff8b4a2368d81879616653b4494008a1f0b9",
+            "bytes": 91659,
+            "paths": {
+              "/img_file_list/": [
+                "get"
+              ],
+              "/mycocosm_file_list/": [
+                "get"
+              ],
+              "/phycocosm_file_list/": [
+                "get"
+              ],
+              "/phytozome_file_list/": [
+                "get"
+              ],
+              "/projects/": [
+                "get"
+              ],
+              "/projects/access/": [
+                "post"
+              ],
+              "/projects/collaborators/": [
+                "get"
+              ],
+              "/request_archived_files/": [
+                "post"
+              ],
+              "/request_archived_files/requests/": [
+                "post"
+              ],
+              "/request_archived_files/requests/history/": [
+                "get"
+              ],
+              "/request_archived_files/requests/{request_id}": [
+                "get"
+              ],
+              "/search/": [
+                "get"
+              ]
+            }
+          },
+          {
+            "url": "https://files-download.jgi.doe.gov/apidoc/?format=openapi",
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/interface_reference_20261110/downloads_openapi.json",
+            "sha256": "44bfc8f1427cc0ae96d9347460bdb53cea4dce4d5f72f78ff96904d7a3280553",
+            "bytes": 10446,
+            "paths": {
+              "/download_files/": [
+                "post"
+              ],
+              "/download_files/{jamo_id}/": [
+                "get"
+              ]
+            }
+          }
+        ]
+      },
+      "manifest_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/interface_reference_20261110/manifest.json",
+      "manifest_sha256": "a25cded23061ffeb1657684197e9062598e32f1a95302486f23212f6d5f8254d",
+      "scope": "Project-used, inspected and configured IMG/MER browser calls and JGI metadata/restoration/download interfaces; not all functions of the IMG website",
+      "browser_sources": [
+        "scripts/deepclust/source_releases.json",
+        "scripts/deepclust/img_scaffold_web.py",
+        "scripts/deepclust/img_scaffold_cart.py",
+        "scripts/deepclust/img_gene_cart.py",
+        "skills/deepclust-retrieval/references/jgi-img.md",
+        "docs/globus-jgi.md"
+      ],
+      "new_authenticated_or_state_changing_calls_for_reference": false
+    },
     "IMG_cart_reconciliation_after_verification_failure_20261110": {
       "checked": "2026-11-10T10:31:39.320783-05:00",
       "prior_failure": "scaffold_not_in_cart",

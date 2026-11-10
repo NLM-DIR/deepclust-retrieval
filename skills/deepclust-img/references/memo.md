@@ -115,3 +115,13 @@ entries before mapping new inputs, and clears obsolete failure fields from its
 active status while preserving the failed checkpoint. Do not claim that a
 cart-verification failure proves absent scaffolds or establish a provider-side
 root cause from later successful visibility alone.
+
+The canonical report now has a separate "IMG/JGI interface calls: reusable
+reference" section. It lists the inspected browser form actions and dynamic
+cart pagination, protein/scaffold detail calls, Workspace and Gene Cart
+alternatives, project/IMGVR inventory, restoration/status/history, direct and
+grouped downloads, Globus staging and OAuth refresh boundaries. Consult that
+section for sanitized examples. Public API schema snapshots and fingerprints
+are linked from `IMG_interface_call_reference_20261110` in the consolidated
+evidence. Browser controls are observations, not a guaranteed public API;
+retain current hidden fields and discover the live action rather than guessing.

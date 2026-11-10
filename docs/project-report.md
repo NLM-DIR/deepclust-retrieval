@@ -666,6 +666,259 @@ All **29 requested MetaEuk proteins were retrieved on 26 full original Tara cont
 
 DeepClust lists no separate complete Tara input. Tara-derived proteins enter through MetaEuk, SMAGs and other contributing collections, including verified OM-RGC routes. This establishes representation, not exhaustive coverage of all Tara catalogues or releases. Completeness requires a defined Tara release and an inventory comparison against DeepClust members.
 
+# IMG/JGI interface calls: reusable reference
+
+This section inventories the interfaces used, inspected or configured in this
+project. It is not a catalogue of every IMG website function. Browser calls are
+described from the inspected forms and saved retrieval evidence. The public file
+and download OpenAPI schemas were fetched again on **2026-11-10**. Availability
+observations retain their test dates; documentation availability does not prove
+that an authenticated restoration or transfer currently succeeds.
+
+## Authentication and base addresses
+
+**IMG/MER browser interface:** `https://img.jgi.doe.gov/cgi-bin/mer/main.cgi`.
+Authenticated protein pages, carts and Workspace use the user's saved browser
+cookies. The current workflow uses the `mer` namespace; older source settings
+also contain `/cgi-bin/m/main.cgi`, which must not silently replace the verified
+session's namespace. The cookie file is protected and remains outside Git.
+Browser sessions have no dependable lifetime established by this project.
+
+**JGI file API:** `https://files.jgi.doe.gov`. **JGI download service:**
+`https://files-download.jgi.doe.gov`. Authenticated API calls use an
+`Authorization: Bearer TOKEN` header. The Data Portal token is separate from IMG
+browser cookies. Session tokens can be copied after login at
+[JGI Data Portal](https://data.jgi.doe.gov/). For the requests below, `TOKEN`,
+`FILE_ID`, `DATASET_GROUP`, `TOP_HIT_ID` and `REQUEST_ID` are placeholders to be
+replaced from protected credentials or current provider responses.
+
+The inspected browser/client identity call is `GET /whoami/` on the file API.
+It supports checking the active identity and available restoration capacity;
+it is not a protein-to-scaffold lookup. Use **tolstoy@nih.gov** for this user's
+JGI/Globus identity and notifications. Identity and capacity observations must
+be dated rather than treated as permanent account properties.
+
+The configured OAuth refresh call is a form POST to
+`https://auth.jgi.doe.gov/auth/realms/jgi-web/protocol/openid-connect/token`,
+with `grant_type=refresh_token`, `client_id=jgi-jdp`, and the protected
+`refresh_token`. `jgi_token_refresh.py` requires a valid OAuth response containing
+a refresh token; an access token alone cannot renew itself. This refresh does
+not renew the separate IMG browser session. Credentials and refresh bodies are
+never included in this report or in repository examples.
+
+## Protein and scaffold detail calls
+
+All routes in this subsection are GET requests to the IMG/MER browser base.
+They return HTML, not a documented protein-to-contig JSON API.
+
+| Purpose | Query fields | Returned relationship/check |
+|---|---|---|
+| Metagenome protein detail | section=MetaGeneDetail; page=metaGeneDetail; data_type=assembled; taxon_oid=TAXON; gene_oid=PROTEIN | Exact native protein identity and explicit Scaffold Source link |
+| Numeric isolate protein detail | section=GeneDetail; page=geneDetail; gene_oid=NUMERIC_ID | Native identity; scaffold/taxon relationship must be verified |
+| Scaffold detail/graph | Follow the returned IMGScaffoldGraph / scaffoldGraph link | scaffold_oid, taxon_oid, assembled data type and official seq_length; preserve the actual URL |
+| Direct full-scaffold DNA control | Follow its explicit DNA link or submit its current form | Accept only a whole record; where coordinates are supplied they must span 1 through full length |
+
+Example of a complete **mapping request**, using a cookie file rather than
+embedding its contents:
+
+```bash
+curl -b /absolute/private/img.cookies --get \
+  'https://img.jgi.doe.gov/cgi-bin/mer/main.cgi' \
+  --data-urlencode 'section=MetaGeneDetail' \
+  --data-urlencode 'page=metaGeneDetail' \
+  --data-urlencode 'data_type=assembled' \
+  --data-urlencode 'taxon_oid=3300027877' \
+  --data-urlencode 'gene_oid=Ga0209293_100000221'
+```
+
+The verified response identifies scaffold **Ga0209293_10000022**, length
+**23,676 nt**, through its Scaffold Source link. The request does not return the
+nucleotide sequence. The resolver verifies the exact requested protein identity
+and source taxon before accepting the link. It does not derive scaffold IDs by
+removing characters from protein accessions.
+
+## Scaffold Cart: list, upload, export and remove
+
+Start with `GET main.cgi?section=ScaffoldCart&page=index`. Subsequent browser
+operations submit the **actual form action, HTTP method, hidden fields and
+button value found on that page**. The following names identify the inspected
+controls; they are not standalone REST endpoints. Hard-coding a POST containing
+only a button name can omit required session/form fields.
+
+| Operation | Inspected controls | Required payload / result |
+|---|---|---|
+| Read cart rows | Page-provided YUI DataSource URL and initialRequest | GET its JSON records; follow startIndex/results pagination through totalRecords |
+| Upload exact scaffold IDs | _section_ScaffoldCart_uploadScaffoldCart | Multipart text file in the discovered file field; verify exact returned IDs and lengths |
+| Export full scaffold FASTA | _section_ScaffoldCart_exportFasta | Repeated scaffold_oid selections plus export_type=fna-scaffold; retain hidden fields |
+| Remove selected saved records | _section_ScaffoldCart_removeFromScaffoldCart | Repeated scaffold_oid selections for the exact entries authorized for removal; verify remaining membership |
+
+The upload file contains the header and actual records only. Metagenome lines
+are **space-delimited** and contain all three fields:
+
+```text
+Scaffold ID
+3300027877 assembled Ga0209293_10000022
+```
+
+An isolate scaffold uses its numeric scaffold ID alone. These namespace rules
+come from IMG's cart instructions. A numeric isolate entry must not be invented
+from a metagenome ID. The inspected cart selection value for a metagenome is
+`TAXON assembled SCAFFOLD`, submitted as the `scaffold_oid` field.
+
+The cart capacity is **25,000 scaffolds**; the tested immediate FASTA export
+accepts **at most 10 selected scaffolds per request**. This export returns FASTA
+directly or within an HTML preformatted block. Every expected ID, full length and
+nucleotide alphabet is checked before durable publication. Removal happens only
+after saved full records have been verified and when explicitly authorized.
+
+Cart reads are stateful. The project observed a failed immediate verification
+of one upload batch, followed by a later read containing all requested IDs. On
+authorized continuation, reconcile the live cart before re-uploading. That
+observation does not establish the server-side cause of the earlier failure.
+
+## Other inspected browser routes: Workspace and Gene Cart
+
+**Workspace scaffold sets:** `GET main.cgi?section=WorkspaceScafSet&page=home`.
+The inspected import route is the same namespace's `xml.cgi`, with
+`uploadFile` and the page's preview/confirmation fields, including
+`selected_import`. Follow the current page rather than inventing its action or
+hidden values. A tested set import succeeded. The tested background full-scaffold
+FASTA submission used `_section_WorkspaceScafSet_scaffoldSetFastaJob`; the
+Scaffold Cart adapter also retains the separately configured
+`_section_WorkspaceScafSet_scaffoldFastaJob` control. These names belong to
+different forms and must not be substituted for one another. The tested
+340-scaffold background export failed in JGI's worker because `Bio/Perl.pm` was
+missing. Successful job registration therefore did not establish a FASTA result.
+
+**Gene Cart, retained as an inspected alternative:**
+`GET main.cgi?section=GeneCartStor&page=geneCart`. Its inspected form controls are
+`_section_GeneCartStor_uploadGeneCart` (upload),
+`_section_GeneCartStor_setGeneOutputCol` (column selection) and
+`_section_GeneCartStor_deleteSelectedCartGenes` (removal). Mapping columns use
+`scaffold_field_col=scaffold_oid` and `scaffold_field_col=seq_length`; the resulting
+table exposes GeneID, GenomeID, ScaffoldID and ScaffoldLengthbp. These operations
+change Gene Cart. **The current protein-detail/Scaffold Cart workflow does not
+use them or modify the user's Gene Cart.** Listing them here is documentation,
+not a request to process all genes or build a gene index.
+
+## Project metadata, file discovery and IMG/VR inventory
+
+These calls discover projects or files. Their responses do not independently
+establish a protein's parent scaffold.
+
+| GET request | Purpose and important fields |
+|---|---|
+| files.jgi.doe.gov/search/?q=Ga0209293&x=10 | Project/file search; retain dataset group, selected file _id, current top_hit, file size/checksum/status and project metadata |
+| files.jgi.doe.gov/img_file_list/?img_taxon_oid=3300027877&api_version=2 | IMG-specific file inventory by numeric taxon; also supports documented ITS project filters |
+| files.jgi.doe.gov/search/?f=img_taxon_oid&q=3300027877&api_version=2 | Field-specific taxon search when the GOLD label is insufficient |
+| files.jgi.doe.gov/search/?datasets=Custom_MPI-IMG_VR&api_version=2&x=50 | IMG/VR file inventory; select the exact release/file IDs from metadata |
+| img.jgi.doe.gov/cgi-bin/genomesMetadata.cgi?ids=3300027877 | IMG project metadata; numeric taxon IDs, including comma-separated IDs |
+| gold.jgi.doe.gov/download?mode=site_excel | GOLD bulk workbook containing analysis projects and IMG links |
+| gold.jgi.doe.gov/download?mode=sra_biome_img_excel | Supplementary SRA/biome/IMG metadata workbook |
+
+Follow provider pagination and inspect complete file lists before declaring a
+project/file absent. `organisms[].files[]._id` is a download/restoration file ID;
+the dataset/group ID and its `top_hit._id` provide grouping context. Neither is
+an IMG protein ID. A search group can contain related files from several analysis
+projects, so exact project and file-role matching remains necessary.
+
+## File restoration, request history and downloads
+
+The routes below use **Bearer authentication**, not IMG browser cookies. Paths
+beginning `/request_archived_files` are on `files.jgi.doe.gov`; paths beginning
+`/download_files` are on `files-download.jgi.doe.gov`.
+
+| Method and path | Purpose / body |
+|---|---|
+| POST /request_archived_files/ | Restore selected archived files; grouped ids body below |
+| GET /request_archived_files/requests/REQUEST_ID | Poll the provider request ID, preferably using its returned request_status_url |
+| POST /request_archived_files/requests/ | Query several request IDs; JSON body with request_ids array |
+| GET /request_archived_files/requests/history/ | Read the authenticated user's restoration request history |
+| GET /download_files/FILE_ID/ | Download one selected file; returns an attachment when available |
+| POST /download_files/ | Grouped download of selected files; can return a ZIP; also supports the documented Globus option |
+
+Example grouped JSON structure for restoration or ordinary grouped download:
+
+```json
+{
+  "ids": {
+    "DATASET_GROUP": {
+      "file_ids": ["FILE_ID"],
+      "top_hit": "TOP_HIT_ID"
+    }
+  },
+  "api_version": "2",
+  "send_mail": false
+}
+```
+
+Obtain every grouping/file identifier from the same current inventory response.
+Persist the accepted request ID, exact selected files, status URL and timestamps.
+A local queue is not proof of provider acceptance. File states such as PURGED,
+RESTORE_REGISTERED and RESTORED must remain distinct. Sequence retrieval through
+Scaffold Cart is separate from restoring a complete project assembly from tape.
+
+For safe command templates, `JGI_HEADERS` denotes a protected file containing the
+complete Authorization header, and `PAYLOAD` an explicitly prepared JSON file:
+
+```bash
+curl --header @"$JGI_HEADERS" --json @"$PAYLOAD" \
+  'https://files.jgi.doe.gov/request_archived_files/'
+curl --header @"$JGI_HEADERS" --json @"$PAYLOAD" \
+  'https://files-download.jgi.doe.gov/download_files/'
+```
+
+These are **state-changing request templates**, not commands executed to produce
+this reference section. A raw token file is not interchangeable with a complete
+header file. Do not include tokens in command arguments, reports or Git.
+
+The direct single-file route returned HTTP 404 for selected IMG/VR metadata in
+the historical tests despite valid authentication; grouped POST ZIP delivery
+worked for those assets. Conversely, restoration/staging returned HTTP 500 in
+the tested parent-project batch. Those outcomes are different interfaces and
+must not be generalized to every JGI download. Check byte counts and publisher
+checksums before admitting downloaded files to the persistent cache.
+
+## Globus staging and browser-specific API routes
+
+The inspected JGI identity lookup is
+`GET https://files.jgi.doe.gov/globus/user_id/?username=tolstoy%40nih.gov`.
+A successful username lookup establishes identity resolution only. For Globus
+staging, the documented grouped download body additionally contains
+`globus_user_name: "tolstoy@nih.gov"`. Save the returned request/status URL and
+poll until ready; a `globus_download_url` alone does not prove staging completion.
+Use the returned collection/path for the subsequent Globus transfer, whose
+account, consent and destination permissions are separate prerequisites.
+
+The browser client also exposed `/filerestore/` on the file service and
+`/filedownload/` on the download service. They are recorded as inspected browser
+routes, not substitutes for the freshly checked public OpenAPI endpoints above.
+Both documented and browser-derived staging routes failed with HTTP 500 in the
+saved tests; no successful workaround is claimed here. See the repository's
+[Globus procedure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/globus-jgi.md) for transfer and receiver commands.
+
+## Reusable implementation and source documentation
+
+`prepare_img_scaffold_cart.py` maps the explicit protein TSV and adds a target
+number of confirmed scaffolds; `download_img_scaffold_cart.py` downloads a frozen
+cart selection; `retrieve_img_online_contigs.py` runs mapping plus retrieval.
+All consume explicit external job configuration. `img_parallel_mapping.py`
+implements bounded read-only lookups with independent sessions; cart changes
+remain serial. The cookie parser, form discovery, paginated cart reads and exact
+FASTA checks live in `img_scaffold_web.py`, `img_scaffold_cart.py` and the relevant
+helpers. No fixed expiry or maximum server concurrency is inferred from them.
+
+Primary references: [JGI file API schema](https://files.jgi.doe.gov/apidoc/?format=openapi),
+[download API schema](https://files-download.jgi.doe.gov/apidoc/?format=openapi),
+[JGI API tutorial](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial),
+[IMG download guidance](https://sites.google.com/lbl.gov/imghelp/home/download),
+[IMG Workspace guide](https://img.jgi.doe.gov/docs/IMGWorkspaceUserGuide.pdf) and
+[GOLD downloads](https://gold.jgi.doe.gov/downloads). The two fetched public API
+schemas and their SHA-256 fingerprints are preserved under
+`IMG_cache/interface_reference_20261110/`; the consolidated evidence links them.
+Browser form details are empirical project observations, rather than a claim
+that IMG guarantees a stable public sequence API.
+
 # Metadata coverage across sources
 
 A searchable project catalogue is distinct from a global protein-to-contig relation. The following inventory describes what is local, independently of whether an example hit has been resolved.
