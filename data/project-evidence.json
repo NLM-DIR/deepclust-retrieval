@@ -2,6 +2,125 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_online_protein_to_scaffold_2000_20261110": {
+      "completion": {
+        "completed": "2026-11-10T02:32:58.838672-05:00",
+        "started": "2026-11-09T23:41:54.258219-05:00",
+        "mapped_proteins": 2000,
+        "recovered_proteins": 2000,
+        "cached_contigs": 727,
+        "downloaded_contigs": 1217,
+        "full_contigs": 1944,
+        "requested_proteins": 2000,
+        "stage": "batch_verified",
+        "updated": "2026-11-10T02:32:58.538882-05:00",
+        "current_protein": "Engineered_Metagenomes_JGI_Ga0179956_10992141",
+        "fasta_sha256": "f08207c671e9fcb7dda6f88ef88b86c9c9a50d5b286bbd8487f4d101bdba2095",
+        "mapping_method": "Official IMG detail-page identity and Scaffold Source link",
+        "full_length_and_nucleotide_integrity_verified": true,
+        "translation_performed": false
+      },
+      "code_commit": "58fae8a",
+      "mapping_rows": 2000,
+      "distinct_proteins": 2000,
+      "distinct_taxon_scaffold_pairs": 1944,
+      "extra_protein_memberships_over_unique_contigs": 56,
+      "mapping_method": "Authenticated IMG/MER MetaGeneDetail or GeneDetail GET; exact native ID verified; explicit Scaffold Source link, taxon and full length",
+      "authentication": "Protected browser-session cookie jar; distinct from Data Portal bearer token",
+      "genetic_code_used": null,
+      "translation_validation": false,
+      "full_record_identity_length_and_alphabet_validated": true,
+      "example": {
+        "protein": "Environmental_JGI_Aquatic_Ga0209293_100000221",
+        "native": "Ga0209293_100000221",
+        "taxon": "3300027877",
+        "status": "pending",
+        "detail": "",
+        "priority": "0",
+        "score": "343.0",
+        "updated": "2026-11-06T19:47:11.799442-05:00",
+        "scaffold": "Ga0209293_10000022",
+        "length": 23676,
+        "fasta_record_id": "3300027877|Ga0209293_10000022",
+        "mapping_source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300027877&gene_oid=Ga0209293_100000221",
+        "scaffold_source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=IMGScaffoldGraph&page=scaffoldGraph&scaffold_oid=Ga0209293_10000022&taxon_oid=3300027877&data_type=assembled&start_coord=1&end_coord=23676&marker_gene=Ga0209293_100000221&seq_length=23676&color=cog",
+        "sequence_sha256": "44f8f3d4454b5349ec1b6b04d056e0b9655e95cf87bf496520b8390bdd619569"
+      },
+      "cart_verification": {
+        "verified": "2026-11-10T08:55:18.391736-05:00",
+        "cart_entries": 1217,
+        "verified_full_contigs": 1217,
+        "nucleotides": 5491740,
+        "reused_already_downloaded_contigs": 1217,
+        "new_downloads": 0,
+        "fasta": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
+        "fasta_sha256": "ab7c7a7e4437fd0feea2fa3315713caa07e748f4875717f91733723dcca8a396",
+        "cart_modified": false
+      },
+      "cart_cleanup": {
+        "checked": "2026-11-10T08:55:54.407735-05:00",
+        "removed_saved_entries": 1217,
+        "remaining_entries": 0
+      },
+      "artifacts": {
+        "proteins.tsv": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/proteins.tsv",
+          "bytes": 251571,
+          "sha256": "b9544d99462f305f5fb8f79073b028f74d28c4761ddccc4868f733049a7c12de"
+        },
+        "job.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/job.json",
+          "bytes": 806,
+          "sha256": "6e57ecfd93634c4d3cf795f2bb22a9317255cdd5978971256e678034d056c0e5"
+        },
+        "launch.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/launch.json",
+          "bytes": 416,
+          "sha256": "e2b24c3a2b91eeb4fdcbdcc3243c14d3229608e626ab04b8d77edf80720c87be"
+        },
+        "result/request.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/request.json",
+          "bytes": 944,
+          "sha256": "47949a10bcdadc17b2cd47a53dd978694a9c084100bc436e0fced80cb1a48215"
+        },
+        "result/completion.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/completion.json",
+          "bytes": 676,
+          "sha256": "e53a841cfdcbd7cd816de2eb212683380f29da1401a4789adb26ba4381a91a19"
+        },
+        "result/full_contigs.fna": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/full_contigs.fna",
+          "bytes": 8171614,
+          "sha256": "f08207c671e9fcb7dda6f88ef88b86c9c9a50d5b286bbd8487f4d101bdba2095"
+        },
+        "result/protein_to_contig.jsonl": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/protein_to_contig.jsonl",
+          "bytes": 1736939,
+          "sha256": "bca4bb70d7657ee81a87dcc26d39a7f0c6e67cd0cb4eaeb6eb22cc882baafc39"
+        },
+        "current_cart_download/cart_snapshot.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/cart_snapshot.json",
+          "bytes": 184474,
+          "sha256": "8d170a39eee006049c610eb2ff4105d1fec48e05cc2283be35df25d9eb0d49da"
+        },
+        "current_cart_download/full_contigs.fna": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
+          "bytes": 5598153,
+          "sha256": "ab7c7a7e4437fd0feea2fa3315713caa07e748f4875717f91733723dcca8a396"
+        },
+        "current_cart_download/verification.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/verification.json",
+          "bytes": 439,
+          "sha256": "59f27d56261b335b3648d3f81dffd6c74072c59be46d6f39a3559e8f25d6db87"
+        },
+        "current_cart_download/cart_cleanup.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/cart_cleanup.json",
+          "bytes": 111,
+          "sha256": "c07eebf150e9703bc4039b010226fcb8828ff999576b997d8ad64d30388c4abd"
+        }
+      },
+      "scope": "Completed independent 2000-protein batch; not added to earlier provider totals without overlap reconciliation"
+    },
     "HMP_web_download_hints_validation_20261109": {
       "support_retirement_reply_date": "2026-03-26",
       "support_retirement_reply": "https://github.com/IGS/portal_client/issues/33#issuecomment-4131271886",
