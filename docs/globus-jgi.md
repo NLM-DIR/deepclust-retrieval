@@ -23,7 +23,7 @@ flowchart LR
     C --> D[Globus transfer task]
     D --> E[Destination collection: incoming files]
     E --> F[Verify source inventory, size and checksums]
-    F --> G[Persistent IMG cache and full-project index]
+    F --> G[Persistent source cache and full contigs]
     G --> H[Exact protein to full original scaffold retrieval]
 ```
 
@@ -172,9 +172,8 @@ current CLI/SDK references for implementation.
 After transfer, reconcile every file against the frozen JGI inventory: project,
 taxon, source release, filename, expected byte size and provider checksum. Calculate
 local SHA-256 and publish through the existing immutable cache machinery. Preserve
-the original bundle or complete annotation/assembly pair. Build a full-project
-GFF-to-scaffold index, then rerun exact original-scaffold retrieval. Merely copying
-a bundle into a directory does not register or index it.
+the original bundle or complete annotation/assembly pair. Register the verified
+source files and retain full contigs for TBLASTN. Process the supplied protein IDs and retrieve their complete parent contigs.
 
 Retain a local manifest with configuration and inventory fingerprints, JGI request
 and expiration, collection UUIDs and paths, Globus task/submission IDs, CLI version,

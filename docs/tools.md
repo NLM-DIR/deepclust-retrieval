@@ -12,7 +12,7 @@ Retired probes and one-experiment launchers are listed in `script-review.json`.
 | `LOGAN.reconstruct_blast_representatives.py` | Reconstruct the verified split DeepClust BLAST archive and validate DIAMOND access. |
 | `LOGAN.search_representatives.py` | Wait for a validated representative BLAST database and run DIAMOND. |
 | `LOGAN.verify_centroid_fasta.py` | Verify and count the downloaded centroid FASTA by streaming its split zstd parts. |
-| `acquire_ranked_img_projects.py` | Acquire ranked IMG projects in explicit batches, reusing full project indexes. |
+| `acquire_ranked_img_projects.py` | Ranked source-project acquisition utility; see the source memo before use. |
 | `agnostos_metadata.py` | Cache the published AGNOSTOS original-data tables and map requested proteins. |
 | `agnostos_source_contigs.py` | Retrieve complete AGNOSTOS source records using published original-data links. |
 | `audit_img_restoration.py` | Audit required IMG project files without submitting restoration requests. |
@@ -125,3 +125,10 @@ Example settings: `config/assembly-tblastn.example.json`,
 `config/agnostos-full-release.example.json` and
 `config/agnostos-retention.example.json`. Populate actual paths and source
 identities outside the scripts; these templates do not choose an experiment.
+
+
+`retrieve_img_requested_contigs.py --config FILE` matches only supplied protein
+IDs against cached annotations, then reads complete parent records from the paired
+nucleotide source files. It preserves hit columns, protein sequences, duplicate
+rows and exact one-to-many source mappings. The cache is read-only. Configuration
+provides `input`, `source_pairs`, `protein_column`, `cache` and `output` explicitly.

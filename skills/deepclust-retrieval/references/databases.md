@@ -4,7 +4,7 @@ Each source has its own discoverable skill and procedure memo. Read the [shared 
 
 | Database | Separate skill | Procedure and memo | Implementation boundary |
 | --- | --- | --- | --- |
-| JGI IMG | [deepclust-img](../../deepclust-img/SKILL.md) | [memo](../../deepclust-img/references/memo.md) | Persistent full-project acquisition/indexing and cache extraction implemented. Targeted export is optional; staging/restoration and project/version coverage remain blockers. |
+| JGI IMG | [deepclust-img](../../deepclust-img/SKILL.md) | [memo](../../deepclust-img/references/memo.md) | Source project files and full contigs are cached; process supplied protein IDs only. Targeted export is optional; staging/restoration and project/version coverage remain blockers. |
 | IMG/VR | [deepclust-img-vr](../../deepclust-img-vr/SKILL.md) | [memo](../../deepclust-img-vr/references/memo.md) | Complete selected release cached; native-ID protein membership, BGZF nucleotide indexing and batch extraction implemented. Original host context remains incomplete for some proviruses. |
 | MGnify | [deepclust-mgnify](../../deepclust-mgnify/SKILL.md) | [memo](../../deepclust-mgnify/references/memo.md) | Complete pinned occurrence and sequence-ID checks finished; mapped occurrences recovered. Historical assembly links found for some release misses; exact legacy gene-to-contig relations remain unresolved. |
 | AGNOSTOS | [deepclust-agnostos](../../deepclust-agnostos/SKILL.md) | [memo](../../deepclust-agnostos/references/memo.md) | Full AGNOSTOS release inspected and metadata retained; source DNA still required for HMP/OSD/Malaspina. Authorized HMP TBLASTN candidates remain separate from official parents. |

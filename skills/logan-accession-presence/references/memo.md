@@ -1,5 +1,12 @@
 # LOGAN accession presence procedure and memo
 
+## User decision rule
+
+The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
+Carry out explicit instructions as given. Ask the user before an unspecified
+choice, assumption, approach or scope change. Do not describe an assistant's
+implementation decision as a user request.
+
 Recorded2026-11-06. Use this for accession availability, including DeepClust SRC
 runs, without downloading or searching nucleotide assemblies.
 

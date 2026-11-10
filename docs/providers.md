@@ -6,7 +6,7 @@ Statuses below describe verified procedures and the example search as of
 | Source | Verified route | Remaining limits |
 |---|---|---|
 | NR | Internal protein-to-nucleotide relationships; public coded_by/IPG/ELink fallback; internal full-record fetch then public nuccore fallback | Explicit reasons for truly missing or failed links; suppressed public WP records can retain internal links |
-| IMG/M | Exact Ga/taxon project aliases, official inventories, restoration, full bundle or GFF/FNA, persistent gene-to-contig and FASTA indexes | Expanded-hit projects must be enrolled; annotation-version/legacy-ID gaps and provider authentication/service failures |
+| IMG/M | Exact Ga/taxon project aliases, official inventories, cached source files, requested-ID mapping and full-contig extraction | Expanded-hit projects must be enrolled; annotation-version/legacy-ID gaps and provider authentication/service failures |
 | MGnify | Full release occurrence Parquet, assembly/analysis mapping, exact source contig | v5 individual-contig endpoint; v4.1 processed assembly download; current-release misses have a completed historical assembly-link investigation; exact legacy gene-to-contig recovery remains unresolved |
 | TOPAZ | Public OSF original MAG GFF/FNA/FAA; exact gene IDs and protein validation | Both example proteins resolved; general source-MAG discovery is not fully automated |
 | MetaEuk | Original 2019_11 Tara nucleotide catalogue, exact encoded source scaffold | Source and release identity must be preserved |

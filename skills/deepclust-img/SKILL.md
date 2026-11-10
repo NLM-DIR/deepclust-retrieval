@@ -5,6 +5,13 @@ description: "Retrieve source nucleotide records from JGI IMG protein accessions
 
 # JGI IMG retrieval
 
+## User decision rule
+
+The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
+Carry out explicit instructions as given. Ask the user before an unspecified
+choice, assumption, approach or scope change. Do not describe an assistant's
+implementation decision as a user request.
+
 ## Source-controlled workspace
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
@@ -18,14 +25,13 @@ to this repository, and keep installed source memos synchronized.
 Read [the JGI IMG procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: full-project acquisition and persistent gene-to-contig/FASTA indexing resumed by explicit user request. Browser targeted export was validated but rejected for scale; the large Workspace FASTA job fails on a missing server BioPerl dependency. Read the latest memo before reusing historical scaffold-only instructions.
+Current scope: retrieve full original nucleotide contigs for downstream TBLASTN.
+Process only requested protein IDs. Preserve source files, official identifiers,
+full-contig outputs and contig-location metadata. Source-file presence and an
+exported, checked full contig are different checkpoints. Ask the user before
+choosing an unspecified approach or expanding processing to additional records.
 
-Reuse the documented cache and original release. Check live receipts before reporting status.
-Preserve all BLAST rows and official identifier mappings. Do not replace original source
-contigs with CDS or sequence-remapped newer assemblies. Record new verified steps and
-failed approaches in this source's memo and synchronize the installed and repository copies.
-
-Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+Use explicit job paths, accessions and external runtime/release configuration.
 
 For this user's JGI/Globus work, use **tolstoy@nih.gov** for the account,
 Globus username, notifications and replies. Verify the active JGI profile after
@@ -33,13 +39,7 @@ importing a replacement login response; a newly saved response is not necessaril
 the token used by workers. See the identity and token-activation procedure in
 [restoration diagnostics](references/restoration-diagnostics.md).
 
-Current user policy (2026-11-06): return to
-full project bundles/complete annotation-and-assembly pairs, re-download previously
-available deleted project data, and retain full data plus protein-to-contig and FASTA
-byte-offset indexes persistently for future BLAST runs. This authorization also
-covers the Metaclust JGI bridge using the shared cache. Use explicit
---acquisition-mode whole_project; preserve and reconcile restoration receipts.
-The earlier deletion was intentional but its retention policy has now changed.
+Full project bundles and complete source files remain cached for reuse.
 
 For failed tape-restoration submissions or missing web requests, read the
 [JGI restoration diagnostics](references/restoration-diagnostics.md). Distinguish

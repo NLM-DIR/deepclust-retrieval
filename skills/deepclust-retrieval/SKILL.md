@@ -5,6 +5,13 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## User decision rule
+
+The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
+Carry out explicit instructions as given. Ask the user before an unspecified
+choice, assumption, approach or scope change. Do not describe an assistant's
+implementation decision as a user request.
+
 ## Source-controlled workspace
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
@@ -76,7 +83,8 @@ For DeepClust hit-to-contig mapping, JGI metadata, file availability, restoratio
 or cache reuse, read [references/jgi-img.md](references/jgi-img.md). It documents
 the verified APIs, native project-ID parsing, authentication, size estimation,
 and persistent cache at `/netmnt/vast01/gp/home/tolstoy/IMG_cache/`.
-Reuse cached project GFF/FNA files and gene/contig indexes across searches.
+Reuse cached project source files, retrieved full contigs and contig-location data.
+The requested search is TBLASTN against full contigs; process supplied protein IDs only.
 Preserve full BLAST rows in result mappings and retrieve complete nucleotide
 contigs when requested. Protein-level SRC/MERC assemblies do not inherently
 provide original nucleotide contigs; source-specific resolvers must report

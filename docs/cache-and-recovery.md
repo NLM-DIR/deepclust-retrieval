@@ -32,14 +32,10 @@ Direct download failures can fall back to JGI's official grouped ZIP endpoint.
 Only the exact expected member is copied; source hashes are verified afterward.
 Dynamic incomplete ZIP downloads restart; verified source objects are reused.
 
-`acquire_ranked_img_projects.py` accepts a ranked project TSV, explicit rank
-range and batch size. Completed full-project indexes are reused. It validates
-the fresh exact project inventory, restores missing files when needed, downloads
-and verifies objects, and builds the corresponding full-project indexes. It
-waits for an existing cache writer before registration/indexing, avoiding the
-SQLite publication lock failure observed in an earlier parallel file trial.
-Verified staged objects are already in the checksum-addressed object directory;
-they may await SQL registration and indexing. Report that state distinctly.
+Retain verified source files, provider inventories, accepted restoration requests,
+full-contig exports and contig byte locations. Cache acquisition and retrieval
+of a requested protein's parent are distinct operations. The downstream search
+is TBLASTN against full nucleotide contigs.
 
 The original IMG queue was selected from 156 direct IMG BLAST subjects covering
 113 project labels. It resolved 98 projects; 15 labels remained unresolved.
@@ -96,10 +92,6 @@ absence. See each source memo for tested recovery commands and known failures.
 
 The source-controlled checkout is `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`. Earlier live jobs continue using their recorded `/home/tolstoy/LOGAN.dir/scripts/deepclust/` paths until completion. New jobs should use this repository. Source/data cache paths remain explicit, so moving code does not relocate or duplicate downloaded databases.
 
-
-## Index memory tuning
-
-`img_project_cache.py/index_cache_kib` configures SQLite page-cache memory while building full-project indexes. Its portable default is 65,536 KiB (64 MiB). An external `--defaults-file` can raise this for a large-memory server to reduce random filesystem reads. This controls memory per indexing connection and does not change the index schema or publish partial indexes. New builds read the setting; a running build retains its existing connection settings. Measure completed build timings before claiming a speedup.
 
 ## AGNOSTOS and HMP candidate searches
 

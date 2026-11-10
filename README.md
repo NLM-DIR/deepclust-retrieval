@@ -20,6 +20,12 @@ cache contents are external inputs.
 - [Editable report source](docs/project-report.md) · [Supporting evidence and validation](data/project-evidence.json)
 - [Detailed procedures for each database](skills/deepclust-retrieval/references/databases.md)
 
+## Requested search scope
+
+The downstream search is **TBLASTN against full nucleotide contigs**. Preserve
+source files and full-contig exports. Process the supplied protein accessions and
+ask the user before unspecified choices, assumptions or scope changes.
+
 ## Setup
 
 Python 3.11 is the tested interpreter. Install the recorded Python dependencies:

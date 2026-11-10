@@ -51,8 +51,10 @@ which of these sets is being counted.
 ## Retrieve complete source contigs
 
 Use the source-specific memo and matching release. NR supports internal mapping
-with public fallbacks. IMG needs full-project GFF/FNA or a bundle plus reusable
-gene and FASTA byte-offset indexes. MGnify needs complete occurrence metadata,
+with public fallbacks. IMG uses cached original source files to resolve the
+requested proteins to complete nucleotide contigs. The downstream search is
+TBLASTN against full contigs.
+MGnify needs complete occurrence metadata,
 exact assembly/analysis versions and the source contig name. See `providers.md`.
 
 `export_nucleotide_hit_rows.py` attaches task-state records to each original hit

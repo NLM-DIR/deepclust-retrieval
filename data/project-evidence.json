@@ -2227,51 +2227,6 @@
         "IMGVR_AA_validation": false,
         "IMGVR_taxon_ambiguous_exact_exports": 0
       },
-      "IMG_current_index_eligibility": {
-        "requested": 109599,
-        "statuses": {
-          "gene_not_in_cached_index": 5371,
-          "project_not_cached": 85567,
-          "indexed_relation_available": 15868,
-          "project_required": 2557,
-          "project_version_not_indexed": 236
-        },
-        "indexed_projects": 158,
-        "index_versions": 187,
-        "index_last_update_epoch": 1794070007.830749,
-        "new_indexed_eligible_since_frozen": 761,
-        "scope": "Read-only exact gene/contig/file/index relation; new eligible sequences have not been re-extracted or AA-validated in this audit",
-        "current_eligible_plus_IMGVR_any": 23059,
-        "current_eligible_plus_IMGVR_full": 23031,
-        "current_eligible_plus_IMGVR_region_only": 28,
-        "restoration_queue_states": {
-          "cached": 184
-        },
-        "project_status_counts": {
-          "gene_not_in_cached_index": 19,
-          "project_not_cached": 6305,
-          "indexed_relation_available": 80,
-          "project_required": 1,
-          "project_version_not_indexed": 5
-        },
-        "uncached_projects_dated_discovery": {
-          "snapshot": "2026-11-06T22:51:48-05:00; NOT current provider readiness",
-          "protein_counts": {
-            "no_exact_project_mapping": 16510,
-            "requires_restoration": 37306,
-            "restored_bundle_available": 20366,
-            "required_files_on_disk": 11124,
-            "error": 261
-          },
-          "project_counts": {
-            "no_exact_project_mapping": 1683,
-            "requires_restoration": 2994,
-            "restored_bundle_available": 1069,
-            "required_files_on_disk": 547,
-            "error": 12
-          }
-        }
-      },
       "provider_task_outcomes": {
         "nr": {
           "task_statuses": {
@@ -6468,45 +6423,115 @@
             ]
           },
           {
-            "result": "Current IMG read-only index eligibility",
+            "result": "IMG requested-ID full-contig retrieval",
+            "recorded_at": "2026-11-09T20:58:34.445454-05:00",
             "validation_gaps": [
-              "Eligible gene-contig joins were not re-extracted/sequence-validated in this audit",
-              "File/tape inventory is dated 2026-11-06, not current provider readiness"
+              "Identifier and nucleotide-record checks; no translation or amino-acid sequence comparison requested."
             ],
             "artifacts": [
               {
-                "role": "audit results",
-                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261108/audit.json",
+                "role": "input hit rows",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_hits.tsv",
                 "compute_sha256": true,
                 "state": "present",
-                "bytes": 26974,
-                "mtime_ns": 1794187251243585035,
-                "sha256": "7290f00ff8357816da850eb30dc6b403ba32788569787b7595d578286a1e1347",
+                "bytes": 3727,
+                "sha256": "a0cefab326fcb000af15927166b532f26eea18183e777f5c0ecf41e7823804b3",
                 "checksum_validation": "Full file SHA-256 verified in this audit"
               },
               {
-                "role": "current status by project",
-                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261108/IMG_current_status_by_project.tsv",
+                "role": "pinned source pairs",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/cached_source_pairs.json",
                 "compute_sha256": true,
                 "state": "present",
-                "bytes": 217992,
-                "mtime_ns": 1794187187533881196,
-                "sha256": "4ae41b9385ca30ec18227f0fd282f3068b3baa4e008e95a2ed5e855d486a8a8d",
+                "bytes": 3051,
+                "sha256": "af3ac6cf53efa43105162ab5ae1a39213503e99b9d7ef6372a3aba984d21c41e",
                 "checksum_validation": "Full file SHA-256 verified in this audit"
               },
               {
-                "role": "dated file-discovery inventory",
-                "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/expanded_project_inventory_20261106/catalogue/restoration_audit.tsv",
+                "role": "job configuration",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_job.json",
                 "compute_sha256": true,
                 "state": "present",
-                "bytes": 1040245,
-                "mtime_ns": 1794023508844660124,
-                "sha256": "09a741258778b3fb56f478fb108731d9210a67677b59bbf7a57dcb2bea943b89",
+                "bytes": 460,
+                "sha256": "2377a15ecc1a0831e3ea387fefefd9aa5941a59581b50fcfea54b82ad614a4f8",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "launch receipt",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_worker.launch.json",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 469,
+                "sha256": "1a87a9a015dc39b5ae7d885e54162f838df1416654ac6fa6947714971f122589",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "retrieval implementation",
+                "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/retrieve_img_requested_contigs.py",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 8456,
+                "sha256": "916de535b0e5a813bd926212ab6176b79e359fbe1f98decd02ea96b567ec2d39",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "full-contig mappings",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/protein_to_contig.tsv",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 11624,
+                "sha256": "2becc1d9b0006fa296a51989c3e37ad4a456a5c4887655920b08cac6b0d7222d",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "full-contig FASTA",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/full_contigs.fna",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 10349,
+                "sha256": "a3f368297d844d25d26d56916cfd97519822800d66a506977347271db24d2fb1",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "completion summary",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/summary.json",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 287,
+                "sha256": "413e32e171f8fa254237efe7b97b3eba27893b025f5b2328725cda6ac8daa47f",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "output validation",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/validation.json",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 229,
+                "sha256": "0f5852d9883f63b52ff37ab8d4e8605dfa0814d50a63ed00f794d36044ad6deb",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "exact source relationships",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/source_relationships.json",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 5963,
+                "sha256": "7e452fff0a8400ec2f08feb3c834e5b9a9a7daa294bf59aa2644e87f176c3f60",
+                "checksum_validation": "Full file SHA-256 verified in this audit"
+              },
+              {
+                "role": "deduplicated exported protein coverage",
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/current_export_coverage.json",
+                "compute_sha256": true,
+                "state": "present",
+                "bytes": 357,
+                "sha256": "67d97b65e4de7857ab01ff3c895125be780c0b13edb2f93d4af0912bb3fb35d9",
                 "checksum_validation": "Full file SHA-256 verified in this audit"
               }
             ]
           }
-        ]
+        ],
+        "updated_at": "2026-11-09T20:58:34.445454-05:00"
       },
       "final_NR_TSV_checksum": {
         "path": "/netmnt/vast01/cbb01/tolstoy/nr_category_comparison_20261108/NR_outside_input.representatives.tsv.gz",
@@ -8728,23 +8753,6 @@
           "protein_level_assembly_no_original_nucleotide_contig": 14
         }
       },
-      "IMG_current_index_eligibility": {
-        "requested": 109599,
-        "statuses": {
-          "project_not_cached": 84382,
-          "gene_not_in_cached_index": 5371,
-          "indexed_relation_available": 17053,
-          "project_required": 2557,
-          "project_version_not_indexed": 236
-        },
-        "indexed_projects": 170,
-        "index_versions": 199,
-        "scope": "Local exact relation eligibility; no new sequence extraction or AA validation",
-        "eligible_plus_IMGVR_any": 24119,
-        "eligible_plus_IMGVR_full": 24105,
-        "eligible_plus_IMGVR_region_only": 14,
-        "complete_file_version_entries": 340
-      },
       "IMG_verified_export_union": {
         "shared": 15107,
         "IMGVR_exact": 8564,
@@ -8774,13 +8782,6 @@
       },
       "IMG_original_enrolled_queue_states": {
         "cached": 184
-      },
-      "method": "Read-only task status counts; same project/gene/sequence/file/index joins as audit_report_evidence.py; current IMGVR host export combined by exact protein ID. No new extraction or provider mutation.",
-      "snapshot_fingerprint_scope": "SQLite local eligibility is a transaction snapshot; no full cache-database content checksum was calculated.",
-      "local_snapshot": {
-        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261108/provider_documentation_refresh_20261109.json",
-        "sha256": "e1f435cf00867c80b3ef26f9acb8e340a9f251aba32d0dd798b8997c29eb8c79",
-        "bytes": 2412
       },
       "latest_HMP_three_exact_published_files": [
         {
@@ -9008,512 +9009,367 @@
         "target_role": "metadata_miss only; numeric MGYP suffix normalized to MGYP + 12 digits"
       }
     },
-    "img_file_pair_repair_20261109": {
-      "scope": "Original search subjects, not expanded cluster-member counts",
-      "baseline": {
-        "IMG_original_subjects": 156,
-        "IMG_M_shared_cache_full_contigs_for_proteins": 110,
-        "additional_IMGVR_exact_full_contigs_for_proteins": 12,
-        "full_contig_proteins": 122,
-        "unresolved_proteins": 34,
-        "unresolved_subset_audited": 16
+    "IMG_requested_contig_retrieval_20261109": {
+      "method": "Exact requested protein-ID matches in official cached annotation; full FASTA parent records; only the supplied batch is processed",
+      "summary": {
+        "updated": "2026-11-09T20:58:34.445454-05:00",
+        "requested_proteins": 11,
+        "found_proteins": 11,
+        "unresolved_proteins": 0,
+        "input_rows": 11,
+        "mapping_rows": 11,
+        "full_contigs": 11,
+        "elapsed_seconds": 264.981,
+        "cache_read_only": true,
+        "translation_performed": false
       },
-      "diagnosis": {
-        "scope": "16 original IMG/M search subjects previously labeled gene_not_in_cached_index; 13 projects. Read-only source/cache audit, no translation or source similarity search.",
-        "counts": {
-          "proteins": 16,
-          "projects": 13,
-          "RNA_only_GFF_without_CDS": 4,
-          "exact_CDS_gene_present_but_scaffold_absent_from_paired_FASTA": 12,
-          "new_contigs_retrieved": 0
-        },
-        "checks": {
-          "all_project_aliases_match_inventory_GOLD_and_taxon": true,
-          "all_cached_GFF_and_FNA_objects_exist_and_match_expected_size": true,
-          "CDS_rows_confirmed_in_raw_GFF_for_remaining_12": true,
-          "complete_raw_FASTA_searches_confirm_scaffold_absence": true,
-          "full_object_checksums_recomputed": false,
-          "translation_performed": false
-        },
-        "findings": [
-          {
-            "protein": "Engineered_Metagenomes_JGI_Ga0455790_012056_2_586",
-            "project": "IMG_3300044557",
-            "native_gene": "Ga0455790_012056_2_586",
-            "gff_name": "Ga0455790_rfam_ncrna_tmrna.gff",
-            "fasta_name": "Ga0455790_contigs.fna",
-            "exact_gene_rows": 0,
-            "gff_scaffolds": [],
-            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
-            "required_asset": "Ga0455790_functional_annotation.gff or complete structural CDS GFF"
-          },
-          {
-            "protein": "Engineered_Metagenomes_JGI_Ga0499911_033995_2_856",
-            "project": "IMG_3300049691",
-            "native_gene": "Ga0499911_033995_2_856",
-            "gff_name": "Ga0499911_rfam_rrna.gff",
-            "fasta_name": "Ga0499911_contigs.fna",
-            "exact_gene_rows": 0,
-            "gff_scaffolds": [],
-            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
-            "required_asset": "Ga0499911_functional_annotation.gff or complete structural CDS GFF"
-          },
-          {
-            "protein": "Engineered_Metagenomes_JGI_Ga0499924_122417_3_338",
-            "project": "IMG_3300049710",
-            "native_gene": "Ga0499924_122417_3_338",
-            "gff_name": "Ga0499924_rfam_rrna.gff",
-            "fasta_name": "Ga0499924_contigs.fna",
-            "exact_gene_rows": 0,
-            "gff_scaffolds": [],
-            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
-            "required_asset": "Ga0499924_functional_annotation.gff or complete structural CDS GFF"
-          },
-          {
-            "protein": "Environmental_JGI_Aquatic_Ga0209467_14252821",
-            "project": "IMG_3300027719",
-            "native_gene": "Ga0209467_14252821",
-            "gff_name": "187175.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0209467_1425282"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "187175.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "Environmental_JGI_Aquatic_Ga0485829_0174711_323_991",
-            "project": "IMG_3300045972",
-            "native_gene": "Ga0485829_0174711_323_991",
-            "gff_name": "Ga0485829_rfam_ncrna_tmrna.gff",
-            "fasta_name": "Ga0485829_contigs.fna",
-            "exact_gene_rows": 0,
-            "gff_scaffolds": [],
-            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
-            "required_asset": "Ga0485829_functional_annotation.gff or complete structural CDS GFF"
-          },
-          {
-            "protein": "Environmental_JGI_NON_Aquatic_Ga0311351_112680751",
-            "project": "IMG_3300031722",
-            "native_gene": "Ga0311351_112680751",
-            "gff_name": "203233.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0311351_11268075"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "203233.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "Environmental_JGI_NON_Aquatic_Ga0311364_137377001",
-            "project": "IMG_3300031521",
-            "native_gene": "Ga0311364_137377001",
-            "gff_name": "202131.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0311364_13737700"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "202131.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0247611_112423121",
-            "project": "IMG_3300028591",
-            "native_gene": "Ga0247611_112423121",
-            "gff_name": "192422.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0247611_11242312"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "192422.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0247611_124364331",
-            "project": "IMG_3300028591",
-            "native_gene": "Ga0247611_124364331",
-            "gff_name": "192422.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0247611_12436433"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "192422.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0310690_114512271",
-            "project": "IMG_3300033463",
-            "native_gene": "Ga0310690_114512271",
-            "gff_name": "207661.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0310690_11451227"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "207661.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0310695_106987461",
-            "project": "IMG_3300032007",
-            "native_gene": "Ga0310695_106987461",
-            "gff_name": "203882.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0310695_10698746"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "203882.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0310697_116623891",
-            "project": "IMG_3300032030",
-            "native_gene": "Ga0310697_116623891",
-            "gff_name": "203883.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0310697_11662389"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "203883.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0310697_122592291",
-            "project": "IMG_3300032030",
-            "native_gene": "Ga0310697_122592291",
-            "gff_name": "203883.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0310697_12259229"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "203883.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0326511_102360493",
-            "project": "IMG_3300031867",
-            "native_gene": "Ga0326511_102360493",
-            "gff_name": "203701.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0326511_10236049"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "203701.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0326511_106098682",
-            "project": "IMG_3300031867",
-            "native_gene": "Ga0326511_106098682",
-            "gff_name": "203701.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0326511_10609868"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "203701.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          },
-          {
-            "protein": "HostAssociated_JGI_Ga0326512_103931402",
-            "project": "IMG_3300032038",
-            "native_gene": "Ga0326512_103931402",
-            "gff_name": "203652.assembled.gff",
-            "fasta_name": "final.contigs.fasta",
-            "exact_gene_rows": 1,
-            "gff_scaffolds": [
-              "Ga0326512_10393140"
-            ],
-            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
-            "required_asset": "203652.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
-          }
-        ],
-        "source_receipts": [
-          {
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/initial_chain_audit.json",
-            "bytes": 35278,
-            "sha256": "1ecddde8c67cff2bd97780557975785ed25737860690d9b799b7b6a55b01c5f8"
-          },
-          {
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/matching_project_inventories.json",
-            "bytes": 326824,
-            "sha256": "624d63860b765e07f8efa71029382dd01cc07da375edd4215d0556b5d4e63d78"
-          },
-          {
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/raw_fasta_header_audit.json",
-            "bytes": 3491,
-            "sha256": "b4d7e8fd3d91460a607e6f0eb0cf9d658d95252ff66960cf7d0249fccc1ce5e7"
-          },
-          {
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/raw_source_audit.json",
-            "bytes": 10458,
-            "sha256": "589dfbaa00985f056c5ce3b0cf4365d07567ea2670996ce9194379a6145d831a"
-          }
-        ]
+      "validation": {
+        "validated_input_rows": 11,
+        "original_columns_preserved": true,
+        "protein_sequences_preserved": true,
+        "full_contig_headers_lengths_and_hashes_valid": true,
+        "total_nucleotides": 8749,
+        "translation_performed": false
       },
-      "repair": {
-        "code_commit": "f8115ac4e07b0ecc8317f12242cc1ea66a647727",
-        "selectors_fixed": [
-          "plan_img_downloads.py",
-          "acquire_ranked_img_projects.py",
-          "acquire_imgvr_parent_projects.py",
-          "img_project_cache.py bundle ingestion",
-          "manage_img_restoration.py exact queued file versions"
-        ],
-        "validation": "CDS identifiers required; all indexed GFF scaffold IDs must exist in paired FASTA; historical false complete receipts cannot skip acquisition",
-        "incompatible_derived_receipts_corrected": 13,
-        "source_objects_deleted": 0,
-        "ready_projects": 12,
-        "archived_projects": 1,
-        "planned_source_bytes_including_reused_components": 49698141019,
-        "provider_capacity": {
-          "http_status": 200,
-          "available_disk_space": 0,
-          "daily_disk_remaining": 10995116277760
-        },
-        "submitted_new_restoration_requests": 0,
-        "restoration_blocker": "Provider reports zero available staging space; daily allowance remains available",
-        "main_status": {
-          "started": "2026-11-09T20:02:24.653378-05:00",
-          "projects": {
-            "Ga0499924": {
-              "state": "acquired",
-              "project_key": "IMG_3300049710",
-              "versions": {
-                "bundle": "0447711fe81e002997f30caa6603d5f7866bc94c25b77f0a0325db319e5a2d4e"
-              }
+      "source_projects": 8,
+      "source_inputs": [
+        {
+          "project": "Ga0311364",
+          "project_key": "IMG_3300031521",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "6e719f7f9bf5b5c74391206786610bad22f56295a8ab5b595c0d4ebb5a7dcd93",
+              "file_id": "5beaa0a046d1e66b06c34262",
+              "name": "202131.assembled.gff",
+              "bytes": 2150718087,
+              "md5": "678bcda42206e2457a67542546c7229f",
+              "sha256": "e9f92a55dd73e75638649a6a01243c1d03d857b4f528e40008ce1ffcdb5cbbfe",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/e9f92a55dd73e75638649a6a01243c1d03d857b4f528e40008ce1ffcdb5cbbfe",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
             },
-            "Ga0499911": {
-              "state": "restoration_required",
-              "files": [
-                {
-                  "file_id": "61b491158277d7ede6056cfa",
-                  "file_name": "3300049691.tar.gz",
-                  "role": "bundle",
-                  "bytes": 394273980,
-                  "md5": "b6ce637b3f49d763703b86d9d071c571",
-                  "file_status": "PURGED",
-                  "project_key": "IMG_3300049691",
-                  "projects": [
-                    "Ga0499911"
-                  ],
-                  "organism_id": "IMG_AP-1322701",
-                  "top_hit": "61b491158277d7ede6056cf2"
-                }
-              ]
-            },
-            "Ga0209467": {
-              "state": "acquired",
-              "project_key": "IMG_3300027719",
-              "versions": {
-                "gff": "a04aaf53585688cda2f4ceb74978625ef3970f340e452fcd1794b0821f0cd577",
-                "nucleotide": "7bf81a6533e85da423bc96e6df9417d2cb86233d8eec8a997e62bfda3487a35f"
-              }
-            },
-            "Ga0455790": {
-              "state": "acquired",
-              "project_key": "IMG_3300044557",
-              "versions": {
-                "bundle": "aa544c8604a996c53a4808ed7840171f57c9c52f2f357d4ca802770c72e2fd0a"
-              }
-            },
-            "Ga0485829": {
-              "state": "acquired",
-              "project_key": "IMG_3300045972",
-              "versions": {
-                "bundle": "f5bdd9f2de2711e4e17f8546015b4e39b8a35f4a951f1616aed38152ab0baa90"
-              }
-            },
-            "Ga0311364": {
-              "state": "acquired",
-              "project_key": "IMG_3300031521",
-              "versions": {
-                "gff": "6e719f7f9bf5b5c74391206786610bad22f56295a8ab5b595c0d4ebb5a7dcd93",
-                "nucleotide": "416539ce084e0938a12aec3e4da3d62941ba4c1fa67aed7c0719be49d99f3ef0"
-              }
-            },
-            "Ga0247611": {
-              "state": "acquired",
-              "project_key": "IMG_3300028591",
-              "versions": {
-                "gff": "4cb748fdba8b8691a6cc97ddec22d6d52400e9d5cc61cc23a122ae028a53243d",
-                "nucleotide": "17b9cc25366c72198e73146d1a19229f39a44fe6cc241e5488e126b400aa43dd"
-              }
+            {
+              "role": "nucleotide",
+              "version_key": "416539ce084e0938a12aec3e4da3d62941ba4c1fa67aed7c0719be49d99f3ef0",
+              "file_id": "5beaa09c46d1e66b06c3425c",
+              "name": "202131.assembled.fna",
+              "bytes": 5255017227,
+              "md5": "a59271c6a7ff6c7154743ba2f2f6a47c",
+              "sha256": "351fae81f007e62b07d69d5b83fac358462602f10259a876221852cab9648dcb",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/351fae81f007e62b07d69d5b83fac358462602f10259a876221852cab9648dcb",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
             }
-          },
-          "stage": "acquiring",
-          "updated": "2026-11-09T20:10:24.180475-05:00"
+          ]
         },
-        "early_validation_status": {
-          "started": "2026-11-09T20:05:59.689807-05:00",
-          "projects": {
-            "Ga0209467": {
-              "state": "indexed",
-              "project_key": "IMG_3300027719",
-              "versions": {
-                "gff": "a04aaf53585688cda2f4ceb74978625ef3970f340e452fcd1794b0821f0cd577",
-                "nucleotide": "7bf81a6533e85da423bc96e6df9417d2cb86233d8eec8a997e62bfda3487a35f"
-              }
+        {
+          "project": "Ga0247611",
+          "project_key": "IMG_3300028591",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "4cb748fdba8b8691a6cc97ddec22d6d52400e9d5cc61cc23a122ae028a53243d",
+              "file_id": "5b517e4964d0b3516a605b63",
+              "name": "192422.assembled.gff",
+              "bytes": 1463438270,
+              "md5": "b76b92191e6db9c7fb88f27ae3742cf4",
+              "sha256": "9ae27213a6ffd34423b1e9756873f3acb2c13fba143ae748c6c59925aceac709",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/9ae27213a6ffd34423b1e9756873f3acb2c13fba143ae748c6c59925aceac709",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
             },
-            "Ga0455790": {
-              "state": "indexed",
-              "project_key": "IMG_3300044557",
-              "versions": {
-                "bundle": "aa544c8604a996c53a4808ed7840171f57c9c52f2f357d4ca802770c72e2fd0a"
-              }
-            },
-            "Ga0499924": {
-              "state": "indexed",
-              "project_key": "IMG_3300049710",
-              "versions": {
-                "bundle": "0447711fe81e002997f30caa6603d5f7866bc94c25b77f0a0325db319e5a2d4e"
-              }
+            {
+              "role": "nucleotide",
+              "version_key": "17b9cc25366c72198e73146d1a19229f39a44fe6cc241e5488e126b400aa43dd",
+              "file_id": "5b517e4764d0b3516a605b5d",
+              "name": "192422.assembled.fna",
+              "bytes": 4040745646,
+              "md5": "a23686dbeadfec29063330f084632240",
+              "sha256": "3d9712243dc2891bf12487ec77b3f27293749506cc2e7483104fb2cdce8f6a1d",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/3d9712243dc2891bf12487ec77b3f27293749506cc2e7483104fb2cdce8f6a1d",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
             }
-          },
-          "stage": "complete",
-          "updated": "2026-11-09T20:12:17.012496-05:00",
-          "extraction": {
-            "updated": "2026-11-09T20:12:17.001787-05:00",
-            "status": "finished_with_unresolved",
-            "input_rows": 16,
-            "mapping_rows": 16,
-            "requested_proteins": 16,
-            "found_proteins": 3,
-            "not_found_proteins": 13,
-            "full_contigs": 3,
-            "counts": {
-              "found": 3,
-              "project_version_not_indexed": 13
-            },
-            "cache_only": true,
-            "input": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/input_hits.tsv",
-            "input_sha256": "e8740087582c50b24a726fdbae6c0100042c291e62157a6bb79514a304ad1753",
-            "cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
-            "protein_column": "member_id",
-            "project": null,
-            "project_column": null,
-            "nucleotide_version": null,
-            "fields": [
-              "qseqid",
-              "sseqid",
-              "pident",
-              "length",
-              "mismatch",
-              "gapopen",
-              "qstart",
-              "qend",
-              "sstart",
-              "send",
-              "evalue",
-              "bitscore",
-              "cluster_id",
-              "member_id",
-              "member_sequence"
-            ],
-            "verify_objects": false
-          }
+          ]
         },
-        "tests": "Full suite: 189 passed before two additional regression cases; final focused file: six tests passed. Ranked acquisition fixture also passed after sharing exact identity/selection logic.",
-        "execution_provenance": "Repair workers launched from the working tree before packaging; f8115ac identifies the initial maintained fix, not a verified byte-identical executing source. Later maintained source checksums are recorded separately."
+        {
+          "project": "Ga0310697",
+          "project_key": "IMG_3300032030",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "426e5d094becf9f5c9d700b646aa76d8910e4fde7a953b5c3c9727d17fe01e41",
+              "file_id": "5c095c0646d1e64a530f8f48",
+              "name": "203883.assembled.gff",
+              "bytes": 1267679657,
+              "md5": "e88943b02d5e5f22339d4344bb1ab0cf",
+              "sha256": "3efb4d4d4ec8d9bf9bcf7b42cde17776c7b537eaa69ef39f4a63b9c9ad2fed9b",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/3efb4d4d4ec8d9bf9bcf7b42cde17776c7b537eaa69ef39f4a63b9c9ad2fed9b",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            },
+            {
+              "role": "nucleotide",
+              "version_key": "52053c0ddf1b9622995ccfdf32f8e93d6ba1ced8a890fad8f9087740ad8be507",
+              "file_id": "5c095c0446d1e64a530f8f42",
+              "name": "203883.assembled.fna",
+              "bytes": 3581580211,
+              "md5": "9d305998ed3c34edd1c5ba8d5a827731",
+              "sha256": "0b84d1d5056382fc20e0a8d9193db759b2114c1882ce032e73f0106de6117ecf",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/0b84d1d5056382fc20e0a8d9193db759b2114c1882ce032e73f0106de6117ecf",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            }
+          ]
+        },
+        {
+          "project": "Ga0310690",
+          "project_key": "IMG_3300033463",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "f7ba3594a2c192addfa54761c5996c400cd8e03487b19d73a636572898e83285",
+              "file_id": "5c727d9b46d1e60f5f442ed2",
+              "name": "207661.assembled.gff",
+              "bytes": 2036148101,
+              "md5": "4086e59e2d4aecc99292ec15792168e3",
+              "sha256": "5a43b6232dee03ddca498d7f6dbc7eb8c6b098c7dc72ad8c22d15fed5fb325d4",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/5a43b6232dee03ddca498d7f6dbc7eb8c6b098c7dc72ad8c22d15fed5fb325d4",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            },
+            {
+              "role": "nucleotide",
+              "version_key": "2bb3225d6d7aece7e42ad89711fb440b9a59681ed4211846fb02d7b2aa81a86b",
+              "file_id": "5c727d9946d1e60f5f442ecc",
+              "name": "207661.assembled.fna",
+              "bytes": 5225313639,
+              "md5": "8edcd0cb089324f5060f878bbf523cd2",
+              "sha256": "bced8ec6423781c0f9378a59187777787ae0a69a23ba926aac7cdcc9d7445262",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/bced8ec6423781c0f9378a59187777787ae0a69a23ba926aac7cdcc9d7445262",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            }
+          ]
+        },
+        {
+          "project": "Ga0311351",
+          "project_key": "IMG_3300031722",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "9626e72c0466b0dc2ac5cad12867ac24ce7ca77f58c432b6fa0c91302c5265f4",
+              "file_id": "5bf49ee246d1e61e989e38ba",
+              "name": "203233.assembled.gff",
+              "bytes": 1993587523,
+              "md5": "ed2f9b503f6b746d5559176c3ae387a9",
+              "sha256": "66ef3b39b973700423e32682029e4b87d91a52a4642d41a75c2aa70dd4e477b1",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/66ef3b39b973700423e32682029e4b87d91a52a4642d41a75c2aa70dd4e477b1",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            },
+            {
+              "role": "nucleotide",
+              "version_key": "33f64c4fe76025e9705fa4fc5bf041ed0ac8a2cb222c56cc0c5c1edc7c6dab25",
+              "file_id": "5bf49ee046d1e61e989e38b4",
+              "name": "203233.assembled.fna",
+              "bytes": 4250328567,
+              "md5": "8c10ada87ce3ce086752efb3cbe46145",
+              "sha256": "6d71ae9a6dad48aa373257745b51dbaf39958ad3b295cd46419d1e177e7f5f12",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/6d71ae9a6dad48aa373257745b51dbaf39958ad3b295cd46419d1e177e7f5f12",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            }
+          ]
+        },
+        {
+          "project": "Ga0310695",
+          "project_key": "IMG_3300032007",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "fff7f49890d5fa004c998e8be390c53b7ef005393dfe7d69f15772dba90faf3f",
+              "file_id": "5c087d2b46d1e64a530f8ad9",
+              "name": "203882.assembled.gff",
+              "bytes": 757420324,
+              "md5": "a3ad0dc63e159e7b1b413d74663f4395",
+              "sha256": "1bdc77410e38d79b15bfe7e6e0249b3859ed6764636eaf1c84ca783283c4eb5b",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/1bdc77410e38d79b15bfe7e6e0249b3859ed6764636eaf1c84ca783283c4eb5b",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            },
+            {
+              "role": "nucleotide",
+              "version_key": "d1c24a77355bcd7326c2522386caf15d390725875a0d1359f2ca585e8eaebd72",
+              "file_id": "5c087d2946d1e64a530f8ad3",
+              "name": "203882.assembled.fna",
+              "bytes": 2518996356,
+              "md5": "5cec19644bc98bc98ab640ba0db428de",
+              "sha256": "0b6c4a9c04682a24d202cf9f97b560bdc875be26ea9790fa4ec148f3c23e99d5",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/0b6c4a9c04682a24d202cf9f97b560bdc875be26ea9790fa4ec148f3c23e99d5",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            }
+          ]
+        },
+        {
+          "project": "Ga0326512",
+          "project_key": "IMG_3300032038",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "283c2603132fa805cbe49cb9ca10036c509a2fcf693ce87cfc1cb52798fbbc54",
+              "file_id": "5c09aaed46d1e64a530f9742",
+              "name": "203652.assembled.gff",
+              "bytes": 953539920,
+              "md5": "7e103bcf5799ab47488b32903008c4e6",
+              "sha256": "092f56bfdde0356dc7da59c6e8a74bdefe46568e8c9a946cb7c238ae963ae696",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/092f56bfdde0356dc7da59c6e8a74bdefe46568e8c9a946cb7c238ae963ae696",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            },
+            {
+              "role": "nucleotide",
+              "version_key": "e4588275c91762335174df8c18154f1db4f6f43464339dce45698d719f0fde6a",
+              "file_id": "5c09aaeb46d1e64a530f973c",
+              "name": "203652.assembled.fna",
+              "bytes": 2449885941,
+              "md5": "13c926b56f7772c30b2dc2bfcee79b35",
+              "sha256": "82f68c411ca0cdb80b1657ec75df4b13e6a362150eaa5a924d983296296f7fba",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/82f68c411ca0cdb80b1657ec75df4b13e6a362150eaa5a924d983296296f7fba",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            }
+          ]
+        },
+        {
+          "project": "Ga0326511",
+          "project_key": "IMG_3300031867",
+          "files": [
+            {
+              "role": "annotation",
+              "version_key": "5cb94eef0bbea447f85465b7610a6cfbaf1790cb7b46245798f68d01fda53be2",
+              "file_id": "5c015fc146d1e61e989ea3da",
+              "name": "203701.assembled.gff",
+              "bytes": 1409520760,
+              "md5": "5f7e13e4940eeeb752baf16bab7c5314",
+              "sha256": "6ca1b5685ab23bafb1396f9e34bcbf119f83a8aa1dacb3d1c992d626a16d2bbd",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/6ca1b5685ab23bafb1396f9e34bcbf119f83a8aa1dacb3d1c992d626a16d2bbd",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            },
+            {
+              "role": "nucleotide",
+              "version_key": "2c8681125a5aa52734b44a93819271cb0c4e41b33501ae59e644f519649e77e4",
+              "file_id": "5c015fbd46d1e61e989ea3d4",
+              "name": "203701.assembled.fna",
+              "bytes": 3654572303,
+              "md5": "4b9722e0fd45f27a1f58c91c5f37e6c4",
+              "sha256": "dfb1fce9ece3c02b25d87a4f7100d4d5ca14e761bd0c0aa5739791815157caf8",
+              "object_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/dfb1fce9ece3c02b25d87a4f7100d4d5ca14e761bd0c0aa5739791815157caf8",
+              "fingerprint_scope": "Previously verified immutable source; whole-object checksum not recomputed in this retrieval"
+            }
+          ]
+        }
+      ],
+      "execution_commit": "47d1b1ce3fe509cb9efdd8a9eee9291c7e7200a4",
+      "execution_script_sha256": "916de535b0e5a813bd926212ab6176b79e359fbe1f98decd02ea96b567ec2d39",
+      "current_export_coverage": {
+        "new_proteins": 15,
+        "new_outside_previous_exports": 15,
+        "IMG_M_proteins_with_export": 15122,
+        "IMG_wide_any_nucleotide_proteins": 22367,
+        "IMG_wide_full_original_scaffold_proteins": 22353,
+        "IMG_wide_region_only_proteins": 14,
+        "original_hit_proteins": 156,
+        "original_hit_full_contig_proteins": 137,
+        "original_hit_unresolved_proteins": 19
       },
       "artifacts": [
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/repair_plan.json",
-          "bytes": 11021,
-          "sha256": "500143b61672887774e372d95d8a97f4368d48c2afad8cda9243bd05b13113c1"
+          "role": "input hit rows",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_hits.tsv",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 3727,
+          "sha256": "a0cefab326fcb000af15927166b532f26eea18183e777f5c0ecf41e7823804b3",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/job.json",
-          "bytes": 588,
-          "sha256": "cdbd7fdadb9682e8cb35c068c1d45d50bf94ac0b2435bd58d504987a2410999c"
+          "role": "pinned source pairs",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/cached_source_pairs.json",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 3051,
+          "sha256": "af3ac6cf53efa43105162ab5ae1a39213503e99b9d7ef6372a3aba984d21c41e",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/worker.launch.json",
-          "bytes": 415,
-          "sha256": "dd2c9c85442ff4861f465872d2e9a486cf99556fe3e5975e3bdd35d8b1972283"
+          "role": "job configuration",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_job.json",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 460,
+          "sha256": "2377a15ecc1a0831e3ea387fefefd9aa5941a59581b50fcfea54b82ad614a4f8",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_job.json",
-          "bytes": 593,
-          "sha256": "08a845aaefcbce99bb6649eb80aff9ec5841daf8721c54bfdf05eaf7c50ea2b2"
+          "role": "launch receipt",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_worker.launch.json",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 469,
+          "sha256": "1a87a9a015dc39b5ae7d885e54162f838df1416654ac6fa6947714971f122589",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_worker.launch.json",
-          "bytes": 372,
-          "sha256": "dbe25df9ff8717806b078395a59af00a90ee3d886423d36c7a9469e4198c4af3"
+          "role": "retrieval implementation",
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/retrieve_img_requested_contigs.py",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 8456,
+          "sha256": "916de535b0e5a813bd926212ab6176b79e359fbe1f98decd02ea96b567ec2d39",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/capacity_check.json",
-          "bytes": 96,
-          "sha256": "cbd90ee943d827fcbb42dd9848a0f3d697621e17dc2a456cb03f1018b604e890"
+          "role": "full-contig mappings",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/protein_to_contig.tsv",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 11624,
+          "sha256": "2becc1d9b0006fa296a51989c3e37ad4a456a5c4887655920b08cac6b0d7222d",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_run/retrieved/protein_to_contig.tsv",
-          "bytes": 8458,
-          "sha256": "51c13b32d23d61f6746976d31b6fc6445d9a905588ce625ffe7ce28e6112fd03"
+          "role": "full-contig FASTA",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/full_contigs.fna",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 10349,
+          "sha256": "a3f368297d844d25d26d56916cfd97519822800d66a506977347271db24d2fb1",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_run/retrieved/full_contigs.fna",
-          "bytes": 4367,
-          "sha256": "e95b89e172a5e348ae29b1fe41486b8ce90cabe5763c3a8c39b4f55cf58944bb"
+          "role": "completion summary",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/summary.json",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 287,
+          "sha256": "413e32e171f8fa254237efe7b97b3eba27893b025f5b2328725cda6ac8daa47f",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_run/retrieved/summary.json",
-          "bytes": 961,
-          "sha256": "f78ec3a7bc18f393e16221144b578cb6a95ae7dc07d1875c09bc996f2596c9e3"
-        }
-      ],
-      "verified_checkpoint": {
-        "updated": "2026-11-09T20:12:17.012496-05:00",
-        "repaired_proteins": 3,
-        "original_IMG_subjects_with_full_contig": 125,
-        "original_IMG_subjects_still_without_exported_full_contig": 31,
-        "subset_remaining_ready_source_proteins": 12,
-        "subset_remaining_archived_source_proteins": 1,
-        "new_full_contigs": [
-          {
-            "protein": "Engineered_Metagenomes_JGI_Ga0455790_012056_2_586",
-            "contig": "Ga0455790_012056",
-            "length": 3157
-          },
-          {
-            "protein": "Engineered_Metagenomes_JGI_Ga0499924_122417_3_338",
-            "contig": "Ga0499924_122417",
-            "length": 339
-          },
-          {
-            "protein": "Environmental_JGI_Aquatic_Ga0209467_14252821",
-            "contig": "Ga0209467_1425282",
-            "length": 425
-          }
-        ],
-        "validation": "Exact official gene-to-scaffold links; full FASTA records; indexed length/header and nucleotide alphabet checks. No translation or AA identity validation performed."
-      },
-      "maintained_source_checksums": [
-        {
-          "path": "scripts/deepclust/img_file_selection.py",
-          "sha256": "ac9483f23cc10943b96d3dee13a0a91c7202b3772196a60ae7c61f5eecd4e4da"
+          "role": "output validation",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/validation.json",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 229,
+          "sha256": "0f5852d9883f63b52ff37ab8d4e8605dfa0814d50a63ed00f794d36044ad6deb",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "scripts/deepclust/img_project_cache.py",
-          "sha256": "88fc4f476dab7532b7160231821e60cdbd26b22d041e96f1f3c9468a9c539aac"
+          "role": "exact source relationships",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/source_relationships.json",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 5963,
+          "sha256": "7e452fff0a8400ec2f08feb3c834e5b9a9a7daa294bf59aa2644e87f176c3f60",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         },
         {
-          "path": "scripts/deepclust/repair_img_project_indexes.py",
-          "sha256": "75f73f8a133dfd56fb3a8787d67a067dc2f6046dff993469d54c6db89c8b598c"
-        },
-        {
-          "path": "scripts/deepclust/manage_img_restoration.py",
-          "sha256": "4cc28d8a16aa72630e387cd5eac47dc8c387357d4a421636c8408deee4239e8b"
+          "role": "deduplicated exported protein coverage",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/current_export_coverage.json",
+          "compute_sha256": true,
+          "state": "present",
+          "bytes": 357,
+          "sha256": "67d97b65e4de7857ab01ff3c895125be780c0b13edb2f93d4af0912bb3fb35d9",
+          "checksum_validation": "Full file SHA-256 verified in this audit"
         }
       ]
     }

@@ -1,7 +1,7 @@
 # Selected IMG/M scaffold retrieval
 
 Production acquisition uses complete project bundles or annotation/assembly pairs
-and persistent gene-to-contig indexes. The former scaffold-only policy was
+and full nucleotide contigs.  The former scaffold-only policy was
 withdrawn by the user. This guide describes the optional targeted export route;
 it is not the default acquisition plan for thousands of genes.
 
@@ -172,7 +172,7 @@ most ten scaffolds per call; long requests are split. This route was rejected
 for the main workload because of its measured throughput. A background Workspace
 FASTA export failed inside JGI with `Can't locate Bio/Perl.pm`; it did not produce
 sequences. Neither repeated submissions nor token refresh repairs that provider
-installation. Use full-project acquisition and persistent indexes for the main
+installation. Use cached source files and full-contig retrieval for the main
 workflow, and consult the canonical report for measured outcomes and current
 service blockers. Retain the selected-scaffold adapter for small explicit jobs
 and importing user-supplied official mappings.

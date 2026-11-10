@@ -274,7 +274,7 @@ before transfer, pins successful inventories across resume, and records all exac
 file IDs, checksums and source-byte estimates.
 
 The independent batch restoration queue is under the configured workdir; the
-immutable sequence/annotation objects and indexes go into the shared IMG cache.
+immutable source files go into the shared IMG cache.
 Ready transfers proceed independently of tape restoration. Authenticated service
 responses determine access; after rejection, the worker waits for a token-file
 change without repeatedly submitting requests. Accepted restoration requests are
@@ -296,20 +296,19 @@ change the existing access-token file. Once imported, the refresh watcher can
 maintain that session using the documented OAuth refresh procedure.
 
 
-### Repair incompatible IMG annotation/assembly pairs
+### IMG full-contig retrieval
 
-`img_file_selection.py` is shared by download planning, ranked acquisition,
-IMG/VR parent acquisition and bundle ingestion. RNA/feature-only GFF files cannot
-serve as CDS annotations, and raw assembly names cannot replace their matching
-annotated FNA without an authoritative crosswalk. Index publication checks CDS
-presence and exact scaffold coverage. Historical incompatible receipts no longer
-satisfy acquisition's completed-index check.
+The downstream search is TBLASTN against full original nucleotide contigs. Reuse
+verified source files and preserve whole retrieved records, source identifiers and
+all original hit columns. `img_file_selection.py` records source compatibility
+rules; RNA-only annotation tracks and incompatible FASTA identifiers cannot
+establish the requested protein's original parent contig.
 
-`repair_img_project_indexes.py --config /path/job.json` accepts an explicit plan
-and re-exports the supplied hit rows after acquisition/indexing. Configuration keys
-are `workdir`, `plan`, `input`, `protein_column`, `cache`, `token_file`,
-`download_base_url`, and `download_workers`. External runtime/source overrides are supported through
-`--defaults-file` and `--sources-file`. The plan is a list of projects with
-`project`, `taxon`, and `files` in the existing acquisition-plan schema. Run under
-nohup with separate log and launch receipts. Missing archived files remain explicit;
-this driver does not submit duplicate restoration requests or delete cache objects.
+
+`retrieve_img_requested_contigs.py --config /path/job.json` scans cached source
+annotations for supplied IDs and extracts full parent contigs. The configuration
+contains explicit `input`, `source_pairs`, `protein_column`, `cache`, and `output`.
+The source-pair manifest supplies each project key and exact annotation/nucleotide
+version. Outputs are `protein_to_contig.tsv`, `full_contigs.fna`, per-project source
+relationships and a completion summary. Source cache contents remain read-only;
+no translation or sequence-similarity search is performed.

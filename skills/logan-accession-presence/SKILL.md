@@ -5,6 +5,13 @@ description: Check whether SRA runs or SRA-derived protein accessions have LOGAN
 
 # LOGAN accession presence
 
+## User decision rule
+
+The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
+Carry out explicit instructions as given. Ask the user before an unspecified
+choice, assumption, approach or scope change. Do not describe an assistant's
+implementation decision as a user request.
+
 Read [the procedure and evidence memo](references/memo.md).
 Reuse the local catalogue before acquiring metadata. Distinguish contig/unitig
 availability, old catalogue evidence, live404, forbidden access and network errors.

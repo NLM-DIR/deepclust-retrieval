@@ -9,10 +9,9 @@
   explicitly requests it. Do not assume a genetic code for identifier-based retrieval.
 - Use official mappings. Do not silently substitute a newer assembly or infer a
   parent from a homologous sequence. SRC/MERC LOGAN trials are documented candidates.
-- Reuse the persistent IMG full-project cache and completed source indexes. Full
-  IMG bundles/annotation-and-assembly pairs are authorized for selected projects;
-  retain verified originals and indexes for future searches. Do not prune them
-  automatically. Respect each explicitly requested ranked batch/range.
+- The requested search is TBLASTN against full nucleotide contigs. Process only
+  the supplied protein IDs. Preserve downloaded project files, provider metadata,
+  restoration records, full-contig exports and contig-location data.
 - Reuse LOGAN BLAST databases. Stream construction and remove owned temporary
   compressed/decompressed full FASTA only after successful DB validation. Extract
   full matching contigs with `blastdbcmd`.
@@ -22,3 +21,10 @@
   large data out of Git. Use the sample configs as templates, not job defaults.
 - Run the relevant fixture tests. Do not execute a production download/search as
   a routine test. Check worker identity before signaling a live job.
+
+## User decision rule
+
+The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
+Carry out explicit instructions as given. Ask the user before an unspecified
+choice, assumption, approach or scope change. Do not describe an assistant's
+implementation decision as a user request.

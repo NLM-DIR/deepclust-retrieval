@@ -1,5 +1,12 @@
 # MGnify: current retrieval procedure
 
+## User decision rule
+
+The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
+Carry out explicit instructions as given. Ask the user before an unspecified
+choice, assumption, approach or scope change. Do not describe an assistant's
+implementation decision as a user request.
+
 Reviewed 2026-11-09. The pinned 2026_07 full occurrence metadata download and
 all-target scan are complete. Earlier download-speed checkpoints and representative
 API coverage are not the current retrieval status. Current production unresolved

@@ -4,18 +4,25 @@ Read this reference when mapping DeepClust JGI proteins to nucleotide contigs,
 inspecting IMG project files, preparing restoration requests, or reusing project
 downloads. The user selected the persistent cache location below.
 
+## Full-contig retrieval
+
+The requested workflow retrieves full original nucleotide contigs for TBLASTN.
+Keep source files, provider metadata, restoration records, full-contig exports and
+contig byte locations. Process the supplied protein IDs. Ask before an unspecified
+approach or scope change.
+
 ## Persistent locations and scripts
 
 Cache root: `/netmnt/vast01/gp/home/tolstoy/IMG_cache/`.
 Keep project assets here across searches; run-specific hit tables and results can
 remain under their search directories on VAST.
 
-Scripts live in `/home/tolstoy/LOGAN.dir/scripts/deepclust/`:
+Scripts live in `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/`:
 
 - `download_img_catalogue.py`: download/reuse public GOLD Excel exports and build
   `catalogue/metadata.sqlite`.
 - `img_project_cache.py`: register project aliases; checksum, cache and reuse
-  versioned files; resume compatible HTTP GET downloads; index GFF and full FASTA.
+  versioned files and resume compatible HTTP GET downloads.
 - `audit_img_restoration.py`: GET-only file inventory and restoration audit;
   `--original-only` restricts it to original BLAST subjects. Default batch size
   may be reduced when broad queries are slow.
@@ -80,8 +87,7 @@ Files with `.partial` or superseded audit names are not completed catalogues.
 
 `cache.sqlite` records projects and aliases; versioned files (JGI file ID,
 role, byte count, MD5, SHA-256 and immutable object path); project/file
-associations; live inventory snapshots; gene-to-contig mappings; FASTA byte
-offsets; and completed derived indexes. GOLD project IDs and IMG taxon IDs
+associations; live inventory snapshots; and full-contig byte locations.  GOLD project IDs and IMG taxon IDs
 are aliases of a canonical cached project when their relationship is verified.
 Different annotation releases must retain distinct file versions.
 

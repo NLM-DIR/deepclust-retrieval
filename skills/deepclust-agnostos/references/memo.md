@@ -1,5 +1,12 @@
 # AGNOSTOS: current retrieval procedure and source limits
 
+## User decision rule
+
+The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
+Carry out explicit instructions as given. Ask the user before an unspecified
+choice, assumption, approach or scope change. Do not describe an assistant's
+implementation decision as a user request.
+
 Reviewed 2026-11-09. Use live receipts for status; the consolidated numerical
 results and dated investigations are in `data/project-evidence.json` and the
 canonical project report. Earlier checkpoints remain in Git history and external

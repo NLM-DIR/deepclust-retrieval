@@ -5,7 +5,7 @@
       "key": "img",
       "skill": "deepclust-img",
       "title": "JGI IMG",
-      "status": "Exact shared-cache retrieval and persistent whole-project acquisition/indexing implemented; remote restoration/staging remains a separate provider limitation.",
+      "status": "Cached source files, exact requested-protein ID lookup and full-contig extraction. Source/project resolution and provider file availability remain boundaries.",
       "cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
       "memo": "../../deepclust-img/references/memo.md"
     },
