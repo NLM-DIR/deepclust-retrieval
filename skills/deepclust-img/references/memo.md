@@ -29,7 +29,7 @@ record rather than slicing the coding interval. Do not translate unless requeste
 Ask the user before choosing an unspecified approach. Cache metadata and source
 file records are not evidence that a protein's full contig has been exported.
 The current original-hit counts and per-provider retrieval results are recorded in
-`data/project-evidence.json` and the canonical PDF. No retrieval worker is running.
+`data/project-evidence.json` and the canonical PDF. Consult the live job receipt for worker state.
 
 ## Alternatives and diagnosed limitations
 
@@ -62,3 +62,20 @@ operational instructions when policy or implementation changes.
 Use explicit input, cache, output and executable paths. Runtime and source-release
 settings live in external configuration. Never store tokens in documentation.
 Canonical workflow: https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md
+
+## Explicit protein-list retrieval through IMG/MER
+
+`retrieve_img_online_contigs.py --config /absolute/job.json` processes only the
+supplied TSV (`protein`, `native`, `taxon` plus preserved input columns). It reads
+the official authenticated protein detail page, verifies its exact native ID,
+and follows the explicit Scaffold Source link and full length. It does not infer
+a scaffold by trimming a protein identifier. Cache lookups use the exact taxon,
+scaffold and compatible full length, with existing result FASTAs also reusable.
+Only missing records are uploaded through Scaffold Cart and exported as full
+nucleotide scaffolds in configured batches respecting the immediate export limit.
+This route does not create a Gene Cart entry or a project-wide gene index.
+The job runs under nohup, publishes checked batch FASTAs and per-protein mappings,
+and stops at the first mapping, authentication, cache-integrity or export error.
+It does not retry automatically or remove cart entries. The number of unique
+contigs can be smaller than the number of requested proteins. Runtime paths,
+request limits and credential paths are explicit external configuration fields.
