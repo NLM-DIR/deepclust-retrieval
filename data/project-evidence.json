@@ -2,6 +2,25 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_browser_session_renewal_appendix_20261110": {
+      "cookie_file_updated": "2026-11-09T23:19:00.381264-05:00",
+      "observation_time": "2026-11-10T11:30:02.829979-05:00",
+      "hours_since_saved_cookie_update": 12.18,
+      "authenticated_mapping_still_succeeding": true,
+      "guaranteed_session_lifetime_established": false,
+      "copy_as_curl_preserves_original_expiry_attributes": false,
+      "importer_stores_host_and_CGI_path_restricted_session_cookies": true,
+      "original_browser_cookie_expiry_known": false,
+      "import_helper": {
+        "path": "/home/tolstoy/LOGAN.dir/scripts/deepclust/img_chrome_session.py",
+        "sha256": "482354344146e215ae3b0c89b44d5baa618975239bbb1f54f94ec55a27c2f4cc",
+        "parses_text_without_executing_copied_command": true
+      },
+      "cookie_jar_outside_git": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img_browser.cookies",
+      "renewal_requires_new_HTTP_sessions": true,
+      "cart_requires_fresh_reconciliation": true,
+      "scope": "Dated local session observation and operational renewal procedure, not a provider timeout guarantee"
+    },
     "IMG_delayed_retry_policy_20261110": {
       "execution_code_commit": "45fddced61629e35254f59522b4ceb4f49243b89",
       "request_retry_delays_seconds": [

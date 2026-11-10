@@ -397,8 +397,9 @@ to IMG/MER's `main.cgi`; this authentication is separate from the Data Portal
 bearer token. The same base URL is reused for future lists. A new URL is not
 required for every protein batch. The current script requires prepared native IDs
 and taxon IDs; a bare accession list without resolved taxon/project metadata is
-not yet a universal input interface. All 20 cookies in the current jar have no
-explicit expiry; server-side session expiry cannot be predicted from this jar.
+not yet a universal input interface. The imported jar contains 20 cookies with no
+explicit expiry because Copy as cURL does not carry cookie-expiry attributes;
+the original browser expiry and server-side lifetime cannot be inferred from it.
 
 1. For a metagenome protein, request `section=MetaGeneDetail`,
    `page=metaGeneDetail`, `data_type=assembled`, `taxon_oid=<taxon>` and
@@ -1187,3 +1188,94 @@ The references below include actual source papers and official documentation. A 
 The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, completed A20/IPG20 comparison and NR classification results, stop-symbol validation, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
 
 The example's durable output root is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/`. NR receipts are under `nr/internal_public_fallback_20261106/`; refreshed IMG extraction is `jgi/shared_cache_extract_20261107/`; Frozen IMG/VR exact/candidate validations are under `imgvr/resolved_20261107/`; the November 9 host-context refresh is `imgvr/resolved_20261109/`, with full original scaffolds in `host_scaffolds/full_contigs.fna`. The MGnify task database distinguishes each completed and unresolved outcome. IMG server-export diagnostics remain under the project workspace's `reports/img_workspace_340_export_20261106/`.
+
+# Appendix: IMG browser-session expiry, renewal and recovery
+
+## What authorizes the requests, and how long it lasts
+
+The protein-detail and Scaffold Cart requests reuse **the user's authenticated
+IMG/MER browser session** over HTTPS. A private Netscape-format cookie jar is
+loaded into each HTTP session. This is separate from the JGI Data Portal Bearer
+token used for project-file restoration/download and from Globus authorization.
+Renewing one does not establish that the others were renewed.
+
+The browser's **Copy as cURL** text contains request Cookie values, not their
+original expiry/domain/path attributes. The importer validates the HTTPS origin,
+restricts the cookies to that host and the copied CGI directory, and stores them
+as session cookies without an expiry timestamp. This is an import convention;
+it does not prove that every original Chrome cookie was a session-only cookie.
+The saved file therefore cannot reveal either the original browser expiry or
+IMG's server-side session timeout. A fixed hours/days guarantee is unavailable.
+
+Observed on **2026-11-10 at 11:30 EST**: the saved jar had last been updated on
+**2026-11-09 at 23:19 EST**, and authenticated mapping was still succeeding about
+**12 hours later**. This is a dated observation, not a promised lifetime or a
+prediction of when the session will expire.
+
+## Recognizing expiry versus a temporary network failure
+
+Network failures and HTTP 429/5xx use the configured delayed retries. An expired
+login cannot be repaired merely by waiting. A 401/403 response or a recognized
+sign-in page causes an authentication stop. An HTTP 200 alone is insufficient:
+the page must identify the exact requested native protein and expose its verified
+scaffold relationship. An unexpected response is not accepted as a mapping.
+The checkpoint, durable mappings and downloaded cache files are preserved.
+
+## User steps to supply a renewed IMG session
+
+1. Open the [IMG/MER Scaffold Cart](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart&page=index)
+   in Chrome. Sign in if required. If Chrome remains authenticated, copying a
+   fresh authenticated request may suffice; logging out first is unnecessary.
+2. Open **View → Developer → Developer Tools** on macOS, or press
+   **Option–Command–I**. Select **Network**, then reload the IMG page.
+3. Select the authenticated **main.cgi document request** in the `mer` namespace.
+   Use **Copy → Copy as cURL (bash)**. Do not copy a public login page, a static
+   image or a different CGI namespace.
+4. Save the clipboard as a private text file. These Mac commands save text;
+   they do not execute the copied request:
+
+```bash
+umask 077
+pbpaste > "$HOME/img-session.curl"
+chmod 600 "$HOME/img-session.curl"
+```
+
+5. Transfer the file over the established private SSH route to the agreed server
+   input path below. Do not paste the copied request into chat, Git, a report or
+   an email: its Cookie header authorizes access to the user's session.
+
+```text
+/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img-session.curl
+```
+
+## Operator steps: import, verify and resume
+
+The deployed local importer parses the saved cURL **as text**. It does not run
+the command or make a network request. The current installed command is:
+
+```bash
+/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python \
+  /home/tolstoy/LOGAN.dir/scripts/deepclust/img_chrome_session.py \
+  --input /netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img-session.curl \
+  --output /netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img_browser.cookies \
+  --origin https://img.jgi.doe.gov --replace
+```
+
+This importer is presently deployed under LOGAN.dir; its location is stated
+explicitly rather than implying that the helper already lives in the canonical
+repository's scripts directory. The output jar is private and atomically
+replaced. Use the renewed jar with the same verified `mer/main.cgi` base address.
+
+Verify a read-only protein-detail request, including exact native ID and scaffold
+link, before restarting the batch. Replacing the file does **not** automatically
+refresh cookies already loaded into running worker sessions. Resume with new
+HTTP sessions using the latest failed/stopped checkpoint and the same input
+fingerprint; do not silently restart from an older checkpoint.
+
+Reconcile actual cart IDs and full lengths against the saved mappings before any
+upload. IMG warns that cart data are not persistent, so a renewed browser session
+must not be assumed to contain the previous cart. Reuse entries still present;
+restore only saved selections that are missing. Previously completed protein
+lookups and verified cached nucleotide records remain reusable. The raw copied
+request can be removed after successful import and validation; retain the private
+cookie jar and non-secret completion/checkpoint evidence outside Git.

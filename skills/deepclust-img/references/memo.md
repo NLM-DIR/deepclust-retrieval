@@ -92,8 +92,10 @@ the job.
 external settings; it checks all full records before any configured removal.
 These helpers overlap with the end-to-end retriever; there is no separate
 standalone mapping-only command yet. The saved browser cookie jar currently
-contains session cookies without an explicit expiry. Do not promise a fixed
-login lifetime or confuse it with Data Portal token expiry.
+contains imported session cookies without an explicit expiry. Copy as cURL
+does not carry original cookie-expiry attributes; their absence in the jar is
+an import convention, not proof of the original browser-cookie lifetime. Do
+not promise a fixed login lifetime or confuse it with Data Portal token expiry.
 
 Cart preparation accepts an explicit `mapping_workers` in its external config.
 Only protein-detail GET requests run concurrently, with one HTTP session per
@@ -153,3 +155,12 @@ Exhausted retries preserve progress and stop. Explicit `request_log` records
 sanitized request URLs, error class/status, timing and each scheduled retry;
 credentials, cookie values and HTTP headers are never logged. Current mapping,
 end-to-end retrieval and cart-download helpers configure the shared read policy.
+
+The report ends with an IMG browser-session renewal appendix. On authentication
+failure, the user opens the authenticated mer/main.cgi document in Chrome and
+saves Copy as cURL (bash) to the established private input file, never chat.
+Parse the file as inert text with the deployed img_chrome_session.py helper;
+verify exact read-only mapping with the renewed jar. Replace loaded worker
+sessions by resuming from the latest saved checkpoint. A changed cookie file
+alone does not refresh in-memory sessions. The cart may not persist across
+logins: reconcile actual IDs/lengths and restore missing saved selections only.
