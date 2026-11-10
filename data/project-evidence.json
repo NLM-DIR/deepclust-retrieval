@@ -2,6 +2,46 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_production_batch_mapping_upgrade_20261110": {
+      "validation": {
+        "checked": "2026-11-10T15:48:54.530213-05:00",
+        "requested": 50,
+        "returned": 50,
+        "exact_mapping_and_full_length_agreement": 50,
+        "seconds": 8.74637205991894,
+        "distinct_taxa": 15,
+        "cart_mutated": false
+      },
+      "execution": {
+        "pid": 2873969,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/map_img_requested_proteins.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/job.optimized.json",
+          "--resume"
+        ],
+        "launched": "2026-11-10T15:49:20.651227-05:00",
+        "previous_pid": 2856078,
+        "continued_from_processed_proteins": 1416,
+        "batch_size": 50
+      },
+      "tests": "3 batch-mapping tests, 1 checkpoint/resume upgrade test, 3 existing permanent-mapping tests passed",
+      "receipts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/batch_mapper_50_verified.json",
+          "sha256": "c6c7dfc794b2b0a1848eed091c28863b1b1b32198db9d63dc8fce9a89c2c0e8f"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/launch.optimized.json",
+          "sha256": "d510e791f4465a7132c66d3b54ebd7e3e0645b9d2aa5132ca1f9514b2c894ca5"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/individual_detail_final_checkpoint.json",
+          "sha256": "7fc5b4204e8d9c3d051e8ae05903db097496a6c2d21f92fd9dec97fe1820d6d2"
+        }
+      ]
+    },
     "IMG_core_batch_mapping_probe_20261110": {
       "completed": "2026-11-10T15:40:47.892495-05:00",
       "requested": 24,

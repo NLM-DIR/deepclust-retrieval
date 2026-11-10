@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 from img_parallel_mapping import ParallelMapper
+from img_batch_mapping import BatchMapper
 from nucleotide_common import Unresolved, now, write_json
 
 
@@ -33,12 +34,20 @@ def run(cfg, resume=False):
         state = dict(started=now(), requested_proteins=len(rows), processed_proteins=0,
                      mapping_cache_hits=0, mapped_relationships=0)
         if (out/'request.json').exists():
-            if not resume or json.loads((out/'request.json').read_text()) != request:
+            previous = json.loads((out/'request.json').read_text())
+            def identity(receipt):
+                value = dict(receipt, config=dict(receipt['config']))
+                for key in ('mapping_method', 'mapping_batch_size', 'mapping_workers'):
+                    value['config'].pop(key, None)
+                return value
+            if not resume or identity(previous) != identity(request):
                 raise ValueError('Resume requires identical configuration and input fingerprint')
             state = json.loads((out/'status.json').read_text())
             for key in ('failure', 'failure_detail'):
                 state.pop(key, None)
             state['resumed'] = now()
+            with (out/'resume_requests.jsonl').open('a') as f:
+                f.write(json.dumps(dict(request, resumed=state['resumed']))+'\n')
         else:
             if resume:
                 raise ValueError('No existing job to resume')
@@ -50,12 +59,23 @@ def run(cfg, resume=False):
             write_json(out/'status.json', state)
             print(json.dumps(state), flush=True)
         settings = json.loads(Path(cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
-        mapper = ParallelMapper(cfg, settings, cfg['mapping_workers'])
+        method = cfg.get('mapping_method', 'individual_detail')
+        if method == 'expanded_table':
+            size = cfg['mapping_batch_size']
+            if size < 1 or cfg['mapping_workers'] != 1:
+                raise ValueError('Batch mapping requires positive batch size and one coordinator')
+            mapper = BatchMapper(cfg, settings)
+        elif method == 'individual_detail':
+            size = cfg['mapping_workers']
+            mapper = ParallelMapper(cfg, settings, cfg['mapping_workers'])
+        else:
+            raise ValueError('Unrecognized mapping_method')
+        state.update(mapping_method=method, proteins_per_window=size)
         try:
             with (out/'mapping_observations.jsonl').open('a') as evidence:
                 while state['processed_proteins'] < len(rows):
                     start = state['processed_proteins']
-                    window = rows[start:start+cfg['mapping_workers']]
+                    window = rows[start:start+size]
                     state['current_window_first_protein'] = window[0]['protein']
                     report('mapping')
                     results = mapper.map_rows(window)

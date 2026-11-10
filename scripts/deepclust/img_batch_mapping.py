@@ -1,0 +1,117 @@
+"""Read requested protein-to-scaffold relationships from IMG's expanded table."""
+import time
+from pathlib import Path
+from urllib.parse import urlencode, urljoin, urlsplit, parse_qs
+
+from img_mapping_cache import MappingCache
+from img_request_retry import configure
+from img_scaffold_cart import table_records
+from img_scaffold_web import ImgWeb, Page, safe_url
+from nucleotide_common import Unresolved
+
+
+def validated_links(records, requested, controls, base_url):
+    """Validate every returned identity/link; missing inputs retain empty lists."""
+    wanted = {(str(r['taxon']), r['native']) for r in requested}
+    links = {key: {} for key in wanted}
+    fields = controls['columns']
+    for record in records:
+        try:
+            identity = str(record[fields['protein']]).split()
+            taxon = str(record[fields['taxon']])
+            if len(identity) == 3:
+                if identity[0] != taxon or identity[1] != 'assembled':
+                    raise ValueError('Protein identity disagrees with taxon/assembly type')
+                native = identity[2]
+            elif len(identity) == 1 and identity[0].isdigit():
+                native = identity[0]
+            else:
+                raise ValueError('Unrecognized composite protein identity')
+            key = (taxon, native)
+            if key not in wanted or record[fields['assembly_type']] != 'assembled':
+                raise ValueError('Unexpected protein or assembly type in table')
+            scaffold = str(record[fields['scaffold']])
+            if not scaffold or any(c.isspace() for c in scaffold):
+                raise ValueError('Missing/invalid scaffold identifier')
+            length_text = str(record[fields['length']]).replace(',', '')
+            if not length_text.isdigit() or int(length_text) <= 0:
+                raise ValueError('Missing full scaffold length')
+            length = int(length_text)
+            if scaffold in links[key] and links[key][scaffold]['length'] != length:
+                raise ValueError('Conflicting lengths for the same scaffold')
+            # Retain the actual displayed scaffold link; never construct a parent ID.
+            page = Page(str(record[fields['scaffold_display']]))
+            urls = {urljoin(base_url, link['href']) for link in page.links
+                    if link['text'].strip() == scaffold}
+            if len(urls) != 1:
+                raise ValueError('No unique displayed scaffold link')
+            link_url = next(iter(urls))
+            parsed = urlsplit(link_url)
+            base = urlsplit(base_url)
+            query = parse_qs(parsed.query)
+            if (parsed.scheme, parsed.netloc) != (base.scheme, base.netloc):
+                raise ValueError('Scaffold link leaves IMG origin')
+            if query.get('scaffold_oid', query.get('scaffold_id')) != [scaffold]:
+                raise ValueError('Displayed scaffold link identifies another scaffold')
+            if query.get('taxon_oid', [taxon]) != [taxon]:
+                raise ValueError('Displayed scaffold link identifies another taxon')
+            links[key][scaffold] = dict(scaffold=scaffold, length=length,
+                                       url=safe_url(link_url))
+        except (KeyError, TypeError, ValueError) as error:
+            raise Unresolved('batch_mapping_invalid', str(error)) from None
+    return {key: list(values.values()) for key, values in links.items()}
+
+
+class BatchMapper:
+    def __init__(self, cfg, settings):
+        self.cfg = cfg
+        self.controls = settings['batch_mapping']
+        self.cache = MappingCache(cfg['mapping_cache'], cfg['mapping_cache_timeout_seconds'])
+        self.web = configure(ImgWeb(cfg['base_url'], Path(cfg['cookie_file']),
+            tuple(cfg['timeout']), cfg['max_hops'], settings, cfg['request_interval']), cfg)
+
+    def map_rows(self, rows):
+        started = time.monotonic()
+        results, missing = {}, []
+        for i, row in enumerate(rows):
+            saved = self.cache.lookup(row['taxon'], row['native']) if self.cfg['read_mapping_cache'] else None
+            if saved:
+                self.cache.remember(row, saved['links'], saved['source'], verified_now=False)
+                results[i] = dict(row=row, links=saved['links'], source=saved['source'],
+                                  mapping_cache_hit=True)
+            else:
+                missing.append((i, row))
+        if missing:
+            fields = list(self.controls['query'].items())
+            identities = set()
+            for _, row in missing:
+                value = row['native'] if row['native'].isdigit() else row['taxon']+' assembled '+row['native']
+                if value not in identities:
+                    fields.append((self.controls['protein_parameter'], value))
+                    identities.add(value)
+            text, url = self.web.request('get', self.web.base_url+'?'+urlencode(fields))
+            records = table_records(self.web, text, url)
+            links = validated_links(records, [r for _, r in missing], self.controls, url)
+            source = safe_url(url)
+            absent = []
+            for i, row in missing:
+                found = links[(str(row['taxon']), row['native'])]
+                if not found:
+                    absent.append(row['protein'])
+                    continue
+                # A table relationship is authoritative, but do not upgrade it to
+                # a complete individual detail-page occurrence enumeration.
+                self.cache.remember(dict(row, mapping_method='expanded_table'), found,
+                                    source, verified_now=False,
+                                    evidence_kind='official_expanded_table_response')
+                results[i] = dict(row=row, links=found, source=source,
+                                  mapping_cache_hit=False, mapping_method='expanded_table')
+            if absent:
+                raise Unresolved('batch_mapping_incomplete', str(len(absent))+
+                                 ' requested proteins missing; verified returned mappings saved')
+        elapsed = time.monotonic()-started
+        return [dict(results[i], seconds=elapsed) for i in range(len(rows))]
+
+    def close(self):
+        self.cache.close()
+        self.web.session.close()

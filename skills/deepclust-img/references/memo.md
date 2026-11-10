@@ -210,3 +210,24 @@ Large/mixed-project batches and error behavior remain untested. The production
 mapper was not switched by this investigation. Historical internal `.sdb`/ZIP
 paths are server filesystem paths, not demonstrated download endpoints.
 Evidence receipts: `IMG_cache/catalogue/IMG_core_requests_20261110/`.
+
+## Production batch mapper
+
+`map_img_requested_proteins.py` supports explicit external
+`mapping_method=expanded_table`, `mapping_batch_size` and `mapping_workers=1`.
+The coordinator sends a batch to `img_batch_mapping.py`, checks the complete
+paginated table, reuses the permanent cache and preserves every valid returned
+relationship before stopping on a missing requested ID. Exact identities, taxa,
+assembled type, same-origin scaffold links and positive full lengths are checked;
+conflicts stop the job. Batch observations are authoritative relationships but
+are not marked as complete detail-page occurrence enumerations.
+`--resume` permits method/batch-size/concurrency changes while preserving the
+input fingerprint and all other job configuration. Each upgrade is recorded in
+`resume_requests.jsonl`; an interrupted window is replayed through the cache.
+
+On 2026-11-10 the 73420-input job resumed from 1416 processed proteins using
+batches of 50. The preceding 50-protein test spanned 15 datasets, returned all
+requested mappings and full lengths in 8.746 seconds, and agreed with prior
+individual-page results. That is a small measured sample, not a promised bulk
+throughput. The previous individual mapper was stopped; only the replacement
+worker was launched. Neither mapping mode changes either cart.

@@ -48,7 +48,7 @@ class MappingCache:
     def observe(self, provider, protein, native, taxon, contig, length, kind, release, quality, evidence):
         with self.db:self._record(provider,protein,native,taxon,contig,length,kind,release,quality,evidence)
 
-    def remember(self, row, links, source, verified_now=True):
+    def remember(self, row, links, source, verified_now=True, evidence_kind=None):
         # Only a full, successfully validated official detail response establishes
         # a complete lookup. Imported partial observations are retained separately.
         if not links or any(not x.get('length') for x in links):
@@ -64,7 +64,7 @@ class MappingCache:
                 raise ValueError('Conflicting complete IMG protein-to-scaffold relationships')
             for link in links:
                 evidence=dict(row,scaffold=link['scaffold'],length=int(link['length']),
-                    mapping_evidence='official_detail_response' if verified_now else 'reused_complete_mapping_cache',
+                    mapping_evidence=evidence_kind or ('official_detail_response' if verified_now else 'reused_complete_mapping_cache'),
                     mapping_source=safe_url(source),scaffold_source=safe_url(link['url']))
                 self._record('IMG',row['protein'],native,taxon,link['scaffold'],link['length'],
                     'original_scaffold','','verified',evidence)

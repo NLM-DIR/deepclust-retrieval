@@ -88,6 +88,22 @@
         "taxon_oid": "{taxon}",
         "gene_oid": "{gene}"
       },
+      "batch_mapping": {
+        "query": {
+          "section": "MetaGeneTable",
+          "page": "showExpandGeneTable",
+          "expand_gene_table": "inc_gene_scaf"
+        },
+        "protein_parameter": "gene_oid",
+        "columns": {
+          "protein": "GeneID",
+          "taxon": "TaxonID",
+          "assembly_type": "Assembled",
+          "scaffold": "Scaffold",
+          "length": "ScaffoldLength",
+          "scaffold_display": "ScaffoldDisp"
+        }
+      },
       "scaffold_cart": {
         "query": {
           "section": "ScaffoldCart",

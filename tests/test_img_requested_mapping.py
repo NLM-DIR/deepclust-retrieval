@@ -30,11 +30,12 @@ class RequestedMappingTests(unittest.TestCase):
                     if rows[0]['protein'] == 'P3' and self.fail:
                         raise RuntimeError('interrupted')
                     return [dict(row=r, links=[dict(scaffold='S', length=10)]) for r in rows]
-            with patch('map_img_requested_proteins.ParallelMapper', FakeMapper):
+            with patch('map_img_requested_proteins.ParallelMapper', FakeMapper), patch('map_img_requested_proteins.BatchMapper', FakeMapper):
                 with self.assertRaises(RuntimeError): run(cfg)
                 self.assertEqual(json.loads((root/'out/status.json').read_text())['processed_proteins'], 2)
                 FakeMapper.fail = False
-                run(cfg, resume=True)
+                upgraded=dict(cfg, mapping_method='expanded_table', mapping_batch_size=50, mapping_workers=1)
+                run(upgraded, resume=True)
                 self.assertEqual(calls, [['P1', 'P2'], ['P3'], ['P3']])
                 self.assertEqual(json.loads((root/'out/completion.json').read_text())['processed_proteins'], 3)
                 source.write_text(source.read_text().replace('G3', 'G4'))
