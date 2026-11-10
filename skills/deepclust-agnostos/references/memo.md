@@ -324,3 +324,60 @@ The user now requests investigation of assembly locations for the 143 missing
 samples; do not substitute raw-read reassembly or another sample silently.
 CI 42722563518 passed after the BLAST integration fixture was made independent
 of machine-installed taxdb; both LOGAN and AWS tests share tests/blast_fixture.py.
+
+
+### 2026-11-09: locating assemblies for the 143 missing SRS samples
+
+All 143 / 582-protein samples absent from the old AWS scaffold inventory have
+HMASM2 .fna.bz2 entries in the preserved CFDE manifest: 143 files / 7,407,004,931
+bytes, with MD5/SHA256/DRS identifiers. Filtered manifest is
+catalogue/HMP_missing_143_HMASM2_manifest_20261109.tsv. These are the IDBA-UD
+collection, distinct from SOAPdenovo HMASM. The advertised ssasm_2017 bucket
+prefix still returns403 AllAccessDisabled; drs.hmpdacc.org fails DNS. The tested
+flat S3 object key was constructed from a filename plus published prefix; its
+exact placement is not independently verified. Do not claim authentication
+would fix these failures or that absence in the old AWS collection means
+the sample was never assembled.
+
+ENA discovery lesson: SRS accessions must be queried with
+secondary_sample_accession, or map them to BioSample and query sample_accession.
+A query sample_accession="SRS011084" returned no rows although assemblies exist.
+Request analysis_accession,sample_accession,secondary_sample_accession,
+study_accession,analysis_title,analysis_type,submitted_ftp,submitted_md5,
+submitted_bytes,first_public,last_updated from result=analysis. Query OR batches
+of25 sample IDs, preserve every version, URL and response, and reject HTTP/
+header failures instead of counting them absent. These trials used limit100000
+and none reached it; reaching a response cap must trigger pagination/splitting.
+Keep only SEQUENCE_ASSEMBLY for an assembly inventory; BAM REFERENCE_ALIGNMENT
+records are not nucleotide assembly files.
+
+The completed143-sample scan found94 analyses for47 samples:87 alignment BAMs,
+7 sequence assembly records for4 samples. Alternative full assembly download
+endpoints work for SRS011084/ERZ28576781, SRS011115/ERZ28577622 and
+SRS017007/ERZ28579392 (PRJEB103269, TPA of HMP PRJNA48479); also
+SRS147126/ERZ28598373 (PRJEB103300, TPA of PRJEB14383). Together these cover
+19 requested proteins. The selected2025-12-31 metaSPAdes files retain scaffolds
+>=500 nt. They are not verified originals. All7 FASTA URLs returned206 for
+bytes0-1023 and gzip magic; full checksums are advertised but not yet verified
+by a complete download. Candidate manifest and probes are catalogue/
+HMP_missing_ENA_preferred_candidate_assemblies_20261109.tsv and
+HMP_missing_ENA_assembly_download_probes_20261109.json.139 samples have no
+sequence assembly from this direct sample-linked ENA scan, not proven global
+absence. No new TBLASTN or production recovery import was performed.
+
+SRS147126 provenance: SAMN00146343 is an HMP female saliva BioSample.
+ERR1474612 explicitly links to that sample and names input reads
+Root.SRS147126_female_filtered_1.fastq.gz and _2.fastq.gz. Its MGnify assembly
+has a misleading Philippines oral study title; do not discard the official
+sample/run chain based only on project title. Retain source/version distinctions.
+
+Independent mirror audit checked223 live CyVerse iMicrobe project root indexes,
+zero request errors. Only project30 was explicitly HMP; the2015 metadata shows
+legacy16S data rather than the sought assemblies. No suitable mirror identified
+within that scope. The iMicrobe API has a TLS hostname mismatch; old HMP FTP/
+download hosts fail DNS. Three legacy MGnify sample/assembly routes returned404
+HTML: treat as route/service failure, not sample absence. Audits and API responses
+are cached in catalogue/, and consolidated stats are in data/project-evidence.json
+under HMP_missing_assembly_locations_20261109. No external support email sent.
+
+The exact user-supplied AWS CLI command was also run: `aws s3 ls s3://hmpdcc/hmp1/hhs/microbiome/wms/analysis/assemblies/single_sample/ --no-sign-request`. Exit254, ListObjectsV2 AllAccessDisabled. Both the parent prefix and ssasm_2017 public listing fail; this is not a missing local AWS credential. Receipt: catalogue/HMP_exact_parent_AWS_CLI_probe_20261109.json.
