@@ -125,3 +125,11 @@ section for sanitized examples. Public API schema snapshots and fingerprints
 are linked from `IMG_interface_call_reference_20261110` in the consolidated
 evidence. Browser controls are observations, not a guaranteed public API;
 retain current hidden fields and discover the live action rather than guessing.
+
+For a parallel `network_error`, the status's current_protein marks the first
+protein of the submitted window, not necessarily the request that failed.
+Reconstruct that window from the saved consumed-input offset. Read-only replay
+can test exact mappings and authentication without changing carts or restarting
+the job. Successful serial and parallel replay does not establish the historical
+network cause. Earlier status receipts retain only the generic reason, so do not
+claim a timeout/reset subtype without a request-level exception record.

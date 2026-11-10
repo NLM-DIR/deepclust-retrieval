@@ -2,6 +2,45 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_network_error_readonly_recheck_20261110_1115": {
+      "failure_time": "2026-11-10T11:11:51-05:00",
+      "failure_code": "network_error",
+      "failed_window_start_input_offset": 3756,
+      "serial": {
+        "checked_proteins": 24,
+        "failures": 0,
+        "elapsed_seconds": 46.096
+      },
+      "parallel": {
+        "checked": "2026-11-10T11:15:00.830113-05:00",
+        "workers": 24,
+        "checked_proteins": 24,
+        "all_exact_mappings_agree_with_serial": true,
+        "elapsed_seconds": 12.178,
+        "failures": 0,
+        "cart_modified": false,
+        "worker_restarted": false
+      },
+      "original_request_exception_subtype_retained": false,
+      "original_failed_protein_within_window_identified": false,
+      "interpretation": "Failure not reproduced in serial or 24-worker replay; underlying cause not established",
+      "worker_restarted": false,
+      "cart_modified": false,
+      "receipts": {
+        "request.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/request.json",
+          "sha256": "060c39fbc601cf37e9d4ace39207968759572f0bfea3ef83fb6f41e144f09287"
+        },
+        "results.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/results.json",
+          "sha256": "a3513039f66a48b2d54e804f85a36c3852a69d0174d5531ec357f051e26d2666"
+        },
+        "parallel_results.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/parallel_results.json",
+          "sha256": "30b2ff37ed1d9e2d054bb6f01df87e6cd125ac8598905f120e4592fdb4cd4284"
+        }
+      }
+    },
     "IMG_interface_call_reference_20261110": {
       "schema_manifest": {
         "checked": "2026-11-10T10:53:01.336867-05:00",
