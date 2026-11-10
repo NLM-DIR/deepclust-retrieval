@@ -446,6 +446,48 @@ A separate cart-preparation script, `prepare_img_scaffold_cart.py`, maps the nex
 explicit protein list and adds a configured number of distinct uncached
 scaffolds without downloading them; it also stops at the first problem.
 
+## Measured parallel mapping and resumable cart preparation
+
+Read-only mapping benchmarks on November 10 used already verified protein IDs.
+Every returned native ID, scaffold ID and full length had to agree with the
+saved official relationship. All tested requests succeeded; these are small
+experiments, not proof of a provider-wide concurrency limit or a long-run SLA.
+
+| Parallel requests | Protein lookups | Elapsed seconds | Lookups/second |
+|---:|---:|---:|---:|
+| 1 | 12 | 21.95 | 0.55 |
+| 2 | 12 | 11.18 | 1.07 |
+| 3 | 12 | 8.28 | 1.45 |
+| 6 | 48 | 30.58 | 1.57 |
+| 12 | 48 | 25.67 | 1.87 |
+| 24 | 48 | 24.62 | 1.95 |
+
+The first series also tested 6 and 12 workers on 12 proteins; the longer series
+above uses 48 proteins for each of 6, 12 and 24 workers. In that longer series,
+median individual-request latency rose from 3.14 seconds at 6 workers to 5.73
+at 12 and 11.56 at 24. Aggregate throughput improved only about 4% from 12 to
+24 workers. Thus this sample shows a throughput plateau, without establishing
+its server-side cause. The resumed cart job uses 24 workers, the fastest tested
+setting. Future jobs take their worker count from explicit configuration.
+
+Each thread owns an independent authenticated HTTP session. Only protein-detail
+GET requests are concurrent. Cache checks, cart uploads and membership checks
+remain serial. A bounded window prevents an unbounded request queue. The first
+error cancels unstarted work; in-flight read-only requests finish, with no
+automatic retries or further submissions.
+
+Resume uses the same input fingerprint and scaffold target. Durable mappings
+are reconstructed and reconciled against live cart IDs and full lengths before
+continuing at the saved input offset. Previously added and pending scaffolds
+are retained, with deduplication. Unknown cart entries cause a stop. Fixtures
+cover independent sessions and bounded concurrency, stop without retry, and
+resume across a partially uploaded mapping batch.
+
+Benchmark settings, samples, receipts and checksums are consolidated under
+`IMG_mapping_concurrency_benchmark_20261110`. The evidence snapshot is pinned at
+[7480e5f](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/7480e5fa78f6655f561de9b02775826a9e237efb/data/project-evidence.json),
+SHA-256 `a2ba6e0a82b510ae8c26d397dbd8b9d5fe9f27159565cfc817a4685fd6f8475c`.
+
 ## What the Data Portal Elasticsearch index contains
 
 JGI Data Portal searches **file descriptors**, not GFF/FASTA contents. A file document includes its file ID, name, size, checksum, readiness, IMG taxon and analysis-project metadata. API results group files under `organisms[]`, often using JGI analysis-project groups. Search may return other files from the same group, so project/version and file-role matching must still be verified locally.
