@@ -26,6 +26,30 @@ versions. Immutable `objects/<sha256>` back project file links. Catalogue metada
 are under `catalogue/`. Prefer indexed point queries and queue summaries to a full
 scan of the large gene table. Cached extraction requires no network authentication.
 
+## Required file-pair checks
+
+Use `img_file_selection.select_project_files` in planners, acquisition drivers and
+bundle ingestion. A restored RFAM/rRNA/tmRNA/other feature track cannot substitute
+for the full CDS annotation. Pair `<job>.assembled.gff` with the same
+`<job>.assembled.fna`; pair `<Ga>_functional_annotation.gff` or the complete
+structural annotation with `<Ga>_contigs.fna`. A raw `final.contigs.fasta` is not
+an interchangeable fallback: its scaffold identifiers can differ. An official
+name crosswalk is required before accepting an alternate identifier namespace.
+Readiness and transfer size rank only semantically compatible choices.
+
+Index construction rejects zero CDS identifiers and missing GFF scaffold IDs in
+the paired FASTA, rolling back failed construction. `has_compatible_index` also
+checks historical complete receipts so an old false completion cannot skip repair.
+Retain source objects and failed-pair provenance; correct only the derived receipt.
+No translation is required for these identifier and file-compatibility checks.
+
+`repair_img_project_indexes.py --config /path/job.json` consumes an explicit
+project/file plan, reuses checksum-verified cached versions, acquires ready sources,
+constructs compatible indexes and re-exports supplied BLAST rows with sequences.
+Archived files remain `restoration_required`; check existing requests and provider
+capacity before submitting. Job inputs, selected file IDs, paths, transfer workers
+and download URL remain in external configuration, not embedded experiment defaults.
+
 ## Acquire missing projects
 
 Use `download_img_catalogue.py` / `jgi_download_metadata.py` to resolve exact

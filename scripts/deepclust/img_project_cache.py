@@ -206,11 +206,29 @@ class ProjectCache:
         target=directory/(version[:12]+'__'+Path(name).name)
         if not target.exists():target.symlink_to(path)
 
+    def has_compatible_index(self, alias):
+        row = self.db.execute('SELECT project_key FROM aliases WHERE alias=?', (alias,)).fetchone()
+        key = row[0] if row else alias
+        for (version,) in self.db.execute("SELECT i.nucleotide_version FROM indexes i JOIN files f ON f.version_key=i.nucleotide_version WHERE i.project_key=? AND i.status='complete' AND f.state='complete' AND f.role='nucleotide'", (key,)).fetchall():
+            if self._indexed_pair_error(key, version) is None:
+                return True
+        return False
+
+    def _indexed_pair_error(self, project, nucleotide_version):
+        if not self.db.execute('SELECT 1 FROM genes WHERE project_key=? AND nucleotide_version=? LIMIT 1', (project,nucleotide_version)).fetchone():
+            return 'GFF contains no indexed CDS identifiers'
+        missing = self.db.execute("SELECT g.contig_id FROM genes g LEFT JOIN sequences s ON s.project_key=g.project_key AND s.nucleotide_version=g.nucleotide_version AND s.contig_id=g.contig_id WHERE g.project_key=? AND g.nucleotide_version=? AND s.contig_id IS NULL LIMIT 1", (project,nucleotide_version)).fetchone()
+        return 'GFF scaffold absent from paired FASTA: '+missing[0] if missing else None
+
     def index_project(self, project, gff_version, nucleotide_version):
         token=hashlib.sha256((project+gff_version+nucleotide_version).encode()).hexdigest()
         with (self.root/'locks'/('index_'+token+'.lock')).open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
-            return self._index_project(project,gff_version,nucleotide_version)
+            try:
+                return self._index_project(project,gff_version,nucleotide_version)
+            except Exception:
+                self.db.rollback()
+                raise
 
     def unpack_bundle(self,project,bundle_version):
         import tarfile
@@ -233,7 +251,10 @@ class ProjectCache:
                 temporary.unlink()
                 extracted[role].append((name,version))
         if not all(extracted.values()):raise ValueError('Bundle does not contain both genomic FNA and GFF')
-        selected={role:sorted(items,key=lambda x:(not ('.assembled.' in x[0] or x[0].endswith('_functional_annotation.gff')),x[0]))[0][1] for role,items in extracted.items()}
+        from img_file_selection import select_project_files
+        candidates=[dict(role=role,file_name=name,file_id=version,file_status='RESTORED',bytes=0)
+                    for role,items in extracted.items() for name,version in items]
+        selected={item['role']:item['file_id'] for item in select_project_files(candidates)}
         self.index_project(project,selected['gff'],selected['nucleotide'])
         return selected
 
@@ -241,6 +262,9 @@ class ProjectCache:
         state = self.db.execute('SELECT status FROM indexes WHERE project_key=? AND gff_version=? AND nucleotide_version=?',
                                 (project,gff_version,nucleotide_version)).fetchone()
         if state and state[0] == 'complete':
+            error = self._indexed_pair_error(project,nucleotide_version)
+            if error:
+                raise ValueError('Existing index is incompatible: '+error)
             return
         cache_kib = int(default_value(__file__, 'index_cache_kib'))
         if cache_kib <= 0:
@@ -265,6 +289,7 @@ class ProjectCache:
                     key,start,length = line[1:].split()[0].decode(),position,0
                 else:
                     length += len(line.strip())
+        cds_count = 0
         with gff.open() as handle:
             for line in handle:
                 if line.startswith('#'):
@@ -272,12 +297,18 @@ class ProjectCache:
                 fields = line.rstrip('\n').split('\t')
                 if len(fields) != 9 or fields[2] != 'CDS':
                     continue
+                cds_count += 1
                 attributes = dict(x.split('=',1) for x in fields[8].split(';') if '=' in x)
                 keys = set()
                 for name in ['ID','protein_id','locus_tag','Name']:
                     keys.update(urllib.parse.unquote(attributes.get(name,'')).split(','))
                 for gene in keys - {''}:
                     self.db.execute('INSERT OR IGNORE INTO genes VALUES (?,?,?,?)', (project,gene,fields[0],nucleotide_version))
+        if not cds_count:
+            raise ValueError('GFF contains no CDS features; not a protein-to-contig annotation')
+        error = self._indexed_pair_error(project,nucleotide_version)
+        if error:
+            raise ValueError(error)
         self.db.execute('INSERT OR REPLACE INTO indexes VALUES (?,?,?,?,?)', (project,gff_version,nucleotide_version,'complete',time.time()))
         self.db.commit()
 

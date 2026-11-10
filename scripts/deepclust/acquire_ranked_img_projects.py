@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 import requests
 
+from acquire_imgvr_parent_projects import select_files
 from img_project_cache import ProjectCache, digest_file
 from jgi_zip_transport import download_member
 from manage_img_restoration import authenticate, connection, restore
@@ -49,10 +50,11 @@ def main():
             write_json(a.workdir / 'status.json', progress)
             print(json.dumps(progress), flush=True)
         def indexed(project):
-            c = sqlite3.connect((a.cache / 'cache.sqlite').resolve().as_uri() + '?mode=ro', uri=True, timeout=default_value(__file__, "cache_read_timeout"))
-            value = c.execute("SELECT 1 FROM aliases a JOIN indexes i ON i.project_key=a.project_key JOIN files f ON f.version_key=i.nucleotide_version WHERE a.alias=? AND i.status='complete' AND f.state='complete' AND f.role='nucleotide' LIMIT 1", (project,)).fetchone()
-            c.close()
-            return bool(value)
+            cache = ProjectCache(a.cache, readonly=True)
+            try:
+                return cache.has_compatible_index(project)
+            finally:
+                cache.db.close()
         def wait():
             if time.monotonic() >= deadline:
                 raise TimeoutError('Acquisition deadline reached; cached transfers and receipts retained')
@@ -71,34 +73,7 @@ def main():
                     if data.get('next_page'):
                         raise ValueError('Incomplete paginated inventory')
                     write_json(directory / (project + '.inventory.json'), data)
-                    candidates = []
-                    for org in data.get('organisms', []):
-                        if org.get('file_total', len(org.get('files', []))) > len(org.get('files', [])):
-                            raise ValueError('Truncated organism inventory')
-                        for f in org.get('files', []):
-                            img = f.get('metadata', {}).get('img', {})
-                            if img.get('analysis_project_id') != project:
-                                continue
-                            name = f['file_name'].lower()
-                            role = 'bundle' if img.get('file_type') == 'download_bundle' else 'gff' if name.endswith(('.gff', '.gff.gz')) and 'unassembled' not in name else 'nucleotide' if name.endswith(('.fna', '.fna.gz')) and not any(v in name for v in ('genes.', 'cds.', 'unassembled')) else None
-                            if role:
-                                candidates.append(dict(file_id=f['_id'], file_name=f['file_name'], role=role,
-                                                       bytes=int(f['file_size']), md5=f['md5sum'], file_status=f['file_status'],
-                                                       project_key='IMG_' + taxa[0], projects=[project],
-                                                       organism_id=org['id'], top_hit=org['top_hit']['_id']))
-                    def choose(files):
-                        return min(files, key=lambda f: (f['file_status'] != 'RESTORED', '.assembled.' not in f['file_name'], f['bytes']))
-                    bundles = [f for f in candidates if f['role'] == 'bundle']
-                    pairs = {role: [f for f in candidates if f['role'] == role] for role in ('gff', 'nucleotide')}
-                    if any(f['file_status'] == 'RESTORED' for f in bundles):
-                        return [choose(bundles)]
-                    if all(pairs.values()) and all(any(f['file_status'] == 'RESTORED' for f in group) for group in pairs.values()):
-                        return [choose(pairs[role]) for role in ('gff', 'nucleotide')]
-                    if bundles:
-                        return [choose(bundles)]
-                    if all(pairs.values()):
-                        return [choose(pairs[role]) for role in ('gff', 'nucleotide')]
-                    raise ValueError('No complete annotation/assembly inventory for ' + project)
+                    return select_files(data, project, taxa[0])
                 except requests.RequestException as e:
                     print(now(), 'INVENTORY_RETRY', project, type(e).__name__, flush=True)
                     wait()

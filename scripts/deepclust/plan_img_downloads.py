@@ -11,16 +11,8 @@ import time
 
 
 from nucleotide_common import write_json,now
+from img_file_selection import select_project_files
 
-
-def choose(candidates):
-    # Prefer the exact assembled annotation/assembly over unrelated annotation files.
-    return sorted(candidates,key=lambda f:(
-        'RESTORED'!=f['file_status'],
-        '.assembled.' not in f['file_name'],
-        'unassembled' in f['file_name'],
-        not f['file_name'].endswith('.gz'),
-        int(f.get('file_size') or 0),f['_id']))[0]
 
 
 def main():
@@ -53,15 +45,13 @@ def main():
             elif name.endswith(('.fna','.fna.gz')) and not any(x in name for x in ['genes.','cds.','unassembled']):roles['nucleotide'].append(f)
             elif name=='final.contigs.fasta':roles['nucleotide'].append(f)
             elif 'names_map' in name:roles['names_map'].append(f)
-        ready_bundles=[f for f in roles['bundle'] if f['file_status']=='RESTORED']
-        selected=[]
-        if ready_bundles:
-            strategy='download_restored_bundle_and_verify_GFF_FNA';selected=[('bundle',choose(ready_bundles))]
-        elif roles['gff'] and roles['nucleotide']:
-            strategy='individual_GFF_and_nucleotide';selected=[(k,choose(roles[k])) for k in ['gff','nucleotide']]
-        elif roles['bundle']:
-            strategy='restore_bundle_then_verify_GFF_FNA';selected=[('bundle',choose(roles['bundle']))]
-        else:strategy='incomplete_required_file_inventory'
+        candidates=[dict(f,role=role) for role in ['gff','nucleotide','bundle'] for f in roles[role]]
+        try:
+            chosen=select_project_files(candidates)
+            selected=[(f['role'],f) for f in chosen]
+            strategy='download_bundle_and_verify_GFF_FNA' if chosen[0]['role']=='bundle' else 'compatible_GFF_and_nucleotide'
+        except ValueError:
+            selected=[];strategy='incomplete_compatible_file_inventory'
         ids=[]
         for role,f in selected:
             identifier=f['_id'];ids.append(identifier)

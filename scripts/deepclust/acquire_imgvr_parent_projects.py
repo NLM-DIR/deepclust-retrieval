@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 import requests
 
+from img_file_selection import select_project_files
 from img_project_cache import ProjectCache
 from img_cached_contigs import run as extract_cached
 from manage_img_restoration import authenticate, connection, restore
@@ -35,13 +36,7 @@ def select_files(data, project, taxon):
             if role:
                 if not f.get('md5sum') or not f.get('file_size'):raise ValueError('Source size/checksum missing')
                 candidates.append(dict(file_id=f['_id'],file_name=f['file_name'],role=role,bytes=int(f['file_size']),md5=f['md5sum'],file_status=f['file_status'],project_key='IMG_'+taxon,projects=[project],organism_id=org['id'],top_hit=org['top_hit']['_id']))
-    choose=lambda fs:min(fs,key=lambda f:(f['file_status']!='RESTORED',not ('.assembled.' in f['file_name'] or f['file_name'].endswith('_functional_annotation.gff')),f['bytes'],f['file_id']))
-    bundles=[f for f in candidates if f['role']=='bundle'];pairs={r:[f for f in candidates if f['role']==r] for r in ['gff','nucleotide']}
-    if any(f['file_status']=='RESTORED' for f in bundles):return [choose(bundles)]
-    if all(pairs.values()) and all(any(f['file_status']=='RESTORED' for f in group) for group in pairs.values()):return [choose(pairs[r]) for r in pairs]
-    if bundles:return [choose(bundles)]
-    if all(pairs.values()):return [choose(pairs[r]) for r in pairs]
-    raise ValueError('No exact complete annotation/assembly inventory')
+    return select_project_files(candidates)
 
 
 def target_rows(path, classes):
@@ -74,7 +69,7 @@ def main():
             state.update(stage=stage,updated=now());write_json(work/'status.json',state);print(json.dumps(state),flush=True)
         cache=ProjectCache(cache_root);queue=connection(work);deadline=time.monotonic()+cfg['max_wait_hours']*3600
         def is_indexed(project):
-            return bool(cache.db.execute("SELECT 1 FROM aliases a JOIN indexes i ON i.project_key=a.project_key JOIN files f ON f.version_key=i.nucleotide_version WHERE a.alias=? AND i.status='complete' AND f.state='complete' AND f.role='nucleotide' LIMIT 1",(project,)).fetchone())
+            return cache.has_compatible_index(project)
         # Discover every target before waiting for restoration or transferring files.
         all_files={}
         for project,target in sorted(targets.items()):

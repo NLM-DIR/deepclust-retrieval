@@ -294,3 +294,21 @@ imported with `jgi_token_refresh.py --import-response ...` to update both OAuth
 state and the downloader's token file. Changing the response file alone does not
 change the existing access-token file. Once imported, the refresh watcher can
 maintain that session using the documented OAuth refresh procedure.
+
+
+### Repair incompatible IMG annotation/assembly pairs
+
+`img_file_selection.py` is shared by download planning, ranked acquisition,
+IMG/VR parent acquisition and bundle ingestion. RNA/feature-only GFF files cannot
+serve as CDS annotations, and raw assembly names cannot replace their matching
+annotated FNA without an authoritative crosswalk. Index publication checks CDS
+presence and exact scaffold coverage. Historical incompatible receipts no longer
+satisfy acquisition's completed-index check.
+
+`repair_img_project_indexes.py --config /path/job.json` accepts an explicit plan
+and re-exports the supplied hit rows after acquisition/indexing. Configuration keys
+are `workdir`, `plan`, `input`, `protein_column`, `cache`, `token_file`,
+`download_base_url`, and `download_workers`. The plan is a list of projects with
+`project`, `taxon`, and `files` in the existing acquisition-plan schema. Run under
+nohup with separate log and launch receipts. Missing archived files remain explicit;
+this driver does not submit duplicate restoration requests or delete cache objects.
