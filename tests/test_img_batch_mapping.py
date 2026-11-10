@@ -4,12 +4,13 @@ from pathlib import Path
 import sys
 import tempfile
 import types
+import threading
 import unittest
 from unittest.mock import patch
 from urllib.parse import urlsplit, parse_qs
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_batch_mapping import BatchMapper, validated_links
+from img_batch_mapping import BatchMapper, ParallelBatchMapper, validated_links
 from img_mapping_cache import MappingCache
 from nucleotide_common import Unresolved
 
@@ -27,6 +28,41 @@ def record(native, scaffold):
 
 
 class BatchMappingTests(unittest.TestCase):
+    def test_three_concurrent_batches_retain_successes_when_another_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cfg=dict(mapping_workers=3, mapping_batch_size=50,
+                     mapping_cache=str(Path(directory)/'common.sqlite'))
+            barrier=threading.Barrier(3)
+            instances=[]; sizes=[]
+            class FakeBatch:
+                def __init__(self, config, settings):
+                    self.owner=threading.get_ident()
+                    self.cache=MappingCache(config['mapping_cache'], 10)
+                    instances.append(self)
+                def map_rows(self, rows):
+                    if self.owner != threading.get_ident(): raise AssertionError('Shared worker state')
+                    sizes.append(len(rows));barrier.wait(timeout=10)
+                    if rows[0]['protein']=='P50': raise Unresolved('network_error', 'fixture')
+                    for row in rows:
+                        self.cache.remember(row, [dict(scaffold='S'+row['native'], length=100, url=BASE)], BASE, verified_now=False)
+                    return [dict(row=row, links=[]) for row in rows]
+                def close(self): self.cache.close()
+            rows=[dict(protein='P'+str(i), native='G'+str(i), taxon='1') for i in range(150)]
+            with patch('img_batch_mapping.BatchMapper', FakeBatch):
+                mapper=ParallelBatchMapper(cfg, {})
+                try:
+                    with self.assertRaises(Unresolved): mapper.map_rows(rows)
+                    self.assertEqual(sorted(sizes), [50, 50, 50])
+                    self.assertEqual(len({m.owner for m in instances}), 3)
+                    with self.assertRaises(RuntimeError): mapper.map_rows(rows)
+                finally: mapper.close()
+            cache=MappingCache(cfg['mapping_cache'], 10)
+            self.assertEqual(cache.stats()['verified_proteins'], 100)
+            self.assertIsNotNone(cache.lookup('1', 'G0'))
+            self.assertIsNone(cache.lookup('1', 'G50'))
+            self.assertIsNotNone(cache.lookup('1', 'G149'))
+            cache.close()
+
     def test_rejects_wrong_identity_length_and_link(self):
         requested=[dict(protein='P1', native='G1', taxon='1')]
         for key, value in [('GeneID', '1 assembled OTHER'), ('TaxonID', '2'),

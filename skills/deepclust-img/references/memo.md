@@ -214,7 +214,7 @@ Evidence receipts: `IMG_cache/catalogue/IMG_core_requests_20261110/`.
 ## Production batch mapper
 
 `map_img_requested_proteins.py` supports explicit external
-`mapping_method=expanded_table`, `mapping_batch_size` and `mapping_workers=1`.
+`mapping_method=expanded_table`, `mapping_batch_size` and `mapping_workers`.
 The coordinator sends a batch to `img_batch_mapping.py`, checks the complete
 paginated table, reuses the permanent cache and preserves every valid returned
 relationship before stopping on a missing requested ID. Exact identities, taxa,
@@ -231,3 +231,14 @@ requested mappings and full lengths in 8.746 seconds, and agreed with prior
 individual-page results. That is a small measured sample, not a promised bulk
 throughput. The previous individual mapper was stopped; only the replacement
 worker was launched. Neither mapping mode changes either cart.
+
+On the user's request, the production job subsequently switched to three
+concurrent batches of 50, resuming at 2316 completed proteins.
+`ParallelBatchMapper` gives every thread an independent HTTP session and SQLite
+connection. A failed batch stops new work; in-flight batches finish and persist
+valid relationships before shutdown. A 150-protein fixture tests three concurrent
+50-protein batches and retention of both successful batches when the third fails.
+The live 3x50 test spanned 44 taxa and verified all 150 scaffold IDs/full lengths
+against saved individual mappings in 13.044 seconds. No cart mutation occurred.
+A production checkpoint advances after a successful group of up to three batches;
+an interrupted group replays through the permanent cache without skipping inputs.

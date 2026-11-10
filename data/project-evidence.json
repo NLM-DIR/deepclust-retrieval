@@ -2,6 +2,49 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_parallel_3x50_mapping_20261110": {
+      "validation": {
+        "checked": "2026-11-10T15:54:18.850668-05:00",
+        "parallel_batches": 3,
+        "proteins_per_batch": 50,
+        "requested": 150,
+        "returned": 150,
+        "exact_mapping_and_length_agreement": 150,
+        "seconds": 13.044499981682748,
+        "distinct_taxa": 44,
+        "cart_mutated": false
+      },
+      "execution": {
+        "pid": 2875846,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/map_img_requested_proteins.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/job.parallel3x50.json",
+          "--resume"
+        ],
+        "launched": "2026-11-10T15:54:37.467348-05:00",
+        "previous_pid": 2873969,
+        "continued_from_processed_proteins": 2316,
+        "parallel_batches": 3,
+        "proteins_per_batch": 50
+      },
+      "validation_tests": "4 batch mapping tests and 1 checkpoint/resume test passed",
+      "receipts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/parallel_3x50_verified.json",
+          "sha256": "1935dea859e4944e9505c3e414bb3685427f3bd7227c15513afd9acfbceae12c"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/launch.parallel3x50.json",
+          "sha256": "baf4d01161b376be25aadc91ff9d6941e4cd72c8d80130da6880bc9937474f25"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/single_batch_final_checkpoint.json",
+          "sha256": "f28ada144ed3e2a4ef27189b7009569d51f3ad68c143f9b61fa498b1ea77d9ed"
+        }
+      ]
+    },
     "IMG_production_batch_mapping_upgrade_20261110": {
       "validation": {
         "checked": "2026-11-10T15:48:54.530213-05:00",

@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 from img_parallel_mapping import ParallelMapper
-from img_batch_mapping import BatchMapper
+from img_batch_mapping import BatchMapper, ParallelBatchMapper
 from nucleotide_common import Unresolved, now, write_json
 
 
@@ -61,16 +61,19 @@ def run(cfg, resume=False):
         settings = json.loads(Path(cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
         method = cfg.get('mapping_method', 'individual_detail')
         if method == 'expanded_table':
-            size = cfg['mapping_batch_size']
-            if size < 1 or cfg['mapping_workers'] != 1:
-                raise ValueError('Batch mapping requires positive batch size and one coordinator')
-            mapper = BatchMapper(cfg, settings)
+            if cfg['mapping_batch_size'] < 1:
+                raise ValueError('Batch mapping requires positive batch size')
+            size = cfg['mapping_batch_size']*cfg['mapping_workers']
+            mapper = (BatchMapper(cfg, settings) if cfg['mapping_workers'] == 1
+                      else ParallelBatchMapper(cfg, settings))
         elif method == 'individual_detail':
             size = cfg['mapping_workers']
             mapper = ParallelMapper(cfg, settings, cfg['mapping_workers'])
         else:
             raise ValueError('Unrecognized mapping_method')
         state.update(mapping_method=method, proteins_per_window=size)
+        if method == 'expanded_table':
+            state['proteins_per_batch'] = cfg['mapping_batch_size']
         try:
             with (out/'mapping_observations.jsonl').open('a') as evidence:
                 while state['processed_proteins'] < len(rows):

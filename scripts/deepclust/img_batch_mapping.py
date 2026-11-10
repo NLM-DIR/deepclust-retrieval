@@ -1,5 +1,7 @@
 """Read requested protein-to-scaffold relationships from IMG's expanded table."""
 import time
+import threading
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_EXCEPTION
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit, parse_qs
 
@@ -115,3 +117,47 @@ class BatchMapper:
     def close(self):
         self.cache.close()
         self.web.session.close()
+
+
+class ParallelBatchMapper:
+    """Each worker owns its HTTP session, table responses and SQLite connection."""
+    def __init__(self, cfg, settings):
+        self.cfg, self.settings = cfg, settings
+        self.pool = ThreadPoolExecutor(max_workers=cfg['mapping_workers'])
+        self.local = threading.local()
+        self.mappers, self.lock = [], threading.Lock()
+        self.stopped = False
+
+    def _batch(self, rows):
+        if not hasattr(self.local, 'mapper'):
+            self.local.mapper = BatchMapper(self.cfg, self.settings)
+            with self.lock:
+                self.mappers.append(self.local.mapper)
+        return self.local.mapper.map_rows(rows)
+
+    def map_rows(self, rows):
+        if self.stopped:
+            raise RuntimeError('Batch mapper stopped after an error')
+        if not rows:
+            return []
+        size = self.cfg['mapping_batch_size']
+        if len(rows) > size*self.cfg['mapping_workers']:
+            raise ValueError('Mapping window exceeds configured parallel batch capacity')
+        futures = [self.pool.submit(self._batch, rows[i:i+size])
+                   for i in range(0, len(rows), size)]
+        done, _ = wait(futures, return_when=FIRST_EXCEPTION)
+        failures = [f for f in futures if f in done and f.exception() is not None]
+        if failures:
+            self.stopped = True
+            for f in futures:
+                f.cancel()
+            # Allow valid in-flight batches to publish to the shared mapping cache.
+            wait(futures)
+            raise failures[0].exception()
+        return [result for f in futures for result in f.result()]
+
+    def close(self):
+        self.stopped = True
+        self.pool.shutdown(wait=True, cancel_futures=True)
+        for mapper in self.mappers:
+            mapper.close()
