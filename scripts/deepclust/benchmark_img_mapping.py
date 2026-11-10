@@ -16,7 +16,8 @@ def run(cfg):
     samples = json.loads(Path(cfg['benchmark_samples']).read_text())
     results = []
     for workers in cfg['benchmark_workers']:
-        mapper = ParallelMapper(cfg,settings,workers)
+        # Benchmark real HTTP lookups while retaining their verified mappings.
+        mapper = ParallelMapper(dict(cfg,read_mapping_cache=False),settings,workers)
         started = time.monotonic(); responses = []
         try:
             for start in range(0,len(samples),workers):

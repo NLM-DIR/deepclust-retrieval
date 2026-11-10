@@ -67,6 +67,8 @@ def run(cfg):
     mapper, db, evidence = None, None, None
     try:
         workers = cfg['mapping_workers']
+        if not cfg.get('mapping_cache'):
+            raise ValueError('An explicit permanent mapping_cache path is required')
         request = dict(config=cfg,input_sha256=hashlib.sha256(Path(cfg['input']).read_bytes()).hexdigest())
         resumed = (out/'request.json').exists()
         if resumed:
@@ -123,6 +125,17 @@ def run(cfg):
             upload()
         report('mapping')
         mapper = ParallelMapper(cfg,settings,workers)
+        if cfg.get('mapping_backfill_input'):
+            with Path(cfg['mapping_backfill_input']).open() as f:
+                recovery=csv.DictReader(f,delimiter='\t')
+                state['mapping_backfill_completed']=0
+                while True:
+                    rows=list(islice(recovery,workers))
+                    if not rows:break
+                    state['current_protein']=rows[0]['protein'];report('backfilling_permanent_mappings')
+                    mapper.map_rows(rows)
+                    state['mapping_backfill_completed']+=len(rows)
+                    report('backfilling_permanent_mappings')
         with Path(cfg['input']).open() as f:
             reader = csv.DictReader(f, delimiter='\t')
             for _ in range(state['checked_proteins']):
@@ -135,6 +148,7 @@ def run(cfg):
                 results = mapper.map_rows(rows)
                 for result in results:
                     row=result['row']; state['current_protein']=row['protein']
+                    state['mapping_cache_hits']=state.get('mapping_cache_hits',0)+int(result.get('mapping_cache_hit',False))
                     for link in result['links']:
                         key = row['taxon']+'|'+link['scaffold']
                         if key in selected or key in known: continue

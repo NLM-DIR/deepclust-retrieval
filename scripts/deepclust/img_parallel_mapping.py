@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 
 from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links, safe_url
 from img_request_retry import configure
+from img_mapping_cache import MappingCache
 
 
 class ParallelMapper:
@@ -17,10 +18,23 @@ class ParallelMapper:
         self.local = threading.local()
         self.pool = ThreadPoolExecutor(max_workers=workers)
         self.stopped = threading.Event()
+        self.mapping_caches=[]
+        self.cache_lock=threading.Lock()
 
     def _one(self, row):
         if self.stopped.is_set():
             raise RuntimeError('Mapping stopped after another request failed')
+        started = time.monotonic()
+        mapping=None
+        if self.cfg.get('mapping_cache'):
+            if not hasattr(self.local,'mapping_cache'):
+                self.local.mapping_cache=MappingCache(self.cfg['mapping_cache'],self.cfg['mapping_cache_timeout_seconds'])
+                with self.cache_lock:self.mapping_caches.append(self.local.mapping_cache)
+            mapping=self.local.mapping_cache
+            saved=mapping.lookup(row['taxon'],row['native']) if self.cfg.get('read_mapping_cache',True) else None
+            if saved:
+                mapping.remember(row,saved['links'],saved['source'],verified_now=False)
+                return dict(row=row,links=saved['links'],source=saved['source'],seconds=time.monotonic()-started,mapping_cache_hit=True)
         if not hasattr(self.local, 'web'):
             c = self.cfg
             self.local.web = configure(ImgWeb(c['base_url'], Path(c['cookie_file']), tuple(c['timeout']),
@@ -28,13 +42,15 @@ class ParallelMapper:
         web = self.local.web
         template = self.settings['numeric_gene_query'] if row['native'].isdigit() else self.settings['metagenome_gene_query']
         query = {k:str(v).format(taxon=row['taxon'],gene=row['native']) for k,v in template.items()}
-        started = time.monotonic()
         text, url = web.request('get', web.base_url+'?'+urlencode(query))
         page = Page(text); check_gene_identity(page,row['native'])
         links = scaffold_links(page,url,row['taxon'])
         if any(not link['length'] or link['length'] <= 0 for link in links):
             raise ValueError('Official mapping omitted full scaffold length')
-        return dict(row=row, links=links, source=safe_url(url), seconds=time.monotonic()-started)
+        # Persist before returning: a different request failing in this window
+        # must not discard this successfully verified relationship.
+        if mapping:mapping.remember(row,links,url)
+        return dict(row=row, links=links, source=safe_url(url), seconds=time.monotonic()-started,mapping_cache_hit=False)
 
     def map_rows(self, rows):
         if self.stopped.is_set():
@@ -57,3 +73,4 @@ class ParallelMapper:
     def close(self):
         self.stopped.set()
         self.pool.shutdown(wait=True, cancel_futures=True)
+        for mapping in self.mapping_caches:mapping.close()

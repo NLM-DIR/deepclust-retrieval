@@ -15,6 +15,7 @@ from urllib.parse import urlencode
 from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links
 from img_scaffold_cart import prepare_cart
 from img_request_retry import configure
+from img_mapping_cache import MappingCache
 from download_img_scaffold_cart import export_existing, verify_saved
 from nucleotide_common import fasta_records, validate_nucleotide, write_json, now, Unresolved
 
@@ -60,7 +61,9 @@ def run(cfg):
         state.update(stage=stage, updated=now())
         write_json(out / 'status.json', state)
         print(json.dumps(state), flush=True)
+    mapping_cache=None
     try:
+        mapping_cache=MappingCache(cfg['mapping_cache'],cfg['mapping_cache_timeout_seconds'])
         if (out / 'request.json').exists():
             raise ValueError('Output already has a request; refusing an implicit restart')
         write_json(out / 'request.json', dict(config=cfg,
@@ -94,9 +97,14 @@ def run(cfg):
                 state['current_protein'] = row['protein']; report('mapping')
                 query = dict(settings['numeric_gene_query'] if row['native'].isdigit() else settings['metagenome_gene_query'])
                 query = {k: str(v).format(taxon=row['taxon'], gene=row['native']) for k,v in query.items()}
-                text, url = web.request('get', web.base_url+'?'+urlencode(query))
-                page = Page(text); check_gene_identity(page, row['native'])
-                links = scaffold_links(page, url, row['taxon'])
+                saved=mapping_cache.lookup(row['taxon'],row['native'])
+                if saved:
+                    links,url=saved['links'],saved['source']
+                else:
+                    text, url = web.request('get', web.base_url+'?'+urlencode(query))
+                    page = Page(text); check_gene_identity(page, row['native'])
+                    links = scaffold_links(page, url, row['taxon'])
+                mapping_cache.remember(row,links,url,verified_now=saved is None)
                 for link in links:
                     if not link['length'] or link['length'] <= 0:
                         raise ValueError('Official mapping omitted the full scaffold length')
@@ -164,6 +172,8 @@ def run(cfg):
         # Error messages may contain request session details: retain only safe codes.
         state['failed_at'] = now(); report('stopped_on_problem')
         raise SystemExit(1) from None
+    finally:
+        if mapping_cache is not None:mapping_cache.close()
 
 
 if __name__ == '__main__':
