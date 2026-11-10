@@ -14,6 +14,7 @@ from urllib.parse import urlencode
 
 from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links
 from img_scaffold_cart import prepare_cart
+from img_request_retry import configure
 from download_img_scaffold_cart import export_existing, verify_saved
 from nucleotide_common import fasta_records, validate_nucleotide, write_json, now, Unresolved
 
@@ -70,8 +71,8 @@ def run(cfg):
             raise ValueError('Input must contain exactly the configured number of distinct proteins')
         state['requested_proteins'] = len(inputs)
         settings = json.loads(Path(cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
-        web = ImgWeb(cfg['base_url'], Path(cfg['cookie_file']), tuple(cfg['timeout']),
-                     cfg['max_hops'], settings, cfg['request_interval'])
+        web = configure(ImgWeb(cfg['base_url'], Path(cfg['cookie_file']), tuple(cfg['timeout']),
+                     cfg['max_hops'], settings, cfg['request_interval']),cfg)
         db = sqlite3.connect(Path(cfg['cache_database']).resolve().as_uri()+'?mode=ro', uri=True)
         db.row_factory = sqlite3.Row
         versions, entries, sequences = {}, {}, {}

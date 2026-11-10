@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import time
 from itertools import islice
 from urllib.parse import urlencode
 
@@ -16,6 +17,43 @@ from img_scaffold_cart import prepare_cart, table_records
 from retrieve_img_online_contigs import cached_sequence
 from nucleotide_common import fasta_records, now, write_json, Unresolved
 from img_parallel_mapping import ParallelMapper
+from img_request_retry import configure, TRANSIENT
+
+
+def cart_members(web, selected):
+    controls=web.settings['scaffold_cart']
+    text,url=web.request('get',web.base_url+'?'+urlencode(controls['query']))
+    live=set()
+    for r in table_records(web,text,url):
+        choices=[c for f in Page('<form>'+r.get(controls['selection_column'],'')+'</form>').forms
+                 for c in f['choices'] if c['name']==controls['selection_field']]
+        if len(choices)!=1:raise ValueError('Cart row has no unambiguous selection identity')
+        parts=choices[0]['value'].split()
+        if len(parts)!=3 or parts[1]!='assembled':raise ValueError('Unexpected cart identity format')
+        key=parts[0]+'|'+parts[2]
+        if key not in selected:raise ValueError('Live cart has an entry outside this job; stopping without mutation')
+        if int(str(r[controls['length_column']]).replace(',',''))!=selected[key]['length']:
+            raise ValueError('Live cart length disagrees with saved official mapping')
+        live.add(key)
+    return live
+
+
+def upload_verified(web, selected, waiting, delays, retry_report):
+    """Retry uncertain uploads only after reconciling exact live membership."""
+    for attempt,delay in enumerate((None,*delays)):
+        if delay is not None:
+            retry_report(attempt,delay)
+            time.sleep(delay)
+        try:
+            if attempt:
+                live=cart_members(web,selected)
+                pending=[e for e in waiting if e['taxon']+'|'+e['scaffold'] not in live]
+                if not pending:return
+            else:pending=waiting
+            prepare_cart(web,None,pending)
+            return
+        except Unresolved as error:
+            if error.reason not in TRANSIENT | {'scaffold_not_in_cart'} or attempt==len(delays):raise
 
 
 def run(cfg):
@@ -47,8 +85,8 @@ def run(cfg):
             write_json(out/'request.json', request)
             state['mapping_workers'] = workers
         settings = json.loads(Path(cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
-        web = ImgWeb(cfg['base_url'], Path(cfg['cookie_file']), tuple(cfg['timeout']),
-                     cfg['max_hops'], settings, cfg['request_interval'])
+        web = configure(ImgWeb(cfg['base_url'], Path(cfg['cookie_file']), tuple(cfg['timeout']),
+                     cfg['max_hops'], settings, cfg['request_interval']),cfg)
         versions, selected, waiting = {}, {}, []
         if resumed:
             with (out/'protein_to_scaffold.jsonl').open() as f:
@@ -59,22 +97,7 @@ def run(cfg):
                     if key in selected and selected[key]['length'] != entry['length']:
                         raise ValueError('Saved mappings have inconsistent scaffold lengths')
                     selected[key] = entry
-        text,url = web.request('get', web.base_url+'?'+urlencode(settings['scaffold_cart']['query']))
-        controls = settings['scaffold_cart']; live = set()
-        for r in table_records(web,text,url):
-            choices = [c for f in Page('<form>'+r.get(controls['selection_column'],'')+'</form>').forms
-                       for c in f['choices'] if c['name']==controls['selection_field']]
-            if len(choices)!=1:
-                raise ValueError('Cart row has no unambiguous selection identity')
-            parts=choices[0]['value'].split()
-            if len(parts)!=3 or parts[1]!='assembled':
-                raise ValueError('Unexpected cart identity format')
-            key=parts[0]+'|'+parts[2]
-            if key not in selected:
-                raise ValueError('Live cart has an entry outside this job; stopping without mutation')
-            if int(str(r[controls['length_column']]).replace(',',''))!=selected[key]['length']:
-                raise ValueError('Live cart length disagrees with saved official mapping')
-            live.add(key)
+        live = cart_members(web,selected)
         waiting = [e for k,e in selected.items() if k not in live]
         state.update(identified_scaffolds=len(selected),added_scaffolds=len(live))
         known = set()
@@ -88,8 +111,12 @@ def run(cfg):
             if not waiting: return
             write_json(out/'verified_scaffolds.json', list(selected.values()))
             report('uploading_scaffolds')
-            prepare_cart(web, None, waiting)
+            def retry_report(attempt,delay):
+                state.update(cart_retry_attempt=attempt,retry_delay_seconds=delay)
+                report('waiting_cart_retry')
+            upload_verified(web,selected,waiting,tuple(cfg.get('cart_retry_delays_seconds',())),retry_report)
             state['added_scaffolds'] += len(waiting)
+            state.pop('cart_retry_attempt',None);state.pop('retry_delay_seconds',None)
             waiting.clear(); report('batch_added')
         # Reconcile/retry saved pending uploads before mapping additional inputs.
         if waiting:
@@ -132,6 +159,7 @@ def run(cfg):
         report('complete')
     except Exception as error:
         state['failure'] = error.reason if isinstance(error,Unresolved) else type(error).__name__
+        if isinstance(error,Unresolved):state['failure_detail']=error.detail
         if isinstance(error,ValueError): state['failure_detail'] = str(error)
         report('stopped_on_problem'); raise SystemExit(1) from None
     finally:

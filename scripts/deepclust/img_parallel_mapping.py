@@ -6,6 +6,7 @@ import time
 from urllib.parse import urlencode
 
 from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links, safe_url
+from img_request_retry import configure
 
 
 class ParallelMapper:
@@ -22,8 +23,8 @@ class ParallelMapper:
             raise RuntimeError('Mapping stopped after another request failed')
         if not hasattr(self.local, 'web'):
             c = self.cfg
-            self.local.web = ImgWeb(c['base_url'], Path(c['cookie_file']), tuple(c['timeout']),
-                c['max_hops'], self.settings, c['request_interval'])
+            self.local.web = configure(ImgWeb(c['base_url'], Path(c['cookie_file']), tuple(c['timeout']),
+                c['max_hops'], self.settings, c['request_interval']),c)
         web = self.local.web
         template = self.settings['numeric_gene_query'] if row['native'].isdigit() else self.settings['metagenome_gene_query']
         query = {k:str(v).format(taxon=row['taxon'],gene=row['native']) for k,v in template.items()}

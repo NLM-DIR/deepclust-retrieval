@@ -241,6 +241,29 @@ class ImgWeb:
             self.session.cookies.update(cookies)
 
     def request(self, method, url, fields=(), files=None):
+        # Reads and the explicit full-FASTA export are safe to repeat. Cart
+        # mutations reconcile membership in the caller before a retry.
+        delays = iter(getattr(self,'retry_delays',()))
+        retryable_read = method.lower()=='get' or (method.lower()=='post' and
+            any(name=='_section_ScaffoldCart_exportFasta' for name,value in fields))
+        attempt = 1
+        while True:
+            try:
+                return self._request_once(method,url,fields,files)
+            except Unresolved as error:
+                if not retryable_read or error.reason not in ('network_error','service_unavailable'):
+                    raise
+                delay = next(delays,None)
+                if delay is None: raise
+                observer = getattr(self,'observer',None)
+                if observer:
+                    observer(dict(event='retry_wait',method=method,url=safe_url(url),
+                        reason=error.reason,error_detail=error.detail,attempt=attempt,
+                        next_attempt=attempt+1,delay_seconds=delay))
+                time.sleep(delay)
+                attempt += 1
+
+    def _request_once(self, method, url, fields=(), files=None):
         origin = urlsplit(self.base_url)
         for _ in range(self.max_hops + 1):
             target = urlsplit(url)

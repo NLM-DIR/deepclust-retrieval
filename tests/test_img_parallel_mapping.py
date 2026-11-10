@@ -68,7 +68,8 @@ class ParallelMappingTests(unittest.TestCase):
                 for i in (1,2):f.write(json.dumps(dict(**inputs[i-1],scaffold='S'+str(i),length=10,scaffold_source='https://example.org/S'+str(i)))+'\n')
             live={'S1'};uploads=[];looked_up=[]
             class Web:
-                def __init__(self,*args):self.base_url='https://example.org/img'
+                def __init__(self,*args):
+                    self.base_url='https://example.org/img';self.settings=args[4]
                 def request(self,*args):return '',self.base_url
             class Mapper:
                 def __init__(self,*args):pass

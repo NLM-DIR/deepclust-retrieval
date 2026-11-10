@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode,urljoin
 
 from img_scaffold_web import ImgWeb,Page
+from img_request_retry import configure
 from img_scaffold_cart import table_records,fasta_batch
 from img_gene_cart import remove_cart_selections
 from nucleotide_common import now,write_json,fasta_records,validate_nucleotide
@@ -52,7 +53,7 @@ def download(cfg):
         write_json(out/'request.json',identity)
         if len({(x['taxon'],x['scaffold']) for x in entries})!=len(entries):raise ValueError('Snapshot contains duplicate identities')
         settings=json.loads(Path(cfg['source_settings']).read_text());queries=settings['img_scaffold_retrieval.py']['queries'];ctl=queries['scaffold_cart']
-        web=ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval'])
+        web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
         state=dict(started=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0)
         def report(stage):
             state.update(stage=stage,updated=now());write_json(out/'status.json',state);print(json.dumps(state),flush=True)
