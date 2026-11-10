@@ -2,6 +2,118 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "HMP_web_download_hints_validation_20261109": {
+      "support_retirement_reply_date": "2026-03-26",
+      "support_retirement_reply": "https://github.com/IGS/portal_client/issues/33#issuecomment-4131271886",
+      "support_aws_paths_note": "https://github.com/IGS/portal_client/issues/30#issuecomment-2576335639",
+      "support_migration_reply": "https://github.com/ihmpdcc/drs-server/issues/1#issuecomment-2767465613",
+      "Aspera": {
+        "instructions": "https://www.hmpdacc.org/hmp/resources/download/",
+        "client": "/usr/bin/ascp",
+        "host": "aspera.hmpdacc.org",
+        "local_DNS": "unresolved",
+        "Google_DNS": "NXDOMAIN",
+        "Cloudflare_DNS": "NXDOMAIN",
+        "alternate_aspera_ihmpdcc_org": "NXDOMAIN",
+        "credentials_tested": false,
+        "transfer_attempted": false
+      },
+      "known_published_S3_file_status": "HTTP403 AllAccessDisabled",
+      "published_alternate_spelling_hmpdacc_bucket_status": "HTTP404 NoSuchBucket",
+      "AWS_error_does_not_establish_billing_cause": true,
+      "CFDE": {
+        "preserved_HMP_file_records_point_to_original_DRS": true,
+        "resolver_behavior": "Proxies records with drs:// access URLs to their upstream DRS server",
+        "code_commit": "840d7f0941f416bfbca0499c6326c989cb9fcd87",
+        "code_url": "https://github.com/MaayanLab/DRC-Portals/blob/840d7f0941f416bfbca0499c6326c989cb9fcd87/drc-portals/app/ga4gh/drs/v1/objects/%5Bobject_id%5D/route.ts",
+        "checked_HMP_workbench_DRS_status": 500,
+        "independent_sequence_copy_not_found": true
+      },
+      "GutCyc": {
+        "collection": 3283562,
+        "collection_articles": 418,
+        "missing_HMP_samples_in_collection": [
+          "SRS011084"
+        ],
+        "article": 3478331,
+        "version": 1,
+        "doi": "10.6084/m9.figshare.3478331.v1",
+        "file_id": 5474585,
+        "published_bytes": 254354721,
+        "published_md5": "84dcc91b76d57ce4cb057e2b84f9e07e",
+        "direct_download_status": 404,
+        "error": "EntityNotFound: file",
+        "canonical_and_API_download_routes_tested": true,
+        "versioned_article_download_status": 204,
+        "complete_archive_downloaded": false,
+        "archive_members_inspected": false,
+        "claimed_input_contig_FASTA_not_verified": true,
+        "second_dataset_control": {
+          "article": 3478592,
+          "file_id": 5474837,
+          "download_status": 404
+        }
+      },
+      "website": {
+        "root": "https://www.hmpdacc.org/",
+        "root_HTTP_status": 200,
+        "root_content": "Unrelated Swedish casino content, confirmed by direct GET and web lookup",
+        "archive_HTML": "https://www.hmpdacc.org/hmp/",
+        "archive_HTML_available": true
+      },
+      "Filecoin": {
+        "source": "https://github.com/revelation2525/datacap-pathway/issues/4",
+        "claim_date": "2025-07-26",
+        "claimed_source": "s3://hmpdcc/",
+        "claimed_source_TiB": 169,
+        "independent_replication_claim_not_verified": true,
+        "filename_to_content_CID_index_not_found": true,
+        "no_transfer_attempted": true
+      },
+      "additional_new_verified_sequence_recoveries": 0,
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_Aspera_independent_DNS_refresh_20261109.json",
+          "bytes": 3004,
+          "sha256": "7bcdd7c25cf3c63aff9d40b9b114a23fd5243ecdf84f064947db65d7a6c12f88"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_known_published_S3_object_probe_20261109.json",
+          "bytes": 595,
+          "sha256": "1910e60ee33dd2293ecbdfc4e5042fed9e54658e16b7a2f49c2f01fbf669e181"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_maintainer_issue_comments_20261109.json",
+          "bytes": 12383,
+          "sha256": "ffa5a09bd32a141b1d8f0f8a5db888544a1e91acd5f4809e084a0455f2151c90"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/GutCyc_SRS011084_figshare_article_20261109.json",
+          "bytes": 2875,
+          "sha256": "000f65c5d8c8eac1323cf269b5c739b76ab5abf1f4d368bde004aa58a328a4b6"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/GutCyc_collection_article_inventory_20261109.json",
+          "bytes": 384336,
+          "sha256": "e34a9374e745622ad185d019db01a7d47e7e0dc4f6c9417037ad8845f9e0ef2e"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/GutCyc_CFDE_payload_validation_20261109.json",
+          "bytes": 218543,
+          "sha256": "d49c7a306bfd3c204ad07962f5433c1fe042b2570c6f74d7c7a7bfde8922e62e"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/CFDE_DRS_object_route_source_20261109.ts",
+          "bytes": 4755,
+          "sha256": "7a2c703cf3076810cab9bc67a9e8d1eeaaabb9cd9460b6bbc0d155805b588b07"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_exact_root_refresh_20261109.html",
+          "bytes": 164219,
+          "sha256": "67e899f1758c3c7e9149fbada131021a705d12f2eec2520be120435c551c4b42"
+        }
+      ]
+    },
     "HMP_missing_assembly_locations_20261109": {
       "requested_missing_samples": 143,
       "requested_missing_proteins": 582,

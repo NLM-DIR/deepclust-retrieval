@@ -381,3 +381,59 @@ are cached in catalogue/, and consolidated stats are in data/project-evidence.js
 under HMP_missing_assembly_locations_20261109. No external support email sent.
 
 The exact user-supplied AWS CLI command was also run: `aws s3 ls s3://hmpdcc/hmp1/hhs/microbiome/wms/analysis/assemblies/single_sample/ --no-sign-request`. Exit254, ListObjectsV2 AllAccessDisabled. Both the parent prefix and ssasm_2017 public listing fail; this is not a missing local AWS credential. Receipt: catalogue/HMP_exact_parent_AWS_CLI_probe_20261109.json.
+
+
+### 2026-11-09: web hints, Aspera, CFDE and GutCyc independently checked
+
+User-supplied claims of independent CFDE/GutCyc nucleotide mirrors were tested.
+GutCyc collection3283562 has418 articles; only SRS011084 overlaps the143 missing
+HMP samples. Article3478331.v1 / file5474585 catalogues SRS011084.zip,254354721B,
+supplied MD5 84dcc91b76d57ce4cb057e2b84f9e07e. Both ndownloader.figshare.com and
+figshare.com/ndownloader, plus the official API download redirect, return404
+EntityNotFound:file. Versioned article download returns204 with no archive.
+A second control GutCyc article3478592/file5474837 also returns404. No ZIP bytes
+were downloaded; input/contig FASTA contents cannot be confirmed from metadata.
+Do not repeat the claim that a nucleotide input/ is verified or that a public
+Figshare metadata page establishes a working payload download. These observations
+do not prove permanent deletion; provider diagnosis remains necessary.
+
+CFDE has HMP metadata and historical DRS IDs, already cached. Its open-source
+DRS object handler at commit840d7f0941f416bfbca0499c6326c989cb9fcd87 proxies file
+records whose access URLs use drs:// to the upstream DRS server. The checked
+HMP Workbench DRS endpoint returns500 while the original host fails DNS. No
+independent CFDE-hosted HMP sequence copy was found. Resolver source and HTTP
+probes are cached in catalogue/. Do not confuse a CFDE-submitted metadata
+package with all referenced sequence files being mirrored by CFDE.
+
+Exact root https://www.hmpdacc.org/ returns200 with unrelated Swedish casino
+content in direct GET and web lookup; /hmp/ and /hmp/resources/download/ still
+serve HMP archive HTML. Do not treat the root page as a functioning data portal.
+The download page documents ascp to aspera.hmpdacc.org with DCC credentials.
+/usr/bin/ascp exists, but both aspera.hmpdacc.org and aspera.ihmpdcc.org return
+NXDOMAIN from local DNS, Google DNS and Cloudflare DNS. No login or transfer
+was attempted; requesting credentials does not resolve this infrastructure block.
+Additional old FTP/download hosts public-ftp.ihmpdcc.org and downloads.ihmpdcc.org
+fail local DNS. Maryland Genomics documents grc-aspera.igs.umaryland.edu; that
+host resolves, but its HTTPS probe timed out and no HMP migration link was found.
+Do not substitute an unrelated institutional Aspera host or guess user accounts.
+
+New primary web evidence: IGS/portal_client issue33 reply4131271886 dated
+2026-03-26 says the HMP portal is retired and AWS CLI is now the access route.
+Issue30 reply2576335639 (2025-01-07) says S3 paths/filenames are not identical to
+old HTTPS paths; directory traversal is required. ihmpdcc/drs-server issue1
+reply2767465613 (2025-03-31) says the website is no longer maintained and data
+migrated to public AWS. A byte-range GET of the exact published Metaphlan2
+profile object also returns403 AllAccessDisabled, establishing failure for a
+known published key rather than only a guessed assembly path. The bucket
+spelling hmpdacc in a2024 comment returns404 NoSuchBucket; hmpdcc is the
+repeatedly documented name. A2026 comment about dotfiles describes a different
+case where listing worked; it cannot repair AllAccessDisabled at listing.
+AWS docs define disabled resource access but do not establish a billing cause.
+
+A2025 third-party Filecoin application claims169TiB of HMP data copied from
+s3://hmpdcc, with storage allocations/replicas discussed. No public mapping
+from required filenames to content CIDs/download URLs was found. Treat as an
+unverified preservation lead, not a verified mirror or recovered assembly.
+No email/contact was sent and no Filecoin transfer was attempted. Consolidated
+evidence: HMP_web_download_hints_validation_20261109. Preserve current four
+ENA alternative assemblies as the verified downloadable leads.
