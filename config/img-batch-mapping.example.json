@@ -1,0 +1,26 @@
+{
+  "input": "/absolute/path/requested_img_proteins.tsv",
+  "output": "/absolute/path/job/result",
+  "unmapped_output": "/absolute/path/job/result/unmapped_proteins.tsv",
+  "source_settings": "/absolute/path/deepclust-retrieval/scripts/deepclust/source_releases.json",
+  "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+  "cookie_file": "/absolute/path/private/img_browser.cookies",
+  "timeout": [
+    15,
+    90
+  ],
+  "max_hops": 4,
+  "request_interval": 1,
+  "retry_delays_seconds": [
+    30,
+    60,
+    120
+  ],
+  "request_log": "/absolute/path/job/request_events.jsonl",
+  "mapping_cache": "/absolute/path/shared/IMG_cache/protein_contig_mappings.sqlite",
+  "mapping_cache_timeout_seconds": 30,
+  "read_mapping_cache": true,
+  "mapping_method": "expanded_table",
+  "mapping_batch_size": 50,
+  "mapping_workers": 3
+}

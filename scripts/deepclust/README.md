@@ -1,5 +1,17 @@
 # DeepClust data inspection
 
+## IMG batch protein-to-scaffold mapping
+
+`map_img_requested_proteins.py --config /absolute/job.json` is the primary
+known-taxon mapper: Expanded Gene List HTML → paginated JSON, 50 proteins per
+batch and three concurrent batches in the verified configuration. It reuses
+the permanent relationship cache, skips and reports unmappable proteins, and resumes
+with `--resume`. It modifies neither cart and does not download DNA. See the
+[current procedure](../../docs/img-scaffold-retrieval.md) and
+[complete external configuration](../../config/img-batch-mapping.example.json).
+
+## Full-database inspection
+
 `hash_all_deepclust.py --config /path/to/job.json` hashes **every physical row**
 of the full sequence Parquet, using the A20 and BLAST A10 encodings in one read.
 Start with [the explicit job configuration](../../config/all-protein-hashes.example.json).

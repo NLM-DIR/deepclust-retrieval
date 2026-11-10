@@ -2,6 +2,92 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_batch_mapping_current_documentation_20261110": {
+      "updated": "2026-11-10T17:56:14.371409-05:00",
+      "guide": "docs/img-scaffold-retrieval.md",
+      "configuration": "config/img-batch-mapping.example.json",
+      "primary_method": "Expanded Gene List HTML followed by paginated json_proxy.cgi table",
+      "individual_method": "Moved to an appendix, retaining completed retrieval and earlier benchmark evidence",
+      "live_job_scope": "73420 distinct known-taxon requested IMG proteins; mapping does not imply nucleotide download",
+      "documentation_checks": "Example config keys match the deployed optimized job, 50x3 settings confirmed, installed/repository skill and memo byte-identical.",
+      "pdf_primary_method_pages": [
+        14,
+        15,
+        16
+      ],
+      "pdf_individual_method_appendix_start": 34,
+      "pdf_session_renewal_appendix_start": 37,
+      "pdf_pages": 38,
+      "validation": "Skill validator passed; example configuration keys match live deployed job; local documentation links exist; installed/repository skill copies match; rendered PDF pages 14, 15 and 34 visually reviewed and request labels verified after final render.",
+      "artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "b815ea28699ef3e311bf91961e3ea6e43ad14f3579ccc3c9b4a6fc111308f591"
+        },
+        {
+          "path": "docs/workflow.md",
+          "sha256": "be5ec2663fad817d091a66b12eee9e0bb92354a17a778428ee02548f873bf838"
+        },
+        {
+          "path": "docs/providers.md",
+          "sha256": "970b8fca6b2762583597e360230d3dd24a09db67c75cb9bbd49b52c69c25370e"
+        },
+        {
+          "path": "docs/cache-and-recovery.md",
+          "sha256": "25c7c4eca93547a0647446a4dc973149f2fb731757c8a283a50f15ea9e8480f3"
+        },
+        {
+          "path": "docs/img-scaffold-retrieval.md",
+          "sha256": "84c846238d1d045e2081b90d89f4614403316d19f998f4984178e33084d621b9"
+        },
+        {
+          "path": "docs/project-report.md",
+          "sha256": "23962f4a6d1f6df8272cd76f22b148b7fc335fcf1053719d268475fe00994d0b"
+        },
+        {
+          "path": "skills/deepclust-img/SKILL.md",
+          "sha256": "fc096be223e3257178fbe7fa6ca45430dcdff3388e84d4fb8887a161f5ac5a72"
+        },
+        {
+          "path": "skills/deepclust-img/references/memo.md",
+          "sha256": "35f44d72d8737a6a550c0e8d2012b6adc946fb78381ed23debd790ecd02f05ae"
+        },
+        {
+          "path": "config/img-batch-mapping.example.json",
+          "sha256": "f669c8b011ca71a512a8d2fab364aa84535d6698fa60840926279d9e9d9c568c"
+        },
+        {
+          "path": "reports/project_report.pdf",
+          "sha256": "aef1eb46b325f311c4f7f5152b0cd4df41f346e1ad75e55f18b2e3f1ebd33e32"
+        }
+      ]
+    },
+    "IMG_completed_scaffold_cart5000_20261110": {
+      "validation": {
+        "validated": "2026-11-10T13:57:38.669903-05:00",
+        "scaffolds": 5000,
+        "nucleotides": 11895880,
+        "all_snapshot_ids_and_full_lengths_verified": true,
+        "fasta_sha256": "ad71ee2ad269aabc6f5f88a5a68b8d3f7de699b43ed450cfdbeb9a0a8d647b66"
+      },
+      "cleanup": {
+        "verified": "2026-11-10T15:27:27.955967-05:00",
+        "removed_scaffolds": 5000,
+        "remaining_entries": 0,
+        "additional_entries_preserved": 0
+      },
+      "note": "A completed full-scaffold acquisition, separate from the later 73420-protein mapping pass.",
+      "receipts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/cart5000_20261110/download_verified.json",
+          "sha256": "864a4e55af4468f7a13b748bfd30c542475994a8371846f8f7d51683ba908385"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/cart5000_20261110/cart_cleanup_verified.json",
+          "sha256": "c48884430e35b32675936f818bd60ae2e9f17d10af6afcf4c276b18715078474"
+        }
+      ]
+    },
     "XPO98011_query_hit_pileups_20261110": {
       "config": {
         "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.tsv",

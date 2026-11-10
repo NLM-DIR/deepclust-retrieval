@@ -12,6 +12,7 @@ cache contents are external inputs.
 ## Start here
 
 - [Installation and workflow](docs/workflow.md)
+- [IMG batch protein-to-scaffold mapping: current procedure](docs/img-scaffold-retrieval.md)
 - [Provider capabilities and limitations](docs/providers.md)
 - [Persistent caches, authentication and recovery](docs/cache-and-recovery.md)
 - [Globus: JGI staging, transfers and cache integration](docs/globus-jgi.md)
@@ -59,6 +60,7 @@ each command's `--help`; dated investigation notes can show earlier interfaces.
 | Split expanded hits by original source | `scripts/deepclust/prepare_nucleotide_jobs.py` |
 | Retrieve source nucleotide records | Source-specific `retrieve_*` and provider helpers |
 | Preserve original BLAST rows with nucleotide sequences/reasons | `scripts/deepclust/export_nucleotide_hit_rows.py` |
+| Batch-map IMG proteins without cart changes | `scripts/deepclust/map_img_requested_proteins.py` ([guide](docs/img-scaffold-retrieval.md)) |
 | Acquire IMG projects in ranked batches | `scripts/deepclust/acquire_ranked_img_projects.py` |
 | Extract IMG full contigs from the persistent cache | `scripts/deepclust/img_cached_contigs.py` |
 | Search all cached IMG/GOLD project metadata | `scripts/deepclust/search_img_metadata.py` |

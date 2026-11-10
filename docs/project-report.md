@@ -203,7 +203,7 @@ All three workflows preserve the original protein accession and supplied amino-a
 | Starting identity | Versioned protein accession; WP accessions can have many genomic occurrences | Native gene ID, often qualified by IMG taxon and analysis project | MGYP protein accession plus release-specific occurrence metadata |
 | Official location relation | Internal NucWPLinks or public coded_by, IPG and ELink | GFF gene/protein attributes link to the scaffold in the GFF seqid column | Occurrence links protein to assembly, contig name, coordinates and pipeline version |
 | Sequence retrieval | Fetch the same full nucleotide accession/version internally, then publicly if needed | Download project bundle or annotation/assembly pair; extract the full indexed scaffold | Pipeline 5.0: individual contig endpoint. Pipeline 4.1: full processed assembly, then local extraction |
-| Main obstacle observed | Public suppression can hide historical links; internal retained relationships recovered them here | Missing project aliases, tape/file discovery, unavailable gene-level bulk mapping, and a broken server export worker | Huge metadata release, occurrence-release misses, API latency and first-time assembly transfers |
+| Main obstacle observed | Public suppression can hide historical links; internal retained relationships recovered them here | Legacy/project aliases, missing historical records, tape/file availability and browser authentication; efficient batch mapping is now verified | Huge metadata release, occurrence-release misses, API latency and first-time assembly transfers |
 | Persistent index | Protein/nucleotide relationship evidence and versioned full-record cache | Project aliases; immutable source files; full-contig byte locations; requested protein-to-parent mappings | Protein occurrence SQLite database and per-assembly FASTA byte indexes |
 | Current evidence | 1,617 proteins; 2,556 full records | 15,122 proteins with exported full contigs; source coverage incomplete | 41,343 proteins; 53,374 full contigs |
 
@@ -380,137 +380,134 @@ The final occurrence audit compares assembly, exact contig name, coordinates and
 
 Cache: `/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence, configuration and output fingerprints are in the consolidated evidence file (`mgnify_complete_occurrence_recovery_20261109`, alongside historical `mgnify_error_recovery` and `mgnify_recovered_links`). Final audit code is pinned at commit `f8f8103`; the manifest distinguishes that audit from earlier working-tree recovery stages.
 
-# IMG and IMG/VR: project discovery, bulk export failure and persistent caching
+# IMG and IMG/VR: batch mapping and full-contig retrieval
 
-## IMG/M: identifiers and the mapping that must be recovered
+## IMG/M identifiers
 
 IMG retrieval starts from the native gene ID. Metagenome identifiers normally also require the **IMG taxon ID** and an unambiguous source project. A GOLD analysis label (`Ga...`), IMG taxon (`330...`), JGI analysis project and Data Portal file ID are different identifiers. A gene suffix must not be truncated or guessed to manufacture a scaffold ID.
 
-The authoritative local relationship comes from GFF: gene/protein attributes such as ID, protein_id and locus_tag identify the gene; the GFF seqid field identifies its source scaffold. Exact scaffold headers then locate the complete nucleotide record in the project's genomic FASTA. The online Gene Detail page also supplied verified Scaffold Source links in targeted tests. Gene DNA/CDS-window exports are not full contigs.
+The current online batch table supplies the exact protein-to-scaffold relationship. Compatible cached GFF/FNA pairs can also supply that official relationship for requested IDs, without indexing unrelated genes. Exact scaffold headers locate the complete nucleotide record. Gene DNA/CDS-window exports are not full contigs.
 
-## Reusable online protein-to-scaffold mapping and completed batch
+## Primary IMG/M method: batch protein-to-scaffold mapping
 
-The reusable script `retrieve_img_online_contigs.py` accepts an explicit TSV of
-protein accession, native IMG protein ID and IMG taxon ID, plus external runtime
-configuration. It uses a protected browser-session cookie jar to connect by HTTPS
-to IMG/MER's `main.cgi`; this authentication is separate from the Data Portal
-bearer token. The same base URL is reused for future lists. A new URL is not
-required for every protein batch. The current script requires prepared native IDs
-and taxon IDs; a bare accession list without resolved taxon/project metadata is
-not yet a universal input interface. The imported jar contains 20 cookies with no
-explicit expiry because Copy as cURL does not carry cookie-expiry attributes;
-the original browser expiry and server-side lifetime cannot be inferred from it.
+The current reusable mapper is **`map_img_requested_proteins.py`**, using
+`mapping_method=expanded_table`, **50 proteins per batch and three concurrent
+batches**. It maps only the supplied known-taxon protein list, reuses permanent
+relationships and records unmappable proteins separately. It changes neither
+Gene Cart nor Scaffold Cart and does not fetch nucleotide sequences. The earlier
+individual-page method is described in the appendix, not the main procedure.
 
-1. For a metagenome protein, request `section=MetaGeneDetail`,
-   `page=metaGeneDetail`, `data_type=assembled`, `taxon_oid=<taxon>` and
-   `gene_oid=<native protein ID>`. Numeric isolate IDs use the configured
-   `GeneDetail` route. Check that the returned Gene ID/OID/Locus Tag is exactly
-   the requested native identifier.
-2. Read the explicit **Scaffold Source** relationship from the protein detail
-   table. Extract `scaffold_oid`, `taxon_oid` and `seq_length` from its scaffold
-   link; reject a conflicting taxon, unassembled record or missing full length.
-   No identifier suffix is truncated to guess a scaffold. The taxon is supplied
-   by the prepared input and checked against the scaffold relationship.
-3. Reuse a compatible complete cached record when its exact taxon/scaffold,
-   header, full length and nucleotide integrity match. Otherwise upload the
-   confirmed scaffold with header `Scaffold ID` and a space-delimited line
-   `Taxon_ID assembled Scaffold_ID`. Cart membership and length are checked.
-4. Export **full scaffold nucleotide FASTA**, in groups of at most ten for the
-   tested immediate endpoint. Verify every requested record ID, full scaffold
-   length and nucleotide alphabet; retain per-sequence SHA-256 and source links.
-   Save checked batches durably. Retry transient network/server errors using
-   configured delays; stop on exhaustion, authentication or validation failure. No translation or genetic-code choice is
-   part of this procedure. It creates no Gene Cart entry or project-wide gene
-   index.
+### The two-request sequence
 
-Example: native protein **Ga0209293_100000221**, taxon **3300027877**, maps through
-its official detail-page link to **Ga0209293_10000022**, a **23,676-nt** scaffold.
-The superficially similar suffixes are not used as mapping evidence.
+**Request 1: build the expanded table.** Send a read-only request to
+`https://img.jgi.doe.gov/cgi-bin/mer/main.cgi` with these query fields, repeating
+the URL-encoded `gene_oid` value for every protein in the batch:
 
-The completed run, from **2026-11-09 23:41:54 to 2026-11-10 02:32:59 EST**,
-recovered full contigs for **all 2,000 requested proteins** in approximately
-**2 h 51 min**. There were 2,000 protein-to-scaffold links and **1,944 distinct
-taxon/scaffold records**: **727 reused from cache** and **1,217 newly downloaded**.
-The difference of 56 reflects proteins sharing scaffolds. Only the 1,217 newly
-downloaded scaffolds were added to Scaffold Cart; the cached ones did not require
-upload. All 1,217 cart entries were independently checked against the saved FASTA
-on November 10: **5,491,740 nt**. They were then removed at the user's request and
-the cart was verified empty. The combined 1,944-contig FASTA SHA-256 is
-`f08207c671e9fcb7dda6f88ef88b86c9c9a50d5b286bbd8487f4d101bdba2095`.
+```text
+section=MetaGeneTable
+page=showExpandGeneTable
+expand_gene_table=inc_gene_scaf
+gene_oid=TAXON assembled NATIVE_PROTEIN_ID_1
+gene_oid=TAXON assembled NATIVE_PROTEIN_ID_2
+```
 
-These are independently verified batch counts. They are not added to earlier
-provider-wide totals until protein and contig overlaps have been reconciled.
-Execution code: commit `58fae8a`. Input/configuration, completion receipts,
-per-protein official URLs, outputs and checksums are recorded in
-`records.IMG_online_protein_to_scaffold_2000_20261110` in the consolidated evidence.
-A separate cart-preparation script, `prepare_img_scaffold_cart.py`, maps the next
-explicit protein list and adds a configured number of distinct uncached
-scaffolds without downloading them, with delayed transient-error retries and
-checkpoint-preserving stops on exhaustion or validation failure.
+**Request 2: retrieve the mapping rows as JSON.** Extract the returned HTML
+page's actual YUI `DataSource` URL and `initialRequest`, then GET the generated
+**`json_proxy.cgi`** table and follow pagination through `totalRecords`. Read
+**GeneID, TaxonID, Assembled, Scaffold, ScaffoldLength and ScaffoldDisp**. This
+avoids one complete protein-detail page per target. Dynamic table session/cache
+parameters remain private and must not be hardcoded.
 
-## Measured parallel mapping and resumable cart preparation
+Validate exact requested identities, matching taxon, assembled type, positive
+full length and a same-origin link identifying the scaffold. Preserve supported
+one-to-many links; do not derive parent IDs from protein suffixes. The result is
+an official identifier relationship, not a new amino-acid/translation validation
+or a census of every historical occurrence. No full-project gene index is built.
 
-Read-only mapping benchmarks on November 10 used already verified protein IDs.
-Every returned native ID, scaffold ID and full length had to agree with the
-saved official relationship. All tested requests succeeded; these are small
-experiments, not proof of a provider-wide concurrency limit or a long-run SLA.
+### Run, resume and inspect results
 
-| Parallel requests | Protein lookups | Elapsed seconds | Lookups/second |
-|---:|---:|---:|---:|
-| 1 | 12 | 21.95 | 0.55 |
-| 2 | 12 | 11.18 | 1.07 |
-| 3 | 12 | 8.28 | 1.45 |
-| 6 | 48 | 30.58 | 1.57 |
-| 12 | 48 | 25.67 | 1.87 |
-| 24 | 48 | 24.62 | 1.95 |
+Input is a headered TSV with **protein, native and taxon**, one row per unique
+protein; additional input columns are retained. Keep original duplicate BLAST
+rows separately for the later relationship join. The complete [external configuration example](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/config/img-batch-mapping.example.json)
+sets paths, browser cookies, source controls, cache, retry delays and concurrency.
+The [current procedure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/img-scaffold-retrieval.md)
+contains the launch command and a short read-only request example.
 
-The first series also tested 6 and 12 workers on 12 proteins; the longer series
-above uses 48 proteins for each of 6, 12 and 24 workers. In that longer series,
-median individual-request latency rose from 3.14 seconds at 6 workers to 5.73
-at 12 and 11.56 at 24. Aggregate throughput improved only about 4% from 12 to
-24 workers. Thus this sample shows a throughput plateau, without establishing
-its server-side cause. The resumed cart job uses 24 workers, the fastest tested
-setting. Future jobs take their worker count from explicit configuration.
+```bash
+nohup /absolute/repository/.venv/bin/python \
+  /absolute/repository/scripts/deepclust/map_img_requested_proteins.py \
+  --config /absolute/job.json \
+  > /absolute/job/worker.log 2>&1 < /dev/null &
+```
 
-Each thread owns an independent authenticated HTTP session. Only protein-detail
-GET requests are concurrent. Cache checks, cart uploads and membership checks
-remain serial. A bounded window prevents an unbounded request queue. Transient
-errors first receive configured delayed retries; exhausted retries or
-nontransient failures cancel unstarted work while in-flight reads finish.
+Resume with `--resume`. The input fingerprint and non-runtime configuration must
+agree; batch size, worker count and mapping method can change with recorded
+resume provenance. Each thread has its own authenticated HTTP session and cache
+connection. Browser cookies are separate from Data Portal bearer tokens; there
+is no fixed session lifetime established. Renewed jars require new worker
+sessions, then checkpoint resume.
 
-Resume uses the same input fingerprint and scaffold target. Durable mappings
-are reconstructed and reconciled against live cart IDs and full lengths before
-continuing at the saved input offset. Previously added and pending scaffolds
-are retained, with deduplication. Unknown cart entries cause a stop. Fixtures
-cover independent sessions and bounded concurrency, bounded delayed retries,
-nontransient-error stops, and resume across a partially uploaded mapping batch.
+Verified relationships are committed to the common permanent cache before
+progress advances. In this deployment it is
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite`.
+Batch JSONL files are audit exports. Later BLAST inputs reuse the common cache.
 
-Benchmark settings, samples, receipts and checksums are consolidated under
-`IMG_mapping_concurrency_benchmark_20261110`. The evidence snapshot is pinned at
-[7480e5f](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/7480e5fa78f6655f561de9b02775826a9e237efb/data/project-evidence.json),
-SHA-256 `a2ba6e0a82b510ae8c26d397dbd8b9d5fe9f27159565cfc817a4685fd6f8475c`.
+**Skip and report an unmappable protein, then continue.** The explicit
+`unmapped_output` TSV preserves input columns plus reason, detail, source and
+checked_at. It is atomically published, deduplicated by protein and replay-safe.
+Status distinguishes processed, mapped and unmapped proteins; processed equals
+mapped plus unmapped. Missing scaffold fields do not by themselves prove gene
+deletion. Authentication failures, exhausted transport retries, malformed tables
+and persistence failures stop with checkpoints rather than fabricating misses.
+
+### Measured evidence and limits
+
+| Live test | Proteins | Distinct datasets | Total seconds | Exact mapping/full-length agreement |
+|---|---:|---:|---:|---:|
+| One batch | 24 | Not tabulated | 13.031 | 24/24 |
+| One batch | 50 | 15 | 8.746 | 50/50 |
+| Three concurrent batches of 50 | 150 | 44 | 13.044 | 150/150 |
+
+The production pass applies this method to **73,420 supplied known-taxon
+proteins**. These settings are measured operating choices, not established IMG
+limits or a promised throughput. The rows above are separate small tests, not a
+controlled speedup estimate. The earlier individual pass observed roughly
+30 seconds per 24-protein window; provider and dataset latency vary.
+
+Historical public source at IMG-ProPortal commit
+`a913052644cfffa5ddc8ec93d6ce1b65e65e4040` revealed the route. It describes
+`main.cgi` launching `main.pl`, with grouped metadata helpers behind
+`MetaGeneTable`. Old SQLite/ZIP paths are internal server files, not demonstrated
+public downloads; the 2018 code does not establish today's server architecture.
+The batch web action was verified live independently. This is a working website
+interface, not a guaranteed public REST API.
+
+Evidence records: `IMG_core_batch_mapping_probe_20261110`,
+`IMG_production_batch_mapping_upgrade_20261110`,
+`IMG_parallel_3x50_mapping_20261110` and `IMG_skip_unmappable_policy_20261110`.
+They retain test agreement, timing, input/checkpoint/configuration receipts and
+relevant fixture checks. Current progress remains in the job status file.
+
+### Mapping is followed by full-contig retrieval
+
+After mapping, deduplicate exact parent records with taxon, full length and
+compatible source identity retained. Reuse checked full records from project
+files, existing exports and the common sequence cache
+(`IMG_cache/scaffolds/sequences.sqlite`, `scaffolds/objects/`) before requesting
+missing DNA. Mapping success is separate from downloaded-contig success.
+`prepare_img_scaffold_cart.py` can use the saved relationships to prepare a
+scoped selection; `download_img_scaffold_cart.py` downloads a frozen snapshot.
+The 25,000-ID cart capacity and ten-scaffold immediate export limit apply to
+DNA export, not to this batch mapping request. Three concurrent exports were
+verified in the completed **5,000-scaffold / 11,895,880-nt** run. Records and
+checksums are durable before authorized cart cleanup. No CDS slicing or
+translation is part of this retrieval.
 
 ## What the Data Portal Elasticsearch index contains
 
 JGI Data Portal searches **file descriptors**, not GFF/FASTA contents. A file document includes its file ID, name, size, checksum, readiness, IMG taxon and analysis-project metadata. API results group files under `organisms[]`, often using JGI analysis-project groups. Search may return other files from the same group, so project/version and file-role matching must still be verified locally.
 
 This index is useful for identifying exact project bundles or GFF/nucleotide files, estimating transfer size, and finding whether each file is on disk or tape. It does not supply a universal protein-to-scaffold lookup. Project/GOLD metadata and file inventory alone do not establish the requested protein-to-scaffold relationship. Dataset pagination, exact taxon/project filters and result limits must be handled before interpreting a missing file as absent.
-
-## Earlier targeted-export benchmarks and Workspace limitation
-
-Authenticated IMG/MER browser access was successfully validated. Eight of ten one-by-one test proteins yielded eight full contigs in about six minutes. The other two had a network error and a scaffold-not-in-cart result; neither establishes biological absence. Two earlier targeted tests also succeeded. These tests supersede the earlier statement that browser access was unvalidated.
-
-The immediate Scaffold Cart FASTA endpoint explicitly limits requests to **10 scaffolds**. A 10-scaffold test yielded 90,530 nt in 9.16 seconds on retry. A 25-scaffold list succeeded as 10+10+5 requests in 45.33 seconds, yielding 102,031 nt; all sequences matched retained original-bundle contigs, ignoring letter case. The user rejected this speed for the full request. The 10-scaffold immediate-export limit is distinct from the cart capacity of 25,000 IDs.
-
-Direct Workspace import was much faster: the 340-ID preview took 0.53 seconds and the import commit 0.90 seconds. A named 340-scaffold background FASTA export was registered in 4.72 seconds. However, the job then failed **inside JGI's background worker**, before producing sequences:
-
-```text
-Can't locate Bio/Perl.pm in @INC
-SequenceExportUtil.pm line 10
-scaffold-fasta-export.pl line 129
-```
-
-This is a missing BioPerl dependency in the provider's export environment, not an expired token, a missing local Python package, or proof that the scaffolds do not exist. The error must be reported accurately; repeated submissions cannot repair the provider's installation. Job evidence is retained under `reports/img_workspace_340_export_20261106/` in the project workspace. No support email was sent automatically.
 
 ## Permanent shared protein-to-contig mapping cache
 
@@ -583,7 +580,7 @@ checksums and full-contig byte locations. Downloaded source files, retrieval
 mappings and exported nucleotide records are separate checkpoints. A source-file
 presence check does not establish that a requested protein has been recovered.
 
-Original IMG search subjects currently have full-contig exports for **137/156
+The frozen November 9 original-IMG export snapshot contains full contigs for **137/156
 proteins**, leaving **19** without exported full contigs. One requires project-file restoration (Ga0499911), and eighteen need further
 source/project resolution checks. These are original hit
 subjects, not expanded cluster-member counts. The latest requested-ID batch recovered all **11/11 proteins** as **11 full source
@@ -592,8 +589,7 @@ only the supplied protein IDs in cached annotations and extracted entire FASTA
 records. All original hit columns and protein sequences were preserved; output
 record headers, lengths and sequence hashes were checked. Source versions,
 configuration, code commit and output fingerprints are in
-`IMG_requested_contig_retrieval_20261109` in the consolidated evidence. No further
-retrieval job is running.
+`IMG_requested_contig_retrieval_20261109` in the consolidated evidence. This frozen extraction result does not describe the subsequent batch mapping pass or imply that its contigs have been downloaded.
 
 The source-file compatibility checks found RNA-specific annotation tracks and
 FASTA identifiers that did not match their paired annotations. Resolve requested
@@ -771,36 +767,12 @@ a refresh token; an access token alone cannot renew itself. This refresh does
 not renew the separate IMG browser session. Credentials and refresh bodies are
 never included in this report or in repository examples.
 
-## Protein and scaffold detail calls
+## Scaffold detail and full-DNA controls
 
-All routes in this subsection are GET requests to the IMG/MER browser base.
-They return HTML, not a documented protein-to-contig JSON API.
-
-| Purpose | Query fields | Returned relationship/check |
-|---|---|---|
-| Metagenome protein detail | section=MetaGeneDetail; page=metaGeneDetail; data_type=assembled; taxon_oid=TAXON; gene_oid=PROTEIN | Exact native protein identity and explicit Scaffold Source link |
-| Numeric isolate protein detail | section=GeneDetail; page=geneDetail; gene_oid=NUMERIC_ID | Native identity; scaffold/taxon relationship must be verified |
-| Scaffold detail/graph | Follow the returned IMGScaffoldGraph / scaffoldGraph link | scaffold_oid, taxon_oid, assembled data type and official seq_length; preserve the actual URL |
-| Direct full-scaffold DNA control | Follow its explicit DNA link or submit its current form | Accept only a whole record; where coordinates are supplied they must span 1 through full length |
-
-Example of a complete **mapping request**, using a cookie file rather than
-embedding its contents:
-
-```bash
-curl -b /absolute/private/img.cookies --get \
-  'https://img.jgi.doe.gov/cgi-bin/mer/main.cgi' \
-  --data-urlencode 'section=MetaGeneDetail' \
-  --data-urlencode 'page=metaGeneDetail' \
-  --data-urlencode 'data_type=assembled' \
-  --data-urlencode 'taxon_oid=3300027877' \
-  --data-urlencode 'gene_oid=Ga0209293_100000221'
-```
-
-The verified response identifies scaffold **Ga0209293_10000022**, length
-**23,676 nt**, through its Scaffold Source link. The request does not return the
-nucleotide sequence. The resolver verifies the exact requested protein identity
-and source taxon before accepting the link. It does not derive scaffold IDs by
-removing characters from protein accessions.
+The batch response supplies the official scaffold link, ID, taxon and full
+length. Follow that returned same-origin link when inspecting a scaffold, then
+use the actual full-DNA export control. Individual protein-page request formats
+and their earlier measurements are retained in the individual-method appendix.
 
 ## Scaffold Cart: list, upload, export and remove
 
@@ -862,52 +834,19 @@ missing. Successful job registration therefore did not establish a FASTA result.
 `_section_GeneCartStor_deleteSelectedCartGenes` (removal). Mapping columns use
 `scaffold_field_col=scaffold_oid` and `scaffold_field_col=seq_length`; the resulting
 table exposes GeneID, GenomeID, ScaffoldID and ScaffoldLengthbp. These operations
-change Gene Cart. **The current protein-detail/Scaffold Cart workflow does not
-use them or modify the user's Gene Cart.** Listing them here is documentation,
+change Gene Cart. **The current batch mapper does not use these Gene Cart operations or modify
+the user's carts.** Listing them here is documentation,
 not a request to process all genes or build a gene index.
 
-## Batch mapping through Expanded Gene List
+## Primary batch-mapping interface
 
-A historical public source tree was cached from
-https://github.com/ialarmedalien/IMG-ProPortal at commit
-`a913052644cfffa5ddc8ec93d6ce1b65e65e4040` (2018-04-25). Its
-`webui.cgi/main.cgi` is a shell launcher for `main.pl`, which dispatches the
-`section` and `page` parameters to Perl modules. The historical
-`MetaUtil::getGeneInfo` reads a requested protein's parent scaffold from a
-per-project SQLite `.sdb` database, with a ZIP-record fallback. Internal server
-filesystem paths in that code are not public download URLs. The old database
-implementation does not establish the current server architecture.
-
-The source revealed a cart-independent batch action, verified live on
-2026-11-10:
-
-```text
-GET https://img.jgi.doe.gov/cgi-bin/mer/main.cgi
-    ?section=MetaGeneTable
-    &page=showExpandGeneTable
-    &expand_gene_table=inc_gene_scaf
-    &gene_oid=<TAXON assembled NATIVE_PROTEIN_ID>
-    &gene_oid=<TAXON assembled ANOTHER_NATIVE_PROTEIN_ID>
-```
-
-URL-encode each repeated `gene_oid` value. Read the response's actual YUI
-DataSource URL and initial request, then follow its `json_proxy.cgi` pagination.
-Do not hardcode, publish or commit the dynamic session/cache values. The JSON
-contains `GeneID`, `TaxonID`, `Assembled`, `Scaffold` and `ScaffoldLength`.
-Validate exact requested composite IDs, assembled type, matching taxon, full
-lengths and complete pagination before saving relationships permanently.
-
-An initial three-protein test agreed with three previously saved mappings. A
-24-protein test returned all 24 requested IDs, with every scaffold ID and full
-length agreeing with the independently saved individual-page mappings. The
-24-protein page took 10.703 seconds and page plus JSON retrieval took 13.031
-seconds. Neither cart was modified and the production mapper was not switched.
-These small tests do not establish throughput for large batches, mixed projects,
-missing IDs or one-to-many/versioned relationships. Historical source contains
-an adjustable list limit; the current server limit has not been established.
-
-Evidence: `IMG_core_batch_mapping_probe_20261110` in the consolidated JSON;
-protected raw responses and request receipts remain in the shared IMG cache.
+`GET main.cgi` with `section=MetaGeneTable`, `page=showExpandGeneTable`,
+`expand_gene_table=inc_gene_scaf` and repeated `gene_oid` values builds the
+expanded table. Its page-provided `json_proxy.cgi` URL returns the paginated
+mapping rows. The primary IMG/M section above contains the full procedure,
+configuration, input/output contract, permanent cache and measured validation.
+Neither request modifies a cart. This route is in production use; the older
+individual-page route is retained in the appendix.
 
 ## Project metadata, file discovery and IMG/VR inventory
 
@@ -1034,11 +973,13 @@ network exception subtype and root cause remain unestablished.
 
 ## Reusable implementation and source documentation
 
-`prepare_img_scaffold_cart.py` maps the explicit protein TSV and adds a target
+`map_img_requested_proteins.py`, `img_batch_mapping.py` and the explicit example
+configuration implement the primary cart-independent batch mapping pass.
+`prepare_img_scaffold_cart.py` can reuse its saved relationships and adds a target
 number of confirmed scaffolds; `download_img_scaffold_cart.py` downloads a frozen
 cart selection; `retrieve_img_online_contigs.py` runs mapping plus retrieval.
 All consume explicit external job configuration. `img_parallel_mapping.py`
-implements bounded read-only lookups with independent sessions; cart changes
+retains the individual diagnostic lookups with independent sessions; cart changes
 remain serial. The cookie parser, form discovery, paginated cart reads and exact
 FASTA checks live in `img_scaffold_web.py`, `img_scaffold_cart.py` and the relevant
 helpers. No fixed expiry or maximum server concurrency is inferred from them.
@@ -1294,6 +1235,162 @@ The references below include actual source papers and official documentation. A 
 The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, completed A20/IPG20 comparison and NR classification results, stop-symbol validation, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
 
 The example's durable output root is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/`. NR receipts are under `nr/internal_public_fallback_20261106/`; refreshed IMG extraction is `jgi/shared_cache_extract_20261107/`; Frozen IMG/VR exact/candidate validations are under `imgvr/resolved_20261107/`; the November 9 host-context refresh is `imgvr/resolved_20261109/`, with full original scaffolds in `host_scaffolds/full_contigs.fna`. The MGnify task database distinguishes each completed and unresolved outcome. IMG server-export diagnostics remain under the project workspace's `reports/img_workspace_340_export_20261106/`.
+
+# Appendix: individual protein-page method and earlier measurements
+
+This appendix retains the diagnostic/individual route and its earlier completed
+retrieval and concurrency evidence. The primary production mapping route is the
+batch Expanded Gene List/JSON procedure in the main IMG/M section. Older helper
+behavior described here does not override the current skip-and-report policy.
+
+## Individual-page retrieval and completed 2,000-protein batch
+
+The reusable script `retrieve_img_online_contigs.py` accepts an explicit TSV of
+protein accession, native IMG protein ID and IMG taxon ID, plus external runtime
+configuration. It uses a protected browser-session cookie jar to connect by HTTPS
+to IMG/MER's `main.cgi`; this authentication is separate from the Data Portal
+bearer token. The same base URL is reused for future lists. A new URL is not
+required for every protein batch. This individual-page script requires prepared native IDs
+and taxon IDs; a bare accession list without resolved taxon/project metadata is
+not yet a universal input interface. The imported jar contains 20 cookies with no
+explicit expiry because Copy as cURL does not carry cookie-expiry attributes;
+the original browser expiry and server-side lifetime cannot be inferred from it.
+
+1. For a metagenome protein, request `section=MetaGeneDetail`,
+   `page=metaGeneDetail`, `data_type=assembled`, `taxon_oid=<taxon>` and
+   `gene_oid=<native protein ID>`. Numeric isolate IDs use the configured
+   `GeneDetail` route. Check that the returned Gene ID/OID/Locus Tag is exactly
+   the requested native identifier.
+2. Read the explicit **Scaffold Source** relationship from the protein detail
+   table. Extract `scaffold_oid`, `taxon_oid` and `seq_length` from its scaffold
+   link; reject a conflicting taxon, unassembled record or missing full length.
+   No identifier suffix is truncated to guess a scaffold. The taxon is supplied
+   by the prepared input and checked against the scaffold relationship.
+3. Reuse a compatible complete cached record when its exact taxon/scaffold,
+   header, full length and nucleotide integrity match. Otherwise upload the
+   confirmed scaffold with header `Scaffold ID` and a space-delimited line
+   `Taxon_ID assembled Scaffold_ID`. Cart membership and length are checked.
+4. Export **full scaffold nucleotide FASTA**, in groups of at most ten for the
+   tested immediate endpoint. Verify every requested record ID, full scaffold
+   length and nucleotide alphabet; retain per-sequence SHA-256 and source links.
+   Save checked batches durably. Retry transient network/server errors using
+   configured delays; stop on exhaustion, authentication or validation failure. No translation or genetic-code choice is
+   part of this procedure. It creates no Gene Cart entry or project-wide gene
+   index.
+
+Example: native protein **Ga0209293_100000221**, taxon **3300027877**, maps through
+its official detail-page link to **Ga0209293_10000022**, a **23,676-nt** scaffold.
+The superficially similar suffixes are not used as mapping evidence.
+
+The completed run, from **2026-11-09 23:41:54 to 2026-11-10 02:32:59 EST**,
+recovered full contigs for **all 2,000 requested proteins** in approximately
+**2 h 51 min**. There were 2,000 protein-to-scaffold links and **1,944 distinct
+taxon/scaffold records**: **727 reused from cache** and **1,217 newly downloaded**.
+The difference of 56 reflects proteins sharing scaffolds. Only the 1,217 newly
+downloaded scaffolds were added to Scaffold Cart; the cached ones did not require
+upload. All 1,217 cart entries were independently checked against the saved FASTA
+on November 10: **5,491,740 nt**. They were then removed at the user's request and
+the cart was verified empty. The combined 1,944-contig FASTA SHA-256 is
+`f08207c671e9fcb7dda6f88ef88b86c9c9a50d5b286bbd8487f4d101bdba2095`.
+
+These are independently verified batch counts. They are not added to earlier
+provider-wide totals until protein and contig overlaps have been reconciled.
+Execution code: commit `58fae8a`. Input/configuration, completion receipts,
+per-protein official URLs, outputs and checksums are recorded in
+`records.IMG_online_protein_to_scaffold_2000_20261110` in the consolidated evidence.
+A separate cart-preparation script, `prepare_img_scaffold_cart.py`, maps the next
+explicit protein list and adds a configured number of distinct uncached
+scaffolds without downloading them, with delayed transient-error retries and
+checkpoint-preserving stops on exhaustion or validation failure.
+
+## Measured parallel mapping and resumable cart preparation
+
+Read-only mapping benchmarks on November 10 used already verified protein IDs.
+Every returned native ID, scaffold ID and full length had to agree with the
+saved official relationship. All tested requests succeeded; these are small
+experiments, not proof of a provider-wide concurrency limit or a long-run SLA.
+
+| Parallel requests | Protein lookups | Elapsed seconds | Lookups/second |
+|---:|---:|---:|---:|
+| 1 | 12 | 21.95 | 0.55 |
+| 2 | 12 | 11.18 | 1.07 |
+| 3 | 12 | 8.28 | 1.45 |
+| 6 | 48 | 30.58 | 1.57 |
+| 12 | 48 | 25.67 | 1.87 |
+| 24 | 48 | 24.62 | 1.95 |
+
+The first series also tested 6 and 12 workers on 12 proteins; the longer series
+above uses 48 proteins for each of 6, 12 and 24 workers. In that longer series,
+median individual-request latency rose from 3.14 seconds at 6 workers to 5.73
+at 12 and 11.56 at 24. Aggregate throughput improved only about 4% from 12 to
+24 workers. Thus this sample shows a throughput plateau, without establishing
+its server-side cause. That earlier cart job used 24 workers, the fastest individually tested
+setting in this series. Future jobs take their worker count from explicit configuration.
+
+Each thread owns an independent authenticated HTTP session. Only protein-detail
+GET requests are concurrent. Cache checks, cart uploads and membership checks
+remain serial. A bounded window prevents an unbounded request queue. Transient
+errors first receive configured delayed retries; exhausted retries or
+nontransient failures cancel unstarted work while in-flight reads finish.
+
+Resume uses the same input fingerprint and scaffold target. Durable mappings
+are reconstructed and reconciled against live cart IDs and full lengths before
+continuing at the saved input offset. Previously added and pending scaffolds
+are retained, with deduplication. Unknown cart entries cause a stop. Fixtures
+cover independent sessions and bounded concurrency, bounded delayed retries,
+nontransient-error stops, and resume across a partially uploaded mapping batch.
+
+Benchmark settings, samples, receipts and checksums are consolidated under
+`IMG_mapping_concurrency_benchmark_20261110`. The evidence snapshot is pinned at
+[7480e5f](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/7480e5fa78f6655f561de9b02775826a9e237efb/data/project-evidence.json),
+SHA-256 `a2ba6e0a82b510ae8c26d397dbd8b9d5fe9f27159565cfc817a4685fd6f8475c`.
+
+## Earlier targeted-export benchmarks and Workspace limitation
+
+Authenticated IMG/MER browser access was successfully validated. Eight of ten one-by-one test proteins yielded eight full contigs in about six minutes. The other two had a network error and a scaffold-not-in-cart result; neither establishes biological absence. Two earlier targeted tests also succeeded. These tests supersede the earlier statement that browser access was unvalidated.
+
+The immediate Scaffold Cart FASTA endpoint explicitly limits requests to **10 scaffolds**. A 10-scaffold test yielded 90,530 nt in 9.16 seconds on retry. A 25-scaffold list succeeded as 10+10+5 requests in 45.33 seconds, yielding 102,031 nt; all sequences matched retained original-bundle contigs, ignoring letter case. The user rejected this speed for the full request. The 10-scaffold immediate-export limit is distinct from the cart capacity of 25,000 IDs.
+
+Direct Workspace import was much faster: the 340-ID preview took 0.53 seconds and the import commit 0.90 seconds. A named 340-scaffold background FASTA export was registered in 4.72 seconds. However, the job then failed **inside JGI's background worker**, before producing sequences:
+
+```text
+Can't locate Bio/Perl.pm in @INC
+SequenceExportUtil.pm line 10
+scaffold-fasta-export.pl line 129
+```
+
+This is a missing BioPerl dependency in the provider's export environment, not an expired token, a missing local Python package, or proof that the scaffolds do not exist. The error must be reported accurately; repeated submissions cannot repair the provider's installation. Job evidence is retained under `reports/img_workspace_340_export_20261106/` in the project workspace. No support email was sent automatically.
+
+## Protein and scaffold detail calls
+
+All routes in this subsection are GET requests to the IMG/MER browser base.
+They return HTML, not a documented protein-to-contig JSON API.
+
+| Purpose | Query fields | Returned relationship/check |
+|---|---|---|
+| Metagenome protein detail | section=MetaGeneDetail; page=metaGeneDetail; data_type=assembled; taxon_oid=TAXON; gene_oid=PROTEIN | Exact native protein identity and explicit Scaffold Source link |
+| Numeric isolate protein detail | section=GeneDetail; page=geneDetail; gene_oid=NUMERIC_ID | Native identity; scaffold/taxon relationship must be verified |
+| Scaffold detail/graph | Follow the returned IMGScaffoldGraph / scaffoldGraph link | scaffold_oid, taxon_oid, assembled data type and official seq_length; preserve the actual URL |
+| Direct full-scaffold DNA control | Follow its explicit DNA link or submit its current form | Accept only a whole record; where coordinates are supplied they must span 1 through full length |
+
+Example of a complete **mapping request**, using a cookie file rather than
+embedding its contents:
+
+```bash
+curl -b /absolute/private/img.cookies --get \
+  'https://img.jgi.doe.gov/cgi-bin/mer/main.cgi' \
+  --data-urlencode 'section=MetaGeneDetail' \
+  --data-urlencode 'page=metaGeneDetail' \
+  --data-urlencode 'data_type=assembled' \
+  --data-urlencode 'taxon_oid=3300027877' \
+  --data-urlencode 'gene_oid=Ga0209293_100000221'
+```
+
+The verified response identifies scaffold **Ga0209293_10000022**, length
+**23,676 nt**, through its Scaffold Source link. The request does not return the
+nucleotide sequence. The resolver verifies the exact requested protein identity
+and source taxon before accepting the link. It does not derive scaffold IDs by
+removing characters from protein accessions.
 
 # Appendix: IMG browser-session expiry, renewal and recovery
 

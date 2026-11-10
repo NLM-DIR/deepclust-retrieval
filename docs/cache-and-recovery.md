@@ -9,18 +9,24 @@ separate receipts.
 The cache root is an explicit input. Its layout is:
 
 ```text
-cache.sqlite                      project aliases, files, genes, sequences, indexes
+cache.sqlite                      project aliases, source files, full-contig byte locations
+protein_contig_mappings.sqlite     requested-protein relationships, independent of jobs
+scaffolds/sequences.sqlite         shared full-scaffold sequence index
+scaffolds/objects/<sha256>         verified canonical full-scaffold FASTA objects
 restoration_queue.sqlite          durable file/request states
 objects/<sha256>                  immutable verified source files
 projects/<project>/files/         links to source objects
 partial/                          resumable source/ZIP transfers
-locks/                            per-object/index locks
+locks/                            source-object and retrieval locks
 catalogue/                        official inventory and audit receipts
 metadata/                         general searchable IMG/GOLD snapshots
 credentials/                      private local credentials; never in Git
 ```
 
-Keep complete source bundles/assemblies and indexes for future searches.
+Keep complete source bundles/assemblies and full-contig locations for future
+searches. The current batch mapper stores only requested-protein relationships;
+it does not build a project-wide gene index. Its mapping cache is separate from
+the shared nucleotide-object index. See the [current IMG procedure](img-scaffold-retrieval.md).
 Restoration and transfer are distinct steps. `RESTORED`/`READY` indicates provider
 availability; cache publication requires source size and MD5 verification plus
 a local SHA-256. Successful HTTP 200 HTML is not a sequence download.

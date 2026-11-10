@@ -12,6 +12,17 @@ Carry out explicit instructions as given. Ask the user before an unspecified
 choice, assumption, approach or scope change. Do not describe an assistant's
 implementation decision as a user request.
 
+## Current primary mapping method
+
+For explicit IMG proteins with known native IDs and taxa, use the verified
+**Expanded Gene List → paginated JSON table** route in
+`map_img_requested_proteins.py`. The tested configuration is three concurrent
+batches of 50. Reuse the permanent mapping cache, skip/report proteins without a
+verified parent, and keep nucleotide retrieval separate. Individual protein-page
+requests are retained for diagnostics and taxon discovery in the appendix.
+Read the current guide and external configuration linked from the memo before
+launching a new batch; do not recreate the slower per-protein loop by default.
+
 ## Source-controlled workspace
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).

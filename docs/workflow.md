@@ -51,8 +51,15 @@ which of these sets is being counted.
 ## Retrieve complete source contigs
 
 Use the source-specific memo and matching release. NR supports internal mapping
-with public fallbacks. IMG uses cached original source files to resolve the
-requested proteins to complete nucleotide contigs. The downstream search is
+with public fallbacks. IMG uses the verified **Expanded Gene List → JSON table** batch route for
+known-taxon proteins, with saved relationships checked first. Use
+`map_img_requested_proteins.py` with the
+[external configuration example](../config/img-batch-mapping.example.json):
+50 proteins per batch and three concurrent batches were verified. Unmappable
+proteins are skipped into an explicit TSV; authentication/transport/schema
+failures retain checkpoints. See the [complete IMG procedure](img-scaffold-retrieval.md).
+Mapping produces parent IDs and full lengths; complete nucleotide retrieval
+then reuses the shared sequence cache or fetches only missing full scaffolds. The downstream search is
 TBLASTN against full contigs.
 MGnify needs complete occurrence metadata,
 exact assembly/analysis versions and the source contig name. See `providers.md`.
