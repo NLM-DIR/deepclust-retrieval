@@ -63,6 +63,7 @@ class ParallelMappingTests(unittest.TestCase):
             settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py':{'queries':{'scaffold_cart':controls}}}))
             checkpoint=root/'checkpoint.json';checkpoint.write_text(json.dumps(dict(started='2026-11-10T00:00:00+00:00',target_scaffolds=3,checked_proteins=1,skipped_cached_scaffolds=0,identified_scaffolds=2,added_scaffolds=1)))
             cfg=dict(input=str(source),output=str(out),source_settings=str(settings),base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,cache_database=str(db),cached_result_fastas=[],target_scaffolds=3,upload_batch_size=2,mapping_workers=2,resume_checkpoint=str(checkpoint),mapping_cache=str(root/'permanent.sqlite'),mapping_cache_timeout_seconds=1)
+            cfg.update(scaffold_cache_database=str(root/'sequences.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1)
             (out/'request.json').write_text(json.dumps(dict(config=cfg,input_sha256=hashlib.sha256(source.read_bytes()).hexdigest())))
             with (out/'protein_to_scaffold.jsonl').open('w') as f:
                 for i in (1,2):f.write(json.dumps(dict(**inputs[i-1],scaffold='S'+str(i),length=10,scaffold_source='https://example.org/S'+str(i)))+'\n')

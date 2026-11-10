@@ -18,6 +18,7 @@ from retrieve_img_online_contigs import cached_sequence
 from nucleotide_common import fasta_records, now, write_json, Unresolved
 from img_parallel_mapping import ParallelMapper
 from img_request_retry import configure, retry_delays, TRANSIENT
+from img_contig_cache import ContigCache
 
 
 def cart_members(web, selected):
@@ -64,11 +65,12 @@ def run(cfg):
     def report(stage):
         state.update(stage=stage, updated=now()); write_json(out/'status.json', state)
         print(json.dumps(state), flush=True)
-    mapper, db, evidence = None, None, None
+    mapper, db, evidence, sequence_cache = None, None, None, None
     try:
         workers = cfg['mapping_workers']
         if not cfg.get('mapping_cache'):
             raise ValueError('An explicit permanent mapping_cache path is required')
+        sequence_cache=ContigCache(cfg['scaffold_cache_database'],cfg['scaffold_cache_objects'],cfg['cache_timeout_seconds'])
         request = dict(config=cfg,input_sha256=hashlib.sha256(Path(cfg['input']).read_bytes()).hexdigest())
         resumed = (out/'request.json').exists()
         if resumed:
@@ -153,7 +155,7 @@ def run(cfg):
                         key = row['taxon']+'|'+link['scaffold']
                         if key in selected or key in known: continue
                         entry = dict(link,taxon=row['taxon'],protein=row['protein'],native=row['native'])
-                        if cached_sequence(db,versions,entry) is not None:
+                        if sequence_cache.get(entry['taxon'],entry['scaffold'],entry['length']) is not None or cached_sequence(db,versions,entry) is not None:
                             known.add(key); state['skipped_cached_scaffolds'] += 1; continue
                         selected[key] = entry; waiting.append(entry)
                         evidence.write(json.dumps(dict(**row,scaffold=link['scaffold'],length=link['length'],mapping_source=result['source'],scaffold_source=link['url']))+'\n')
@@ -180,6 +182,7 @@ def run(cfg):
         if mapper is not None: mapper.close()
         if evidence is not None: evidence.close()
         if db is not None: db.close()
+        if sequence_cache is not None:sequence_cache.close()
         lock.close()
 
 

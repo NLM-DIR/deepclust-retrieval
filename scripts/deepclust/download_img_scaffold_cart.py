@@ -8,16 +8,18 @@ import json
 import os
 import threading
 import time
+import subprocess
+import signal
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from contextlib import ExitStack
 from pathlib import Path
 from urllib.parse import urlencode,urljoin
 
 from img_scaffold_web import ImgWeb,Page
-from img_request_retry import configure
+from img_request_retry import configure,retry_delays,TRANSIENT
 from img_scaffold_cart import table_records,fasta_batch
 from img_gene_cart import remove_cart_selections
-from nucleotide_common import now,write_json,fasta_records,validate_nucleotide
+from nucleotide_common import now,write_json,fasta_records,validate_nucleotide,Unresolved
 from script_config import ArgumentParser,default_value
 from img_contig_cache import ContigCache
 
@@ -49,6 +51,42 @@ def verify_saved(path,entries):
     return seen
 
 
+def fetch_isolated(cfg,entries):
+    digest=hashlib.sha256(json.dumps(entries,sort_keys=True).encode()).hexdigest()
+    spool=Path(cfg['output'])/'http_exports';spool.mkdir(exist_ok=True)
+    destination=spool/(digest+'.fna');error_path=spool/(digest+'.error.json');request=spool/(digest+'.json')
+    if destination.exists():
+        verify_saved(destination,entries)
+    else:
+        child=dict(cfg,export_entries=entries,export_output=str(destination))
+        worker=Path(__file__).with_name('img_scaffold_export_worker.py')
+        last_failure=None
+        for attempt,delay in enumerate((None,*retry_delays(cfg,'retry_delays_seconds'))):
+            error_path=spool/(digest+'.attempt'+str(attempt+1)+'.'+str(time.time_ns())+'.error.json')
+            write_json(request,dict(child,export_error=str(error_path)))
+            if delay is not None:
+                # Retry metadata contains no cookies or authorization headers.
+                logger=configure(type('Log',(),{})(),cfg)
+                if getattr(logger,'observer',None):logger.observer(dict(event='export_retry_wait',batch=digest,attempt=attempt+1,delay_seconds=delay,reason=last_failure[0],error_detail=last_failure[1]))
+                time.sleep(delay)
+            try:
+                process=subprocess.run([cfg['export_python'],str(worker),'--config',str(request)],
+                    stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=cfg['export_timeout_seconds'])
+                if process.returncode in (-signal.SIGALRM,124):raise Unresolved('network_error','ExportDeadlineExceeded')
+                if process.returncode:
+                    error=json.loads(error_path.read_text()) if error_path.exists() else dict(reason='export_worker_failed',detail='Return code '+str(process.returncode))
+                    raise Unresolved(error['reason'],error['detail'])
+                verify_saved(destination,entries);break
+            except subprocess.TimeoutExpired:
+                error=Unresolved('network_error','ExportDeadlineExceeded')
+                last_failure=(error.reason,error.detail)
+                if attempt==len(retry_delays(cfg,'retry_delays_seconds')):raise error from None
+            except Unresolved as error:
+                last_failure=(error.reason,error.detail)
+                if error.reason not in TRANSIENT or attempt==len(retry_delays(cfg,'retry_delays_seconds')):raise
+    with destination.open() as f:return {tuple(h.split()[0].split('|',1)):s for h,s in fasta_records(f)}
+
+
 def download(cfg):
     out=Path(cfg['output']);out.mkdir(parents=True,exist_ok=True)
     with (out/'worker.lock').open('a') as lock,ExitStack() as cleanup:
@@ -57,7 +95,7 @@ def download(cfg):
         if (out/'request.json').exists():
             previous=json.loads((out/'request.json').read_text())
             def semantic(value):
-                return dict(snapshot_sha256=value['snapshot_sha256'],config={k:v for k,v in value['config'].items() if k not in ('download_workers','max_batches_this_run')})
+                return dict(snapshot_sha256=value['snapshot_sha256'],config={k:v for k,v in value['config'].items() if k not in ('download_workers','max_batches_this_run','export_python','export_timeout_seconds')})
             if semantic(previous)!=semantic(identity):raise ValueError('Existing job has a different snapshot/configuration')
             with (out/'resume_requests.jsonl').open('a') as f:f.write(json.dumps(dict(identity,resumed=now()))+'\n')
         else:write_json(out/'request.json',identity)
@@ -86,6 +124,8 @@ def download(cfg):
         if not expected<=selections and not (out/'full_scaffolds.fna').exists():raise ValueError('Frozen scaffold selection is missing from the live cart')
         batches=out/'batches';batches.mkdir(exist_ok=True);limit=ctl['max_export_scaffolds'];report('downloading')
         def fetch(missing):
+            if cfg.get('export_python'):
+                return fetch_isolated(cfg,missing)
             if not hasattr(local,'web'):
                 local.web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
             return export_existing(local.web,ctl,missing)
@@ -105,7 +145,7 @@ def download(cfg):
                 shared.put(e['taxon'],e['scaffold'],e['length'],sequences[e['taxon']+'|'+e['scaffold']],cfg['base_url']+'?section=ScaffoldCart&page=index')
             state['downloaded_scaffolds']+=len(batch);report('downloading')
         pending={};scheduled=0;limited=False
-        def drain():
+        def drain(one=False):
             failure=None
             for future in as_completed(pending):
                 batch,path,result,missing=pending[future]
@@ -115,6 +155,8 @@ def download(cfg):
                 except Exception as error:
                     if failure is None:failure=error
                     for other in pending:other.cancel()
+                if one and failure is None:
+                    pending.pop(future);return
             pending.clear()
             if failure is not None:raise failure
         for start in range(0,len(entries),limit):
@@ -131,7 +173,7 @@ def download(cfg):
                 limited=True;break
             if export_started is None:export_started=time.monotonic()
             pending[pool.submit(fetch,missing)]=(batch,path,result,missing);scheduled+=1
-            if len(pending)>=workers:drain()
+            if len(pending)>=workers:drain(one=True)
         if pending:drain()
         if limited:
             report('paused_after_configured_batch_limit');return state

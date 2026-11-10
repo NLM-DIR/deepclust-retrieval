@@ -16,6 +16,7 @@ from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links
 from img_scaffold_cart import prepare_cart
 from img_request_retry import configure
 from img_mapping_cache import MappingCache
+from img_contig_cache import ContigCache
 from download_img_scaffold_cart import export_existing, verify_saved
 from nucleotide_common import fasta_records, validate_nucleotide, write_json, now, Unresolved
 
@@ -61,9 +62,10 @@ def run(cfg):
         state.update(stage=stage, updated=now())
         write_json(out / 'status.json', state)
         print(json.dumps(state), flush=True)
-    mapping_cache=None
+    mapping_cache=None;sequence_cache=None
     try:
         mapping_cache=MappingCache(cfg['mapping_cache'],cfg['mapping_cache_timeout_seconds'])
+        sequence_cache=ContigCache(cfg['scaffold_cache_database'],cfg['scaffold_cache_objects'],cfg['cache_timeout_seconds'])
         if (out / 'request.json').exists():
             raise ValueError('Output already has a request; refusing an implicit restart')
         write_json(out / 'request.json', dict(config=cfg,
@@ -115,7 +117,8 @@ def run(cfg):
                         raise ValueError('Official mappings disagree about full scaffold length')
                     entries[key] = e
                     if key not in sequences and key not in pending:
-                        seq = previous.get(key)
+                        seq = sequence_cache.get(e['taxon'],e['scaffold'],e['length'])
+                        if seq is None:seq = previous.get(key)
                         if seq is not None and len(seq) != e['length']:
                             raise ValueError('Previously retrieved full scaffold length conflicts with official mapping')
                         if seq is None:
@@ -147,6 +150,8 @@ def run(cfg):
                     for offset in range(0,len(seq),80): f.write(seq[offset:offset+80]+'\n')
                 f.flush(); os.fsync(f.fileno())
             verify_saved(path, [entries[k] for k in keys])
+            for key in keys:
+                e=entries[key];sequence_cache.put(e['taxon'],e['scaffold'],e['length'],sequences[key],'verified_IMG_source_or_scaffold_export')
             for row in batchrows:
                 row['sequence_sha256'] = hashlib.sha256(sequences[row['fasta_record_id']].encode()).hexdigest()
                 mappings.write(json.dumps(row)+'\n')
@@ -162,7 +167,7 @@ def run(cfg):
         verify_saved(final, list(entries.values()))
         write_json(out/'completion.json', dict(completed=now(), **state,
             fasta_sha256=hashlib.sha256(final.read_bytes()).hexdigest(),
-            mapping_method='Official IMG detail-page identity and Scaffold Source link',
+            mapping_method='Verified shared IMG mapping cache or official detail-page Scaffold Source link',
             full_length_and_nucleotide_integrity_verified=True, translation_performed=False))
         report('complete')
     except Exception as error:
@@ -174,6 +179,7 @@ def run(cfg):
         raise SystemExit(1) from None
     finally:
         if mapping_cache is not None:mapping_cache.close()
+        if sequence_cache is not None:sequence_cache.close()
 
 
 if __name__ == '__main__':
