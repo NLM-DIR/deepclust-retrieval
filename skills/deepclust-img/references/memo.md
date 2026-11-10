@@ -91,3 +91,18 @@ These helpers overlap with the end-to-end retriever; there is no separate
 standalone mapping-only command yet. The saved browser cookie jar currently
 contains session cookies without an explicit expiry. Do not promise a fixed
 login lifetime or confuse it with Data Portal token expiry.
+
+Cart preparation accepts an explicit `mapping_workers` in its external config.
+Only protein-detail GET requests run concurrently, with one HTTP session per
+thread and at most the configured number in flight. Cache checks and all cart
+uploads remain serial. Use `benchmark_img_mapping.py` with explicit sample and
+worker-level configuration for provider-specific measurements; do not describe
+the highest tested level as a server limit. Each sample must agree with a saved
+verified scaffold relationship. A failed request stops further submissions and
+allows in-flight read-only requests to finish, without retries.
+An explicit `resume_checkpoint` can continue the same input fingerprint and
+scaffold target. The worker reconstructs durable official mappings, reconciles
+live cart membership and full lengths, preserves both uploaded and pending IDs,
+and resumes at the saved consumed-input offset. Unknown cart entries cause a
+stop without cart mutation. Numerical benchmark results belong in the single
+project evidence JSON and report.

@@ -2,6 +2,163 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_mapping_concurrency_benchmark_20261110": {
+      "initial": {
+        "completed": "2026-11-10T09:17:22.187781-05:00",
+        "results": [
+          {
+            "workers": 1,
+            "requests": 12,
+            "seconds": 21.948659768793732,
+            "mappings_per_second": 0.5467304211923416,
+            "median_request_seconds": 1.8195258853957057,
+            "maximum_request_seconds": 1.9783847741782665,
+            "errors": 0
+          },
+          {
+            "workers": 2,
+            "requests": 12,
+            "seconds": 11.181447634007782,
+            "mappings_per_second": 1.0732062960705226,
+            "median_request_seconds": 1.8473671157844365,
+            "maximum_request_seconds": 1.9261120380833745,
+            "errors": 0
+          },
+          {
+            "workers": 3,
+            "requests": 12,
+            "seconds": 8.2758903731592,
+            "mappings_per_second": 1.449995040886359,
+            "median_request_seconds": 2.0198983440641314,
+            "maximum_request_seconds": 2.1801056899130344,
+            "errors": 0
+          },
+          {
+            "workers": 6,
+            "requests": 12,
+            "seconds": 7.071633511222899,
+            "mappings_per_second": 1.6969205178627587,
+            "median_request_seconds": 3.136958356713876,
+            "maximum_request_seconds": 3.600943310186267,
+            "errors": 0
+          },
+          {
+            "workers": 12,
+            "requests": 12,
+            "seconds": 6.080053674057126,
+            "mappings_per_second": 1.9736667870552835,
+            "median_request_seconds": 5.504798098001629,
+            "maximum_request_seconds": 6.052683525253087,
+            "errors": 0
+          }
+        ],
+        "best_workers": 12,
+        "sampled_relationships": 12,
+        "read_only_requests": true
+      },
+      "sustained": {
+        "completed": "2026-11-10T09:19:25.073061-05:00",
+        "results": [
+          {
+            "workers": 6,
+            "requests": 48,
+            "seconds": 30.583627794869244,
+            "mappings_per_second": 1.5694671777313662,
+            "median_request_seconds": 3.1439512805081904,
+            "maximum_request_seconds": 6.1283120810985565,
+            "errors": 0
+          },
+          {
+            "workers": 12,
+            "requests": 48,
+            "seconds": 25.66630570590496,
+            "mappings_per_second": 1.8701561708959464,
+            "median_request_seconds": 5.727668648120016,
+            "maximum_request_seconds": 6.882931271102279,
+            "errors": 0
+          },
+          {
+            "workers": 24,
+            "requests": 48,
+            "seconds": 24.624884935095906,
+            "mappings_per_second": 1.949247686903478,
+            "median_request_seconds": 11.556258890777826,
+            "maximum_request_seconds": 12.193238392006606,
+            "errors": 0
+          }
+        ],
+        "best_workers": 24,
+        "sampled_relationships": 48,
+        "read_only_requests": true
+      },
+      "selected_workers": 24,
+      "selection_basis": "Highest measured read-only throughput; only 4.2 percent faster than 12 in the 48-protein experiment; no maximum supported concurrency established",
+      "cart_uploads_serial": true,
+      "independent_HTTP_session_per_thread": true,
+      "stop_on_first_error": true,
+      "no_automatic_retries": true,
+      "parallel_resume": {
+        "pid": 2678130,
+        "argv": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/prepare_img_scaffold_cart.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/job.parallel.json"
+        ],
+        "mapping_workers": 24,
+        "script_sha256": "3a0b22266a9d41c7fd10ad69744527c2e9d0c3b572311ccfd7f522172c3befb5",
+        "mapper_sha256": "b39a8177b86bb705e180d6e707ae5eea5ca9cadc6d6b2b7ba6f1889ec16623b0",
+        "resume_checkpoint": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_upgrade_checkpoint.json"
+      },
+      "artifacts": {
+        "parallel_benchmark/job.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark/job.json",
+          "bytes": 1235,
+          "sha256": "e9db7d84b6fa6f26bc5c9a912d5e6399e642ad16212d4b96024483418561b884"
+        },
+        "parallel_benchmark/samples.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark/samples.json",
+          "bytes": 9390,
+          "sha256": "b02628f7e73ae2f3b73722cad6e8c784d0ad24bf40e21cdf2e1ed2ddc34b653d"
+        },
+        "parallel_benchmark/completion.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark/completion.json",
+          "bytes": 1467,
+          "sha256": "2dcaf611ad3b39dafc6e43ed3e338c8cfd5b006258197a69855df21aab78e8db"
+        },
+        "parallel_benchmark_sustained/job.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/job.json",
+          "bytes": 1242,
+          "sha256": "3d63ac30ec0a9e117676efdcd5bf4abc4e86005a8acfeaeb6d614e767d6dcd55"
+        },
+        "parallel_benchmark_sustained/samples.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/samples.json",
+          "bytes": 37572,
+          "sha256": "4f8cc8d96b522a78b5d41a9b89adc4bd244bc0f90ba97500dce96d8152fdb068"
+        },
+        "parallel_benchmark_sustained/completion.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/completion.json",
+          "bytes": 946,
+          "sha256": "da4a4a4a3e48062a138bf0e9f5877f6e597c61ddff873a40a871b234aca50922"
+        },
+        "parallel_upgrade_checkpoint.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_upgrade_checkpoint.json",
+          "bytes": 339,
+          "sha256": "c0c9f22ae82ae81f7aad79202b69a1d8587961a077fae1a6f87035a5c299da36"
+        },
+        "job.parallel.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/job.parallel.json",
+          "bytes": 1079,
+          "sha256": "753bf07384a5bcda46a36f2084a7b117436712209b4f3ff363a3268b29572334"
+        },
+        "launch.parallel.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/launch.parallel.json",
+          "bytes": 670,
+          "sha256": "3ccf28bc8d605966a3760a9b5dbefd94d8cc7d4f2280ec91a85d787673acd378"
+        }
+      },
+      "validation": "Each returned native protein ID verified; exact scaffold ID and full length compared with saved official mapping; not a sequence translation test"
+    },
     "IMG_online_protein_to_scaffold_2000_20261110": {
       "completion": {
         "completed": "2026-11-10T02:32:58.838672-05:00",

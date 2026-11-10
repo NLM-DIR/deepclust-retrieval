@@ -8,12 +8,14 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+from itertools import islice
 from urllib.parse import urlencode
 
 from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links
 from img_scaffold_cart import prepare_cart, table_records
 from retrieve_img_online_contigs import cached_sequence
 from nucleotide_common import fasta_records, now, write_json, Unresolved
+from img_parallel_mapping import ParallelMapper
 
 
 def run(cfg):
@@ -24,24 +26,61 @@ def run(cfg):
     def report(stage):
         state.update(stage=stage, updated=now()); write_json(out/'status.json', state)
         print(json.dumps(state), flush=True)
+    mapper, db, evidence = None, None, None
     try:
-        if (out/'request.json').exists():
-            raise ValueError('Refusing an implicit restart of an existing job')
-        write_json(out/'request.json', dict(config=cfg,
-            input_sha256=hashlib.sha256(Path(cfg['input']).read_bytes()).hexdigest()))
+        workers = cfg['mapping_workers']
+        request = dict(config=cfg,input_sha256=hashlib.sha256(Path(cfg['input']).read_bytes()).hexdigest())
+        resumed = (out/'request.json').exists()
+        if resumed:
+            previous = json.loads((out/'request.json').read_text())
+            if not cfg.get('resume_checkpoint'):
+                raise ValueError('Explicit resume checkpoint is required for an existing job')
+            if previous['input_sha256'] != request['input_sha256'] or previous['config']['target_scaffolds'] != cfg['target_scaffolds']:
+                raise ValueError('Resume input or scaffold target differs from the original request')
+            state = json.loads(Path(cfg['resume_checkpoint']).read_text())
+            state.update(mapping_workers=workers,resumed=now())
+            with (out/'resume_requests.jsonl').open('a') as f:
+                f.write(json.dumps(dict(request,resumed=now()))+'\n')
+        else:
+            write_json(out/'request.json', request)
+            state['mapping_workers'] = workers
         settings = json.loads(Path(cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
         web = ImgWeb(cfg['base_url'], Path(cfg['cookie_file']), tuple(cfg['timeout']),
                      cfg['max_hops'], settings, cfg['request_interval'])
+        versions, selected, waiting = {}, {}, []
+        if resumed:
+            with (out/'protein_to_scaffold.jsonl').open() as f:
+                for line in f:
+                    r = json.loads(line); key = r['taxon']+'|'+r['scaffold']
+                    entry = dict(taxon=r['taxon'],scaffold=r['scaffold'],length=r['length'],
+                        url=r['scaffold_source'],protein=r['protein'],native=r['native'])
+                    if key in selected and selected[key]['length'] != entry['length']:
+                        raise ValueError('Saved mappings have inconsistent scaffold lengths')
+                    selected[key] = entry
         text,url = web.request('get', web.base_url+'?'+urlencode(settings['scaffold_cart']['query']))
-        if table_records(web,text,url):
-            raise ValueError('Expected the previously cleared Scaffold Cart to be empty')
+        controls = settings['scaffold_cart']; live = set()
+        for r in table_records(web,text,url):
+            choices = [c for f in Page('<form>'+r.get(controls['selection_column'],'')+'</form>').forms
+                       for c in f['choices'] if c['name']==controls['selection_field']]
+            if len(choices)!=1:
+                raise ValueError('Cart row has no unambiguous selection identity')
+            parts=choices[0]['value'].split()
+            if len(parts)!=3 or parts[1]!='assembled':
+                raise ValueError('Unexpected cart identity format')
+            key=parts[0]+'|'+parts[2]
+            if key not in selected:
+                raise ValueError('Live cart has an entry outside this job; stopping without mutation')
+            if int(str(r[controls['length_column']]).replace(',',''))!=selected[key]['length']:
+                raise ValueError('Live cart length disagrees with saved official mapping')
+            live.add(key)
+        waiting = [e for k,e in selected.items() if k not in live]
+        state.update(identified_scaffolds=len(selected),added_scaffolds=len(live))
         known = set()
         for name in cfg['cached_result_fastas']:
             with Path(name).open() as f:
                 known.update(h.split()[0] for h,s in fasta_records(f))
         db = sqlite3.connect(Path(cfg['cache_database']).resolve().as_uri()+'?mode=ro', uri=True)
         db.row_factory = sqlite3.Row
-        versions, selected, waiting = {}, {}, []
         evidence = (out/'protein_to_scaffold.jsonl').open('a')
         def upload():
             if not waiting: return
@@ -51,29 +90,35 @@ def run(cfg):
             state['added_scaffolds'] += len(waiting)
             waiting.clear(); report('batch_added')
         report('mapping')
+        mapper = ParallelMapper(cfg,settings,workers)
         with Path(cfg['input']).open() as f:
-            for row in csv.DictReader(f, delimiter='\t'):
-                state['current_protein'] = row['protein']; report('mapping')
-                template = settings['numeric_gene_query'] if row['native'].isdigit() else settings['metagenome_gene_query']
-                query = {k:str(v).format(taxon=row['taxon'],gene=row['native']) for k,v in template.items()}
-                text,url = web.request('get', web.base_url+'?'+urlencode(query))
-                page = Page(text); check_gene_identity(page,row['native'])
-                for link in scaffold_links(page,url,row['taxon']):
-                    if not link['length'] or link['length'] <= 0:
-                        raise ValueError('Official mapping omitted full scaffold length')
-                    key = row['taxon']+'|'+link['scaffold']
-                    if key in selected or key in known: continue
-                    entry = dict(link,taxon=row['taxon'],protein=row['protein'],native=row['native'])
-                    if cached_sequence(db,versions,entry) is not None:
-                        known.add(key); state['skipped_cached_scaffolds'] += 1; continue
-                    selected[key] = entry; waiting.append(entry)
-                    evidence.write(json.dumps(dict(**row,scaffold=link['scaffold'],length=link['length'],mapping_source=url,scaffold_source=link['url']))+'\n')
-                    evidence.flush(); os.fsync(evidence.fileno())
-                    state['identified_scaffolds'] = len(selected)
+            reader = csv.DictReader(f, delimiter='\t')
+            for _ in range(state['checked_proteins']):
+                if next(reader,None) is None:
+                    raise ValueError('Resume checkpoint exceeds input length')
+            while len(selected) < cfg['target_scaffolds']:
+                rows = list(islice(reader,workers))
+                if not rows: break
+                state['current_protein'] = rows[0]['protein']; report('mapping')
+                results = mapper.map_rows(rows)
+                for result in results:
+                    row=result['row']; state['current_protein']=row['protein']
+                    for link in result['links']:
+                        key = row['taxon']+'|'+link['scaffold']
+                        if key in selected or key in known: continue
+                        entry = dict(link,taxon=row['taxon'],protein=row['protein'],native=row['native'])
+                        if cached_sequence(db,versions,entry) is not None:
+                            known.add(key); state['skipped_cached_scaffolds'] += 1; continue
+                        selected[key] = entry; waiting.append(entry)
+                        evidence.write(json.dumps(dict(**row,scaffold=link['scaffold'],length=link['length'],mapping_source=result['source'],scaffold_source=link['url']))+'\n')
+                        evidence.flush(); os.fsync(evidence.fileno())
+                        state['identified_scaffolds'] = len(selected)
+                        if len(selected) == cfg['target_scaffolds']: break
+                    state['checked_proteins'] += 1
+                    # Publish each consumed input offset after its mappings are durable.
+                    report('mapped')
                     if len(selected) == cfg['target_scaffolds']: break
-                state['checked_proteins'] += 1
                 if len(waiting) >= cfg['upload_batch_size'] or len(selected) == cfg['target_scaffolds']: upload()
-                if len(selected) == cfg['target_scaffolds']: break
         if len(selected) != cfg['target_scaffolds']:
             raise ValueError('Input exhausted before identifying the requested number of distinct uncached scaffolds')
         # Verify live membership of every requested scaffold, without another upload.
@@ -84,6 +129,11 @@ def run(cfg):
         state['failure'] = error.reason if isinstance(error,Unresolved) else type(error).__name__
         if isinstance(error,ValueError): state['failure_detail'] = str(error)
         report('stopped_on_problem'); raise SystemExit(1) from None
+    finally:
+        if mapper is not None: mapper.close()
+        if evidence is not None: evidence.close()
+        if db is not None: db.close()
+        lock.close()
 
 
 if __name__ == '__main__':
