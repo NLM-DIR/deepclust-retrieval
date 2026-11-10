@@ -18,7 +18,7 @@ to this repository, and keep installed source memos synchronized.
 Read [the MetaEuk procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: Original2019_11 Tara contig downloader and exact target-ID extractor implemented; check live acquisition status before claiming retrieval complete.
+Current implementation boundary: Original2019_11 Tara catalogue and exact target-ID extraction completed for the example. Future inputs still require release-compatible target IDs and validated source records.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source

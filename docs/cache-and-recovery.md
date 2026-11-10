@@ -100,3 +100,22 @@ The source-controlled checkout is `/home/tolstoy/DEEPCLUST.dir/github/deepclust-
 ## Index memory tuning
 
 `img_project_cache.py/index_cache_kib` configures SQLite page-cache memory while building full-project indexes. Its portable default is 65,536 KiB (64 MiB). An external `--defaults-file` can raise this for a large-memory server to reduce random filesystem reads. This controls memory per indexing connection and does not change the index schema or publish partial indexes. New builds read the setting; a running build retains its existing connection settings. Measure completed build timings before claiming a speedup.
+
+## AGNOSTOS and HMP candidate searches
+
+The complete selected AGNOSTOS release has been inspected; retained source
+mappings/contextual metadata do not include original HMP/OSD/Malaspina nucleotide
+assemblies. Reuse catalogue inventories and per-file retention receipts before
+fetching another release. `cache_release_files.py` and `inspect_release_cache.py`
+use explicit job and retention-policy JSON files; unknown components retain their
+source for review. They remove only explicitly owned release assets after safe
+publication of retained components.
+
+For authorized HMP similarity searches, `assembly_tblastn.py` and
+`assembly_tblastn_batch.py` stream source decompression into makeblastdb, validate
+with blastdbcheck, retain BLAST databases/provenance, and extract full matching
+records with blastdbcmd. Configure every input, sample, URL, checksum, executable,
+cache/output path and search parameter externally. Remove only named compressed
+sources explicitly authorized for cleanup after validation. No whole decompressed
+assembly FASTA is retained. Candidate results do not update official parent
+mappings automatically. See the AGNOSTOS memo for ENA SRS lookup and service limits.

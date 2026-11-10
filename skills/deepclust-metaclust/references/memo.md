@@ -29,7 +29,7 @@ Metaclust combines sources. A returned nucleotide record may be transcript rathe
 ## Evidence and future updates
 
 Inspect script implementations, cache receipts and live status files to confirm behavior.
-Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Canonical workflow: [installation and retrieval](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md).
 Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
 
 Provider URLs:
@@ -192,7 +192,9 @@ Example: `img_cached_contigs.py` needs --cache as well as input/output;
 need an explicit --token-file for restoration/download. Check --help for each tool.
 
 
-2026-11-06 IMG acquisition policy change: The user rejected whole-project downloads for gene hits. The legacy Metaclust JGI whole-assembly worker3880146 and restoration worker3893978 were stopped. metaclust_jgi.py now defaults to scaffold_only and refuses its whole-project network pipeline unless a later user request explicitly calls for whole_project scope. Existing cache extraction and other Metaclust mappings remain usable. See deepclust-img memo and IMG_SCAFFOLDS.md for the selected export route; do not claim legacy portal scaffold IDs have all been cross-mapped to the new UI.
+## Current IMG acquisition policy (2026-11-09)
 
-
-2026-11-06 cleanup completed at user request: full JGI assembly cache objects and their whole-FASTA indexes were deleted. All 206 already recovered Metaclust JGI proteins were preserved in selected-contig cache subsets, and per-run full_contigs.fna/contigs/state.sqlite remain intact. Shared IMG cache now has only selected_nucleotide objects plus catalogue metadata. See the IMG cleanup manifest and memo for original-to-retained version provenance. Legacy whole-project downloads remain disabled.
+The temporary scaffold-only policy is superseded. The user authorized selected
+whole-project downloads and persistent indexes for reuse. Pass the driver’s
+explicit whole_project scope and all job/cache paths. Preserve existing cache.
+The optional targeted-export route remains documented in docs/img-scaffold-retrieval.md.

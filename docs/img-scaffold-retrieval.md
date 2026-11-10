@@ -1,10 +1,9 @@
 # Selected IMG/M scaffold retrieval
 
-User policy: selected full scaffolds only for protein hits. Whole-project IMG
-restoration/download workers are stopped and their entrypoints default to
-`scaffold_only`. Authentication or mapping failures do not trigger a bulk
-fallback. Existing cache entries remain reusable. Whole-project files require a
-later explicit user request and the corresponding acquisition-mode opt-in.
+Production acquisition uses complete project bundles or annotation/assembly pairs
+and persistent gene-to-contig indexes. The former scaffold-only policy was
+withdrawn by the user. This guide describes the optional targeted export route;
+it is not the default acquisition plan for thousands of genes.
 
 `img_scaffold_retrieval.py` retrieves complete scaffold nucleotide records by
 official gene identifiers. It supports three modes: `prepare`, `retrieve`, and
@@ -150,15 +149,6 @@ capability and from the functioning cache/export importer.
 - https://groups.google.com/a/lbl.gov/g/img-user-forum/c/2ShtYn0s1iQ — official gene-detail URL formats and historical ID remapping.
 
 
-Full-current-hit preparation completed at 18:33:47 EST: **99,247 uncached genes in
-100 Workspace files**, **2,379 proteins / 2,285 full contigs reused from cache**,
-and **7,973 proteins needing taxon mapping**. All 109,721 input rows and all 15
-original columns, including member_sequence, were checked against the output;
-batch identifiers/counts and SHA256 checksums were verified. These batch counts
-are prepared identifiers, not newly downloaded scaffolds. Final focused checks:
-14 new scaffold tests + 3 existing project-cache tests + 4 configuration tests.
-
-
 ## Chrome session-file import
 
 After logging in, use Chrome DevTools Network -> reload -> main.cgi document ->
@@ -175,23 +165,14 @@ A copied session is not proof that authenticated server requests or live scaffol
 exports work; verify those separately. Clean up the raw request after validation.
 
 
-## Full-project cache cleanup
+## Verified provider limits
 
-On6November2026 the user requested deletion of full assembly bundles. The cleanup
-removed310.15GB of full bundles/assemblies/GFF files and their large indexes.
-Only2487 selected full scaffolds (7.48MB) and2585 exact gene links remain in the
-compact project cache; its index is22.34MB. Project catalogue metadata and hit
-outputs are preserved. Retained subsets have new immutable version keys with
-original-source provenance in the cleanup manifest. Whole-project file receipts
-are marked deleted_by_user. There is no automatic bulk-download fallback.
-
-
-## Live verification update (2026-11-06)
-
-Authenticated retrieval is now verified. A25-scaffold list yielded25full contigs
-(102,031nt), matching retained original-bundle sequences, in45.33seconds.
-IMG limits synchronous export to10scaffolds per request; the helper splits longer
-lists. The short CLI accepts an ID or @FILE of IDs, an explicit taxon and output.
-Use img_download_scaffold.py --help; configuration provides cookie_file, base_url,
-sources_file and defaults_file. Earlier unverified-authentication checkpoints above
-are historical. See the IMG memo for receipts and known Gene Cart upload stalls.
+Authenticated small scaffold exports worked. The immediate endpoint accepts at
+most ten scaffolds per call; long requests are split. This route was rejected
+for the main workload because of its measured throughput. A background Workspace
+FASTA export failed inside JGI with `Can't locate Bio/Perl.pm`; it did not produce
+sequences. Neither repeated submissions nor token refresh repairs that provider
+installation. Use full-project acquisition and persistent indexes for the main
+workflow, and consult the canonical report for measured outcomes and current
+service blockers. Retain the selected-scaffold adapter for small explicit jobs
+and importing user-supplied official mappings.

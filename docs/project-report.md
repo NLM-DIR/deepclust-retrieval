@@ -185,7 +185,7 @@ Source-specific batches retain the entire original search row and amino-acid seq
 
 Job inputs, IDs, cache/output paths, executable paths and credentials are explicit parameters. Runtime defaults and pinned release settings live in external JSON. The earlier audit covered 44 modules/entrypoints. Each provider has a skill/memo with cache structure, successes, failures and reuse instructions; credentials and large live data stay outside Git.
 
-The provider retrieval overview below retains the **2026-11-07 20:55 EST** report snapshot. The later validation audit reconciles actual per-stage timestamps and current cache eligibility; older extraction totals are not current cache-wide totals. Download, indexing, mapping and sequence recovery are separate milestones; provider details below distinguish complete example results from release-wide coverage.
+The provider overview reflects the **2026-11-09 19:27 EST local-state audit** and the latest completed source exports. Index eligibility is reported separately from actual sequence exports. Remote service errors retain their last-tested scope/date; a local audit does not refresh every remote file or register restoration requests. Historical validation results below remain explicitly labeled.
 
 # Protein ID to full contig: comparison of NR, IMG and MGnify
 
@@ -198,7 +198,7 @@ All three workflows preserve the original protein accession and supplied amino-a
 | Sequence retrieval | Fetch the same full nucleotide accession/version internally, then publicly if needed | Download project bundle or annotation/assembly pair; extract the full indexed scaffold | Pipeline 5.0: individual contig endpoint. Pipeline 4.1: full processed assembly, then local extraction |
 | Main obstacle observed | Public suppression can hide historical links; internal retained relationships recovered them here | Missing project aliases, tape/file discovery, unavailable gene-level bulk mapping, and a broken server export worker | Huge metadata release, occurrence-release misses, API latency and first-time assembly transfers |
 | Persistent index | Protein/nucleotide relationship evidence and versioned full-record cache | Project aliases; gene-to-contig table; immutable source files; full FASTA byte offsets | Protein occurrence SQLite database and per-assembly FASTA byte indexes |
-| Current evidence | 1,617 proteins; 2,556 full records | 99 projects at extraction; 15,107 proteins; later index eligibility audited separately | 41,343 proteins; 53,374 full contigs |
+| Current evidence | 1,617 proteins; 2,556 full records | 15,107 proteins in the shared export; 17,053 currently index-eligible across 170 projects | 41,343 proteins; 53,374 full contigs |
 
 **Why NR was easier in this environment:** its exact protein-to-nucleotide relationships could be queried in batches through internal NIH/NCBI services, and sequence retrieval was independent of mapping. This recovered retained historical WP links that the public interface did not expose. That success does not guarantee equivalent coverage from public-only access, or nucleotide parents for every accession family in NR.
 
@@ -210,20 +210,28 @@ The table counts expanded proteins. Sources/records can overlap: IMG/VR is a sub
 
 | Source | Retrieved / requested proteins | Nucleotide result and limitation |
 |:--|:--|:--|
-| IMG/M | 15,107 / 109,599 in the refreshed cache extraction | 16,347 full contigs; 99 project indexes; coverage incomplete |
-| IMG/VR overlap | 8,564 exact-ID members within the IMG request | All have nucleotide records; 8,536 have full original scaffolds, 28 only viral regions |
+| IMG/M | 15,107 / 109,599 in the shared export | 16,347 full contigs; current cache has 170 indexed projects and 17,053 eligible mappings, not all re-exported |
+| IMG/VR overlap | 8,564 exact-ID members within the IMG request | All have nucleotide records; 8,550 have full original scaffolds, 14 only viral regions |
 | MGnify | 41,343 / 49,225 | 53,374 full contigs; all 56,306 mapped occurrences recovered; 7,882 occurrence-metadata misses |
 | NR | 1,617 / 1,617 | 2,556 unique complete records, including suppressed WP cases |
 | AGNOSTOS | 3,280 / 4,923 | All 49 GTDB failures recovered; 1,643 HMP/OSD/Malaspina proteins remain; GOS supplies reads |
-| Metaclust | 1,720 / 2,318 | 1,678 records; 580 assembly mappings, 17 source mappings, 1 error remain |
+| Metaclust | 1,720 / 2,318 | 1,678 records; 580 assembly mappings, 17 source mappings and one non-FASTA response error remain |
 | MGV | 2,356 / 2,356 | 1,620 full viral catalogue records; host flanks are not guaranteed |
 | GPD | 2,283 / 2,283 | 1,587 full viral catalogue records; host-scaffold scope is separate |
 | MetaEuk | 29 / 29 | 26 full original Tara contigs |
 | TOPAZ | 2 / 2 | Two original contigs, 7,854 and 3,688 nt; general resolver still incomplete |
 | NovelFams | 1 / 3 | One full UHGG contig; GMGB and GEM gene-to-contig links unresolved |
-| SRC / MERC | 0 officially mapped / 1,936 + 14 | Two authorized LOGAN trials found partial candidates, not exact original parents |
+| SRC | 0 officially mapped / 1,936 | Protein-level assembly has no supplied nucleotide parent; one LOGAN trial found a partial candidate |
+| MERC | 0 officially mapped / 14 | Protein-level assembly has no supplied nucleotide parent; one LOGAN trial found a partial candidate; transcript context differs from genomic flanks |
 
 
+
+The verified IMG-wide union is **22,352 proteins with nucleotide records**, of
+which **22,338 have a full original scaffold** and **14 only a viral region**.
+IMG/VR overlaps IMG/M and must not be added again. The authorized HMP AWS search
+found candidates for 776 of 888 searched proteins, including 215 with a full-query
+identical HSP; these are exploratory and do not increase AGNOSTOS official-parent
+recovery. No new translation audit was performed.
 
 # SRC and MERC: proteins assembled without a supplied nucleotide parent
 
@@ -336,9 +344,9 @@ The input proteins contain only standard amino acids, with lengths 21–878 aa a
 
 Historical evidence identifies at least one real source gap: **MGYP000025871056** appears in the official 2022 FASTA with a 452-aa sequence exactly equal to the supplied DeepClust sequence, but its header lacks the FL field. The [2022 release README](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt) explicitly acknowledges a subset without FL, biome or ERZ metadata. This explains that example's historical metadata status; it is not a demonstrated cause for all 7,882. A prefix of one 2022 occurrence file was also examined, but no whole-release absence claim is made from that prefix. The complete **2019_05 MGYP-to-assembly table** was cached and checked against the publisher's MD5, then all **1,106,951,200 rows** were scanned. It recovered **2,176 input proteins linked by 2,444 distinct protein/assembly relationships to 1,467 assemblies**; **5,706 inputs were not found in that historical table**. A separate known source row served as a positive control and is excluded from these input counts. The gzip scan took about 195 seconds after archive acquisition. Comma-separated assembly lists were expanded explicitly for this release, preserving every original parent; newer releases use a different delimiter.
 
-For the example above, the 2019 table identifies **ERZ650754**. Thus an original assembly relationship survives even though the protein lacks metadata in the checked 2022 record and is absent under its original accession from the current catalogue. Cached listings identify **942 indexed processed assemblies** that are parents of **1,271** of the 2,176 recovered IDs. These are positive cache observations, not an exhaustive negative cache census. Exact gene-header-to-contig relations still need the corresponding legacy header maps before full-contig export. This investigation adds no newly retrieved full contigs to the production nucleotide totals.
+For the example above, the 2019 table identifies **ERZ650754**. Thus an original assembly relationship survives even though the protein lacks metadata in the checked 2022 record and is absent under its original accession from the current catalogue. Cached listings identify **942 indexed processed assemblies** that are parents of **1,271** of the 2,176 recovered IDs. These are positive cache observations, not an exhaustive negative cache census. All four original 2019_05 header archives are now checksum-verified and fully scanned across 1,106,951,200 rows. Their exact matches cover the same 2,176 missing inputs, plus one excluded positive control. Header indexing, exact source-contig resolution and a completed production export remain separate steps. The earlier five-protein method preview is not added to production totals. Ordinary recovery performs no translation unless explicitly requested. Archive and scan receipts are fingerprinted in the consolidated evidence.
 
-No official retirement/alias history was established for all 7,882. The next unresolved relationships require historical gene-header mappings and, for the 5,706 without a 2019 assembly link, later historical inventories or a provider crosswalk. Full per-accession findings, controls, input/output fingerprints and validation scope are consolidated under `mgnify_metadata_miss_investigation_20261109` in the evidence file.
+No official retirement/alias history was established for all 7,882. The next unresolved steps are to integrate the recovered historical headers with exact source contigs and, for the 5,706 without a 2019 assembly/header link, inspect later historical inventories or obtain a provider crosswalk. Full per-accession findings, controls, input/output fingerprints and validation scope are consolidated under `mgnify_metadata_miss_investigation_20261109` in the evidence file.
 
 The [MGnify Proteins API documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-api.html) states that detailed API records are restricted to cluster representatives. Therefore a non-representative's portal/API 404 cannot decide whether its protein sequence exists or whether an occurrence can be recovered. A redirect to a different representative also does not authorize substituting that representative's nucleotide location for the input protein.
 
@@ -399,15 +407,15 @@ This is a missing BioPerl dependency in the provider's export environment, not a
 
 Production uses **complete project bundles or annotation/assembly pairs**, retained with indexes for reuse. Available source data removed during the earlier scaffold-only policy were selected for re-download. That earlier deletion policy is superseded; no recurring cache pruning is planned.
 
-At the current snapshot, **184 source files / 278,184,589,802 bytes** are cached and verified, and **99 full-project indexes** are complete. The refreshed shared-cache extraction recovered **15,107 proteins on 16,347 full contigs**. Earlier targeted exports are retained as provenance rather than added again to these overlapping totals. Cached-file bytes exclude unpacked derivatives and indexes.
+The current local cache has **170 indexed projects, 199 complete index-version rows and 340 complete file-version entries**. File-version entries include indexed project components and must not be equated with compressed source-archive counts. The shared-cache export contains **15,107 proteins on 16,347 full contigs**; **17,053** requested proteins now have an eligible local exact relation. New eligibility has not been converted into a new verified sequence export during this documentation audit. Earlier targeted exports remain provenance and are not added to overlapping totals.
 
-The initial original-subject plan selected files for 98 project keys across 113 hit labels. Later project batches were ranked by the number of expanded proteins they could recover; the first ranked ten were indexed, and work extended to the next ten. This ranking explains the selection: the 99 cached indexes are not a random sample or complete coverage of all IMG projects. Tape requests and the available annotation/assembly pair queue remain file-specific.
+The initial original-subject plan selected files for 98 project keys across 113 hit labels. Later project batches were ranked by the number of expanded proteins they could recover; the first ranked ten were indexed, and work extended to the next ten. This ranking explains the selection: the acquired indexes are not a random sample or complete coverage of all IMG projects. Tape requests and the available annotation/assembly pair queue remain file-specific.
 
 The persistent cache at `/netmnt/vast01/gp/home/tolstoy/IMG_cache/` retains project aliases, file inventories, source versions, complete FASTA/GFF objects, gene-to-contig relationships and FASTA offsets/lengths. Size/checksum and immutable-object validation precede indexing. Once an index is complete, future protein accessions from that source project can resolve locally. File download, index completion and extraction for the current protein set are distinct checkpoints. HTTP/network failures remain retryable and restoration request IDs are reused.
 
 ## Remaining coverage and authentication issues
 
-Historical preparation left 7,973 genes without unambiguous project/taxon mapping and a separate queue spanning roughly 5,962 taxon IDs. This demonstrates why the original-subject plan cannot cover all expanded members. Reconcile those earlier counts against later indexes/catalogues before calling them current unresolved totals. A project alias or imported gene list does not establish original-assembly availability.
+The current local audit leaves **92,546 requested proteins without a complete compatible indexed relation**: 84,382 have no local project/alias, 2,557 require project/taxon identification, 236 lack a compatible index version, and 5,371 lack the requested gene-to-contig relation in an indexed project. These are local coverage outcomes, not current remote tape/file-readiness classifications. A project alias or imported gene list does not establish original-assembly availability.
 
 JGI Data Portal restoration/download uses its protected session token; IMG browser sessions use separate cookies. Both were validated during this investigation. Neither credential is embedded in scripts or reports. Workers reload the token file and wait for renewed authorization when it expires. A provider network failure or expired credential must not be classified as a missing nucleotide parent.
 
@@ -541,10 +549,10 @@ A searchable project catalogue is distinct from a global protein-to-contig relat
 
 | Source | Metadata available locally | Boundary of coverage |
 |:--|:--|:--|
-| IMG/M + GOLD | Public project catalogues; searchable 2.3-GB SQLite; 249,898 IMG dataset records | Project/taxon descriptors, not global gene locations; 99 project GFF indexes |
+| IMG/M + GOLD | Public project catalogues; searchable 2.3-GB SQLite; 249,898 IMG dataset records | Project/taxon descriptors, not global gene locations; 170 projects have complete local indexes |
 | IMG/VR | Complete v4.1 sequence/host metadata and protein membership | Complete selected release; host-flank and multi-record-bin limits remain |
 | MGnify | Complete 2026_07 occurrence Parquet, 546.65 GB | Requested subset indexed; occurrence absence differs from sequence absence |
-| AGNOSTOS | Complete published original-source archive, 4.12 GB | Source identifiers mapped; some original assemblies unavailable |
+| AGNOSTOS | Complete selected release inspected; source mappings, contextual tables and protein headers/indexes retained | No original HMP/OSD/Malaspina nucleotide assembly bundle; source identifiers do not supply DNA |
 | MGV | Published contig/sample/host/protein-cluster metadata and exact membership | Viral catalogue, not universal host-genome context |
 | Metaclust | Complete OM-RGC v1 crosswalk, 8.35 GB; targeted external cross-references | No single complete map for every contributing source |
 | TOPAZ | Public repository inventories and selected original annotations | Global arbitrary-protein resolver remains incomplete |
@@ -558,7 +566,7 @@ The IMG/GOLD search database has 460,567 GOLD analysis records and 637,738 seque
 
 # Operational rules and remaining work
 
-1. **IMG/M:** extend ranked project discovery and full-project acquisition, complete indexes and refresh hit extraction. The initial 98-project plan is smaller than the expanded input. Historical preparation left 7,973 genes without an unambiguous project/taxon; that count requires reconciliation with later cache/catalogue updates before being treated as the current unresolved total.
+1. **IMG/M:** refresh extraction for the 17,053 eligible local mappings and extend project/version coverage for the remaining 92,546 proteins. Keep project identification, uncached projects, missing index versions and absent gene links separate. Provider restoration/staging failures do not justify deleting the local cache.
 2. **IMG bulk interface:** retain the provider-side BioPerl failure and small-export benchmarks as evidence. Do not confuse the 25,000-ID cart capacity with the 10-scaffold immediate FASTA limit. Persist complete source bundles and indexes; retain restoration request identities and retryable failures.
 3. **MGnify:** investigate original/historical mappings for 7,882 IDs absent from both current sequence and occurrence catalogues, and the 1,141 historical links without saved pipeline-version provenance; the 27 former acquisition failures have recovered. Do not describe the finished current queue as still downloading metadata, or equate portal 404s with missing proteins. Recover historical official relations where available.
 4. **IMG/VR:** the selected cache and batch resolver are complete. Continue recovery of original host scaffolds for the remaining 14 exact cases with viral-region-only DNA, and retain taxon/bin ambiguity safeguards for future inputs.
@@ -678,56 +686,63 @@ The IMG/VR receipt states explicitly that protein-to-nucleotide translation/AA i
 | Full nucleotide records, molecule type not globally audited | NR: 2,556 unique records / 2,921 protein-record links. Accession/version and full length checked. DNA versus RNA/transcript type was not systematically summarized and must not be inferred from the word full. |
 | Full processed assembly contigs, molecule type not globally audited | MGnify: 53,374 unique records / 56,306 links (November 9 recovery). Full parent assembly contigs, not CDS windows; this report does not establish that every source assembly is genomic DNA rather than transcript-derived. |
 | Complete viral catalogue records | MGV 1,620 and GPD 1,587 unique records. “Complete record” means the whole deposited sequence, not a biologically complete viral genome or full host scaffold. MGV removes host flanks. |
-| Viral regions | Frozen exact IMG union has 28 proteins with only viral-region context. The broader IMG/VR output includes 41 region records and labeled legacy candidates; it must not be summed as if every region were an extra whole scaffold. |
-| Original Sanger reads | AGNOSTOS recovers 133 protein-to-read links. These are full original GOS reads, not assemblies. Its other links are 2,964 source assembly contigs and 134 versioned nucleotide-record links. |
+| Viral regions | Current verified IMG union has 14 proteins with viral-region-only context after the November 9 host refresh. Viral-region records remain separately retained even when a full host scaffold is additionally recovered; do not count these as extra proteins. |
+| Original Sanger reads | AGNOSTOS recovers 133 protein-to-read links. These are full original GOS reads, not assemblies. Its other links are 3,013 source-assembly-contig links and 134 versioned nucleotide-record links after the GTDB repairs. |
 | Transcript-derived alignment candidate | MERC LOGAN trial yields a 985-nt same-run candidate; it is not an official parent mapping or genomic-flank recovery. SRC's 1,880-nt candidate is likewise not an exact official parent. |
 
 Metaclust's 1,728 successful protein-record links comprise 1,145 full nucleotide-record links and 583 original-source-scaffold links, deduplicated to 1,678 nucleotide records. Mixed/unspecified record types remain explicit until metadata establish molecule/context. There is no validated universal transcript/genomic split for all retrieved providers; forcing one would create another reporting ambiguity.
 
-## 12. Reconciled current IMG cache eligibility and unresolved stages
+## 12. Current IMG cache eligibility and unresolved stages
 
-The read-only current cache audit finds **158 distinct indexed projects and 187 complete index-version rows**, rather than the frozen extraction's 99 projects. All 109,599 requested IMG protein accessions were classified against the current exact gene/contig/file/index relations:
+The fresh read-only local-state audit on November 9 at 19:27 EST finds **170 indexed
+projects, 199 complete index-version rows and 340 complete file-version entries**.
+All 109,599 requested IMG protein accessions were classified through exact
+project/gene/contig/file/index relationships without provider requests or new
+sequence extraction:
 
 | Current local status | Unique requested proteins |
 |:--|--:|
-| Indexed exact relation available | 15,868 |
-| Project label has no local cached project/alias | 85,567 |
+| Indexed exact relation available | 17,053 |
+| Project label has no local cached project/alias | 84,382 |
 | Bare/loc identifier requires project/taxon identification | 2,557 |
 | Project exists, no completed compatible index | 236 |
 | Project indexed, requested gene has no retrievable exact contig link | 5,371 |
 | **Total** | **109,599** |
 
-There are **93,731 locally unresolved proteins**, by this relation-based test. The 15,868 eligible proteins include 761 beyond the frozen 15,107 extraction, but this audit did not re-extract or sequence-validate those new eligible relations. The corresponding current eligibility-plus-IMG/VR union is 23,059 proteins, 23,031 full-scaffold-eligible and 28 region-only; these are eligibility counts, not replacements for the frozen verified extraction totals.
+The locally unresolved total is **92,546**. Eligibility exceeds the older shared
+export by 1,946 proteins, but eligible relations were not re-extracted or AA-validated
+in this audit. Combining current eligibility with exact IMG/VR gives 24,119 proteins
+with a nucleotide relation, 24,105 full-scaffold-eligible and 14 region-only. These
+are eligibility totals, not exported-sequence totals.
 
-A missing local alias does not establish an unknown remote project. To describe the 85,567 uncached proteins more precisely, their 6,305 project labels were joined to the completed file-discovery inventory dated 2026-11-06 22:51 EST:
+The existing shared export plus the November 9 IMG/VR host refresh verifies 22,352
+proteins with nucleotide records: 22,338 full original scaffolds and 14 region-only.
+The older frozen November 8 union is retained in the historical audit above, with
+its original scope; it is not the current host-context total.
 
-| Dated discovery evidence for uncached projects | Proteins | Project labels |
-|:--|--:|--:|
-| No exact provider project/file mapping found then | 16,510 | 1,683 |
-| Required files reported on tape then | 37,306 | 2,994 |
-| Restored bundle available then | 20,366 | 1,069 |
-| Required files reported on disk then | 11,124 | 547 |
-| Inventory request error then | 261 | 12 |
-| **Total** | **85,567** | **6,305** |
-
-These are dated discovery subclasses, not fresh file-unavailability or tape counts. The currently enrolled restoration/download queue has **184 files, all cached**, with zero queued tape waits. That queue is only a subset of all hit requirements. The 37,306 proteins in the old tape category cannot honestly be called currently waiting on tape without a new provider readiness check; many unqueued projects remain outside acquired/indexed coverage. The 236 no-index proteins are an indexing gap; the 5,371 absent-gene links are a gene/contig or annotation-version gap, not proof of unavailable nucleotide files.
-
-The old 7,973-gene and approximately 5,962-taxon figures came from earlier mapping/audit stages and different counting units. They are not disjoint additive blockers. The explicit current partition above supersedes them for local coverage. Current remote per-file readiness and a fully reconciled request ledger for every unresolved protein have not been established; an exact present-day biological split into unavailable, tape, unrequested and inaccessible files remains a validation/operations gap.
+A missing local alias does not establish an unknown remote project. Historical
+provider inventories are not a current tape/readiness census. The original
+enrolled queue has 184 files, all cached; it covers only a subset of hit
+requirements. The separate IMG/VR parent plan still has nine archived source
+projects with no newly accepted restoration request in the tested ledger.
+Fresh remote file readiness and an exhaustive request ledger for all unresolved
+proteins have not been established. Do not present superseded preparation counts
+or old tape subclasses as current, additive blockers.
 
 ## 13. Repository and evidence versions corresponding to the reviewed PDF
 
-The reviewed 16-page PDF and its exact supporting evidence were committed together at **5afed98484273803b0601bea9b7fc8e6d8b143d3**. Their SHA-256 values are:
+The original reviewed artifact (historical, not this current PDF) and its supporting evidence were committed together at **5afed98484273803b0601bea9b7fc8e6d8b143d3**. Their SHA-256 values are:
 
 - Reviewed PDF: `b298f9b38175d287dbc7bb2b03d89917757c8d04f9642f79ec3d69deb93f938f`.
 - Reviewed data/project-evidence.json: `b722f2eaa89410737e57eab3848f8e4cd1dd464dc6ff4083d08a1e1241488b7f`.
 
 That is the report-packaging commit, not one source-code commit from which all historical work ran. The project accumulated results from older deployed working trees and successive commits. Full DeepClust hashing code entered the canonical repository at e39b610; reference-only export at febe072; NR classification at 65eafc8; the validated final stop decoder at 8748178; IMG/VR batch retrieval at 22d3039; and MGnify recovery at fe2d75b. Execution source hashes/receipts, where available, are stronger provenance than assigning all stages to the final report commit. A single clean execution commit was not captured for every historical stage; this is a reproducibility limitation, now stated explicitly.
 
-For this revised audit edition, the frozen scientific evidence is [data/project-evidence.json at 35c625e](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/35c625e1ff24f491c6f24cae409d6392b94341de/data/project-evidence.json), SHA-256:
+The original validation-audit evidence is preserved at [data/project-evidence.json at 35c625e](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/35c625e1ff24f491c6f24cae409d6392b94341de/data/project-evidence.json), SHA-256:
 
 `6e7a5490fa79301041e9efa4709bf0cd1437bdb896d7b750e86dd24c98f2ff07`
 
-This pinned evidence revision contains the audit and manifest used to render the amended report. Later report-validation metadata may change the main-branch JSON checksum; the immutable link above identifies the exact scientific-evidence snapshot without a self-referential PDF/evidence checksum cycle.
+That immutable revision preserves the original validation audit and manifest. The current edition includes later provider repairs, HMP investigations and the fresh local-state audit in the consolidated evidence. Its scientific-evidence snapshot is pinned in the final report packaging revision below. Report-validation metadata may subsequently change the main-branch JSON checksum; the pinned revision avoids a self-referential PDF/evidence checksum cycle.
 
 ## 14. Result manifest and remaining reproducibility gaps
 

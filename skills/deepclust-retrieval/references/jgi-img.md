@@ -36,7 +36,7 @@ Scripts live in `/home/tolstoy/LOGAN.dir/scripts/deepclust/`:
   `retrieve_<source>_contigs.py` scripts.
 - `nucleotide_common.py`: shared source classification, `jgi_native()`,
   `jgi_project()`, full-contig extraction, persistence and HTTP caching.
-- `NUCLEOTIDE_RETRIEVAL.md`: per-source entry points and current limitations.
+- [Workflow](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md): per-source entry points and current limitations.
 
 Inspect the script help/source before assuming a particular option or an
 end-to-end authentication/restoration/downloader already exists. These scripts

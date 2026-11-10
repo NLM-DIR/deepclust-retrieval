@@ -8,7 +8,7 @@ Requires explicit GEM genome/contig mapping; no automatic all-release resolver.
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nov2m07a/`.
+Cache: `Historical run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nov2m07a/`.
 
 Scripts:
 - `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_nov2m07a_contigs.py`
@@ -24,15 +24,15 @@ Use official GEM release identifiers to identify the source genome, then supply 
 
 Accession family: `NOV2M07A_…`.
 
-No all-release GEM mapping download or global cache has been completed. Keep this as pending source research, not an inherent impossibility. Do not infer an exact nucleotide contig from a genome accession alone.
+Selected official NovelFams metadata are cached, but the original GEM gene-to-contig relationship is still missing. This is a source-mapping gap, not an inherent impossibility. Do not infer an exact nucleotide contig from a genome accession alone.
 
 ## Evidence and future updates
 
 Inspect script implementations, cache receipts and live status files to confirm behavior.
-Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Canonical workflow: [installation and retrieval](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md).
 Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
 
-No verified provider download URL is recorded yet; research it before implementing bulk acquisition.
+Verified provider URLs and cached source assets are documented below; source-specific gene-to-contig coverage remains a separate question.
 
 On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
 

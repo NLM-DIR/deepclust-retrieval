@@ -28,7 +28,7 @@ No universal release downloader/index was implemented. Supply --fasta with the c
 ## Evidence and future updates
 
 Inspect script implementations, cache receipts and live status files to confirm behavior.
-Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Canonical workflow: [installation and retrieval](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md).
 Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
 
 Provider URLs:
@@ -63,10 +63,9 @@ prefix may itself contain an ERR accession: parse the target `ERR..._k..._...`
 immediately before `_[+-]|`, not the first ERR anywhere in the ID. Some proteins
 share target contigs; deduplicate FASTA while retaining all hit rows.
 
-The example29-protein job was launched under nohup; worker.launch.json, worker.log
-and status.json are under the permanent cache. At14:07 EST, acquisition was still
-in progress, not yet complete retrieval. Read the live status/partial object for
-current progress and final per-run state for counts. No replacement assembly or
+The example acquisition and exact original-contig extraction completed. Worker
+receipts and final per-run state record the completed result; obsolete download
+progress checkpoints are not current status. No replacement assembly or
 alignment was used. A fixture verified reference-vs-target accession parsing,
 complete contig length rather than gene interval, and preservation of BLAST fields.
 Provider range resume is supported by the shared fetch helper; an interrupted job

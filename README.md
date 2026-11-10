@@ -40,7 +40,7 @@ responses. They do not run production searches or download provider databases.
 All job inputs, accessions, machine paths and credential-file paths are explicit
 CLI arguments or external configuration. Runtime settings and pinned provider
 releases are in `scripts/deepclust/runtime_defaults.json` and `source_releases.json`.
-Existing tools accept `--defaults-file` and `--sources-file` overrides. Start with
+Provider helpers accept `--defaults-file` and `--sources-file` overrides; job drivers use explicit `--config` files where documented. Start with
 each command's `--help`; dated investigation notes can show earlier interfaces.
 
 ## Main entry points
@@ -56,6 +56,7 @@ each command's `--help`; dated investigation notes can show earlier interfaces.
 | Acquire IMG projects in ranked batches | `scripts/deepclust/acquire_ranked_img_projects.py` |
 | Extract IMG full contigs from the persistent cache | `scripts/deepclust/img_cached_contigs.py` |
 | Search all cached IMG/GOLD project metadata | `scripts/deepclust/search_img_metadata.py` |
+| Search authorized proteins against a cached source assembly | `scripts/deepclust/assembly_tblastn.py` and `assembly_tblastn_batch.py` |
 | Count sources over the full DeepClust accession column | `scripts/deepclust/count_deepclust_sources.py` |
 
 ## Measured coverage

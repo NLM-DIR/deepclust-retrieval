@@ -13,7 +13,7 @@ After hashing, GNU sort with zstd-compressed spill produces
 `deepclust.all.A20.sha256.sorted.gz` and
 `deepclust.all.A10.sha256.sorted.gz`. Both contain unique lowercase hex hashes,
 one per line, sorted with `LC_ALL=C`. Receipts distinguish input protein rows
-from unique hashes. Binary chunks remain available for row-level mapping.
+from unique hashes. Row-level mapping requires retained binary chunks; this project pruned those intermediates after verification and preserves their receipts.
 Allow 64 bytes per input row for the binary pair (1.24 TB for 19.388 billion
 rows), plus compressed final files and external-sort scratch. Alphabets sort
 sequentially to bound scratch and memory use.
@@ -136,7 +136,7 @@ occurrence metadata with resumable parallel HTTP ranges, indexes requested MGYP
 proteins, preserves full hit rows in occurrence exports, and can hand off to
 full-contig retrieval. Persistent metadata and assemblies live under
 `/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. See
-[NUCLEOTIDE_RETRIEVAL.md](NUCLEOTIDE_RETRIEVAL.md) for launch, cache and status details.
+[workflow](../../docs/workflow.md) and [MGnify procedure](../../skills/deepclust-mgnify/references/memo.md) for launch, cache and status details.
 
 [LOGAN.inspect_deepclust.py](LOGAN.inspect_deepclust.py) validates a downloaded gzip/HTTP checksum, reads its complete eight-column TSV strictly, and reports exact identifier counts, annotation coverage, representative source prefixes, examples and annotation summaries. Its temporary DuckDB database and spill files are removed after analysis; the compressed source and small reports remain on VAST.
 
@@ -228,7 +228,7 @@ Selected IMG scaffolds: `img_scaffold_retrieval.py` prepares Workspace gene batc
 retrieves full scaffolds through explicit IMG page links/export controls, and
 imports official Workspace GFF/mapping plus full FASTA into a reusable scoped cache.
 All paths, source snapshot and job inputs are explicit; BLAST rows and AA sequences
-are preserved. See [IMG_SCAFFOLDS.md](IMG_SCAFFOLDS.md). Live targeted export still
+are preserved. See [targeted scaffold procedure](../../docs/img-scaffold-retrieval.md). Live targeted export still
 requires validation with a usable IMG browser session; portal tokens alone did not
 authenticate the tested IMG interface.
 

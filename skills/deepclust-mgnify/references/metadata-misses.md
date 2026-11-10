@@ -59,3 +59,16 @@ an independent positive control.
    into `data/project-evidence.json` and the canonical PDF. Keep per-accession
    lists and large source caches outside Git. State unknown source-removal reasons
    explicitly; current-release absence is not proof that original DNA is gone.
+
+
+## Current header acquisition state (2026-11-09)
+
+All four 2019_05 header archives have completed checksum verification and whole-file
+exact-ID scans. Together they cover 1,106,951,200 rows and match 2,176 requested
+missing proteins plus one separate positive control. The remaining 5,706 targets
+have no match in those header files. Source receipts are fingerprinted under
+`documentation_refresh_20261109.mgnify_historical_headers` in the consolidated
+evidence. This establishes metadata recovery, not a production contig export.
+Historical statements about pending header downloads are superseded. The earlier
+five-protein method preview remains outside production counts; routine recovery
+now skips translation unless expressly requested.

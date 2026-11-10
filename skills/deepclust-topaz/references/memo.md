@@ -8,7 +8,7 @@ Conditional local-assembly adapter; bulk source discovery and mapping metadata n
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/topaz/`.
+Cache: `Historical run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/topaz/`.
 
 Scripts:
 - `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_topaz_contigs.py`
@@ -24,15 +24,15 @@ With --fasta, strip TOPAZ_ and the terminal _gene… suffix using the existing p
 
 Accession family: `TOPAZ_…`.
 
-No verified general source inventory or shared TOPAZ cache has been downloaded. Do not infer complete batch support from the existence of a wrapper script. Keep source assembly/release and record kind explicit.
+Official OSF inventories and the selected original assembly are cached under `/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache`. Do not infer complete batch support from the existence of a wrapper script. Keep source assembly/release and record kind explicit.
 
 ## Evidence and future updates
 
 Inspect script implementations, cache receipts and live status files to confirm behavior.
-Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Canonical workflow: [installation and retrieval](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md).
 Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
 
-No verified provider download URL is recorded yet; research it before implementing bulk acquisition.
+Verified provider URLs and cached source assets are documented below; source-specific gene-to-contig coverage remains a separate question.
 
 On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
 

@@ -1,68 +1,71 @@
 # Shared batch retrieval contract
 
-These are the user's requirements for the ongoing DeepClust workflow, recorded 2026-11-06. Preserve them for future BLAST runs unless the user changes them.
+Current instructions, reviewed 2026-11-09. Use the canonical checkout for code;
+older deployment paths in saved execution receipts remain provenance only.
+Numerical results and measured validation limits are maintained in the one
+`data/project-evidence.json` file and the canonical report.
 
-- Retrieve complete nucleotide contigs/records, not CDS slices or backtranslated DNA. Distinguish complete original genomic scaffold, full viral catalogue record, transcript, and original Sanger read.
-- Use original source identifiers and official metadata. The user rejected finding proteins by sequence in newer assemblies. Comparing a supplied AA sequence to the same accession record for validation is distinct from sequence-based remapping.
-- Preserve every original BLAST column, protein/cluster ID and supplied amino-acid sequence. Deduplicate FASTA records while retaining all input rows and all supported one-to-many links.
-- Query the permanent cache before downloading. Pin source release, accession version, file ID, original URL, size, published checksum and content SHA256. Do not mix metadata and FASTAs from different releases.
-- Keep download/index jobs separate from cache-only extraction. Use durable state/locks; register external requests once and reconcile uncertain outcomes. Long jobs run under nohup. On restart preserve verified objects, partial downloads when supported, and index checkpoints.
-- Print requested/found protein totals; distinguish absent-in-completed-release, not-yet-indexed, unavailable-source, auth/network wait, and unsupported mapping. A finished process with unresolved records is not complete retrieval.
-- Credentials live only in protected token files. Do not embed tokens, refresh tokens, device codes, cookies, or personal session data in skills or memos.
-- Inspect live status files/processes for current counts. Memos hold dated observations, not authoritative current job state. Provide progress updates at least each minute while actively working.
+- Export complete source nucleotide records, not CDS slices or backtranslations.
+  Distinguish genomic scaffolds, processed assembly contigs, viral records,
+  excised viral regions, transcripts and original reads.
+- Preserve every input BLAST column, accession, cluster ID, supplied amino-acid
+  sequence, duplicate row and supported one-to-many link. Deduplicate FASTA
+  records while retaining all input/mapping rows.
+- Follow exact official identifiers and source versions. A sample, genome or
+  assembly ID alone does not identify a contig. Missing metadata, inaccessible
+  files and biological absence are different outcomes.
+- Source-protein equality, nucleotide integrity and translated-CDS validation
+  are different claims. Do not perform translation validation unless requested.
+- Similarity remapping requires task-specific authorization and stays labeled
+  candidate evidence. The authorized SRC/MERC and HMP trials do not become
+  original parent mappings automatically or authorize substitutions elsewhere.
+- Query persistent caches first. Pin release/file IDs, source URLs, size,
+  publisher checksums and local hashes. Reuse completed compatible indexes;
+  do not infer readiness from a script's existence or sparse file size.
+- Use explicit job inputs, IDs, cache/output paths, executable paths and private
+  credential-file paths. Generic runtime/release settings belong in external
+  configuration. Consult current --help rather than historical bare commands.
+- Long jobs run detached with logs and launch records. Preserve verified
+  source identity, committed ranges, file locks and successful results on resume.
+  Validate every shard/child completion; process exit alone is insufficient.
+- Separate file discovery, provider acceptance/restoration, transfer, indexing
+  and extraction. A local queue, valid token, archived-file banner or successful
+  unrelated Globus transfer does not establish a registered JGI request.
+- Credentials stay in protected external files, never Git, reports or logs.
+  Do not send external emails or support messages without authorization.
 
-Workspace scripts: `/home/tolstoy/LOGAN.dir/scripts/deepclust/`.
-The cache-only IMG and MGV CLIs accept accession lists or headered/headerless BLAST files. Most legacy source wrappers require prepared `nucleotide_by_db/<source>/hits.tsv` and `proteins.tsv`; they do not directly accept arbitrary BLAST files. For a future expanded-cluster TSV, explicitly set input and output rather than accepting the historical example defaults:
+## Current cache policies
 
-```bash
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/prepare_nucleotide_jobs.py --input /path/to/expanded_clusters.tsv --root /path/to/new_run/nucleotide_by_db
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_nr_contigs.py --root /path/to/new_run/nucleotide_by_db
-```
+**IMG:** complete source project bundles or annotation/assembly pairs are
+explicitly authorized for the selected acquisition scope. Retain full sources,
+exact gene-to-contig mappings and FASTA byte-offset indexes for later searches.
+The earlier scaffold-only policy and associated cleanup are superseded. Small
+scaffold exports remain an optional explicit route; they are not the main bulk
+workflow. Do not delete the local IMG cache to address JGI staging failures.
 
-The preparation script expects the expanded cluster schema, not arbitrary raw outfmt6. Check its required columns first. Legacy scripts accept `--mapping mapping.tsv` with `protein_id`, `contig_id`, and `nucleotide_url` or `nucleotide_accession`; local mappings can instead pair `--fasta` with exact contig IDs. `--retry-unresolved` resumes after new mapping evidence is supplied.
+**LOGAN and authorized HMP assembly searches:** retain validated BLAST databases
+and provenance; stream construction without a decompressed full assembly FASTA.
+After successful construction/validation, delete owned temporary compressed
+inputs or the specifically named source authorized for removal. Extract full
+matching records from the database with blastdbcmd. Selected result FASTAs are
+outputs, not a retained whole-assembly cache.
 
-The example run is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248`. Do not reuse that output path for a new BLAST. Most per-source workers use `worker.lock` and `state.sqlite`; preserve both process identity and file locks when handing off workers. The isolated environment `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval/.venv/bin/python` includes PyArrow and DuckDB1.5.6; do not upgrade it to DuckDB2.
+**AGNOSTOS full release:** retain inspected metadata and any verified nucleotide
+components according to the external retention policy. Discard inspected bundled
+protein/profile/code components only after durable retained-file publication.
+Unknown components retain their raw source for review; unrelated caches are not
+pruned. The completed selected release contains no original source assemblies.
 
-Maintenance: update the source-specific skill memo after discovering a procedure, failed route, new cache/index, transfer behavior or unresolved limitation. Update both installed `~/.codex/skills/` and repository `/home/tolstoy/LOGAN.dir/skills/` copies. Save machine-readable receipts beside the data. Never mark a planned or untested step as validated.
+## Workflow and durable state
 
+Use [the current workflow](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md)
+and the matching source skill. Source wrappers generally consume prepared
+nucleotide_by_db/<source>/hits.tsv and proteins.tsv; they are not all arbitrary
+raw-BLAST parsers. The cache-only IMG and IMG/VR tools accept explicit accession
+lists or configured BLAST columns. Provide a verified --mapping or --fasta only
+when its source relationship is established.
 
-## Explicit parameters and external settings (2026-11-06)
-
-Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
-executable paths are now explicit CLI arguments. Earlier bare commands in dated
-investigation notes describe the older interface; supply the required arguments
-shown by --help. Do not reintroduce a personal run or accession as a script default.
-
-All44 original Python modules/entrypoints in scripts/deepclust were audited.
-Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
-release IDs, checksums and expected sizes/counts live in `source_releases.json`.
-Both are beside the scripts. CLI options override runtime defaults; --defaults-file
-and --sources-file accept external overrides. Job-specific inputs remain required
-and are not silently selected from these bundled generic files. Launchers propagate
-configuration-file overrides to child workers.
-
-Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
-This is data for review/reuse, not an automatic launcher. Executed launch histories
-were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
-
-Example: `img_cached_contigs.py` needs --cache as well as input/output;
-`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
---inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
-need an explicit --token-file for restoration/download. Check --help for each tool.
-
-The user separately authorized one MERC-to-LOGAN TBLASTN trial, with DB-only LOGAN caching. See the MERC memo for the exact scope, candidate match and timings. Earlier rejection of sequence remapping for other databases remains applicable.
-
-
-IMG/M acquisition policy (2026-11-06): For protein hits, retrieve and cache only the required complete source scaffolds. Do not automatically restore/download whole project bundles or complete assembly files, including through the Metaclust JGI bridge. Authentication/mapping failure is reported instead of triggering a bulk fallback. Reuse existing cached files. A later explicit user request can authorize whole-project work.
-
-
-IMG full-project cache cleanup completed2026-11-06: full assemblies/bundles and large indexes were deleted, retaining selected full-contig subsets, metadata and provenance. Only selected_nucleotide objects remain active in the compact project cache. Do not resurrect whole-project cache downloads for a hit request.
-
-
-User policy reversal (2026-11-06, latest): full IMG project bundle/assembly downloads
-are explicitly authorized again. Re-download previously available data deleted
-earlier, keep complete project data persistently, and build protein-to-contig plus
-FASTA byte-offset indexes for repeated BLAST retrieval. This supersedes the earlier
-scaffold-only/no-whole-project policy, including the Metaclust JGI bridge.
+Completion reports state requested/found proteins, occurrence links, unique
+nucleotide records and unresolved reasons separately. Keep every provider's
+validation/occurrence scope explicit. Update its memo after verified discoveries,
+failures or procedure changes, and synchronize repository and installed copies.

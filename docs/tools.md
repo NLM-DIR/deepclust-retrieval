@@ -89,7 +89,7 @@ IMG/VR full-cache tools:
 Build/extraction commands and sequence-kind boundaries are in [IMG/VR retrieval](imgvr-retrieval.md).
 
 `retry_mgnify_errors.py` captures and retries only MGnify error tasks, safely merging
-successes while the main worker runs. See [targeted recovery](mgnify-error-recovery.md).
+successes while the main worker runs. See [targeted recovery](../skills/deepclust-mgnify/references/error-recovery.md).
 
 For missing MGnify release IDs, `probe_parquet_ids.py` checks exact accession
 membership by fetching only candidate ID-column chunks. Supply an explicit
@@ -106,3 +106,22 @@ configuration enables `cache_http_ranges.py`; it supports a provisional contiguo
 prefix seed, per-range checksums, out-of-order resume and mandatory provider MD5
 validation before publication. Example settings live under `config/`; job paths
 and the selected release are never implicit in these tools.
+
+## Release inspection and authorized assembly searches
+
+- `cache_release_files.py --config FILE --output DIRECTORY` acquires the pinned
+  release inventory, validates source checksums and reuses verified files.
+- `inspect_release_cache.py` retains explicitly classified metadata/DNA under an
+  external policy and inventories discarded protein/profile/code components.
+  Unknown files remain available for review.
+- `assembly_tblastn.py --config FILE` builds/reuses a validated nucleotide BLAST
+  database and extracts full candidate contigs. Source removal is an explicit
+  configuration choice after successful validation.
+- `assembly_tblastn_batch.py --config FILE` groups independent source samples,
+  reuses successful receipts, reports per-sample failures and merges results with
+  sample-scoped contig identifiers. It preserves all alignments and query proteins.
+
+Example settings: `config/assembly-tblastn.example.json`,
+`config/agnostos-full-release.example.json` and
+`config/agnostos-retention.example.json`. Populate actual paths and source
+identities outside the scripts; these templates do not choose an experiment.

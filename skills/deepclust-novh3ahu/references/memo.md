@@ -8,7 +8,7 @@ Requires explicit source genome/contig mapping; no automatic all-release resolve
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/novh3ahu/`.
+Cache: `Historical run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/novh3ahu/`.
 
 Scripts:
 - `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_novh3ahu_contigs.py`
@@ -24,15 +24,15 @@ Resolve the embedded UHGG/GMGB source genome using official release metadata, th
 
 Accession family: `NOVH3AHU_…`.
 
-No matching full metadata cache or all-source index has been built. Genome identity alone is insufficient for a contig. Preserve original source IDs and version; do not substitute a newer genome assembly or a homologous sequence.
+Selected official NovelFams metadata are cached under `/netmnt/vast01/cbb01/tolstoy/NovelFams_cache`; a global all-source gene-to-contig index is incomplete. Genome identity alone is insufficient for a contig. Preserve original source IDs and version; do not substitute a newer genome assembly or a homologous sequence.
 
 ## Evidence and future updates
 
 Inspect script implementations, cache receipts and live status files to confirm behavior.
-Historical combined investigation: `/home/tolstoy/LOGAN.dir/scripts/deepclust/NUCLEOTIDE_RETRIEVAL.md`.
+Canonical workflow: [installation and retrieval](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md).
 Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
 
-No verified provider download URL is recorded yet; research it before implementing bulk acquisition.
+Verified provider URLs and cached source assets are documented below; source-specific gene-to-contig coverage remains a separate question.
 
 On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
 
