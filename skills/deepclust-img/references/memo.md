@@ -217,7 +217,7 @@ Evidence receipts: `IMG_cache/catalogue/IMG_core_requests_20261110/`.
 `mapping_method=expanded_table`, `mapping_batch_size` and `mapping_workers`.
 The coordinator sends a batch to `img_batch_mapping.py`, checks the complete
 paginated table, reuses the permanent cache and preserves every valid returned
-relationship before stopping on a missing requested ID. Exact identities, taxa,
+relationship while reporting and skipping a missing requested ID. Exact identities, taxa,
 assembled type, same-origin scaffold links and positive full lengths are checked;
 conflicts stop the job. Batch observations are authoritative relationships but
 are not marked as complete detail-page occurrence enumerations.
@@ -242,3 +242,20 @@ The live 3x50 test spanned 44 taxa and verified all 150 scaffold IDs/full length
 against saved individual mappings in 13.044 seconds. No cart mutation occurred.
 A production checkpoint advances after a successful group of up to three batches;
 an interrupted group replays through the permanent cache without skipping inputs.
+
+## Skip and report proteins without a verified mapping
+
+User instruction on 2026-11-10: if a protein cannot be mapped, skip it, continue
+and report it separately. In both the batch and individual requested-list mapper,
+protein-specific absent/unverifiable parent relationships produce an unmapped
+result, with no invented scaffold or length. The explicit external
+`unmapped_output` path selects the TSV. It preserves every input column plus
+reason, detail, source and checked_at. The report is deduplicated by protein,
+atomically replaced and fsynced before the processed-input checkpoint advances.
+`processed_proteins = mapped_proteins + unmapped_proteins`; relationship counts
+remain separate for one-to-many mappings. Valid relationships remain permanent.
+Source/authentication failures, exhausted transport retries, unrecognizable
+tables/schema and persistence failures stop with checkpoints; they are not
+reported as proof that proteins are absent. The former 11 missing-scaffold
+records in dataset 3300007640 motivated this change. The job resumed from 7416
+processed proteins using three concurrent batches of 50.

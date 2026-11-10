@@ -37,7 +37,7 @@ def run(cfg, resume=False):
             previous = json.loads((out/'request.json').read_text())
             def identity(receipt):
                 value = dict(receipt, config=dict(receipt['config']))
-                for key in ('mapping_method', 'mapping_batch_size', 'mapping_workers'):
+                for key in ('mapping_method', 'mapping_batch_size', 'mapping_workers', 'unmapped_output'):
                     value['config'].pop(key, None)
                 return value
             if not resume or identity(previous) != identity(request):
@@ -54,6 +54,25 @@ def run(cfg, resume=False):
             write_json(out/'request.json', request)
         if not 0 <= state['processed_proteins'] <= len(rows):
             raise ValueError('Checkpoint exceeds input')
+        state.setdefault('unmapped_proteins', 0)
+        state.setdefault('mapped_proteins', state['processed_proteins']-state['unmapped_proteins'])
+        unmapped_path = Path(cfg['unmapped_output'])
+        unmapped_path.parent.mkdir(parents=True, exist_ok=True)
+        unmapped = {}
+        if unmapped_path.exists():
+            with unmapped_path.open() as f:
+                unmapped = {r['protein']: r for r in csv.DictReader(f, delimiter='\t')}
+        def save_unmapped():
+            temporary = unmapped_path.with_name(unmapped_path.name+'.partial')
+            fields = list(reader.fieldnames)+['reason', 'detail', 'source', 'checked_at']
+            with temporary.open('w') as f:
+                writer = csv.DictWriter(f, fieldnames=fields, delimiter='\t')
+                writer.writeheader()
+                writer.writerows(unmapped.values())
+                f.flush()
+                os.fsync(f.fileno())
+            temporary.replace(unmapped_path)
+        state['unmapped_output'] = str(unmapped_path)
         def report(stage):
             state.update(stage=stage, updated=now(), mapping_workers=cfg['mapping_workers'])
             write_json(out/'status.json', state)
@@ -84,11 +103,21 @@ def run(cfg, resume=False):
                     results = mapper.map_rows(window)
                     for result in results:
                         evidence.write(json.dumps(result)+'\n')
+                        row = result['row']
+                        if result.get('status') == 'unmapped':
+                            unmapped[row['protein']] = dict(row, reason=result['reason'],
+                                detail=result.get('detail', ''), source=result.get('source', ''), checked_at=now())
+                        else:
+                            unmapped.pop(row['protein'], None)
                     evidence.flush()
                     os.fsync(evidence.fileno())
+                    save_unmapped()
                     # Every relationship is already durable in the shared mapping cache.
                     # Replay an interrupted window through that cache; never skip inputs.
                     state['processed_proteins'] += len(window)
+                    skipped = sum(r.get('status') == 'unmapped' for r in results)
+                    state['unmapped_proteins'] += skipped
+                    state['mapped_proteins'] += len(window)-skipped
                     state['mapping_cache_hits'] += sum(bool(r.get('mapping_cache_hit')) for r in results)
                     state['mapped_relationships'] += sum(len(r['links']) for r in results)
                     report('mapped')

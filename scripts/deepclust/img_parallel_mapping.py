@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links, safe_url
 from img_request_retry import configure
 from img_mapping_cache import MappingCache
+from nucleotide_common import Unresolved
 
 
 class ParallelMapper:
@@ -22,6 +23,20 @@ class ParallelMapper:
         self.cache_lock=threading.Lock()
 
     def _one(self, row):
+        try:
+            return self._lookup(row)
+        except Unresolved as error:
+            if error.reason not in {'gene_identity_unverified', 'mapping_interface_unrecognized',
+                    'mapping_taxon_mismatch', 'not_assembled', 'scaffold_length_required',
+                    'scaffold_length_mismatch', 'taxon_ambiguous'}:
+                raise
+            return dict(row=row, links=[], status='unmapped', reason=error.reason,
+                        detail=error.detail, source=safe_url(self.cfg['base_url']), mapping_cache_hit=False)
+        except ValueError as error:
+            return dict(row=row, links=[], status='unmapped', reason='mapping_unverified',
+                        detail=str(error), source=safe_url(self.cfg['base_url']), mapping_cache_hit=False)
+
+    def _lookup(self, row):
         if self.stopped.is_set():
             raise RuntimeError('Mapping stopped after another request failed')
         started = time.monotonic()

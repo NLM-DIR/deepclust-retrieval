@@ -1,5 +1,6 @@
 """Interrupted windows must be replayed, and changed inputs must not resume."""
 import json
+import csv
 from pathlib import Path
 import sys
 import tempfile
@@ -11,6 +12,35 @@ from map_img_requested_proteins import run
 
 
 class RequestedMappingTests(unittest.TestCase):
+    def test_unmapped_report_survives_replay_without_duplicate_rows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            source=root/'input.tsv';source.write_text('protein\tnative\ttaxon\nP1\tG1\t1\nP2\tG2\t1\nP3\tG3\t1\n')
+            settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py': {'queries': {}}}))
+            cfg=dict(input=str(source), output=str(root/'out'), source_settings=str(settings),
+                     mapping_cache=str(root/'cache.sqlite'), mapping_workers=2, unmapped_output=str(root/'unmapped.tsv'))
+            class FakeMapper:
+                fail=True
+                def __init__(self, *args): pass
+                def close(self): pass
+                def map_rows(self, rows):
+                    if rows[0]['protein']=='P3' and self.fail: raise RuntimeError('network fixture')
+                    return [dict(row=r, links=[], status='unmapped', reason='mapping_unverified', detail='Missing scaffold identifier')
+                            if r['protein']=='P2' else dict(row=r, links=[dict(scaffold='S', length=10)]) for r in rows]
+            with patch('map_img_requested_proteins.ParallelMapper', FakeMapper):
+                with self.assertRaises(RuntimeError): run(cfg)
+                status=root/'out/status.json';state=json.loads(status.read_text())
+                self.assertEqual((state['mapped_proteins'],state['unmapped_proteins']), (1,1))
+                # Model a crash after report publication but before checkpoint advancement.
+                state.update(processed_proteins=0,mapped_proteins=0,unmapped_proteins=0,mapped_relationships=0)
+                status.write_text(json.dumps(state));FakeMapper.fail=False
+                run(cfg, resume=True)
+            result=json.loads((root/'out/completion.json').read_text())
+            self.assertEqual((result['processed_proteins'],result['mapped_proteins'],result['unmapped_proteins']), (3,2,1))
+            with (root/'unmapped.tsv').open() as f: rows=list(csv.DictReader(f, delimiter='\t'))
+            self.assertEqual(len(rows),1)
+            self.assertEqual((rows[0]['protein'],rows[0]['native'],rows[0]['taxon']), ('P2','G2','1'))
+
     def test_interrupted_window_replayed_and_input_changes_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -19,7 +49,8 @@ class RequestedMappingTests(unittest.TestCase):
             settings = root/'source.json'
             settings.write_text(json.dumps({'img_scaffold_retrieval.py': {'queries': {}}}))
             cfg = dict(input=str(source), output=str(root/'out'), source_settings=str(settings),
-                       mapping_cache=str(root/'shared.sqlite'), mapping_workers=2)
+                       mapping_cache=str(root/'shared.sqlite'), mapping_workers=2,
+                       unmapped_output=str(root/'unmapped.tsv'))
             calls = []
             class FakeMapper:
                 fail = True

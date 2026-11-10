@@ -110,19 +110,25 @@ class BatchMappingTests(unittest.TestCase):
             self.assertEqual(cache.stats()['complete_native_lookups'], 0)
             cache.close()
 
-    def test_missing_input_stops_but_retains_verified_returned_mapping(self):
+    def test_missing_inputs_skipped_and_valid_returned_mapping_retained(self):
         with tempfile.TemporaryDirectory() as directory:
             cfg=dict(mapping_cache=str(Path(directory)/'common.sqlite'), mapping_cache_timeout_seconds=1,
                      base_url=BASE, cookie_file=str(Path(directory)/'private.cookies'), timeout=[1, 1],
                      max_hops=1, request_interval=0, retry_delays_seconds=[], read_mapping_cache=True)
-            web=types.SimpleNamespace(base_url=BASE, request=lambda *a: ('html', BASE), session=types.SimpleNamespace(close=lambda: None))
-            rows=[dict(protein='P1', native='G1', taxon='1'), dict(protein='P2', native='G2', taxon='1')]
-            with patch('img_batch_mapping.ImgWeb', return_value=web), patch('img_batch_mapping.table_records', return_value=[record('G1', 'S1')]):
+            web=types.SimpleNamespace(base_url=BASE, request=lambda *a: ('new YAHOO.util.DataSource("json_proxy.cgi");', BASE), session=types.SimpleNamespace(close=lambda: None))
+            rows=[dict(protein='P1', native='G1', taxon='1'), dict(protein='P2', native='G2', taxon='1'), dict(protein='P3', native='G3', taxon='1')]
+            missing=record('G2', '-');missing.update(ScaffoldLength='-', ScaffoldDisp='-')
+            with patch('img_batch_mapping.ImgWeb', return_value=web), patch('img_batch_mapping.table_records', return_value=[record('G1', 'S1'), missing]):
                 mapper=BatchMapper(cfg, dict(batch_mapping=CONTROLS))
-                with self.assertRaises(Unresolved) as error: mapper.map_rows(rows)
-                self.assertEqual(error.exception.reason, 'batch_mapping_incomplete')
+                results=mapper.map_rows(rows)
+                self.assertEqual(results[1]['reason'], 'mapping_unverified')
+                self.assertEqual(results[2]['reason'], 'protein_not_returned')
+                self.assertEqual(results[1]['status'], 'unmapped')
                 self.assertIsNotNone(mapper.cache.lookup('1', 'G1'))
                 self.assertIsNone(mapper.cache.lookup('1', 'G2'))
+                with patch.object(web, 'request', return_value=('unrecognized page', BASE)):
+                    with self.assertRaises(Unresolved) as error: mapper.map_rows(rows)
+                    self.assertEqual(error.exception.reason, 'batch_mapping_interface_unrecognized')
                 mapper.close()
 
 

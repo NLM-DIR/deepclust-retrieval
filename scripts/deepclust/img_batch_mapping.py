@@ -1,6 +1,7 @@
 """Read requested protein-to-scaffold relationships from IMG's expanded table."""
 import time
 import threading
+import re
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_EXCEPTION
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit, parse_qs
@@ -12,12 +13,13 @@ from img_scaffold_web import ImgWeb, Page, safe_url
 from nucleotide_common import Unresolved
 
 
-def validated_links(records, requested, controls, base_url):
+def validated_links(records, requested, controls, base_url, unmapped=None):
     """Validate every returned identity/link; missing inputs retain empty lists."""
     wanted = {(str(r['taxon']), r['native']) for r in requested}
     links = {key: {} for key in wanted}
     fields = controls['columns']
     for record in records:
+        key = None
         try:
             identity = str(record[fields['protein']]).split()
             taxon = str(record[fields['taxon']])
@@ -31,9 +33,12 @@ def validated_links(records, requested, controls, base_url):
                 raise ValueError('Unrecognized composite protein identity')
             key = (taxon, native)
             if key not in wanted or record[fields['assembly_type']] != 'assembled':
+                key = None
                 raise ValueError('Unexpected protein or assembly type in table')
+            if unmapped is not None and key in unmapped:
+                continue
             scaffold = str(record[fields['scaffold']])
-            if not scaffold or any(c.isspace() for c in scaffold):
+            if not record[fields['scaffold']] or scaffold == '-' or any(c.isspace() for c in scaffold):
                 raise ValueError('Missing/invalid scaffold identifier')
             length_text = str(record[fields['length']]).replace(',', '')
             if not length_text.isdigit() or int(length_text) <= 0:
@@ -60,6 +65,12 @@ def validated_links(records, requested, controls, base_url):
             links[key][scaffold] = dict(scaffold=scaffold, length=length,
                                        url=safe_url(link_url))
         except (KeyError, TypeError, ValueError) as error:
+            if unmapped is not None and key in wanted and not isinstance(error, KeyError):
+                # This is an identified protein with unusable mapping metadata,
+                # not a transport/authentication or unrecognizable-page failure.
+                links[key] = {}
+                unmapped[key] = dict(reason='mapping_unverified', detail=str(error))
+                continue
             raise Unresolved('batch_mapping_invalid', str(error)) from None
     return {key: list(values.values()) for key, values in links.items()}
 
@@ -92,25 +103,35 @@ class BatchMapper:
                     fields.append((self.controls['protein_parameter'], value))
                     identities.add(value)
             text, url = self.web.request('get', self.web.base_url+'?'+urlencode(fields))
+            if not re.search(r'new\s+YAHOO\.util\.DataSource\(', text):
+                raise Unresolved('batch_mapping_interface_unrecognized',
+                                 'Expected expanded-table data source is absent')
             records = table_records(self.web, text, url)
-            links = validated_links(records, [r for _, r in missing], self.controls, url)
+            failures = {}
+            links = validated_links(records, [r for _, r in missing], self.controls, url, failures)
             source = safe_url(url)
-            absent = []
             for i, row in missing:
-                found = links[(str(row['taxon']), row['native'])]
+                key = (str(row['taxon']), row['native'])
+                found = links[key]
                 if not found:
-                    absent.append(row['protein'])
+                    failure = failures.get(key, dict(reason='protein_not_returned',
+                        detail='Requested protein absent from the complete expanded table'))
+                    results[i] = dict(row=row, links=[], source=source, mapping_cache_hit=False,
+                                      mapping_method='expanded_table', status='unmapped', **failure)
                     continue
                 # A table relationship is authoritative, but do not upgrade it to
                 # a complete individual detail-page occurrence enumeration.
-                self.cache.remember(dict(row, mapping_method='expanded_table'), found,
-                                    source, verified_now=False,
-                                    evidence_kind='official_expanded_table_response')
+                try:
+                    self.cache.remember(dict(row, mapping_method='expanded_table'), found,
+                                        source, verified_now=False,
+                                        evidence_kind='official_expanded_table_response')
+                except ValueError as error:
+                    results[i] = dict(row=row, links=[], source=source, mapping_cache_hit=False,
+                        mapping_method='expanded_table', status='unmapped', reason='mapping_conflict',
+                        detail=str(error))
+                    continue
                 results[i] = dict(row=row, links=found, source=source,
                                   mapping_cache_hit=False, mapping_method='expanded_table')
-            if absent:
-                raise Unresolved('batch_mapping_incomplete', str(len(absent))+
-                                 ' requested proteins missing; verified returned mappings saved')
         elapsed = time.monotonic()-started
         return [dict(results[i], seconds=elapsed) for i in range(len(rows))]
 

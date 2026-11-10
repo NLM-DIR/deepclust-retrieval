@@ -2,6 +2,52 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_skip_unmappable_policy_20261110": {
+      "user_instruction": "If a protein cannot be mapped, skip it and report it in a separate file.",
+      "execution": {
+        "pid": 2889062,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/map_img_requested_proteins.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/job.skip_unmapped.json",
+          "--resume"
+        ],
+        "launched": "2026-11-10T16:20:17.965502-05:00",
+        "continued_from_processed_proteins": 7416,
+        "unmapped_output": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/result/unmapped_proteins.tsv"
+      },
+      "behavior": "Missing/unverifiable per-protein scaffold mappings are reported and skipped; authentication, exhausted transport retries, missing table/schema and persistence failures remain fatal.",
+      "tests": "4 batch-mapping tests, 2 checkpoint/report-resume tests and 3 permanent-cache tests passed",
+      "report_fields": "All original input columns plus reason, detail, source and checked_at; one row per protein, atomically published before checkpoint advancement"
+    },
+    "Ga0066906_132985971_query_vs_representative_20261110": {
+      "only_two_sequences": true,
+      "query_length": 609,
+      "representative_length": 333,
+      "alignment_columns": 620,
+      "exact_original_DIAMOND_HSP_reproduced": true,
+      "local_alignment": {
+        "identity_count": 24,
+        "alignment_length": 63,
+        "query_start": 366,
+        "query_end": 428,
+        "subject_start": 141,
+        "subject_end": 203,
+        "bit_score": 52.4,
+        "evalue": 0.00477
+      },
+      "files": [
+        {
+          "path": "alignments/XPO98011.1_vs_MGYP000967422081.aligned.faa",
+          "sha256": "4c6963171ea04023f462d4ce1fbd5d84ed82e11684b615602998c5e9494da6a3"
+        },
+        {
+          "path": "alignments/XPO98011.1_vs_MGYP000967422081.local_alignment.txt",
+          "sha256": "9172eb6011fd36b0f531ef584899b8ccf4f4a68aa42062e62b8ce82cb396282e"
+        }
+      ]
+    },
     "Ga0066906_132985971_cluster_investigation_20261110": {
       "cluster_id": "Mgnify_MGYP000967422081",
       "cluster_members": 137,

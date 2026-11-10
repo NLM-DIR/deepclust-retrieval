@@ -1,0 +1,12 @@
+DIAMOND local alignment reproduced with version 2.2.8.188
+Query: XPO98011.1, terminase, 609 aa
+Subject: Mgnify_MGYP000967422081, DeepClust representative, 333 aa
+Matrix: BLOSUM62; gap open/extension: 11/1
+Database-size parameter: 170880450020 amino-acid letters (original search)
+Identities: 24/63 (38.1%); mismatches: 39; gaps: 0
+Bit score: 52.4; E-value: 4.77e-03
+Query coverage: 63/609 (10.34%); subject coverage: 63/333 (18.92%)
+
+Query   366 YKRDIDYIESHNGATASRQALRIKQLYYEYGADYLVIDTQNAGITVYDELTKEIIDDITGEVY 428
+            |   | |||   |     | || ||| |    ||   |    |  |||  ||   |      |
+Subject 141 YIKEISYIEPMSGVNVEPQVLRFKQLFYDLECDYACVDAMGVGQSVYDLCTKKTYDPVRNKKY 203
