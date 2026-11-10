@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import os
+from contextlib import ExitStack
 from pathlib import Path
 from urllib.parse import urlencode,urljoin
 
@@ -15,6 +16,7 @@ from img_scaffold_cart import table_records,fasta_batch
 from img_gene_cart import remove_cart_selections
 from nucleotide_common import now,write_json,fasta_records,validate_nucleotide
 from script_config import ArgumentParser
+from img_contig_cache import ContigCache
 
 
 def export_existing(web,controls,entries):
@@ -46,7 +48,7 @@ def verify_saved(path,entries):
 
 def download(cfg):
     out=Path(cfg['output']);out.mkdir(parents=True,exist_ok=True)
-    with (out/'worker.lock').open('a') as lock:
+    with (out/'worker.lock').open('a') as lock,ExitStack() as cleanup:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         snapshot=Path(cfg['snapshot']);entries=json.loads(snapshot.read_text());identity={'config':cfg,'snapshot_sha256':hashlib.sha256(snapshot.read_bytes()).hexdigest()}
         if (out/'request.json').exists() and json.loads((out/'request.json').read_text())!=identity:raise ValueError('Existing job has a different snapshot/configuration')
@@ -54,7 +56,9 @@ def download(cfg):
         if len({(x['taxon'],x['scaffold']) for x in entries})!=len(entries):raise ValueError('Snapshot contains duplicate identities')
         settings=json.loads(Path(cfg['source_settings']).read_text());queries=settings['img_scaffold_retrieval.py']['queries'];ctl=queries['scaffold_cart']
         web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
-        state=dict(started=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0)
+        shared=ContigCache(cfg['scaffold_cache_database'],cfg['scaffold_cache_objects'],cfg['cache_timeout_seconds'])
+        cleanup.callback(shared.close)
+        state=dict(started=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0,reused_shared_scaffolds=0,reused_transfer_scaffolds=0,newly_downloaded_scaffolds=0)
         def report(stage):
             state.update(stage=stage,updated=now());write_json(out/'status.json',state);print(json.dumps(state),flush=True)
         report('checking_cart')
@@ -69,15 +73,28 @@ def download(cfg):
         batches=out/'batches';batches.mkdir(exist_ok=True);limit=ctl['max_export_scaffolds'];report('downloading')
         for start in range(0,len(entries),limit):
             batch=entries[start:start+limit];path=batches/('%06d.fna'%start)
-            if path.exists():verify_saved(path,batch)
+            if path.exists():
+                verify_saved(path,batch);state['reused_transfer_scaffolds']+=len(batch)
             else:
-                result=export_existing(web,ctl,batch);temporary=path.with_suffix('.partial')
+                result={};missing=[]
+                for e in batch:
+                    seq=shared.get(e['taxon'],e['scaffold'],e['length'])
+                    if seq is None:missing.append(e)
+                    else:result[(e['taxon'],e['scaffold'])]=seq;state['reused_shared_scaffolds']+=1
+                if missing:
+                    result.update(export_existing(web,ctl,missing));state['newly_downloaded_scaffolds']+=len(missing)
+                temporary=path.with_suffix('.partial')
                 with temporary.open('w') as f:
                     for e in batch:
                         seq=result[(e['taxon'],e['scaffold'])];f.write('>'+e['taxon']+'|'+e['scaffold']+'\n')
                         for i in range(0,len(seq),80):f.write(seq[i:i+80]+'\n')
                     f.flush();os.fsync(f.fileno())
                 verify_saved(temporary,batch);temporary.replace(path)
+            # The shared object/index is authoritative; transfer files are receipts.
+            with path.open() as f:
+                sequences={h.split()[0]:s for h,s in fasta_records(f)}
+            for e in batch:
+                shared.put(e['taxon'],e['scaffold'],e['length'],sequences[e['taxon']+'|'+e['scaffold']],cfg['base_url']+'?section=ScaffoldCart&page=index')
             state['downloaded_scaffolds']+=len(batch);report('downloading')
         final=out/'full_scaffolds.fna';tmp=out/'full_scaffolds.fna.partial'
         with tmp.open('wb') as f:
@@ -104,6 +121,15 @@ def download(cfg):
 
 
 def main():
-    p=ArgumentParser(source_id=__file__,description=__doc__);p.add_argument('--config',type=Path,required=True);a=p.parse_args();download(json.loads(a.config.read_text()))
+    p=ArgumentParser(source_id=__file__,description=__doc__);p.add_argument('--config',type=Path,required=True);a=p.parse_args();cfg=json.loads(a.config.read_text())
+    try:download(cfg)
+    except BlockingIOError:raise SystemExit('Another download worker holds this job lock') from None
+    except Exception as error:
+        status=Path(cfg['output'])/'status.json'
+        state=json.loads(status.read_text()) if status.exists() else {}
+        state.update(stage='stopped_on_problem',updated=now(),failure=getattr(error,'reason',type(error).__name__))
+        if hasattr(error,'detail'):state['failure_detail']=error.detail
+        elif isinstance(error,ValueError):state['failure_detail']=str(error)
+        write_json(status,state);print(json.dumps(state),flush=True);raise SystemExit(1) from None
 
 if __name__=='__main__':main()

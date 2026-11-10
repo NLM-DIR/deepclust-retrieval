@@ -1,0 +1,61 @@
+"""Global full-scaffold objects remain reusable without transfer/batch files."""
+from pathlib import Path
+import sys,tempfile,unittest
+import json
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
+from img_contig_cache import ContigCache
+from download_img_scaffold_cart import download
+
+
+class ContigTests(unittest.TestCase):
+    def test_download_publishes_shared_objects_before_next_export_and_resumes(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);entries=[dict(taxon='1',scaffold='S1',length=4,selection='1 assembled S1',genome_name=''),dict(taxon='1',scaffold='S2',length=4,selection='1 assembled S2',genome_name='')]
+            snapshot=root/'snapshot.json';snapshot.write_text(json.dumps(entries))
+            ctl=dict(query={},selection_column='Select',selection_field='scaffold_oid',max_export_scaffolds=1)
+            settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py':{'queries':{'scaffold_cart':ctl}}}))
+            cfg=dict(snapshot=str(snapshot),output=str(root/'transfer'),source_settings=str(settings),base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,clear_downloaded_entries=False,retry_delays_seconds=[],scaffold_cache_database=str(root/'common.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1)
+            class Web:
+                def __init__(self,*args):self.base_url=args[0]
+                def request(self,*args):return '',self.base_url
+            rows=[dict(Select='<input type="checkbox" name="scaffold_oid" value="'+e['selection']+'">') for e in entries]
+            calls=[]
+            def export(web,controls,batch):
+                if calls:
+                    c=ContigCache(root/'common.sqlite',root/'objects',1)
+                    self.assertEqual(c.get('1','S1',4),'ACGT');c.close()
+                calls.append(batch)
+                return {(e['taxon'],e['scaffold']):'ACGT' for e in batch}
+            with patch('download_img_scaffold_cart.ImgWeb',Web),patch('download_img_scaffold_cart.table_records',return_value=rows),patch('download_img_scaffold_cart.export_existing',side_effect=export):
+                result=download(cfg)
+                self.assertEqual(result['newly_downloaded_scaffolds'],2)
+                result=download(cfg)
+                self.assertEqual(result['reused_transfer_scaffolds'],2)
+                self.assertEqual(len(calls),2)
+
+    def test_cross_job_reuse_and_idempotent_publication(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);cache=ContigCache(root/'global.sqlite',root/'objects',1)
+            first=cache.put('1','S',8,'acgtnnac','https://example.org/IMG')
+            self.assertEqual(cache.put('1','S',8,'ACGTNNAC','https://example.org/IMG'),first)
+            cache.close();cache=ContigCache(root/'global.sqlite',root/'objects',1)
+            self.assertEqual(cache.get('1','S',8),'ACGTNNAC')
+            self.assertIsNone(cache.get('2','S',8))
+            self.assertIsNone(cache.get('1','S',7));cache.close()
+
+    def test_corruption_length_and_conflicting_versions_are_not_silently_reused(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);cache=ContigCache(root/'global.sqlite',root/'objects',1)
+            with self.assertRaises(ValueError):cache.put('1','S',9,'ACGT','source')
+            h=cache.put('1','S',4,'ACGT','source')
+            (root/'objects'/h).write_text('bad')
+            with self.assertRaises(ValueError):cache.get('1','S',4)
+            (root/'objects'/h).unlink()
+            cache.put('1','S',4,'ACGT','source');cache.put('1','S',4,'AAAA','source')
+            with self.assertRaises(ValueError):cache.get('1','S',4)
+            cache.close()
+
+
+if __name__=='__main__':unittest.main()
