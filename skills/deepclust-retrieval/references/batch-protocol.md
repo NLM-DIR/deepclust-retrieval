@@ -79,3 +79,28 @@ Completion reports state requested/found proteins, occurrence links, unique
 nucleotide records and unresolved reasons separately. Keep every provider's
 validation/occurrence scope explicit. Update its memo after verified discoveries,
 failures or procedure changes, and synchronize repository and installed copies.
+
+## Representative hit scores and expanded cluster members
+
+Original BLAST/DIAMOND columns in a cluster-expanded row describe the searched
+subject representative, not an independently aligned cluster member. Preserve
+the original columns as requested, but never interpret representative coordinates,
+E-values or functional annotations as a verified direct hit to every member.
+Check member coverage of the representative's aligned region when investigating
+a suspicious expanded member.
+
+Example checked 2026-11-10: `Ga0066906_132985971` (103 aa) belongs to
+`Mgnify_MGYP000967422081` (137 members; 333-aa representative). The fragment
+aligns to representative positions 17–119, whereas the original terminase query
+hit positions 141–203. These intervals do not overlap. IMG annotates the fragment
+as a short-chain alcohol dehydrogenase, with COG4221 and PF00106. The full
+138-sequence alignment including query XPO98011.1 is retained in the repository
+at `alignments/Ga0066906_132985971.with_query.aligned.faa`; evidence is in the
+consolidated JSON. No nucleotide translation was performed.
+
+MAFFT drops terminal stop symbols under its ordinary protein mode in this test.
+Use `--anysymbol` to preserve the supplied symbols, and verify that removing
+alignment gaps reconstructs every complete input sequence. Add the full query
+to an existing cluster alignment with `--add`; verify that removal of newly
+inserted all-cluster-gap columns recovers the original cluster alignment.
+An aligner's placement of an unrelated query is not itself evidence of homology.
