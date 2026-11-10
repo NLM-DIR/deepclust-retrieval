@@ -34,6 +34,16 @@ Numerical results and measured validation limits are maintained in the one
 - Credentials stay in protected external files, never Git, reports or logs.
   Do not send external emails or support messages without authorization.
 
+## Permanent mapping results
+
+All verified protein-to-nucleotide relationships are persistent provider data.
+Their authoritative copy belongs in common cache directories, independent of a
+BLAST batch or temporary output. Preserve every verified result before cache
+checks or contig deduplication, with provider IDs, source/version, record kind,
+validation scope and one-to-many relationships. Batch exports and receipts are
+derivatives. For IMG/M and selected IMG/VR exports, use
+`IMG_cache/protein_contig_mappings.sqlite` as documented in the IMG memo.
+
 ## Current cache policies
 
 **IMG:** complete source project bundles or annotation/assembly pairs are

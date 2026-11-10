@@ -89,6 +89,12 @@ class MappingCache:
         return None
 
     def stats(self):
+        if self.db.in_transaction:return self._stats()
+        self.db.execute('BEGIN')
+        try:return self._stats()
+        finally:self.db.rollback()
+
+    def _stats(self):
         return dict(observations=self.db.execute('SELECT COUNT(*) FROM relationships').fetchone()[0],
             distinct_proteins=self.db.execute('SELECT COUNT(DISTINCT protein) FROM relationships').fetchone()[0],
             verified_proteins=self.db.execute("SELECT COUNT(DISTINCT protein) FROM relationships WHERE quality='verified'").fetchone()[0],

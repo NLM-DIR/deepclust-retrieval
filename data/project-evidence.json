@@ -2,6 +2,288 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_permanent_mapping_cache_20261110": {
+      "checked": "2026-11-10T12:01:47.688479-05:00",
+      "database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",
+      "source_import": {
+        "completed": "2026-11-10T11:57:15.758843-05:00",
+        "database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",
+        "imports": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/direct_resolved_20261107/protein_to_nucleotide.tsv",
+            "sha256": "19153e4d7c73e7233a955d128fde7a18ee056d9eb110e03d9cad822d0c061e4d",
+            "rows_read": 671,
+            "resolved_rows": 36
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261107/protein_to_nucleotide.tsv",
+            "sha256": "516a6f8000830697b733198686be9f88461afa7d541661aaee11981267bfdb64",
+            "rows_read": 174551,
+            "resolved_rows": 9210
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261107/protein_to_contig.tsv",
+            "sha256": "fa64d482a088d972dddb9e080b9ee5101e5310219ca55c297e2ca19e4d4aba10",
+            "rows_read": 111987,
+            "resolved_rows": 17410
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/host_scaffolds_20261107/protein_to_contig.tsv",
+            "sha256": "a459da98fba34d3b9cdc641a6f23cc27b67c6b841a5de90ae929006f56c9752a",
+            "rows_read": 48,
+            "resolved_rows": 5
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/cached_20261107/protein_to_nucleotide.tsv",
+            "sha256": "0eae3001345a1c95c3a96f556604d8f6158d5373ac92892f4aca702c0c63c6b1",
+            "rows_read": 174551,
+            "resolved_rows": 9210
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/host_scaffolds/protein_to_contig.tsv",
+            "sha256": "3405f301a3d9bf554cac051633754149ec4e0c29d96fab8270f8fad186ab29a5",
+            "rows_read": 48,
+            "resolved_rows": 19
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/requested_11_full_contigs/protein_to_contig.tsv",
+            "sha256": "2becc1d9b0006fa296a51989c3e37ad4a456a5c4887655920b08cac6b0d7222d",
+            "rows_read": 11,
+            "resolved_rows": 11
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261107/host_scaffolds/protein_to_contig.tsv",
+            "sha256": "21fe940c63fe922e3827c98484fad1491a4e2e2d02dcb294f73091a5f8a4215d",
+            "rows_read": 48,
+            "resolved_rows": 5
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/direct_20261107/protein_to_nucleotide.tsv",
+            "sha256": "21abc29b0b7831e64bdb1585f451508f9741a9e5d70e94d09dbea1dce95163e1",
+            "rows_read": 671,
+            "resolved_rows": 36
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261106/protein_to_contig.tsv",
+            "sha256": "f59a6892ae3ccc0f06b806ad39c5419307bd6bd9215c1a4901e3aae643f7077e",
+            "rows_read": 109721,
+            "resolved_rows": 2382
+          },
+          {
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/protein_to_contig.jsonl",
+            "sha256": "bca4bb70d7657ee81a87dcc26d39a7f0c6e67cd0cb4eaeb6eb22cc882baafc39",
+            "rows_read": 2000,
+            "resolved_rows": 2000
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/recovered_first_three/protein_to_contig.tsv",
+            "sha256": "51c13b32d23d61f6746976d31b6fc6445d9a905588ce625ffe7ce28e6112fd03",
+            "rows_read": 16,
+            "resolved_rows": 3
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/authenticated_cart_cli_smoke_20261106/protein_to_contig.tsv",
+            "sha256": "fecdc06a1441c6d8e1ba3fa01e86797095abac7d8f3e06ddaa6beed315057b1a",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_02/protein_to_contig.tsv",
+            "sha256": "dd988f179bbe7a4b88b7d7dc863698d554dc9d0674d71d0f1fa73d01cb939c98",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_03/protein_to_contig.tsv",
+            "sha256": "552ff191b2794bd2bc36ac6d377b5a11d25661e1d37e6157f2a6d6f3e745de9d",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_01/protein_to_contig.tsv",
+            "sha256": "b884e37619fbd762e31a2dd3262a80eb6121df0ce05e5deb94a75250a58c1883",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/authenticated_smoke_20261106/protein_to_contig.tsv",
+            "sha256": "6f16c2cc45dcd95af544a1ac4ea1a87e3ad8d18478788bfd63f9d59b0da5b0b1",
+            "rows_read": 2,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/batch_prepare/protein_to_contig.tsv",
+            "sha256": "4262f8d5d5d51fdce37fd1c31d01a22d84991f779c89e8de638f22badba129bc",
+            "rows_read": 109721,
+            "resolved_rows": 2382
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/verified_checkpoint/protein_to_contig.tsv",
+            "sha256": "ef10a646cc66c4d0cbefbe4fc6d3d304cd0ca1f44f89867d654b63bd48cb24c1",
+            "rows_read": 16,
+            "resolved_rows": 4
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_05/protein_to_contig.tsv",
+            "sha256": "4ad4a13e1a2da136a3c3aa2a70718016b3bc6b8f21b1d7cffbb0684da1c60185",
+            "rows_read": 1,
+            "resolved_rows": 0
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_04/protein_to_contig.tsv",
+            "sha256": "bb95ac5b208252a5c1cb14ea1fe7d06f2a6676f916ede1c3650916010c7c3038",
+            "rows_read": 1,
+            "resolved_rows": 0
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/live_smoke/protein_to_contig.tsv",
+            "sha256": "5452d81873a89bf407a1282be8d583e7ea7b026d73a68d169b2e2d9f11bbd079",
+            "rows_read": 2,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_07/protein_to_contig.tsv",
+            "sha256": "70059c77025d1a92f4632c709d979e405125c749408852a1630f66a8b244c6ea",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/result/protein_to_scaffold.jsonl",
+            "sha256": "2504bf805550d2c9514129d251d934ff0d8d685b800c4d0ba68cc58597b1b499",
+            "rows_read": 3477,
+            "resolved_rows": 3477
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_09/protein_to_contig.tsv",
+            "sha256": "93a4f8c115c24d6fa8b4fdd6afe035d2a412811a961bfb032b221d2d7d120e8b",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_06/protein_to_contig.tsv",
+            "sha256": "9133c876fe3f4f1bf11044bb2ef00e77c4bf0f5a8952f15445e585e547962e54",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_10/protein_to_contig.tsv",
+            "sha256": "1ebbf3378e7205fa18f5b3c30f90a174aebc62050ea198ab56034ed6daa0cd86",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_08/protein_to_contig.tsv",
+            "sha256": "744eb68eca212b5c58de0d2300b20d89835fd3b1242972d00eb606ca62088c3c",
+            "rows_read": 1,
+            "resolved_rows": 1
+          },
+          {
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/host_scaffolds/protein_to_contig.tsv",
+            "sha256": "13b5776ae2bc601fb9e51fc52ed318d47e5240c4bd707c84b7ac9ec2f1ac4620",
+            "rows_read": 28,
+            "resolved_rows": 14
+          }
+        ],
+        "observations": 43543,
+        "distinct_proteins": 27313,
+        "verified_proteins": 26681,
+        "distinct_links": 32205,
+        "complete_native_lookups": 2000,
+        "groups": [
+          {
+            "provider": "IMG",
+            "quality": "verified",
+            "kind": "original_scaffold",
+            "observations": 25051,
+            "proteins": 19912
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "candidate",
+            "kind": "full_viral_contig",
+            "observations": 1256,
+            "proteins": 625
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "candidate",
+            "kind": "proviral_region",
+            "observations": 14,
+            "proteins": 7
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "verified",
+            "kind": "full_viral_contig",
+            "observations": 17140,
+            "proteins": 8531
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "verified",
+            "kind": "proviral_region",
+            "observations": 82,
+            "proteins": 41
+          }
+        ]
+      },
+      "current_stats": {
+        "observations": 43779,
+        "distinct_proteins": 27463,
+        "verified_proteins": 26831,
+        "distinct_links": 32441,
+        "complete_native_lookups": 2173,
+        "groups": [
+          {
+            "provider": "IMG",
+            "quality": "verified",
+            "kind": "original_scaffold",
+            "observations": 25287,
+            "proteins": 20085
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "candidate",
+            "kind": "full_viral_contig",
+            "observations": 1256,
+            "proteins": 625
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "candidate",
+            "kind": "proviral_region",
+            "observations": 14,
+            "proteins": 7
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "verified",
+            "kind": "full_viral_contig",
+            "observations": 17140,
+            "proteins": 8531
+          },
+          {
+            "provider": "IMG/VR",
+            "quality": "verified",
+            "kind": "proviral_region",
+            "observations": 82,
+            "proteins": 41
+          }
+        ]
+      },
+      "recovery": {
+        "processed_proteins": 4908,
+        "already_stored": 4792,
+        "missing_historical_mappings": 116,
+        "input": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/mapping_recovery_missing.tsv",
+        "completed": "2026-11-10T12:01:47.678816-05:00",
+        "recovered": 116,
+        "still_missing": 0
+      },
+      "tests_passed": 30,
+      "code_commit": "74e0f9a5b6c61da8f04ddb9e944e78ab76f6a9e8",
+      "property": "Every verified response persisted before cache/dedup decisions and before a parallel window returns; shared cache lookup independent of batch paths"
+    },
     "IMG_browser_session_renewal_appendix_20261110": {
       "cookie_file_updated": "2026-11-09T23:19:00.381264-05:00",
       "observation_time": "2026-11-10T11:30:02.829979-05:00",

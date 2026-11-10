@@ -63,6 +63,9 @@ class MappingTests(unittest.TestCase):
             self.assertEqual(c.stats()['observations'],1)
             self.assertTrue(import_file(c,spec)['already_imported'])
             self.assertIn('AAAA',c.db.execute('SELECT evidence_json FROM relationships').fetchone()[0]);c.close()
+            source.unlink()
+            c=MappingCache(root/'shared.sqlite',1)
+            self.assertEqual(c.lookup('1','G1')['links'][0]['scaffold'],'S1');c.close()
 
 
 if __name__=='__main__':unittest.main()

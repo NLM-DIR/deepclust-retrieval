@@ -512,6 +512,69 @@ scaffold-fasta-export.pl line 129
 
 This is a missing BioPerl dependency in the provider's export environment, not an expired token, a missing local Python package, or proof that the scaffolds do not exist. The error must be reported accurately; repeated submissions cannot repair the provider's installation. Job evidence is retained under `reports/img_workspace_340_export_20261106/` in the project workspace. No support email was sent automatically.
 
+## Permanent shared protein-to-contig mapping cache
+
+The authoritative mapping database is
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite`.
+It is common provider data, independent of a BLAST batch directory. Batch JSONL
+and TSV files remain exports and execution evidence. They are never the sole
+copy of a newly verified relationship.
+
+The initial migration imported **all resolved rows found in 29 existing IMG/M
+and IMG/VR mapping files**. After deduplication it contained **26,681 proteins
+with verified relationships** plus **632 candidate-only proteins**. The importer
+retains original row fields, source-file fingerprints, provider, native ID,
+taxon, parent record, length, source/version, record kind and evidence quality.
+Identical content is deduplicated without using a batch ID as a key. Multiple
+parents, source versions and protein aliases are retained. Historical viral
+regions remain distinguishable from subsequently recovered original scaffolds;
+these record counts must not be read as the current unresolved-host count.
+
+An audit of the paused run's first **4,908 processed proteins** found **4,792**
+already represented by preserved exports and **116** whose relationship had
+been discarded by the old cache/deduplication branch. All 116 were subsequently
+recovered into this common database before the main cart workflow continued.
+The cache is populated from resolved exports and requested-protein lookups.
+
+The online resolver now checks the common database before contacting IMG. It
+commits every verified result **before checking whether its contig is cached or
+already selected**, and before returning a parallel lookup result. A successful
+request is therefore retained even if another request in the same window fails.
+This applies to aliases, cached-contig matches and proteins sharing a scaffold.
+A complete official detail response can be reused as a complete relationship
+set. One consistent imported verified IMG parent is reusable as known evidence,
+without claiming that the old export captured every official occurrence.
+Ambiguous/multiple versioned parents require a fresh official lookup. Legacy
+candidates remain labelled and are excluded from verified IMG cache reuse.
+
+Jobs explicitly supply `mapping_cache` and `mapping_cache_timeout_seconds` in
+their external configuration. The importer is `img_mapping_cache.py --config
+/absolute/import.json`. It records per-source checksums and import counts;
+source exports are not required to remain present for later relationship
+queries. The database's `relationships` table retains normalized searchable
+columns and the original evidence JSON; `complete_lookups` retains complete
+official response sets, and `imports` records migration provenance.
+
+Example independent lookup by protein accession:
+
+```bash
+sqlite3 -readonly -header -separator $'\t' \
+  /netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite <<'SQL'
+SELECT DISTINCT provider, protein, native, taxon, contig,
+       length, kind, release, quality
+FROM relationships
+WHERE protein = 'Environmental_JGI_Aquatic_Ga0209293_100000221';
+SQL
+```
+
+The registry contains mappings, not a claim that every referenced nucleotide
+asset is currently downloaded. Verified full-contig availability is checked
+separately. Migration/recovery receipts and validation results are consolidated
+under `IMG_permanent_mapping_cache_20261110`. Fixtures cover cross-job reuse
+without an HTTP call, aliases and multiple parents, conflict protection,
+idempotent source imports, and preserving a successful mapping when another
+parallel request fails.
+
 ## Cached source files and full contigs
 
 The persistent cache at `/netmnt/vast01/gp/home/tolstoy/IMG_cache/` retains project

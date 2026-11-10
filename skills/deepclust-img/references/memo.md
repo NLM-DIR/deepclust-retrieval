@@ -164,3 +164,24 @@ verify exact read-only mapping with the renewed jar. Replace loaded worker
 sessions by resuming from the latest saved checkpoint. A changed cookie file
 alone does not refresh in-memory sessions. The cart may not persist across
 logins: reconcile actual IDs/lengths and restore missing saved selections only.
+
+## Permanent requested-protein mapping cache
+
+Canonical relationships live at
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite`,
+independent of every batch output. Pass `mapping_cache` and
+`mapping_cache_timeout_seconds` explicitly in online job configuration. The
+shared cache is populated only from resolved exports and requested-protein
+lookups. Save every verified relationship before contig-cache checks or
+scaffold deduplication, including aliases, one-to-many links, cached-contig
+matches and successful responses from a parallel window whose other request
+fails. Batch JSONL files are execution exports, never the only mapping copy.
+`img_mapping_cache.py --config /absolute/import.json` imports resolved IMG TSV,
+IMG/VR TSV and online JSONL with source hashes, original fields and context.
+IMG original scaffolds, IMG/VR viral catalogue records/regions, versions and
+legacy candidates remain separate. Records are deduplicated by content, not by
+job ID. A complete official response can be reused directly; a unique consistent
+verified imported IMG parent can be reused without claiming a complete response.
+Ambiguous/multiple versioned parents require official lookup; candidates are
+not promoted. Source imports retain their provenance and do not require their
+batch files to exist for later cache lookups.

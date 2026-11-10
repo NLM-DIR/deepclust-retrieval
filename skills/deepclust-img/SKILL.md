@@ -50,3 +50,7 @@ Transient request errors use delayed, bounded retries from external configuratio
 Reconcile exact cart membership before retrying uncertain uploads; never blindly
 repeat a cart mutation. Preserve checkpoints on exhausted retries or validation
 failures. See the memo's current retry policy.
+
+All resolved requested-protein relationships belong in the common permanent
+mapping cache named in the memo. Persist them before cache checks and contig
+deduplication. Batch directories must never hold the sole authoritative copy.
