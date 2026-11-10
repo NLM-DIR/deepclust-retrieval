@@ -1,4 +1,7 @@
 {
+  "download_img_scaffold_cart.py": {
+    "download_workers": 1
+  },
   "img_request_retry.py": {
     "retry_delays_seconds": [30, 60, 120],
     "cart_retry_delays_seconds": [30, 60, 120]

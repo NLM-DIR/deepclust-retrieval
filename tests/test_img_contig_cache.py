@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys,tempfile,unittest
 import json
+import threading
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
@@ -10,6 +11,33 @@ from download_img_scaffold_cart import download
 
 
 class ContigTests(unittest.TestCase):
+    def test_three_exports_use_independent_sessions_and_limited_run_resumes(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);entries=[dict(taxon='1',scaffold='S'+str(i),length=4,selection='1 assembled S'+str(i),genome_name='') for i in range(4)]
+            snapshot=root/'snapshot.json';snapshot.write_text(json.dumps(entries))
+            ctl=dict(query={},selection_column='Select',selection_field='scaffold_oid',max_export_scaffolds=1)
+            settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py':{'queries':{'scaffold_cart':ctl}}}))
+            cfg=dict(snapshot=str(snapshot),output=str(root/'transfer'),source_settings=str(settings),base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,clear_downloaded_entries=False,retry_delays_seconds=[],scaffold_cache_database=str(root/'common.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1,download_workers=3,max_batches_this_run=3)
+            class Web:
+                def __init__(self,*args):self.base_url=args[0]
+                def request(self,*args):return '',self.base_url
+            rows=[dict(Select='<input type="checkbox" name="scaffold_oid" value="'+e['selection']+'">') for e in entries]
+            barrier=threading.Barrier(3);sessions=set()
+            def export(web,controls,batch):
+                sessions.add(id(web));barrier.wait(timeout=5)
+                return {(e['taxon'],e['scaffold']):'ACGT' for e in batch}
+            with patch('download_img_scaffold_cart.ImgWeb',Web),patch('download_img_scaffold_cart.table_records',return_value=rows),patch('download_img_scaffold_cart.export_existing',side_effect=export):
+                result=download(cfg)
+            self.assertEqual(len(sessions),3);self.assertEqual(result['downloaded_scaffolds'],3)
+            self.assertEqual(result['stage'],'paused_after_configured_batch_limit')
+            cfg.pop('max_batches_this_run');cfg['download_workers']=1
+            with patch('download_img_scaffold_cart.ImgWeb',Web),patch('download_img_scaffold_cart.table_records',return_value=rows),patch('download_img_scaffold_cart.export_existing',return_value={('1','S3'):'ACGT'}) as exported:
+                result=download(cfg)
+            self.assertEqual(result['downloaded_scaffolds'],4)
+            self.assertEqual(result['reused_transfer_scaffolds'],3)
+            self.assertEqual(result['newly_downloaded_scaffolds'],1)
+            self.assertEqual(exported.call_count,1)
+
     def test_download_publishes_shared_objects_before_next_export_and_resumes(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);entries=[dict(taxon='1',scaffold='S1',length=4,selection='1 assembled S1',genome_name=''),dict(taxon='1',scaffold='S2',length=4,selection='1 assembled S2',genome_name='')]

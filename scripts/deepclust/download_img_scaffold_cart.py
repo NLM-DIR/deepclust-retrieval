@@ -6,6 +6,9 @@ import hashlib
 import io
 import json
 import os
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor,as_completed
 from contextlib import ExitStack
 from pathlib import Path
 from urllib.parse import urlencode,urljoin
@@ -15,7 +18,7 @@ from img_request_retry import configure
 from img_scaffold_cart import table_records,fasta_batch
 from img_gene_cart import remove_cart_selections
 from nucleotide_common import now,write_json,fasta_records,validate_nucleotide
-from script_config import ArgumentParser
+from script_config import ArgumentParser,default_value
 from img_contig_cache import ContigCache
 
 
@@ -51,15 +54,26 @@ def download(cfg):
     with (out/'worker.lock').open('a') as lock,ExitStack() as cleanup:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         snapshot=Path(cfg['snapshot']);entries=json.loads(snapshot.read_text());identity={'config':cfg,'snapshot_sha256':hashlib.sha256(snapshot.read_bytes()).hexdigest()}
-        if (out/'request.json').exists() and json.loads((out/'request.json').read_text())!=identity:raise ValueError('Existing job has a different snapshot/configuration')
-        write_json(out/'request.json',identity)
+        if (out/'request.json').exists():
+            previous=json.loads((out/'request.json').read_text())
+            def semantic(value):
+                return dict(snapshot_sha256=value['snapshot_sha256'],config={k:v for k,v in value['config'].items() if k not in ('download_workers','max_batches_this_run')})
+            if semantic(previous)!=semantic(identity):raise ValueError('Existing job has a different snapshot/configuration')
+            with (out/'resume_requests.jsonl').open('a') as f:f.write(json.dumps(dict(identity,resumed=now()))+'\n')
+        else:write_json(out/'request.json',identity)
         if len({(x['taxon'],x['scaffold']) for x in entries})!=len(entries):raise ValueError('Snapshot contains duplicate identities')
         settings=json.loads(Path(cfg['source_settings']).read_text());queries=settings['img_scaffold_retrieval.py']['queries'];ctl=queries['scaffold_cart']
         web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
         shared=ContigCache(cfg['scaffold_cache_database'],cfg['scaffold_cache_objects'],cfg['cache_timeout_seconds'])
         cleanup.callback(shared.close)
-        state=dict(started=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0,reused_shared_scaffolds=0,reused_transfer_scaffolds=0,newly_downloaded_scaffolds=0)
+        workers=cfg.get('download_workers',default_value(__file__,'download_workers'))
+        if workers<1:raise ValueError('download_workers must be positive')
+        pool=cleanup.enter_context(ThreadPoolExecutor(max_workers=workers));local=threading.local()
+        previous_status=json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {}
+        state=dict(started=previous_status.get('started',now()),resumed=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0,reused_shared_scaffolds=0,reused_transfer_scaffolds=0,newly_downloaded_scaffolds=0,download_workers=workers)
+        export_started=None
         def report(stage):
+            if export_started is not None:state['export_elapsed_seconds']=round(time.monotonic()-export_started,3)
             state.update(stage=stage,updated=now());write_json(out/'status.json',state);print(json.dumps(state),flush=True)
         report('checking_cart')
         text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));live=table_records(web,text,url)
@@ -71,18 +85,12 @@ def download(cfg):
         # If a previous run finished its removal, verify the durable output first.
         if not expected<=selections and not (out/'full_scaffolds.fna').exists():raise ValueError('Frozen scaffold selection is missing from the live cart')
         batches=out/'batches';batches.mkdir(exist_ok=True);limit=ctl['max_export_scaffolds'];report('downloading')
-        for start in range(0,len(entries),limit):
-            batch=entries[start:start+limit];path=batches/('%06d.fna'%start)
-            if path.exists():
-                verify_saved(path,batch);state['reused_transfer_scaffolds']+=len(batch)
-            else:
-                result={};missing=[]
-                for e in batch:
-                    seq=shared.get(e['taxon'],e['scaffold'],e['length'])
-                    if seq is None:missing.append(e)
-                    else:result[(e['taxon'],e['scaffold'])]=seq;state['reused_shared_scaffolds']+=1
-                if missing:
-                    result.update(export_existing(web,ctl,missing));state['newly_downloaded_scaffolds']+=len(missing)
+        def fetch(missing):
+            if not hasattr(local,'web'):
+                local.web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
+            return export_existing(local.web,ctl,missing)
+        def publish(batch,path,result=None):
+            if result is not None:
                 temporary=path.with_suffix('.partial')
                 with temporary.open('w') as f:
                     for e in batch:
@@ -96,6 +104,37 @@ def download(cfg):
             for e in batch:
                 shared.put(e['taxon'],e['scaffold'],e['length'],sequences[e['taxon']+'|'+e['scaffold']],cfg['base_url']+'?section=ScaffoldCart&page=index')
             state['downloaded_scaffolds']+=len(batch);report('downloading')
+        pending={};scheduled=0;limited=False
+        def drain():
+            failure=None
+            for future in as_completed(pending):
+                batch,path,result,missing=pending[future]
+                try:
+                    result.update(future.result());publish(batch,path,result)
+                    state['newly_downloaded_scaffolds']+=len(missing);report('downloading')
+                except Exception as error:
+                    if failure is None:failure=error
+                    for other in pending:other.cancel()
+            pending.clear()
+            if failure is not None:raise failure
+        for start in range(0,len(entries),limit):
+            batch=entries[start:start+limit];path=batches/('%06d.fna'%start)
+            if path.exists():
+                verify_saved(path,batch);state['reused_transfer_scaffolds']+=len(batch);publish(batch,path);continue
+            result={};missing=[]
+            for e in batch:
+                seq=shared.get(e['taxon'],e['scaffold'],e['length'])
+                if seq is None:missing.append(e)
+                else:result[(e['taxon'],e['scaffold'])]=seq;state['reused_shared_scaffolds']+=1
+            if not missing:publish(batch,path,result);continue
+            if cfg.get('max_batches_this_run') is not None and scheduled>=cfg['max_batches_this_run']:
+                limited=True;break
+            if export_started is None:export_started=time.monotonic()
+            pending[pool.submit(fetch,missing)]=(batch,path,result,missing);scheduled+=1
+            if len(pending)>=workers:drain()
+        if pending:drain()
+        if limited:
+            report('paused_after_configured_batch_limit');return state
         final=out/'full_scaffolds.fna';tmp=out/'full_scaffolds.fna.partial'
         with tmp.open('wb') as f:
             for path in sorted(batches.glob('*.fna')):f.write(path.read_bytes())
