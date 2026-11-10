@@ -84,7 +84,7 @@ class ParallelMappingTests(unittest.TestCase):
                 else:self.assertTrue(ids<=live)
             with patch.object(cart,'ImgWeb',Web),patch.object(cart,'ParallelMapper',Mapper),patch.object(cart,'table_records',records),patch.object(cart,'prepare_cart',prepare),patch.object(cart,'cached_sequence',return_value=None):
                 cart.run(cfg)
-            self.assertEqual(uploads,[{'S2','S3'}])
+            self.assertEqual(uploads,[{'S2'},{'S3'}])
             self.assertEqual(looked_up,['P2','P3'])
             self.assertEqual(live,{'S1','S2','S3'})
             status=json.loads((out/'status.json').read_text())

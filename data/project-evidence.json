@@ -2,6 +2,19 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_cart_reconciliation_after_verification_failure_20261110": {
+      "checked": "2026-11-10T10:31:39.320783-05:00",
+      "prior_failure": "scaffold_not_in_cart",
+      "previously_confirmed_cart_entries": 1652,
+      "failed_batch_scaffolds": 71,
+      "fresh_exact_membership_verified": true,
+      "live_cart_entries": 1723,
+      "mapped": 1723,
+      "still_missing": 0,
+      "reupload_needed": false,
+      "provider_side_root_cause_established": false,
+      "receipt": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/cart_reconcile_before_retry.json"
+    },
     "IMG_mapping_concurrency_benchmark_20261110": {
       "initial": {
         "completed": "2026-11-10T09:17:22.187781-05:00",

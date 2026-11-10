@@ -38,6 +38,8 @@ def run(cfg):
             if previous['input_sha256'] != request['input_sha256'] or previous['config']['target_scaffolds'] != cfg['target_scaffolds']:
                 raise ValueError('Resume input or scaffold target differs from the original request')
             state = json.loads(Path(cfg['resume_checkpoint']).read_text())
+            for key in ('failure','failure_detail','failed_at'):
+                state.pop(key,None)
             state.update(mapping_workers=workers,resumed=now())
             with (out/'resume_requests.jsonl').open('a') as f:
                 f.write(json.dumps(dict(request,resumed=now()))+'\n')
@@ -89,6 +91,9 @@ def run(cfg):
             prepare_cart(web, None, waiting)
             state['added_scaffolds'] += len(waiting)
             waiting.clear(); report('batch_added')
+        # Reconcile/retry saved pending uploads before mapping additional inputs.
+        if waiting:
+            upload()
         report('mapping')
         mapper = ParallelMapper(cfg,settings,workers)
         with Path(cfg['input']).open() as f:

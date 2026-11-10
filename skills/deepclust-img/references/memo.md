@@ -106,3 +106,12 @@ live cart membership and full lengths, preserves both uploaded and pending IDs,
 and resumes at the saved consumed-input offset. Unknown cart entries cause a
 stop without cart mutation. Numerical benchmark results belong in the single
 project evidence JSON and report.
+
+After `scaffold_not_in_cart`, stop and preserve the exact requested IDs. When
+continuation is authorized, read the live cart again before re-uploading: a later
+read can contain all IDs that were missing from the immediate verification.
+Reconcile exact membership and lengths. Resume retries only still-missing saved
+entries before mapping new inputs, and clears obsolete failure fields from its
+active status while preserving the failed checkpoint. Do not claim that a
+cart-verification failure proves absent scaffolds or establish a provider-side
+root cause from later successful visibility alone.
