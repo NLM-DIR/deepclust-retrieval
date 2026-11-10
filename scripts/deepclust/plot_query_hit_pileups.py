@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot score-sorted and E-value-sorted local alignments on a query protein."""
+"""Stack per-position hit counts by bit-score or E-value color."""
 import argparse
 import csv
 import hashlib
@@ -9,8 +9,9 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.collections import LineCollection
+from matplotlib.collections import PolyCollection
 from matplotlib.colors import Normalize
+from matplotlib.cm import ScalarMappable
 import numpy as np
 
 
@@ -18,97 +19,96 @@ def run(cfg):
     source = Path(cfg['input'])
     with source.open() as f:
         rows = list(csv.DictReader(f, delimiter='\t', fieldnames=cfg['columns']))
-    query = Path(cfg['query_fasta']).read_text().splitlines()
-    if sum(line.startswith('>') for line in query) != 1:
-        raise ValueError('Pileup requires one query sequence')
-    query_id = query[0][1:].split()[0]
-    query_length = len(''.join(line.strip() for line in query if not line.startswith('>')))
-    for r in rows:
-        r['qstart'], r['qend'] = int(r['qstart']), int(r['qend'])
-        r['bitscore'], r['evalue'] = float(r['bitscore']), float(r['evalue'])
-        if r['qseqid'] != query_id or not 1 <= r['qstart'] <= r['qend'] <= query_length:
-            raise ValueError('Query identity/coordinates do not match FASTA')
-        if not np.isfinite(r['bitscore']) or not np.isfinite(r['evalue']) or r['evalue'] <= 0:
-            raise ValueError('Nonfinite values or zero E-values require an explicit plotting policy')
+    lines = Path(cfg['query_fasta']).read_text().splitlines()
+    if sum(line.startswith('>') for line in lines) != 1:
+        raise ValueError('Exactly one query is required')
+    query_id = lines[0][1:].split()[0]
+    length = len(''.join(line.strip() for line in lines if not line.startswith('>')))
+    intervals = {}
+    direct = np.zeros(length, dtype=int)
+    for row in rows:
+        row['qstart'], row['qend'] = int(row['qstart']), int(row['qend'])
+        row['bitscore'], row['evalue'] = float(row['bitscore']), float(row['evalue'])
+        if row['qseqid'] != query_id or not 1 <= row['qstart'] <= row['qend'] <= length:
+            raise ValueError('Query identity/coordinates disagree with input FASTA')
+        if not np.isfinite(row['bitscore']) or not np.isfinite(row['evalue']) or row['evalue'] <= 0:
+            raise ValueError('Invalid score/E-value, or zero E-value without an explicit policy')
+        direct[row['qstart']-1:row['qend']] += 1
+        intervals.setdefault(row['sseqid'], []).append((row['qstart'], row['qend']))
     if not rows:
-        raise ValueError('No alignment records')
+        raise ValueError('No hits')
+    nonoverlapping = all(all(a[1] < b[0] for a, b in zip(sorted(v), sorted(v)[1:]))
+                         for v in intervals.values())
     receipts = []
     for metric in ('bitscore', 'evalue'):
-        values = np.array([r[metric] for r in rows])
-        color_values = values if metric == 'bitscore' else -np.log10(values)
-        norm = Normalize(vmin=color_values.min(), vmax=color_values.max())
-        cmap = cfg['score_colormap'] if metric == 'bitscore' else cfg['evalue_colormap']
-        color_count = matplotlib.colormaps[cmap].N
-        # Match the existing colormap's actual lookup-table index. Within the
-        # same displayed color, order by location rather than tiny score changes.
-        colored = [dict(r, color_band=min(color_count-1, int(float(norm(value))*color_count)))
-                   for r, value in zip(rows, color_values)]
-        ordered = sorted(colored, key=lambda r: (-r['color_band'], r['qstart'], r['qend'], r['sseqid']))
-        assert [(-r['color_band'], r['qstart'], r['qend'], r['sseqid']) for r in ordered] == sorted(
-            (-r['color_band'], r['qstart'], r['qend'], r['sseqid']) for r in colored)
-        values = np.array([r[metric] for r in ordered])
-        color_values = values if metric == 'bitscore' else -np.log10(values)
-        fig, ax = plt.subplots(figsize=tuple(cfg['figure_inches']))
-        fig.subplots_adjust(left=0.095, right=0.88, bottom=0.075, top=0.88)
-        segments = [[(r['qstart']-0.5, i), (r['qend']+0.5, i)]
-                    for i, r in enumerate(ordered, 1)]
-        # One alignment per row, with separate colors even when coordinates overlap.
-        collection = LineCollection(segments, cmap=cmap, norm=norm,
-                                    linewidths=cfg['row_linewidth_points'], antialiased=False)
-        collection.set_capstyle('butt')
-        collection.set_array(color_values)
-        ax.add_collection(collection)
-        ax.set(xlim=(0.5, query_length+0.5), ylim=(len(rows)+0.5, 0.5),
-               xlabel=f'Query position (amino acids; {query_length} aa total)',
-               ylabel='Alignment rank — color first, then query start')
-        interior = [i for i in range(cfg['query_tick_interval'], query_length, cfg['query_tick_interval'])
-                    if query_length-i >= cfg['query_tick_interval']/3]
-        ax.set_xticks([1]+interior+[query_length])
-        ax.set_yticks([1]+list(range(cfg['rank_tick_interval'], len(rows), cfg['rank_tick_interval']))+[len(rows)])
-        ax.tick_params(labelsize=10)
-        ax.set_axisbelow(True)
-        ax.grid(axis='x', color='#e5e7eb', linewidth=0.6)
-        ax.spines[['top', 'right']].set_visible(False)
-        label = 'bit score' if metric == 'bitscore' else 'E-value'
-        fig.suptitle(f'{cfg["query_label"]}: {label} color, then query start',
-                     fontsize=15, fontweight='bold', y=0.97)
-        fig.text(0.5, 0.925, f'{len(rows):,} reported alignments | '
-                 f'{len({r["sseqid"] for r in rows}):,} distinct representative subjects | '
-                 'Yellow = strongest; purple = weakest', ha='center', fontsize=10)
-        cax = fig.add_axes([0.905, 0.20, 0.018, 0.58])
-        bar = fig.colorbar(collection, cax=cax)
-        if metric == 'bitscore':
-            bar.set_label('Bit score (larger = stronger)', fontsize=10)
-        else:
-            ticks = [10.0**v for v in cfg['evalue_tick_exponents']
-                     if values.min() <= 10.0**v <= values.max()]
-            ticks = [values.max()]+ticks+[values.min()]
-            bar.set_ticks([-np.log10(v) for v in ticks])
-            bar.set_ticklabels([f'{v:.2g}' for v in ticks])
-            bar.set_label('E-value (log scale; smaller = stronger)', fontsize=10)
-        fig.text(0.5, 0.022, 'Each row is one original DIAMOND HSP; horizontal extent is its query interval. '
-                 'Cluster-expanded copies are excluded.', ha='center', fontsize=9, color='#444444')
-        output = Path(cfg['outputs'][metric])
-        output.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(output, dpi=cfg['dpi'], facecolor='white')
-        plt.close(fig)
-        table = Path(cfg['row_tables'][metric])
+        values = np.array([row[metric] for row in rows])
+        strength = values if metric == 'bitscore' else -np.log10(values)
+        norm = Normalize(vmin=strength.min(), vmax=strength.max())
+        cmap = matplotlib.colormaps[cfg[metric+'_colormap']]
+        differences = np.zeros((cmap.N, length+1), dtype=int)
+        for row, value in zip(rows, strength):
+            band = min(cmap.N-1, int(float(norm(value))*cmap.N))
+            differences[band, row['qstart']-1] += 1
+            differences[band, row['qend']] -= 1
+        counts = np.cumsum(differences, axis=1)[:, :length]
+        assert np.all(counts >= 0) and np.array_equal(counts.sum(axis=0), direct)
+        assert int(counts.sum()) == sum(r['qend']-r['qstart']+1 for r in rows)
+        bottoms = np.zeros(length, dtype=int)
+        polygons, colors = [], []
+        table = Path(cfg['count_tables'][metric])
         table.parent.mkdir(parents=True, exist_ok=True)
         with table.open('w') as f:
-            writer = csv.DictWriter(f, fieldnames=['rank', 'color_band']+cfg['columns'], delimiter='\t')
-            writer.writeheader()
-            for i, r in enumerate(ordered, 1): writer.writerow(dict(rank=i, **r))
+            writer = csv.writer(f, delimiter='\t')
+            writer.writerow(['query_position', 'color_band', 'hit_count'])
+            for band in range(cmap.N):
+                for i in np.flatnonzero(counts[band]):
+                    lo, hi = int(bottoms[i]), int(bottoms[i]+counts[band, i])
+                    polygons.append([(i+0.5, lo), (i+1.5, lo), (i+1.5, hi), (i+0.5, hi)])
+                    colors.append(cmap(band))
+                    writer.writerow([i+1, band, counts[band, i]])
+                bottoms += counts[band]
+        assert np.array_equal(bottoms, direct)
+        fig, ax = plt.subplots(figsize=tuple(cfg['figure_inches']))
+        fig.subplots_adjust(left=0.075, right=0.865, bottom=0.14, top=0.81)
+        ax.add_collection(PolyCollection(polygons, facecolors=colors, edgecolors='none', antialiased=False))
+        ax.set(xlim=(0.5, length+0.5), ylim=(0, int(direct.max())*1.06),
+               xlabel=f'Query position (amino acids; {length} aa)', ylabel='Number of hits covering position')
+        interior = [i for i in range(cfg['query_tick_interval'], length, cfg['query_tick_interval'])
+                    if length-i >= cfg['query_tick_interval']/3]
+        ax.set_xticks([1]+interior+[length])
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.set_axisbelow(True)
+        ax.grid(axis='y', color='#e5e7eb', linewidth=0.7)
+        label = 'bit score' if metric == 'bitscore' else 'E-value'
+        fig.suptitle(f'{cfg["query_label"]}: hit coverage colored by {label}',
+                     fontsize=15, fontweight='bold', y=0.975)
+        fig.text(0.5, 0.875, f'{len(rows):,} alignments | {len(intervals):,} distinct subjects | '
+                 'Column height = overlapping hit count | Yellow = strongest', ha='center', fontsize=10)
+        cax = fig.add_axes([0.89, 0.20, 0.017, 0.55])
+        bar = fig.colorbar(ScalarMappable(norm=norm, cmap=cmap), cax=cax)
+        if metric == 'bitscore':
+            bar.set_label('Bit score', fontsize=10)
+        else:
+            ticks = [values.max()]+[10.0**v for v in cfg['evalue_tick_exponents']
+                if values.min() < 10.0**v < values.max()]+[values.min()]
+            bar.set_ticks([-np.log10(v) for v in ticks])
+            bar.set_ticklabels([f'{v:.2g}' for v in ticks])
+            bar.set_label('E-value (logarithmic color scale)', fontsize=10)
+        fig.text(0.5, 0.035, 'Each colored segment counts hits in that strength band; '
+                 'stronger bands stack above weaker bands. Query intervals are inclusive.',
+                 ha='center', fontsize=9, color='#444444')
+        output = Path(cfg['outputs'][metric]);output.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output, dpi=cfg['dpi'], facecolor='white');plt.close(fig)
         receipts.append(dict(metric=metric, path=str(output), sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
-            row_table=str(table), minimum=float(values.min()), maximum=float(values.max()),
-            sorting='strongest displayed color first, then ascending query start, query end, subject ID',
-            colormap_colors=color_count, displayed_color_groups=len({r['color_band'] for r in ordered})))
+            count_table=str(table), colormap_colors=cmap.N, minimum=float(values.min()), maximum=float(values.max())))
     receipt = dict(config=cfg, input_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-        query_sha256=hashlib.sha256(Path(cfg['query_fasta']).read_bytes()).hexdigest(),
-        query_id=query_id, query_length=query_length, hsp_rows=len(rows),
-        distinct_subjects=len({r['sseqid'] for r in rows}), outputs=receipts,
-        matplotlib_version=matplotlib.__version__, numpy_version=np.__version__)
+        query_sha256=hashlib.sha256(Path(cfg['query_fasta']).read_bytes()).hexdigest(), query_id=query_id,
+        query_length=length, hsp_rows=len(rows), distinct_subjects=len(intervals),
+        same_subject_HSPs_nonoverlapping=nonoverlapping, maximum_coverage=int(direct.max()),
+        coverage_per_position=direct.tolist(), outputs=receipts,
+        validation='Every stacked column exactly equals independent inclusive-interval coverage; total counts equal summed HSP interval lengths.')
     Path(cfg['receipt']).write_text(json.dumps(receipt, indent=2)+'\n')
-    print(json.dumps({k:receipt[k] for k in ['query_id','query_length','hsp_rows','distinct_subjects','outputs']}))
+    print(json.dumps({k:receipt[k] for k in ['hsp_rows','distinct_subjects','maximum_coverage','same_subject_HSPs_nonoverlapping','outputs']}))
 
 
 if __name__ == '__main__':
