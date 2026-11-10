@@ -9010,12 +9010,12 @@
     }
   },
   "report_validation": {
-    "pages": 25,
+    "pages": 28,
     "full_project_description_retained": true,
-    "source_sha256": "9e498829519516a4e6c70bd66cd9c98b59bd2a27dc04e1ce717dbb3d4012facc",
-    "pdf_sha256": "a276d4b1933d307342ae30aa49271a6e657048ba181317313657854985df7b83",
-    "pdf_bytes": 152520,
-    "source_words": 12086,
+    "source_sha256": "e3d239fa82632d5504d0b73b18c48539f2a888863211c2188b8348f90b8be8aa",
+    "pdf_sha256": "090ed9c913c809c889d114d2a4feb3838847616f8431cb18849256ea2f45cbd0",
+    "pdf_bytes": 173160,
+    "source_words": 14847,
     "source_database_groups": 12,
     "protein_rows": 19388011922,
     "suppressed_examples": [
@@ -9028,10 +9028,11 @@
     "visual_review": {
       "all_pages_contact_sheet": true,
       "full_size_pages_reviewed": [
-        22
+        8,
+        26
       ],
       "clipping_or_overlap_found": false,
-      "scope": "Full audit edition contact sheet plus full-size IMG reconciliation/provenance page; final amendments change immutable links and manifest counts"
+      "scope": "Current 28-page edition: all-page contact sheet, full-size provider summary and IMG eligibility/provenance page. Horizontal text boundaries checked on every page."
     },
     "retained_topics": [
       "installation and pinned software",
@@ -9055,7 +9056,8 @@
       "obsolete append helper removed",
       "reusable renderer relocated to tools",
       "Completed A20/IPG20 and NR statistics with hashing, set operations, taxonomy, representative selection and stop-decoding methods",
-      "Correct unverified upstream IPG normalization claim; distinguish validation gaps, exact multiplicity reconciliation, deduplicated IMG union, current eligibility, occurrence/context limits, immutable provenance and result manifest"
+      "Correct unverified upstream IPG normalization claim; distinguish validation gaps, exact multiplicity reconciliation, deduplicated IMG union, current eligibility, occurrence/context limits, immutable provenance and result manifest",
+      "2026-11-09 documentation curation: remove obsolete combined/duplicate guides; reconcile current local provider evidence, complete historical MGnify header scans and IMG eligibility/export distinction; preserve completed scientific results."
     ],
     "report": "reports/project_report.pdf",
     "source": "docs/project-report.md",
@@ -9067,8 +9069,8 @@
     "prior_project_content_retained_exactly": false,
     "prior_project_content_retained_with_explicit_validation_corrections": true,
     "review_questions_answered": 15,
-    "scientific_evidence_commit": "35c625e1ff24f491c6f24cae409d6392b94341de",
-    "scientific_evidence_sha256": "6e7a5490fa79301041e9efa4709bf0cd1437bdb896d7b750e86dd24c98f2ff07",
+    "scientific_evidence_commit": "e6dcdefde4316b6d02bc08b21d84332b9afa9d26",
+    "scientific_evidence_sha256": "4657f183f7228f7066f77faace3b012ed20bf1581b4ff0a5c9de292a5e8c2972",
     "artifact_manifest_entries": 378,
     "artifact_manifest_result_groups": 19
   },

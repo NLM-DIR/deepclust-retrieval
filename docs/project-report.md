@@ -742,7 +742,7 @@ The original validation-audit evidence is preserved at [data/project-evidence.js
 
 `6e7a5490fa79301041e9efa4709bf0cd1437bdb896d7b750e86dd24c98f2ff07`
 
-That immutable revision preserves the original validation audit and manifest. The current edition includes later provider repairs, HMP investigations and the fresh local-state audit in the consolidated evidence. Its scientific-evidence snapshot is pinned in the final report packaging revision below. Report-validation metadata may subsequently change the main-branch JSON checksum; the pinned revision avoids a self-referential PDF/evidence checksum cycle.
+That immutable revision preserves the original validation audit and manifest. The current edition includes later provider repairs, HMP investigations and the fresh local-state audit in the consolidated evidence. Its exact scientific-evidence snapshot is [data/project-evidence.json at e6dcdef](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/e6dcdefde4316b6d02bc08b21d84332b9afa9d26/data/project-evidence.json), SHA-256 `4657f183f7228f7066f77faace3b012ed20bf1581b4ff0a5c9de292a5e8c2972`. Report-validation metadata may subsequently change the main-branch JSON checksum; the pinned revision avoids a self-referential PDF/evidence checksum cycle.
 
 ## 14. Result manifest and remaining reproducibility gaps
 
