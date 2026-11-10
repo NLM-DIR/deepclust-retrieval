@@ -79,3 +79,15 @@ and stops at the first mapping, authentication, cache-integrity or export error.
 It does not retry automatically or remove cart entries. The number of unique
 contigs can be smaller than the number of requested proteins. Runtime paths,
 request limits and credential paths are explicit external configuration fields.
+
+For cart preparation without sequence download, use
+`prepare_img_scaffold_cart.py --config /absolute/job.json`. Supply an explicit
+protein TSV, target number of distinct uncached scaffolds and upload batch size.
+It maps exact official relationships, skips reusable cached contigs and prior
+result FASTAs, verifies uploaded cart membership and stops at the first problem.
+`download_img_scaffold_cart.py` consumes an explicit frozen cart snapshot and
+external settings; it checks all full records before any configured removal.
+These helpers overlap with the end-to-end retriever; there is no separate
+standalone mapping-only command yet. The saved browser cookie jar currently
+contains session cookies without an explicit expiry. Do not promise a fixed
+login lifetime or confuse it with Data Portal token expiry.
