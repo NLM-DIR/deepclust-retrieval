@@ -185,7 +185,7 @@ Source-specific batches retain the entire original search row and amino-acid seq
 
 Job inputs, IDs, cache/output paths, executable paths and credentials are explicit parameters. Runtime defaults and pinned release settings live in external JSON. The earlier audit covered 44 modules/entrypoints. Each provider has a skill/memo with cache structure, successes, failures and reuse instructions; credentials and large live data stay outside Git.
 
-The provider overview reflects the **2026-11-09 19:27 EST local-state audit** and the latest completed source exports. Index eligibility is reported separately from actual sequence exports. Remote service errors retain their last-tested scope/date; a local audit does not refresh every remote file or register restoration requests. Historical validation results below remain explicitly labeled.
+The provider overview reflects the **2026-11-09 19:27 EST local-state audit** and the latest completed source exports. Index eligibility is reported separately from actual sequence exports. Remote service errors retain their last-tested scope/date; a local audit does not refresh every remote file or register restoration requests. Historical validation results below remain explicitly labeled. The later file-pair audit invalidated 13 IMG completion receipts; the 19:27 receipt counts predate that repair and are not a count of newly validated compatible projects.
 
 # Protein ID to full contig: comparison of NR, IMG and MGnify
 
@@ -407,7 +407,7 @@ This is a missing BioPerl dependency in the provider's export environment, not a
 
 Production uses **complete project bundles or annotation/assembly pairs**, retained with indexes for reuse. Available source data removed during the earlier scaffold-only policy were selected for re-download. That earlier deletion policy is superseded; no recurring cache pruning is planned.
 
-The current local cache has **170 indexed projects, 199 complete index-version rows and 340 complete file-version entries**. File-version entries include indexed project components and must not be equated with compressed source-archive counts. The shared-cache export contains **15,107 proteins on 16,347 full contigs**; **17,053** requested proteins now have an eligible local exact relation. New eligibility has not been converted into a new verified sequence export during this documentation audit. Earlier targeted exports remain provenance and are not added to overlapping totals.
+The 19:27 local snapshot recorded **170 projects with complete index receipts, 199 complete index-version rows and 340 complete file-version entries**. The subsequent file-pair audit identified 13 of those receipts as incompatible; their correction and initial repairs are described below. File-version entries include indexed project components and must not be equated with compressed source-archive counts. The shared-cache export contains **15,107 proteins on 16,347 full contigs**; **17,053** requested proteins now have an eligible local exact relation. New eligibility has not been converted into a new verified sequence export during this documentation audit. Earlier targeted exports remain provenance and are not added to overlapping totals.
 
 The initial original-subject plan selected files for 98 project keys across 113 hit labels. Later project batches were ranked by the number of expanded proteins they could recover; the first ranked ten were indexed, and work extended to the next ten. This ranking explains the selection: the acquired indexes are not a random sample or complete coverage of all IMG projects. Tape requests and the available annotation/assembly pair queue remain file-specific.
 
@@ -439,7 +439,7 @@ replace the earlier expanded-member cache census. Whole deposited contigs are
 retained even when they have little sequence outside the annotated gene.
 
 
-The current local audit leaves **92,546 requested proteins without a complete compatible indexed relation**: 84,382 have no local project/alias, 2,557 require project/taxon identification, 236 lack a compatible index version, and 5,371 lack the requested gene-to-contig relation in an indexed project. These are local coverage outcomes, not current remote tape/file-readiness classifications. A project alias or imported gene list does not establish original-assembly availability.
+The 19:27 relation audit classified **92,546 requested proteins without a retrievable indexed relation**: 84,382 have no local project/alias, 2,557 require project/taxon identification, 236 lack a compatible index version, and 5,371 lack the requested gene-to-contig relation in an indexed project. These are local coverage outcomes, not current remote tape/file-readiness classifications. A project alias or imported gene list does not establish original-assembly availability.
 
 JGI Data Portal restoration/download uses its protected session token; IMG browser sessions use separate cookies. Both were validated during this investigation. Neither credential is embedded in scripts or reports. Workers reload the token file and wait for renewed authorization when it expires. A provider network failure or expired credential must not be classified as a missing nucleotide parent.
 
@@ -718,8 +718,8 @@ Metaclust's 1,728 successful protein-record links comprise 1,145 full nucleotide
 
 ## 12. Current IMG cache eligibility and unresolved stages
 
-The fresh read-only local-state audit on November 9 at 19:27 EST finds **170 indexed
-projects, 199 complete index-version rows and 340 complete file-version entries**.
+The read-only local-state audit on November 9 at 19:27 EST recorded **170 projects
+with complete index receipts, 199 complete index-version rows and 340 complete file-version entries**. These receipt counts predate the later discovery and correction of 13 incompatible pairs.
 All 109,599 requested IMG protein accessions were classified through exact
 project/gene/contig/file/index relationships without provider requests or new
 sequence extraction:
@@ -766,7 +766,7 @@ The original validation-audit evidence is preserved at [data/project-evidence.js
 
 `6e7a5490fa79301041e9efa4709bf0cd1437bdb896d7b750e86dd24c98f2ff07`
 
-That immutable revision preserves the original validation audit and manifest. The current edition includes later provider repairs, HMP investigations and the fresh local-state audit in the consolidated evidence. Its exact scientific-evidence snapshot is [data/project-evidence.json at e6dcdef](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/e6dcdefde4316b6d02bc08b21d84332b9afa9d26/data/project-evidence.json), SHA-256 `4657f183f7228f7066f77faace3b012ed20bf1581b4ff0a5c9de292a5e8c2972`. Report-validation metadata may subsequently change the main-branch JSON checksum; the pinned revision avoids a self-referential PDF/evidence checksum cycle.
+That immutable revision preserves the original validation audit and manifest. The current edition includes later provider repairs, HMP investigations and the fresh local-state audit in the consolidated evidence. Its exact scientific-evidence snapshot is [data/project-evidence.json at 932904e](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/932904edb18ea6175ab7926b01fa3e687c221216/data/project-evidence.json), SHA-256 `fb1cc15a52f9d6d29df5be3ac9e09bd8fe9d04c3c5a47b51391289f8833c26ec`. Report-validation metadata may subsequently change the main-branch JSON checksum; the pinned revision avoids a self-referential PDF/evidence checksum cycle.
 
 ## 14. Result manifest and remaining reproducibility gaps
 

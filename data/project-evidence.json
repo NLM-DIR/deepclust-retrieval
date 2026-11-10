@@ -9521,10 +9521,10 @@
   "report_validation": {
     "pages": 28,
     "full_project_description_retained": true,
-    "source_sha256": "e3d239fa82632d5504d0b73b18c48539f2a888863211c2188b8348f90b8be8aa",
-    "pdf_sha256": "090ed9c913c809c889d114d2a4feb3838847616f8431cb18849256ea2f45cbd0",
-    "pdf_bytes": 173160,
-    "source_words": 14847,
+    "source_sha256": "d4fd358552f8126acaae04ffa53be1f7c482a1331ef16666e21c9b5d8488f52e",
+    "pdf_sha256": "3dcc769c3eff71401e056e2f9ecf8c1cd891a2357d97a485d3f0b2b278602c34",
+    "pdf_bytes": 174282,
+    "source_words": 15142,
     "source_database_groups": 12,
     "protein_rows": 19388011922,
     "suppressed_examples": [
@@ -9535,13 +9535,12 @@
     "deepclust_hashing_status_excluded": true,
     "horizontal_overflow_words": [],
     "visual_review": {
-      "all_pages_contact_sheet": true,
+      "all_pages_contact_sheet": false,
       "full_size_pages_reviewed": [
-        8,
-        26
+        15
       ],
       "clipping_or_overlap_found": false,
-      "scope": "Current 28-page edition: all-page contact sheet, full-size provider summary and IMG eligibility/provenance page. Horizontal text boundaries checked on every page."
+      "scope": "IMG repair page reviewed at full size; final clarification distinguishes historical completion receipts from later incompatibility findings. All final pages checked for horizontal overflow."
     },
     "retained_topics": [
       "installation and pinned software",
@@ -9566,7 +9565,8 @@
       "reusable renderer relocated to tools",
       "Completed A20/IPG20 and NR statistics with hashing, set operations, taxonomy, representative selection and stop-decoding methods",
       "Correct unverified upstream IPG normalization claim; distinguish validation gaps, exact multiplicity reconciliation, deduplicated IMG union, current eligibility, occurrence/context limits, immutable provenance and result manifest",
-      "2026-11-09 documentation curation: remove obsolete combined/duplicate guides; reconcile current local provider evidence, complete historical MGnify header scans and IMG eligibility/export distinction; preserve completed scientific results."
+      "2026-11-09 documentation curation: remove obsolete combined/duplicate guides; reconcile current local provider evidence, complete historical MGnify header scans and IMG eligibility/export distinction; preserve completed scientific results.",
+      "IMG pair-selection/index-validation fix; traced all 16 main-hit failures; three verified contig repairs; archived source and live campaign distinguished from completed exports."
     ],
     "report": "reports/project_report.pdf",
     "source": "docs/project-report.md",
@@ -9578,8 +9578,8 @@
     "prior_project_content_retained_exactly": false,
     "prior_project_content_retained_with_explicit_validation_corrections": true,
     "review_questions_answered": 15,
-    "scientific_evidence_commit": "e6dcdefde4316b6d02bc08b21d84332b9afa9d26",
-    "scientific_evidence_sha256": "4657f183f7228f7066f77faace3b012ed20bf1581b4ff0a5c9de292a5e8c2972",
+    "scientific_evidence_commit": "932904edb18ea6175ab7926b01fa3e687c221216",
+    "scientific_evidence_sha256": "fb1cc15a52f9d6d29df5be3ac9e09bd8fe9d04c3c5a47b51391289f8833c26ec",
     "artifact_manifest_entries": 378,
     "artifact_manifest_result_groups": 19
   },
