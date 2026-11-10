@@ -59,27 +59,31 @@
         {
           "metric": "bitscore",
           "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/XPO98011.1_query_pileup_bitscore.png",
-          "sha256": "fdde5f4f778106ee0d7216baec4374c74efa55abadbaf5be4a110a57dfd0ed56",
+          "sha256": "31362ecb9be23ef1c81021d1b8881892174a6b48a400324bbe9fc79d0595287d",
           "row_table": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/analysis/hit_pileups_20261110/rows_by_bitscore.tsv",
           "minimum": 47.4,
           "maximum": 357.0,
-          "sorting": "descending bit score",
+          "sorting": "strongest displayed color first, then ascending query start, query end, subject ID",
+          "colormap_colors": 256,
+          "displayed_color_groups": 115,
           "github_path": "figures/XPO98011.1_query_pileup_bitscore.png"
         },
         {
           "metric": "evalue",
           "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/XPO98011.1_query_pileup_evalue.png",
-          "sha256": "d3e1b08fb3eb3594297b64f519d6522d10513604b84e6d66572f2198f46ff2f8",
+          "sha256": "2c1b7ac32ca8dc00311b106788a383893ec6b343e34122c07e8bfb0f5310593a",
           "row_table": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/analysis/hit_pileups_20261110/rows_by_evalue.tsv",
           "minimum": 2.24e-109,
           "maximum": 0.00974,
-          "sorting": "ascending E-value",
+          "sorting": "strongest displayed color first, then ascending query start, query end, subject ID",
+          "colormap_colors": 256,
+          "displayed_color_groups": 121,
           "github_path": "figures/XPO98011.1_query_pileup_evalue.png"
         }
       ],
       "matplotlib_version": "3.8.0",
       "numpy_version": "1.26.1",
-      "validation": "Both images visually reviewed; 671 rows each, exact query bounds and monotonic score/E-value ordering verified."
+      "validation": "671 HSPs per image; descending actual displayed colormap index followed by ascending query start/end and subject ID verified. Bit-score rendering visually reviewed; existing color scales retained."
     },
     "XPO98011_diamond_hit_distributions_20261110": {
       "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.tsv",
