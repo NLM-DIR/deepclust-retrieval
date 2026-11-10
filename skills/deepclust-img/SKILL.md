@@ -45,3 +45,8 @@ For failed tape-restoration submissions or missing web requests, read the
 [JGI restoration diagnostics](references/restoration-diagnostics.md). Distinguish
 provider staging capacity from personal quota and local storage. Never describe a
 local queue as accepted by JGI without a provider request ID.
+
+Transient request errors use delayed, bounded retries from external configuration.
+Reconcile exact cart membership before retrying uncertain uploads; never blindly
+repeat a cart mutation. Preserve checkpoints on exhausted retries or validation
+failures. See the memo's current retry policy.

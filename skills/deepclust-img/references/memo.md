@@ -75,8 +75,9 @@ Only missing records are uploaded through Scaffold Cart and exported as full
 nucleotide scaffolds in configured batches respecting the immediate export limit.
 This route does not create a Gene Cart entry or a project-wide gene index.
 The job runs under nohup, publishes checked batch FASTAs and per-protein mappings,
-and stops at the first mapping, authentication, cache-integrity or export error.
-It does not retry automatically or remove cart entries. The number of unique
+and retries transient read/export errors using external delay settings.
+Exhausted retries, authentication and validation failures stop the job. It does
+not remove cart entries automatically. The number of unique
 contigs can be smaller than the number of requested proteins. Runtime paths,
 request limits and credential paths are explicit external configuration fields.
 
@@ -84,7 +85,9 @@ For cart preparation without sequence download, use
 `prepare_img_scaffold_cart.py --config /absolute/job.json`. Supply an explicit
 protein TSV, target number of distinct uncached scaffolds and upload batch size.
 It maps exact official relationships, skips reusable cached contigs and prior
-result FASTAs, verifies uploaded cart membership and stops at the first problem.
+result FASTAs and verifies uploaded cart membership. Uncertain uploads are
+reconciled before delayed retries; exhausted retries or validation failures stop
+the job.
 `download_img_scaffold_cart.py` consumes an explicit frozen cart snapshot and
 external settings; it checks all full records before any configured removal.
 These helpers overlap with the end-to-end retriever; there is no separate
@@ -98,8 +101,9 @@ thread and at most the configured number in flight. Cache checks and all cart
 uploads remain serial. Use `benchmark_img_mapping.py` with explicit sample and
 worker-level configuration for provider-specific measurements; do not describe
 the highest tested level as a server limit. Each sample must agree with a saved
-verified scaffold relationship. A failed request stops further submissions and
-allows in-flight read-only requests to finish, without retries.
+verified scaffold relationship. A transient request first uses configured delayed retries. An exhausted or
+nontransient failure stops further submissions and allows in-flight read-only
+requests to finish.
 An explicit `resume_checkpoint` can continue the same input fingerprint and
 scaffold target. The worker reconstructs durable official mappings, reconciles
 live cart membership and full lengths, preserves both uploaded and pending IDs,
@@ -133,3 +137,19 @@ can test exact mappings and authentication without changing carts or restarting
 the job. Successful serial and parallel replay does not establish the historical
 network cause. Earlier status receipts retain only the generic reason, so do not
 claim a timeout/reset subtype without a request-level exception record.
+
+## Delayed retry policy
+
+`img_request_retry.py` reads generic delays from external runtime_defaults.json;
+a job can override `retry_delays_seconds` and `cart_retry_delays_seconds`. The
+current values are 30, 60 and 120 seconds: three retries after the initial attempt.
+Network errors and HTTP 429/5xx receive delayed read retries. The explicit
+full-Scaffold-Cart FASTA POST is safe to repeat and uses the same read policy.
+Cart-upload POSTs are not blindly repeated: after the cart retry delay, reread
+exact live IDs and lengths and send only still-missing entries. A delayed
+verification that finds every ID succeeds without a second upload.
+Authentication failures and identity/length/alphabet conflicts remain fatal.
+Exhausted retries preserve progress and stop. Explicit `request_log` records
+sanitized request URLs, error class/status, timing and each scheduled retry;
+credentials, cookie values and HTTP headers are never logged. Current mapping,
+end-to-end retrieval and cart-download helpers configure the shared read policy.

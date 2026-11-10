@@ -2,6 +2,57 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_delayed_retry_policy_20261110": {
+      "execution_code_commit": "45fddced61629e35254f59522b4ceb4f49243b89",
+      "request_retry_delays_seconds": [
+        30,
+        60,
+        120
+      ],
+      "cart_retry_delays_seconds": [
+        30,
+        60,
+        120
+      ],
+      "request_attempt_limit": 4,
+      "external_defaults": "scripts/deepclust/runtime_defaults.json:img_request_retry.py",
+      "job_overrides_supported": true,
+      "read_retry_reasons": [
+        "network_error",
+        "service_unavailable"
+      ],
+      "HTTP_retry_statuses": "429 and 5xx",
+      "read_methods": [
+        "GET",
+        "explicit ScaffoldCart exportFasta POST"
+      ],
+      "cart_retry_reasons": [
+        "network_error",
+        "service_unavailable",
+        "scaffold_not_in_cart"
+      ],
+      "cart_retries_require_exact_membership_and_length_reconciliation": true,
+      "reupload_only_still_missing_ids": true,
+      "authentication_and_identity_validation_failures_not_retried": true,
+      "tests": {
+        "passed": 27,
+        "groups": [
+          "test_img_request_retry.py:5",
+          "test_img_parallel_mapping.py:3",
+          "test_img_scaffold_retrieval.py:14",
+          "test_img_gene_cart.py:5"
+        ]
+      },
+      "request_log_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/request_events.jsonl",
+      "config": {
+        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/job.retry_20261110_111914.json",
+        "sha256": "065a202f6b5f7919bff477b431d0c5529970c18afed6ae9c010a9cb7f7429a97"
+      },
+      "resume_checkpoint": {
+        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/resume_checkpoint_20261110_111914.json",
+        "sha256": "5349a720674b86787925b36aa5546bcb39a83b99f3cbc988326f274cd44d13fe"
+      }
+    },
     "IMG_network_error_readonly_recheck_20261110_1115": {
       "failure_time": "2026-11-10T11:11:51-05:00",
       "failure_code": "network_error",

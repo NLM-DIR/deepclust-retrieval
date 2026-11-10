@@ -5,16 +5,21 @@ from pathlib import Path
 import threading
 
 from nucleotide_common import now
+from script_config import default_value
 
 _log_lock = threading.Lock()
 TRANSIENT = frozenset(('network_error','service_unavailable'))
 
 
-def configure(web, cfg):
-    delays = tuple(cfg.get('retry_delays_seconds', ()))
+def retry_delays(cfg, option):
+    delays=tuple(cfg[option] if option in cfg else default_value(__file__,option))
     if any(not isinstance(x,(int,float)) or x < 0 for x in delays):
         raise ValueError('Retry delays must be nonnegative seconds')
-    web.retry_delays = delays
+    return delays
+
+
+def configure(web, cfg):
+    web.retry_delays = retry_delays(cfg,'retry_delays_seconds')
     if cfg.get('request_log'):
         path = Path(cfg['request_log'])
         path.parent.mkdir(parents=True, exist_ok=True)

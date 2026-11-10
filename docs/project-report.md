@@ -417,8 +417,8 @@ explicit expiry; server-side session expiry cannot be predicted from this jar.
 4. Export **full scaffold nucleotide FASTA**, in groups of at most ten for the
    tested immediate endpoint. Verify every requested record ID, full scaffold
    length and nucleotide alphabet; retain per-sequence SHA-256 and source links.
-   Save checked batches durably. Stop on the first mapping, authentication,
-   cache-integrity or export problem. No translation or genetic-code choice is
+   Save checked batches durably. Retry transient network/server errors using
+   configured delays; stop on exhaustion, authentication or validation failure. No translation or genetic-code choice is
    part of this procedure. It creates no Gene Cart entry or project-wide gene
    index.
 
@@ -444,7 +444,8 @@ per-protein official URLs, outputs and checksums are recorded in
 `records.IMG_online_protein_to_scaffold_2000_20261110` in the consolidated evidence.
 A separate cart-preparation script, `prepare_img_scaffold_cart.py`, maps the next
 explicit protein list and adds a configured number of distinct uncached
-scaffolds without downloading them; it also stops at the first problem.
+scaffolds without downloading them, with delayed transient-error retries and
+checkpoint-preserving stops on exhaustion or validation failure.
 
 ## Measured parallel mapping and resumable cart preparation
 
@@ -472,16 +473,16 @@ setting. Future jobs take their worker count from explicit configuration.
 
 Each thread owns an independent authenticated HTTP session. Only protein-detail
 GET requests are concurrent. Cache checks, cart uploads and membership checks
-remain serial. A bounded window prevents an unbounded request queue. The first
-error cancels unstarted work; in-flight read-only requests finish, with no
-automatic retries or further submissions.
+remain serial. A bounded window prevents an unbounded request queue. Transient
+errors first receive configured delayed retries; exhausted retries or
+nontransient failures cancel unstarted work while in-flight reads finish.
 
 Resume uses the same input fingerprint and scaffold target. Durable mappings
 are reconstructed and reconciled against live cart IDs and full lengths before
 continuing at the saved input offset. Previously added and pending scaffolds
 are retained, with deduplication. Unknown cart entries cause a stop. Fixtures
-cover independent sessions and bounded concurrency, stop without retry, and
-resume across a partially uploaded mapping batch.
+cover independent sessions and bounded concurrency, bounded delayed retries,
+nontransient-error stops, and resume across a partially uploaded mapping batch.
 
 Benchmark settings, samples, receipts and checksums are consolidated under
 `IMG_mapping_concurrency_benchmark_20261110`. The evidence snapshot is pinned at
@@ -896,6 +897,33 @@ routes, not substitutes for the freshly checked public OpenAPI endpoints above.
 Both documented and browser-derived staging routes failed with HTTP 500 in the
 saved tests; no successful workaround is claimed here. See the repository's
 [Globus procedure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/globus-jgi.md) for transfer and receiver commands.
+
+## Delayed retries and error records
+
+The current shared policy retries network failures and HTTP 429/5xx after
+**30, 60 and 120 seconds**, allowing three retries after the initial request.
+These generic values live in external `runtime_defaults.json`; an explicit job
+can override `retry_delays_seconds` and `cart_retry_delays_seconds`. An empty
+list disables that retry layer. Request retries cover GET reads and the explicit
+full-scaffold FASTA-export POST. Authentication and identifier/length/alphabet
+validation failures stop the job instead of being repeatedly submitted.
+
+Uncertain cart-upload acceptance receives a separate reconciliation step. After
+the configured cart delay, read the actual cart and check exact IDs and full
+lengths. If every pending scaffold is already there, no second upload is sent.
+Otherwise resend only the missing IDs. Exhausted retries retain the checkpoint
+and stop. Request and cart-reconciliation retry limits are independently bounded;
+a cart reconciliation read also uses the configured request retry policy.
+
+The explicit job `request_log` is an append-only JSONL record of sanitized URL,
+request timing, HTTP status or network exception class, and retry delay/attempt.
+Cookies, Authorization headers and tokens are excluded. This makes a future
+network failure distinguishable from the earlier generic `network_error`
+status. Fixtures verify delayed recovery, retry exhaustion, no authentication
+retry, safe repeat of full FASTA exports, and cart reconciliation without blind
+POST repetition. The saved 11:11 failure was checked read-only: all 24 interrupted
+proteins mapped successfully serially and at 24-way concurrency; its original
+network exception subtype and root cause remain unestablished.
 
 ## Reusable implementation and source documentation
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve supplied IMG proteins through official detail pages; stop on any error."""
+"""Resolve supplied IMG proteins through official pages with bounded transient retries."""
 import argparse
 import csv
 import fcntl

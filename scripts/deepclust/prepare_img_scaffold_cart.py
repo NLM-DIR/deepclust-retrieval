@@ -17,7 +17,7 @@ from img_scaffold_cart import prepare_cart, table_records
 from retrieve_img_online_contigs import cached_sequence
 from nucleotide_common import fasta_records, now, write_json, Unresolved
 from img_parallel_mapping import ParallelMapper
-from img_request_retry import configure, TRANSIENT
+from img_request_retry import configure, retry_delays, TRANSIENT
 
 
 def cart_members(web, selected):
@@ -114,7 +114,7 @@ def run(cfg):
             def retry_report(attempt,delay):
                 state.update(cart_retry_attempt=attempt,retry_delay_seconds=delay)
                 report('waiting_cart_retry')
-            upload_verified(web,selected,waiting,tuple(cfg.get('cart_retry_delays_seconds',())),retry_report)
+            upload_verified(web,selected,waiting,retry_delays(cfg,'cart_retry_delays_seconds'),retry_report)
             state['added_scaffolds'] += len(waiting)
             state.pop('cart_retry_attempt',None);state.pop('retry_delay_seconds',None)
             waiting.clear(); report('batch_added')

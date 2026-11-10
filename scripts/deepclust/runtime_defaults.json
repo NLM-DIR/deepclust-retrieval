@@ -1,4 +1,8 @@
 {
+  "img_request_retry.py": {
+    "retry_delays_seconds": [30, 60, 120],
+    "cart_retry_delays_seconds": [30, 60, 120]
+  },
   "LOGAN.download_blast_representatives.py": {
     "jobs": 4
   },
