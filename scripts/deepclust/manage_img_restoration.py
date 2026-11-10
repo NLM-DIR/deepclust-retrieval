@@ -14,8 +14,24 @@ import urllib.parse
 
 import requests
 
+from img_file_selection import select_project_files
 from img_project_cache import ProjectCache
 from nucleotide_common import now,write_json
+
+
+def index_cached_plan_pair(cache, project, queue):
+    """Index the exact sources enrolled in this queue, not arbitrary cache roles."""
+    candidates=[]
+    for identifier,metadata,version in queue.execute("SELECT file_id,metadata,version FROM files WHERE state='cached'"):
+        item=json.loads(metadata)
+        if item['project_key']==project and item['role'] in ('gff','nucleotide'):
+            candidates.append(dict(item,file_id=identifier,version_key=version,file_status='RESTORED'))
+    if not all(any(f['role']==role for f in candidates) for role in ('gff','nucleotide')):
+        return False
+    selected=select_project_files(candidates)
+    versions={f['role']:f['version_key'] for f in selected}
+    cache.index_project(project,versions['gff'],versions['nucleotide'])
+    return True
 
 
 def authenticate(path):
@@ -195,11 +211,10 @@ def download(args,db,headers):
                     except Exception as error:
                         db.execute('UPDATE files SET error=? WHERE file_id=?',('bundle_index: '+str(error),identifier));db.commit()
                 else:
-                    available=dict(cache.db.execute('SELECT role,version_key FROM project_files WHERE project_key=? AND role IN (\'gff\',\'nucleotide\')',(file['project_key'],)).fetchall())
-                    if all(role in available for role in ['gff','nucleotide']):
-                        try:cache.index_project(file['project_key'],available['gff'],available['nucleotide'])
-                        except Exception as error:
-                            db.execute('UPDATE files SET error=? WHERE file_id=?',('project_index: '+str(error),identifier));db.commit()
+                    try:index_cached_plan_pair(cache,file['project_key'],db)
+                    except Exception as error:
+                        db.execute('UPDATE files SET error=? WHERE file_id=?',('project_index: '+str(error),identifier));db.commit()
+
             except requests.HTTPError as error:
                 if error.response.status_code in [401,403]:
                     snapshot(db,args.root,'download','authentication_required')

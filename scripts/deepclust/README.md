@@ -308,7 +308,8 @@ satisfy acquisition's completed-index check.
 `repair_img_project_indexes.py --config /path/job.json` accepts an explicit plan
 and re-exports the supplied hit rows after acquisition/indexing. Configuration keys
 are `workdir`, `plan`, `input`, `protein_column`, `cache`, `token_file`,
-`download_base_url`, and `download_workers`. The plan is a list of projects with
+`download_base_url`, and `download_workers`. External runtime/source overrides are supported through
+`--defaults-file` and `--sources-file`. The plan is a list of projects with
 `project`, `taxon`, and `files` in the existing acquisition-plan schema. Run under
 nohup with separate log and launch receipts. Missing archived files remain explicit;
 this driver does not submit duplicate restoration requests or delete cache objects.

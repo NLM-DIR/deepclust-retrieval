@@ -415,6 +415,30 @@ The persistent cache at `/netmnt/vast01/gp/home/tolstoy/IMG_cache/` retains proj
 
 ## Remaining coverage and authentication issues
 
+A later audit isolated the original search subjects: 156 IMG/M proteins, with full
+contigs already exported for 122 (110 through the shared cache and 12 additional
+exact IMG/VR mappings), leaving 34. Of these, 16 failures across 13 projects were
+traced through the raw files: four had RNA-only GFFs with no CDS features; twelve
+had exact CDS/scaffold mappings but were paired with a raw FASTA using different
+scaffold names. These are local file-selection/pairing defects, not demonstrated
+biological absence. Shared selection and index validation are now corrected.
+The repair campaign has ready sources for twelve projects; the thirteenth,
+Ga0499911, remains archived. JGI reports zero staging capacity despite an available
+daily allowance. Downloads and indexing run persistently; a downloaded file is
+not counted as a newly recovered protein before full-contig export. The exact
+baseline, diagnosis, selected files and launch receipts are consolidated under
+`img_file_pair_repair_20261109` in the evidence file.
+
+The first repair checkpoint at 20:12 EST exported full original contigs for three
+proteins: Ga0455790_012056_2_586 (3,157 nt), Ga0499924_122417_3_338 (339 nt),
+and Ga0209467_14252821 (425 nt). Original IMG hit coverage is therefore now
+125/156 with full contigs, leaving 31 without an exported full contig. Within the
+16-case repair subset, twelve additional proteins have ready source data in the
+active campaign and one requires restoration. These checkpoint counts do not
+replace the earlier expanded-member cache census. Whole deposited contigs are
+retained even when they have little sequence outside the annotated gene.
+
+
 The current local audit leaves **92,546 requested proteins without a complete compatible indexed relation**: 84,382 have no local project/alias, 2,557 require project/taxon identification, 236 lack a compatible index version, and 5,371 lack the requested gene-to-contig relation in an indexed project. These are local coverage outcomes, not current remote tape/file-readiness classifications. A project alias or imported gene list does not establish original-assembly availability.
 
 JGI Data Portal restoration/download uses its protected session token; IMG browser sessions use separate cookies. Both were validated during this investigation. Neither credential is embedded in scripts or reports. Workers reload the token file and wait for renewed authorization when it expires. A provider network failure or expired credential must not be classified as a missing nucleotide parent.

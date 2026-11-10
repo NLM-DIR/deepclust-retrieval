@@ -217,7 +217,9 @@ class ProjectCache:
     def _indexed_pair_error(self, project, nucleotide_version):
         if not self.db.execute('SELECT 1 FROM genes WHERE project_key=? AND nucleotide_version=? LIMIT 1', (project,nucleotide_version)).fetchone():
             return 'GFF contains no indexed CDS identifiers'
-        missing = self.db.execute("SELECT g.contig_id FROM genes g LEFT JOIN sequences s ON s.project_key=g.project_key AND s.nucleotide_version=g.nucleotide_version AND s.contig_id=g.contig_id WHERE g.project_key=? AND g.nucleotide_version=? AND s.contig_id IS NULL LIMIT 1", (project,nucleotide_version)).fetchone()
+        # Check each distinct scaffold once, rather than repeating a FASTA lookup
+        # for every alias of every CDS on that scaffold.
+        missing = self.db.execute("SELECT g.contig_id FROM (SELECT DISTINCT contig_id FROM genes WHERE project_key=? AND nucleotide_version=?) g WHERE NOT EXISTS (SELECT 1 FROM sequences s WHERE s.project_key=? AND s.nucleotide_version=? AND s.contig_id=g.contig_id) LIMIT 1", (project,nucleotide_version,project,nucleotide_version)).fetchone()
         return 'GFF scaffold absent from paired FASTA: '+missing[0] if missing else None
 
     def index_project(self, project, gff_version, nucleotide_version):

@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """Acquire an explicit compatible IMG repair plan, index it, and re-export hits."""
-import argparse
-import csv
 import fcntl
 import hashlib
 import json
@@ -13,10 +11,11 @@ from img_project_cache import ProjectCache
 from img_cached_contigs import run as extract
 from manage_img_restoration import authenticate
 from nucleotide_common import now, write_json
+from script_config import ArgumentParser
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--config',type=Path,required=True);a=p.parse_args()
+    p=ArgumentParser(source_id=__file__,description=__doc__);p.add_argument('--config',type=Path,required=True);a=p.parse_args()
     cfg=json.loads(a.config.read_text());work=Path(cfg['workdir']);work.mkdir(parents=True,exist_ok=True)
     with (work/'worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -27,8 +26,9 @@ def main():
         def report():
             state['updated']=now();write_json(work/'status.json',state);print(json.dumps(state),flush=True)
         def acquire(item):
-            cache=ProjectCache(Path(cfg['cache']))
+            cache=None
             try:
+                cache=ProjectCache(Path(cfg['cache']))
                 key=cache.project(item['project'],item['taxon']);versions={}
                 for f in item['files']:
                     if f['file_status']!='RESTORED':
@@ -39,7 +39,8 @@ def main():
                 return dict(state='acquired',project_key=key,versions=versions)
             except Exception as e:
                 return dict(state='acquisition_error',error=type(e).__name__+': '+str(e))
-            finally:cache.db.close()
+            finally:
+                if cache is not None:cache.db.close()
         report()
         with ThreadPoolExecutor(max_workers=cfg['download_workers']) as pool:
             futures={pool.submit(acquire,item):item for item in plan}

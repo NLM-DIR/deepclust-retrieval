@@ -9007,6 +9007,515 @@
         "preview_scope": "Historical method-development preview; not a validated production export. Translation was not authorized for routine recovery and is now opt-in.",
         "target_role": "metadata_miss only; numeric MGYP suffix normalized to MGYP + 12 digits"
       }
+    },
+    "img_file_pair_repair_20261109": {
+      "scope": "Original search subjects, not expanded cluster-member counts",
+      "baseline": {
+        "IMG_original_subjects": 156,
+        "IMG_M_shared_cache_full_contigs_for_proteins": 110,
+        "additional_IMGVR_exact_full_contigs_for_proteins": 12,
+        "full_contig_proteins": 122,
+        "unresolved_proteins": 34,
+        "unresolved_subset_audited": 16
+      },
+      "diagnosis": {
+        "scope": "16 original IMG/M search subjects previously labeled gene_not_in_cached_index; 13 projects. Read-only source/cache audit, no translation or source similarity search.",
+        "counts": {
+          "proteins": 16,
+          "projects": 13,
+          "RNA_only_GFF_without_CDS": 4,
+          "exact_CDS_gene_present_but_scaffold_absent_from_paired_FASTA": 12,
+          "new_contigs_retrieved": 0
+        },
+        "checks": {
+          "all_project_aliases_match_inventory_GOLD_and_taxon": true,
+          "all_cached_GFF_and_FNA_objects_exist_and_match_expected_size": true,
+          "CDS_rows_confirmed_in_raw_GFF_for_remaining_12": true,
+          "complete_raw_FASTA_searches_confirm_scaffold_absence": true,
+          "full_object_checksums_recomputed": false,
+          "translation_performed": false
+        },
+        "findings": [
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0455790_012056_2_586",
+            "project": "IMG_3300044557",
+            "native_gene": "Ga0455790_012056_2_586",
+            "gff_name": "Ga0455790_rfam_ncrna_tmrna.gff",
+            "fasta_name": "Ga0455790_contigs.fna",
+            "exact_gene_rows": 0,
+            "gff_scaffolds": [],
+            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
+            "required_asset": "Ga0455790_functional_annotation.gff or complete structural CDS GFF"
+          },
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0499911_033995_2_856",
+            "project": "IMG_3300049691",
+            "native_gene": "Ga0499911_033995_2_856",
+            "gff_name": "Ga0499911_rfam_rrna.gff",
+            "fasta_name": "Ga0499911_contigs.fna",
+            "exact_gene_rows": 0,
+            "gff_scaffolds": [],
+            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
+            "required_asset": "Ga0499911_functional_annotation.gff or complete structural CDS GFF"
+          },
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0499924_122417_3_338",
+            "project": "IMG_3300049710",
+            "native_gene": "Ga0499924_122417_3_338",
+            "gff_name": "Ga0499924_rfam_rrna.gff",
+            "fasta_name": "Ga0499924_contigs.fna",
+            "exact_gene_rows": 0,
+            "gff_scaffolds": [],
+            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
+            "required_asset": "Ga0499924_functional_annotation.gff or complete structural CDS GFF"
+          },
+          {
+            "protein": "Environmental_JGI_Aquatic_Ga0209467_14252821",
+            "project": "IMG_3300027719",
+            "native_gene": "Ga0209467_14252821",
+            "gff_name": "187175.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0209467_1425282"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "187175.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "Environmental_JGI_Aquatic_Ga0485829_0174711_323_991",
+            "project": "IMG_3300045972",
+            "native_gene": "Ga0485829_0174711_323_991",
+            "gff_name": "Ga0485829_rfam_ncrna_tmrna.gff",
+            "fasta_name": "Ga0485829_contigs.fna",
+            "exact_gene_rows": 0,
+            "gff_scaffolds": [],
+            "failed_step": "protein_to_CDS: cached GFF contains only RNA features",
+            "required_asset": "Ga0485829_functional_annotation.gff or complete structural CDS GFF"
+          },
+          {
+            "protein": "Environmental_JGI_NON_Aquatic_Ga0311351_112680751",
+            "project": "IMG_3300031722",
+            "native_gene": "Ga0311351_112680751",
+            "gff_name": "203233.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0311351_11268075"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "203233.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "Environmental_JGI_NON_Aquatic_Ga0311364_137377001",
+            "project": "IMG_3300031521",
+            "native_gene": "Ga0311364_137377001",
+            "gff_name": "202131.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0311364_13737700"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "202131.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0247611_112423121",
+            "project": "IMG_3300028591",
+            "native_gene": "Ga0247611_112423121",
+            "gff_name": "192422.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0247611_11242312"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "192422.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0247611_124364331",
+            "project": "IMG_3300028591",
+            "native_gene": "Ga0247611_124364331",
+            "gff_name": "192422.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0247611_12436433"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "192422.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0310690_114512271",
+            "project": "IMG_3300033463",
+            "native_gene": "Ga0310690_114512271",
+            "gff_name": "207661.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0310690_11451227"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "207661.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0310695_106987461",
+            "project": "IMG_3300032007",
+            "native_gene": "Ga0310695_106987461",
+            "gff_name": "203882.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0310695_10698746"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "203882.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0310697_116623891",
+            "project": "IMG_3300032030",
+            "native_gene": "Ga0310697_116623891",
+            "gff_name": "203883.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0310697_11662389"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "203883.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0310697_122592291",
+            "project": "IMG_3300032030",
+            "native_gene": "Ga0310697_122592291",
+            "gff_name": "203883.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0310697_12259229"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "203883.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0326511_102360493",
+            "project": "IMG_3300031867",
+            "native_gene": "Ga0326511_102360493",
+            "gff_name": "203701.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0326511_10236049"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "203701.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0326511_106098682",
+            "project": "IMG_3300031867",
+            "native_gene": "Ga0326511_106098682",
+            "gff_name": "203701.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0326511_10609868"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "203701.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          },
+          {
+            "protein": "HostAssociated_JGI_Ga0326512_103931402",
+            "project": "IMG_3300032038",
+            "native_gene": "Ga0326512_103931402",
+            "gff_name": "203652.assembled.gff",
+            "fasta_name": "final.contigs.fasta",
+            "exact_gene_rows": 1,
+            "gff_scaffolds": [
+              "Ga0326512_10393140"
+            ],
+            "failed_step": "GFF_scaffold_to_FASTA: paired raw assembly uses different identifiers",
+            "required_asset": "203652.assembled.fna matching annotation identifiers, or an authoritative contig-name crosswalk"
+          }
+        ],
+        "source_receipts": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/initial_chain_audit.json",
+            "bytes": 35278,
+            "sha256": "1ecddde8c67cff2bd97780557975785ed25737860690d9b799b7b6a55b01c5f8"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/matching_project_inventories.json",
+            "bytes": 326824,
+            "sha256": "624d63860b765e07f8efa71029382dd01cc07da375edd4215d0556b5d4e63d78"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/raw_fasta_header_audit.json",
+            "bytes": 3491,
+            "sha256": "b4d7e8fd3d91460a607e6f0eb0cf9d658d95252ff66960cf7d0249fccc1ce5e7"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/raw_source_audit.json",
+            "bytes": 10458,
+            "sha256": "589dfbaa00985f056c5ce3b0cf4365d07567ea2670996ce9194379a6145d831a"
+          }
+        ]
+      },
+      "repair": {
+        "code_commit": "f8115ac4e07b0ecc8317f12242cc1ea66a647727",
+        "selectors_fixed": [
+          "plan_img_downloads.py",
+          "acquire_ranked_img_projects.py",
+          "acquire_imgvr_parent_projects.py",
+          "img_project_cache.py bundle ingestion",
+          "manage_img_restoration.py exact queued file versions"
+        ],
+        "validation": "CDS identifiers required; all indexed GFF scaffold IDs must exist in paired FASTA; historical false complete receipts cannot skip acquisition",
+        "incompatible_derived_receipts_corrected": 13,
+        "source_objects_deleted": 0,
+        "ready_projects": 12,
+        "archived_projects": 1,
+        "planned_source_bytes_including_reused_components": 49698141019,
+        "provider_capacity": {
+          "http_status": 200,
+          "available_disk_space": 0,
+          "daily_disk_remaining": 10995116277760
+        },
+        "submitted_new_restoration_requests": 0,
+        "restoration_blocker": "Provider reports zero available staging space; daily allowance remains available",
+        "main_status": {
+          "started": "2026-11-09T20:02:24.653378-05:00",
+          "projects": {
+            "Ga0499924": {
+              "state": "acquired",
+              "project_key": "IMG_3300049710",
+              "versions": {
+                "bundle": "0447711fe81e002997f30caa6603d5f7866bc94c25b77f0a0325db319e5a2d4e"
+              }
+            },
+            "Ga0499911": {
+              "state": "restoration_required",
+              "files": [
+                {
+                  "file_id": "61b491158277d7ede6056cfa",
+                  "file_name": "3300049691.tar.gz",
+                  "role": "bundle",
+                  "bytes": 394273980,
+                  "md5": "b6ce637b3f49d763703b86d9d071c571",
+                  "file_status": "PURGED",
+                  "project_key": "IMG_3300049691",
+                  "projects": [
+                    "Ga0499911"
+                  ],
+                  "organism_id": "IMG_AP-1322701",
+                  "top_hit": "61b491158277d7ede6056cf2"
+                }
+              ]
+            },
+            "Ga0209467": {
+              "state": "acquired",
+              "project_key": "IMG_3300027719",
+              "versions": {
+                "gff": "a04aaf53585688cda2f4ceb74978625ef3970f340e452fcd1794b0821f0cd577",
+                "nucleotide": "7bf81a6533e85da423bc96e6df9417d2cb86233d8eec8a997e62bfda3487a35f"
+              }
+            },
+            "Ga0455790": {
+              "state": "acquired",
+              "project_key": "IMG_3300044557",
+              "versions": {
+                "bundle": "aa544c8604a996c53a4808ed7840171f57c9c52f2f357d4ca802770c72e2fd0a"
+              }
+            },
+            "Ga0485829": {
+              "state": "acquired",
+              "project_key": "IMG_3300045972",
+              "versions": {
+                "bundle": "f5bdd9f2de2711e4e17f8546015b4e39b8a35f4a951f1616aed38152ab0baa90"
+              }
+            },
+            "Ga0311364": {
+              "state": "acquired",
+              "project_key": "IMG_3300031521",
+              "versions": {
+                "gff": "6e719f7f9bf5b5c74391206786610bad22f56295a8ab5b595c0d4ebb5a7dcd93",
+                "nucleotide": "416539ce084e0938a12aec3e4da3d62941ba4c1fa67aed7c0719be49d99f3ef0"
+              }
+            },
+            "Ga0247611": {
+              "state": "acquired",
+              "project_key": "IMG_3300028591",
+              "versions": {
+                "gff": "4cb748fdba8b8691a6cc97ddec22d6d52400e9d5cc61cc23a122ae028a53243d",
+                "nucleotide": "17b9cc25366c72198e73146d1a19229f39a44fe6cc241e5488e126b400aa43dd"
+              }
+            }
+          },
+          "stage": "acquiring",
+          "updated": "2026-11-09T20:10:24.180475-05:00"
+        },
+        "early_validation_status": {
+          "started": "2026-11-09T20:05:59.689807-05:00",
+          "projects": {
+            "Ga0209467": {
+              "state": "indexed",
+              "project_key": "IMG_3300027719",
+              "versions": {
+                "gff": "a04aaf53585688cda2f4ceb74978625ef3970f340e452fcd1794b0821f0cd577",
+                "nucleotide": "7bf81a6533e85da423bc96e6df9417d2cb86233d8eec8a997e62bfda3487a35f"
+              }
+            },
+            "Ga0455790": {
+              "state": "indexed",
+              "project_key": "IMG_3300044557",
+              "versions": {
+                "bundle": "aa544c8604a996c53a4808ed7840171f57c9c52f2f357d4ca802770c72e2fd0a"
+              }
+            },
+            "Ga0499924": {
+              "state": "indexed",
+              "project_key": "IMG_3300049710",
+              "versions": {
+                "bundle": "0447711fe81e002997f30caa6603d5f7866bc94c25b77f0a0325db319e5a2d4e"
+              }
+            }
+          },
+          "stage": "complete",
+          "updated": "2026-11-09T20:12:17.012496-05:00",
+          "extraction": {
+            "updated": "2026-11-09T20:12:17.001787-05:00",
+            "status": "finished_with_unresolved",
+            "input_rows": 16,
+            "mapping_rows": 16,
+            "requested_proteins": 16,
+            "found_proteins": 3,
+            "not_found_proteins": 13,
+            "full_contigs": 3,
+            "counts": {
+              "found": 3,
+              "project_version_not_indexed": 13
+            },
+            "cache_only": true,
+            "input": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/input_hits.tsv",
+            "input_sha256": "e8740087582c50b24a726fdbae6c0100042c291e62157a6bb79514a304ad1753",
+            "cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
+            "protein_column": "member_id",
+            "project": null,
+            "project_column": null,
+            "nucleotide_version": null,
+            "fields": [
+              "qseqid",
+              "sseqid",
+              "pident",
+              "length",
+              "mismatch",
+              "gapopen",
+              "qstart",
+              "qend",
+              "sstart",
+              "send",
+              "evalue",
+              "bitscore",
+              "cluster_id",
+              "member_id",
+              "member_sequence"
+            ],
+            "verify_objects": false
+          }
+        },
+        "tests": "Full suite: 189 passed before two additional regression cases; final focused file: six tests passed. Ranked acquisition fixture also passed after sharing exact identity/selection logic.",
+        "execution_provenance": "Repair workers launched from the working tree before packaging; f8115ac identifies the initial maintained fix, not a verified byte-identical executing source. Later maintained source checksums are recorded separately."
+      },
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/repair_plan.json",
+          "bytes": 11021,
+          "sha256": "500143b61672887774e372d95d8a97f4368d48c2afad8cda9243bd05b13113c1"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/job.json",
+          "bytes": 588,
+          "sha256": "cdbd7fdadb9682e8cb35c068c1d45d50bf94ac0b2435bd58d504987a2410999c"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/worker.launch.json",
+          "bytes": 415,
+          "sha256": "dd2c9c85442ff4861f465872d2e9a486cf99556fe3e5975e3bdd35d8b1972283"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_job.json",
+          "bytes": 593,
+          "sha256": "08a845aaefcbce99bb6649eb80aff9ec5841daf8721c54bfdf05eaf7c50ea2b2"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_worker.launch.json",
+          "bytes": 372,
+          "sha256": "dbe25df9ff8717806b078395a59af00a90ee3d886423d36c7a9469e4198c4af3"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/capacity_check.json",
+          "bytes": 96,
+          "sha256": "cbd90ee943d827fcbb42dd9848a0f3d697621e17dc2a456cb03f1018b604e890"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_run/retrieved/protein_to_contig.tsv",
+          "bytes": 8458,
+          "sha256": "51c13b32d23d61f6746976d31b6fc6445d9a905588ce625ffe7ce28e6112fd03"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_run/retrieved/full_contigs.fna",
+          "bytes": 4367,
+          "sha256": "e95b89e172a5e348ae29b1fe41486b8ce90cabe5763c3a8c39b4f55cf58944bb"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261109/img_main_hit_mapping/repair/early_run/retrieved/summary.json",
+          "bytes": 961,
+          "sha256": "f78ec3a7bc18f393e16221144b578cb6a95ae7dc07d1875c09bc996f2596c9e3"
+        }
+      ],
+      "verified_checkpoint": {
+        "updated": "2026-11-09T20:12:17.012496-05:00",
+        "repaired_proteins": 3,
+        "original_IMG_subjects_with_full_contig": 125,
+        "original_IMG_subjects_still_without_exported_full_contig": 31,
+        "subset_remaining_ready_source_proteins": 12,
+        "subset_remaining_archived_source_proteins": 1,
+        "new_full_contigs": [
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0455790_012056_2_586",
+            "contig": "Ga0455790_012056",
+            "length": 3157
+          },
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0499924_122417_3_338",
+            "contig": "Ga0499924_122417",
+            "length": 339
+          },
+          {
+            "protein": "Environmental_JGI_Aquatic_Ga0209467_14252821",
+            "contig": "Ga0209467_1425282",
+            "length": 425
+          }
+        ],
+        "validation": "Exact official gene-to-scaffold links; full FASTA records; indexed length/header and nucleotide alphabet checks. No translation or AA identity validation performed."
+      },
+      "maintained_source_checksums": [
+        {
+          "path": "scripts/deepclust/img_file_selection.py",
+          "sha256": "ac9483f23cc10943b96d3dee13a0a91c7202b3772196a60ae7c61f5eecd4e4da"
+        },
+        {
+          "path": "scripts/deepclust/img_project_cache.py",
+          "sha256": "88fc4f476dab7532b7160231821e60cdbd26b22d041e96f1f3c9468a9c539aac"
+        },
+        {
+          "path": "scripts/deepclust/repair_img_project_indexes.py",
+          "sha256": "75f73f8a133dfd56fb3a8787d67a067dc2f6046dff993469d54c6db89c8b598c"
+        },
+        {
+          "path": "scripts/deepclust/manage_img_restoration.py",
+          "sha256": "4cc28d8a16aa72630e387cd5eac47dc8c387357d4a421636c8408deee4239e8b"
+        }
+      ]
     }
   },
   "report_validation": {
