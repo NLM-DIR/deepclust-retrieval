@@ -192,3 +192,21 @@ verified imported IMG parent can be reused without claiming a complete response.
 Ambiguous/multiple versioned parents require official lookup; candidates are
 not promoted. Source imports retain their provenance and do not require their
 batch files to exist for later cache lookups.
+
+## Source inspection and cart-independent batch mapping
+
+Read the canonical report's "Batch mapping through Expanded Gene List" section.
+A historical public IMG-ProPortal source tree (commit
+`a913052644cfffa5ddc8ec93d6ce1b65e65e4040`, 2018-04-25) revealed
+`section=MetaGeneTable&page=showExpandGeneTable&expand_gene_table=inc_gene_scaf`
+with repeated URL-encoded `gene_oid=TAXON assembled NATIVE_ID` values. A live
+24-protein test on 2026-11-10 returned exact scaffold and full-length agreement
+for all requested IDs in 13.031 seconds including the JSON table request.
+No cart mutation is needed. Follow the response's actual YUI DataSource
+`json_proxy.cgi` URL and pagination; dynamic cache/session parameters must stay
+private and must never be hardcoded. Check exact IDs, taxon, assembled status,
+length, completeness and ambiguity before saving to the permanent cache.
+Large/mixed-project batches and error behavior remain untested. The production
+mapper was not switched by this investigation. Historical internal `.sdb`/ZIP
+paths are server filesystem paths, not demonstrated download endpoints.
+Evidence receipts: `IMG_cache/catalogue/IMG_core_requests_20261110/`.

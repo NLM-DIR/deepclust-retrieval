@@ -2,6 +2,47 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_core_batch_mapping_probe_20261110": {
+      "completed": "2026-11-10T15:40:47.892495-05:00",
+      "requested": 24,
+      "returned": 24,
+      "exact_mapping_and_length_agreement": 24,
+      "html_seconds": 10.702885935083032,
+      "total_seconds": 13.03123648185283,
+      "cart_mutated": false,
+      "production_worker_changed": false,
+      "source_repository": "https://github.com/ialarmedalien/IMG-ProPortal",
+      "source_commit": "a913052644cfffa5ddc8ec93d6ce1b65e65e4040",
+      "source_commit_date": "2018-04-25",
+      "initial_three_protein_agreement": 3,
+      "scope": "Previously mapped requested proteins; no production switch; no cart mutation",
+      "receipts": {
+        "expanded_table_request.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_request.json",
+          "sha256": "e1b8d3323a09b21f39ded8ac87085b7054d017ff89f4c2f810d1b94130ca855c"
+        },
+        "expanded_table_response.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_response.json",
+          "sha256": "ed649ceacc3bd4e6c3203161310a02a4ac228b00efb4c69699e2d449e3050f0a"
+        },
+        "expanded_table_three_records.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_three_records.json",
+          "sha256": "8b9a739f269967b8a5dbc4e14d5105209fa8358b44506eb3953abcbbeb63599a"
+        },
+        "expanded_table_24_request.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_24_request.json",
+          "sha256": "5af8f499b3f27fcb1c2aecd02cfa9337e069546a421aa217bd8f7c6fc0da1e22"
+        },
+        "expanded_table_24_records.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_24_records.json",
+          "sha256": "eb4d78ee0ea0c0fec6cf16bcdec6b74a6ee486fd90d1de9d96823fb867fd3137"
+        },
+        "expanded_table_24_verified.json": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_24_verified.json",
+          "sha256": "5ef63f143bc4df70a63e0918112c0f90b2fbbdccd7302952da6a3153cea39776"
+        }
+      }
+    },
     "IMG_permanent_mapping_cache_20261110": {
       "checked": "2026-11-10T12:01:47.688479-05:00",
       "database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",

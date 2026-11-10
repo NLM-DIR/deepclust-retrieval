@@ -866,6 +866,49 @@ change Gene Cart. **The current protein-detail/Scaffold Cart workflow does not
 use them or modify the user's Gene Cart.** Listing them here is documentation,
 not a request to process all genes or build a gene index.
 
+## Batch mapping through Expanded Gene List
+
+A historical public source tree was cached from
+https://github.com/ialarmedalien/IMG-ProPortal at commit
+`a913052644cfffa5ddc8ec93d6ce1b65e65e4040` (2018-04-25). Its
+`webui.cgi/main.cgi` is a shell launcher for `main.pl`, which dispatches the
+`section` and `page` parameters to Perl modules. The historical
+`MetaUtil::getGeneInfo` reads a requested protein's parent scaffold from a
+per-project SQLite `.sdb` database, with a ZIP-record fallback. Internal server
+filesystem paths in that code are not public download URLs. The old database
+implementation does not establish the current server architecture.
+
+The source revealed a cart-independent batch action, verified live on
+2026-11-10:
+
+```text
+GET https://img.jgi.doe.gov/cgi-bin/mer/main.cgi
+    ?section=MetaGeneTable
+    &page=showExpandGeneTable
+    &expand_gene_table=inc_gene_scaf
+    &gene_oid=<TAXON assembled NATIVE_PROTEIN_ID>
+    &gene_oid=<TAXON assembled ANOTHER_NATIVE_PROTEIN_ID>
+```
+
+URL-encode each repeated `gene_oid` value. Read the response's actual YUI
+DataSource URL and initial request, then follow its `json_proxy.cgi` pagination.
+Do not hardcode, publish or commit the dynamic session/cache values. The JSON
+contains `GeneID`, `TaxonID`, `Assembled`, `Scaffold` and `ScaffoldLength`.
+Validate exact requested composite IDs, assembled type, matching taxon, full
+lengths and complete pagination before saving relationships permanently.
+
+An initial three-protein test agreed with three previously saved mappings. A
+24-protein test returned all 24 requested IDs, with every scaffold ID and full
+length agreeing with the independently saved individual-page mappings. The
+24-protein page took 10.703 seconds and page plus JSON retrieval took 13.031
+seconds. Neither cart was modified and the production mapper was not switched.
+These small tests do not establish throughput for large batches, mixed projects,
+missing IDs or one-to-many/versioned relationships. Historical source contains
+an adjustable list limit; the current server limit has not been established.
+
+Evidence: `IMG_core_batch_mapping_probe_20261110` in the consolidated JSON;
+protected raw responses and request receipts remain in the shared IMG cache.
+
 ## Project metadata, file discovery and IMG/VR inventory
 
 These calls discover projects or files. Their responses do not independently
