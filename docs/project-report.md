@@ -654,19 +654,22 @@ Each shard used eight threads, `--very-sensitive`, `--evalue 0.01`, `--max-targe
 
 The merged output contains **671 alignment rows, 670 unique subjects and 670 cluster keys**. Cluster expansion found 566 keys in the precomputed cluster index and verified 104 additional keys directly against the sequence Parquet; the 104 were not dropped. In total there are **174,305 physical cluster-member rows and 174,305 unique member accessions**, including 62 singleton clusters. The sole repeated subject is **Mgnify_MGYP003380838101**, with two alignments and a 238-member cluster. Preserving the original alignment multiplicity produces 174,305 + 238 = **174,543 output rows**. Those extra rows do not represent 238 new proteins.
 
-## 8. Deduplicated IMG recovery totals for the frozen extracted results
+## 8. Deduplicated IMG-wide recovery totals
 
-Join by full DeepClust member accession, excluding the 632 labeled IMG/VR legacy candidates from the verified exact-ID union. The shared-cache IMG/M set has 15,107 proteins, exact-ID IMG/VR has 8,564, and their intersection is **1,319**. The five proteins with additional host-scaffold fallback are already in the shared-cache set and add no proteins to its union.
+Join by full DeepClust protein accession, excluding the 632 labeled IMG/VR legacy
+candidates. The IMG/M exports cover **15,122 proteins**, exact-ID IMG/VR covers
+**8,564**, and their intersection is **1,319**. The fifteen newly resolved
+original-hit proteins are additional to the earlier source exports.
 
-| Frozen IMG-wide protein measure | Deduplicated proteins |
+| IMG-wide protein measure | Deduplicated proteins |
 |:--|--:|
-| Any identifier-resolved, checked nucleotide record | **22,352** |
-| At least one full original scaffold | **22,324** |
-| Viral region only, no full original scaffold recovered | **28** |
+| Any identifier-resolved, checked nucleotide record | **22,367** |
+| At least one full original scaffold | **22,353** |
+| Viral region only, no full original scaffold recovered | **14** |
 
-Check: 15,107 + 8,564 - 1,319 = 22,352; 22,324 + 28 = 22,352. “Checked” here covers nucleotide extraction/identity/length/integrity and official identifier links, not universal AA equality. These are the frozen source-export results; current retrieval coverage is given in the overview and question 12.
-
-The table above is the frozen November 8 audit snapshot. The November 9 targeted cache refresh additionally verifies full original scaffolds for 14 of those 28 region-only proteins. This changes genomic context, not IMG/VR membership or its count of proteins with any nucleotide record. The current IMG-wide union additionally includes fifteen original-hit proteins recovered from cached source files: 22,367 proteins have nucleotide records, 22,353 have full original scaffolds and fourteen have only viral-region context.
+Check: 15,122 + 8,564 - 1,319 = 22,367; 22,353 + 14 = 22,367. Checks establish
+source identifiers, nucleotide record integrity, length and sequence digests.
+They do not establish universal supplied-protein/translated-CDS agreement.
 
 ## 9. What retrieved protein means, and occurrence limits
 
@@ -727,6 +730,12 @@ TBLASTN will use full contigs rather than CDS-only sequences. Protein identifier
 and annotations provide source relationships only; they are not separate search
 products. No translation validation is implied by an identifier mapping.
 
+For the expanded set of **109,599 IMG proteins**, verified exports cover **22,367
+with any nucleotide record** and **22,353 with a full original scaffold**; fourteen
+have viral-region context only. Thus **87,246 expanded proteins still lack an
+exported full original scaffold**. A fresh provider-file readiness classification
+has not been completed for every unresolved expanded member.
+
 ## 13. Repository and evidence versions corresponding to the reviewed PDF
 
 The original reviewed artifact (historical, not this current PDF) and its supporting evidence were committed together at **5afed98484273803b0601bea9b7fc8e6d8b143d3**. Their SHA-256 values are:
@@ -740,7 +749,7 @@ The original validation-audit evidence is preserved at [data/project-evidence.js
 
 `6e7a5490fa79301041e9efa4709bf0cd1437bdb896d7b750e86dd24c98f2ff07`
 
-That immutable revision preserves the original validation audit and manifest. The current edition includes later provider repairs, HMP investigations and the fresh local-state audit in the consolidated evidence. Its exact scientific-evidence snapshot is [data/project-evidence.json at 932904e](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/932904edb18ea6175ab7926b01fa3e687c221216/data/project-evidence.json), SHA-256 `fb1cc15a52f9d6d29df5be3ac9e09bd8fe9d04c3c5a47b51391289f8833c26ec`. Report-validation metadata may subsequently change the main-branch JSON checksum; the pinned revision avoids a self-referential PDF/evidence checksum cycle.
+That immutable revision preserves the original validation audit and manifest. The current edition includes later provider repairs, HMP investigations and the fresh local-state audit in the consolidated evidence. Its exact scientific-evidence snapshot is [data/project-evidence.json at cc8080f](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/cc8080f57670873ffe11c41d3446dac5ea4418c3/data/project-evidence.json), SHA-256 `7a81a33681553bea869cad76d8a94235467e826292b64fed906228cb653a4b19`. Report-validation metadata may subsequently change the main-branch JSON checksum; the pinned revision avoids a self-referential PDF/evidence checksum cycle.
 
 ## 14. Result manifest and remaining reproducibility gaps
 

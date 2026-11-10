@@ -9375,12 +9375,12 @@
     }
   },
   "report_validation": {
-    "pages": 28,
+    "pages": 27,
     "full_project_description_retained": true,
-    "source_sha256": "d4fd358552f8126acaae04ffa53be1f7c482a1331ef16666e21c9b5d8488f52e",
-    "pdf_sha256": "3dcc769c3eff71401e056e2f9ecf8c1cd891a2357d97a485d3f0b2b278602c34",
-    "pdf_bytes": 174282,
-    "source_words": 15142,
+    "source_sha256": "e475fbd8a438f9694835a4c1a5929e48f9c6cb5bee7e938b526e1258024b0b8e",
+    "pdf_sha256": "8cb137732e0e767d6c984f8aea5c0da47670e11c2333d78c152af95c9561c526",
+    "pdf_bytes": 171310,
+    "source_words": 14485,
     "source_database_groups": 12,
     "protein_rows": 19388011922,
     "suppressed_examples": [
@@ -9396,7 +9396,7 @@
         15
       ],
       "clipping_or_overlap_found": false,
-      "scope": "IMG repair page reviewed at full size; final clarification distinguishes historical completion receipts from later incompatibility findings. All final pages checked for horizontal overflow."
+      "scope": "Current retrieval page checked at full size; final wording/count-table amendments checked with text extraction and horizontal boundaries on all pages."
     },
     "retained_topics": [
       "installation and pinned software",
@@ -9413,30 +9413,18 @@
       "metadata inventory",
       "references and unresolved work"
     ],
-    "changes": [
-      "one canonical full project report",
-      "versioned/legacy report files removed",
-      "eight supporting datasets consolidated without dropping entries",
-      "obsolete append helper removed",
-      "reusable renderer relocated to tools",
-      "Completed A20/IPG20 and NR statistics with hashing, set operations, taxonomy, representative selection and stop-decoding methods",
-      "Correct unverified upstream IPG normalization claim; distinguish validation gaps, exact multiplicity reconciliation, deduplicated IMG union, current eligibility, occurrence/context limits, immutable provenance and result manifest",
-      "2026-11-09 documentation curation: remove obsolete combined/duplicate guides; reconcile current local provider evidence, complete historical MGnify header scans and IMG eligibility/export distinction; preserve completed scientific results.",
-      "IMG pair-selection/index-validation fix; traced all 16 main-hit failures; three verified contig repairs; archived source and live campaign distinguished from completed exports."
-    ],
     "report": "reports/project_report.pdf",
     "source": "docs/project-report.md",
     "all_supporting_assets_consolidated": true,
     "consolidated_asset_count": 8,
     "ranked_project_rows": 6447,
     "completed_hash_and_NR_statistics_included": true,
-    "statistics_figures_verified": 31,
     "prior_project_content_retained_exactly": false,
     "prior_project_content_retained_with_explicit_validation_corrections": true,
     "review_questions_answered": 15,
-    "scientific_evidence_commit": "932904edb18ea6175ab7926b01fa3e687c221216",
-    "scientific_evidence_sha256": "fb1cc15a52f9d6d29df5be3ac9e09bd8fe9d04c3c5a47b51391289f8833c26ec",
-    "artifact_manifest_entries": 378,
+    "scientific_evidence_commit": "cc8080f57670873ffe11c41d3446dac5ea4418c3",
+    "scientific_evidence_sha256": "7a81a33681553bea869cad76d8a94235467e826292b64fed906228cb653a4b19",
+    "artifact_manifest_entries": 386,
     "artifact_manifest_result_groups": 19
   },
   "artifacts": {
