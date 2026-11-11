@@ -2,6 +2,149 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "DIAMOND_full896_search_20261111": {
+      "checked": "2026-11-11T17:59:56.310562-05:00",
+      "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916",
+      "submission": {
+        "array_job_id": "1767408580",
+        "merge_job_id": "1767408581",
+        "array_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/logs",
+          "-N",
+          "diamond_shards",
+          "-t",
+          "1-896",
+          "-tc",
+          "100",
+          "-pe",
+          "multicore",
+          "8",
+          "-l",
+          "h_rt=04:00:00,h_vmem=4G,m_mem_free=2G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/worker.sh"
+        ],
+        "merge_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/logs",
+          "-N",
+          "diamond_merge",
+          "-hold_jid",
+          "1767408580",
+          "-l",
+          "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/merge.sh"
+        ],
+        "status": "submitted"
+      },
+      "requested_tasks": 896,
+      "max_parallel_jobs": 100,
+      "threads_per_task": 8,
+      "max_running_slots": 800,
+      "observed_states": {
+        "running": 100,
+        "queued": 796,
+        "merge": "held"
+      },
+      "database_sequences": 22788145167,
+      "database_letters": 3489288897912,
+      "database_parts": {
+        "deepclust_all_01": 75,
+        "deepclust_all_02": 66,
+        "deepclust_all_03": 69,
+        "deepclust_all_04": 76,
+        "deepclust_all_05": 60,
+        "deepclust_all_06": 66,
+        "deepclust_all_07": 69,
+        "deepclust_all_08": 64,
+        "deepclust_all_09": 82,
+        "deepclust_all_10": 115,
+        "deepclust_all_11": 78,
+        "deepclust_all_12": 76
+      },
+      "query_source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_all_hits_20261105_174931/XPO98011.1.faa",
+      "query_sha256": "4640d731445cf7487e9c345e3d519f414c18ce3394005956ca81be7271a45a39",
+      "search_settings": {
+        "sensitivity": "very-sensitive",
+        "evalue": 0.01,
+        "max_target_seqs": 0,
+        "max_hsps": 0,
+        "block_size": 0.5,
+        "index_chunks": 4
+      },
+      "columns": [
+        "qseqid",
+        "sseqid",
+        "pident",
+        "length",
+        "mismatch",
+        "gapopen",
+        "qstart",
+        "qend",
+        "sstart",
+        "send",
+        "evalue",
+        "bitscore",
+        "qlen",
+        "slen",
+        "qcovhsp",
+        "scovhsp"
+      ],
+      "engine": "diamond version 2.2.8",
+      "manifest": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/manifest.json",
+        "bytes": 175927,
+        "sha256": "3f6b02e438cd3cb4762098a7cbd6a353112731ab49403247d5f5e27a00a6547c"
+      },
+      "runner": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/runner.py",
+        "bytes": 15633,
+        "sha256": "c38aaf709bae76b64c220289a703052885c32bc5b764bd5854bfc232553a0d6f"
+      },
+      "config": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_submission_20261111/config.json",
+        "bytes": 1348,
+        "sha256": "c63d7beb4e3d156bef7a17355f8874a10851292c0aef37483134848b8203ab29"
+      },
+      "volume_inventory": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_submission_20261111/volume_inventory.json",
+        "bytes": 102143,
+        "sha256": "dd0357b077b5fb4e625584058fbc14a11769da7632342e111c294bf0d59c30f4"
+      },
+      "tests": "11 shard/coverage/merge/nested-alias/concurrency fixtures passed",
+      "result_status": "running; final results not yet available",
+      "pdf": {
+        "path": "reports/project_report.pdf",
+        "bytes": 1247899,
+        "sha256": "e73ebae5ad6d46e692fce24aed7262621604f59081c8306ad3423a4824b05c21"
+      }
+    },
     "IMG_original_project_fasta_recovery_completed_20261111": {
       "completion": {
         "completed": "2026-11-11T16:09:27.723224-05:00",

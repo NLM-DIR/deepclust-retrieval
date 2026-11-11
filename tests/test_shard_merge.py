@@ -86,3 +86,25 @@ class CoverageTests(ShardMergeTests):
             r=root/'shard_00/complete.json';receipt=json.loads(r.read_text());receipt['sha256']=hashlib.sha256(data).hexdigest();r.write_text(json.dumps(receipt))
             with self.assertRaisesRegex(RuntimeError,'coverage percentage'):shards.merge(root)
             self.assertFalse((root/'diamond.tsv').exists())
+
+
+class NestedAliasTests(unittest.TestCase):
+    def test_nested_aliases_expand_all_physical_volumes_in_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'part').mkdir()
+            (root/'master.pal').write_text('DBLIST "part/db"\n')
+            (root/'part/db.pal').write_text('DBLIST db.00 db.01\n')
+            for volume in ['db.00','db.01']:
+                for ext in ['.pin','.phr','.psq']:(root/'part'/(volume+ext)).touch()
+            self.assertEqual(shards.leaf_volumes(root/'master'),[str(root/'part/db.00'),str(root/'part/db.01')])
+            (root/'master.pal').write_text('DBLIST part/db part/db\n')
+            with self.assertRaisesRegex(ValueError,'Duplicate'):shards.leaf_volumes(root/'master')
+            (root/'part/db.pal').write_text('DBLIST ../master\n')
+            with self.assertRaisesRegex(ValueError,'Cyclic'):shards.leaf_volumes(root/'master')
+
+    def test_incomplete_volume_and_invalid_concurrency_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError,'Incomplete'):shards.leaf_volumes(Path(tmp)/'missing')
+        self.assertEqual(shards.parallel_tasks({'max_parallel_jobs':100},896),100)
+        self.assertEqual(shards.parallel_tasks({'max_parallel_jobs':100},53),53)
+        with self.assertRaises(ValueError):shards.parallel_tasks({'max_parallel_jobs':0},896)

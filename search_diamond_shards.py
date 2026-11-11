@@ -2,6 +2,7 @@
 """Submit one DIAMOND job per existing BLAST volume, then validate and merge."""
 import argparse
 import collections
+from concurrent.futures import ThreadPoolExecutor
 import math
 import datetime
 import hashlib
@@ -162,6 +163,35 @@ def merge(run):
          wall_seconds_including_queue=(datetime.datetime.fromisoformat(finished)-datetime.datetime.fromisoformat(manifest['created'])).total_seconds()))
 
 
+def leaf_volumes(database):
+    """Expand nested BLAST aliases in declared order; reject cycles/duplicates."""
+    result=[]
+    def visit(prefix,parents):
+        prefix=Path(prefix).resolve()
+        if prefix in parents:raise ValueError('Cyclic BLAST alias: '+str(prefix))
+        alias=Path(str(prefix)+'.pal')
+        if alias.is_file():
+            match=re.search(r'^DBLIST\s+(.+)$',alias.read_text(),re.M)
+            if not match:raise ValueError('BLAST alias has no DBLIST: '+str(alias))
+            names=shlex.split(match.group(1))
+            if not names:raise ValueError('Empty BLAST alias: '+str(alias))
+            for name in names:visit(prefix.parent/name,parents|{prefix})
+        else:
+            if not all(Path(str(prefix)+ext).is_file() for ext in ('.pin','.phr','.psq')):
+                raise ValueError('Incomplete BLAST volume: '+str(prefix))
+            result.append(str(prefix))
+    visit(database,set())
+    if len(set(result))!=len(result):raise ValueError('Duplicate volume in BLAST aliases')
+    return result
+
+
+def parallel_tasks(scheduler,volume_count):
+    value=scheduler.get('max_parallel_jobs',volume_count)
+    if not isinstance(value,int) or isinstance(value,bool) or value<1:
+        raise ValueError('max_parallel_jobs must be a positive integer')
+    return min(value,volume_count)
+
+
 def submit(config):
     settings = json.loads(config.read_text())
     database = Path(settings["database"]).resolve()
@@ -173,18 +203,26 @@ def submit(config):
     if threads < 1 or not query.is_file() or not diamond.is_file():
         raise ValueError("Invalid threads, query or DIAMOND executable")
     output.mkdir(parents=True, exist_ok=True)
-    # Volume metadata comes from the existing alias, never from a wildcard that could miss a volume.
-    alias = database.with_suffix('.pal').read_text()
-    names = shlex.split(re.search(r'^DBLIST\s+(.+)$', alias, re.M).group(1))
-    volumes = []
-    for name in names:
-        prefix = str(database.parent / name)
-        info = subprocess.check_output([str(diamond), 'dbinfo', '--db', prefix],
-                                       text=True, stderr=subprocess.DEVNULL)
-        volumes.append(dict(prefix=prefix, sequences=int(re.search(r'Sequences\s+(\d+)', info).group(1)),
-                            letters=int(re.search(r'Letters\s+(\d+)', info).group(1))))
-    if len(set(v['prefix'] for v in volumes)) != len(volumes):
-        raise RuntimeError('Duplicate volume in alias')
+    # Nested all-member aliases must resolve to physical volumes, not 12 huge jobs.
+    names=leaf_volumes(database)
+    max_parallel=parallel_tasks(settings['scheduler'],len(names))
+    volumes=[]
+    print(json.dumps(dict(stage='reading_volume_metadata',volumes=len(names),max_parallel_jobs=max_parallel)),flush=True)
+    metadata_workers=int(settings.get('metadata_workers',1))
+    if metadata_workers<1:raise ValueError('metadata_workers must be positive')
+    def describe(prefix):
+        info=subprocess.check_output([str(diamond),'dbinfo','--db',prefix],text=True,stderr=subprocess.DEVNULL)
+        return dict(prefix=prefix,sequences=int(re.search(r'Sequences\s+(\d+)',info).group(1)),letters=int(re.search(r'Letters\s+(\d+)',info).group(1)))
+    with ThreadPoolExecutor(max_workers=metadata_workers) as pool:
+        for i,volume in enumerate(pool.map(describe,names)):
+            volumes.append(volume)
+            if (i+1)%50==0:print(json.dumps(dict(stage='reading_volume_metadata',processed=i+1,total=len(names))),flush=True)
+    alias=Path(str(database)+'.pal')
+    if alias.is_file():
+        for label,column in [('NSEQ','sequences'),('LENGTH','letters')]:
+            match=re.search(r'^'+label+r'\s+(\d+)',alias.read_text(),re.M)
+            if match and int(match.group(1))!=sum(v[column] for v in volumes):
+                raise ValueError('Master alias '+label+' differs from summed volume metadata')
     run = output / (settings['run_prefix'] + '_' + datetime.datetime.now().strftime('%Y%m%d_%H%M%S'))
     run.mkdir()
     (run / 'logs').mkdir()
@@ -193,7 +231,7 @@ def submit(config):
     shutil.copy2(diamond, run / 'diamond-blast')
     manifest = dict(created=now(), query_source=str(query), query_sha256=hashlib.sha256(query.read_bytes()).hexdigest(),
                     search_settings=settings['search_settings'], resource_monitor=settings['resource_monitor'],
-                    threads=threads, volumes=volumes, full_database_letters=sum(v['letters'] for v in volumes),
+                    threads=threads, max_parallel_jobs=max_parallel, volumes=volumes, full_database_letters=sum(v['letters'] for v in volumes),
                     full_database_sequences=sum(v['sequences'] for v in volumes), columns=columns,
                     coverage_policy='Report qlen, slen, qcovhsp and scovhsp for every hit; no coverage filter',
                     diamond_version=subprocess.check_output([str(diamond),'version'],text=True).strip(),runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
@@ -205,7 +243,7 @@ def submit(config):
     scheduler = settings['scheduler']
     base = [scheduler['qsub'], '-clear', '-terse', '-P', scheduler['project'], '-q', scheduler['queue'], '-S', scheduler['shell'],
             '-wd', str(run), '-o', str(run / 'logs'), '-e', str(run / 'logs')]
-    array = base + ['-N', 'diamond_shards', '-t', '1-%d' % len(volumes), '-tc', str(len(volumes)),
+    array = base + ['-N', 'diamond_shards', '-t', '1-%d' % len(volumes), '-tc', str(max_parallel),
                     '-pe', scheduler['parallel_environment'], str(threads), '-l', scheduler['worker_resources'], str(run / 'worker.sh')]
     array_id = subprocess.check_output(array, text=True).strip().split('.')[0]
     save(run / 'submission.json', dict(array_job_id=array_id, array_command=array, status='array_submitted'))
@@ -215,7 +253,7 @@ def submit(config):
     save(run / 'submission.json', dict(array_job_id=array_id, merge_job_id=merge_id,
          array_command=array, merge_command=merge_command, status='submitted'))
     print(json.dumps(dict(run=str(run), array_job_id=array_id, merge_job_id=merge_id, shards=len(volumes),
-                          threads_per_shard=threads, total_slots=threads*len(volumes)), indent=2), flush=True)
+                          threads_per_shard=threads, max_parallel_jobs=max_parallel, max_running_slots=threads*max_parallel), indent=2), flush=True)
 
 
 if __name__ == '__main__':

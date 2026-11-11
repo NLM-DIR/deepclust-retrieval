@@ -25,7 +25,8 @@
     "shell": "/bin/bash",
     "parallel_environment": "multicore",
     "worker_resources": "h_rt=04:00:00,h_vmem=4G,m_mem_free=2G",
-    "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G"
+    "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+    "max_parallel_jobs": 100
   },
   "columns": [
     "qseqid",
@@ -44,5 +45,6 @@
     "slen",
     "qcovhsp",
     "scovhsp"
-  ]
+  ],
+  "metadata_workers": 8
 }

@@ -206,6 +206,22 @@ For cluster expansion use `--hits-manifest` to preserve the full schema; these
 coverage values describe the searched representative, not an independent
 alignment of every expanded member.
 
+### Direct search against the full all-member BLAST database
+
+The November 11 full-database search uses the same XPO98011.1 query and DIAMOND
+2.2.8, very-sensitive mode, E-value 0.01, unlimited target/HSP reporting, and all
+sixteen output fields including query/subject lengths and coverage. The verified
+6,103.4-GiB installation contains **896 physical volumes under 12 aliases**.
+It is scheduled as 896 independent tasks, **100 concurrent tasks**, eight threads
+each (800 maximum running CPU slots), followed by a receipt/checksum-validated
+merge. No coverage filter is applied. Search results are pending.
+
+The all-member BLAST master declares 22,788,145,167 sequences and 3,489,288,897,912
+amino-acid residues. This is a different installed population from the
+19,388,011,922-row Parquet. Shard E-values use the full BLAST residue count;
+representative-database E-values and full-database E-values therefore use
+different search spaces even when the numerical cutoff is the same.
+
 # 3. Retrieval results and how to interpret them
 
 The protein-level table below is the last reconciled provider export snapshot;

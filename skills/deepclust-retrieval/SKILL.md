@@ -114,6 +114,18 @@ Use the download/reconstruction/verification scripts listed in `scripts/deepclus
 
 The installed `/home/tolstoy/.local/bin/diamond-blast` is the official DIAMOND 2.2.8 binary with BLAST support. The older DIAMOND on the original PATH reports that it lacks BLAST support. DIAMOND 2.2.8 can query BLAST databases directly; no `.dmnd` conversion or legacy `prepdb` call is needed. Its metadata and direct BLAST self-search were validated on a small fixture. Record versions when running new searches.
 
+The all-member master alias has 12 nested database aliases containing **896
+physical volumes**. The shard runner resolves aliases recursively, rejects
+cycles/duplicates/missing volume components, and checks summed volume metadata
+against master NSEQ/LENGTH when present. Set `scheduler.max_parallel_jobs`
+explicitly; the November 11 all-member run uses 100 concurrent tasks, eight
+threads each, E-value 0.01 and the same XPO98011.1 query. `metadata_workers`
+controls preparation only. Each shard uses the summed full-database residue count
+for E-values. Do not substitute the 19.388-billion-row Parquet count for the
+all-member BLAST master, which declares 22,788,145,167 sequence records.
+A dependent merge validates every shard's completion receipt and output checksum
+before publishing combined results; a finished SGE hold alone is insufficient.
+
 New DIAMOND searches must always append `qlen`, `slen`, `qcovhsp` and `scovhsp`
 to the standard twelve BLAST fields. The user explicitly requested retaining
 all hits: do not add a coverage filter. The canonical shard runner enforces
