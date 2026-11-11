@@ -117,10 +117,11 @@ IMG-ProPortal source is diagnostic context, not today's server implementation.
 No documented arbitrary scaffold-export-to-Globus route was found; Data Portal
 Globus staging refers to provider file IDs.
 
-## Current worker and status
+## Last completed worker and status
 
 `/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111`
-is the active job. Read root `status.json`, then its `transfer_status`. Root
+completed at 15:12 EST on 2026-11-11. No worker remains active for this queue.
+Read root `status.json`, `completion.json`, and `completion_validated_20261111.json`. Root
 counts cover completed checkpoint batches; add active-child progress only once.
 The outer 1,000-record batches are local checkpoints, not carts or HTTP sizes.
 Do not resume superseded cart jobs when asked for current status.
@@ -131,6 +132,18 @@ published, and 21 earlier explicit unavailable outcomes. These partition the
 72,081 original requested IDs. Catalogue exclusion does not claim a new rehash
 of existing objects. Cached and pending manifests/checksums and prior receipts
 are retained. All cached contigs remain available across jobs.
+
+The direct-export queue completed on 2026-11-11 at 15:12 EST: all
+49,404 queued scaffolds were recovered, totaling 42,271,733 nt, with
+zero new unavailable records. Together with 22,656 previously cached
+scaffolds, the original 72,081-scaffold request now has 72,060 positive
+recoveries (99.97%) and 21 previously reported missing-FASTA outcomes.
+The merged queue FASTA was independently rechecked for its SHA-256, exact unique
+IDs, official full lengths and valid nucleotides; all 72,060 positive ID/length
+keys are present in the shared sequence catalogue. Older baseline objects were
+not all rehashed in this completion audit. This is a scaffold-cache result;
+provider-wide protein counts have not been recomputed through a new joined
+export. Evidence: `IMG_direct10x3_completed_20261111`.
 
 ## Missing FASTA and resumability
 

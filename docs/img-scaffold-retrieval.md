@@ -206,14 +206,19 @@ IDs, other invalid data and exhausted transient errors stop with checkpoints.
 Retries use external delays; total HTTP and isolated-process deadlines prevent
 indefinite streaming responses. Do not change concurrency without instruction.
 
-The active remaining-only job is
+The completed remaining-only job is
 `IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111`.
 Its frozen queue has 49,404 scaffolds, with 22,656 exact shared-cache catalogue
 matches excluded and 21 earlier explicit missing-file outcomes retained in
 prior receipts (72,081 original requested scaffolds in total). Exclusion matches
 taxon/scaffold/full length against previously published cache metadata; it
 is not a new rehash of every cached object. Both excluded and pending manifests
-and their SHA-256 values are retained. Historical mapping and retrieval counts
+and their SHA-256 values are retained. The queue completed at 15:12 EST on
+November 11: all 49,404 records (42,271,733 nt), no new missing records. The
+original request now has 72,060 positive cached scaffolds and 21 prior explicit
+missing-file outcomes. The merged FASTA checksum, IDs, lengths and nucleotide
+alphabet were rechecked; protein-level joined export totals are not recomputed.
+Historical mapping and retrieval counts
 remain in the canonical report and `data/project-evidence.json`.
 
 ### Export-format investigation

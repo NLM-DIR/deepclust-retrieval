@@ -2,6 +2,34 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_direct10x3_completed_20261111": {
+      "checked": "2026-11-11T15:25:14.208579-05:00",
+      "merged_fasta": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/full_scaffolds.fna",
+      "merged_fasta_sha256": "bb99d1424749d3a7533195b07c7c835b2d0bb02e0706e63c1e200220a1cce7df",
+      "new_scaffolds": 49404,
+      "new_nucleotides": 42271733,
+      "all_new_ids_lengths_and_nucleotides_validated": true,
+      "previously_cached": 22656,
+      "original_requested": 72081,
+      "total_positive_scaffolds": 72060,
+      "previously_unavailable": 21,
+      "all_positive_id_length_keys_present_in_common_cache": true,
+      "baseline_objects_rehashed": false,
+      "completion": {
+        "completed": "2026-11-11T15:12:15.576288-05:00",
+        "requested_scaffolds": 49404,
+        "scaffolds": 49404,
+        "unavailable_scaffolds": 0,
+        "nucleotides": 42271733,
+        "fasta_sha256": "bb99d1424749d3a7533195b07c7c835b2d0bb02e0706e63c1e200220a1cce7df",
+        "browser_cart_read": false,
+        "browser_cart_mutated": false
+      },
+      "elapsed_seconds_from_initial_direct_launch": 9772.542303,
+      "elapsed_scope": "Includes code-deployment restarts and cache/merge validation; unique recovered queued scaffolds divided by total wall interval.",
+      "scaffolds_per_minute_wall": 303.323322436786,
+      "protein_level_join_recomputed": false
+    },
     "data_flow_scheme_20261111": {
       "updated": "2026-11-11T14:44:40.229557-05:00",
       "user_request": "Separate data-flow scheme, including data sources and caches.",
