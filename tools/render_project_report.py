@@ -3,8 +3,9 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 import markdown
 from bs4 import BeautifulSoup
-from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,KeepTogether,Preformatted,Image
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,KeepTogether,Preformatted,Image,PageBreak
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.pdfbase import pdfmetrics
@@ -38,6 +39,20 @@ def fmt(node):
  if node.name=='code': return '<font name="DejaVuMono">'+inside+'</font>'
  if node.name=='a': return '<a href="'+escape(node.get('href',''),{'"':'&quot;'})+'" color="#1b5685">'+inside+'</a>'
  return inside
+class ReportDoc(SimpleDocTemplate):
+ def beforeDocument(self):
+  self.heading_index=0
+ def afterFlowable(self,flowable):
+  if isinstance(flowable,Paragraph) and flowable.style.name in ('Heading1','Heading2','Heading3'):
+   level=int(flowable.style.name[-1])-1
+   key='heading-'+str(self.heading_index);self.heading_index+=1
+   text=flowable.getPlainText()
+   self.canv.bookmarkPage(key)
+   self.canv.addOutlineEntry(text,key,level=level,closed=False)
+   if level==0:self.notify('TOCEntry',(0,text,self.page,key))
+
+toc=TableOfContents()
+toc.levelStyles=[ParagraphStyle(name='ContentsEntry',parent=styles['BodyText'],fontSize=9.5,leading=15,spaceBefore=4)]
 story=[Paragraph(escape(title),styles['Title']),Spacer(1,12),Paragraph(escape(author+' | '+report_date),styles['BodyText']),Spacer(1,14)]
 for node in soup.children:
  if not getattr(node,'name',None): continue
@@ -59,6 +74,10 @@ for node in soup.children:
  elif node.name=='pre': story.append(Preformatted(node.get_text(),styles['CodeBlock'],maxLineLength=95))
  elif node.name in ['ul','ol']:
   for i,li in enumerate(node.find_all('li',recursive=False),1): story.append(Paragraph(('• ' if node.name=='ul' else str(i)+'. ')+fmt(li),styles['BodyText']))
+ elif node.name=='div':
+  classes=node.get('class',[])
+  if 'toc' in classes:story.append(toc)
+  elif 'pagebreak' in classes:story.append(PageBreak())
  elif node.name=='table':
   rows=[[Paragraph(fmt(cell),styles['Cell']) for cell in tr.find_all(['th','td'])] for tr in node.find_all('tr')]
   columns=len(rows[0])
@@ -75,6 +94,6 @@ for node in soup.children:
   story.extend([table,Spacer(1,10)])
 def footer(canvas,doc):
  canvas.saveState();canvas.setFont('DejaVu',7);canvas.setFillColor(colors.grey);canvas.drawString(43,26,'DeepClust project report | '+report_date);canvas.drawRightString(552,26,str(doc.page));canvas.restoreState()
-doc=SimpleDocTemplate(args.output,pagesize=(595.28,841.89),leftMargin=43,rightMargin=43,topMargin=42,bottomMargin=43,title=title,author=author)
-doc.build(story,onFirstPage=footer,onLaterPages=footer)
+doc=ReportDoc(args.output,pagesize=(595.28,841.89),leftMargin=43,rightMargin=43,topMargin=42,bottomMargin=43,title=title,author=author)
+doc.multiBuild(story,onFirstPage=footer,onLaterPages=footer)
 print(args.output)

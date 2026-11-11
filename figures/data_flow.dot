@@ -1,68 +1,33 @@
 digraph dataflow {
-  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.5", splines=polyline, fontname="DejaVu Sans", fontsize=15, labelloc=t, label="DeepClust data flow: query proteins to linked protein / full-contig FASTAs"];
-  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=15, fontcolor="#183344", color="#537b90", penwidth=1.4, fillcolor="#edf4fb", margin="0.17,0.12"];
-  edge [fontname="DejaVu Sans", fontsize=11, color="#537b90", fontcolor="#304f60", penwidth=1.4, arrowsize=0.7];
-
-  query [shape=note, label="QUERY DATA\nquery.faa\nquery_id + amino-acid sequence"];
-  reps [shape=cylinder, label="DeepClust representative BLAST volumes\nRepresentative accession = cluster key\nExact volume paths + release in run manifest"];
-  hits [shape=note, label="SEARCH RESULT DATA\ndiamond.tsv / diamond.with_headers.tsv\nquery_id, representative_id, HSP coordinates\nE-value, score, qlen/slen, qcovhsp/scovhsp"];
-  members [shape=cylinder, label="DeepClust full-member reference store\nSequence Parquet: f0 accession, f1 AA, f2 cluster\nCluster index: CLUSTER, NMEMBER, RowGroup\nRelease-compatible DuckDB index"];
-  expanded [shape=note, label="EXPANDED HIT DATA\nEvery original HSP column retained\n+ cluster_id + member_id + member_sequence\nOne row per HSP / cluster-member relationship"];
-  tasks [shape=note, label="PROVIDER INPUT DATA\nProvider hits.tsv: all original/expanded rows\nproteins.tsv: unique protein IDs + AA sequences\nAccession, native ID, taxon/assembly where known"];
-
-  subgraph cluster_mapping {
-    label="Persistent metadata and protein-to-parent lookup stores"; color="#83b6a6"; style=rounded;
-    node [fillcolor="#e9f5f1",color="#578b78"];
-    mainmaps [shape=cylinder, label="NR / IMG / IMG-VR / MGnify\nNR: cached coded_by/IPG + internal ID/ID2 results\nIMG: project aliases, IMG/GOLD, protein_contig_mappings.sqlite\nIMG/VR: protein membership, UViG + original scaffold metadata\nMGnify: occurrence Parquet/SQLite + historical header matches"];
-    othermaps [shape=cylinder, label="Other source metadata stores\nMetaclust: INSDC, UniParc, PATRIC, OM-RGC\nAGNOSTOS: GTDB, Tara, GOS, HMP, OSD, Malaspina\nMGV / GPD: viral catalogue membership\nMetaEuk / TOPAZ: exact source assembly + contig IDs\nNovelFams: NOVH3AHU (UHGG/GMGB), NOV2M07A (GEM)"];
-  }
-  links [shape=note, fillcolor="#e9f5f1", label="PARENT RELATIONSHIP DATA\nprotein_id -> provider + release + taxon/assembly + nucleotide_id\nOfficial link evidence + full length + context kind\nAll supported occurrences retained; unresolved IDs have reasons"];
-  remote [shape=component, fillcolor="#fff3df",color="#9d7a39", label="OFFICIAL REMOTE DATA SOURCES\nNCBI internal/public nucleotide retrieval\nIMG direct scaffold export; JGI source files\nMGnify contig API / processed assemblies / exact ENA parents\nOriginal source assemblies and viral catalogues"];
-
-  subgraph cluster_sequence {
-    label="Persistent sequence / assembly / extraction caches"; color="#c9ab70"; style=rounded;
-    node [shape=cylinder, fillcolor="#fff3df",color="#9d7a39"];
-    seqshared [label="Shared exact-record sequence stores\nIMG_cache/scaffolds/sequences.sqlite + objects/\nNCBI_ID_cache/nucleotides/\nVersioned full-record FASTA + length/checksum receipts"];
-    seqprovider [label="Provider source-file and index stores\nIMG_cache: retained project/source objects\nIMG_VR_cache: release objects + BGZF/FAI/GZI\nMGnify_cache: processed FASTAs + byte indexes + contig objects\nMetaclust_cache, AGNOSTOS_cache, MGV_cache\nMetaEuk_cache, TOPAZ_cache, NovelFams_cache\nGPD: retained run-based catalogue/FASTA cache"];
-  }
-  logan [shape=cylinder, fillcolor="#f2eef7",color="#8873a2", label="SEPARATELY AUTHORIZED CANDIDATE DATA\nSRC / MERC / selected AGNOSTOS HMP proteins\nLOGAN run catalogue -> LOGAN_cache/blast/<run>/\nAGNOSTOS_cache/blastdb/HMP_AWS/<sample>/<hash>/\nTBLASTN hits + full records extracted by blastdbcmd\nCandidate evidence remains separate from official parents"];
-  dna [shape=note, fillcolor="#d9eee7",color="#357561", label="RECOVERED NUCLEOTIDE DATA\nComplete parent record + exact source-aware ID\nOfficial full length + nucleotide checksum + provenance\nFull scaffolds, viral records/regions, transcripts and reads labeled"];
-  pairs [shape=note, fillcolor="#d9eee7",color="#357561", label="LINKED ROW DATA\nOriginal HSP -> cluster -> member protein\nmember_id -> nucleotide FASTA ID / path + evidence\nAA sequence from Parquet; DNA sequence from verified record\nKeep one-to-many links, duplicate hit rows and failure reasons"];
-  aaout [shape=note, label="Protein FASTA\nComplete member AA sequences\nFASTA ID linked in pair manifest"];
-  dnaout [shape=note, label="Full-contig nucleotide FASTA\nComplete original nucleotide records\nSource-aware FASTA ID linked in manifest"];
-  manifest [shape=note, label="Pair manifest / unresolved table\nprotein ID <-> nucleotide ID / path\nquery, cluster, provider, release, evidence\ncontext kind, status, reason, checksums"];
-  audit [shape=cylinder, fillcolor="#f4f5f7",color="#929aa5", label="Shared audit and transfer data\nURL-response caches; source inventories\nRange / restoration journals; task state.sqlite\nInput/configuration fingerprints + completion receipts"];
-
-  query -> hits [label="query AA (DIAMOND blastp)"];
-  reps -> hits [label="representative AA search space"];
-  hits -> expanded [label="representative / cluster IDs + HSP rows"];
-  members -> expanded [label="cluster -> all member IDs + complete AA"];
-  expanded -> tasks [label="source-labelled protein accessions + AA"];
-  tasks -> mainmaps [label="protein/native IDs + taxon/assembly"];
-  tasks -> othermaps [label="source accessions"];
-  mainmaps -> links [label="official occurrence / parent IDs"];
-  othermaps -> links [label="exact source-record relationships"];
-  links -> seqshared [label="exact parent keys: reuse cached records"];
-  links -> seqprovider [label="assembly / record IDs + release"];
-  links -> remote [label="cache misses only"];
-  remote -> seqshared [label="validated full-record bytes"];
-  remote -> seqprovider [label="source files + extraction indexes"];
-  seqshared -> dna [label="cached full DNA + provenance"];
-  seqprovider -> dna [label="exact full-record extraction"];
-  tasks -> logan [style=dashed, label="authorized SRA/sample candidate route"];
-  logan -> dna [style=dashed,label="full candidate records; keep candidate label"];
-  dna -> pairs [label="parent DNA + source-aware record IDs"];
-  expanded -> pairs [style=dashed,label="member AA + original HSP/cluster rows",constraint=false];
-  links -> pairs [style=dashed,label="protein-to-parent edges",constraint=false];
-  pairs -> aaout [label="AA records"];
-  pairs -> dnaout [label="DNA records"];
-  pairs -> manifest [label="all links + unresolved outcomes"];
-  tasks -> audit [style=dotted, label="state / provenance",constraint=false];
-  remote -> audit [style=dotted,label="transfer receipts",constraint=false];
-
-  {rank=same;query;reps;}
-  {rank=same;hits;members;}
-  {rank=same;mainmaps;othermaps;}
-  {rank=same;seqshared;seqprovider;}
-  {rank=same;aaout;dnaout;manifest;}
+ graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.38",fontname="DejaVu Sans",splines=polyline];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=18,fontcolor="#173344",color="#537b90",fillcolor="#edf4fb",margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans",fontsize=13,color="#537b90",fontcolor="#304f60",penwidth=1.4,arrowsize=0.7];
+ query [shape=note,label="query.faa\nQuery IDs + complete protein AA"];
+ reps [shape=cylinder,label="Representative BLAST volumes\nRepresentative IDs + AA sequences"];
+ hits [shape=note,label="diamond.tsv / labeled hit table\nQuery / representative IDs + HSP fields\nScores, E-values, lengths and coverage"];
+ reference [shape=cylinder,label="Full DeepClust Parquet + cluster index\nCluster -> member accession + complete AA"];
+ expanded [shape=note,label="Expanded member table\nOriginal hit columns + cluster_id\nmember_id + member_sequence"];
+ tasks [shape=note,label="Source-partitioned input tables\nAll hit rows + unique protein retrieval IDs"];
+ mappings [shape=cylinder,fillcolor="#e9f5f1",label="Official metadata / mapping caches\nProtein -> all known exact parent IDs\nProvider, release, taxon/assembly, evidence\nSee complete provider/cache diagram"];
+ links [shape=note,fillcolor="#e9f5f1",label="Protein-to-nucleotide link table\nProtein ID -> source-aware parent key\nFull record length + context + evidence"];
+ sources [shape=cylinder,fillcolor="#fff3df",color="#9d7a39",label="Full-sequence / source-assembly caches\nExact record objects + extraction indexes\nCache misses -> official remote sources\nNCBI, IMG/JGI, MGnify and source archives"];
+ dna [shape=note,fillcolor="#fff3df",color="#9d7a39",label="Verified full nucleotide records\nFASTA ID + whole record DNA + checksum\nOriginal accession/version + source context"];
+ paired [shape=note,fillcolor="#d9eee7",color="#357561",label="Joined protein / parent record data\nOriginal query/HSP -> cluster -> member AA\nMember -> nucleotide ID/path + full DNA\nAll supported occurrences + unresolved reasons"];
+ output [shape=note,fillcolor="#d9eee7",color="#357561",label="Linked FASTA package (output contract)\nProtein AA FASTA + full-contig DNA FASTA\nID relationship manifest + unresolved table\nProvider-specific outputs exist; global packaging is separate"];
+ query -> hits [label="query AA searched"];
+ reps -> hits [label="representative AA searched"];
+ hits -> expanded [label="cluster keys + original HSP rows"];
+ reference -> expanded [label="member IDs + AA"];
+ expanded -> tasks [label="provider-labelled accessions"];
+ tasks -> mappings [label="protein/native IDs"];
+ mappings -> links [label="exact parent relationships"];
+ links -> dna [label="exact record IDs + lengths"];
+ sources -> dna [label="full DNA records"];
+ expanded -> paired [style=dashed,label="AA + query/cluster provenance",constraint=false];
+ links -> paired [style=dashed,label="parent link evidence",constraint=false];
+ dna -> paired [label="verified full DNA + identifiers"];
+ paired -> output [label="FASTA records joined by ID, never by order"];
+ {rank=same;query;reps;}
+ {rank=same;hits;reference;}
+ {rank=same;links;sources;}
 }

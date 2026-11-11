@@ -268,3 +268,32 @@ not verify actual transfer access or presence of all 21 records inside the
 assemblies. No full assembly download/restoration was started for this diagnosis.
 Full filenames, IDs, sizes, MD5s, probes and limits are in the one evidence JSON
 under `IMG_missing_fasta_diagnosis_20261111`.
+
+## Recover exact missing scaffolds from original project FASTAs
+
+When explicitly authorized, use `scripts/deepclust/recover_img_project_scaffolds.py
+--config /absolute/job.json`. Keep source file IDs, official sizes/MD5s, cache
+paths, credentials, concurrency and retry delays in that external configuration.
+The driver resolves exact canonical/original scaffold IDs and expected lengths
+from official detail pages, saves them permanently under
+`IMG_cache/scaffolds/metadata/`, and reuses checksum-verified whole-project FNA
+objects from `cache.sqlite`. It scans each source once and retains offsets only
+for requested records; it builds no full-project gene or contig index. It accepts
+only exact official ID matches, complete expected lengths and valid nucleotide
+symbols; ambiguous/duplicate matches stop. Publish full DNA into the common
+sequence cache. No translation or protein-sequence validation is performed.
+
+The November 11 authorized recovery of 21 scaffolds in three projects stopped
+with HTTP 401 before any source assembly was downloaded. All 21 original-ID
+mappings are saved. The three RESTORED files total 2,210,567,051 bytes. The job is
+`IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/`; it records
+status and original request fingerprints. Resume with the same configuration
+only after credential renewal. Changed configuration is rejected; a resumed code
+fingerprint is appended without replacing the original request receipt.
+
+Access and refresh credentials saved on November 9 were both expired at the
+attempt. An expired refresh token cannot renew itself. A fresh IMG browser
+cookie does not authenticate Data Portal downloads. Accept a renewed Data Portal
+response/token for tolstoy@nih.gov, use the existing documented OAuth import and
+refresh procedure, and preserve already cached metadata. Do not retry 401/403
+blindly or interpret RESTORED inventory status as successful transfer access.
