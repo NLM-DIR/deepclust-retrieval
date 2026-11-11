@@ -2,6 +2,295 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_original_project_fasta_recovery_completed_20261111": {
+      "completion": {
+        "completed": "2026-11-11T16:09:27.723224-05:00",
+        "requested_scaffolds": 21,
+        "recovered_scaffolds": 21,
+        "unresolved_scaffolds": 0,
+        "verified_sources": [
+          {
+            "taxon": "3300007234",
+            "project_key": "IMG_3300007234",
+            "file_id": "56a30fe30d878559e286c06e",
+            "file_name": "77580.assembled.fna",
+            "version": "3463e8797c793e82e845089761348b3b33d40fce4c0c9433583003a9108b3535",
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/9c3cf28453382bc7c26e81b29ab8d164f810ff19c216b82a97feedaabb4d3447",
+            "reused": false,
+            "bytes": 734031702,
+            "md5": "42fe6fc81f1c7c866dfb3681d322a54a",
+            "verified": "2026-11-11T16:09:14.133508-05:00"
+          },
+          {
+            "taxon": "3300007345",
+            "project_key": "IMG_3300007345",
+            "file_id": "569ccdd30d8785737066f202",
+            "file_name": "77440.assembled.fna",
+            "version": "7e4aa851588c59f394269140a1e82ad3c632df3e58c1953c523cdc5f12cf34ba",
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/b0b464e1f907d88f0325636f9bd1a14789141006bcb5fa73d66a48e800cf9782",
+            "reused": false,
+            "bytes": 754417983,
+            "md5": "9e10378d6a56bbe447a485bd50dcb349",
+            "verified": "2026-11-11T16:08:58.623942-05:00"
+          },
+          {
+            "taxon": "3300007640",
+            "project_key": "IMG_3300007640",
+            "file_id": "56b378500d878559e2873153",
+            "file_name": "78514.assembled.fna",
+            "version": "7ff3d5caa462847b5bb7d394dd9c45b263484df87ba5d41ffa200436b18e4645",
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/objects/670ed147ef44a9aeeddc4ab194aeb223376a42f3b4cfa727477fcae959a9da91",
+            "reused": false,
+            "bytes": 722117366,
+            "md5": "cb6d94f215534508014e3e6f196eaccd",
+            "verified": "2026-11-11T16:08:47.032982-05:00"
+          }
+        ],
+        "all_requested_scaffolds_accounted_for": true
+      },
+      "validation": {
+        "checked": "2026-11-11T16:10:05.303059-05:00",
+        "verified_scaffolds": 21,
+        "total_nucleotides": 17193,
+        "unique_global_scaffold_keys": 77000,
+        "checks": "Published FASTA object and DNA SHA256; exact ID; full expected length; nucleotide alphabet",
+        "translation": false
+      },
+      "recovered": {
+        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/recovered_scaffolds.json",
+        "sha256": "e45e52a3e7479b9aec00f2369bd654c77882daaae8fadd248ed7dec05473469c",
+        "bytes": 14378
+      },
+      "fasta": {
+        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/recovered_full_scaffolds.fna",
+        "sha256": "5a9886d93c0137ddab9eceea52f56c446dc79a4255b159bce25e3badb975fd70",
+        "bytes": 18055
+      },
+      "config": {
+        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/job.json",
+        "sha256": "b20e35bd712faa51477bd00bc9c288172070a2cf42c1ef6b3d9e16dca25f1020",
+        "bytes": 13505
+      },
+      "resumed_source": {
+        "path": "scripts/deepclust/recover_img_project_scaffolds.py",
+        "sha256": "7bdd03ba7e909fd0496d825b6200694955dc907945af7a35f1b29c55380e26d9",
+        "bytes": 9240
+      }
+    },
+    "IMG_all_protein_coverage_audit_20261111": {
+      "summary": {
+        "requested": 109599,
+        "any_nucleotide": 100166,
+        "full_original_scaffold": 100163,
+        "viral_only": 3,
+        "no_nucleotide": 9433,
+        "no_full_scaffold": 9436,
+        "direct_cache": 78235,
+        "prior_project_exports": 15139,
+        "imgvr": 8564,
+        "top_scaffolds": [
+          {
+            "taxon": "3300028591",
+            "scaffold": "Ga0247611_10020100",
+            "length": 7141,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0247611_1002010010",
+              "HostAssociated_JGI_Ga0247611_1002010011",
+              "HostAssociated_JGI_Ga0247611_100201004",
+              "HostAssociated_JGI_Ga0247611_100201007",
+              "HostAssociated_JGI_Ga0247611_100201008",
+              "HostAssociated_JGI_Ga0247611_100201009"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028797",
+            "scaffold": "Ga0265301_10000053",
+            "length": 181400,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0265301_10000053190",
+              "HostAssociated_JGI_Ga0265301_10000053191",
+              "HostAssociated_JGI_Ga0265301_10000053192",
+              "HostAssociated_JGI_Ga0265301_10000053193",
+              "HostAssociated_JGI_Ga0265301_10000053194",
+              "HostAssociated_JGI_Ga0265301_10000053196"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028805",
+            "scaffold": "Ga0247608_10000152",
+            "length": 133082,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0247608_1000015246",
+              "HostAssociated_JGI_Ga0247608_1000015248",
+              "HostAssociated_JGI_Ga0247608_1000015249",
+              "HostAssociated_JGI_Ga0247608_1000015250",
+              "HostAssociated_JGI_Ga0247608_1000015251",
+              "HostAssociated_JGI_Ga0247608_1000015252"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028805",
+            "scaffold": "Ga0247608_10102793",
+            "length": 2707,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0247608_101027931",
+              "HostAssociated_JGI_Ga0247608_101027933",
+              "HostAssociated_JGI_Ga0247608_101027934",
+              "HostAssociated_JGI_Ga0247608_101027935",
+              "HostAssociated_JGI_Ga0247608_101027936",
+              "HostAssociated_JGI_Ga0247608_101027937"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028805",
+            "scaffold": "Ga0247608_10219669",
+            "length": 1865,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0247608_102196691",
+              "HostAssociated_JGI_Ga0247608_102196692",
+              "HostAssociated_JGI_Ga0247608_102196693",
+              "HostAssociated_JGI_Ga0247608_102196694",
+              "HostAssociated_JGI_Ga0247608_102196695",
+              "HostAssociated_JGI_Ga0247608_102196696"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028833",
+            "scaffold": "Ga0247610_10000632",
+            "length": 48151,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0247610_1000063258",
+              "HostAssociated_JGI_Ga0247610_1000063259",
+              "HostAssociated_JGI_Ga0247610_1000063260",
+              "HostAssociated_JGI_Ga0247610_1000063261",
+              "HostAssociated_JGI_Ga0247610_1000063262",
+              "HostAssociated_JGI_Ga0247610_1000063263"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028887",
+            "scaffold": "Ga0265299_10029259",
+            "length": 4605,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0265299_100292594",
+              "HostAssociated_JGI_Ga0265299_100292595",
+              "HostAssociated_JGI_Ga0265299_100292596",
+              "HostAssociated_JGI_Ga0265299_100292597",
+              "HostAssociated_JGI_Ga0265299_100292598",
+              "HostAssociated_JGI_Ga0265299_100292599"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028914",
+            "scaffold": "Ga0265300_10001669",
+            "length": 20469,
+            "proteins": 6,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0265300_1000166930",
+              "HostAssociated_JGI_Ga0265300_1000166931",
+              "HostAssociated_JGI_Ga0265300_1000166932",
+              "HostAssociated_JGI_Ga0265300_1000166933",
+              "HostAssociated_JGI_Ga0265300_1000166934",
+              "HostAssociated_JGI_Ga0265300_1000166935"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300009775",
+            "scaffold": "Ga0116164_10027275",
+            "length": 3112,
+            "proteins": 5,
+            "protein_ids": [
+              "Engineered_Metagenomes_JGI_Ga0116164_100272752",
+              "Engineered_Metagenomes_JGI_Ga0116164_100272755",
+              "Engineered_Metagenomes_JGI_Ga0116164_100272756",
+              "Engineered_Metagenomes_JGI_Ga0116164_100272757",
+              "Engineered_Metagenomes_JGI_Ga0116164_100272758"
+            ],
+            "original_hit_subjects": 0
+          },
+          {
+            "taxon": "3300028591",
+            "scaffold": "Ga0247611_10002381",
+            "length": 30485,
+            "proteins": 5,
+            "protein_ids": [
+              "HostAssociated_JGI_Ga0247611_1000238110",
+              "HostAssociated_JGI_Ga0247611_1000238111",
+              "HostAssociated_JGI_Ga0247611_1000238112",
+              "HostAssociated_JGI_Ga0247611_100023818",
+              "HostAssociated_JGI_Ga0247611_100023819"
+            ],
+            "original_hit_subjects": 0
+          }
+        ],
+        "original_subjects": 156,
+        "original_subjects_full": 137
+      },
+      "method": "Deduplicated full protein IDs from explicit input; exact official parent relationships joined to shared scaffold catalogue plus previously verified project/IMG-VR export receipts; legacy candidate mappings excluded; older DNA objects not all rehashed"
+    },
+    "IMG_automatic_batch_retrieval_20261111": {
+      "launch": {
+        "started": "2026-11-11T16:19:25.621552-05:00",
+        "pid": 1148361,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/retrieve_img_batch.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/job.json"
+        ],
+        "source_sha256": "9eefd4cdc04f869529ee39f5880f89880e5f80909dc59cc6c4cf27f04ec75a4c"
+      },
+      "config": {
+        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/job.json",
+        "sha256": "cd9d3a93a9012c01ce0072d2768e48a5eb8f9fcb4ed73a7fb4f5192d0254e567",
+        "bytes": 17014
+      },
+      "script": {
+        "path": "scripts/deepclust/retrieve_img_batch.py",
+        "sha256": "a935d6f9cea3a09a942d981adbd135dac29f0135f99494ca567b4cfa57e0156d",
+        "bytes": 17970
+      },
+      "status": {
+        "started": "2026-11-11T16:22:23.322657-05:00",
+        "updated": "2026-11-11T16:24:53.691033-05:00",
+        "stage": "importing_prior_full_records",
+        "requested_proteins": 109599,
+        "input_rows": 109721,
+        "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261107/protein_to_contig.tsv",
+        "links": 6000
+      },
+      "tests": "13 cache fixtures and 2 batch fixtures passed; batch fixtures include prior-export checksums, changing requested subsets, both-cache reuse, individual failure continuation, duplicate/input preservation and changed-config rejection",
+      "resume_launches": [
+        {
+          "started": "2026-11-11T16:22:21.325358-05:00",
+          "pid": 1149698,
+          "command": [
+            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/retrieve_img_batch.py",
+            "--config",
+            "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/job.json"
+          ],
+          "source_sha256": "a935d6f9cea3a09a942d981adbd135dac29f0135f99494ca567b4cfa57e0156d",
+          "reason": "Grouped durable import commits; same inputs and configuration"
+        }
+      ],
+      "report_pdf_sha256": "2e2fbcfc195458610541e6fff743fdb28fa353843eb796df426020fcf1ea7244"
+    },
     "IMG_original_project_fasta_recovery_20261111": {
       "checked": "2026-11-11T16:01:36.165332-05:00",
       "status": {

@@ -1,0 +1,87 @@
+{
+  "input": "/ABS/INPUT.tsv",
+  "output": "/ABS/OUTPUT",
+  "protein_column": "member_id",
+  "mapping_cache": "/ABS/IMG_CACHE/protein_contig_mappings.sqlite",
+  "sequence_database": "/ABS/IMG_CACHE/scaffolds/sequences.sqlite",
+  "sequence_objects": "/ABS/IMG_CACHE/scaffolds/objects",
+  "project_cache": "/ABS/IMG_CACHE",
+  "catalogue": "/ABS/IMG_CACHE/catalogue/metadata.sqlite",
+  "metadata_directory": "/ABS/IMG_CACHE/scaffolds/metadata",
+  "cache_timeout_seconds": 30,
+  "prior_exports": [
+    {
+      "provider": "IMG",
+      "table": "/ABS/PRIOR_EXPORT/protein_to_contig.tsv",
+      "fasta": "/ABS/PRIOR_EXPORT/full_contigs.fna",
+      "receipt_directory": "/ABS/IMG_CACHE/scaffolds/import_receipts"
+    }
+  ],
+  "retry_unresolved": false,
+  "progress_interval": 1000,
+  "export_batch_size": 10,
+  "download_workers": 3,
+  "top_scaffolds": 10,
+  "mapping": {
+    "source_settings": "/ABS/REPOSITORY/scripts/deepclust/source_releases.json",
+    "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+    "cookie_file": "/ABS/IMG_CACHE/credentials/img_browser.cookies",
+    "timeout": [
+      15,
+      90
+    ],
+    "max_hops": 4,
+    "request_interval": 1,
+    "mapping_workers": 3,
+    "retry_delays_seconds": [
+      30,
+      60,
+      120
+    ],
+    "mapping_cache": "/ABS/IMG_CACHE/protein_contig_mappings.sqlite",
+    "mapping_cache_timeout_seconds": 30,
+    "read_mapping_cache": true,
+    "request_log": "/ABS/IMG_CACHE/scaffolds/jobs/all_img_proteins_20261111/mapping_requests.jsonl",
+    "mapping_batch_size": 50
+  },
+  "download": {
+    "source_settings": "/ABS/REPOSITORY/scripts/deepclust/source_releases.json",
+    "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+    "cookie_file": "/ABS/IMG_CACHE/credentials/img_browser.cookies",
+    "timeout": [
+      15,
+      90
+    ],
+    "max_hops": 4,
+    "request_interval": 1,
+    "clear_downloaded_entries": false,
+    "retry_delays_seconds": [
+      30,
+      60,
+      120
+    ],
+    "request_log": "/ABS/IMG_CACHE/scaffolds/jobs/all_img_proteins_20261111/download_requests.jsonl",
+    "cache_timeout_seconds": 30,
+    "download_workers": 3,
+    "export_python": "/ABS/REPOSITORY/.venv/bin/python",
+    "export_timeout_seconds": 180,
+    "request_deadline_seconds": 90,
+    "skip_missing_fasta": true,
+    "missing_fasta_report": "/ABS/IMG_CACHE/scaffolds/fasta_not_found.tsv",
+    "selection_source": "official_mapping",
+    "export_request_fields": [
+      [
+        "section",
+        "ScaffoldCart"
+      ],
+      [
+        "export_type",
+        "fna-scaffold"
+      ],
+      [
+        "_section_ScaffoldCart_exportFasta",
+        "Export Data"
+      ]
+    ]
+  }
+}

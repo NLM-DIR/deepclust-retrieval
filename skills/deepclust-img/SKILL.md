@@ -12,6 +12,15 @@ Carry out explicit instructions as given. Ask the user before an unspecified
 choice, assumption, approach or scope change. Do not describe an assistant's
 implementation decision as a user request.
 
+## Complete input reporting and automatic retrieval
+
+For an explicitly requested IMG protein/hit table, use the resumable
+`retrieve_img_batch.py` driver and `config/img-retrieval-batch.example.json`.
+It joins verified prior exports and both common caches with online mapping and
+direct downloads. Preserve all original columns/rows and report every unresolved
+protein or occurrence. Full completion of a scaffold queue does not mean every
+input protein has a mapped scaffold. Read the memo for current coverage and limits.
+
 ## Current primary mapping method
 
 For explicit IMG proteins with known native IDs and taxa, use the verified

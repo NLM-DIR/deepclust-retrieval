@@ -13,12 +13,18 @@ the limits of those results. Its figures distinguish sequence data, identifier
 relationships and reusable caches. Source-specific failures and incomplete
 validation remain explicit.
 
-The latest IMG direct-export queue recovered all 49,404 queued scaffolds. The
-original request has 72,060 positive records out of 72,081; the remaining 21
-have metadata but fail IMG's sequence export. The authorized recovery from three original project FASTAs is waiting for
-renewed Data Portal credentials after HTTP 401. All 21 official original scaffold
-IDs are resolved and saved. Browser authentication is separate; no new source-assembly
-recovery is claimed from those attempts.
+The IMG scaffold queue is complete: **72,081 of 72,081 requested scaffolds**
+are now cached. The final 21 were recovered from three complete original project
+FASTAs after activating renewed Data Portal credentials. Their 17,193 nt passed
+exact-ID, full-length and nucleotide checksum checks. The three assemblies
+(2,210,567,051 bytes total) remain in the common project cache.
+
+A subsequent deduplicated mapping/cache audit covers **100,163 of 109,599 IMG
+proteins with full original scaffolds**, three with viral regions only and 9,433
+with no recovered nucleotide record. This combines current cache entries with
+previously validated exports; it is not a new consolidated sequence export.
+The new automatic all-input retrieval job is preparing that export and retries
+remaining official mapping/download routes, retaining explicit unresolved reasons.
 
 <p><strong>Contents</strong></p>
 <div class="toc"></div>
@@ -234,13 +240,44 @@ found candidates for 776 of 888 searched proteins, including 215 with a full-que
 identical HSP; these are exploratory and do not increase AGNOSTOS official-parent
 recovery. No new translation audit was performed.
 
+## Current all-input audit and automated retrieval
+
+The latest audit joins the explicit 109,599-protein input to verified permanent
+relationships, the current scaffold catalogue, and previously validated IMG/M
+and exact-ID IMG/VR exports. It deduplicates by full protein accession:
+100,163 have a full original scaffold, three have only viral-region records, and
+9,433 have no recovered nucleotide record. Thus 9,436 still need full scaffolds.
+This is an availability audit; older objects were not all rehashed during it.
+
+The maximum expanded-member count is six proteins per recovered scaffold, tied
+across eight scaffolds. For example, Ga0247611_10020100 (taxon 3300028591) is
+7,141 nt and links six expanded-member proteins, none a direct representative hit.
+The direct search and cluster-expanded membership are different counting units.
+
+`retrieve_img_batch.py --config /absolute/job.json` now combines permanent
+mapping reuse, verified prior-export import, indexed project-cache lookup,
+batched online mapping, direct full-scaffold downloads, and targeted scans of
+cached source FASTAs. It retains all input columns, duplicates and known parent
+relationships. Outputs are `protein_to_contig.tsv`, `unresolved.tsv`, and
+`full_contigs.fna`, with completion counts and checksums. Paths, input columns,
+source settings and concurrency are external configuration. Each protein is
+counted recovered when at least one full parent is verified; unresolved additional
+occurrences remain explicit. Missing taxon identities or unavailable official
+relationships remain unresolved, never guessed. This workflow does not yet
+register new tape-restoration requests or select arbitrary source bundles.
+
+The all-input production job was launched under nohup on November 11 at 16:19 EST.
+Its final consolidated results are pending; the frozen export table above remains
+a dated reference rather than the current availability count.
+
 ## Latest IMG scaffold-cache completion
 
 The direct-export queue completed on **2026-11-11 at 15:12 EST**: all
 **49,404 queued scaffolds** were recovered, totaling **42,271,733 nt**, with
 **zero new unavailable records**. Together with 22,656 previously cached
-scaffolds, the original 72,081-scaffold request now has **72,060 positive
-recoveries (99.97%)** and **21 previously reported missing-FASTA outcomes**.
+scaffolds, that direct-export checkpoint covered **72,060 of 72,081** requested scaffolds.
+The remaining **21** were recovered from original project FASTAs at **16:09 EST**,
+completing this scaffold request.
 The merged queue FASTA was independently rechecked for its SHA-256, exact unique
 IDs, official full lengths and valid nucleotides; all 72,060 positive ID/length
 keys are present in the shared sequence catalogue. Older baseline objects were
@@ -256,14 +293,14 @@ IDs, original scaffold names, lengths and gene counts. The independent DNA
 viewer returned empty sequences for the three missing examples and complete
 matching DNA for controls. This establishes a selective IMG metadata/sequence
 retrieval inconsistency, not the exact underlying file/index failure. The pinned
-IMG/VR catalogue contains none of those 21 exact original-scaffold keys. Current
-Data Portal inventories list three original assembled nucleotide FASTAs RESTORED
-(total 2,210,567,051 bytes); their transfer access and target-record contents
-remain unverified. No full assemblies were downloaded or restoration requested.
-Inventories/aliases are now retained in the common project cache. The shared IMG
-sequence cache contains 76,979 distinct taxon/scaffold keys: 72,060 from this
-request and 4,919 additional records. Evidence:
-`IMG_missing_fasta_diagnosis_20261111`.
+IMG/VR catalogue contains none of those 21 exact original-scaffold keys. The Data Portal supplied all three original assembled FASTAs
+(2,210,567,051 bytes). Their official sizes and MD5s were verified before caching.
+All 21 target records were present under their official original identifiers and
+were published in the shared scaffold cache. This verifies their source-assembly
+availability despite the selective browser-export failure; its server-side cause
+remains unknown. The shared scaffold catalogue now has **77,000** distinct
+ taxon/scaffold keys: 72,081 from this request and 4,919 additional records.
+Evidence: `IMG_original_project_fasta_recovery_completed_20261111`.
 
 ### Lengths of mapped scaffolds
 
@@ -433,11 +470,11 @@ original assembled nucleotide files through the Data Portal route:
 | Ga0070752 / 3300007345 | `77440.assembled.fna` | 754,417,983 bytes; RESTORED |
 | Ga0070751 / 3300007640 | `78514.assembled.fna` | 722,117,366 bytes; RESTORED |
 
-The total transfer is 2,210,567,051 bytes. Three file requests were launched;
-all stopped at the authentication boundary with HTTP 401. The stored access
-and refresh credentials expired on November 9. No file-transfer bytes or new
-source-contig recoveries are claimed. The browser IMG session remains a separate
-credential. Renew the Data Portal login to resume without repeating metadata.
+The total transfer was 2,210,567,051 bytes. Initial requests returned HTTP401
+because the saved credentials had expired. The replacement login response was
+activated on November 11 and authenticated as tolstoy@nih.gov. All three files
+then downloaded and passed official size/MD5 verification; all 21 full records
+were recovered in approximately 84 seconds. Automatic token renewal was restarted.
 
 The reusable recovery driver uses the exact inventory file ID/MD5/size and
 shared object cache. Direct file GET can fall back to grouped POST ZIP retrieval;

@@ -297,3 +297,36 @@ cookie does not authenticate Data Portal downloads. Accept a renewed Data Portal
 response/token for tolstoy@nih.gov, use the existing documented OAuth import and
 refresh procedure, and preserve already cached metadata. Do not retry 401/403
 blindly or interpret RESTORED inventory status as successful transfer access.
+
+## Automatic all-input workflow (November 11)
+
+Use `scripts/deepclust/retrieve_img_batch.py --config /absolute/job.json` for an
+explicit IMG protein/hit table. The production configuration is under
+`IMG_cache/scaffolds/jobs/all_img_proteins_20261111/`. It preserves input columns,
+duplicates and supported one-to-many mappings. It validates/imports earlier full
+IMG/IMG-VR exports into the common scaffold cache, resolves official cached taxon
+identities, maps known-taxon proteins in batches of 50 with three workers, checks
+scaffold and indexed-project caches, exports ten scaffolds per request with three
+workers, and scans available source FASTAs for remaining exact requested IDs.
+It never guesses a taxon or parent, translates DNA, or indexes all project genes.
+
+Individual mapping/download failures receive explicit reasons and do not discard
+other results. Browser authentication failure prevents further remote requests
+while cache/report work continues. Restart with the same input/configuration;
+completed imports/downloads are reused. `retry_unresolved` controls reattempting
+previous mapping failures. Configuration changes require a new output directory.
+Reports cover every input row: protein_to_contig.tsv, unresolved.tsv,
+full_contigs.fna and completion.json. A recovered-protein count means at least one
+verified full original scaffold; additional unresolved occurrences remain in the
+report. No assertion of exhaustive official occurrence enumeration is made.
+New tape-restoration submissions and arbitrary remote assembly selection are
+outside this driver; missing source/taxon relationships remain explicit.
+
+The three-project original-FASTA recovery succeeded at 16:09 EST after importing
+the renewed login response into live OAuth/token state. All three complete FASTAs
+(2,210,567,051 bytes) remain in the shared project cache. All 21 requested original
+scaffolds (17,193 nt) passed full-length/ID/checksum checks and are in the scaffold
+cache. That completed the 72,081-scaffold queue; it did not imply all 109,599 IMG
+proteins were resolved. The subsequent audit found 100,163 full-scaffold proteins,
+three viral-only proteins and 9,433 without a recovered nucleotide record; the
+new all-input run will replace this availability audit with a consolidated export.

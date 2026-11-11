@@ -40,7 +40,7 @@ class ContigCache:
         if len(found)>1:raise ValueError('Conflicting full scaffold versions require explicit resolution')
         return next(iter(found)) if found else None
 
-    def put(self,taxon,scaffold,length,sequence,source):
+    def put(self,taxon,scaffold,length,sequence,source,commit=True):
         sequence=sequence.upper();validate_nucleotide(sequence)
         if len(sequence)!=int(length):raise ValueError('Full scaffold length mismatch before publication')
         data=('>'+str(taxon)+'|'+scaffold+'\n'+'\n'.join(sequence[i:i+80] for i in range(0,len(sequence),80))+'\n').encode()
@@ -54,10 +54,13 @@ class ContigCache:
                 with os.fdopen(fd,'wb') as f:f.write(data);f.flush();os.fsync(f.fileno())
                 os.replace(name,path)
             finally:Path(name).unlink(missing_ok=True)
-        with self.db:
+        def publish():
             self.db.execute('INSERT INTO contigs VALUES (?,?,?,?,?,?,?,?,?,?) '
                 'ON CONFLICT(taxon,scaffold,sequence_sha256) DO UPDATE SET verified_at=excluded.verified_at',
                 (str(taxon),scaffold,int(length),sequence_hash,object_hash,str(path),len(data),now(),source,'original_scaffold'))
+        if commit:
+            with self.db:publish()
+        else:publish()
         return object_hash
 
     def close(self):self.db.close()
