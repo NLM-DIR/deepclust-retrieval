@@ -1,0 +1,31 @@
+digraph workflow {
+  graph [rankdir=TB, bgcolor="white", pad="0.22", nodesep="0.48", ranksep="0.34", splines=ortho];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=18, fontcolor="#172d3b", color="#52788b", penwidth=1.6, fillcolor="#edf4fb", margin="0.20,0.16", width=6.4, height=1.12];
+  edge [color="#52788b", penwidth=2.2, arrowsize=0.85];
+  query [pos="0,0!",group=left, label="1. Query protein FASTA\nStable query IDs + complete AA sequences\nSave input checksum and run configuration"];
+  search [pos="520,0!",group=right, label="2. Search DeepClust representatives\nDIAMOND blastp on SGE database shards\nRetain HSPs and report query/subject coverage"];
+  merge [pos="520,-130!",group=right, label="3. Verify and merge search results\nRequire shard completion receipts + checksums\nPreserve all declared alignment columns"];
+  expand [pos="0,-130!",group=left, label="4. Retrieve all hit-cluster members\nIndexed Parquet: accession + AA + cluster ID\nRetain every original hit/member relationship"];
+  route [pos="0,-260!",group=left, fillcolor="#e9f5f1", label="5. Split by provider and reuse caches\nDeduplicate retrieval tasks, preserve hit rows\nKeep mapping and sequence caches permanent"];
+  mapping [pos="520,-260!",group=right, fillcolor="#e9f5f1", label="6. Resolve authoritative parent IDs\nNR / IMG / MGnify / other source routes\nKeep every supported protein-to-parent link"];
+  fetch [pos="520,-390!",group=right, fillcolor="#fff3df", color="#9d7a39", label="7. Retrieve complete nucleotide records\nIMG: ten scaffolds / request, three parallel\nOther providers: exact records + pinned sources"];
+  validate [pos="0,-390!",group=left, fillcolor="#fff3df", color="#9d7a39", label="8. Validate and publish full records\nCheck identity, full length, DNA and checksum\nRetain context type and unresolved reasons"];
+  join [pos="0,-520!",group=left, fillcolor="#e5f2f4", label="9. Join proteins and nucleotide records\nQuery hit -> cluster -> member accession\nProtein -> nucleotide ID + evidence + file"];
+  package [pos="520,-520!",group=right, fillcolor="#d9eee7", color="#357561", label="10. Final linked FASTA representation\nProtein AA FASTA + full-contig DNA FASTA\nPair manifest links IDs (packaging contract)"];
+  {rank=same; query; search;}
+  {rank=same; expand; merge;}
+  {rank=same; route; mapping;}
+  {rank=same; validate; fetch;}
+  {rank=same; join; package;}
+  query -> search;
+  search -> merge;
+  merge -> expand;
+  expand -> route;
+  route -> mapping;
+  mapping -> fetch;
+  fetch -> validate;
+  validate -> join;
+  join -> package;
+  note [pos="260,-635!",shape=box, style="rounded,filled", fillcolor="#f5f6f8", color="#a3aab3", fontsize=16, width=13.2, height=0.75,
+    label="Missing mappings/files -> unresolved report; no invented sequences.\nTransient failures -> bounded retries/checkpoints. No translation unless requested."];
+}

@@ -132,3 +132,22 @@ IDs against cached annotations, then reads complete parent records from the pair
 nucleotide source files. It preserves hit columns, protein sequences, duplicate
 rows and exact one-to-many source mappings. The cache is read-only. Configuration
 provides `input`, `source_pairs`, `protein_column`, `cache` and `output` explicitly.
+
+## End-to-end workflow and cache diagrams
+
+The canonical report embeds `figures/query_to_contig_pairs.png` and
+`figures/provider_cache_scheme.png`. The matching Graphviz `.dot` files are
+editable source; SVG copies are retained for zooming. Regenerate explicitly:
+
+```bash
+dot -Kneato -n2 -Tpng -Gdpi=160 figures/query_to_contig_pairs.dot -o figures/query_to_contig_pairs.png
+dot -Kneato -n2 -Tsvg figures/query_to_contig_pairs.dot -o figures/query_to_contig_pairs.svg
+dot -Tpng -Gdpi=160 figures/provider_cache_scheme.dot -o figures/provider_cache_scheme.png
+dot -Tsvg figures/provider_cache_scheme.dot -o figures/provider_cache_scheme.svg
+```
+
+`tools/render_project_report.py` embeds local Markdown image references while
+preserving aspect ratio. Render the canonical Markdown into the same PDF path
+with explicit input, output and font directory; inspect the resulting PDF pages.
+The front sections distinguish implemented per-provider exports from the final
+cross-provider linked-FASTA packaging contract.

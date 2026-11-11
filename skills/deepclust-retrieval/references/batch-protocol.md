@@ -118,3 +118,16 @@ so appended fields survive. Expanded rows retain representative-HSP coverage.
 For IMG's exact per-scaffold missing-FASTA messages, persist the common missing
 list and valid full DNA before checkpoint advancement and authorized cart
 cleanup. Count missing records separately from recovered sequences.
+
+## Reported end-to-end scheme
+
+The canonical PDF begins with the query/search/cluster-expansion/retrieval and
+linked-FASTA scheme plus all provider/cache routes and physical cache roots.
+Its editable source is `docs/project-report.md`; Graphviz sources, PNG and SVG
+artifacts are retained under `figures/`. Keep the scheme current with actual
+entrypoints, release scope, resolver gaps and persistent cache roles. A cache
+inventory is not a completeness claim; run-based assets remain labeled as such.
+Final protein/nucleotide FASTAs require an explicit ID relationship manifest;
+current provider tables and FASTAs are implemented, while a single universal
+cross-provider paired exporter is not yet implemented. No production retrieval
+changes are implied by documentation or diagram edits.

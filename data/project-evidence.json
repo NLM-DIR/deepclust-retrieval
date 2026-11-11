@@ -2,6 +2,130 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "query_to_contig_pairs_workflow_20261111": {
+      "updated": "2026-11-11T14:40:18.576657-05:00",
+      "scope": "Canonical PDF documentation: full query-to-protein/contig data flow, all documented provider/cache routes and final linked-FASTA representation.",
+      "providers": [
+        "NR",
+        "IMG/M",
+        "IMG/VR",
+        "MGnify",
+        "Metaclust",
+        "AGNOSTOS",
+        "MGV",
+        "GPD",
+        "MetaEuk",
+        "TOPAZ",
+        "NovelFams/NOVH3AHU",
+        "NovelFams/NOV2M07A",
+        "SRC",
+        "MERC"
+      ],
+      "cache_roots": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGV_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/NovelFams_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/NCBI_ID_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast",
+          "exists": true
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet",
+          "exists": true
+        }
+      ],
+      "artifacts": {
+        "figures/query_to_contig_pairs.dot": {
+          "bytes": 2897,
+          "sha256": "8f6442126a3d5b8423a2f891d492a73bd43f859786e2ba69f86d07f9cdd3b8e3"
+        },
+        "figures/query_to_contig_pairs.png": {
+          "bytes": 301925,
+          "sha256": "f12756c60a312f89e842fd66fbc34ab7ed966ddac5da49c8720702ef77a75512"
+        },
+        "figures/query_to_contig_pairs.svg": {
+          "bytes": 12893,
+          "sha256": "b93c2f2a4b626d25ac381cbc7ccd806848a09f4b41ba1779d7f94f1d69743b4a"
+        },
+        "figures/provider_cache_scheme.dot": {
+          "bytes": 2832,
+          "sha256": "b4c3f87a885f6ab9e541725ca40375fc2019dc06dc50e0ac9892ad1fc11a1fd6"
+        },
+        "figures/provider_cache_scheme.png": {
+          "bytes": 514656,
+          "sha256": "a33cd979ea4a91231b395587276cd4aff54f6ed90282627b6180d1c93429ac2a"
+        },
+        "figures/provider_cache_scheme.svg": {
+          "bytes": 15351,
+          "sha256": "6f7a8ebd9d77d8cabac134300e7dc250292d1793e2432fcaa45c70bfdbf8759c"
+        },
+        "docs/project-report.md": {
+          "bytes": 176590,
+          "sha256": "59146d658293c73adeeba3aeac0789c33c03da3bcfb9684fcbac63d36abe75b0"
+        },
+        "tools/render_project_report.py": {
+          "bytes": 5246,
+          "sha256": "76adf6ccfde27b9aa4320184dbfc3843470b88e508385eab6deebfcabb06acec"
+        },
+        "reports/project_report.pdf": {
+          "bytes": 1062590,
+          "sha256": "a0ce44c5e4279f52f986d2a01675c022bb8543c171f41ab2278841514f520520"
+        }
+      },
+      "graphviz_version": "dot - graphviz version 2.40.1 (0)",
+      "validation": [
+        "Canonical PDF rendered successfully; both diagrams embedded on pages 1 and 3 (pdfimages).",
+        "Rendered PDF pages 1 and 3 visually reviewed; source/provider/cache and pair-manifest text checked with pdftotext.",
+        "Diagram sources and high-resolution PNG/SVG files retained for regeneration.",
+        "No production download or search configuration changed."
+      ],
+      "boundary": "Provider mapping tables, AA rows and full-nucleotide FASTAs exist; a universal cross-provider consolidated paired-FASTA exporter is a documented packaging contract, not an implemented one-command tool. Candidate/region/read/transcript contexts remain distinct from official full-contig parents."
+    },
     "IMG_export_backend_source_trace_20261111": {
       "checked": "2026-11-11T13:08:46.172200-05:00",
       "source_commit": "a913052644cfffa5ddc8ec93d6ce1b65e65e4040",

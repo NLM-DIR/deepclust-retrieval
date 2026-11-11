@@ -22,6 +22,17 @@ Workers already launched from that deployment may still be active; preserve
 their source files until completion. Commit substantive procedure/code updates
 to this repository, and keep installed source memos synchronized.
 
+The canonical report's front sections document the complete query-to-contig/protein
+workflow, all source-provider routes and cache locations. Diagram sources are
+`figures/query_to_contig_pairs.dot` and `figures/provider_cache_scheme.dot`;
+PNG images are embedded in the PDF and SVG copies permit detailed zooming.
+Keep both diagrams and the cache inventory aligned with implemented procedures.
+A final cross-provider paired-FASTA layout is a documented packaging contract;
+do not claim that a universal consolidated exporter already exists. Pair records
+by explicit provider-aware identifiers and a many-to-many relationship table,
+never by FASTA order. Preserve authoritative links, context type, original hit
+columns, source/member AA, unresolved reasons and separate candidate evidence.
+
 Use the installed [drostlab/deepclust_dataretrieval](https://github.com/drostlab/deepclust_dataretrieval) tools.
 
 Use the canonical checkout above for code and VAST for scratch, outputs and large files. Earlier LOGAN.dir paths identify historical deployments. The software checkout is `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval`, pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e`. Its isolated `.venv` includes PyArrow and **DuckDB 1.5.6**. Do not upgrade this environment to DuckDB 2.0: upstream calls `con.sql(...).fetchone()`, which 2.0 removed. The main LOGAN environment may use a different DuckDB version.

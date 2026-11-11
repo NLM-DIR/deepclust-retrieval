@@ -1,0 +1,20 @@
+digraph caches {
+  graph [rankdir=TB, bgcolor="white", pad="0.22", nodesep="0.25", ranksep="0.42", splines=ortho];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=19, fontcolor="#172d3b", color="#52788b", penwidth=1.5, margin="0.18,0.16"];
+  edge [color="#52788b", penwidth=1.7, arrowsize=0.75];
+  input [fillcolor="#edf4fb",label="DeepClust reference store\nRepresentative BLAST volumes + all-member AA\nParquet\nCluster index / DuckDB index -> requested source\nprotein IDs"];
+  identity [fillcolor="#e9f5f1",label="Accession and occurrence caches\nNR: internal ID/ID2 + public coded_by / IPG\nIMG/M: GOLD/taxon aliases + permanent\nprotein-to-scaffold map\nIMG/VR: protein-header membership + UViG metadata\nMGnify: occurrence Parquet/SQLite + historical\nheaders"];
+  catalogues [fillcolor="#e9f5f1",label="Other source metadata caches\nMetaclust: INSDC / UniParc / PATRIC / OM-RGC\nAGNOSTOS: GTDB / Tara / GOS / HMP / OSD /\nMalaspina\nMGV + GPD: viral catalogues and membership\nMetaEuk + TOPAZ: original source\nassemblies/annotations\nNovelFams: NOVH3AHU (UHGG/GMGB) + NOV2M07A (GEM)"];
+  sources [fillcolor="#fff3df",color="#9d7a39",label="Reusable source files and sequence indexes\nIMG: retained projects + exact-ID scaffold DNA\nobjects\nIMG/VR: full release objects + BGZF / FAI / GZI\nindexes\nMGnify: v4.1 processed assemblies + byte indexes;\nv5 contig cache\nMGV/GPD viral records; MetaEuk/TOPAZ/NovelFams\nassemblies\nAGNOSTOS/Metaclust original source assets and\nrecord caches"];
+  blast [fillcolor="#fff3df",color="#9d7a39",label="SRA / original-assembly candidate route (only\nwhen authorized)\nSRC + MERC + selected AGNOSTOS HMP proteins\nLOGAN run-presence catalogue -> shared per-run\nBLAST DB\nHMP AWS per-sample BLAST DB -> TBLASTN ->\nblastdbcmd\nRetain validated BLAST DBs; remove owned raw\nassembly inputs\nCandidates remain separate from official parent\nmappings"];
+  records [fillcolor="#d9eee7",color="#357561",label="Verified nucleotide records + durable\nrelationships\nShared IMG sequence SQLite + immutable FASTA\nobjects\nNCBI_ID_cache: versioned full nucleotide FASTA +\nreceipts\nOther providers: cached full records / assemblies\n+ extraction indexes\nLink each protein to every recovered parent;\nlabel context and evidence"];
+  outputs [fillcolor="#edf4fb",label="Per-search checkpoints and output artifacts\nOriginal hit rows + expanded protein AA +\nprovider task state\nURL-response caches, source manifests,\nrange/restoration journals\nMapping TSV + full-record FASTA + unresolved\nreasons\nFinal linked protein/contig FASTAs use IDs, never\nrecord order"];
+  input -> identity;
+  input -> catalogues;
+  identity -> sources;
+  catalogues -> sources;
+  catalogues -> blast;
+  sources -> records;
+  blast -> records [style=dashed];
+  records -> outputs;
+}

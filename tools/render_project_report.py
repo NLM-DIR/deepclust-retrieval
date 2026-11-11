@@ -3,7 +3,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 import markdown
 from bs4 import BeautifulSoup
-from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,KeepTogether,Preformatted
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,KeepTogether,Preformatted,Image
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -42,7 +42,20 @@ story=[Paragraph(escape(title),styles['Title']),Spacer(1,12),Paragraph(escape(au
 for node in soup.children:
  if not getattr(node,'name',None): continue
  if node.name in ['h1','h2','h3']: story.append(Paragraph(fmt(node),styles['Heading'+node.name[1]]))
- elif node.name=='p': story.append(Paragraph(fmt(node),styles['BodyText']))
+ elif node.name=='p':
+  embedded=node.find_all('img')
+  if embedded:
+   for item in embedded:
+    source=item.get('src','')
+    if '://' in source: raise ValueError('PDF images must be local files: '+source)
+    path=(Path(args.input).resolve().parent/source).resolve()
+    picture=Image(str(path))
+    scale=min(509/picture.imageWidth,600/picture.imageHeight)
+    picture.drawWidth=picture.imageWidth*scale
+    picture.drawHeight=picture.imageHeight*scale
+    story.extend([picture,Spacer(1,8)])
+    if item.get('alt'):story.append(Paragraph(escape(item['alt']),styles['Cell']))
+  else: story.append(Paragraph(fmt(node),styles['BodyText']))
  elif node.name=='pre': story.append(Preformatted(node.get_text(),styles['CodeBlock'],maxLineLength=95))
  elif node.name in ['ul','ol']:
   for i,li in enumerate(node.find_all('li',recursive=False),1): story.append(Paragraph(('• ' if node.name=='ul' else str(i)+'. ')+fmt(li),styles['BodyText']))

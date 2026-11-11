@@ -14,6 +14,144 @@ The downstream search is TBLASTN against those full contigs. Source files are
 cached for reuse; outputs preserve original BLAST columns, protein sequences,
 duplicate rows and exact source identifiers.
 
+## Complete scheme: query proteins to full-contig/protein pairs
+
+![Figure 1. End-to-end data flow; the final linked-FASTA box is an output-packaging contract.](../figures/query_to_contig_pairs.png)
+
+The main route searches representatives, then retrieves complete cluster members
+from Parquet. It does not search all 19.4 billion members individually. Each
+expanded member is a cluster-associated candidate: the original HSP score,
+E-value and coverage describe the searched representative, not a newly computed
+alignment of every expanded member. No coverage cutoff is added.
+
+| Stage | Implementation and inputs | Durable result |
+|:--|:--|:--|
+| Query and search | Protein FASTA with stable query IDs; `search_diamond_shards.py`; explicit engine, database-volume list, thresholds and resources | Copied `query.faa`, SHA-256, run manifest, one receipt per shard; merged `diamond.tsv` and labeled `diamond.with_headers.tsv` |
+| Cluster expansion | `LOGAN.expand_diamond_hit_clusters.py`, hit manifest, full sequence Parquet and cluster index; `sseqid` is verified as the representative/cluster key | Every input hit column plus `cluster_id`, `member_id`, `member_sequence`; Available index counts/row groups checked; keys missing from the index confirmed in sequence Parquet |
+| Source jobs | `prepare_nucleotide_jobs.py`; route by member accession, retain source provenance and source-specific identifier rules | All expanded rows in provider `hits.tsv`; unique accession/AA retrieval tasks in `proteins.tsv`; source manifest and checksums |
+| Resolve and retrieve | Provider-specific official mappings, cached source metadata and full-sequence records; cache misses use the routes in Figure 2/table below | Supported one-to-many protein-to-parent links, source release/version, full records, evidence and typed unresolved reasons |
+| Export relationships | Common provider task exporters and `export_nucleotide_hit_rows.py`; IMG/VR and IMG-specific mapping exporters retain their native evidence columns | Mapping TSV, full nucleotide FASTA, original hit rows with sequences or paths and status/reason; unresolved rows are preserved |
+| Final FASTA pairing | Link expanded AA sequences to recovered full nucleotide records by exact identifiers | Protein FASTA + nucleotide FASTA + a relationship table; this final cross-provider packaging is a contract, not a claim that a universal consolidated FASTA exporter already exists |
+
+The worked example has one 609-aa query, 671 HSP rows, 670 representative/cluster
+IDs and 174,305 unique expanded proteins. Its 174,543 expanded rows preserve the
+second HSP for a 238-member cluster; they are not 174,543 distinct proteins.
+The coverage rerun retains the same original alignments and appends `qlen`,
+`slen`, `qcovhsp`, `scovhsp`. Existing source retrieval exports cover different
+dated snapshots; the scheme does not imply that every expanded protein already
+has a recovered parent or that every source has a complete resolver.
+
+## All data sources and reusable cache layers
+
+![Figure 2. Provider routes, reusable metadata/source/sequence caches, and the separately authorized similarity-candidate path.](../figures/provider_cache_scheme.png)
+
+Every observed source group is represented: NR, IMG/M, IMG/VR within IMG,
+MGnify, Metaclust, AGNOSTOS, MetaEuk, TOPAZ, MGV, GPD, SRC, MERC, and NovelFams
+(NOVH3AHU and NOV2M07A). Tara is reached through contributing sources; it is
+not a separate retained source prefix. A metadata catalogue, a protein-parent
+mapping, a staged download, and a verified full nucleotide record are different
+checkpoints. A cached release can still lack original host scaffolds or exact
+historical protein occurrences.
+
+For compact paths below, the aliases describe the current installation, not
+script defaults. New BLAST runs receive explicit new output/configuration paths.
+
+```text
+C = /netmnt/vast01/cbb01/tolstoy
+G = /netmnt/vast01/gp/home/tolstoy
+D = C/deepclust/extracted/DeepClustParquet/DeepClustParquet
+R = C/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db
+L = /home/tolstoy/LOGAN.dir
+```
+
+| Source and current cache root | Mapping/source data reused before transfer | Retrieved record and remaining boundary |
+|:--|:--|:--|
+| NR: `C/NCBI_ID_cache/nucleotides/`; public request cache `R/cache/`; state `R/nr/` | Internal ID/ID2 where supported; public protein `coded_by`, IPG and ELink fallbacks. Versioned nucleotide FASTA and JSON receipts are reused | Complete versioned nucleotide records. Internal/public mapping and sequence-retrieval fallbacks are separate; do not silently select one of several official occurrences |
+| IMG/M: `G/IMG_cache/` | Project inventories/aliases in `cache.sqlite`; searchable IMG/GOLD metadata; permanent `protein_contig_mappings.sqlite`; retained source objects and targeted official mappings | Exact full scaffold via the shared sequence cache or direct export (ten scaffolds/request, three requests in parallel). No cart workflow or project-wide gene indexing |
+| IMG/VR: `C/IMG_VR_cache/`, with host-context reuse from `G/IMG_cache/` | Release inventories/objects, corrected protein-header membership Parquet, UViG metadata and BGZF nucleotide indexes under `indexes/IMG_VR_2022-12-19_7/` | Exact catalogue records and original host scaffolds when available. Proviral regions, multi-record bins and ambiguous membership remain explicitly distinguished |
+| MGnify: `C/MGnify_cache/` | Complete pinned `mgy_proteins_metadata.2026_07.parquet`; selected-ID `occurrences.2026_07.sqlite`; historical 2019_05 metadata/header matches; HTTP/assembly files and byte indexes in `cache/` | Official MGYP occurrence to ERZ/MGYA/contig. Pipeline v5 uses contig requests; v4.1 reuses complete processed assemblies. Metadata-release misses are not equivalent to missing sequence files |
+| Metaclust: `C/Metaclust_cache/`; also shares IMG and AGNOSTOS/Tara assets | INSDC/UniParc/GenBank/IPG/PATRIC relationships; OM-RGC metadata and SQLite lookup; original source FASTAs, URL responses and JGI inventories/queues | Full exact source records. Source/version, assembly-to-contig and historical JGI mapping gaps remain reportable; a protein/genome identifier alone is insufficient |
+| AGNOSTOS: `C/AGNOSTOS_cache/` | Original-data maps, contextual SQLite/catalogues, retained full-release metadata, exact source assets; GTDB/NCBI assembly reports; Tara/GOS/HMP/OSD/Malaspina source records where available | Exact original contigs/records where relationships survive. GOS supplies original reads. HMP similarity searches use separate BLAST stores and retain candidate labels |
+| MGV: `C/MGV_cache/` | `catalogue.sqlite`, release metadata/membership, `cache.sqlite`, checksum-addressed `objects/` and readiness receipt | Full viral catalogue records; original host flanks are not guaranteed |
+| GPD: retained `R/gpd/` assets/state and request objects in `R/cache/` | Published catalogue membership, cached HTTP/FASTA assets and nucleotide record index | Full viral catalogue records. No dedicated provider-wide GPD cache is established; original bacterial host context is a separate requirement |
+| MetaEuk: `C/MetaEuk_cache/` | Original2019_11 Tara source inventory, exact target IDs, immutable assembly objects and `cache.sqlite` | Complete original Tara contigs. A protein ID can contain more than one run accession; use the parsed target-source identifier |
+| TOPAZ: `C/TOPAZ_cache/` | Official OSF inventories/checksums, selected assemblies in `assemblies/`, annotations in `annotations/`, and catalogues | Exact original contigs where local source mappings are supplied; a general automatic all-source resolver remains incomplete |
+| NovelFams: `C/NovelFams_cache/`; state in `R/novh3ahu/` and `R/nov2m07a/` | Selected official release metadata and immutable objects; original-name assets, assemblies and recovered contigs. NOVH3AHU uses UHGG/GMGB; NOV2M07A uses GEM | Exact parent mapping is required. Selected UHGG recovery is implemented; GMGB/GEM gene-to-contig gaps are not fixed by knowing a genome accession |
+| SRC / MERC: state and presence results in `R/src/`, `R/merc/`; shared `C/LOGAN_cache/blast/` | SRA run IDs and the LOGAN contig/unitig presence catalogue. Validated per-run BLAST databases are reused | Protein-level assemblies provide no supplied original nucleotide parent. Authorized same-run TBLASTN yields candidates only, with score/coverage evidence; it does not create an authoritative original mapping |
+
+The infrastructure and subcaches below complete the cache inventory relevant to
+this workflow. The source table names every provider root; the following table
+explains which files supply each shared lookup or reusable sequence layer.
+
+| Cache layer / location | What it stores and how it is used |
+|:--|:--|
+| Representative search inputs: `C/deepclust/extracted/deepclust_reps_blast/`; `C/deepclust_centroids_20261031/` | Existing representative BLAST volumes and retained compressed centroid FASTA parts; reconstruction receipts also remain in `C/deepclust_representatives_blast_20261031/`. The search manifest pins exact volume paths; these stores do not replace all-member Parquet retrieval |
+| DeepClust reference store: `D/` | Full all-member `joined_with_index_RowGroupFinal.parquet` (`f0` accession, `f1` AA, `f2` cluster, `f3` row); `clust_index_RowGroup.parquet` and release-compatible DuckDB `persistent` index. Reuse published BLAST volumes listed in the search manifest; representative and all-member search databases are distinct |
+| IMG project/source-file cache: `G/IMG_cache/cache.sqlite`, `objects/`, `catalogue/` | Project aliases, official file inventories, pinned source objects, transfer/restoration receipts and source indexes. An inventory, tape request or downloaded bundle is not itself proof of an extracted full scaffold |
+| IMG metadata/mapping cache: `G/IMG_cache/metadata/img_gold_search_20261107.sqlite`; `protein_contig_mappings.sqlite` | Searchable project/environment descriptors and permanent accession/native ID/taxon/scaffold relationships with context, quality, release and evidence; reused independently of search batches |
+| IMG sequence cache: `G/IMG_cache/scaffolds/sequences.sqlite`, `scaffolds/objects/` | Complete verified scaffold FASTA objects, exact taxon/scaffold identity, lengths and checksums; `scaffolds/fasta_not_found.tsv` retains dated explicit missing-file observations |
+| IMG/VR indexes: `C/IMG_VR_cache/catalogue/deepclust_membership_20261107/` and `indexes/IMG_VR_2022-12-19_7/` | Protein-header membership Parquet and completion receipts; full-release nucleotide BGZF plus FAI/GZI and record metadata. Indexed viral catalogue extraction and IMG parent-context retrieval are separate joins |
+| LOGAN catalogue: `L/data/catalogs/LOGAN.dir.list.txt` | Local run-presence inventory; optional live contig/unitig checks distinguish available, missing, forbidden and network-unknown. A run's presence is not a protein-to-contig mapping |
+| Validated nucleotide BLAST stores: `C/LOGAN_cache/blast/<run>/`; `C/AGNOSTOS_cache/blastdb/HMP_AWS/<sample>/<source_md5>/` | Reusable complete source-assembly BLAST databases, source fingerprints, build/validation receipts and indexes. After successful construction/validation, owned raw compressed/decompressed FASTA inputs are removed; `blastdbcmd` retrieves selected full matching contigs |
+| HTTP, transfer and per-search state: provider `cache/`/`http/`, `R/cache/`, per-provider `state.sqlite`, manifests and receipts | Reusable URL-response objects; exact accession/occurrence tasks; fsynced range journals for large downloads; source checksums, restored/ready states, extraction offsets, attempt logs and output checksums. They are durable artifacts; query-specific state is not a complete global accession index |
+
+Source assets are retained once and reused across proteins and searches. Only
+explicitly owned construction inputs are removed under the LOGAN/HMP retention
+policy. Complete source-file presence, target-ID presence, extraction completion
+and final pair export must be checked separately. Named global caches above
+are independent of batches; remaining run-based caches are identified as such,
+not advertised as new provider-wide databases. Private cookies/tokens are
+external authentication inputs and are never part of the exported pair package.
+
+## How protein/contig FASTA pairs are represented
+
+A pair is an identifier relationship, not two FASTA records in the same ordinal
+position. The protein is the complete AA sequence from the expanded member row.
+The nucleotide partner is the complete official parent record. Shared contigs
+and multiple official occurrences make the relationship many-to-many: keep one
+FASTA record per unambiguous sequence identity and retain every supported link
+in the mapping table. Include provider, release/version and taxon/assembly
+context in keys to avoid merging unrelated records with the same short name.
+
+The final package below specifies the output representation. Existing tools
+already provide the expanded AA table, provider mapping TSVs, recovered DNA
+FASTAs and original-row exports. There is currently no universal cross-provider
+exporter that writes all three consolidated files in a single command. This
+documentation update does not claim that such a package has already been built.
+
+| Final artifact (illustrative filename) | Required content |
+|:--|:--|
+| `proteins.faa` | Complete protein sequences keyed by member accession; repeated references reuse the same sequence record; conflicting AA for one identifier is an error |
+| `full_contigs.fna` | Complete retrieved nucleotide parents keyed by a unique source-aware FASTA ID; original accessions remain in the manifest. Full viral records are labeled; incomplete host context is explicit |
+| `protein_contig_pairs.tsv` | Original query/HSP fields, representative/cluster key, member accession and AA, provider/native IDs, nucleotide accession and FASTA ID/path, release/taxon/assembly, full length, checksum, evidence/context kind, status and reason. Existing providers use different column names; the linked information is the common contract |
+| `unresolved.tsv` and provenance receipts | Every unmapped/unavailable input and reason; partially recovered proteins retain successful links and failed occurrences. Input/configuration/source fingerprints and output checksums make each relationship traceable |
+
+An illustrative two-protein relationship is:
+
+```text
+protein FASTA ID    nucleotide FASTA ID    relationship
+P1                 source:assembly:C1    official full parent
+P2                 source:assembly:C1    another protein on the same contig
+P1                 source:assembly:C2    another supported official occurrence
+```
+
+This contains two protein records, two nucleotide records and three mapping
+links, rather than forcing equal FASTA counts. Original HSP/expanded-row
+multiplicity is retained in the row-level export as well. Generic source
+`protein_to_contig.tsv` contains `protein_id`, `nucleotide_id`,
+`nucleotide_length`, `fasta_path`, `source_url`, `evidence`; IMG and IMG/VR
+exports preserve their additional native-ID, taxon and context fields.
+`export_nucleotide_hit_rows.py` retains all original columns and can attach
+full DNA inline or by FASTA path from common provider task state.
+
+Full genomic scaffolds, transcripts, viral catalogue records, excised viral
+regions and original reads are not equivalent context. Retain them with explicit
+record kinds and keep similarity candidates distinct from authoritative parent
+links; do not silently substitute them for an original full scaffold. No
+translation, genetic-code choice or translated-CDS validation is performed by
+this pairing workflow. Subsequent TBLASTN against complete nucleotide records
+is a separate requested analysis, not an implicit validation step here.
+
 # Complete installed DeepClust database: measured source counts
 
 Census completed 2026-11-07 10:23 EST. Every row of the installed full protein Parquet was scanned, reading the f0 accession column: 19,388,011,922 rows across 116,210 row groups. This is the full installed database, independent of any BLAST query.
