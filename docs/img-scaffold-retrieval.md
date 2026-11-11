@@ -322,3 +322,11 @@ export failed inside JGI with missing `Bio/Perl.pm`; successful submission did n
 produce DNA. Complete project bundles and compatible source annotations remain
 cached and reusable. No cache deletion or whole-project gene indexing is needed
 for this batch mapping method.
+
+## View several scaffolds in one browser URL
+
+The read-only `main.cgi?section=ScaffoldDetail&page=selectedScaffolds` handler
+accepts `scaffold_oids` as one URL-encoded, comma-separated list of
+`TAXON assembled SCAFFOLD` values. A live 21-scaffold check returned exactly all
+21 requested taxon/scaffold detail links and did not alter the cart. Use this
+route for a single inspection link; it is not the ten-record FASTA exporter.

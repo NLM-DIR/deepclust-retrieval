@@ -2,6 +2,11 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_missing_scaffolds_single_browser_url_20261111": {
+      "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldDetail&page=selectedScaffolds&scaffold_oids=3300007234+assembled+Ga0075460_10247396%2C3300007234+assembled+Ga0075460_10652661%2C3300007234+assembled+Ga0075460_11195976%2C3300007345+assembled+Ga0070752_1041989%2C3300007345+assembled+Ga0070752_1046643%2C3300007345+assembled+Ga0070752_1145927%2C3300007345+assembled+Ga0070752_1196391%2C3300007345+assembled+Ga0070752_1758277%2C3300007345+assembled+Ga0070752_1771731%2C3300007640+assembled+Ga0070751_1039965%2C3300007640+assembled+Ga0070751_1056049%2C3300007640+assembled+Ga0070751_1109234%2C3300007640+assembled+Ga0070751_1161897%2C3300007640+assembled+Ga0070751_1180990%2C3300007640+assembled+Ga0070751_1291616%2C3300007640+assembled+Ga0070751_1327513%2C3300007640+assembled+Ga0070751_1378569%2C3300007640+assembled+Ga0070751_1476092%2C3300007640+assembled+Ga0070751_1658940%2C3300007640+assembled+Ga0070751_1806486%2C3300007640+assembled+Ga0070751_1829299",
+      "verified_links": 21,
+      "cart_changed": false
+    },
     "IMG_direct10x3_completed_20261111": {
       "checked": "2026-11-11T15:25:14.208579-05:00",
       "merged_fasta": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/full_scaffolds.fna",

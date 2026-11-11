@@ -229,3 +229,11 @@ validated this display with explicit textarea extraction, length and equality
 checks only. No translation, production code, worker count or cache mapping
 changed. Full source hashes, query and results are retained in the common
 evidence record `IMG_export_backend_source_trace_20261111`.
+
+## View several scaffolds in one browser URL
+
+The read-only `main.cgi?section=ScaffoldDetail&page=selectedScaffolds` handler
+accepts `scaffold_oids` as one URL-encoded, comma-separated list of
+`TAXON assembled SCAFFOLD` values. A live 21-scaffold check returned exactly all
+21 requested taxon/scaffold detail links and did not alter the cart. Use this
+route for a single inspection link; it is not the ten-record FASTA exporter.
