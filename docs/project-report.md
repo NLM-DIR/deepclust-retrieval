@@ -574,6 +574,19 @@ were unaffected. IMG documents Workspace scaffold-set exports and computational
 jobs for large FASTA exports; this alternative has not been tested for the
 current input. Evidence: `IMG_plain_fasta_probe_and_cart_clear_20261111`.
 
+Tracing pinned 2018 source found that the export handler calls
+`MetaUtil::getScaffoldFna`: a taxon/scaffold partition lookup selects a local
+SQLite file and retrieves `scaffold_oid, fna` from `scaffold_fna` by ID, with
+a ZIP-member fallback. These are internal storage reads, not another HTTP API;
+current storage architecture and public access to those files are unverified.
+The alternate `MetaScaffoldGraph/metaScaffoldDna` display was tested on the same
+2,578-nt scaffold and returned identical DNA in an HTML textarea, in 4.141 and
+4.116 seconds. It demonstrated no faster bulk route. The old whole-taxon FASTA
+dispatch is disabled, while a bulk gene helper slices CDS sequences and cannot
+replace full-contig retrieval. Production settings stayed unchanged. Detailed
+call-chain/source hashes: `IMG_export_backend_source_trace_20261111`; source
+links and request parameters are in the scaffold retrieval guide.
+
 A **Scaffold Search History Cart** reports saved-search history lines, not
 scaffold entries. Use Scaffold Cart membership or the Workspace Scaffold Sets
 home page's explicit scaffold count. Statistics, depth and lineage retrieval

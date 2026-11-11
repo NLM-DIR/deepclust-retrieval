@@ -227,6 +227,49 @@ also describes Workspace scaffold-set FASTA export and large-export computationa
 jobs; current-input performance has not been tested and no job was submitted.
 Evidence: `IMG_plain_fasta_probe_and_cart_clear_20261111`.
 
+
+### Export backend traced in historical source
+
+Pinned source: IMG-ProPortal `a913052644cfffa5ddc8ec93d6ce1b65e65e4040`
+(2018-04-25). `main.cgi` is a shell wrapper for `main.pl`, which dispatches by
+section. The relevant metagenome sequence route is:
+
+```text
+ScaffoldCart::exportFasta -> fastaFileForScaffolds
+ -> SequenceExportUtil::getFastaFileForScaffolds
+ -> MetaUtil::getScaffoldFna
+ -> SQLite scaffold_fna lookup, or ZIP-member fallback
+```
+
+`getSelectedCartOids` reads repeated request parameters. The backend maps the
+scaffold to a partition using `<mer_data_dir>/<taxon>/assembled/taxon_hash.txt`,
+opens `fna/fna_<partition>.sdb` (or unpartitioned `fna.sdb`), and executes
+`SELECT scaffold_oid, fna FROM scaffold_fna WHERE scaffold_oid = ?`.
+`WebDB::sdbLogin` confirms a local SQLite DBI connection. The fallback extracts
+the matching member from an internal ZIP. Isolate scaffolds instead use a
+relational metadata lookup and indexed `taxon.lin.fna` reads. These are server
+filesystem/database operations, not additional HTTP queries. The source does
+not establish that the SQLite/ZIP files are publicly downloadable, or that the
+current production backend still uses this architecture.
+
+The bulk `getAllMetaGeneFna` helper groups DNA retrieval with SQL `IN` queries,
+but then slices gene/CDS sequences. Do not substitute that output for full
+contigs. `MetaDetail::downloadTaxonFnaFile` has a function body but its dispatch
+is explicitly disabled in this source; it is not evidence of an enabled route.
+
+An alternate public display handler from the source was tested read-only:
+`section=MetaScaffoldGraph&page=metaScaffoldDna`, with explicit taxon,
+`data_type=assembled`, scaffold ID and full `start_coord=1` / `end_coord=2578`.
+For 3300017774 / Ga0181358_1021439 it returned the same complete 2,578-nt sequence
+and SHA-256 as the verified export, displayed in a nested textarea. Its two
+responses took 4.141 and 4.116 seconds and still contained HTML. This single
+example does not establish a faster bulk route. The existing flat-pre FASTA
+parser does not join the outer header and nested textarea; the diagnostic
+validated this display with explicit textarea extraction, length and equality
+checks only. No translation, production code, worker count or cache mapping
+changed. Full source hashes, query and results are retained in the common
+evidence record `IMG_export_backend_source_trace_20261111`.
+
 ### Globus boundary
 
 JGI documents Globus staging for selected Data Portal file IDs, not an arbitrary
