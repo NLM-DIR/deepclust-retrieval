@@ -503,20 +503,25 @@ verified in the completed **5,000-scaffold / 11,895,880-nt** run. Records and
 checksums are durable before authorized cart cleanup. No CDS slicing or
 translation is part of this retrieval.
 
-The rolling controller `run_img_scaffold_downloads.py` now fills verified carts
-up to 25,000 IDs, downloads and caches each complete batch, verifies removal,
-and proceeds to the next batch. It resumes from frozen queues and receipts;
-unrelated cart entries stop processing without mutation. Runtime settings and
-paths are external in `config/img-scaffold-downloads.example.json`.
+The rolling controller `run_img_scaffold_downloads.py` now uses **5,000-ID
+cart batches**, following the user's revised instruction. It verifies IDs and
+full lengths, downloads/cache-checks each batch, verifies cart removal, then
+loads the next batch. The latest instruction preserves the existing cart and
+requests downloading every current entry; the 5,000-ID target applies to future
+cart filling.
+Runtime settings and paths are external in
+`config/img-scaffold-downloads.example.json`.
 For the completed 73,420-protein mapping input, 73,190 proteins mapped to
 72,081 distinct full scaffolds (63,629,320 nt), with 230 mapping misses reported.
-Cache checks recovered 1,707 scaffolds, leaving 70,374 (62,099,371 nt) queued as
-**25,000 + 25,000 + 20,374**. Queue counts are not completed-download counts.
-Single-file uploads of 25,000 IDs returned truncated HTTP-200 Loading pages;
-a 100-ID upload was verified. The worker retains the 25,000-ID cart target,
-fills it in 100-ID uploads, and bounds streaming cart requests with a total
-90-second deadline and configured retries. Live full-cart rotation remains
-unverified. Evidence: `IMG_max_cart_download_queue_20261110`.
+Cache checks recovered 1,707 scaffolds, leaving 70,374 (62,099,371 nt):
+**fourteen 5,000-ID batches plus 374 IDs**. These are queue counts, not completed
+DNA retrievals. The earlier 25,000-ID target stopped after 18,100 entries were
+confirmed because the browser session redirected to JGI OpenID sign-in.
+This HTTP-200 JavaScript redirect is now classified as an authentication error,
+without following it or logging its session parameters. The browser session was renewed; the existing-cart download was requested
+without initial cart cleanup. Uploads remain configured as 100-ID chunks;
+streaming cart requests have a total 90-second deadline and bounded retries.
+Evidence: `IMG_max_cart_download_queue_20261110`.
 
 The saved official mapping includes full scaffold length before DNA download.
 Across the 72,081 distinct taxon/scaffold pairs, the median is **536 bp**,
@@ -524,8 +529,8 @@ interquartile range **361–936 bp**, 99th percentile **3,705 bp**, and full ran
 **150–1,200,893 bp**; total length is **63,629,320 nt**. Each scaffold is counted
 once, regardless of the number of mapped proteins. The
 [length-distribution PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/IMG_mapped_scaffold_lengths.png)
-uses 60 equal-width length bins and linear axes as requested. The full length
-range is retained, compressing the short-scaffold peak near the left edge. `plot_img_scaffold_lengths.py` and its external configuration
+uses 60 equal-width bins in log(length) and logarithmic axes as requested. The
+full length range is retained, including the sparse long-scaffold tail. `plot_img_scaffold_lengths.py` and its external configuration
 preserve the calculation; complete bin counts and fingerprints are under
 `IMG_mapped_scaffold_length_distribution_20261110` in the project evidence JSON.
 This includes pending DNA records; mapping lengths do not establish retrieval.

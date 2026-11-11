@@ -158,10 +158,10 @@ checked every ID/full length. Sequence checksums and original full records are
 saved before authorized cart removal. Those download limits do not limit the
 number of proteins in a mapping request. No CDS slicing or translation is used.
 
-### Rolling maximum-size cart downloads
+### Rolling cart downloads
 
 Use `run_img_scaffold_downloads.py --config /absolute/job.json` to download an
-explicit frozen list of mapped scaffolds through successive maximum-size carts.
+explicit frozen list of mapped scaffolds through successive explicitly sized carts (currently 5,000 IDs per user instruction).
 Start from [the external configuration](../config/img-scaffold-downloads.example.json).
 Each JSON entry requires `taxon`, `scaffold`, `length`, and `selection` (the exact
 `TAXON assembled SCAFFOLD` string); preserve source URLs and protein IDs as audit
@@ -180,7 +180,7 @@ retained. The total request deadline may also change on resume. Cart capacity
 and the frozen download selection remain unchanged.
 
 Launch the same command without `--plan-only` under `nohup`. The controller
-holds a shared cart lock, fills the cart to **25,000 IDs** using the configured
+holds a shared cart lock, fills each cart to the configured **5,000-ID** target using the
 upload chunk size, verifies exact cart IDs and
 full lengths, then runs three ten-scaffold DNA export workers. Each batch gets
 its own frozen snapshot, status, validated FASTA and receipts. Full sequences
@@ -188,6 +188,7 @@ are written to the common permanent cache before cart cleanup. Once the entire
 batch passes validation, its entries are removed and removal is checked before
 the next cart is loaded. Unexpected cart entries stop the controller without
 mutation. Do not manually change the cart while the controller owns it.
+
 
 Resume with the same command. Verified downloads can finish interrupted cleanup
 without uploading the entries again. Network retries use configured delays and
@@ -203,18 +204,19 @@ records after every requested common-cache object has been revalidated.
 For the completed 73,420-protein mapping input, 73,190 proteins mapped to
 72,081 distinct scaffolds (63,629,320 nt); 230 mapping misses remain separately
 reported. Cache checks recovered 1,707 full scaffolds. The download queue is
-70,374 scaffolds (62,099,371 nt), in **25,000 + 25,000 + 20,374** cart batches.
-Two single-file 25,000-ID uploads and a 1,000-ID probe returned truncated
-HTTP-200 Loading pages without confirmed cart additions. A 100-ID upload
-succeeded with exact ID/length agreement in 42.15 seconds. The current worker
-therefore fills the 25,000-ID target in 100-ID uploads. A subsequent cart-page
-read stalled while streaming progress, so all cart requests now have a total
-90-second deadline, with bounded configured retries. The full 25,000-entry
-cart and automatic live rotation have not yet been demonstrated; only the
-fixture rotation and first 100 live entries are verified.
+70,374 scaffolds (62,099,371 nt). Following the user's revised instruction,
+use **fourteen 5,000-ID batches and one 374-ID batch**. These are planned,
+not completed, DNA retrievals.
 
-These are planned downloads, not completed retrieval counts. Evidence is in
-`IMG_max_cart_download_queue_20261110`.
+The earlier 25,000-ID target stopped after 18,100 entries were confirmed. The
+returned HTTP-200 page opened JGI's OpenID browser sign-in through JavaScript;
+this is now detected as `browser_auth_required`, with no login URL/session values
+logged or executed. The browser session was renewed. The latest instruction is to download all
+existing cart entries without clearing them first, then use 5,000-ID targets
+for future cart filling. Large uploads had also returned truncated
+Loading HTML, so use the configured 100-ID upload chunks, 90-second total
+request deadline, and bounded retries. Preserve exact membership checks.
+Evidence: `IMG_max_cart_download_queue_20261110`.
 
 ## Scaffold-length distribution from saved mappings
 
@@ -224,9 +226,9 @@ saved mappings and scaffold queues. DNA retrieval is not required to obtain it.
 scaffold JSON list, rejects invalid or conflicting lengths, and counts each
 exact taxon/scaffold pair once. Use
 [the external plotting configuration](../config/img-scaffold-lengths.example.json).
-The [PNG](../figures/IMG_mapped_scaffold_lengths.png) uses 60 equal-width length
-bins and linear count and length axes, as requested. The full range is retained,
-so rare long scaffolds compress the short-scaffold peak near the left edge. It includes all 72,081 mapped
+The [PNG](../figures/IMG_mapped_scaffold_lengths.png) uses 60 equal-width bins in
+log(length) and logarithmic count and length axes, as requested. The full range
+is retained, including the sparse long-scaffold tail. It includes all 72,081 mapped
 scaffolds, both cached and pending, rather than one count per protein.
 Their median is 536 bp, interquartile range 361–936 bp, 99th percentile 3,705 bp,
 and full range 150–1,200,893 bp. Total length is 63,629,320 nt. These are lengths
