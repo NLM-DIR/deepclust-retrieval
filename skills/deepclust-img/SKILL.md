@@ -52,9 +52,13 @@ the token used by workers. See the identity and token-activation procedure in
 
 Full project bundles and complete source files remain cached for reuse.
 
-For this user, never fill a Scaffold Cart beyond **1,000 scaffolds**. The current
-requested route is cart upload followed by cart DNA download; preserve all
-verified common-cache contigs when resetting a cart. Scaffold Search History
+The current requested route is **direct full-scaffold exports: ten scaffolds
+per request, three requests in parallel**. Use `run_img_mapped_downloads.py`
+with explicit `export_request_fields`, `selection_source=official_mapping` and
+`clear_downloaded_entries=false`; read or mutate no browser cart. Reuse the
+permanent sequence cache and retain explicit missing-FASTA reports. Cart mode
+is inactive. If cart mode is requested again, the last authorized capacity
+was 1,000 scaffolds; preserve all cached contigs when resetting a cart. Scaffold Search History
 Cart counts history lines, not scaffold selections. See the memo for status
 paths and authentication renewal.
 

@@ -2,6 +2,53 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_direct10x3_20261111": {
+      "launch": {
+        "started": "2026-11-11T12:29:23.033985-05:00",
+        "pid": 1031719,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_mapped_downloads.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/job.json"
+        ],
+        "http_export_scaffolds": 10,
+        "parallel_requests": 3,
+        "browser_cart_read": false,
+        "browser_cart_mutated": false
+      },
+      "queue": {
+        "created": "2026-11-11T12:29:22.950006-05:00",
+        "original_requested_scaffolds": 72081,
+        "previously_reported_unavailable": 21,
+        "already_cached_scaffolds": 22656,
+        "remaining_scaffolds": 49404,
+        "cache_exclusion_method": "Exact taxon, scaffold and official full length in the permanent sequence-cache catalogue; objects were validated on publication. No translation. No new cache-object rehash during this catalogue exclusion.",
+        "cache_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/sequences.sqlite",
+        "original_mapping_manifest": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/requested_scaffolds.json",
+          "sha256": "9a3c9ed410dfa2c25944278ad8d3b8e9733f240206af441a30a727096b9cd1f7"
+        },
+        "pending_sha256": "be4baca92470ffc0f70025ede1eab1eb30ab78a6102c181721e61dffc7970130",
+        "cached_manifest_sha256": "7ec2f531631cab906848bc7106bbab79dee8b9b26c0cb18515fd98c66bcbcaae"
+      },
+      "status": {
+        "started": "2026-11-11T12:29:25.172758-05:00",
+        "requested_scaffolds": 49404,
+        "completed_batches": 0,
+        "completed_scaffolds": 0,
+        "unavailable_scaffolds": 0,
+        "processed_scaffolds": 0,
+        "batch_size": 1000,
+        "browser_cart_read": false,
+        "browser_cart_mutated": false,
+        "stage": "downloading",
+        "updated": "2026-11-11T12:29:25.216853-05:00",
+        "active_batch": 1,
+        "active_batch_scaffolds": 1000,
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/001/download/status.json"
+      }
+    },
     "IMG_cart1000_transition_20261111": {
       "config": {
         "previous_job": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110",

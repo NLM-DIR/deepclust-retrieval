@@ -47,10 +47,11 @@ derivatives. For IMG/M and selected IMG/VR exports, use
 ## Current cache policies
 
 **IMG:** reuse retained source project bundles, annotation/assembly pairs,
-verified full-contig exports and common sequence objects. For the explicitly
-requested Scaffold Cart workflow, use `run_img_scaffold_downloads.py` to rotate
-the explicitly configured target (currently 1,000 IDs per user instruction); DNA exports remain ten scaffolds per request
-with the configured concurrency. Validate full IDs/lengths and durable common
+verified full-contig exports and common sequence objects. For the current explicitly requested direct workflow,
+use `run_img_mapped_downloads.py`: ten full scaffolds per HTTP request and three
+parallel requests, with no cart reads or mutations. Reuse the common sequence
+cache; keep input/mapping fingerprints and missing-FASTA outcomes. The previous
+cart workflow is inactive; its last authorized capacity was 1,000 IDs. Validate full IDs/lengths and durable common
 cache objects before cart removal and the next batch. Retain source files and
 contig byte locations; do not create all-project gene indexes. The downstream
 search is TBLASTN against full contigs. Do not delete local IMG cache contents

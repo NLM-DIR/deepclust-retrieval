@@ -1,8 +1,8 @@
 {
   "input": "/absolute/path/requested_scaffolds.json",
   "output": "/absolute/path/job",
-  "batch_size": 5000,
-  "max_batch_size": 5000,
+  "batch_size": 1000,
+  "max_batch_size": 1000,
   "python": "/absolute/path/repository/.venv/bin/python",
   "download": {
     "source_settings": "/absolute/path/repository/scripts/deepclust/source_releases.json",
@@ -44,7 +44,7 @@
       ],
       [
         "_section_ScaffoldCart_exportFasta",
-        "Fasta Nucleic Acid File"
+        "Export Data"
       ]
     ],
     "skip_missing_fasta": true,

@@ -109,8 +109,9 @@ the shared cache and freezes a missing-list checksum. Rotate explicitly configur
 verify membership, export with configured workers, validate/cache all DNA, then
 verify removal before loading the next batch. Never mix a user's unrelated cart
 entries into a download. Common cart and job locks prevent competing controllers.
-Current user instruction (November 11): **reduce the old cart, fill at most 1,000 scaffolds,
-then download using the cart**. The direct mapped-ID trial is stopped. Preserve
+The earlier November 11 instruction reduced carts to 1,000, but the user then
+explicitly switched to direct ten-scaffold exports with three parallel requests.
+The cart controller is stopped. Preserve
 its 550 verified contigs in the shared cache; do not download them again.
 Do not fill a cart beyond 1,000 even though IMG advertises 25,000 capacity.
 Use a new frozen job for a changed cart target and refreshed cache-exclusion queue.
@@ -131,13 +132,13 @@ Recognize IMG's HTTP-200 `window.open` redirect to official JGI OpenID sign-in a
 state/challenge. Import newly saved Copy-as-cURL text into the private cookie
 jar without executing it; instantiate new HTTP sessions. No fixed lifetime is known.
 
-The optional `run_img_mapped_downloads.py` direct-export runner is preserved for
-explicitly requested use. Its official-mapping manifest is fingerprinted; IDs,
+The current `run_img_mapped_downloads.py` direct-export runner is explicitly
+authorized for ten-scaffold HTTP requests and three parallel requests. Its official-mapping manifest is fingerprinted; IDs,
 full lengths, export type and returned FASTA are checked. Explicit external
 `export_request_fields` send a normal full-scaffold POST without cart rendering;
 `selection_source=official_mapping` and `clear_downloaded_entries=false` are
 required. The verified ten-scaffold probe bypassed a stalled cart page.
-Do not silently switch from the currently requested cart workflow.
+Do not silently switch back to cart loading or change the requested concurrency.
 
 No documented Scaffold Cart-to-Globus route was found in current official help.
 Globus staging uses Data Portal file IDs. The current cart export remains HTTPS.
@@ -215,3 +216,19 @@ retains 72,060 original requested scaffolds, excluding 21 unavailable outcomes
 verified in the prior completed cart receipts; those prior outcomes remain
 reported, and all positive DNA is reused from the common cache. Do not restart
 the superseded 5,000-cart job or change its frozen queue.
+
+Current active job:
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111`.
+Its root `status.json` points to the active child `transfer_status`. The outer
+1,000-record batches are local checkpoints, not carts or HTTP request sizes.
+HTTP exports are limited to ten by the external source profile and scheduled
+with `download_workers=3`. Both root and child receipts record no browser-cart
+reads or mutations. Root totals cover completed local batches; add the active
+child counts only when reporting in-progress totals. The 21 unavailable outcomes
+from completed prior carts remain excluded and documented separately.
+
+The remaining-only queue excludes 22,656 exact matching common-cache catalogue
+entries, whose objects were validated when published, plus the 21 prior gaps.
+It freezes 49,404 remaining scaffold IDs. Catalogue exclusion does not claim a
+new rehash of the existing objects. Both cached and pending manifests and their
+checksums are retained in the active job directory.

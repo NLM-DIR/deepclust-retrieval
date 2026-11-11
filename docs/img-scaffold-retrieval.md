@@ -273,16 +273,19 @@ control, `section=ScaffoldCart`, `export_type=fna-scaffold`, and exact repeated
 validated in the initial probe. A mapped-ID trial subsequently had 550 verified
 contigs in its shared-cache-backed output (ten reused from the probe, 540 new).
 That worker was stopped at the user's request to return to 5,000-ID carts; its
-DNA remains cached. This route is not the current active download workflow.
+DNA remains cached. On November 11 the user explicitly switched back to this
+direct route: ten scaffolds per HTTP request, three requests in parallel.
 
-`run_img_mapped_downloads.py` preserves this optional route with
+`run_img_mapped_downloads.py` runs the current direct route with
 [external configuration](../config/img-mapped-downloads.example.json).
 It bounds batches at the explicit configured maximum, fingerprints the official
 mapping manifest, checks each selected ID/full length against that manifest,
 and validates every returned FASTA. Explicit `export_request_fields` avoid
 re-fetching the cart page for sequence export. It reads or changes no browser
-cart and requires `clear_downloaded_entries: false`. Use only when this route
-has been requested; current production uses cart filling and cart downloads.
+cart and requires `clear_downloaded_entries: false`. Current production uses this direct route; cart controllers are stopped.
+The 1,000-record local checkpoint size is distinct from the ten-record HTTP
+request size. Cached DNA is reused, full lengths are checked, and explicit
+missing-FASTA responses are reported and skipped.
 
 ### Globus boundary
 

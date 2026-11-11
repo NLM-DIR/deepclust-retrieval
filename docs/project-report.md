@@ -533,6 +533,17 @@ cart before launching the new controller; local DNA is preserved and reused.
 The old-cart reconciliation uses an external 600-second deadline to allow its
 large page to finish. Evidence: `IMG_cart1000_transition_20261111`.
 
+The transition verified all 5,000 prior entries, cleared that cart, and launched
+the 1,000-cart controller. At 12:27 EST the user explicitly switched to **direct
+exports: ten full scaffolds per HTTP request, three requests in parallel**.
+The cart controller was stopped and the mapped-download runner launched with
+72,060 requested records, reusing the common cache. It does not read or mutate
+the browser cart. Its 1,000-record batches are local checkpoints only. The live
+cart form sends selected IDs as repeated `scaffold_oid` parameters to the same
+full-scaffold export action; direct requests avoid loading its statistics page
+before every export. The previous 21 unavailable outcomes remain reported
+separately. Evidence: `IMG_direct10x3_20261111`.
+
 A **Scaffold Search History Cart** reports saved-search history lines, not
 scaffold entries. Use Scaffold Cart membership or the Workspace Scaffold Sets
 home page's explicit scaffold count. Statistics, depth and lineage retrieval
@@ -546,7 +557,7 @@ The mapped-ID trial had **550 verified contigs**, including those ten, before
 it was stopped to return to the user's cart workflow. All remain in the common
 cache. The optional runner and external configuration are preserved; it checks
 a fingerprinted official mapping manifest and every full-length FASTA without
-reading/changing a cart. It is not the current active workflow. JGI documents
+reading/changing a cart. It became the active workflow again on November 11 as described above. JGI documents
 Globus for staged Data Portal files; no documented arbitrary Scaffold Cart-to-
 Globus route was found. Evidence: `IMG_cart5000_restart_20261110` and
 `IMG_direct_scaffold_export_20261110`.
