@@ -13,6 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
 from img_parallel_mapping import ParallelMapper
 import prepare_img_scaffold_cart as cart
+from nucleotide_common import Unresolved
 
 
 class ParallelMappingTests(unittest.TestCase):
@@ -22,12 +23,12 @@ class ParallelMappingTests(unittest.TestCase):
             def __init__(self,*args):self.base_url='https://example.org/img'
             def request(self,*args):
                 calls.append(1)
-                raise ValueError('Simulated failed request')
+                raise Unresolved('network_error', 'Simulated failed request')
         cfg=dict(base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0)
         mapper=ParallelMapper(cfg,dict(metagenome_gene_query={}),1)
         try:
             with patch('img_parallel_mapping.ImgWeb',Web):
-                with self.assertRaises(ValueError):mapper.map_rows([dict(native='G',taxon='1')])
+                with self.assertRaises(Unresolved):mapper.map_rows([dict(native='G',taxon='1')])
                 with self.assertRaises(RuntimeError):mapper.map_rows([dict(native='G',taxon='1')])
                 self.assertEqual(calls,[1])
         finally:mapper.close()

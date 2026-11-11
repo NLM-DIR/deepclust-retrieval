@@ -36,19 +36,19 @@ class DeadlineTests(unittest.TestCase):
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
             def do_GET(self):
-                self.send_response(200);self.end_headers();self.wfile.flush();reached.set();time.sleep(5)
+                self.send_response(200);self.end_headers();self.wfile.flush();reached.set();time.sleep(30)
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         try:
             with tempfile.TemporaryDirectory() as t:
                 root=Path(t);cookies=root/'cookies';cookies.write_text('# Netscape HTTP Cookie File\n');cookies.chmod(0o600)
                 settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py':{'queries':{'scaffold_cart':{'query':{'section':'ScaffoldCart','page':'index'}}}}}))
-                cfg=dict(output=str(root),export_python=sys.executable,export_timeout_seconds=2,retry_delays_seconds=[],source_settings=str(settings),base_url='http://127.0.0.1:'+str(server.server_port),cookie_file=str(cookies),timeout=[10,10],max_hops=1,request_interval=0)
+                cfg=dict(output=str(root),export_python=sys.executable,export_timeout_seconds=5,retry_delays_seconds=[],source_settings=str(settings),base_url='http://127.0.0.1:'+str(server.server_port),cookie_file=str(cookies),timeout=[60,60],max_hops=1,request_interval=0)
                 started=time.monotonic()
                 with self.assertRaises(Unresolved) as error:fetch_isolated(cfg,[dict(taxon='1',scaffold='S',length=4)])
                 self.assertEqual(error.exception.reason,'network_error')
                 self.assertTrue(reached.is_set(),'Child did not reach the local stalled HTTP endpoint')
-                self.assertLess(time.monotonic()-started,5)
+                self.assertLess(time.monotonic()-started,8)
                 self.assertFalse(list((root/'http_exports').glob('*.fna')))
         finally:server.shutdown();server.server_close()
 

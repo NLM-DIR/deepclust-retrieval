@@ -46,12 +46,15 @@ derivatives. For IMG/M and selected IMG/VR exports, use
 
 ## Current cache policies
 
-**IMG:** complete source project bundles or annotation/assembly pairs are
-explicitly authorized for the selected acquisition scope. Retain full sources,
-retrieved full contigs and FASTA byte locations for later searches. The downstream search is TBLASTN against full nucleotide contigs.
-The earlier scaffold-only policy and associated cleanup are superseded. Small
-scaffold exports remain an optional explicit route; they are not the main bulk
-workflow. Do not delete the local IMG cache to address JGI staging failures.
+**IMG:** reuse retained source project bundles, annotation/assembly pairs,
+verified full-contig exports and common sequence objects. For the explicitly
+requested Scaffold Cart workflow, use `run_img_scaffold_downloads.py` to rotate
+up to 25,000 scaffold IDs per cart; DNA exports remain ten scaffolds per request
+with the configured concurrency. Validate full IDs/lengths and durable common
+cache objects before cart removal and the next batch. Retain source files and
+contig byte locations; do not create all-project gene indexes. The downstream
+search is TBLASTN against full contigs. Do not delete local IMG cache contents
+to address JGI staging failures.
 
 **LOGAN and authorized HMP assembly searches:** retain validated BLAST databases
 and provenance; stream construction without a decompressed full assembly FASTA.

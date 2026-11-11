@@ -158,6 +158,64 @@ checked every ID/full length. Sequence checksums and original full records are
 saved before authorized cart removal. Those download limits do not limit the
 number of proteins in a mapping request. No CDS slicing or translation is used.
 
+### Rolling maximum-size cart downloads
+
+Use `run_img_scaffold_downloads.py --config /absolute/job.json` to download an
+explicit frozen list of mapped scaffolds through successive maximum-size carts.
+Start from [the external configuration](../config/img-scaffold-downloads.example.json).
+Each JSON entry requires `taxon`, `scaffold`, `length`, and `selection` (the exact
+`TAXON assembled SCAFFOLD` string); preserve source URLs and protein IDs as audit
+fields. Taxon/scaffold pairs must be unique. All paths, credentials, runtime
+settings and source-interface controls remain explicit external inputs.
+
+Run with `--plan-only` first to verify compatible common-cache objects, prior
+qualified full-scaffold exports and source project records. Only original whole
+IMG/VR records with exact stored source identity, length and checksum qualify;
+viral regions do not replace parent scaffolds. Imported records are saved to
+the common sequence cache. The frozen queue and its SHA-256 are retained in
+`missing_scaffolds.json` and `queue_plan.json`. Do not change the frozen inputs
+or semantic configuration when resuming an existing job. Upload chunk size
+may change on resume; the original request and every resume configuration are
+retained. The total request deadline may also change on resume. Cart capacity
+and the frozen download selection remain unchanged.
+
+Launch the same command without `--plan-only` under `nohup`. The controller
+holds a shared cart lock, fills the cart to **25,000 IDs** using the configured
+upload chunk size, verifies exact cart IDs and
+full lengths, then runs three ten-scaffold DNA export workers. Each batch gets
+its own frozen snapshot, status, validated FASTA and receipts. Full sequences
+are written to the common permanent cache before cart cleanup. Once the entire
+batch passes validation, its entries are removed and removal is checked before
+the next cart is loaded. Unexpected cart entries stop the controller without
+mutation. Do not manually change the cart while the controller owns it.
+
+Resume with the same command. Verified downloads can finish interrupted cleanup
+without uploading the entries again. Network retries use configured delays and
+reconcile uncertain uploads against live membership before repeating them.
+The configured total request deadline also bounds progress-streaming cart
+responses; these deadlines run on the main thread or in isolated export
+processes. Isolated DNA exports have an additional configured process deadline; exhausted retries or
+expired authentication checkpoint and stop. Root `status.json` names the active
+child `transfer_status`; that child reports downloaded counts. Final
+`full_scaffolds.fna` and `completion.json` cover cached plus newly downloaded
+records after every requested common-cache object has been revalidated.
+
+For the completed 73,420-protein mapping input, 73,190 proteins mapped to
+72,081 distinct scaffolds (63,629,320 nt); 230 mapping misses remain separately
+reported. Cache checks recovered 1,707 full scaffolds. The download queue is
+70,374 scaffolds (62,099,371 nt), in **25,000 + 25,000 + 20,374** cart batches.
+Two single-file 25,000-ID uploads and a 1,000-ID probe returned truncated
+HTTP-200 Loading pages without confirmed cart additions. A 100-ID upload
+succeeded with exact ID/length agreement in 42.15 seconds. The current worker
+therefore fills the 25,000-ID target in 100-ID uploads. A subsequent cart-page
+read stalled while streaming progress, so all cart requests now have a total
+90-second deadline, with bounded configured retries. The full 25,000-entry
+cart and automatic live rotation have not yet been demonstrated; only the
+fixture rotation and first 100 live entries are verified.
+
+These are planned downloads, not completed retrieval counts. Evidence is in
+`IMG_max_cart_download_queue_20261110`.
+
 ## Appendix: individual protein pages and older exports
 
 For a diagnostic request or a numeric-ID lookup needing taxon discovery, the

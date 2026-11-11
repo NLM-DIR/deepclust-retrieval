@@ -2,6 +2,188 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_max_cart_download_queue_20261110": {
+      "updated": "2026-11-10T20:02:26.966185-05:00",
+      "scope": "Only mapped scaffolds for the completed 73420-protein known-taxon input; full original nucleotide scaffolds, no translation or all-gene index",
+      "calculation": {
+        "requested_proteins": 73420,
+        "mapped_proteins": 73190,
+        "unmapped_proteins": 230,
+        "mapped_relationships": 73190,
+        "unique_taxon_scaffold_pairs": 72081,
+        "unique_taxa": 5732,
+        "definition": "Deduplicate exact taxon/scaffold pairs from the latest saved official mapping observation for each requested protein; reject conflicting full lengths"
+      },
+      "queue_plan": {
+        "prepared": "2026-11-10T19:49:45.125204-05:00",
+        "requested_scaffolds": 72081,
+        "requested_nucleotides": 63629320,
+        "cached_scaffolds": 1707,
+        "missing_scaffolds": 70374,
+        "missing_nucleotides": 62099371,
+        "cart_capacity": 25000,
+        "cart_batches": 3,
+        "missing_sha256": "e61dadbe1927e2fba376ea95874fdcc71d37d76689861a31bb6235189d111887",
+        "reused_shared": 81,
+        "reused_exports": 11,
+        "reused_IMGVR": 0,
+        "reused_project_sources": 1615
+      },
+      "cart_batch_sizes": [
+        25000,
+        25000,
+        20374
+      ],
+      "runtime": {
+        "cart_capacity": 25000,
+        "upload_chunk_size": 100,
+        "download_workers": 3,
+        "export_scaffolds_per_request": 10,
+        "total_request_deadline_seconds": 90,
+        "export_process_deadline_seconds": 180,
+        "retry_delays_seconds": [
+          30,
+          60,
+          120
+        ]
+      },
+      "launch": {
+        "pid": 3373916,
+        "started": "2026-11-10T20:01:02.519870-05:00",
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/job.json"
+        ],
+        "script_sha256": "868d3ecf24b583a5d98ac33b53b2ff8277aff47a8ab8d79c2abe2705685bc1b1",
+        "reason": "Apply total 90-second request deadline, bounded retries, and truncated-page rejection"
+      },
+      "live_progress_snapshot": {
+        "started": "2026-11-10T20:01:05.231391-05:00",
+        "requested_scaffolds": 72081,
+        "completed_cart_batches": 0,
+        "downloaded_scaffolds": 0,
+        "prepared": "2026-11-10T19:49:45.125204-05:00",
+        "requested_nucleotides": 63629320,
+        "cached_scaffolds": 1707,
+        "missing_scaffolds": 70374,
+        "missing_nucleotides": 62099371,
+        "cart_capacity": 25000,
+        "cart_batches": 3,
+        "missing_sha256": "e61dadbe1927e2fba376ea95874fdcc71d37d76689861a31bb6235189d111887",
+        "reused_shared": 81,
+        "reused_exports": 11,
+        "reused_IMGVR": 0,
+        "reused_project_sources": 1615,
+        "stage": "filling_cart",
+        "updated": "2026-11-10T20:01:59.753223-05:00",
+        "active_cart_batch": 1,
+        "active_batch_scaffolds": 25000,
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/cart_batches/001/download/status.json",
+        "cart_entries_present": 1300,
+        "cart_entries_to_add": 23800
+      },
+      "live_validation": "100-ID upload matched exact IDs/full lengths; resumed worker reconciled additional in-scope cart entries and continues filling. Full 25000-entry cart and live automatic rotation are not yet verified. No newly downloaded DNA at this receipt.",
+      "service_issue": "Two 25000-ID uploads and a 1000-ID probe returned truncated HTTP-200 Loading pages after about 62 seconds, without immediate cart confirmation. Subsequent cart reads can stream progress indefinitely without a total deadline. Never treat missing table HTML as proof of an empty or cleared cart; reconcile membership after uncertain mutations.",
+      "validation": {
+        "img_provider_tests": "92 tests passed",
+        "test_log": {
+          "path": "/tmp/img-cart-provider-tests.log",
+          "bytes": 38629,
+          "sha256": "d2abc00beb441eb35582dd990586d9717418a0a00cd07bdc93224ce434eadfe1"
+        },
+        "new_coverage": [
+          "25001-entry rotation and interrupted resume with upload chunk change",
+          "shared cache, prior export and project-source reuse before requests",
+          "completed DNA cleanup when live cart is already empty",
+          "truncated HTML cannot prove an empty cart",
+          "local progress-streaming HTTP server cannot extend total request deadline"
+        ],
+        "existing_fixture_repairs": [
+          "Network-stop fixture now raises a transport Unresolved error rather than a ValueError that correctly represents a skippable mapping failure",
+          "Stalled-export test allows five seconds for cold child startup and stalls server for thirty seconds, retaining a real bounded process deadline"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
+          "bytes": 12551465,
+          "sha256": "8c19389930a55dee049d9326ee535811836d37ef4ed0d49d61c5785675655561"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/missing_scaffolds.json",
+          "bytes": 12252687,
+          "sha256": "e61dadbe1927e2fba376ea95874fdcc71d37d76689861a31bb6235189d111887"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/input_summary.json",
+          "bytes": 927,
+          "sha256": "7f2a9dd97b63d6cd70451f7b2a9ed7a00c8105817ba3899a4a34abc1f40d6d04"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/queue_plan.json",
+          "bytes": 452,
+          "sha256": "c314cbbc5b62524d7da12e08f7c2fe397ebcb374821383e5c3884ed08c8a0f28"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/request.json",
+          "bytes": 5730,
+          "sha256": "ee3c948cfcedcaddd7c61c4c7d5d261f58df1a46aaa90494be68dab51ffd984e"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/job.json",
+          "bytes": 5528,
+          "sha256": "cd5805e33fa28a203d9f37d15d1d4992abd8b4a9e2d4db8683ccfbd810e26a82"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/launch.current.json",
+          "bytes": 576,
+          "sha256": "da6f27cb82cfbfda93b1b3400d7cf583bc9041d7d9b401fd7d70033fa0da090d"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/first_cart_progress.json",
+          "bytes": 902,
+          "sha256": "586181460b038c5bd540d7023a8d442d09c67a511f13a0a78ee51a20347cdbe6"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
+          "bytes": 14333,
+          "sha256": "868d3ecf24b583a5d98ac33b53b2ff8277aff47a8ab8d79c2abe2705685bc1b1"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/download_img_scaffold_cart.py",
+          "bytes": 14863,
+          "sha256": "a904e510a1f70fdb10cb7036c9172b27a3fccdc1440577466a0d5ec79d2d5a55"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_scaffold_cart.py",
+          "bytes": 8789,
+          "sha256": "c755dab5812f631d8f4b8e5b7b783594fa26f729cd7c38f41e155bd97a7ac347"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_scaffold_web.py",
+          "bytes": 19496,
+          "sha256": "b7892a03cbf564f10bec35ba53235c33ddb4427d655ea724d9c84847a89b48ff"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_request_retry.py",
+          "bytes": 1600,
+          "sha256": "e4bd42b71a1cd9d4ed7fe198f288349d96abfbed3b20c9ae69e7b4600d6a9ec7"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/source_releases.json",
+          "bytes": 7075,
+          "sha256": "10852da3cbdb9409eac4ae2a9b735dc3380f1ad8d49242443eb352c4eb445a6b"
+        },
+        {
+          "path": "reports/project_report.pdf",
+          "bytes": 211444,
+          "sha256": "0b794129d2020e1787c06a0bae791e643efa1cadec6d8926283fe304103a3ab8"
+        }
+      ],
+      "pdf_review": "Updated page 16 rendered and visually reviewed; queue, deadline, planned-versus-completed distinction and permanent cache policy are readable."
+    },
     "IMG_batch_mapping_current_documentation_20261110": {
       "updated": "2026-11-10T17:56:14.371409-05:00",
       "guide": "docs/img-scaffold-retrieval.md",

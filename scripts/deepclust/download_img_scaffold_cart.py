@@ -191,13 +191,20 @@ def download(cfg):
         write_json(out/'download_verified.json',validation);report('download_verified')
         if cfg['clear_downloaded_entries']:
             report('clearing_saved_entries')
-            remove_cart_selections(web,ctl,expected)
+            # A prior removal may have succeeded despite a lost response. Re-read
+            # membership and remove only still-present, durably verified entries.
+            text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));before=set()
+            for row in table_records(web,text,url):
+                for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
+                    before.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
+            remove_cart_selections(web,ctl,expected&before)
             text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));remaining=table_records(web,text,url);current=set()
             for row in remaining:
                 for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
                     current.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
             if expected&current:raise ValueError('Some saved entries remain in the cart')
-            state.update(removed_scaffolds=len(expected),cart_remaining_entries=len(remaining));write_json(out/'cart_cleanup_verified.json',dict(verified=now(),removed_scaffolds=len(expected),remaining_entries=len(remaining),additional_entries_preserved=len(current-expected)))
+            if not before-expected<=current:raise ValueError('Unrelated cart entries changed during cleanup')
+            state.update(removed_scaffolds=len(expected),cart_remaining_entries=len(remaining));write_json(out/'cart_cleanup_verified.json',dict(verified=now(),removed_scaffolds=len(expected),removed_this_attempt=len(expected&before),remaining_entries=len(remaining),additional_entries_preserved=len(current-expected)))
         report('complete');return state
 
 

@@ -503,6 +503,21 @@ verified in the completed **5,000-scaffold / 11,895,880-nt** run. Records and
 checksums are durable before authorized cart cleanup. No CDS slicing or
 translation is part of this retrieval.
 
+The rolling controller `run_img_scaffold_downloads.py` now fills verified carts
+up to 25,000 IDs, downloads and caches each complete batch, verifies removal,
+and proceeds to the next batch. It resumes from frozen queues and receipts;
+unrelated cart entries stop processing without mutation. Runtime settings and
+paths are external in `config/img-scaffold-downloads.example.json`.
+For the completed 73,420-protein mapping input, 73,190 proteins mapped to
+72,081 distinct full scaffolds (63,629,320 nt), with 230 mapping misses reported.
+Cache checks recovered 1,707 scaffolds, leaving 70,374 (62,099,371 nt) queued as
+**25,000 + 25,000 + 20,374**. Queue counts are not completed-download counts.
+Single-file uploads of 25,000 IDs returned truncated HTTP-200 Loading pages;
+a 100-ID upload was verified. The worker retains the 25,000-ID cart target,
+fills it in 100-ID uploads, and bounds streaming cart requests with a total
+90-second deadline and configured retries. Live full-cart rotation remains
+unverified. Evidence: `IMG_max_cart_download_queue_20261110`.
+
 ## What the Data Portal Elasticsearch index contains
 
 JGI Data Portal searches **file descriptors**, not GFF/FASTA contents. A file document includes its file ID, name, size, checksum, readiness, IMG taxon and analysis-project metadata. API results group files under `organisms[]`, often using JGI analysis-project groups. Search may return other files from the same group, so project/version and file-role matching must still be verified locally.

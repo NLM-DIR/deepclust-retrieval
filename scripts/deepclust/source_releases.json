@@ -105,6 +105,7 @@
         }
       },
       "scaffold_cart": {
+        "max_cart_scaffolds": 25000,
         "query": {
           "section": "ScaffoldCart",
           "page": "index"

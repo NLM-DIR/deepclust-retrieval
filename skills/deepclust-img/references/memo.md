@@ -99,6 +99,28 @@ concurrent exports verified. These are DNA limits, not the protein batch size.
 Save full FASTA IDs, lengths and checksums before authorized cart cleanup.
 The batch mapper does not create a Gene Cart or all-project gene index.
 
+For an explicitly requested maximum-size cart workflow, use
+`run_img_scaffold_downloads.py --config /absolute/job.json`, first with
+`--plan-only`, then under nohup without that flag. The external config example
+is `config/img-scaffold-downloads.example.json`; the guide documents every stage.
+The input is a frozen unique taxon/scaffold JSON list with official lengths and
+exact selection strings. Cache planning imports compatible whole records into
+the shared cache and freezes a missing-list checksum. Rotate 25,000-ID carts,
+verify membership, export with configured workers, validate/cache all DNA, then
+verify removal before loading the next batch. Never mix a user's unrelated cart
+entries into a download. Common cart and job locks prevent competing controllers.
+Resume the same semantic config; upload chunk size may change, with every
+resume config audited. Cart capacity is distinct from upload chunk size. Treat
+truncated HTTP-200 Loading pages as service failures, never as empty-cart
+proof. Use the external total request deadline for progress-streaming cart
+responses; it requires a main thread or isolated export process. A 25,000-ID
+single-file upload is not established: the live probe failed with truncated
+Loading HTML, while a 100-ID upload passed. Fill to the requested cart capacity
+using explicitly configured upload chunks. Verified DNA can replay cleanup without refilling the
+cart. All authentication/schema/exhausted-network errors stop with checkpoints.
+Read the active child status path from root `status.json`; do not report planned
+counts as completed retrievals. Final aggregate covers every requested scaffold.
+
 The route was discovered in historical public IMG-ProPortal source, commit
 `a913052644cfffa5ddc8ec93d6ce1b65e65e4040` (2018-04-25), then verified live.
 Old `.sdb`/ZIP paths describe internal server files, not public downloads or proof

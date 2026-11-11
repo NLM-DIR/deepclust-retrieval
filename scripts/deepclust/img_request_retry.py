@@ -20,6 +20,11 @@ def retry_delays(cfg, option):
 
 def configure(web, cfg):
     web.retry_delays = retry_delays(cfg,'retry_delays_seconds')
+    if 'request_deadline_seconds' in cfg:
+        deadline = cfg['request_deadline_seconds']
+        if not isinstance(deadline, (int, float)) or deadline <= 0:
+            raise ValueError('Total request deadline must be positive')
+        web.request_deadline_seconds = deadline
     if cfg.get('request_log'):
         path = Path(cfg['request_log'])
         path.parent.mkdir(parents=True, exist_ok=True)

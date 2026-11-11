@@ -17,7 +17,13 @@ def table_records(web, text, url):
     source = re.search(r'new\s+YAHOO\.util\.DataSource\(\s*["\']([^"\']+)', text)
     initial = re.search(r'initialRequest\s*:\s*["\']([^"\']*)', text)
     if not source:
-        return []
+        # An HTTP-200 response can terminate at the Loading/content prefix.
+        # It must never prove that a cart was cleared or an upload was absent.
+        if re.search(r'\b0\s+scaffolds?\s+in\s+cart\b', text, re.I):
+            return []
+        if re.search(r'<div\s+id=["\']content_other["\']>\s*$', text, re.I):
+            raise Unresolved('service_unavailable', 'IMG returned a truncated Loading page without cart data')
+        raise Unresolved('cart_table_unrecognized', 'IMG returned neither a table nor an explicit empty cart')
     target = urljoin(url, html.unescape(source[1])) + (html.unescape(initial[1]) if initial else '')
     records = []
     while True:

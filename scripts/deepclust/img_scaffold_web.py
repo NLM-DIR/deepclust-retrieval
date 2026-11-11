@@ -14,6 +14,8 @@ import warnings
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
 
 import requests
+import signal
+import threading
 
 from nucleotide_common import Unresolved, fasta_records, validate_nucleotide
 
@@ -249,7 +251,7 @@ class ImgWeb:
         attempt = 1
         while True:
             try:
-                return self._request_once(method,url,fields,files)
+                return self._bounded_request_once(method,url,fields,files)
             except Unresolved as error:
                 if not retryable_read or error.reason not in ('network_error','service_unavailable'):
                     raise
@@ -262,6 +264,25 @@ class ImgWeb:
                         next_attempt=attempt+1,delay_seconds=delay))
                 time.sleep(delay)
                 attempt += 1
+
+    def _bounded_request_once(self, method, url, fields, files):
+        deadline = getattr(self, 'request_deadline_seconds', None)
+        if deadline is None:
+            return self._request_once(method, url, fields, files)
+        if threading.current_thread() is not threading.main_thread():
+            raise ValueError('Total IMG request deadlines require an isolated process or main thread')
+        def expired(signum, frame):
+            if getattr(self, 'observer', None):
+                self.observer(dict(event='request_deadline', method=method, url=safe_url(url), seconds=deadline))
+            raise Unresolved('network_error', 'Total IMG request deadline exceeded')
+        previous = signal.signal(signal.SIGALRM, expired)
+        timer = signal.setitimer(signal.ITIMER_REAL, deadline)
+        try:
+            return self._request_once(method, url, fields, files)
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
+            if timer[0]: signal.setitimer(signal.ITIMER_REAL, *timer)
 
     def _request_once(self, method, url, fields=(), files=None):
         origin = urlsplit(self.base_url)
