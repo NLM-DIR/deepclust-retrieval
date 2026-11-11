@@ -2,6 +2,41 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_cart1000_transition_20261111": {
+      "config": {
+        "previous_job": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110",
+        "job_config": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/job.json",
+        "source_snapshot": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/005/snapshot.json",
+        "output": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/transition",
+        "request_deadline_seconds": 600,
+        "source_requested": 72081,
+        "previously_reported_unavailable": 21,
+        "input_scaffolds": 72060,
+        "created": "2026-11-11T12:17:29.281525-05:00"
+      },
+      "launch": {
+        "pid": 1025843,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/transition_cart.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/transition.json",
+          "--scripts",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust"
+        ]
+      },
+      "transition_status": {
+        "started": "2026-11-11T12:18:02.894537-05:00",
+        "stage": "reconciling_old_cart",
+        "updated": "2026-11-11T12:18:02.942548-05:00",
+        "request_deadline_seconds": 600
+      },
+      "script_sha256": "3934e9afd68d37140bcb631f0cf099499a7a5e7a49c97fc149524accae436af0",
+      "job_config_sha256": "2efdf84cf200c49ae04a8ac851dfd1e51a345c1afefe69965b88ccbd55f29917",
+      "input_sha256": "9a3c9ed410dfa2c25944278ad8d3b8e9733f240206af441a30a727096b9cd1f7",
+      "cart_capacity": 1000,
+      "cart_upload_size": 1000
+    },
     "IMG_bulk_file_upload_20261111": {
       "user_authorization": "upload full file with 5K scaffolds at once",
       "previous_cart_upload_size": 100,

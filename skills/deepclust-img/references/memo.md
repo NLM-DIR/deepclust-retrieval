@@ -105,14 +105,14 @@ For an explicitly requested maximum-size cart workflow, use
 is `config/img-scaffold-downloads.example.json`; the guide documents every stage.
 The input is a frozen unique taxon/scaffold JSON list with official lengths and
 exact selection strings. Cache planning imports compatible whole records into
-the shared cache and freezes a missing-list checksum. Rotate 25,000-ID carts,
+the shared cache and freezes a missing-list checksum. Rotate explicitly configured carts,
 verify membership, export with configured workers, validate/cache all DNA, then
 verify removal before loading the next batch. Never mix a user's unrelated cart
 entries into a download. Common cart and job locks prevent competing controllers.
-Current user instruction: **clear the old cart, fill at most 5,000 scaffolds,
+Current user instruction (November 11): **reduce the old cart, fill at most 1,000 scaffolds,
 then download using the cart**. The direct mapped-ID trial is stopped. Preserve
 its 550 verified contigs in the shared cache; do not download them again.
-Do not fill a cart beyond 5,000 even though IMG advertises 25,000 capacity.
+Do not fill a cart beyond 1,000 even though IMG advertises 25,000 capacity.
 Use a new frozen job for a changed cart target and refreshed cache-exclusion queue.
 
 Scaffold Search History Cart counts saved-search history lines, not scaffolds.
@@ -149,8 +149,9 @@ proof. Use the external total request deadline for progress-streaming cart
 responses; it requires a main thread or isolated export process. A 25,000-ID
 single-file upload is not established: the live probe failed with truncated
 Loading HTML, while a 100-ID upload passed. The user subsequently requested
-one file containing up to 5,000 IDs per cart; set external `cart_upload_size`
-to 5,000. The November 11 full-file probe returned truncated Loading HTML
+one file containing up to 5,000 IDs per cart; that target was superseded by
+1,000 IDs on November 11 after cart-page retries exhausted the 90-second
+deadline. Set both `cart_capacity` and `cart_upload_size` to 1,000. The November 11 full-file probe returned truncated Loading HTML
 after 64.88 seconds, and the immediate membership check remained at 2,900
 of the intended 5,000 entries. A submitted file is not proof of an accepted
 upload. Reconcile delayed server changes before retrying only missing IDs;
@@ -204,3 +205,13 @@ One taxon can contain both retrievable and missing scaffold records. Do not
 label an entire project absent from a per-record `Fasta file not found.` reply.
 The root completion must partition its frozen request into DNA and reported
 gaps before moving on. Keep cart targets at or below 5,000.
+
+The 1,000-cart replacement job is
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111`.
+Its `transition/status.json` records reconciliation/removal of the old known cart
+with an externally configured 600-second request deadline. It launches the new
+controller only after actual empty membership is verified. The new input
+retains 72,060 original requested scaffolds, excluding 21 unavailable outcomes
+verified in the prior completed cart receipts; those prior outcomes remain
+reported, and all positive DNA is reused from the common cache. Do not restart
+the superseded 5,000-cart job or change its frozen queue.

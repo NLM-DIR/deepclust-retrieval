@@ -161,7 +161,7 @@ number of proteins in a mapping request. No CDS slicing or translation is used.
 ### Rolling cart downloads
 
 Use `run_img_scaffold_downloads.py --config /absolute/job.json` to download an
-explicit frozen list of mapped scaffolds through successive explicitly sized carts (currently 5,000 IDs per user instruction).
+explicit frozen list of mapped scaffolds through successive explicitly sized carts (currently 1,000 IDs per user instruction).
 Start from [the external configuration](../config/img-scaffold-downloads.example.json).
 Each JSON entry requires `taxon`, `scaffold`, `length`, and `selection` (the exact
 `TAXON assembled SCAFFOLD` string); preserve source URLs and protein IDs as audit
@@ -180,8 +180,8 @@ retained. The total request deadline may also change on resume. Cart capacity
 and the frozen download selection remain unchanged.
 
 Launch the same command without `--plan-only` under `nohup`. The controller
-holds a shared cart lock and submits one file of up to **5,000 IDs**
-(`cart_upload_size=5000`) per empty cart. On resume it uploads only missing
+holds a shared cart lock and submits one file of up to **1,000 IDs**
+(`cart_upload_size=1000`) per empty cart. On resume it uploads only missing
 IDs. It verifies exact cart IDs and
 full lengths, then runs three ten-scaffold DNA export workers. Each batch gets
 its own frozen snapshot, status, validated FASTA and receipts. Full sequences
@@ -207,7 +207,7 @@ For the completed 73,420-protein mapping input, 73,190 proteins mapped to
 reported. The November 10 restart baseline contained **2,257 verified requested full
 scaffolds**, with **69,824** queued as thirteen 5,000-ID batches plus 4,824 IDs.
 Live progress is recorded in the job status and source evidence, separately
-counting DNA recoveries and explicit source gaps. The operating cart target is **5,000**, regardless of the
+counting DNA recoveries and explicit source gaps. The operating cart target is **1,000**, regardless of the
 provider's advertised 25,000-ID capacity.
 
 The earlier large cart was cleared after explicit user authorization. Deletion
@@ -258,7 +258,7 @@ counts valid DNA only; `unavailable_scaffolds` counts reported source gaps;
 reported gaps partition the frozen request exactly. No placeholder/error text
 is written as nucleotide sequence. Final FASTA contains recovered records only.
 Once all requested entries have a durable outcome, clear that cart and continue
-with the next batch of at most 5,000. Resume verifies sequence/report checksums
+with the next batch of at most 1,000. Resume verifies sequence/report checksums
 and reuses positive and unavailable outcomes from that frozen job.
 
 The common list records dated observations, not permanent biological absence.

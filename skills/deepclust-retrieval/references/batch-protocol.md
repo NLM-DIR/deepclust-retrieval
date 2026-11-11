@@ -49,7 +49,7 @@ derivatives. For IMG/M and selected IMG/VR exports, use
 **IMG:** reuse retained source project bundles, annotation/assembly pairs,
 verified full-contig exports and common sequence objects. For the explicitly
 requested Scaffold Cart workflow, use `run_img_scaffold_downloads.py` to rotate
-the explicitly configured target (currently 5,000 IDs per user instruction); DNA exports remain ten scaffolds per request
+the explicitly configured target (currently 1,000 IDs per user instruction); DNA exports remain ten scaffolds per request
 with the configured concurrency. Validate full IDs/lengths and durable common
 cache objects before cart removal and the next batch. Retain source files and
 contig byte locations; do not create all-project gene indexes. The downstream

@@ -503,7 +503,7 @@ verified in the completed **5,000-scaffold / 11,895,880-nt** run. Records and
 checksums are durable before authorized cart cleanup. No CDS slicing or
 translation is part of this retrieval.
 
-The active rolling controller `run_img_scaffold_downloads.py` uses **5,000-ID
+The November 10 rolling controller `run_img_scaffold_downloads.py` used **5,000-ID
 cart batches**. It fills and verifies a cart, downloads/cache-checks complete
 scaffolds, verifies removal after successful DNA retrieval, then fills the next
 cart. The earlier large cart was cleared under explicit authorization, with
@@ -521,6 +521,17 @@ submission returned truncated Loading HTML after 64.88 seconds, with 2,900
 entries still verified immediately afterward. This is an unconfirmed upload,
 not a completed 5,000-ID load. Exact membership is reconciled before retries.
 Evidence: `IMG_bulk_file_upload_20261111`.
+
+At 12:10 EST the fifth cart stopped after cart-page reads exhausted the
+90-second deadline and configured retries. Four carts had completed: 19,979
+new full scaffolds and 21 explicit unavailable outcomes, plus 2,257 previously
+cached scaffolds (22,236 positive recoveries). The user then reduced the target
+to **1,000 scaffolds per cart**, uploaded as one file. A replacement frozen job
+retains the original 72,081-ID scope through 72,060 input records plus the 21
+previously reported gaps. Its transition verifies and clears only the old known
+cart before launching the new controller; local DNA is preserved and reused.
+The old-cart reconciliation uses an external 600-second deadline to allow its
+large page to finish. Evidence: `IMG_cart1000_transition_20261111`.
 
 A **Scaffold Search History Cart** reports saved-search history lines, not
 scaffold entries. Use Scaffold Cart membership or the Workspace Scaffold Sets
