@@ -524,8 +524,8 @@ interquartile range **361–936 bp**, 99th percentile **3,705 bp**, and full ran
 **150–1,200,893 bp**; total length is **63,629,320 nt**. Each scaffold is counted
 once, regardless of the number of mapped proteins. The
 [length-distribution PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/IMG_mapped_scaffold_lengths.png)
-uses 60 logarithmic length bins and logarithmic axes to show the sparse long
-scaffold tail. `plot_img_scaffold_lengths.py` and its external configuration
+uses 60 equal-width length bins and linear axes as requested. The full length
+range is retained, compressing the short-scaffold peak near the left edge. `plot_img_scaffold_lengths.py` and its external configuration
 preserve the calculation; complete bin counts and fingerprints are under
 `IMG_mapped_scaffold_length_distribution_20261110` in the project evidence JSON.
 This includes pending DNA records; mapping lengths do not establish retrieval.

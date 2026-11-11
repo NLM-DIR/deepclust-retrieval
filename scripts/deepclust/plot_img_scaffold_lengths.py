@@ -31,7 +31,10 @@ def run(cfg):
     if not isinstance(bins, int) or bins < 1:
         raise ValueError('histogram_bins must be a positive integer')
     lower, upper = int(values.min()), int(values.max())
-    edges = np.geomspace(lower, upper if upper > lower else lower + 1, bins + 1)
+    if cfg['length_scale'] not in ('linear', 'log') or cfg['count_scale'] not in ('linear', 'log'):
+        raise ValueError('Axis scales must be linear or log')
+    make_edges = np.geomspace if cfg['length_scale']=='log' else np.linspace
+    edges = make_edges(lower, upper if upper > lower else lower + 1, bins + 1)
     edges[0], edges[-1] = lower, upper if upper > lower else lower + 1
     counts, edges = np.histogram(values, bins=edges)
     if int(counts.sum()) != len(values):
@@ -43,12 +46,13 @@ def run(cfg):
     fig, ax = plt.subplots(figsize=cfg['figure_inches'])
     ax.bar(edges[:-1], counts, width=np.diff(edges), align='edge',
            color=cfg['color'], edgecolor='white', linewidth=.35)
-    ax.set(xscale='log', yscale=cfg['count_scale'], xlim=(edges[0], edges[-1]),
-        xlabel='Full scaffold length (bp; logarithmic scale)',
+    ax.set(xscale=cfg['length_scale'], yscale=cfg['count_scale'], xlim=(edges[0], edges[-1]),
+        xlabel='Full scaffold length (bp)' + ('; logarithmic scale' if cfg['length_scale']=='log' else ''),
         ylabel='Distinct scaffolds per length bin' + (' (log scale)' if cfg['count_scale']=='log' else ''))
     if cfg['count_scale']=='log':
         ax.set_ylim(bottom=.8)
-    ax.xaxis.set_major_locator(LogLocator(base=10))
+    if cfg['length_scale']=='log':
+        ax.xaxis.set_major_locator(LogLocator(base=10))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, pos:f'{x:,.0f}'))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda x, pos:f'{x:,.0f}'))
     ax.spines[['top', 'right']].set_visible(False)
@@ -59,8 +63,9 @@ def run(cfg):
     fig.suptitle(cfg['title'], fontsize=15, fontweight='bold', y=.97)
     fig.text(.5, .91, f'{len(values):,} distinct scaffolds  |  Median: {median:,.0f} bp  |  '
              f'99th percentile: {p99:,.0f} bp', ha='center', fontsize=10)
+    bin_unit = 'log(length)' if cfg['length_scale']=='log' else 'length (bp)'
     fig.text(.5, .028, f'Official IMG mapping lengths; one count per taxon/scaffold pair. '
-             f'{bins} equal-width bins in log(length).\n'
+             f'{bins} equal-width bins in {bin_unit}.\n'
              'Includes cached and pending scaffolds; lengths do not imply completed DNA retrieval.',
              ha='center', fontsize=9, color='#444444')
     fig.tight_layout(rect=(0, .09, 1, .88))

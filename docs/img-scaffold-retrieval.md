@@ -224,8 +224,9 @@ saved mappings and scaffold queues. DNA retrieval is not required to obtain it.
 scaffold JSON list, rejects invalid or conflicting lengths, and counts each
 exact taxon/scaffold pair once. Use
 [the external plotting configuration](../config/img-scaffold-lengths.example.json).
-The [PNG](../figures/IMG_mapped_scaffold_lengths.png) uses 60 logarithmic length
-bins and logarithmic count and length axes. It includes all 72,081 mapped
+The [PNG](../figures/IMG_mapped_scaffold_lengths.png) uses 60 equal-width length
+bins and linear count and length axes, as requested. The full range is retained,
+so rare long scaffolds compress the short-scaffold peak near the left edge. It includes all 72,081 mapped
 scaffolds, both cached and pending, rather than one count per protein.
 Their median is 536 bp, interquartile range 361–936 bp, 99th percentile 3,705 bp,
 and full range 150–1,200,893 bp. Total length is 63,629,320 nt. These are lengths

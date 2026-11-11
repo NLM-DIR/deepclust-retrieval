@@ -3,7 +3,7 @@
   "output_png": "/absolute/path/IMG_mapped_scaffold_lengths.png",
   "receipt": "/absolute/path/job/length_histogram_receipt.json",
   "histogram_bins": 60,
-  "count_scale": "log",
+  "count_scale": "linear",
   "percentiles": [
     25,
     50,
@@ -18,5 +18,6 @@
   ],
   "dpi": 180,
   "color": "#277da8",
-  "title": "IMG/M mapped full-scaffold length distribution"
+  "title": "IMG/M mapped full-scaffold length distribution",
+  "length_scale": "linear"
 }
