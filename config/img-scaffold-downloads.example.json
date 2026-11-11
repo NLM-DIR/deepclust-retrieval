@@ -8,7 +8,7 @@
   ],
   "cached_imgvr_fastas": [],
   "progress_interval": 500,
-  "cart_capacity": 25000,
+  "cart_capacity": 5000,
   "cart_upload_size": 100,
   "cart_retry_delays_seconds": [
     30,

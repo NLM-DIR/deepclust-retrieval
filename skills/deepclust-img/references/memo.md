@@ -109,6 +109,39 @@ the shared cache and freezes a missing-list checksum. Rotate 25,000-ID carts,
 verify membership, export with configured workers, validate/cache all DNA, then
 verify removal before loading the next batch. Never mix a user's unrelated cart
 entries into a download. Common cart and job locks prevent competing controllers.
+Current user instruction: **clear the old cart, fill at most 5,000 scaffolds,
+then download using the cart**. The direct mapped-ID trial is stopped. Preserve
+its 550 verified contigs in the shared cache; do not download them again.
+Do not fill a cart beyond 5,000 even though IMG advertises 25,000 capacity.
+Use a new frozen job for a changed cart target and refreshed cache-exclusion queue.
+
+Scaffold Search History Cart counts saved-search history lines, not scaffolds.
+Actual scaffold membership is at `section=ScaffoldCart&page=index`. A lightweight
+count is available at `section=WorkspaceScafSet&page=home` in the explicit
+"You have N Scaffold(s) in your cart" text. A streaming page's header may be old.
+Statistics/depth/lineage progress is cart display work, not DNA delivery.
+When explicitly clearing a large cart, use known selections in disjoint chunks
+of at most 5,000; verify membership/count after uncertain mutation responses.
+The 25,000-selection delete returned HTTP 200 without confirmed removal; smaller
+chunks reduced the count to zero. Do not infer a service parameter limit from
+this observation. Verify the actual empty cart before loading new scaffolds.
+
+Recognize IMG's HTTP-200 `window.open` redirect to official JGI OpenID sign-in as
+`browser_auth_required`; do not follow it, execute JavaScript, or log its session
+state/challenge. Import newly saved Copy-as-cURL text into the private cookie
+jar without executing it; instantiate new HTTP sessions. No fixed lifetime is known.
+
+The optional `run_img_mapped_downloads.py` direct-export runner is preserved for
+explicitly requested use. Its official-mapping manifest is fingerprinted; IDs,
+full lengths, export type and returned FASTA are checked. Explicit external
+`export_request_fields` send a normal full-scaffold POST without cart rendering;
+`selection_source=official_mapping` and `clear_downloaded_entries=false` are
+required. The verified ten-scaffold probe bypassed a stalled cart page.
+Do not silently switch from the currently requested cart workflow.
+
+No documented Scaffold Cart-to-Globus route was found in current official help.
+Globus staging uses Data Portal file IDs. The current cart export remains HTTPS.
+
 Resume the same semantic config; upload chunk size may change, with every
 resume config audited. Cart capacity is distinct from upload chunk size. Treat
 truncated HTTP-200 Loading pages as service failures, never as empty-cart
@@ -138,3 +171,13 @@ before downloading DNA. Use `plot_img_scaffold_lengths.py` with the external
 scaffold list. Count exact taxon/scaffold pairs once, reject conflicting lengths,
 and keep mapping-derived lengths separate from completed DNA retrieval counts.
 Input/PNG hashes, bin counts and statistics belong in the common evidence JSON.
+
+## Active cart job status entry point
+
+Current cart-based job (started 2026-11-10 23:24 EST):
+`IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110`.
+Read root `status.json`, then its active `transfer_status` for DNA counts;
+cart filling is not DNA download progress. `queue_plan.json` contains the frozen
+2257-cache / 69824-missing split. Common mappings and sequences remain in the
+provider-wide databases, independent of this job. The older direct trial and
+large-cart jobs are stopped. Do not resume them when asked for current status.

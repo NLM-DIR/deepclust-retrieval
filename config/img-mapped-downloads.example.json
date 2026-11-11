@@ -1,0 +1,51 @@
+{
+  "input": "/absolute/path/requested_scaffolds.json",
+  "output": "/absolute/path/job",
+  "batch_size": 5000,
+  "max_batch_size": 5000,
+  "python": "/absolute/path/repository/.venv/bin/python",
+  "download": {
+    "source_settings": "/absolute/path/repository/scripts/deepclust/source_releases.json",
+    "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+    "cookie_file": "/absolute/path/private/img_browser.cookies",
+    "timeout": [
+      15,
+      90
+    ],
+    "max_hops": 4,
+    "request_interval": 1,
+    "clear_downloaded_entries": false,
+    "retry_delays_seconds": [
+      30,
+      60,
+      120
+    ],
+    "request_log": "/absolute/path/job/request_events.jsonl",
+    "scaffold_cache_database": "/absolute/path/shared/scaffolds/sequences.sqlite",
+    "scaffold_cache_objects": "/absolute/path/shared/scaffolds/objects",
+    "cache_timeout_seconds": 30,
+    "download_workers": 3,
+    "export_python": "/absolute/path/repository/.venv/bin/python",
+    "export_timeout_seconds": 180,
+    "request_deadline_seconds": 90,
+    "selection_source": "official_mapping",
+    "mapping_manifest": {
+      "path": "/absolute/path/official_mapped_scaffolds.json",
+      "sha256": "REPLACE_WITH_EXACT_MANIFEST_SHA256"
+    },
+    "export_request_fields": [
+      [
+        "section",
+        "ScaffoldCart"
+      ],
+      [
+        "export_type",
+        "fna-scaffold"
+      ],
+      [
+        "_section_ScaffoldCart_exportFasta",
+        "Fasta Nucleic Acid File"
+      ]
+    ]
+  }
+}

@@ -52,6 +52,12 @@ the token used by workers. See the identity and token-activation procedure in
 
 Full project bundles and complete source files remain cached for reuse.
 
+For this user, never fill a Scaffold Cart beyond **5,000 scaffolds**. The current
+requested route is cart upload followed by cart DNA download; preserve all
+verified common-cache contigs when resetting a cart. Scaffold Search History
+Cart counts history lines, not scaffold selections. See the memo for status
+paths and authentication renewal.
+
 For failed tape-restoration submissions or missing web requests, read the
 [JGI restoration diagnostics](references/restoration-diagnostics.md). Distinguish
 provider staging capacity from personal quota and local storage. Never describe a

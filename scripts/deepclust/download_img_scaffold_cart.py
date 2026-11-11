@@ -24,16 +24,27 @@ from script_config import ArgumentParser,default_value
 from img_contig_cache import ContigCache
 
 
-def export_existing(web,controls,entries):
-    text,url=web.request('get',web.base_url+'?'+urlencode(controls['query']))
-    forms=[(f,b) for f in Page(text).forms for b in f['buttons'] if b.get('name')==controls['export_button']]
-    if len(forms)!=1:raise ValueError('Expected one existing full-scaffold export form')
-    form,button=forms[0]
-    if tuple(controls['full_scaffold_option']) not in form['fields']:raise ValueError('Full-scaffold nucleotide export is not selected')
-    fields=[(n,v) for n,v in form['fields'] if n!=controls['selection_field']]
-    fields.extend((controls['selection_field'],e['selection']) for e in entries)
-    fields.append((button['name'],button['value']))
-    body,_=web.request(form['method'],urljoin(url,form['action']),fields)
+def export_existing(web,controls,entries,request_fields=None):
+    if request_fields is not None:
+        fields=[tuple(pair) for pair in request_fields]
+        if tuple(controls['full_scaffold_option']) not in fields:
+            raise ValueError('Direct export must explicitly request full-scaffold DNA')
+        if sum(name==controls['export_button'] for name,value in fields)!=1:
+            raise ValueError('Direct export requires the verified full-scaffold export control')
+        if any(name==controls['selection_field'] for name,value in fields):
+            raise ValueError('Direct export selection must come only from the frozen snapshot')
+        fields.extend((controls['selection_field'],e['selection']) for e in entries)
+        body,_=web.request('post',web.base_url,fields)
+    else:
+        text,url=web.request('get',web.base_url+'?'+urlencode(controls['query']))
+        forms=[(f,b) for f in Page(text).forms for b in f['buttons'] if b.get('name')==controls['export_button']]
+        if len(forms)!=1:raise ValueError('Expected one existing full-scaffold export form')
+        form,button=forms[0]
+        if tuple(controls['full_scaffold_option']) not in form['fields']:raise ValueError('Full-scaffold nucleotide export is not selected')
+        fields=[(n,v) for n,v in form['fields'] if n!=controls['selection_field']]
+        fields.extend((controls['selection_field'],e['selection']) for e in entries)
+        fields.append((button['name'],button['value']))
+        body,_=web.request(form['method'],urljoin(url,form['action']),fields)
     wanted={(e['taxon'],e['scaffold']):e for e in entries}
     return fasta_batch(body,wanted)
 
@@ -113,21 +124,43 @@ def download(cfg):
         def report(stage):
             if export_started is not None:state['export_elapsed_seconds']=round(time.monotonic()-export_started,3)
             state.update(stage=stage,updated=now());write_json(out/'status.json',state);print(json.dumps(state),flush=True)
-        report('checking_cart')
-        text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));live=table_records(web,text,url)
-        selections=set()
-        for row in live:
-            for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
-                selections.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
         expected={e['selection'] for e in entries}
-        # If a previous run finished its removal, verify the durable output first.
-        if not expected<=selections and not (out/'full_scaffolds.fna').exists():raise ValueError('Frozen scaffold selection is missing from the live cart')
+        if cfg.get('selection_source','cart')=='official_mapping':
+            if cfg['clear_downloaded_entries']:
+                raise ValueError('Direct mapped exports must preserve the browser cart')
+            if not cfg.get('export_request_fields'):
+                raise ValueError('Direct mapped exports require explicit verified request fields')
+            report('checking_mapping_manifest')
+            manifest=Path(cfg['mapping_manifest']['path']);raw=manifest.read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=cfg['mapping_manifest']['sha256']:
+                raise ValueError('Official mapping manifest fingerprint mismatch')
+            official={}
+            for entry in json.loads(raw):
+                k=(entry['taxon'],entry['scaffold'])
+                value=(entry['length'],entry['selection'])
+                if k in official and official[k]!=value:raise ValueError('Conflicting official scaffold metadata')
+                official[k]=value
+            for entry in entries:
+                if official.get((entry['taxon'],entry['scaffold']))!=(entry['length'],entry['selection']):
+                    raise ValueError('Download selection differs from official mapped scaffold manifest')
+            write_json(out/'mapped_selection_verified.json',dict(verified=now(),scaffolds=len(entries),mapping_manifest=cfg['mapping_manifest'],snapshot_sha256=identity['snapshot_sha256'],browser_cart_read=False,browser_cart_mutated=False))
+        elif cfg.get('selection_source','cart')=='cart':
+            report('checking_cart')
+            text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));live=table_records(web,text,url)
+            selections=set()
+            for row in live:
+                for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
+                    selections.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
+            if not expected<=selections and not (out/'full_scaffolds.fna').exists():raise ValueError('Frozen scaffold selection is missing from the live cart')
+        else:raise ValueError('Unknown scaffold selection source')
         batches=out/'batches';batches.mkdir(exist_ok=True);limit=ctl['max_export_scaffolds'];report('downloading')
         def fetch(missing):
             if cfg.get('export_python'):
                 return fetch_isolated(cfg,missing)
             if not hasattr(local,'web'):
                 local.web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
+            if cfg.get('export_request_fields'):
+                return export_existing(local.web,ctl,missing,cfg['export_request_fields'])
             return export_existing(local.web,ctl,missing)
         def publish(batch,path,result=None):
             if result is not None:

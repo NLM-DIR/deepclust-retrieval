@@ -503,25 +503,34 @@ verified in the completed **5,000-scaffold / 11,895,880-nt** run. Records and
 checksums are durable before authorized cart cleanup. No CDS slicing or
 translation is part of this retrieval.
 
-The rolling controller `run_img_scaffold_downloads.py` now uses **5,000-ID
-cart batches**, following the user's revised instruction. It verifies IDs and
-full lengths, downloads/cache-checks each batch, verifies cart removal, then
-loads the next batch. The latest instruction preserves the existing cart and
-requests downloading every current entry; the 5,000-ID target applies to future
-cart filling.
-Runtime settings and paths are external in
-`config/img-scaffold-downloads.example.json`.
-For the completed 73,420-protein mapping input, 73,190 proteins mapped to
-72,081 distinct full scaffolds (63,629,320 nt), with 230 mapping misses reported.
-Cache checks recovered 1,707 scaffolds, leaving 70,374 (62,099,371 nt):
-**fourteen 5,000-ID batches plus 374 IDs**. These are queue counts, not completed
-DNA retrievals. The earlier 25,000-ID target stopped after 18,100 entries were
-confirmed because the browser session redirected to JGI OpenID sign-in.
-This HTTP-200 JavaScript redirect is now classified as an authentication error,
-without following it or logging its session parameters. The browser session was renewed; the existing-cart download was requested
-without initial cart cleanup. Uploads remain configured as 100-ID chunks;
-streaming cart requests have a total 90-second deadline and bounded retries.
-Evidence: `IMG_max_cart_download_queue_20261110`.
+The active rolling controller `run_img_scaffold_downloads.py` uses **5,000-ID
+cart batches**. It fills and verifies a cart, downloads/cache-checks complete
+scaffolds, verifies removal after successful DNA retrieval, then fills the next
+cart. The earlier large cart was cleared under explicit authorization, with
+zero confirmed twice and an actual empty Scaffold Cart page verified before
+reloading. Cart contents are not sequence-cache contents: resetting a cart
+preserves all verified DNA. The shared cache now contains **2,257** requested
+scaffolds, leaving **69,824**: thirteen 5,000-ID batches plus 4,824 IDs. Runtime
+configuration is external; provider capacity does not override the user's
+5,000-ID operating limit.
+
+A **Scaffold Search History Cart** reports saved-search history lines, not
+scaffold entries. Use Scaffold Cart membership or the Workspace Scaffold Sets
+home page's explicit scaffold count. Statistics, depth and lineage retrieval
+messages describe cart rendering, not DNA downloads. Long-rendering pages can
+show old header counts. A JavaScript redirect to JGI OpenID is now classified as
+expired browser authentication. Requests have total deadlines and bounded
+retries; HTTP 200 alone proves neither a successful export nor cart removal.
+
+A direct full-scaffold export diagnostic retrieved ten exact records (12,027 nt).
+The mapped-ID trial had **550 verified contigs**, including those ten, before
+it was stopped to return to the user's cart workflow. All remain in the common
+cache. The optional runner and external configuration are preserved; it checks
+a fingerprinted official mapping manifest and every full-length FASTA without
+reading/changing a cart. It is not the current active workflow. JGI documents
+Globus for staged Data Portal files; no documented arbitrary Scaffold Cart-to-
+Globus route was found. Evidence: `IMG_cart5000_restart_20261110` and
+`IMG_direct_scaffold_export_20261110`.
 
 The saved official mapping includes full scaffold length before DNA download.
 Across the 72,081 distinct taxon/scaffold pairs, the median is **536 bp**,

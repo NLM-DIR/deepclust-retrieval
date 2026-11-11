@@ -2,6 +2,350 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_direct_scaffold_export_20261110": {
+      "updated": "2026-11-10T23:26:14.114108-05:00",
+      "probe": {
+        "stage": "download_verified",
+        "completed": "2026-11-10T23:07:27.595540-05:00",
+        "scaffolds": 10,
+        "nucleotides": 12027,
+        "all_requested_ids_and_full_lengths_verified": true,
+        "fasta_sha256": "dadd55bf1df0334c56bdd93ce5ad072bcbd2dc8b45049b0df6c4d713bc25bb5d"
+      },
+      "trial_final_child_status": {
+        "started": "2026-11-10T23:13:57.281042-05:00",
+        "resumed": "2026-11-10T23:13:57.281097-05:00",
+        "requested_scaffolds": 5000,
+        "expected_nucleotides": 6044379,
+        "downloaded_scaffolds": 550,
+        "removed_scaffolds": 0,
+        "reused_shared_scaffolds": 10,
+        "reused_transfer_scaffolds": 0,
+        "newly_downloaded_scaffolds": 540,
+        "download_workers": 3,
+        "stage": "downloading",
+        "updated": "2026-11-10T23:15:46.997197-05:00",
+        "export_elapsed_seconds": 109.062
+      },
+      "controller_status": {
+        "started": "2026-11-10T23:13:55.210242-05:00",
+        "requested_scaffolds": 70374,
+        "completed_batches": 0,
+        "completed_scaffolds": 0,
+        "batch_size": 5000,
+        "browser_cart_read": false,
+        "browser_cart_mutated": false,
+        "stage": "stopped_by_user_route_change",
+        "updated": "2026-11-10T23:13:55.274622-05:00",
+        "active_batch": 1,
+        "active_batch_scaffolds": 5000,
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct5000_20261110/batches/001/download/status.json",
+        "reason": "User requested clearing the cart, loading 5000 scaffolds and downloading through the cart; cached DNA retained"
+      },
+      "counting_note": "550 verified trial contigs = ten shared-cache records from initial probe + 540 new HTTP exports; do not add the ten probe records again. Cache before trial was 1707 requested scaffolds; updated requested-scaffold cache is 2257.",
+      "selection_source": "Exact scaffold IDs/full lengths from the fingerprinted official mapping manifest; no inference of current cart membership.",
+      "active": false,
+      "stop_reason": "User requested returning to 5000-ID cart workflow; controller/process group stopped and every completed common-cache DNA object retained.",
+      "request_fields": [
+        [
+          "section",
+          "ScaffoldCart"
+        ],
+        [
+          "export_type",
+          "fna-scaffold"
+        ],
+        [
+          "_section_ScaffoldCart_exportFasta",
+          "Fasta Nucleic Acid File"
+        ],
+        [
+          "scaffold_oid",
+          "Repeated exact taxon assembled scaffold selection from explicit input"
+        ]
+      ],
+      "validation": "Every returned FASTA ID, full length and nucleotide alphabet checked. No translation/AA validation performed. Optional runner validates official manifest SHA256 and selected tuples before any request; fixture asserts no cart GET or mutation.",
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/result.json",
+          "bytes": 270,
+          "sha256": "df3410c2e9e0d258c6da9853899bc09f16ff618c1440626646f6886bd8f178f5"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/full_scaffolds.fna",
+          "bytes": 12347,
+          "sha256": "dadd55bf1df0334c56bdd93ce5ad072bcbd2dc8b45049b0df6c4d713bc25bb5d"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/request.json",
+          "bytes": 4131,
+          "sha256": "292b0bfb874ca64cc781f11213ff7387d529a1c9f43da3b6db3127794834c1f2"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_mapped_downloads.py",
+          "bytes": 4412,
+          "sha256": "605359bddb27b5159a90c1951518e94d5943c673a280f3d62d663310bf339abc"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/download_img_scaffold_cart.py",
+          "bytes": 17339,
+          "sha256": "5549b669d3b49f48ff5b25b22581e8fd28f150ef333fbea7ed0992ab9c61ae7d"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_scaffold_export_worker.py",
+          "bytes": 2040,
+          "sha256": "c8f86de36ea7dccaf15e70ed930b68959e56b78a9b22f72591f008240fdc84a9"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_scaffold_web.py",
+          "bytes": 19771,
+          "sha256": "d96a1d96569ab5d4da744ba74b9cfe955bdb763158ed9ed2c240627330993c14"
+        }
+      ]
+    },
+    "IMG_cart5000_restart_20261110": {
+      "updated": "2026-11-10T23:26:14.060026-05:00",
+      "scope": "Latest user instruction: clear previous large scaffold cart, fill at most 5000 IDs, then download using the cart. Full original DNA only; cache preserved.",
+      "queue_plan": {
+        "prepared": "2026-11-10T23:17:05.866510-05:00",
+        "requested_scaffolds": 72081,
+        "requested_nucleotides": 63629320,
+        "cached_scaffolds": 2257,
+        "missing_scaffolds": 69824,
+        "missing_nucleotides": 61627516,
+        "cart_capacity": 5000,
+        "cart_batches": 14,
+        "missing_sha256": "99e124de3a4fe11c7ed481cd191eccc07fe861dcfce3d3afc1430455e42c907a",
+        "reused_shared": 2257,
+        "reused_exports": 0,
+        "reused_IMGVR": 0,
+        "reused_project_sources": 0
+      },
+      "current_job_config": {
+        "output": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110",
+        "entries": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
+        "mapping_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",
+        "project_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/cache.sqlite",
+        "cached_result_fastas": [
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/authenticated_cart_cli_smoke_20261106/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/authenticated_smoke_20261106/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/batch_prepare/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/live_smoke/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_01/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_02/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_03/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_04/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_05/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_06/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_07/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_08/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_09/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_10/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261106/full_contigs.fna",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261107/full_contigs.fna",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/host_scaffolds/full_contigs.fna",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/full_contigs.fna",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_download_20261109/download/full_scaffolds.fna",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/cart5000_20261110/full_scaffolds.fna"
+        ],
+        "cached_imgvr_fastas": [
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/viral_records.fna"
+        ],
+        "progress_interval": 500,
+        "cart_capacity": 5000,
+        "cart_upload_size": 100,
+        "cart_retry_delays_seconds": [
+          30,
+          60,
+          120
+        ],
+        "cart_lock": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/cart_worker.lock",
+        "python": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+        "download": {
+          "source_settings": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/source_releases.json",
+          "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+          "cookie_file": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img_browser.cookies",
+          "timeout": [
+            15,
+            90
+          ],
+          "max_hops": 4,
+          "request_interval": 1,
+          "clear_downloaded_entries": true,
+          "retry_delays_seconds": [
+            30,
+            60,
+            120
+          ],
+          "request_log": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/request_events.jsonl",
+          "scaffold_cache_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/sequences.sqlite",
+          "scaffold_cache_objects": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/objects",
+          "cache_timeout_seconds": 30,
+          "download_workers": 3,
+          "export_python": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "export_timeout_seconds": 180,
+          "request_deadline_seconds": 90
+        }
+      },
+      "launch": {
+        "pid": 4010337,
+        "started": "2026-11-10T23:24:02.494626-05:00",
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+        ],
+        "script_sha256": "868d3ecf24b583a5d98ac33b53b2ff8277aff47a8ab8d79c2abe2705685bc1b1",
+        "cart_capacity": 5000,
+        "mode": "cart_upload_then_cart_download",
+        "clear_initial_cart": false
+      },
+      "initial_progress": {
+        "started": "2026-11-10T23:24:04.801553-05:00",
+        "requested_scaffolds": 72081,
+        "completed_cart_batches": 0,
+        "downloaded_scaffolds": 0,
+        "prepared": "2026-11-10T23:17:05.866510-05:00",
+        "requested_nucleotides": 63629320,
+        "cached_scaffolds": 2257,
+        "missing_scaffolds": 69824,
+        "missing_nucleotides": 61627516,
+        "cart_capacity": 5000,
+        "cart_batches": 14,
+        "missing_sha256": "99e124de3a4fe11c7ed481cd191eccc07fe861dcfce3d3afc1430455e42c907a",
+        "reused_shared": 2257,
+        "reused_exports": 0,
+        "reused_IMGVR": 0,
+        "reused_project_sources": 0,
+        "stage": "filling_cart",
+        "updated": "2026-11-10T23:25:56.843727-05:00",
+        "active_cart_batch": 1,
+        "active_batch_scaffolds": 5000,
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/001/download/status.json",
+        "cart_entries_present": 400,
+        "cart_entries_to_add": 5000
+      },
+      "empty_cart_verification": {
+        "verified": "2026-11-10T23:24:02.474818-05:00",
+        "actual_scaffold_cart_members": 0,
+        "method": "Actual ScaffoldCart page plus two zero WorkspaceScafSet cart counts"
+      },
+      "removal_chunk_checks": [
+        {
+          "started": "2026-11-10T23:22:27.007433-05:00",
+          "candidate_offset": 5000,
+          "selected_scaffolds": 5000,
+          "response_received": false,
+          "failure": "network_error",
+          "detail": "Total IMG request deadline exceeded",
+          "checked": "2026-11-10T23:22:44.135941-05:00",
+          "scaffold_count_candidates": [
+            8100
+          ]
+        },
+        {
+          "started": "2026-11-10T23:22:44.144364-05:00",
+          "candidate_offset": 10000,
+          "selected_scaffolds": 5000,
+          "response_received": false,
+          "failure": "network_error",
+          "detail": "Total IMG request deadline exceeded",
+          "checked": "2026-11-10T23:23:01.312553-05:00",
+          "scaffold_count_candidates": [
+            3100
+          ]
+        },
+        {
+          "started": "2026-11-10T23:23:01.330607-05:00",
+          "candidate_offset": 15000,
+          "selected_scaffolds": 5000,
+          "response_received": true,
+          "checked": "2026-11-10T23:23:06.019055-05:00",
+          "scaffold_count_candidates": [
+            0
+          ]
+        },
+        {
+          "started": "2026-11-10T23:23:06.032800-05:00",
+          "candidate_offset": 20000,
+          "selected_scaffolds": 5000,
+          "response_received": true,
+          "checked": "2026-11-10T23:23:10.595028-05:00",
+          "scaffold_count_candidates": [
+            0
+          ]
+        }
+      ],
+      "cart_ui_distinction": "Scaffold Search History Cart counts history lines; ScaffoldCart/index contains scaffold selections. WorkspaceScafSet/home explicitly reports the actual scaffold count without statistics/depth/lineage rendering.",
+      "validation": "94 IMG provider fixture tests plus one direct batch/resume fixture passed; known official mappings and common-cache object checks excluded 2257 full requested scaffolds; actual empty ScaffoldCart page verified before any new additions.",
+      "source_notes": [
+        {
+          "title": "JGI Data Portal Globus instructions",
+          "url": "https://sites.google.com/lbl.gov/data-portal-help/home/faq"
+        },
+        {
+          "title": "IMG carts and workspace documentation",
+          "url": "https://sites.google.com/lbl.gov/imghelp/home/carts-and-workspace"
+        }
+      ],
+      "globus_finding": "No documented arbitrary Scaffold Cart-to-Globus route found. Data Portal Globus staging takes stored file IDs; absence of documentation does not prove an internal integration cannot exist.",
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/queue_plan.json",
+          "bytes": 450,
+          "sha256": "cbd67850d0b014a74b538f9e323d8c7c25db5addead48f78a6cbbe29d6cd1f12"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json",
+          "bytes": 5561,
+          "sha256": "3bbbff20fe0dde36db024404e325d6be58c71c04a02a5ec2b20c66ff9f2cecca"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_scaffolds.json",
+          "bytes": 12156925,
+          "sha256": "99e124de3a4fe11c7ed481cd191eccc07fe861dcfce3d3afc1430455e42c907a"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/empty_cart_verified.json",
+          "bytes": 173,
+          "sha256": "29b37387315fb53b3d9408eb04828a317f0d209193b5a273e8fb00a8bc61068a"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cleanup_chunk_results.json",
+          "bytes": 1196,
+          "sha256": "d4b0bf13d0fd99f7976ba095081484a00bb6b54ee02ba79c81f4e5b9bdc1f779"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/launch.json",
+          "bytes": 592,
+          "sha256": "31f6a623ec58496628286daa3cb847472a1ec4a5aa0f5cad046ac4fd02153101"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/initial_filling_progress.json",
+          "bytes": 914,
+          "sha256": "36305a54aa28e1c7be973ce4ab4cc46b584558af9b6b01ee9a3ae314908ce427"
+        },
+        {
+          "path": "/tmp/img-direct-provider-tests.log",
+          "bytes": 41509,
+          "sha256": "f93cc8a363c513eaed499127165aa857e22d317ab03c870d89187c7f224b1857"
+        },
+        {
+          "path": "/tmp/img-direct-batch-tests.log",
+          "bytes": 3825,
+          "sha256": "4cb71d46027d2d74aa54621db4cb704face59bdd1dab179e7bbabc59fea84b09"
+        },
+        {
+          "path": "reports/project_report.pdf",
+          "bytes": 212393,
+          "sha256": "e19de6c8c8ba0e406258cf15355f306d5255dee510e3adde49569d7387ed4d18"
+        }
+      ],
+      "pdf_review": "Current workflow and counts on page 16 visually reviewed after final render."
+    },
     "IMG_mapped_scaffold_length_distribution_20261110": {
       "updated": "2026-11-10T23:04:59.204144-05:00",
       "scope": "Full official scaffold lengths for the completed known-taxon 73420-protein mapping input; deduplicate by exact taxon/scaffold, include cached and pending DNA records",

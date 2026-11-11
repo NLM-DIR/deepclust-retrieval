@@ -325,6 +325,8 @@ class ImgWeb:
                 if response.status_code != 200:
                     raise Unresolved('service_unavailable' if response.status_code == 429 or response.status_code >= 500 else
                                      'http_error', 'IMG returned HTTP ' + str(response.status_code))
+                if re.search(r'''window\s*\.\s*open\s*\(\s*['"]https://auth\.jgi\.doe\.gov/[^'"]*/protocol/openid-connect/auth/''', text):
+                    raise Unresolved('browser_auth_required', 'IMG redirected to JGI browser sign-in; renew the saved browser session')
                 if 'jgi_sso' in text and ('IMG/M (no login)' in text or 'JGI ORCID Sign In' in text):
                     raise Unresolved('browser_auth_required', 'IMG returned the sign-in page rather than data')
                 return text, response.url

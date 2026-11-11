@@ -202,21 +202,64 @@ child `transfer_status`; that child reports downloaded counts. Final
 records after every requested common-cache object has been revalidated.
 
 For the completed 73,420-protein mapping input, 73,190 proteins mapped to
-72,081 distinct scaffolds (63,629,320 nt); 230 mapping misses remain separately
-reported. Cache checks recovered 1,707 full scaffolds. The download queue is
-70,374 scaffolds (62,099,371 nt). Following the user's revised instruction,
-use **fourteen 5,000-ID batches and one 374-ID batch**. These are planned,
-not completed, DNA retrievals.
+72,081 distinct scaffolds (63,629,320 nt); 230 mapping misses are separately
+reported. The current shared cache contains **2,257 verified requested full
+scaffolds**. The remaining **69,824** are queued as thirteen 5,000-ID batches
+plus 4,824 IDs. The operating cart target is **5,000**, regardless of the
+provider's advertised 25,000-ID capacity.
 
-The earlier 25,000-ID target stopped after 18,100 entries were confirmed. The
-returned HTTP-200 page opened JGI's OpenID browser sign-in through JavaScript;
-this is now detected as `browser_auth_required`, with no login URL/session values
-logged or executed. The browser session was renewed. The latest instruction is to download all
-existing cart entries without clearing them first, then use 5,000-ID targets
-for future cart filling. Large uploads had also returned truncated
-Loading HTML, so use the configured 100-ID upload chunks, 90-second total
-request deadline, and bounded retries. Preserve exact membership checks.
-Evidence: `IMG_max_cart_download_queue_20261110`.
+The earlier large cart was cleared after explicit user authorization. Deletion
+requests use disjoint selections of at most 5,000 known IDs, with membership/count
+reconciliation after uncertain responses. Count checks showed
+13,100 → 8,100 → 3,100 → 0; zero was confirmed twice, followed by an actual
+empty Scaffold Cart page check before loading new IDs. HTTP 200 by itself does
+not prove removal. Preserve every completed DNA object while resetting a cart.
+
+**Scaffold Cart is different from Scaffold Search History Cart.** The latter's
+history-line count is not a scaffold count. Use
+`main.cgi?section=ScaffoldCart&page=index` for actual scaffold membership.
+`main.cgi?section=WorkspaceScafSet&page=home` provides a lightweight
+"You have N Scaffold(s) in your cart" count without retrieving scaffold statistics,
+depths or lineages. A header on an already-open streaming page can be stale.
+The server's scaffold-statistics/depth/lineage progress messages describe cart
+rendering, not nucleotide delivery.
+
+IMG can return an HTTP-200 page whose JavaScript opens the official JGI OpenID
+sign-in endpoint. This is classified as `browser_auth_required`, with no redirect
+execution or session-parameter logging. Renew the saved browser session and
+start fresh HTTP sessions. Large pages may stream progress indefinitely, so use
+the configured total request deadline and bounded retries.
+
+### Direct export diagnostic and optional mapped-ID runner
+
+A direct full-scaffold POST was verified using the configured normal export
+control, `section=ScaffoldCart`, `export_type=fna-scaffold`, and exact repeated
+`scaffold_oid=TAXON assembled SCAFFOLD` fields. Ten full records (12,027 nt) were
+validated in the initial probe. A mapped-ID trial subsequently had 550 verified
+contigs in its shared-cache-backed output (ten reused from the probe, 540 new).
+That worker was stopped at the user's request to return to 5,000-ID carts; its
+DNA remains cached. This route is not the current active download workflow.
+
+`run_img_mapped_downloads.py` preserves this optional route with
+[external configuration](../config/img-mapped-downloads.example.json).
+It bounds batches at the explicit configured maximum, fingerprints the official
+mapping manifest, checks each selected ID/full length against that manifest,
+and validates every returned FASTA. Explicit `export_request_fields` avoid
+re-fetching the cart page for sequence export. It reads or changes no browser
+cart and requires `clear_downloaded_entries: false`. Use only when this route
+has been requested; current production uses cart filling and cart downloads.
+
+### Globus boundary
+
+JGI documents Globus staging for selected Data Portal file IDs, not an arbitrary
+Scaffold Cart sequence export. No documented cart-to-Globus route was found.
+See [Data Portal Globus instructions](https://sites.google.com/lbl.gov/data-portal-help/home/faq)
+and [IMG carts/workspace help](https://sites.google.com/lbl.gov/imghelp/home/carts-and-workspace).
+This does not establish that undocumented internal integration is impossible.
+
+Evidence is consolidated in `IMG_cart5000_restart_20261110`,
+`IMG_direct_scaffold_export_20261110`, and the earlier
+`IMG_max_cart_download_queue_20261110` records.
 
 ## Scaffold-length distribution from saved mappings
 

@@ -41,6 +41,32 @@ class QueueTests(unittest.TestCase):
             web.session.close()
         finally: server.shutdown(); server.server_close()
 
+    def test_direct_mapped_download_does_not_read_or_mutate_cart(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            entry=dict(taxon='1',scaffold='S',length=4,selection='1 assembled S',genome_name='')
+            manifest=root/'manifest.json';manifest.write_text(json.dumps([entry]))
+            snapshot=root/'snapshot.json';snapshot.write_text(json.dumps([entry]))
+            controls=dict(query={},selection_column='Select',selection_field='scaffold_oid',export_button='_section_ScaffoldCart_exportFasta',full_scaffold_option=['export_type','fna-scaffold'],max_export_scaffolds=10)
+            settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py':{'queries':{'scaffold_cart':controls}}}))
+            cfg=dict(output=str(root/'out'),snapshot=str(snapshot),source_settings=str(settings),base_url='https://example.org/main.cgi',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,retry_delays_seconds=[],download_workers=1,clear_downloaded_entries=False,scaffold_cache_database=str(root/'shared.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1,selection_source='official_mapping',mapping_manifest=dict(path=str(manifest),sha256=hashlib.sha256(manifest.read_bytes()).hexdigest()),export_request_fields=[['section','ScaffoldCart'],['export_type','fna-scaffold'],['_section_ScaffoldCart_exportFasta','Fasta Nucleic Acid File']])
+            calls=[]
+            class Web:
+                def __init__(self,*args):self.base_url=cfg['base_url']
+                def request(self,method,url,fields):
+                    calls.append(method);self_fields=dict(fields)
+                    if method!='post' or self_fields.get('export_type')!='fna-scaffold':raise AssertionError('Unexpected cart read or non-full DNA request')
+                    return '>S\nACGT\n',url
+            with patch('download_img_scaffold_cart.ImgWeb',Web):
+                self.assertEqual(download(cfg)['stage'],'complete')
+            self.assertEqual(calls,['post'])
+            self.assertFalse((root/'out/cart_cleanup_verified.json').exists())
+            cfg['output']=str(root/'bad');cfg['mapping_manifest']['sha256']='invalid'
+            with patch('download_img_scaffold_cart.ImgWeb',Web):
+                with self.assertRaisesRegex(ValueError,'fingerprint'):download(cfg)
+            self.assertEqual(calls,['post'])
+
     def test_truncated_html_does_not_prove_empty_cart(self):
         self.assertEqual(table_records(None, '0 scaffolds in cart.', ''), [])
         with self.assertRaises(Unresolved) as raised:

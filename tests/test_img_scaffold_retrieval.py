@@ -236,6 +236,16 @@ class ImgScaffoldTests(unittest.TestCase):
             export_control(page, BASE, 12)
         self.assertEqual(error.exception.reason, 'partial_scaffold_export')
 
+    def test_javascript_openid_redirect_requires_browser_authentication(self):
+        session = WebFixture()
+        web = ImgWeb(BASE, None, 1, 3, source_setting('img_scaffold_retrieval.py', 'queries'), 0, session)
+        text = "<script>window.open('https://auth.jgi.doe.gov/auth/realms/jgi-web/protocol/openid-connect/auth/?client_id=jgi-img&state=private-example', '_self');</script>"
+        response = SimpleNamespace(status_code=200, text=text, headers={}, url=BASE, close=lambda: None)
+        with patch.object(session, 'request', return_value=response):
+            with self.assertRaises(Unresolved) as error: web.request('get', BASE)
+        self.assertEqual(error.exception.reason, 'browser_auth_required')
+        self.assertNotIn('private-example', error.exception.detail)
+
     def test_cookie_file_is_private_and_invalid_contents_are_not_in_error(self):
         cookies = self.root / 'cookies.txt'
         cookies.write_text('secret-token-should-not-be-logged\n')

@@ -24,7 +24,7 @@ def run(cfg):
         # The parent owns retry delays; each isolated attempt has one HTTP try.
         attempt=dict(cfg,retry_delays_seconds=[])
         web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),attempt)
-        entries=cfg['export_entries'];result=export_existing(web,queries['scaffold_cart'],entries)
+        entries=cfg['export_entries'];result=export_existing(web,queries['scaffold_cart'],entries,cfg.get('export_request_fields'))
         temporary=output.with_suffix('.partial')
         with temporary.open('w') as f:
             for e in entries:
