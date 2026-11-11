@@ -514,6 +514,14 @@ scaffolds, leaving **69,824**: thirteen 5,000-ID batches plus 4,824 IDs. Runtime
 configuration is external; provider capacity does not override the user's
 5,000-ID operating limit.
 
+The loader previously submitted 100-ID files, requiring 50 uploads per full
+cart. On November 11 the user requested a single 5,000-ID upload file; the
+external upload-size configuration was changed accordingly. A live full-file
+submission returned truncated Loading HTML after 64.88 seconds, with 2,900
+entries still verified immediately afterward. This is an unconfirmed upload,
+not a completed 5,000-ID load. Exact membership is reconciled before retries.
+Evidence: `IMG_bulk_file_upload_20261111`.
+
 A **Scaffold Search History Cart** reports saved-search history lines, not
 scaffold entries. Use Scaffold Cart membership or the Workspace Scaffold Sets
 home page's explicit scaffold count. Statistics, depth and lineage retrieval

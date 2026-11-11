@@ -2,6 +2,45 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_bulk_file_upload_20261111": {
+      "user_authorization": "upload full file with 5K scaffolds at once",
+      "previous_cart_upload_size": 100,
+      "cart_upload_size": 5000,
+      "cart_capacity": 5000,
+      "probe": {
+        "started": "2026-11-11T11:19:49.274639-05:00",
+        "requested_file": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/004/upload_scaffolds_5000.txt",
+        "file_sha256": "8a373386278fcecdae61146a440a3246064067178d022e8014f89570d08e5d6c",
+        "file_rows": 5000,
+        "cart_capacity": 5000,
+        "existing_scaffolds": 2900,
+        "pre_upload_scaffolds": 2900,
+        "upload_response_verified": false,
+        "upload_error": "service_unavailable",
+        "upload_error_detail": "IMG returned a truncated Loading page without cart data",
+        "upload_seconds": 64.88,
+        "checked": "2026-11-11T11:21:03.770086-05:00",
+        "verified_scaffolds": 2900,
+        "complete": false
+      },
+      "receipt_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/004/bulk_upload_receipt.json",
+      "receipt_sha256": "9182a131e11a182ea9860861ec374af97cab66edcafe84b1144270e870361208",
+      "interpretation": "Full-file submission unconfirmed; immediate exact membership remained 2900. Reconcile before retry; do not infer acceptance from HTTP 200.",
+      "followup": "Fresh cart GET exceeded its configured 90-second deadline. The detached controller resumed with exact membership reconciliation and bounded retries.",
+      "resume": {
+        "started": "2026-11-11T11:25:52.789216-05:00",
+        "pid": 1003781,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+        ],
+        "script_sha256": "094d541f18fada7b08e6fb380515deede32705f7812dcb6ab5d1d8eafed990f5",
+        "cart_upload_size": 5000,
+        "reason": "Resume with single-file uploads up to 5000 IDs; controller reconciles exact membership before adding missing entries. Read-only diagnostic handed off after a 90-second cart GET timeout."
+      }
+    },
     "IMG_missing_fasta_skip_continue_20261111": {
       "updated": "2026-11-11T10:14:04.268532-05:00",
       "user_authorization": "create list when fasta not found, skip and continue",

@@ -180,8 +180,9 @@ retained. The total request deadline may also change on resume. Cart capacity
 and the frozen download selection remain unchanged.
 
 Launch the same command without `--plan-only` under `nohup`. The controller
-holds a shared cart lock, fills each cart to the configured **5,000-ID** target using the
-upload chunk size, verifies exact cart IDs and
+holds a shared cart lock and submits one file of up to **5,000 IDs**
+(`cart_upload_size=5000`) per empty cart. On resume it uploads only missing
+IDs. It verifies exact cart IDs and
 full lengths, then runs three ten-scaffold DNA export workers. Each batch gets
 its own frozen snapshot, status, validated FASTA and receipts. Full sequences
 are written to the common permanent cache before cart cleanup. Once the entire

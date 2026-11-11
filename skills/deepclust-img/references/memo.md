@@ -148,8 +148,13 @@ truncated HTTP-200 Loading pages as service failures, never as empty-cart
 proof. Use the external total request deadline for progress-streaming cart
 responses; it requires a main thread or isolated export process. A 25,000-ID
 single-file upload is not established: the live probe failed with truncated
-Loading HTML, while a 100-ID upload passed. Fill to the requested cart capacity
-using explicitly configured upload chunks. Verified DNA can replay cleanup without refilling the
+Loading HTML, while a 100-ID upload passed. The user subsequently requested
+one file containing up to 5,000 IDs per cart; set external `cart_upload_size`
+to 5,000. The November 11 full-file probe returned truncated Loading HTML
+after 64.88 seconds, and the immediate membership check remained at 2,900
+of the intended 5,000 entries. A submitted file is not proof of an accepted
+upload. Reconcile delayed server changes before retrying only missing IDs;
+do not silently revert to 100-ID chunks. Verified DNA can replay cleanup without refilling the
 cart. All authentication/schema/exhausted-network errors stop with checkpoints.
 Read the active child status path from root `status.json`; do not report planned
 counts as completed retrievals. Final aggregate covers every requested scaffold.
