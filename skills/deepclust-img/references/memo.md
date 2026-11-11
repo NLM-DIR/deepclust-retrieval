@@ -237,3 +237,34 @@ accepts `scaffold_oids` as one URL-encoded, comma-separated list of
 `TAXON assembled SCAFFOLD` values. A live 21-scaffold check returned exactly all
 21 requested taxon/scaffold detail links and did not alter the cart. Use this
 route for a single inspection link; it is not the ten-record FASTA exporter.
+
+## Diagnose selective missing-FASTA records
+
+A missing export is not evidence that an entire project or login is unavailable.
+On November 11, fresh exact-ID exports of the 21 remaining requested scaffolds
+all returned the explicit missing-FASTA message, while four control scaffolds
+from the same three taxa downloaded correctly. One missing and one successful
+detail page per taxon retained exact scaffold identity, original scaffold name,
+full length and gene counts. Independent MetaScaffoldGraph full-range DNA
+requests returned an empty textarea for the three missing examples and complete
+matching DNA for the controls. Thus a selective provider metadata/sequence lookup
+inconsistency is established; a missing SQLite row/shard or stale index remains
+an inference, not a demonstrated cause without server-side evidence.
+
+Submitting the original scaffold names from detail metadata also failed for
+working controls, so that direct-export route is not a verified original-ID
+alias resolver. The 21 exact taxon/original-scaffold keys had no match in the
+pinned complete IMG/VR nucleotide catalogue. ProjectCache had no compatible
+local source assemblies for these projects. Fresh public `img_file_list` query
+inventories are now retained permanently in `IMG_cache/projects/IMG_<taxon>/`
+and registered with aliases in `IMG_cache/cache.sqlite`.
+
+The Data Portal lists the three original assembled nucleotide FASTAs RESTORED,
+2,210,567,051 bytes total. One `.a.fna` alias is PURGED while its identical-size,
+identical-MD5 `<submission>.assembled.fna` alias is RESTORED; preserve file-ID
+status separately from content identity. Do not insist on a whole annotation
+bundle when a matching original assembled FNA exists. These inventory states do
+not verify actual transfer access or presence of all 21 records inside the
+assemblies. No full assembly download/restoration was started for this diagnosis.
+Full filenames, IDs, sizes, MD5s, probes and limits are in the one evidence JSON
+under `IMG_missing_fasta_diagnosis_20261111`.

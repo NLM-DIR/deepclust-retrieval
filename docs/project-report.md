@@ -642,6 +642,23 @@ not all rehashed in this completion audit. This is a scaffold-cache result;
 provider-wide protein counts have not been recomputed through a new joined
 export. Evidence: `IMG_direct10x3_completed_20261111`.
 
+A subsequent selective-failure diagnosis repeated exports for all 21 remaining
+records and four successful controls from the same three projects: all 21 still
+returned missing FASTA; all four controls returned valid full DNA. Detail pages
+checked for one missing and one successful example per project retained their
+IDs, original scaffold names, lengths and gene counts. The independent DNA
+viewer returned empty sequences for the three missing examples and complete
+matching DNA for controls. This establishes a selective IMG metadata/sequence
+retrieval inconsistency, not the exact underlying file/index failure. The pinned
+IMG/VR catalogue contains none of those 21 exact original-scaffold keys. Current
+Data Portal inventories list three original assembled nucleotide FASTAs RESTORED
+(total 2,210,567,051 bytes); their transfer access and target-record contents
+remain unverified. No full assemblies were downloaded or restoration requested.
+Inventories/aliases are now retained in the common project cache. The shared IMG
+sequence cache contains 76,979 distinct taxon/scaffold keys: 72,060 from this
+request and 4,919 additional records. Evidence:
+`IMG_missing_fasta_diagnosis_20261111`.
+
 After mapping, deduplicate exact parent records with taxon, full length and
 compatible source identity retained. Reuse checked full records from project
 files, existing exports and the common sequence cache

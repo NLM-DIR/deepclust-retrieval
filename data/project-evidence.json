@@ -2,6 +2,1055 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_missing_fasta_diagnosis_20261111": {
+      "checked": "2026-11-11T15:41:00.905193-05:00",
+      "diagnostic": {
+        "started": "2026-11-11T15:34:52.426635-05:00",
+        "exports": [
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10247396",
+            "length": 595,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10652661",
+            "length": 322,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_11195976",
+            "length": 227,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1041989",
+            "length": 2150,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1046643",
+            "length": 2011,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1145927",
+            "length": 976,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1196391",
+            "length": 806,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1758277",
+            "length": 250,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1771731",
+            "length": 247,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1039965",
+            "length": 2105,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1056049",
+            "length": 1713,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1109234",
+            "length": 1137,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1161897",
+            "length": 889,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1180990",
+            "length": 828,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1291616",
+            "length": 610,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1327513",
+            "length": 566,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1378569",
+            "length": 513,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1476092",
+            "length": 438,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1658940",
+            "length": 316,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1806486",
+            "length": 247,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1829299",
+            "length": 247,
+            "known_missing": true,
+            "status": "provider_missing_fasta",
+            "provider_message": "Fasta file not found.",
+            "sequence_sha256": null
+          },
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10011761",
+            "length": 3492,
+            "known_missing": false,
+            "status": "retrieved",
+            "provider_message": null,
+            "sequence_sha256": "7b063af586e79873f559e9e08d3f5fb0e016438574b0d13ca4004e685cf8cc22"
+          },
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10664185",
+            "length": 318,
+            "known_missing": false,
+            "status": "retrieved",
+            "provider_message": null,
+            "sequence_sha256": "4ca46b94bca3e8e18ff06fde1dbd7cc1c8c7d63528543f8af7f8675552e5be5e"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1087748",
+            "length": 1350,
+            "known_missing": false,
+            "status": "retrieved",
+            "provider_message": null,
+            "sequence_sha256": "b400947bd3e3ec0502e2a4cf29b275242b08c21b09868d480a66766d9a1cd937"
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1415331",
+            "length": 482,
+            "known_missing": false,
+            "status": "retrieved",
+            "provider_message": null,
+            "sequence_sha256": "88a005b052fc73c95725b41b6a32169b4d0a886046cbbb0ca5136afc96bc13c5"
+          }
+        ],
+        "detail_pages": [
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10247396",
+            "known_missing": true,
+            "source_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaScaffoldDetail&page=metaScaffoldDetail&taxon_oid=3300007234&data_type=assembled&scaffold_oid=Ga0075460_10247396",
+            "metadata_rows": [
+              [
+                "Scaffold ID",
+                "Ga0075460_10247396"
+              ],
+              [
+                "Original Scaffold ID",
+                "scaffold247396"
+              ],
+              [
+                "Genome",
+                "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - DEBay_Fall_15_<0.8_DNA (*) (MER-FS) (assembled)"
+              ],
+              [
+                "Gene Count",
+                "2"
+              ],
+              [
+                "Sequence Length (bp)",
+                "595"
+              ],
+              [
+                "GC Content",
+                "0.37"
+              ]
+            ],
+            "cannot_find_message": false
+          },
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10011761",
+            "known_missing": false,
+            "source_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaScaffoldDetail&page=metaScaffoldDetail&taxon_oid=3300007234&data_type=assembled&scaffold_oid=Ga0075460_10011761",
+            "metadata_rows": [
+              [
+                "Scaffold ID",
+                "Ga0075460_10011761"
+              ],
+              [
+                "Original Scaffold ID",
+                "scaffold11761"
+              ],
+              [
+                "Genome",
+                "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - DEBay_Fall_15_<0.8_DNA (*) (MER-FS) (assembled)"
+              ],
+              [
+                "Gene Count",
+                "5"
+              ],
+              [
+                "Sequence Length (bp)",
+                "3492"
+              ],
+              [
+                "GC Content",
+                "0.33"
+              ]
+            ],
+            "cannot_find_message": false
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1041989",
+            "known_missing": true,
+            "source_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaScaffoldDetail&page=metaScaffoldDetail&taxon_oid=3300007345&data_type=assembled&scaffold_oid=Ga0070752_1041989",
+            "metadata_rows": [
+              [
+                "Scaffold ID",
+                "Ga0070752_1041989"
+              ],
+              [
+                "Original Scaffold ID",
+                "scaffold41989"
+              ],
+              [
+                "Genome",
+                "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - Viral MetaG DEL_Aug_30 (*) (MER-FS) (assembled)"
+              ],
+              [
+                "Gene Count",
+                "2"
+              ],
+              [
+                "Sequence Length (bp)",
+                "2150"
+              ],
+              [
+                "GC Content",
+                "0.42"
+              ]
+            ],
+            "cannot_find_message": false
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1087748",
+            "known_missing": false,
+            "source_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaScaffoldDetail&page=metaScaffoldDetail&taxon_oid=3300007345&data_type=assembled&scaffold_oid=Ga0070752_1087748",
+            "metadata_rows": [
+              [
+                "Scaffold ID",
+                "Ga0070752_1087748"
+              ],
+              [
+                "Original Scaffold ID",
+                "scaffold87748"
+              ],
+              [
+                "Genome",
+                "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - Viral MetaG DEL_Aug_30 (*) (MER-FS) (assembled)"
+              ],
+              [
+                "Gene Count",
+                "1"
+              ],
+              [
+                "Sequence Length (bp)",
+                "1350"
+              ],
+              [
+                "GC Content",
+                "0.37"
+              ]
+            ],
+            "cannot_find_message": false
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1039965",
+            "known_missing": true,
+            "source_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaScaffoldDetail&page=metaScaffoldDetail&taxon_oid=3300007640&data_type=assembled&scaffold_oid=Ga0070751_1039965",
+            "metadata_rows": [
+              [
+                "Scaffold ID",
+                "Ga0070751_1039965"
+              ],
+              [
+                "Original Scaffold ID",
+                "scaffold39965"
+              ],
+              [
+                "Genome",
+                "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - Viral MetaG DEL_Aug_28 (*) (MER-FS) (assembled)"
+              ],
+              [
+                "Gene Count",
+                "2"
+              ],
+              [
+                "Sequence Length (bp)",
+                "2105"
+              ],
+              [
+                "GC Content",
+                "0.41"
+              ]
+            ],
+            "cannot_find_message": false
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1415331",
+            "known_missing": false,
+            "source_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaScaffoldDetail&page=metaScaffoldDetail&taxon_oid=3300007640&data_type=assembled&scaffold_oid=Ga0070751_1415331",
+            "metadata_rows": [
+              [
+                "Scaffold ID",
+                "Ga0070751_1415331"
+              ],
+              [
+                "Original Scaffold ID",
+                "scaffold415331"
+              ],
+              [
+                "Genome",
+                "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - Viral MetaG DEL_Aug_28 (*) (MER-FS) (assembled)"
+              ],
+              [
+                "Gene Count",
+                "2"
+              ],
+              [
+                "Sequence Length (bp)",
+                "482"
+              ],
+              [
+                "GC Content",
+                "0.39"
+              ]
+            ],
+            "cannot_find_message": false
+          }
+        ],
+        "dna_display": [
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10247396",
+            "known_missing": true,
+            "fasta_not_found": false,
+            "fasta_textarea_count": 1,
+            "valid_dna": false,
+            "returned_message": ""
+          },
+          {
+            "taxon": "3300007234",
+            "scaffold": "Ga0075460_10011761",
+            "known_missing": false,
+            "fasta_not_found": false,
+            "fasta_textarea_count": 1,
+            "valid_dna": true,
+            "returned_length": 3492,
+            "full_length_matches": true,
+            "sequence_sha256": "7b063af586e79873f559e9e08d3f5fb0e016438574b0d13ca4004e685cf8cc22"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1041989",
+            "known_missing": true,
+            "fasta_not_found": false,
+            "fasta_textarea_count": 1,
+            "valid_dna": false,
+            "returned_message": ""
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1087748",
+            "known_missing": false,
+            "fasta_not_found": false,
+            "fasta_textarea_count": 1,
+            "valid_dna": true,
+            "returned_length": 1350,
+            "full_length_matches": true,
+            "sequence_sha256": "b400947bd3e3ec0502e2a4cf29b275242b08c21b09868d480a66766d9a1cd937"
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1039965",
+            "known_missing": true,
+            "fasta_not_found": false,
+            "fasta_textarea_count": 1,
+            "valid_dna": false,
+            "returned_message": ""
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "Ga0070751_1415331",
+            "known_missing": false,
+            "fasta_not_found": false,
+            "fasta_textarea_count": 1,
+            "valid_dna": true,
+            "returned_length": 482,
+            "full_length_matches": true,
+            "sequence_sha256": "88a005b052fc73c95725b41b6a32169b4d0a886046cbbb0ca5136afc96bc13c5"
+          }
+        ],
+        "production_changed": false,
+        "completed": "2026-11-11T15:35:40.961297-05:00"
+      },
+      "original_id_probe": {
+        "checked": "2026-11-11T15:36:32.618457-05:00",
+        "entries": [
+          {
+            "taxon": "3300007234",
+            "scaffold": "scaffold247396",
+            "length": 595,
+            "selection": "3300007234 assembled scaffold247396",
+            "canonical_scaffold": "Ga0075460_10247396",
+            "known_missing": true,
+            "status": "provider_missing_fasta"
+          },
+          {
+            "taxon": "3300007234",
+            "scaffold": "scaffold11761",
+            "length": 3492,
+            "selection": "3300007234 assembled scaffold11761",
+            "canonical_scaffold": "Ga0075460_10011761",
+            "known_missing": false,
+            "status": "provider_missing_fasta"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "scaffold41989",
+            "length": 2150,
+            "selection": "3300007345 assembled scaffold41989",
+            "canonical_scaffold": "Ga0070752_1041989",
+            "known_missing": true,
+            "status": "provider_missing_fasta"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "scaffold87748",
+            "length": 1350,
+            "selection": "3300007345 assembled scaffold87748",
+            "canonical_scaffold": "Ga0070752_1087748",
+            "known_missing": false,
+            "status": "provider_missing_fasta"
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "scaffold39965",
+            "length": 2105,
+            "selection": "3300007640 assembled scaffold39965",
+            "canonical_scaffold": "Ga0070751_1039965",
+            "known_missing": true,
+            "status": "provider_missing_fasta"
+          },
+          {
+            "taxon": "3300007640",
+            "scaffold": "scaffold415331",
+            "length": 482,
+            "selection": "3300007640 assembled scaffold415331",
+            "canonical_scaffold": "Ga0070751_1415331",
+            "known_missing": false,
+            "status": "provider_missing_fasta"
+          }
+        ]
+      },
+      "imgvr_lookup": {
+        "index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7/catalogue.duckdb",
+        "checked_scaffolds": 21,
+        "matches": [],
+        "matched_scaffolds": 0
+      },
+      "project_inventories": {
+        "checked": "2026-11-11T15:38:30.890745-05:00",
+        "projects": [
+          {
+            "taxon": "3300007234",
+            "http_status": 200,
+            "top_keys": [
+              "timings",
+              "hits_total",
+              "file_total",
+              "unique_file_total",
+              "total",
+              "prioritized_file_total",
+              "prioritized_total",
+              "num_tape_files",
+              "score_threshold",
+              "start",
+              "end",
+              "next_page",
+              "max_page_size",
+              "cursor_id",
+              "organisms",
+              "missing_organisms",
+              "num_missing_files",
+              "proposals",
+              "facets",
+              "fields",
+              "timeout"
+            ],
+            "next_page": false,
+            "sequence_or_bundle_files": [
+              {
+                "file_name": "3300007234_11.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 864674,
+                "md5sum": "c9ed1097a2ef7a82a0f43747f9f5276c",
+                "_id": "5f2fc1999a211ae42a190761"
+              },
+              {
+                "file_name": "3300007234_8.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1011865,
+                "md5sum": "a63330803b3ea0a19b1ba17304c277a6",
+                "_id": "5f2fc4879a211ae42a19077c"
+              },
+              {
+                "file_name": "3300007234.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1061062995,
+                "md5sum": "3c08862f97536a23ad5ea24f3dd85d11",
+                "_id": "56a30fe50d878559e286c076"
+              },
+              {
+                "file_name": "77580.unassembled_illumina.fna",
+                "file_status": "PURGED",
+                "file_size": 829608672,
+                "md5sum": "5f8d6effc92334c3294b2cb63946a159",
+                "_id": "56a30fe40d878559e286c072"
+              },
+              {
+                "file_name": "1074330.scaffolds.fasta",
+                "file_status": "PURGED",
+                "file_size": 731248452,
+                "md5sum": "fcef025db7b019f5c2d1a9ca2382b641",
+                "_id": "569447c00d87851ee9726f3d"
+              },
+              {
+                "file_name": "77580.assembled.fna",
+                "file_status": "RESTORED",
+                "file_size": 734031702,
+                "md5sum": "42fe6fc81f1c7c866dfb3681d322a54a",
+                "_id": "56a30fe30d878559e286c06e"
+              },
+              {
+                "file_name": "3300007234_19.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 609460,
+                "md5sum": "5692433dc527a54c4990ff52c0d65bec",
+                "_id": "5f2fc2719a211ae42a19076a"
+              },
+              {
+                "file_name": "3300007234.a.fna",
+                "file_status": "RESTORED",
+                "file_size": 734031702,
+                "md5sum": "42fe6fc81f1c7c866dfb3681d322a54a",
+                "_id": "68132b553dd039aa99486d7d"
+              },
+              {
+                "file_name": "3300007234_5.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1180729,
+                "md5sum": "414121ce16e03324e81daf688c4030f6",
+                "_id": "5f2fc37a9a211ae42a190775"
+              },
+              {
+                "file_name": "3300007234.u.fna",
+                "file_status": "PURGED",
+                "file_size": 829608672,
+                "md5sum": "5f8d6effc92334c3294b2cb63946a159",
+                "_id": "68132b5c3dd039aa99486dc1"
+              }
+            ]
+          },
+          {
+            "taxon": "3300007345",
+            "http_status": 200,
+            "top_keys": [
+              "timings",
+              "hits_total",
+              "file_total",
+              "unique_file_total",
+              "total",
+              "prioritized_file_total",
+              "prioritized_total",
+              "num_tape_files",
+              "score_threshold",
+              "start",
+              "end",
+              "next_page",
+              "max_page_size",
+              "cursor_id",
+              "organisms",
+              "missing_organisms",
+              "num_missing_files",
+              "proposals",
+              "facets",
+              "fields",
+              "timeout"
+            ],
+            "next_page": false,
+            "sequence_or_bundle_files": [
+              {
+                "file_name": "3300007345_15.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1571691,
+                "md5sum": "c8a85ba29b91d11bb16d5f491bc9fffe",
+                "_id": "5f2fd3929a211ae42a1908a0"
+              },
+              {
+                "file_name": "3300007345_17.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1523750,
+                "md5sum": "01a2a7dd64d4b6baa9ab2e2a052c16df",
+                "_id": "5f2fd4839a211ae42a1908aa"
+              },
+              {
+                "file_name": "3300007345_6.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2627343,
+                "md5sum": "9261bae5ce9f34d93a5865c206ff6f1e",
+                "_id": "5f2fd5ef9a211ae42a1908b6"
+              },
+              {
+                "file_name": "3300007345_8.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2340160,
+                "md5sum": "3cc68c10d3ccdf00de9893c55b6ee86e",
+                "_id": "5f2fd6ee9a211ae42a1908ca"
+              },
+              {
+                "file_name": "3300007345.u.fna",
+                "file_status": "PURGED",
+                "file_size": 358812035,
+                "md5sum": "3fdcba534c14623e34a80aa78979ecef",
+                "_id": "681324f93dd039aa99485e76"
+              },
+              {
+                "file_name": "3300007345.tar.gz",
+                "file_status": "RESTORED",
+                "file_size": 693053218,
+                "md5sum": "52a137f4bf0855c9a1eff4a953c513a3",
+                "_id": "569ccdd80d8785737066f209"
+              },
+              {
+                "file_name": "3300007345_10.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2044623,
+                "md5sum": "92b0c60603b918cb7ad70cd823ef6624",
+                "_id": "5f2fd1e29a211ae42a190891"
+              },
+              {
+                "file_name": "3300007345_9.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2360805,
+                "md5sum": "2dc453512aa8a6a0eadb632a1c71f309",
+                "_id": "5f2fd7729a211ae42a1908d2"
+              },
+              {
+                "file_name": "11730.1.217121.TGACCA.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 232755200,
+                "md5sum": "5c3444ee17135f7631ab56bc17006777",
+                "_id": "59682fc47ded5e5270ef6a66"
+              },
+              {
+                "file_name": "9994.3.144147.TGACCA.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 197335040,
+                "md5sum": "58afc5d6317530ac6a848c6cfe2b42f4",
+                "_id": "5c42701f46d1e66b9ba8cdff"
+              },
+              {
+                "file_name": "3300007345_13.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1696914,
+                "md5sum": "82be5d0bca5a909b82b54cc79f55503c",
+                "_id": "5f2fd2cf9a211ae42a19089a"
+              },
+              {
+                "file_name": "3300007345.a.fna",
+                "file_status": "PURGED",
+                "file_size": 754417983,
+                "md5sum": "9e10378d6a56bbe447a485bd50dcb349",
+                "_id": "681324f23dd039aa99485e5b"
+              },
+              {
+                "file_name": "77440.unassembled_illumina.fna",
+                "file_status": "PURGED",
+                "file_size": 358812035,
+                "md5sum": "3fdcba534c14623e34a80aa78979ecef",
+                "_id": "569ccdd50d8785737066f205"
+              },
+              {
+                "file_name": "11730.1.217121.TGACCA.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 238530560,
+                "md5sum": "66ce3efd96b7b6d38c63cb71a2d9351f",
+                "_id": "595fc4207ded5e5270ef1980"
+              },
+              {
+                "file_name": "9994.3.144147.TGACCA.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 178544640,
+                "md5sum": "d6fe0573f69b4da6d88a84380b2f443e",
+                "_id": "5c58f5d946d1e60f5f37ccfe"
+              },
+              {
+                "file_name": "11825.5.221732.TAGGCAT-TATCCTC.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 130590720,
+                "md5sum": "b7305758598c1bc0764d26136b16a542",
+                "_id": "5992341a7ded5e41edd75504"
+              },
+              {
+                "file_name": "3300007345_18.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1508456,
+                "md5sum": "491978a9905b6460f436643367dbf21f",
+                "_id": "5f2fd5689a211ae42a1908af"
+              },
+              {
+                "file_name": "3300007345_7.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2550582,
+                "md5sum": "753a022e772c7a1a824fc4de5010f3e4",
+                "_id": "5f2fd6749a211ae42a1908c0"
+              },
+              {
+                "file_name": "1064193.scaffolds.fasta",
+                "file_status": "RESTORED",
+                "file_size": 752288503,
+                "md5sum": "99bb31e5e3ab46ce4cb99479f216dd6d",
+                "_id": "568da6fe0d878508e3d1e404"
+              },
+              {
+                "file_name": "77440.assembled.fna",
+                "file_status": "RESTORED",
+                "file_size": 754417983,
+                "md5sum": "9e10378d6a56bbe447a485bd50dcb349",
+                "_id": "569ccdd30d8785737066f202"
+              }
+            ]
+          },
+          {
+            "taxon": "3300007640",
+            "http_status": 200,
+            "top_keys": [
+              "timings",
+              "hits_total",
+              "file_total",
+              "unique_file_total",
+              "total",
+              "prioritized_file_total",
+              "prioritized_total",
+              "num_tape_files",
+              "score_threshold",
+              "start",
+              "end",
+              "next_page",
+              "max_page_size",
+              "cursor_id",
+              "organisms",
+              "missing_organisms",
+              "num_missing_files",
+              "proposals",
+              "facets",
+              "fields",
+              "timeout"
+            ],
+            "next_page": false,
+            "sequence_or_bundle_files": [
+              {
+                "file_name": "3300007640_7.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2355951,
+                "md5sum": "8bcab19c2ce4f1242c861575d07562d7",
+                "_id": "5f3084f49a211ae42a190be3"
+              },
+              {
+                "file_name": "3300007640_8.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2321020,
+                "md5sum": "0e56d2a26cef11085a186c4cccd86ddb",
+                "_id": "5f30859e9a211ae42a190bed"
+              },
+              {
+                "file_name": "9994.2.144143.TTAGGC.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 222218240,
+                "md5sum": "b09d7e815cdbe5e5c5f0b5b624095f55",
+                "_id": "5c58f58546d1e60f5f37ccf7"
+              },
+              {
+                "file_name": "11730.1.217121.CGATGT.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 291973120,
+                "md5sum": "0244cfdd71d8417df3d3a90b6d118042",
+                "_id": "595fc8637ded5e5270ef19a7"
+              },
+              {
+                "file_name": "3300007640.u.fna",
+                "file_status": "PURGED",
+                "file_size": 249944721,
+                "md5sum": "119e20e7514124663c601a0b90bf5405",
+                "_id": "681316293dd039aa99483eb5"
+              },
+              {
+                "file_name": "3300007640.a.fna",
+                "file_status": "PURGED",
+                "file_size": 722117366,
+                "md5sum": "cb6d94f215534508014e3e6f196eaccd",
+                "_id": "681316223dd039aa99483e8c"
+              },
+              {
+                "file_name": "3300007640_12.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1190618,
+                "md5sum": "b1357a9ffecc2414be0c52a40f50032a",
+                "_id": "5f3082c39a211ae42a190bc3"
+              },
+              {
+                "file_name": "3300007640_5.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2622300,
+                "md5sum": "8ade7cc30a2561798ccf2d9712a0e23b",
+                "_id": "5f3083e39a211ae42a190bd4"
+              },
+              {
+                "file_name": "3300007640_6.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 2331063,
+                "md5sum": "48c0debb8084b5cc5ff2f3432fb183d8",
+                "_id": "5f30846f9a211ae42a190bdc"
+              },
+              {
+                "file_name": "11730.1.217121.CGATGT.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 303677440,
+                "md5sum": "9abc6a6509ec06a684c81a61f970634d",
+                "_id": "5968384c7ded5e5270ef6a90"
+              },
+              {
+                "file_name": "11825.5.221732.GGACTCC-CTCTCTA.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 201748480,
+                "md5sum": "db3d9415d0585af177024a634c82416d",
+                "_id": "599233f27ded5e41edd754fa"
+              },
+              {
+                "file_name": "9994.2.144143.TTAGGC.chaff.tar",
+                "file_status": "PURGED",
+                "file_size": 241070080,
+                "md5sum": "2a644afa2ca191eef19dc2c3bb1936c3",
+                "_id": "5c426fd646d1e66b9ba8cdf8"
+              },
+              {
+                "file_name": "3300007640.tar.gz",
+                "file_status": "RESTORED",
+                "file_size": 586160170,
+                "md5sum": "054d237cb394bced163cc2bf880f237a",
+                "_id": "56b378510d878559e287315a"
+              },
+              {
+                "file_name": "3300007640_13.tar.gz",
+                "file_status": "PURGED",
+                "file_size": 1052229,
+                "md5sum": "f5c5c91ecd3fa5f9095200ab66e31b29",
+                "_id": "5f30834d9a211ae42a190bce"
+              },
+              {
+                "file_name": "78514.unassembled_illumina.fna",
+                "file_status": "PURGED",
+                "file_size": 249944721,
+                "md5sum": "119e20e7514124663c601a0b90bf5405",
+                "_id": "56b378500d878559e2873156"
+              },
+              {
+                "file_name": "1064192.scaffolds.fasta",
+                "file_status": "RESTORED",
+                "file_size": 719855047,
+                "md5sum": "05e2f2c4524f4d9403621bfa281507f8",
+                "_id": "56abda580d878559e286f3d0"
+              },
+              {
+                "file_name": "78514.assembled.fna",
+                "file_status": "RESTORED",
+                "file_size": 722117366,
+                "md5sum": "cb6d94f215534508014e3e6f196eaccd",
+                "_id": "56b378500d878559e2873153"
+              }
+            ]
+          }
+        ],
+        "downloads_started": false,
+        "restoration_requested": false
+      },
+      "projects": [
+        {
+          "taxon": "3300007234",
+          "project": "Ga0075460",
+          "metadata": {
+            "img_taxon_id": "3300007234",
+            "project_id": "Ga0075460",
+            "name": "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - DEBay_Fall_15_<0.8_DNA",
+            "domain": "*Microbiome",
+            "dataset_type": "Metagenome Analysis",
+            "is_public": "Yes",
+            "submission_id": "77580",
+            "sequencing_project_id": "Gp0116155",
+            "genome_size": "693778560",
+            "gene_count": "1894525"
+          },
+          "permanent_inventory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/projects/IMG_3300007234/inventory.20261111.json"
+        },
+        {
+          "taxon": "3300007345",
+          "project": "Ga0070752",
+          "metadata": {
+            "img_taxon_id": "3300007345",
+            "project_id": "Ga0070752",
+            "name": "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - Viral MetaG DEL_Aug_30",
+            "domain": "*Microbiome",
+            "dataset_type": "Metagenome Analysis",
+            "is_public": "Yes",
+            "submission_id": "77440",
+            "sequencing_project_id": "Gp0112827",
+            "genome_size": "724055380",
+            "gene_count": "1596587"
+          },
+          "permanent_inventory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/projects/IMG_3300007345/inventory.20261111.json"
+        },
+        {
+          "taxon": "3300007640",
+          "project": "Ga0070751",
+          "metadata": {
+            "img_taxon_id": "3300007640",
+            "project_id": "Ga0070751",
+            "name": "Aqueous microbial communities from the Delaware River and Bay under freshwater to marine salinity gradient to study organic matter cycling in a time-series - Viral MetaG DEL_Aug_28",
+            "domain": "*Microbiome",
+            "dataset_type": "Metagenome Analysis",
+            "is_public": "Yes",
+            "submission_id": "78514",
+            "sequencing_project_id": "Gp0112826",
+            "genome_size": "691748936",
+            "gene_count": "1598750"
+          },
+          "permanent_inventory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/projects/IMG_3300007640/inventory.20261111.json"
+        }
+      ],
+      "interpretation": "Fresh exact-ID exports failed for all 21 missing records; four controls from the same three projects succeeded with expected full lengths/checksums. Detail metadata were checked for one missing and one successful example per project. Independent full-range DNA display returned empty sequence for each missing example and complete matching DNA for controls. This demonstrates a selective provider metadata/sequence-retrieval inconsistency; the exact storage/index cause is not established without server evidence. Original-name alias exports failed even for positive controls, so that export route does not provide a verified alias fix. No exact metadata match for the 21 was found in the pinned complete IMG/VR nucleotide catalogue.",
+      "fallback": "All three original assembled FASTAs are listed RESTORED (2210567051 bytes total); records inside these files and transfer access have not been verified. No full assemblies were downloaded; no restoration requests submitted.",
+      "shared_cache_inventory": {
+        "unique_taxon_scaffold_keys": 76979,
+        "scaffolds_in_current_request": 72060,
+        "additional_cached_scaffolds": 4919,
+        "requested_unavailable": 21
+      }
+    },
     "IMG_missing_scaffolds_single_browser_url_20261111": {
       "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldDetail&page=selectedScaffolds&scaffold_oids=3300007234+assembled+Ga0075460_10247396%2C3300007234+assembled+Ga0075460_10652661%2C3300007234+assembled+Ga0075460_11195976%2C3300007345+assembled+Ga0070752_1041989%2C3300007345+assembled+Ga0070752_1046643%2C3300007345+assembled+Ga0070752_1145927%2C3300007345+assembled+Ga0070752_1196391%2C3300007345+assembled+Ga0070752_1758277%2C3300007345+assembled+Ga0070752_1771731%2C3300007640+assembled+Ga0070751_1039965%2C3300007640+assembled+Ga0070751_1056049%2C3300007640+assembled+Ga0070751_1109234%2C3300007640+assembled+Ga0070751_1161897%2C3300007640+assembled+Ga0070751_1180990%2C3300007640+assembled+Ga0070751_1291616%2C3300007640+assembled+Ga0070751_1327513%2C3300007640+assembled+Ga0070751_1378569%2C3300007640+assembled+Ga0070751_1476092%2C3300007640+assembled+Ga0070751_1658940%2C3300007640+assembled+Ga0070751_1806486%2C3300007640+assembled+Ga0070751_1829299",
       "verified_links": 21,
