@@ -15,6 +15,7 @@ from img_request_retry import configure, retry_delays
 from prepare_img_scaffold_cart import upload_verified, cart_members
 from retrieve_img_online_contigs import cached_sequence
 from download_img_scaffold_cart import verify_saved
+from img_missing_fasta import verified_entries,load_report,publish_report,validate_missing
 from nucleotide_common import fasta_records, validate_nucleotide, write_json, now, Unresolved
 
 
@@ -105,7 +106,8 @@ def verified_download(directory,entries):
     expected=json.loads(receipt.read_text());path=directory/'full_scaffolds.fna'
     if hashlib.sha256(path.read_bytes()).hexdigest()!=expected['fasta_sha256']:
         raise ValueError('Completed cart transfer checksum failed')
-    verify_saved(path,entries)
+    available,missing=verified_entries(directory,entries)
+    verify_saved(path,available)
     return True
 
 
@@ -124,13 +126,13 @@ def run(cfg,plan_only=False):
             previous=json.loads((out/'request.json').read_text())
             def semantic(value):
                 config={k:v for k,v in value['config'].items() if k!='cart_upload_size'}
-                config['download']={k:v for k,v in config['download'].items() if k!='request_deadline_seconds'}
+                config['download']={k:v for k,v in config['download'].items() if k not in ('request_deadline_seconds','skip_missing_fasta','missing_fasta_report')}
                 return dict(entries_sha256=value['entries_sha256'],config=config)
             if semantic(previous)!=semantic(request):raise ValueError('Job source/configuration changed')
             with (out/'resume_requests.jsonl').open('a') as f:
                 f.write(json.dumps(dict(request,resumed=now()))+'\n');f.flush();os.fsync(f.fileno())
         else:write_json(out/'request.json',request)
-        state=dict(started=now(),requested_scaffolds=len(entries),completed_cart_batches=0,downloaded_scaffolds=0)
+        state=dict(started=now(),requested_scaffolds=len(entries),completed_cart_batches=0,downloaded_scaffolds=0,unavailable_scaffolds=0,processed_scaffolds=0)
         def report(stage,**extra):
             state.update(extra,stage=stage,updated=now());write_json(out/'status.json',state);print(json.dumps(state),flush=True)
         try:
@@ -179,22 +181,35 @@ def run(cfg,plan_only=False):
                             error=json.loads((transfer/'status.json').read_text()) if (transfer/'status.json').exists() else {}
                             raise Unresolved(error.get('failure','download_worker_failed'),error.get('failure_detail','Return code '+str(process.returncode)))
                         if not verified_transfer(transfer,batch):raise ValueError('Download/cleanup completion receipts are absent')
-                    state['completed_cart_batches']+=1;state['downloaded_scaffolds']+=len(batch);report('cart_batch_complete')
+                    receipt_path=transfer/'download_verified.json'
+                    receipt=json.loads(receipt_path.read_text()) if receipt_path.exists() else dict(scaffolds=len(batch))
+                    records=load_report(transfer/'unavailable_scaffolds.tsv')
+                    if records:publish_report(out/'unavailable_scaffolds.tsv',records)
+                    state['completed_cart_batches']+=1
+                    state['downloaded_scaffolds']+=receipt['scaffolds']
+                    state['unavailable_scaffolds']+=receipt.get('unavailable_scaffolds',0)
+                    state['processed_scaffolds']+=len(batch)
+                    report('cart_batch_complete')
             shared=ContigCache(cfg['download']['scaffold_cache_database'],cfg['download']['scaffold_cache_objects'],cfg['download']['cache_timeout_seconds'])
             temporary=out/'full_scaffolds.fna.partial';digest=hashlib.sha256()
+            missing_records=load_report(out/'unavailable_scaffolds.tsv')
+            unavailable=set(validate_missing(missing_records,entries))
+            returned=0;returned_nt=0
             try:
                 report('verifying_all_cached_scaffolds')
                 with temporary.open('wb') as f:
                     for i,e in enumerate(entries,1):
+                        if key(e) in unavailable:continue
                         seq=shared.get(e['taxon'],e['scaffold'],e['length'])
                         if seq is None:raise ValueError('Requested scaffold missing from common sequence cache')
                         data=('>'+e['taxon']+'|'+e['scaffold']+'\n'+'\n'.join(seq[j:j+80] for j in range(0,len(seq),80))+'\n').encode()
-                        f.write(data);digest.update(data)
+                        f.write(data);digest.update(data);returned+=1;returned_nt+=len(seq)
                         if i%cfg['progress_interval']==0:report('verifying_all_cached_scaffolds',verified_scaffolds=i)
                     f.flush();os.fsync(f.fileno())
                 temporary.replace(out/'full_scaffolds.fna')
             finally:shared.close()
-            write_json(out/'completion.json',dict(completed=now(),scaffolds=len(entries),nucleotides=sum(e['length'] for e in entries),fasta_sha256=digest.hexdigest(),queue_plan=plan))
+            if returned+len(unavailable)!=len(entries):raise ValueError('Final DNA and unavailable records do not account for requested scaffolds')
+            write_json(out/'completion.json',dict(completed=now(),requested_scaffolds=len(entries),scaffolds=returned,unavailable_scaffolds=len(unavailable),nucleotides=returned_nt,all_requested_scaffolds_accounted_for=returned+len(unavailable)==len(entries),fasta_sha256=digest.hexdigest(),unavailable_report=str(out/'unavailable_scaffolds.tsv') if unavailable else None,queue_plan=plan))
             report('complete')
         except Exception as error:
             report('stopped_on_problem',failure=getattr(error,'reason',type(error).__name__),failure_detail=getattr(error,'detail',str(error)))

@@ -29,7 +29,7 @@ class DirectBatchTests(unittest.TestCase):
                 calls.append(len(batch));out=Path(job['output']);out.mkdir(parents=True,exist_ok=True)
                 data=''.join('>'+e['taxon']+'|'+e['scaffold']+'\nACGT\n' for e in batch).encode()
                 (out/'full_scaffolds.fna').write_bytes(data)
-                (out/'download_verified.json').write_text(json.dumps(dict(fasta_sha256=hashlib.sha256(data).hexdigest())))
+                (out/'download_verified.json').write_text(json.dumps(dict(fasta_sha256=hashlib.sha256(data).hexdigest(),scaffolds=len(batch),unavailable_scaffolds=0)))
                 return types.SimpleNamespace(returncode=0)
             with patch('run_img_mapped_downloads.subprocess.run',side_effect=child):
                 with self.assertRaises(RuntimeError):run(cfg)

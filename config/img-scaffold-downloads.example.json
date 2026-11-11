@@ -40,6 +40,8 @@
     "download_workers": 3,
     "export_python": "/absolute/path/repository/.venv/bin/python",
     "export_timeout_seconds": 180,
-    "request_deadline_seconds": 90
+    "request_deadline_seconds": 90,
+    "skip_missing_fasta": true,
+    "missing_fasta_report": "/absolute/path/shared/IMG_cache/scaffolds/fasta_not_found.tsv"
   }
 }

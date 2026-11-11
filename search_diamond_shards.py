@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Submit one DIAMOND job per existing BLAST volume, then validate and merge."""
 import argparse
+import collections
+import math
 import datetime
 import hashlib
 import json
@@ -14,7 +16,9 @@ import subprocess
 import sys
 import time
 
-COLUMNS = 'qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore'.split()
+BLAST_COLUMNS = 'qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore'.split()
+COVERAGE_COLUMNS = ['qlen', 'slen', 'qcovhsp', 'scovhsp']
+COLUMNS = BLAST_COLUMNS + COVERAGE_COLUMNS
 
 
 def now():
@@ -27,8 +31,42 @@ def save(path, value):
     temporary.replace(path)
 
 
+def output_columns(settings):
+    columns=list(settings.get('columns',BLAST_COLUMNS))
+    if columns[:len(BLAST_COLUMNS)]!=BLAST_COLUMNS or len(set(columns))!=len(columns):
+        raise ValueError('Output must preserve the standard twelve-column prefix without duplicates')
+    for field in COVERAGE_COLUMNS:
+        if field not in columns:columns.append(field)
+    return columns
+
+
+def validate_coverage(fields,columns):
+    if len(fields)!=len(columns):raise RuntimeError('Malformed output row')
+    if not all(field in columns for field in COVERAGE_COLUMNS):return None
+    row=dict(zip(columns,fields));qlen=int(row['qlen']);slen=int(row['slen'])
+    qstart,qend=int(row['qstart']),int(row['qend']);sstart,send=int(row['sstart']),int(row['send'])
+    qcov,scov=float(row['qcovhsp']),float(row['scovhsp'])
+    if qlen<1 or slen<1 or not (1<=min(qstart,qend)<=max(qstart,qend)<=qlen) or not (1<=min(sstart,send)<=max(sstart,send)<=slen):
+        raise RuntimeError('Invalid full sequence length or alignment coordinates')
+    if not all(math.isfinite(x) and 0<=x<=100 for x in (qcov,scov)):
+        raise RuntimeError('Invalid coverage percentage')
+    return qcov,scov,(min(qstart,qend)==1 and max(qstart,qend)==qlen),(min(sstart,send)==1 and max(sstart,send)==slen)
+
+
+def coverage_summary(counts):
+    total=sum(counts.values())
+    if not total:return dict(count=0,min_percent=None,median_percent=None,max_percent=None)
+    ranks=((total-1)//2,total//2);middle=[];offset=0
+    for value,count in sorted(counts.items()):
+        for rank in ranks:
+            if offset<=rank<offset+count:middle.append(value)
+        offset+=count
+    return dict(count=total,min_percent=min(counts),median_percent=sum(middle)/2,max_percent=max(counts))
+
+
 def worker(run, task):
     manifest = json.loads((run / 'manifest.json').read_text())
+    columns=manifest.get('columns',BLAST_COLUMNS)
     volume = manifest['volumes'][task - 1]
     work = run / ('shard_%02d' % (task - 1))
     work.mkdir(exist_ok=True)
@@ -42,7 +80,7 @@ def worker(run, task):
                '--' + settings['sensitivity'], '--evalue', str(settings['evalue']), '--max-target-seqs', str(settings['max_target_seqs']),
                '--max-hsps', str(settings['max_hsps']), '--block-size', str(settings['block_size']), '--index-chunks', str(settings['index_chunks']),
                '--dbsize', str(manifest['full_database_letters']), '--tmpdir', str(scratch),
-               '--out', str(work / 'hits.partial.tsv'), '--outfmt', '6'] + COLUMNS
+               '--out', str(work / 'hits.partial.tsv'), '--outfmt', '6'] + columns
     state = dict(status='running', task=task, volume=volume, hostname=socket.getfqdn(),
                  job_id=os.environ.get('JOB_ID'), started=now(), command=command)
     save(work / 'status.json', state)
@@ -58,8 +96,7 @@ def worker(run, task):
         digest = hashlib.sha256()
         with (work / 'hits.partial.tsv').open('rb') as handle:
             for line in handle:
-                if len(line.rstrip(b'\n').split(b'\t')) != len(COLUMNS):
-                    raise RuntimeError('Malformed output row')
+                validate_coverage(line.rstrip(b'\n').split(b'\t'),columns)
                 rows += 1
                 digest.update(line)
         (work / 'hits.partial.tsv').replace(work / 'hits.tsv')
@@ -74,6 +111,7 @@ def worker(run, task):
 
 def merge(run):
     manifest = json.loads((run / 'manifest.json').read_text())
+    columns=manifest.get('columns',BLAST_COLUMNS)
     receipts = []
     # SGE holds wait for jobs to finish, including failed tasks: validate all receipts first.
     for i, volume in enumerate(manifest['volumes']):
@@ -86,24 +124,29 @@ def merge(run):
     rows = 0
     subjects = set()
     combined = hashlib.sha256()
-    with (run / 'diamond.partial.tsv').open('wb') as out:
+    qcoverage=collections.Counter();scoverage=collections.Counter();full_q=full_s=full_both=0
+    with (run / 'diamond.partial.tsv').open('wb') as out, (run/'diamond.with_headers.partial.tsv').open('wb') as headered:
+        headered.write(('\t'.join(columns)+'\n').encode())
         for i, receipt in enumerate(receipts):
             digest = hashlib.sha256()
             count = 0
             with (run / ('shard_%02d' % i) / 'hits.tsv').open('rb') as handle:
                 for line in handle:
                     fields = line.rstrip(b'\n').split(b'\t')
-                    if len(fields) != len(COLUMNS):
-                        raise RuntimeError('Malformed shard output')
+                    coverage=validate_coverage(fields,columns)
+                    if coverage is not None:
+                        qcov,scov,qfull,sfull=coverage
+                        qcoverage[qcov]+=1;scoverage[scov]+=1;full_q+=qfull;full_s+=sfull;full_both+=qfull and sfull
                     subjects.add(fields[1])
                     digest.update(line)
                     combined.update(line)
-                    out.write(line)
+                    out.write(line);headered.write(line)
                     count += 1
             if count != receipt['alignment_rows'] or digest.hexdigest() != receipt['sha256']:
                 raise RuntimeError('Shard checksum/count mismatch')
             rows += count
     (run / 'diamond.partial.tsv').replace(run / 'diamond.tsv')
+    (run/'diamond.with_headers.partial.tsv').replace(run/'diamond.with_headers.tsv')
     (run / 'diamond.subject_ids.txt').write_bytes(b''.join(s + b'\n' for s in sorted(subjects)))
     (run / 'timing.tsv').write_text('task\tvolume\thost\tseconds\talignments\n' + ''.join(
         '%s\t%s\t%s\t%.3f\t%s\n' % (r['task'], r['volume']['prefix'], r['hostname'], r['elapsed_seconds'], r['alignment_rows'])
@@ -112,7 +155,8 @@ def merge(run):
     last = max(datetime.datetime.fromisoformat(r['finished']) for r in receipts)
     finished = now()
     save(run / 'summary.json', dict(status='complete', shards=len(receipts), alignment_rows=rows,
-         distinct_subjects=len(subjects), sha256=combined.hexdigest(), merge_started=started,
+         distinct_subjects=len(subjects), sha256=combined.hexdigest(), columns=columns,
+         coverage=dict(counting_unit='reported alignment/HSP; every retained row counted once',query=coverage_summary(qcoverage),subject=coverage_summary(scoverage),full_coordinate_coverage=dict(query_hsps=full_q,subject_hsps=full_s,both_hsps=full_both),definition='qcovhsp/scovhsp are native DIAMOND percentages; full-coordinate counts require endpoints 1 through full sequence length and avoid rounding-based full-coverage claims') if qcoverage else None,merge_started=started,
          finished=finished, compute_span_seconds=(last-first).total_seconds(),
          total_worker_seconds=sum(r['elapsed_seconds'] for r in receipts),
          wall_seconds_including_queue=(datetime.datetime.fromisoformat(finished)-datetime.datetime.fromisoformat(manifest['created'])).total_seconds()))
@@ -124,6 +168,7 @@ def submit(config):
     query = Path(settings["query"]).resolve()
     diamond = Path(settings["diamond"]).resolve()
     output = Path(settings["output_root"]).resolve()
+    columns=output_columns(settings)
     threads = int(settings["threads"])
     if threads < 1 or not query.is_file() or not diamond.is_file():
         raise ValueError("Invalid threads, query or DIAMOND executable")
@@ -149,7 +194,9 @@ def submit(config):
     manifest = dict(created=now(), query_source=str(query), query_sha256=hashlib.sha256(query.read_bytes()).hexdigest(),
                     search_settings=settings['search_settings'], resource_monitor=settings['resource_monitor'],
                     threads=threads, volumes=volumes, full_database_letters=sum(v['letters'] for v in volumes),
-                    full_database_sequences=sum(v['sequences'] for v in volumes), columns=COLUMNS)
+                    full_database_sequences=sum(v['sequences'] for v in volumes), columns=columns,
+                    coverage_policy='Report qlen, slen, qcovhsp and scovhsp for every hit; no coverage filter',
+                    diamond_version=subprocess.check_output([str(diamond),'version'],text=True).strip(),runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     save(run / 'manifest.json', manifest)
     for mode in ['worker', 'merge']:
         script = run / (mode + '.sh')

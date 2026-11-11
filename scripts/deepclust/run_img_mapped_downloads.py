@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 from download_img_scaffold_cart import verify_saved
+from img_missing_fasta import verified_entries,load_report,publish_report,validate_missing
 from nucleotide_common import write_json, now
 
 
@@ -21,7 +22,7 @@ def run(cfg):
         if (root/'request.json').exists():
             if json.loads((root/'request.json').read_text())!=identity:raise ValueError('Frozen input or configuration changed')
         else:write_json(root/'request.json',identity)
-        state=dict(started=now(),requested_scaffolds=len(entries),completed_batches=0,completed_scaffolds=0,batch_size=cfg['batch_size'],browser_cart_read=False,browser_cart_mutated=False)
+        state=dict(started=now(),requested_scaffolds=len(entries),completed_batches=0,completed_scaffolds=0,unavailable_scaffolds=0,processed_scaffolds=0,batch_size=cfg['batch_size'],browser_cart_read=False,browser_cart_mutated=False)
         def report(stage,**extra):
             state.update(stage=stage,updated=now(),**extra);write_json(root/'status.json',state);print(json.dumps(state),flush=True)
         outputs=[]
@@ -39,22 +40,25 @@ def run(cfg):
                 if receipt.exists():
                     saved=json.loads(receipt.read_text())
                     if hashlib.sha256(fasta.read_bytes()).hexdigest()!=saved['fasta_sha256']:raise ValueError('Completed batch checksum mismatch')
-                    verify_saved(fasta,batch)
+                    available,missing=verified_entries(Path(job['output']),batch);verify_saved(fasta,available)
                 else:
                     command=[cfg['python'],str(Path(__file__).with_name('download_img_scaffold_cart.py')),'--config',str(out/'config.json')]
                     with (out/'worker.log').open('ab') as log:p=subprocess.run(command,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
                     if p.returncode:
                         detail=json.loads((Path(job['output'])/'status.json').read_text());raise RuntimeError(json.dumps(detail))
                     if not receipt.exists():raise ValueError('Child produced no verified DNA receipt')
-                    verify_saved(fasta,batch)
-                outputs.append(fasta);state['completed_batches']+=1;state['completed_scaffolds']+=len(batch);report('batch_complete')
+                    available,missing=verified_entries(Path(job['output']),batch);verify_saved(fasta,available)
+                if missing:publish_report(root/'unavailable_scaffolds.tsv',missing.values())
+                outputs.append(fasta);state['completed_batches']+=1;state['completed_scaffolds']+=len(available);state['unavailable_scaffolds']+=len(missing);state['processed_scaffolds']+=len(batch);report('batch_complete')
             target=root/'full_scaffolds.fna';temporary=target.with_suffix('.partial');digest=hashlib.sha256()
             with temporary.open('wb') as f:
                 for path in outputs:
                     with path.open('rb') as source:
                         for block in iter(lambda:source.read(1024*1024),b''):f.write(block);digest.update(block)
             temporary.replace(target)
-            write_json(root/'completion.json',dict(completed=now(),scaffolds=len(entries),nucleotides=sum(e['length'] for e in entries),fasta_sha256=digest.hexdigest(),browser_cart_read=False,browser_cart_mutated=False));report('complete')
+            unavailable=set(validate_missing(load_report(root/'unavailable_scaffolds.tsv'),entries))
+            if state['completed_scaffolds']+len(unavailable)!=len(entries):raise ValueError('Final DNA and unavailable records do not account for requested scaffolds')
+            write_json(root/'completion.json',dict(completed=now(),requested_scaffolds=len(entries),scaffolds=state['completed_scaffolds'],unavailable_scaffolds=state['unavailable_scaffolds'],nucleotides=sum(e['length'] for e in entries if (e['taxon'],e['scaffold']) not in unavailable),fasta_sha256=digest.hexdigest(),browser_cart_read=False,browser_cart_mutated=False));report('complete')
         except Exception as e:
             report('stopped_on_problem',failure=type(e).__name__,detail=str(e));raise
 

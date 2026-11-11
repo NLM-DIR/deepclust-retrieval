@@ -17,6 +17,7 @@ config/local*
 config/job.json
 data/*
 !data/project-evidence.json
+!data/XPO98011.1_diamond_hits.tsv
 cache/
 objects/
 downloads/

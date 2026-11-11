@@ -106,6 +106,7 @@
       },
       "scaffold_cart": {
         "max_cart_scaffolds": 25000,
+        "missing_fasta_messages": ["Fasta file not found."],
         "query": {
           "section": "ScaffoldCart",
           "page": "index"

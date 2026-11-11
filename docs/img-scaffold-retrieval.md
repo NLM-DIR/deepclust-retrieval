@@ -203,9 +203,10 @@ records after every requested common-cache object has been revalidated.
 
 For the completed 73,420-protein mapping input, 73,190 proteins mapped to
 72,081 distinct scaffolds (63,629,320 nt); 230 mapping misses are separately
-reported. The current shared cache contains **2,257 verified requested full
-scaffolds**. The remaining **69,824** are queued as thirteen 5,000-ID batches
-plus 4,824 IDs. The operating cart target is **5,000**, regardless of the
+reported. The November 10 restart baseline contained **2,257 verified requested full
+scaffolds**, with **69,824** queued as thirteen 5,000-ID batches plus 4,824 IDs.
+Live progress is recorded in the job status and source evidence, separately
+counting DNA recoveries and explicit source gaps. The operating cart target is **5,000**, regardless of the
 provider's advertised 25,000-ID capacity.
 
 The earlier large cart was cleared after explicit user authorization. Deletion
@@ -229,6 +230,39 @@ sign-in endpoint. This is classified as `browser_auth_required`, with no redirec
 execution or session-parameter logging. Renew the saved browser session and
 start fresh HTTP sessions. Large pages may stream progress indefinitely, so use
 the configured total request deadline and bounded retries.
+
+### Missing FASTA: report, skip and continue
+
+The user explicitly requested recording `Fasta file not found.` responses and
+continuing. Set `skip_missing_fasta: true` and an explicit persistent
+`missing_fasta_report` path. The deployed list is
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/fasta_not_found.tsv`.
+It is atomically updated and deduplicated by exact taxon/scaffold, with expected
+length, reason, provider message, source URL and observation time.
+
+Recognize only the configured literal messages in
+`source_releases.json` → `scaffold_cart.missing_fasta_messages`, under an exact
+requested FASTA identity. Preserve and fully validate valid records from the
+same response. Unexpected identities, malformed data, authentication errors and
+exhausted network failures retain their checkpoint/stop behavior. A diagnostic
+request produced six explicit missing records and four valid full scaffolds;
+one valid scaffold came from the same taxon as the missing records, so this
+does not establish that the whole project is unavailable.
+
+Each export and transfer saves validated DNA plus explicit unavailable-record
+sidecars. The shared missing list and job-local report are durable before
+checkpoint advancement or authorized cart cleanup. `downloaded_scaffolds`
+counts valid DNA only; `unavailable_scaffolds` counts reported source gaps;
+`processed_scaffolds` is their sum. Completion verifies that returned DNA and
+reported gaps partition the frozen request exactly. No placeholder/error text
+is written as nucleotide sequence. Final FASTA contains recovered records only.
+Once all requested entries have a durable outcome, clear that cart and continue
+with the next batch of at most 5,000. Resume verifies sequence/report checksums
+and reuses positive and unavailable outcomes from that frozen job.
+
+The common list records dated observations, not permanent biological absence.
+A new job rechecks missing source records; the list is not automatically used
+to suppress them forever. Evidence: `IMG_missing_fasta_skip_continue_20261111`.
 
 ### Direct export diagnostic and optional mapped-ID runner
 

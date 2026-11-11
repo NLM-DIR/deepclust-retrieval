@@ -2,6 +2,1174 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_missing_fasta_skip_continue_20261111": {
+      "updated": "2026-11-11T10:14:04.268532-05:00",
+      "user_authorization": "create list when fasta not found, skip and continue",
+      "connection_check": {
+        "checked": "2026-11-11T09:40:14.149101-05:00",
+        "connection": "ok",
+        "expected_profile_visible": true,
+        "scaffold_cart_count_candidates": [
+          5000
+        ]
+      },
+      "retry_receipt": {
+        "pid": 955345,
+        "started": "2026-11-11T09:40:14.172737-05:00",
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+        ],
+        "script_sha256": "868d3ecf24b583a5d98ac33b53b2ff8277aff47a8ab8d79c2abe2705685bc1b1",
+        "reason": "User requested checking connection and retrying stopped batch 2; existing verified DNA and cart snapshot reused"
+      },
+      "skip_resume_receipt": {
+        "pid": 961789,
+        "started": "2026-11-11T09:51:13.180468-05:00",
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+        ],
+        "script_sha256": "094d541f18fada7b08e6fb380515deede32705f7812dcb6ab5d1d8eafed990f5",
+        "source_settings_sha256": "f90d730ecf210781179a06847167ab9759e61225fa5bd4fb3a8815a18ecb047c",
+        "policy": "User requested: create list when FASTA not found, skip and continue",
+        "skip_missing_fasta": true,
+        "missing_fasta_report": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/fasta_not_found.tsv"
+      },
+      "sample_diagnosis": {
+        "checked": "2026-11-11T09:42:18.518115-05:00",
+        "requested": 10,
+        "valid_full_scaffolds": [
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1087748",
+            "length": 1350,
+            "sequence_sha256": "b400947bd3e3ec0502e2a4cf29b275242b08c21b09868d480a66766d9a1cd937"
+          },
+          {
+            "taxon": "3300007346",
+            "scaffold": "Ga0070753_1012591",
+            "length": 3941,
+            "sequence_sha256": "14594343d63344c842495832991c7557c67c416b591f02f53247410b7d0e7d92"
+          },
+          {
+            "taxon": "3300007346",
+            "scaffold": "Ga0070753_1013561",
+            "length": 3774,
+            "sequence_sha256": "fa3e0cdecaf693244f5976573ebec6f180203871568a613598b711ead2e6be61"
+          },
+          {
+            "taxon": "3300007346",
+            "scaffold": "Ga0070753_1013858",
+            "length": 3726,
+            "sequence_sha256": "15a6238d0df9761ae355bcbe0143ac7b5edafad3d9a024c1dcf6ad16c9ce80bd"
+          }
+        ],
+        "unavailable_scaffolds": [
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1041989",
+            "length": 2150,
+            "selection": "3300007345 assembled Ga0070752_1041989",
+            "genome_name": "",
+            "reason": "provider_fasta_file_not_found",
+            "provider_message": "Fasta file not found.",
+            "checked": "2026-11-11T09:42:18.356707-05:00"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1046643",
+            "length": 2011,
+            "selection": "3300007345 assembled Ga0070752_1046643",
+            "genome_name": "",
+            "reason": "provider_fasta_file_not_found",
+            "provider_message": "Fasta file not found.",
+            "checked": "2026-11-11T09:42:18.356788-05:00"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1145927",
+            "length": 976,
+            "selection": "3300007345 assembled Ga0070752_1145927",
+            "genome_name": "",
+            "reason": "provider_fasta_file_not_found",
+            "provider_message": "Fasta file not found.",
+            "checked": "2026-11-11T09:42:18.403859-05:00"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1196391",
+            "length": 806,
+            "selection": "3300007345 assembled Ga0070752_1196391",
+            "genome_name": "",
+            "reason": "provider_fasta_file_not_found",
+            "provider_message": "Fasta file not found.",
+            "checked": "2026-11-11T09:42:18.403960-05:00"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1758277",
+            "length": 250,
+            "selection": "3300007345 assembled Ga0070752_1758277",
+            "genome_name": "",
+            "reason": "provider_fasta_file_not_found",
+            "provider_message": "Fasta file not found.",
+            "checked": "2026-11-11T09:42:18.404001-05:00"
+          },
+          {
+            "taxon": "3300007345",
+            "scaffold": "Ga0070752_1771731",
+            "length": 247,
+            "selection": "3300007345 assembled Ga0070752_1771731",
+            "genome_name": "",
+            "reason": "provider_fasta_file_not_found",
+            "provider_message": "Fasta file not found.",
+            "checked": "2026-11-11T09:42:18.404051-05:00"
+          }
+        ],
+        "validation": "Exact official IDs/full lengths and nucleotide alphabet checked. Valid records saved in common sequence cache; missing responses not accepted as DNA. Main job checkpoint unchanged."
+      },
+      "policy": {
+        "skip_missing_fasta": true,
+        "recognized_provider_messages": [
+          "Fasta file not found."
+        ],
+        "missing_fasta_report": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/fasta_not_found.tsv",
+        "handling": "Require exact requested FASTA identity; persist valid full DNA from mixed responses and explicit missing records before checkpoint/cart cleanup; continue at most 5000-ID cart batches. Other malformed responses/auth/network failures retain bounded retry and checkpoint stop.",
+        "future_inputs": "Global list records dated observations; new jobs can recheck availability."
+      },
+      "progress_snapshot": {
+        "started": "2026-11-11T09:51:15.413972-05:00",
+        "requested_scaffolds": 72081,
+        "completed_cart_batches": 2,
+        "downloaded_scaffolds": 9979,
+        "unavailable_scaffolds": 21,
+        "processed_scaffolds": 10000,
+        "prepared": "2026-11-10T23:17:05.866510-05:00",
+        "requested_nucleotides": 63629320,
+        "cached_scaffolds": 2257,
+        "missing_scaffolds": 69824,
+        "missing_nucleotides": 61627516,
+        "cart_capacity": 5000,
+        "cart_batches": 14,
+        "missing_sha256": "99e124de3a4fe11c7ed481cd191eccc07fe861dcfce3d3afc1430455e42c907a",
+        "reused_shared": 2257,
+        "reused_exports": 0,
+        "reused_IMGVR": 0,
+        "reused_project_sources": 0,
+        "stage": "filling_cart",
+        "updated": "2026-11-11T10:13:57.122451-05:00",
+        "active_cart_batch": 3,
+        "active_batch_scaffolds": 5000,
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/003/download/status.json",
+        "cart_entries_present": 1200,
+        "cart_entries_to_add": 5000
+      },
+      "batch_2_verification": {
+        "validated": "2026-11-11T10:09:40.478216-05:00",
+        "requested_scaffolds": 5000,
+        "scaffolds": 4979,
+        "unavailable_scaffolds": 21,
+        "nucleotides": 3730323,
+        "all_snapshot_ids_and_full_lengths_verified": false,
+        "all_returned_ids_and_full_lengths_verified": true,
+        "all_snapshot_ids_accounted_for": true,
+        "fasta_sha256": "ca705d46e603b0045055108d5c15a9c3d2430636f1a59e9c30abda7734ad3e20",
+        "unavailable_report_sha256": "25b92d9dbb2de814833f0fb1b3933c1fb83fec66c07a7d9aa55eac316e7d5398"
+      },
+      "batch_2_cleanup": {
+        "verified": "2026-11-11T10:09:52.687700-05:00",
+        "removed_scaffolds": 5000,
+        "removed_this_attempt": 5000,
+        "reported_unavailable_scaffolds": 21,
+        "remaining_entries": 0,
+        "additional_entries_preserved": 0
+      },
+      "missing_records_at_snapshot": [
+        {
+          "taxon": "3300007234",
+          "scaffold": "Ga0075460_10247396",
+          "length": "595",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:57:53.992666-05:00"
+        },
+        {
+          "taxon": "3300007234",
+          "scaffold": "Ga0075460_10652661",
+          "length": "322",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:57:53.992703-05:00"
+        },
+        {
+          "taxon": "3300007234",
+          "scaffold": "Ga0075460_11195976",
+          "length": "227",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:57:53.992713-05:00"
+        },
+        {
+          "taxon": "3300007345",
+          "scaffold": "Ga0070752_1041989",
+          "length": "2150",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.794676-05:00"
+        },
+        {
+          "taxon": "3300007345",
+          "scaffold": "Ga0070752_1046643",
+          "length": "2011",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.794716-05:00"
+        },
+        {
+          "taxon": "3300007345",
+          "scaffold": "Ga0070752_1145927",
+          "length": "976",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.794724-05:00"
+        },
+        {
+          "taxon": "3300007345",
+          "scaffold": "Ga0070752_1196391",
+          "length": "806",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.794732-05:00"
+        },
+        {
+          "taxon": "3300007345",
+          "scaffold": "Ga0070752_1758277",
+          "length": "250",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.794740-05:00"
+        },
+        {
+          "taxon": "3300007345",
+          "scaffold": "Ga0070752_1771731",
+          "length": "247",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.794747-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1039965",
+          "length": "2105",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.775040-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1056049",
+          "length": "1713",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.775067-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1109234",
+          "length": "1137",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.775076-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1161897",
+          "length": "889",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762096-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1180990",
+          "length": "828",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762121-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1291616",
+          "length": "610",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762129-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1327513",
+          "length": "566",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762136-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1378569",
+          "length": "513",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762142-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1476092",
+          "length": "438",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762149-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1658940",
+          "length": "316",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762155-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1806486",
+          "length": "247",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762164-05:00"
+        },
+        {
+          "taxon": "3300007640",
+          "scaffold": "Ga0070751_1829299",
+          "length": "247",
+          "reason": "provider_fasta_file_not_found",
+          "provider_message": "Fasta file not found.",
+          "source": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart",
+          "checked_at": "2026-11-11T09:52:39.762171-05:00"
+        }
+      ],
+      "missing_scaffolds_at_snapshot": 21,
+      "full_requested_scaffolds_cached_at_snapshot": 12236,
+      "validation": "101 IMG fixture tests passed (including protection against older observations overwriting newer dated missing-source records), including mixed/all-missing exports, exact-message-only classification, mismatched identity/invalid nucleotide rejection, real isolated-worker result serialization, missing-report durability before cleanup, no-refetch resume, deduplicated common list, and valid/missing counts through cart rotation and final aggregation. Live batch 2 passed the former failure point, completed 4979 valid and 21 unavailable outcomes, cleared 5000 selections and began filling batch 3.",
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/connection_check_20261111.json",
+          "bytes": 162,
+          "sha256": "3720c13181bb210356e80ac2ec9d6e132064c211370cf1b64f6e5fcfe03514dc"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/resume_launch_20261111.json",
+          "bytes": 618,
+          "sha256": "ed991a81c68b4a3ba83615cbaf944d33bc12e7ed8b28785e5a63ba1b9894bcf0"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/resume_skip_missing_20261111.json",
+          "bytes": 800,
+          "sha256": "0a3ff3d0e893465624168fb24fc111492364b78bc63d37eea5b5a07f718bee7e"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json",
+          "bytes": 5695,
+          "sha256": "df41318c51505531d3012040fd25f6c1d56f9203878544694e1d68695ce30b69"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/validation_20261111/provider-tests.log",
+          "bytes": 57737,
+          "sha256": "cbcb55b3f6d4c7d7229d6ea57863df50ccfb904bb9ec0d21d16c197497ee4867"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/validation_20261111/missing-fasta-tests.log",
+          "bytes": 8750,
+          "sha256": "271ce466956ed97d1f6d570e73cf0564abf6269d59e11aa61ef17bb03acb75f0"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/invalid_export_probe_20261111/classified_result.json",
+          "bytes": 3158,
+          "sha256": "084e74a919fe6ff3f36665f3ccc42fa8726b3780b63410504748c176d1a3e4bf"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/download_verified.json",
+          "bytes": 499,
+          "sha256": "65e085127cc2066a177fbd7ee8a04930df5c3ff152d7590ad048bf0b1396a266"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/cart_cleanup_verified.json",
+          "bytes": 217,
+          "sha256": "261eb8f81300d17b956d931f23edeae5e3fcd6a3fce683e05e9e7ff924c5f17e"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/unavailable_scaffolds.tsv",
+          "bytes": 3958,
+          "sha256": "25b92d9dbb2de814833f0fb1b3933c1fb83fec66c07a7d9aa55eac316e7d5398"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_fasta_policy_20261111/fasta_not_found.snapshot.tsv",
+          "bytes": 3958,
+          "sha256": "25b92d9dbb2de814833f0fb1b3933c1fb83fec66c07a7d9aa55eac316e7d5398"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_fasta_policy_20261111/progress_snapshot.json",
+          "bytes": 981,
+          "sha256": "8688320b8bc24aa78ce431535241a97df2d1341b15e6cc347c4dc1fe51941778"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_missing_fasta.py",
+          "bytes": 3233,
+          "sha256": "d72d2addc345699f761cadb0bb8b85ccebda435e6bfea81ee32304fe896866ed"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_scaffold_cart.py",
+          "bytes": 9330,
+          "sha256": "c8894fe175a50971eec0e1b890e0c82ba13a84b49d60ba53d5307b176776cc85"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/download_img_scaffold_cart.py",
+          "bytes": 20358,
+          "sha256": "056d6981dda1124410d57dfff365f34cf533208209a5108e09296df367a20e5b"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/img_scaffold_export_worker.py",
+          "bytes": 2305,
+          "sha256": "7417149b55e728bb6c9419e98b92be5f16355df636672bf9ed8599add3827d2f"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
+          "bytes": 15764,
+          "sha256": "094d541f18fada7b08e6fb380515deede32705f7812dcb6ab5d1d8eafed990f5"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/source_releases.json",
+          "bytes": 7136,
+          "sha256": "f90d730ecf210781179a06847167ab9759e61225fa5bd4fb3a8815a18ecb047c"
+        }
+      ],
+      "code_fingerprint_scope": "Source files at final report generation; launch receipts preserve recorded driver/settings fingerprints at runtime."
+    },
+    "DIAMOND_coverage_rerun_20261111": {
+      "updated": "2026-11-11T10:14:04.090286-05:00",
+      "user_requirement": "Always retain qlen, slen, qcovhsp and scovhsp in every new DIAMOND search. Retain all hits under original settings; no added coverage threshold. Plot query-coverage distribution after completion.",
+      "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041",
+      "manifest": {
+        "created": "2026-11-11T10:00:41.880244-05:00",
+        "query_source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_all_hits_20261105_174931/XPO98011.1.faa",
+        "query_sha256": "4640d731445cf7487e9c345e3d519f414c18ce3394005956ca81be7271a45a39",
+        "search_settings": {
+          "sensitivity": "very-sensitive",
+          "evalue": 0.01,
+          "max_target_seqs": 0,
+          "max_hsps": 0,
+          "block_size": 0.5,
+          "index_chunks": 4
+        },
+        "resource_monitor": [
+          "/usr/bin/time",
+          "-v"
+        ],
+        "threads": 8,
+        "volumes": [
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.00",
+            "sequences": 33773682,
+            "letters": 3858703160
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.01",
+            "sequences": 35157712,
+            "letters": 3073844782
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.02",
+            "sequences": 36047608,
+            "letters": 2822667561
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.03",
+            "sequences": 36138949,
+            "letters": 2687822102
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.04",
+            "sequences": 35993236,
+            "letters": 2384836581
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.05",
+            "sequences": 36192557,
+            "letters": 2936258782
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.06",
+            "sequences": 36121681,
+            "letters": 3236491342
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.07",
+            "sequences": 36190526,
+            "letters": 3423197778
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.08",
+            "sequences": 36192500,
+            "letters": 3233674091
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.09",
+            "sequences": 36234664,
+            "letters": 3158955284
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.10",
+            "sequences": 36205541,
+            "letters": 3212225123
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.11",
+            "sequences": 36243176,
+            "letters": 3383562016
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.12",
+            "sequences": 35413543,
+            "letters": 2822456357
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.13",
+            "sequences": 34545780,
+            "letters": 3229702084
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.14",
+            "sequences": 34388991,
+            "letters": 3276083729
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.15",
+            "sequences": 34771494,
+            "letters": 2551477570
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.16",
+            "sequences": 34797423,
+            "letters": 2297576664
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.17",
+            "sequences": 34861592,
+            "letters": 2463142639
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.18",
+            "sequences": 34887360,
+            "letters": 2722226056
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.19",
+            "sequences": 34946938,
+            "letters": 3037422994
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.20",
+            "sequences": 34986695,
+            "letters": 3136817792
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.21",
+            "sequences": 34955995,
+            "letters": 2741498106
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.22",
+            "sequences": 34802622,
+            "letters": 2632510977
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.23",
+            "sequences": 34377177,
+            "letters": 2633488153
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.24",
+            "sequences": 33798976,
+            "letters": 2687765344
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.25",
+            "sequences": 33302977,
+            "letters": 2690537988
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.26",
+            "sequences": 33429211,
+            "letters": 2651216157
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.27",
+            "sequences": 38608410,
+            "letters": 3247048243
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.28",
+            "sequences": 38525500,
+            "letters": 2847250725
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.29",
+            "sequences": 38580655,
+            "letters": 3252994056
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.30",
+            "sequences": 38395560,
+            "letters": 3215176496
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.31",
+            "sequences": 36675864,
+            "letters": 3193224712
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.32",
+            "sequences": 29175864,
+            "letters": 3970824063
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.33",
+            "sequences": 27281430,
+            "letters": 3972718127
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.34",
+            "sequences": 31497615,
+            "letters": 3968502339
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.35",
+            "sequences": 32681477,
+            "letters": 3967318422
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.36",
+            "sequences": 35426989,
+            "letters": 3964572702
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.37",
+            "sequences": 24188603,
+            "letters": 3975811222
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.38",
+            "sequences": 28816170,
+            "letters": 3971183828
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.39",
+            "sequences": 15534832,
+            "letters": 3984464935
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.40",
+            "sequences": 24363604,
+            "letters": 3975636230
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.41",
+            "sequences": 28152029,
+            "letters": 3971847865
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.42",
+            "sequences": 27937401,
+            "letters": 3972062543
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.43",
+            "sequences": 27840274,
+            "letters": 3972159581
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.44",
+            "sequences": 26692520,
+            "letters": 3973307471
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.45",
+            "sequences": 27336920,
+            "letters": 3972662753
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.46",
+            "sequences": 25977767,
+            "letters": 3974022193
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.47",
+            "sequences": 28721868,
+            "letters": 3971278013
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.48",
+            "sequences": 26954414,
+            "letters": 3973045431
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.49",
+            "sequences": 25094830,
+            "letters": 3974904369
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.50",
+            "sequences": 29398175,
+            "letters": 1990089714
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.51",
+            "sequences": 30152494,
+            "letters": 2098427364
+          },
+          {
+            "prefix": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps.52",
+            "sequences": 4680446,
+            "letters": 543755411
+          }
+        ],
+        "full_database_letters": 170880450020,
+        "full_database_sequences": 1697450317,
+        "columns": [
+          "qseqid",
+          "sseqid",
+          "pident",
+          "length",
+          "mismatch",
+          "gapopen",
+          "qstart",
+          "qend",
+          "sstart",
+          "send",
+          "evalue",
+          "bitscore",
+          "qlen",
+          "slen",
+          "qcovhsp",
+          "scovhsp"
+        ],
+        "coverage_policy": "Report qlen, slen, qcovhsp and scovhsp for every hit; no coverage filter",
+        "diamond_version": "diamond version 2.2.8",
+        "runner_sha256": "99df9c7b9312e30e7636af217156f9a7d2def6568d3106fcd2f2c361882ad0f2"
+      },
+      "submission": {
+        "array_job_id": "1767121320",
+        "merge_job_id": "1767121323",
+        "array_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/logs",
+          "-N",
+          "diamond_shards",
+          "-t",
+          "1-53",
+          "-tc",
+          "53",
+          "-pe",
+          "multicore",
+          "8",
+          "-l",
+          "h_rt=04:00:00,h_vmem=4G,m_mem_free=2G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/worker.sh"
+        ],
+        "merge_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/logs",
+          "-N",
+          "diamond_merge",
+          "-hold_jid",
+          "1767121320",
+          "-l",
+          "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/merge.sh"
+        ],
+        "status": "submitted"
+      },
+      "search_configuration": {
+        "database": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_reps_blast/deepclust_reps",
+        "query": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_all_hits_20261105_174931/XPO98011.1.faa",
+        "diamond": "/home/tolstoy/.local/bin/diamond-blast",
+        "output_root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches",
+        "run_prefix": "XPO98011_coverage_shards",
+        "python": "/opt/python-3.11/bin/python3",
+        "threads": 8,
+        "resource_monitor": [
+          "/usr/bin/time",
+          "-v"
+        ],
+        "search_settings": {
+          "sensitivity": "very-sensitive",
+          "evalue": 0.01,
+          "max_target_seqs": 0,
+          "max_hsps": 0,
+          "block_size": 0.5,
+          "index_chunks": 4
+        },
+        "scheduler": {
+          "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "project": "unified",
+          "queue": "unified",
+          "shell": "/bin/bash",
+          "parallel_environment": "multicore",
+          "worker_resources": "h_rt=04:00:00,h_vmem=4G,m_mem_free=2G",
+          "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G"
+        },
+        "columns": [
+          "qseqid",
+          "sseqid",
+          "pident",
+          "length",
+          "mismatch",
+          "gapopen",
+          "qstart",
+          "qend",
+          "sstart",
+          "send",
+          "evalue",
+          "bitscore",
+          "qlen",
+          "slen",
+          "qcovhsp",
+          "scovhsp"
+        ]
+      },
+      "summary": {
+        "status": "complete",
+        "shards": 53,
+        "alignment_rows": 671,
+        "distinct_subjects": 670,
+        "sha256": "6e32379d01d8681e3839c5024ca7d5c664da82275147a7d92b511eb6e67bb4b8",
+        "columns": [
+          "qseqid",
+          "sseqid",
+          "pident",
+          "length",
+          "mismatch",
+          "gapopen",
+          "qstart",
+          "qend",
+          "sstart",
+          "send",
+          "evalue",
+          "bitscore",
+          "qlen",
+          "slen",
+          "qcovhsp",
+          "scovhsp"
+        ],
+        "coverage": {
+          "counting_unit": "reported alignment/HSP; every retained row counted once",
+          "query": {
+            "count": 671,
+            "min_percent": 7.1,
+            "median_percent": 25.1,
+            "max_percent": 93.1
+          },
+          "subject": {
+            "count": 671,
+            "min_percent": 2.5,
+            "median_percent": 65.8,
+            "max_percent": 98.8
+          },
+          "full_coordinate_coverage": {
+            "query_hsps": 0,
+            "subject_hsps": 0,
+            "both_hsps": 0
+          },
+          "definition": "qcovhsp/scovhsp are native DIAMOND percentages; full-coordinate counts require endpoints 1 through full sequence length and avoid rounding-based full-coverage claims"
+        },
+        "merge_started": "2026-11-11T10:08:12.741181-05:00",
+        "finished": "2026-11-11T10:08:12.835232-05:00",
+        "compute_span_seconds": 438.232383,
+        "total_worker_seconds": 11923.7340164653,
+        "wall_seconds_including_queue": 450.954988
+      },
+      "retention_validation": {
+        "original_12_fields_identical_bytes": true,
+        "original_sha256": "c7119278edac758e9c831e5547a1602e1d275e9d49756ce681c9ca810e750f4d",
+        "projected_12_fields_sha256": "c7119278edac758e9c831e5547a1602e1d275e9d49756ce681c9ca810e750f4d",
+        "all_original_hit_rows_retained": true,
+        "alignment_rows": 671,
+        "columns_per_row": [
+          16
+        ]
+      },
+      "query_coverage_plot": {
+        "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/diamond.tsv",
+        "input_sha256": "6e32379d01d8681e3839c5024ca7d5c664da82275147a7d92b511eb6e67bb4b8",
+        "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/XPO98011.1_query_coverage_distribution.png",
+        "output_sha256": "cfeb3d45a26a3b974ae6a7b8327cb6323e0af72f73adb91006a6c51d2573020a",
+        "query_id": "XPO98011.1",
+        "query_length": 609,
+        "alignment_rows": 671,
+        "distinct_subjects": 670,
+        "full_query_coordinate_spans": 0,
+        "query_coverage_percent": {
+          "minimum": 7.1,
+          "median": 25.1,
+          "maximum": 93.1,
+          "mean": 29.762444113263783
+        },
+        "histogram_counts": [
+          0,
+          31,
+          73,
+          127,
+          99,
+          114,
+          58,
+          38,
+          31,
+          22,
+          14,
+          9,
+          10,
+          10,
+          3,
+          4,
+          8,
+          8,
+          12,
+          0
+        ],
+        "histogram_edges_percent": [
+          0.0,
+          5.0,
+          10.0,
+          15.0,
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0,
+          45.0,
+          50.0,
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          80.0,
+          85.0,
+          90.0,
+          95.0,
+          100.0
+        ],
+        "counting_unit": "Reported representative-search HSP; no coverage filtering",
+        "config": {
+          "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/diamond.tsv",
+          "manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/manifest.json",
+          "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/summary.json",
+          "query_id": "XPO98011.1",
+          "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/XPO98011.1_query_coverage_distribution.png",
+          "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/analysis/query_coverage/receipt.json",
+          "bins_percent": [
+            0,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100
+          ],
+          "ticks_percent": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ],
+          "figure_inches": [
+            10,
+            6
+          ],
+          "dpi": 180,
+          "color": "#267da9",
+          "median_color": "#bd681d",
+          "title": "Query-coverage distribution \u2014 all DIAMOND hits"
+        },
+        "matplotlib_version": "3.8.0",
+        "numpy_version": "1.26.1"
+      },
+      "query_length_aa": 609,
+      "coverage_counting_unit": "Reported representative-search HSP, including alternative HSPs for the same subject. No union across HSPs; expanded members inherit representative values.",
+      "validation": "All 53 farm tasks completed and merge receipts/checksums passed. Nine shard/schema fixtures and two synthetic Parquet expansion fixtures passed. Installed DIAMOND native field probe retained both a full hit and a 16.4%-query / 100%-subject hit. Projection onto the original twelve columns is byte-identical to the earlier 671-row output. Independently recomputed percent medians and histogram bins using Python statistics/bisect; bins account for all 671 HSPs. PNG visually reviewed.",
+      "artifacts": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/manifest.json",
+          "bytes": 10458,
+          "sha256": "45ee4e32fa8c21ad633aa541bacd3debb4cef8dad27f9cd5426210561e53736f"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/submission.json",
+          "bytes": 1613,
+          "sha256": "5f51f3a136d2905c5272e5583e992064de4dbba8f448bc1e892f2bea5ee9babd"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/summary.json",
+          "bytes": 1298,
+          "sha256": "787e3c527c31cc5aceaf7bff4e3e5e7d5f82ed44d3381610f16eeadc823b00fa"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/retention_validation.json",
+          "bytes": 340,
+          "sha256": "65edd355cb15358aa730e11cf425417044cb703ab6f9f0418294be7fd0750188"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/diamond.tsv",
+          "bytes": 67428,
+          "sha256": "6e32379d01d8681e3839c5024ca7d5c664da82275147a7d92b511eb6e67bb4b8"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/diamond.with_headers.tsv",
+          "bytes": 67539,
+          "sha256": "5c8e2965e64b47146f4a7fe3a73e09ba17d55c7b7d1229205cb4ffcfc79085a1"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/runner.py",
+          "bytes": 13545,
+          "sha256": "99df9c7b9312e30e7636af217156f9a7d2def6568d3106fcd2f2c361882ad0f2"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/diamond-blast",
+          "bytes": 29302376,
+          "sha256": "d3d72578fa97e87cc0846a06d2f9d7dc481a2106265f9546bc91512972fcd1f1"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/analysis/query_coverage/config.json",
+          "bytes": 1137,
+          "sha256": "a59cbd9f1ce306cb86c929a53dcfcdfe46713e163fd9aba8e2215152ba2ee99a"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/analysis/query_coverage/receipt.json",
+          "bytes": 2504,
+          "sha256": "b7e8aee5ddad40f2fd663dc934355b9321e991bf0d13cc3b2c3524d3660f3fcd"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/validation/merge-tests.log",
+          "bytes": 107,
+          "sha256": "f9fd52ad1ff09651c49285b6e7e5150e81914830dccc08a31e4bc415681bbcbb"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/validation/expansion-tests.log",
+          "bytes": 928,
+          "sha256": "fc3e91c663960c1ec9ce0a324d5d3034241633d330483ad137ffd035d391d0ae"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_setup_20261111/search_config.json",
+          "bytes": 1246,
+          "sha256": "b34d1db427d6f88b06c52b519101c08c315dcd91454b1d3e32433cc88a8008fd"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_setup_20261111/field_probe/validation.json",
+          "bytes": 2537,
+          "sha256": "9b83a24ecfcef26b648b60579ebe425da9248e849665468f259839bb3f4e52b3"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/XPO98011.1_query_coverage_distribution.png",
+          "bytes": 109270,
+          "sha256": "cfeb3d45a26a3b974ae6a7b8327cb6323e0af72f73adb91006a6c51d2573020a"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/XPO98011.1_diamond_hits.tsv",
+          "bytes": 67539,
+          "sha256": "5c8e2965e64b47146f4a7fe3a73e09ba17d55c7b7d1229205cb4ffcfc79085a1"
+        },
+        {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/plot_query_coverage_distribution.py",
+          "bytes": 4637,
+          "sha256": "14f62d43d40227e08ece1f4d75ea630ceb245266734f603fa0a21982d9e8b2b2"
+        },
+        {
+          "path": "reports/project_report.pdf",
+          "bytes": 216638,
+          "sha256": "aa14d285efb43342c30be61060754642669f0f682bb4f33a32706e85ab857bd0"
+        }
+      ],
+      "pdf_review": "IMG outcome and query-coverage statistics on pages 16 and 29 visually reviewed; complete coverage table, timings, unchanged-hit hash, histogram and full-hit table links checked."
+    },
     "IMG_direct_scaffold_export_20261110": {
       "updated": "2026-11-10T23:26:14.114108-05:00",
       "probe": {

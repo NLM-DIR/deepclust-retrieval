@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-10"
+date: "Updated 2026-11-11"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -509,7 +509,7 @@ scaffolds, verifies removal after successful DNA retrieval, then fills the next
 cart. The earlier large cart was cleared under explicit authorization, with
 zero confirmed twice and an actual empty Scaffold Cart page verified before
 reloading. Cart contents are not sequence-cache contents: resetting a cart
-preserves all verified DNA. The shared cache now contains **2,257** requested
+preserves all verified DNA. The November 10 restart baseline contained **2,257** requested
 scaffolds, leaving **69,824**: thirteen 5,000-ID batches plus 4,824 IDs. Runtime
 configuration is external; provider capacity does not override the user's
 5,000-ID operating limit.
@@ -531,6 +531,27 @@ reading/changing a cart. It is not the current active workflow. JGI documents
 Globus for staged Data Portal files; no documented arbitrary Scaffold Cart-to-
 Globus route was found. Evidence: `IMG_cart5000_restart_20261110` and
 `IMG_direct_scaffold_export_20261110`.
+
+On November 11, an authenticated retry established that some exports contain
+the literal **“Fasta file not found.”** under exact requested scaffold headers.
+A diagnostic ten-record response contained six such messages and four valid
+full scaffolds, including a valid record in the same taxon as missing records.
+This is a source-record availability gap; it does not prove that the entire
+project is unavailable. The authorized policy now lists and skips these exact
+responses, retains valid DNA from mixed replies, and continues. Unexpected data,
+authentication errors and exhausted network failures still checkpoint and stop.
+
+The persistent list is `IMG_cache/scaffolds/fasta_not_found.tsv`, with taxon,
+scaffold, expected length, reason, provider message, source and observation time.
+Reports are durable before checkpoint advancement and cart cleanup. Positive
+DNA and reported gaps are disjoint and must account for the complete request;
+missing records are never counted as recovered contigs or inserted into FASTA.
+A later job can recheck these dated source gaps. The second 5,000-ID cart
+completed with **4,979 verified full contigs and 21 reported missing records**,
+was cleared, and the next cart began loading. Together with the 2,257-record
+restart baseline and the first 5,000-record cart, this gives **12,236 verified
+requested full scaffolds** at that checkpoint. Evidence:
+`IMG_missing_fasta_skip_continue_20261111`.
 
 The saved official mapping includes full scaffold length before DNA download.
 Across the 72,081 distinct taxon/scaffold pairs, the median is **536 bp**,
@@ -1124,7 +1145,46 @@ Each shard used eight threads, `--very-sensitive`, `--evalue 0.01`, `--max-targe
 
 The merged output contains **671 alignment rows, 670 unique subjects and 670 cluster keys**. Cluster expansion found 566 keys in the precomputed cluster index and verified 104 additional keys directly against the sequence Parquet; the 104 were not dropped. In total there are **174,305 physical cluster-member rows and 174,305 unique member accessions**, including 62 singleton clusters. The sole repeated subject is **Mgnify_MGYP003380838101**, with two alignments and a 238-member cluster. Preserving the original alignment multiplicity produces 174,305 + 238 = **174,543 output rows**. Those extra rows do not represent 238 new proteins.
 
+### Mandatory coverage fields and the November 11 repeat search
+
+Every new DIAMOND submission now retains the original twelve columns and
+appends **`qlen`, `slen`, `qcovhsp`, `scovhsp`**. Lengths are the full query and
+subject protein lengths; percentages are native DIAMOND coverage per reported
+HSP. Coverage from separate HSPs is not combined into a union. No query/subject
+coverage filter is applied. The original query SHA-256, 53 representative
+volumes, eight threads per shard and all original search thresholds were reused.
+
+The rerun completed all **53 shards**, producing **671 alignment rows and
+670 distinct subjects** in **450.95 seconds (7 min 31 s) including queue time**.
+Worker compute span was 438.23 seconds. Projecting onto the original twelve
+fields gives SHA-256
+`c7119278edac758e9c831e5547a1602e1d275e9d49756ce681c9ca810e750f4d`,
+identical to the previous output: no original hit row was lost or modified.
+
+| Coverage over all 671 reported HSPs | Minimum | Median | Maximum |
+|:--|--:|--:|--:|
+| Full-query coverage (`qcovhsp`) | 7.1% | 25.1% | 93.1% |
+| Full-subject coverage (`scovhsp`) | 2.5% | 65.8% | 98.8% |
+
+No reported HSP spans both endpoints of the full query or full subject
+(0 query-complete, 0 subject-complete, 0 complete on both). These exact-coordinate
+counts avoid interpreting rounded percentages as proof of full coverage.
+The [query-coverage histogram](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/XPO98011.1_query_coverage_distribution.png)
+uses twenty 5-percentage-point bins over 0–100%, counting each reported HSP once;
+its counts sum to 671. Query-coverage mean is 29.7624%. The
+[complete labeled hit table](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/XPO98011.1_diamond_hits.tsv)
+retains all sixteen fields. The plotting script, external configuration,
+retention check, native field probe, scheduler receipts and coverage statistics
+are preserved under `DIAMOND_coverage_rerun_20261111` in the project evidence.
+For cluster expansion use `--hits-manifest` to preserve the full schema; these
+coverage values describe the searched representative, not an independent
+alignment of every expanded member.
+
 ## 8. Deduplicated IMG-wide recovery totals
+
+These protein-level totals describe the frozen joined export snapshot. The
+ongoing standalone scaffold-cache recoveries reported above have not yet been
+rejoined to all protein rows; their physical-scaffold counts are separate.
 
 Join by full DeepClust protein accession, excluding the 632 labeled IMG/VR legacy
 candidates. The IMG/M exports cover **15,122 proteins**, exact-ID IMG/VR covers

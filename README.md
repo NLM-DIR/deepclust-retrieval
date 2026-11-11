@@ -67,6 +67,16 @@ each command's `--help`; dated investigation notes can show earlier interfaces.
 | Search authorized proteins against a cached source assembly | `scripts/deepclust/assembly_tblastn.py` and `assembly_tblastn_batch.py` |
 | Count sources over the full DeepClust accession column | `scripts/deepclust/count_deepclust_sources.py` |
 
+DIAMOND submissions always append `qlen`, `slen`, `qcovhsp` and `scovhsp` to
+the standard twelve BLAST columns. Every hit remains subject to the original
+search settings; no coverage filter is introduced. A run produces headerless
+`diamond.tsv`, labeled `diamond.with_headers.tsv`, and coverage statistics in
+its verified `summary.json`. The workspace runner links to this canonical script.
+For cluster expansion of the extended report, supply
+`--hits-manifest /absolute/run/manifest.json` so all declared hit fields survive.
+Coverage fields continue to describe the searched representative HSP when rows
+are expanded to members.
+
 ## Measured coverage
 
 The complete installed protein Parquet was scanned on 2026-11-07:

@@ -107,3 +107,14 @@ alignment gaps reconstructs every complete input sequence. Add the full query
 to an existing cluster alignment with `--add`; verify that removal of newly
 inserted all-cluster-gap columns recovers the original cluster alignment.
 An aligner's placement of an unrelated query is not itself evidence of homology.
+
+## Search report schema and explicit source gaps
+
+All new DIAMOND shard searches include the standard twelve fields plus qlen,
+slen, qcovhsp and scovhsp. Preserve all hits under the requested search settings;
+coverage values are output, not an added selection threshold. Declare the schema
+in the run manifest and pass that manifest explicitly during cluster expansion
+so appended fields survive. Expanded rows retain representative-HSP coverage.
+For IMG's exact per-scaffold missing-FASTA messages, persist the common missing
+list and valid full DNA before checkpoint advancement and authorized cart
+cleanup. Count missing records separately from recovered sequences.

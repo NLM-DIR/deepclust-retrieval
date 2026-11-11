@@ -46,6 +46,8 @@
         "_section_ScaffoldCart_exportFasta",
         "Fasta Nucleic Acid File"
       ]
-    ]
+    ],
+    "skip_missing_fasta": true,
+    "missing_fasta_report": "/absolute/path/shared/IMG_cache/scaffolds/fasta_not_found.tsv"
   }
 }

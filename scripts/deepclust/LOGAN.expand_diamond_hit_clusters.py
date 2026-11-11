@@ -30,18 +30,23 @@ def fingerprint(path):
     return dict(path=str(path.resolve()), bytes=stat.st_size, mtime_ns=stat.st_mtime_ns)
 
 
-def expand(hits, sequences, index, output, index_database=None,threads=None,memory_limit=None):
+def expand(hits, sequences, index, output, index_database=None,threads=None,memory_limit=None,hits_manifest=None):
     started = time.monotonic()
     receipt = Path(str(output) + '.json')
     partial = Path(str(output) + '.partial')
     if any(p.exists() for p in [output, partial, receipt]):
         raise FileExistsError('Output, partial output, or receipt already exists')
+    columns=list(COLUMNS)
+    if hits_manifest is not None:
+        columns=json.loads(Path(hits_manifest).read_text())['columns']
+        if not isinstance(columns,list) or columns[:len(COLUMNS)]!=COLUMNS or len(set(columns))!=len(columns):
+            raise ValueError('Hit manifest must preserve the standard BLAST column prefix without duplicates')
     rows = []
     by_cluster = collections.defaultdict(list)
     with hits.open(newline='') as handle:
         for number, row in enumerate(csv.reader(handle, delimiter='\t'), 1):
-            if len(row) != 12:
-                raise ValueError('Expected 12 hit columns at row %s' % number)
+            if len(row) != len(columns):
+                raise ValueError('Expected %s declared hit columns at row %s' % (len(columns),number))
             rows.append(row)
             by_cluster[row[1]].append(row)
     if not rows:
@@ -100,7 +105,7 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
     last_report = time.monotonic()
     with partial.open('x', newline='') as handle:
         writer = csv.writer(handle, delimiter='\t', lineterminator='\n')
-        writer.writerow(COLUMNS + ['cluster_id', 'member_id', 'member_sequence'])
+        writer.writerow(columns + ['cluster_id', 'member_id', 'member_sequence'])
         for position, (group, selected) in enumerate(candidates, 1):
             table = parquet.read_row_group(group, columns=['f0', 'f1', 'f2'], use_threads=False)
             table = table.filter(pc.is_in(table['f2'], value_set=pa.array(selected)))
@@ -137,7 +142,8 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
         for block in iter(lambda: handle.read(8 * 2**20), b''):
             digest.update(block)
     partial.replace(output)
-    result = dict(status='complete', hits=fingerprint(hits),
+    result = dict(status='complete', hits=fingerprint(hits),hit_columns=columns,
+                  hits_manifest=fingerprint(Path(hits_manifest)) if hits_manifest is not None else None,
                   hits_sha256=hashlib.sha256(hits.read_bytes()).hexdigest(),
                   sequences=fingerprint(sequences), index=fingerprint(index),
                   index_database=fingerprint(index_database) if index_database else None,
@@ -157,6 +163,7 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
 if __name__ == '__main__':
     parser = ArgumentParser(source_id=__file__, description=__doc__)
     parser.add_argument('--hits', required=True, type=Path)
+    parser.add_argument('--hits-manifest',type=Path,help='Explicit DIAMOND manifest declaring every input column, including appended coverage fields')
     parser.add_argument('--sequences', required=True, type=Path)
     parser.add_argument('--index', required=True, type=Path)
     parser.add_argument('--index-database', type=Path)
@@ -164,4 +171,4 @@ if __name__ == '__main__':
     parser.add_argument('--threads',type=int,default=default_value(__file__,'threads'))
     parser.add_argument('--memory-limit',default=default_value(__file__,'memory_limit'))
     args = parser.parse_args()
-    expand(args.hits, args.sequences, args.index, args.output, args.index_database,args.threads,args.memory_limit)
+    expand(args.hits, args.sequences, args.index, args.output, args.index_database,args.threads,args.memory_limit,args.hits_manifest)

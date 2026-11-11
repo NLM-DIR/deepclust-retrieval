@@ -56,3 +56,33 @@ class ShardMergeTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'Incomplete'):
                 shards.merge(root)
             self.assertFalse((root / 'diamond.tsv').exists())
+
+class CoverageTests(ShardMergeTests):
+    def add_coverage(self,root):
+        manifest=json.loads((root/'manifest.json').read_text());manifest['columns']=shards.COLUMNS;(root/'manifest.json').write_text(json.dumps(manifest))
+        for n,extra in enumerate(['20\t10\t50\t100','20\t20\t50\t50']):
+            work=root/('shard_%02d'%n);data=(work/'hits.tsv').read_bytes().rstrip(b'\n')+b'\t'+extra.encode()+b'\n';(work/'hits.tsv').write_bytes(data)
+            receipt=json.loads((work/'complete.json').read_text());receipt['sha256']=hashlib.sha256(data).hexdigest();(work/'complete.json').write_text(json.dumps(receipt))
+
+    def test_mandatory_fields_are_added_even_to_legacy_config(self):
+        self.assertEqual(shards.output_columns({'columns':shards.BLAST_COLUMNS}),shards.COLUMNS)
+        self.assertEqual(shards.output_columns({}),shards.COLUMNS)
+
+    def test_partial_coverage_rows_are_retained_and_summarized(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root);self.add_coverage(root);shards.merge(root)
+            summary=json.loads((root/'summary.json').read_text());coverage=summary['coverage']
+            self.assertEqual(summary['alignment_rows'],2)
+            self.assertEqual(coverage['query']['median_percent'],50)
+            self.assertEqual(coverage['subject']['median_percent'],75)
+            self.assertEqual(coverage['full_coordinate_coverage'],dict(query_hsps=0,subject_hsps=1,both_hsps=0))
+            self.assertEqual((root/'diamond.with_headers.tsv').read_text().splitlines()[0].split('\t'),shards.COLUMNS)
+            self.assertTrue(all(len(r.split('\t'))==16 for r in (root/'diamond.tsv').read_text().splitlines()))
+
+    def test_invalid_coverage_is_not_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root);self.add_coverage(root)
+            p=root/'shard_00/hits.tsv';data=p.read_bytes().replace(b'\t50\t100\n',b'\t101\t100\n');p.write_bytes(data)
+            r=root/'shard_00/complete.json';receipt=json.loads(r.read_text());receipt['sha256']=hashlib.sha256(data).hexdigest();r.write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(RuntimeError,'coverage percentage'):shards.merge(root)
+            self.assertFalse((root/'diamond.tsv').exists())

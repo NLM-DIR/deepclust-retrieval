@@ -181,3 +181,21 @@ cart filling is not DNA download progress. `queue_plan.json` contains the frozen
 2257-cache / 69824-missing split. Common mappings and sequences remain in the
 provider-wide databases, independent of this job. The older direct trial and
 large-cart jobs are stopped. Do not resume them when asked for current status.
+
+## Explicit missing-FASTA responses: continue with a persistent list
+
+The user authorized: create a list when FASTA is not found, skip and continue.
+Enable `skip_missing_fasta` with an explicit `missing_fasta_report` path. The
+common list is `IMG_cache/scaffolds/fasta_not_found.tsv`. Match only configured
+literal provider messages under exact requested scaffold headers. Validate and
+cache valid records from mixed responses; record missing identities/reasons
+before advancing a checkpoint or clearing a processed cart. Report valid DNA,
+unavailable records and processed totals separately. Authentication, unexpected
+identities, other invalid data and exhausted network errors still stop safely.
+Sidecars preserve partial/all-missing outcomes across resume; final FASTA holds
+only valid complete scaffolds. Retain the missing list as dated observations;
+new inputs recheck availability rather than permanently excluding those IDs.
+One taxon can contain both retrievable and missing scaffold records. Do not
+label an entire project absent from a per-record `Fasta file not found.` reply.
+The root completion must partition its frozen request into DNA and reported
+gaps before moving on. Keep cart targets at or below 5,000.

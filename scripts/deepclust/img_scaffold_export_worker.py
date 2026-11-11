@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import signal
 
-from download_img_scaffold_cart import export_existing,verify_saved
+from download_img_scaffold_cart import export_existing,verify_saved,configured_missing_messages
 from img_scaffold_web import ImgWeb
 from img_request_retry import configure
 from nucleotide_common import write_json
@@ -24,14 +24,17 @@ def run(cfg):
         # The parent owns retry delays; each isolated attempt has one HTTP try.
         attempt=dict(cfg,retry_delays_seconds=[])
         web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),attempt)
-        entries=cfg['export_entries'];result=export_existing(web,queries['scaffold_cart'],entries,cfg.get('export_request_fields'))
+        entries=cfg['export_entries'];result=export_existing(web,queries['scaffold_cart'],entries,cfg.get('export_request_fields'),configured_missing_messages(cfg))
+        available=[e for e in entries if (str(e['taxon']),e['scaffold']) not in result.unavailable]
         temporary=output.with_suffix('.partial')
         with temporary.open('w') as f:
-            for e in entries:
+            for e in available:
                 seq=result[(e['taxon'],e['scaffold'])];f.write('>'+e['taxon']+'|'+e['scaffold']+'\n')
                 for i in range(0,len(seq),80):f.write(seq[i:i+80]+'\n')
             f.flush();os.fsync(f.fileno())
-        verify_saved(temporary,entries);temporary.replace(output)
+        verify_saved(temporary,available)
+        write_json(Path(str(output)+'.unavailable.json'),list(result.unavailable.values()))
+        temporary.replace(output)
         signal.alarm(0)
     except Exception as error:
         write_json(cfg['export_error'],dict(reason=getattr(error,'reason',type(error).__name__),detail=getattr(error,'detail','')))

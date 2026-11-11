@@ -103,6 +103,18 @@ Use the download/reconstruction/verification scripts listed in `scripts/deepclus
 
 The installed `/home/tolstoy/.local/bin/diamond-blast` is the official DIAMOND 2.2.8 binary with BLAST support. The older DIAMOND on the original PATH reports that it lacks BLAST support. DIAMOND 2.2.8 can query BLAST databases directly; no `.dmnd` conversion or legacy `prepdb` call is needed. Its metadata and direct BLAST self-search were validated on a small fixture. Record versions when running new searches.
 
+New DIAMOND searches must always append `qlen`, `slen`, `qcovhsp` and `scovhsp`
+to the standard twelve BLAST fields. The user explicitly requested retaining
+all hits: do not add a coverage filter. The canonical shard runner enforces
+these fields even for older submit configurations; frozen legacy manifests
+retain their declared schema. `diamond.tsv` is headerless;
+`diamond.with_headers.tsv` is labeled; `summary.json` contains native per-HSP
+coverage statistics and exact-coordinate full-span counts. For expansion of
+extended reports, explicitly pass `--hits-manifest /absolute/run/manifest.json`
+to preserve every original field. Representative coverage is not member-specific
+alignment coverage after expansion. Plot query-coverage distributions with
+`plot_query_coverage_distribution.py` and explicit external configuration.
+
 For many HMM profiles, HMMER requires sequence input rather than BLAST index files. A useful starting point is PyHMMER `hmmsearch`: read bounded batches of representatives once, share each digital sequence block across model-search threads, and preserve the original centroid IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.

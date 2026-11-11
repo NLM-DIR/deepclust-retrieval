@@ -17,14 +17,15 @@ from urllib.parse import urlencode,urljoin
 
 from img_scaffold_web import ImgWeb,Page
 from img_request_retry import configure,retry_delays,TRANSIENT
-from img_scaffold_cart import table_records,fasta_batch
+from img_scaffold_cart import table_records,fasta_batch,ScaffoldSequences
+from img_missing_fasta import publish_report,load_report,validate_missing
 from img_gene_cart import remove_cart_selections
 from nucleotide_common import now,write_json,fasta_records,validate_nucleotide,Unresolved
 from script_config import ArgumentParser,default_value
 from img_contig_cache import ContigCache
 
 
-def export_existing(web,controls,entries,request_fields=None):
+def export_existing(web,controls,entries,request_fields=None,missing_messages=()):
     if request_fields is not None:
         fields=[tuple(pair) for pair in request_fields]
         if tuple(controls['full_scaffold_option']) not in fields:
@@ -46,7 +47,10 @@ def export_existing(web,controls,entries,request_fields=None):
         fields.append((button['name'],button['value']))
         body,_=web.request(form['method'],urljoin(url,form['action']),fields)
     wanted={(e['taxon'],e['scaffold']):e for e in entries}
-    return fasta_batch(body,wanted)
+    result=fasta_batch(body,wanted,missing_messages)
+    for record in result.unavailable.values():
+        record.update(source=web.base_url+'?section=ScaffoldCart',checked_at=now())
+    return result
 
 
 def verify_saved(path,entries):
@@ -62,12 +66,31 @@ def verify_saved(path,entries):
     return seen
 
 
+def read_export_result(path,entries,missing_messages=()):
+    path=Path(path);sidecar=Path(str(path)+'.unavailable.json')
+    records=json.loads(sidecar.read_text()) if sidecar.exists() else []
+    missing=validate_missing(records,entries,missing_messages)
+    available=[e for e in entries if (str(e['taxon']),e['scaffold']) not in missing]
+    verify_saved(path,available)
+    with path.open() as f:
+        return ScaffoldSequences({tuple(h.split()[0].split('|',1)):s for h,s in fasta_records(f)},unavailable=missing)
+
+
+def configured_missing_messages(cfg):
+    if not cfg.get('skip_missing_fasta',False):return ()
+    if not cfg.get('missing_fasta_report'):raise ValueError('Explicit persistent missing-FASTA report path required')
+    messages=json.loads(Path(cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']['scaffold_cart']['missing_fasta_messages']
+    if not messages:raise ValueError('No configured explicit missing-FASTA provider messages')
+    return tuple(messages)
+
+
 def fetch_isolated(cfg,entries):
     digest=hashlib.sha256(json.dumps(entries,sort_keys=True).encode()).hexdigest()
     spool=Path(cfg['output'])/'http_exports';spool.mkdir(exist_ok=True)
     destination=spool/(digest+'.fna');error_path=spool/(digest+'.error.json');request=spool/(digest+'.json')
+    messages=configured_missing_messages(cfg)
     if destination.exists():
-        verify_saved(destination,entries)
+        read_export_result(destination,entries,messages)
     else:
         child=dict(cfg,export_entries=entries,export_output=str(destination))
         worker=Path(__file__).with_name('img_scaffold_export_worker.py')
@@ -87,7 +110,7 @@ def fetch_isolated(cfg,entries):
                 if process.returncode:
                     error=json.loads(error_path.read_text()) if error_path.exists() else dict(reason='export_worker_failed',detail='Return code '+str(process.returncode))
                     raise Unresolved(error['reason'],error['detail'])
-                verify_saved(destination,entries);break
+                read_export_result(destination,entries,messages);break
             except subprocess.TimeoutExpired:
                 error=Unresolved('network_error','ExportDeadlineExceeded')
                 last_failure=(error.reason,error.detail)
@@ -95,7 +118,7 @@ def fetch_isolated(cfg,entries):
             except Unresolved as error:
                 last_failure=(error.reason,error.detail)
                 if error.reason not in TRANSIENT or attempt==len(retry_delays(cfg,'retry_delays_seconds')):raise
-    with destination.open() as f:return {tuple(h.split()[0].split('|',1)):s for h,s in fasta_records(f)}
+    return read_export_result(destination,entries,messages)
 
 
 def download(cfg):
@@ -106,7 +129,7 @@ def download(cfg):
         if (out/'request.json').exists():
             previous=json.loads((out/'request.json').read_text())
             def semantic(value):
-                return dict(snapshot_sha256=value['snapshot_sha256'],config={k:v for k,v in value['config'].items() if k not in ('download_workers','max_batches_this_run','export_python','export_timeout_seconds')})
+                return dict(snapshot_sha256=value['snapshot_sha256'],config={k:v for k,v in value['config'].items() if k not in ('download_workers','max_batches_this_run','export_python','export_timeout_seconds','skip_missing_fasta','missing_fasta_report')})
             if semantic(previous)!=semantic(identity):raise ValueError('Existing job has a different snapshot/configuration')
             with (out/'resume_requests.jsonl').open('a') as f:f.write(json.dumps(dict(identity,resumed=now()))+'\n')
         else:write_json(out/'request.json',identity)
@@ -115,11 +138,13 @@ def download(cfg):
         web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
         shared=ContigCache(cfg['scaffold_cache_database'],cfg['scaffold_cache_objects'],cfg['cache_timeout_seconds'])
         cleanup.callback(shared.close)
+        messages=configured_missing_messages(cfg)
+        unavailable={}
         workers=cfg.get('download_workers',default_value(__file__,'download_workers'))
         if workers<1:raise ValueError('download_workers must be positive')
         pool=cleanup.enter_context(ThreadPoolExecutor(max_workers=workers));local=threading.local()
         previous_status=json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {}
-        state=dict(started=previous_status.get('started',now()),resumed=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0,reused_shared_scaffolds=0,reused_transfer_scaffolds=0,newly_downloaded_scaffolds=0,download_workers=workers)
+        state=dict(started=previous_status.get('started',now()),resumed=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0,reused_shared_scaffolds=0,reused_transfer_scaffolds=0,newly_downloaded_scaffolds=0,unavailable_scaffolds=0,processed_scaffolds=0,download_workers=workers)
         export_started=None
         def report(stage):
             if export_started is not None:state['export_elapsed_seconds']=round(time.monotonic()-export_started,3)
@@ -151,7 +176,7 @@ def download(cfg):
             for row in live:
                 for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
                     selections.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
-            if not expected<=selections and not (out/'full_scaffolds.fna').exists():raise ValueError('Frozen scaffold selection is missing from the live cart')
+            if not expected<=selections and not (out/'download_verified.json').exists() and not (out/'full_scaffolds.fna').exists():raise ValueError('Frozen scaffold selection is missing from the live cart')
         else:raise ValueError('Unknown scaffold selection source')
         batches=out/'batches';batches.mkdir(exist_ok=True);limit=ctl['max_export_scaffolds'];report('downloading')
         def fetch(missing):
@@ -159,32 +184,46 @@ def download(cfg):
                 return fetch_isolated(cfg,missing)
             if not hasattr(local,'web'):
                 local.web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
+            if messages:
+                return export_existing(local.web,ctl,missing,cfg.get('export_request_fields'),messages)
             if cfg.get('export_request_fields'):
                 return export_existing(local.web,ctl,missing,cfg['export_request_fields'])
             return export_existing(local.web,ctl,missing)
         def publish(batch,path,result=None):
-            if result is not None:
-                temporary=path.with_suffix('.partial')
-                with temporary.open('w') as f:
-                    for e in batch:
-                        seq=result[(e['taxon'],e['scaffold'])];f.write('>'+e['taxon']+'|'+e['scaffold']+'\n')
-                        for i in range(0,len(seq),80):f.write(seq[i:i+80]+'\n')
-                    f.flush();os.fsync(f.fileno())
-                verify_saved(temporary,batch);temporary.replace(path)
-            # The shared object/index is authoritative; transfer files are receipts.
-            with path.open() as f:
-                sequences={h.split()[0]:s for h,s in fasta_records(f)}
-            for e in batch:
-                shared.put(e['taxon'],e['scaffold'],e['length'],sequences[e['taxon']+'|'+e['scaffold']],cfg['base_url']+'?section=ScaffoldCart&page=index')
-            state['downloaded_scaffolds']+=len(batch);report('downloading')
+            if result is None:result=read_export_result(path,batch,messages)
+            skipped=validate_missing(list(getattr(result,'unavailable',{}).values()),batch,messages)
+            available=[e for e in batch if (str(e['taxon']),e['scaffold']) not in skipped]
+            if set(result)!={(str(e['taxon']),e['scaffold']) for e in available}:
+                raise ValueError('Export does not account for every requested scaffold')
+            temporary=path.with_suffix('.partial')
+            with temporary.open('w') as f:
+                for e in available:
+                    seq=result[(e['taxon'],e['scaffold'])];f.write('>'+e['taxon']+'|'+e['scaffold']+'\n')
+                    for i in range(0,len(seq),80):f.write(seq[i:i+80]+'\n')
+                f.flush();os.fsync(f.fileno())
+            verify_saved(temporary,available)
+            write_json(Path(str(path)+'.unavailable.json'),list(skipped.values()))
+            temporary.replace(path)
+            for e in available:
+                shared.put(e['taxon'],e['scaffold'],e['length'],result[(e['taxon'],e['scaffold'])],cfg['base_url']+'?section=ScaffoldCart&page=index')
+            if skipped:
+                publish_report(cfg['missing_fasta_report'],skipped.values())
+                publish_report(out/'unavailable_scaffolds.tsv',skipped.values())
+                unavailable.update(skipped)
+            state['downloaded_scaffolds']+=len(available)
+            state['unavailable_scaffolds']=len(unavailable)
+            state['processed_scaffolds']=state['downloaded_scaffolds']+len(unavailable)
+            report('downloading')
         pending={};scheduled=0;limited=False
         def drain(one=False):
             failure=None
             for future in as_completed(pending):
                 batch,path,result,missing=pending[future]
                 try:
-                    result.update(future.result());publish(batch,path,result)
-                    state['newly_downloaded_scaffolds']+=len(missing);report('downloading')
+                    fetched=future.result();result.update(fetched)
+                    result.unavailable.update(getattr(fetched,'unavailable',{}))
+                    publish(batch,path,result)
+                    state['newly_downloaded_scaffolds']+=len(fetched);report('downloading')
                 except Exception as error:
                     if failure is None:failure=error
                     for other in pending:other.cancel()
@@ -195,8 +234,8 @@ def download(cfg):
         for start in range(0,len(entries),limit):
             batch=entries[start:start+limit];path=batches/('%06d.fna'%start)
             if path.exists():
-                verify_saved(path,batch);state['reused_transfer_scaffolds']+=len(batch);publish(batch,path);continue
-            result={};missing=[]
+                saved=read_export_result(path,batch,messages);state['reused_transfer_scaffolds']+=len(saved);publish(batch,path,saved);continue
+            result=ScaffoldSequences();missing=[]
             for e in batch:
                 seq=shared.get(e['taxon'],e['scaffold'],e['length'])
                 if seq is None:missing.append(e)
@@ -214,13 +253,15 @@ def download(cfg):
         with tmp.open('wb') as f:
             for path in sorted(batches.glob('*.fna')):f.write(path.read_bytes())
             f.flush();os.fsync(f.fileno())
-        hashes=verify_saved(tmp,entries);tmp.replace(final)
+        available_entries=[e for e in entries if (str(e['taxon']),e['scaffold']) not in unavailable]
+        hashes=verify_saved(tmp,available_entries);tmp.replace(final)
         with (out/'scaffolds.tsv').open('w') as f:
             cols=['taxon','scaffold','length','genome_name','fasta_record_id','sequence_sha256'];w=csv.DictWriter(f,fieldnames=cols,delimiter='\t');w.writeheader()
-            for e in entries:
+            for e in available_entries:
                 key=e['taxon']+'|'+e['scaffold'];w.writerow({**{k:e[k] for k in cols[:4]},'fasta_record_id':key,'sequence_sha256':hashes[key]})
             f.flush();os.fsync(f.fileno())
-        validation=dict(validated=now(),scaffolds=len(hashes),nucleotides=sum(e['length'] for e in entries),all_snapshot_ids_and_full_lengths_verified=True,fasta_sha256=hashlib.sha256(final.read_bytes()).hexdigest())
+        validation=dict(validated=now(),requested_scaffolds=len(entries),scaffolds=len(hashes),unavailable_scaffolds=len(unavailable),nucleotides=sum(e['length'] for e in available_entries),all_snapshot_ids_and_full_lengths_verified=not unavailable,all_returned_ids_and_full_lengths_verified=True,all_snapshot_ids_accounted_for=len(hashes)+len(unavailable)==len(entries),fasta_sha256=hashlib.sha256(final.read_bytes()).hexdigest())
+        if unavailable:validation['unavailable_report_sha256']=hashlib.sha256((out/'unavailable_scaffolds.tsv').read_bytes()).hexdigest()
         write_json(out/'download_verified.json',validation);report('download_verified')
         if cfg['clear_downloaded_entries']:
             report('clearing_saved_entries')
@@ -237,7 +278,7 @@ def download(cfg):
                     current.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
             if expected&current:raise ValueError('Some saved entries remain in the cart')
             if not before-expected<=current:raise ValueError('Unrelated cart entries changed during cleanup')
-            state.update(removed_scaffolds=len(expected),cart_remaining_entries=len(remaining));write_json(out/'cart_cleanup_verified.json',dict(verified=now(),removed_scaffolds=len(expected),removed_this_attempt=len(expected&before),remaining_entries=len(remaining),additional_entries_preserved=len(current-expected)))
+            state.update(removed_scaffolds=len(expected),cart_remaining_entries=len(remaining));write_json(out/'cart_cleanup_verified.json',dict(verified=now(),removed_scaffolds=len(expected),removed_this_attempt=len(expected&before),reported_unavailable_scaffolds=len(unavailable),remaining_entries=len(remaining),additional_entries_preserved=len(current-expected)))
         report('complete');return state
 
 
