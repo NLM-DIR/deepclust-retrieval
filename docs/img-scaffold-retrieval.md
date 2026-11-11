@@ -216,6 +216,17 @@ is not a new rehash of every cached object. Both excluded and pending manifests
 and their SHA-256 values are retained. Historical mapping and retrieval counts
 remain in the canonical report and `data/project-evidence.json`.
 
+### Export-format investigation
+
+A paired November 11 probe of the historical `exportFasta_noHeader` action
+returned the same HTML-wrapped FASTA as the current action: 36,446 bytes for
+one complete 2,578-nt scaffold, with response times of 1.818 and 1.819 seconds.
+It is not a verified plain-file shortcut. The production exporter is unchanged.
+[Official IMG documentation](https://img.jgi.doe.gov/docs/Saving%20Sharing%20and%20Analyzing%20User%20Defined%20Bins.pdf)
+also describes Workspace scaffold-set FASTA export and large-export computational
+jobs; current-input performance has not been tested and no job was submitted.
+Evidence: `IMG_plain_fasta_probe_and_cart_clear_20261111`.
+
 ### Globus boundary
 
 JGI documents Globus staging for selected Data Portal file IDs, not an arbitrary

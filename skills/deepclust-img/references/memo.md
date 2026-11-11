@@ -154,3 +154,23 @@ before downloading DNA. Use `plot_img_scaffold_lengths.py` with the external
 scaffold list. Count exact taxon/scaffold pairs once, reject conflicting lengths,
 and keep mapping-derived lengths separate from completed DNA retrieval counts.
 Input/PNG hashes, bin counts and statistics belong in the common evidence JSON.
+
+## Export-format probe and final cart cleanup
+
+A November 11 paired live probe compared `_section_ScaffoldCart_exportFasta`
+and the historical `_section_ScaffoldCart_exportFasta_noHeader` action for
+3300017774 / Ga0181358_1021439. Both returned HTML with one FASTA preformatted
+block: 36,446 response bytes, the same complete 2,578-nt sequence/checksum,
+and 1.819 versus 1.818 seconds. The noHeader suffix is not a verified plain-file
+shortcut on the current service; this one pair does not establish general speed.
+No production request fields or concurrency changed. The user then explicitly
+requested cart cleanup; 1,000 actual entries were removed via the live normal
+Remove Selected form and fresh membership was verified empty. This was a
+one-time requested cleanup, not restoration of the removed cart workflow.
+The direct worker and cached DNA were unchanged.
+
+Official IMG bin-export documentation also describes Workspace scaffold-set
+FASTA export and computational jobs for large FASTA exports:
+https://img.jgi.doe.gov/docs/Saving%20Sharing%20and%20Analyzing%20User%20Defined%20Bins.pdf
+This route has not been benchmarked for the current input; no Workspace set/job
+was created. Keep provider capability claims separate from verified throughput.

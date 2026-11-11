@@ -564,6 +564,16 @@ ten-scaffold requests; remaining-download ETA is conditional on this rate and
 provider availability. Raw timings, counting scope and timestamped estimates
 are in the same evidence record.
 
+A paired one-scaffold format probe found no improvement from the historical
+`exportFasta_noHeader` action: both variants returned the same HTML-wrapped
+2,578-nt FASTA, with 36,446 response bytes and times of 1.819/1.818 seconds.
+This is a single paired test, not a general throughput benchmark. Production
+requests were unchanged. A later explicit cart-cleanup request removed the
+remaining 1,000 entries and verified zero; direct exports and the local cache
+were unaffected. IMG documents Workspace scaffold-set exports and computational
+jobs for large FASTA exports; this alternative has not been tested for the
+current input. Evidence: `IMG_plain_fasta_probe_and_cart_clear_20261111`.
+
 A **Scaffold Search History Cart** reports saved-search history lines, not
 scaffold entries. Use Scaffold Cart membership or the Workspace Scaffold Sets
 home page's explicit scaffold count. Statistics, depth and lineage retrieval

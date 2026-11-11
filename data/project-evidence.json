@@ -2,6 +2,82 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_plain_fasta_probe_and_cart_clear_20261111": {
+      "probe": {
+        "checked": "2026-11-11T13:01:55.645594-05:00",
+        "taxon": "3300017774",
+        "scaffold": "Ga0181358_1021439",
+        "requests": [
+          {
+            "mode": "current",
+            "button": "_section_ScaffoldCart_exportFasta",
+            "seconds": 1.819,
+            "response_bytes": 36446,
+            "plain_fasta": false,
+            "full_length": 2578,
+            "sequence_sha256": "0db20dbdd1e643a07fa079bda68e06d4585babca10248ad08c5462ebb1502789"
+          },
+          {
+            "mode": "noHeader",
+            "button": "_section_ScaffoldCart_exportFasta_noHeader",
+            "seconds": 1.818,
+            "response_bytes": 36446,
+            "plain_fasta": false,
+            "full_length": 2578,
+            "sequence_sha256": "0db20dbdd1e643a07fa079bda68e06d4585babca10248ad08c5462ebb1502789"
+          }
+        ],
+        "same_sequence": true,
+        "production_changed": false
+      },
+      "cart_clear": {
+        "started": "2026-11-11T13:02:47.763438-05:00",
+        "action": "User explicitly requested clearing the browser Scaffold Cart",
+        "local_cache_changed": false,
+        "direct_downloader_changed": false,
+        "before": 1000,
+        "export_controls": [
+          {
+            "name": "export_type",
+            "value": "fna-scaffold"
+          },
+          {
+            "name": "export_type",
+            "value": "fna-gene"
+          },
+          {
+            "name": "export_type",
+            "value": "faa-gene"
+          },
+          {
+            "name": "fasta_save_mode",
+            "value": "save"
+          },
+          {
+            "name": "fasta_save_mode",
+            "value": "replace"
+          },
+          {
+            "name": "export_type",
+            "value": "fna-scaffold",
+            "selected": true
+          },
+          {
+            "name": "fasta_save_mode",
+            "value": "save",
+            "selected": true
+          }
+        ],
+        "checked": "2026-11-11T13:03:26.413255-05:00",
+        "after": 0,
+        "empty_verified": true
+      },
+      "interpretation": "The historical noHeader suffix did not produce plain FASTA or a measurable improvement in this single paired request. No production download configuration changed. A separately authorized manual cart cleanup removed 1000 entries and verified an empty cart.",
+      "official_alternative": {
+        "url": "https://img.jgi.doe.gov/docs/Saving%20Sharing%20and%20Analyzing%20User%20Defined%20Bins.pdf",
+        "description": "Workspace scaffold-set FASTA export and large-export computational jobs are documented. Throughput and availability for this input were not tested; no Workspace job was submitted."
+      }
+    },
     "IMG_cart_code_removal_20261111": {
       "user_authorization": "Code which uses cart can be completely removed; it is overhead for us.",
       "deployment": {
