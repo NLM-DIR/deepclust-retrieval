@@ -2,6 +2,101 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_cart_code_removal_20261111": {
+      "user_authorization": "Code which uses cart can be completely removed; it is overhead for us.",
+      "deployment": {
+        "started": "2026-11-11T12:36:12.745294-05:00",
+        "pid": 1037683,
+        "command": [
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_mapped_downloads.py",
+          "--config",
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/job.json"
+        ],
+        "reason": "Resume the frozen direct job using tested cart-free code",
+        "unchanged_config_sha256": "3395a5c77abe8d9bbcc94bb115b494dcdd072ea84f19cbab0054aaf03905a695",
+        "validation": "89 IMG tests passed",
+        "source_sha256": {
+          "run_img_mapped_downloads.py": "1aebc9e1c23216c4f274a3be9d5675bccb0738b7b86da2ce2ce8b5c71d1ea214",
+          "download_img_scaffolds.py": "2658d3e05e6a8bd1c0f665931100603d24ff7833a48e6358156c3697a9ce44c6",
+          "img_scaffold_export_worker.py": "fa2ccb473490e2b39932d4510cc04183b71f4a38ea4cb957b595ec76abcc4cd3",
+          "img_scaffold_export.py": "dac41b05c4afb988f9e9a105095c454790cf21a5ba187773a0de6eb82c987fb5"
+        }
+      },
+      "validation": {
+        "tests": 89,
+        "result": "passed",
+        "log": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/validation_cart_free_20261111/img-tests.log",
+        "log_sha256": "51630a46210bc30acbc8763535e745fe89d0fb4a53d5ed069d7fe38c080135d9"
+      },
+      "root_status": {
+        "started": "2026-11-11T12:36:14.703765-05:00",
+        "requested_scaffolds": 49404,
+        "completed_batches": 2,
+        "completed_scaffolds": 2000,
+        "unavailable_scaffolds": 0,
+        "processed_scaffolds": 2000,
+        "batch_size": 1000,
+        "browser_cart_read": false,
+        "browser_cart_mutated": false,
+        "stage": "downloading",
+        "updated": "2026-11-11T12:36:14.855185-05:00",
+        "active_batch": 3,
+        "active_batch_scaffolds": 1000,
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/003/download/status.json"
+      },
+      "active_transfer": {
+        "started": "2026-11-11T12:35:58.533659-05:00",
+        "resumed": "2026-11-11T12:36:16.765659-05:00",
+        "requested_scaffolds": 1000,
+        "expected_nucleotides": 902581,
+        "downloaded_scaffolds": 660,
+        "reused_shared_scaffolds": 0,
+        "reused_transfer_scaffolds": 60,
+        "newly_downloaded_scaffolds": 600,
+        "unavailable_scaffolds": 0,
+        "processed_scaffolds": 660,
+        "download_workers": 3,
+        "browser_cart_read": false,
+        "browser_cart_mutated": false,
+        "stage": "downloading",
+        "updated": "2026-11-11T12:38:10.207954-05:00",
+        "export_elapsed_seconds": 111.43
+      },
+      "request_log_summary": {
+        "completed_requests": 266,
+        "all_completed_requests_direct_export_posts": true,
+        "completed_get_requests": 0,
+        "median_response_seconds": 3.0395000000000003
+      },
+      "preserved": "All shared cached DNA, mapping manifests, prior receipts and missing-FASTA outcomes retained. Only owned temporary runtime script copies were removed.",
+      "endpoint_note": "Provider action ScaffoldCart_exportFasta and source-profile key scaffold_cart remain as protocol names; no cart read, upload, membership check or removal implementation remains.",
+      "speed_evaluation": {
+        "measured_at": "2026-11-11T12:39:28.331337-05:00",
+        "http_scaffolds_per_request": 10,
+        "parallel_requests": 3,
+        "complete_batch": {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/002/worker.log",
+          "scaffolds": 1000,
+          "elapsed_seconds": 181.440723,
+          "scaffolds_per_minute": 330.6865129720631,
+          "scaffolds_per_hour": 19841.190778323788,
+          "includes": "HTTP export, isolated-worker startup, validation, cache writes and local completion; no cart operations"
+        },
+        "http_median_response_seconds": 3.0635,
+        "http_completed_samples": 300,
+        "progress": {
+          "completed_queue_scaffolds": 3000,
+          "original_request_cached": 25656,
+          "remaining_scaffolds": 46404,
+          "previously_reported_unavailable": 21
+        },
+        "eta_minutes_at_320_per_minute": 145.0125,
+        "eta_minutes_at_measured_complete_batch_rate": 140.3262551682,
+        "eta_assumption": "Current throughput holds; future provider timeouts, authentication expiry or other availability gaps can change the estimate."
+      },
+      "report_pdf_sha256": "a543164ba0e656c90d02bea8132adfa0d3a0b029673dc7cbdd8184061d6edc65"
+    },
     "IMG_direct10x3_20261111": {
       "launch": {
         "started": "2026-11-11T12:29:23.033985-05:00",

@@ -13,11 +13,10 @@ import time
 from urllib.parse import urlencode
 
 from img_scaffold_web import ImgWeb, Page, check_gene_identity, scaffold_links
-from img_scaffold_cart import prepare_cart
 from img_request_retry import configure
 from img_mapping_cache import MappingCache
 from img_contig_cache import ContigCache
-from download_img_scaffold_cart import export_existing, verify_saved
+from download_img_scaffolds import export_existing, verify_saved
 from nucleotide_common import fasta_records, validate_nucleotide, write_json, now, Unresolved
 
 
@@ -131,12 +130,11 @@ def run(cfg):
                         fasta_record_id=key, mapping_source=url, scaffold_source=e['url']))
                 state['mapped_proteins'] += 1
             if pending:
-                report('uploading_verified_scaffolds')
-                _, _, wanted, selections, _ = prepare_cart(web, None, list(pending.values()))
-                for key,e in pending.items():
-                    e['selection'] = selections[(e['taxon'],e['scaffold'])][1]
                 report('exporting_full_scaffolds')
-                values = export_existing(web, settings['scaffold_cart'], list(pending.values()))
+                controls=settings['scaffold_cart'];requested=list(pending.values());values={}
+                for offset in range(0,len(requested),controls['max_export_scaffolds']):
+                    values.update(export_existing(web,controls,
+                        requested[offset:offset+controls['max_export_scaffolds']],controls['request_fields']))
                 for (taxon, scaffold), seq in values.items():
                     sequences[taxon+'|'+scaffold] = seq
                 state['downloaded_contigs'] += len(values)

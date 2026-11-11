@@ -25,13 +25,13 @@ Retired probes and one-experiment launchers are listed in `script-review.json`.
 | `download_img_catalogue.py` | Cache public GOLD bulk exports and build an indexed IMG project metadata lookup. |
 | `download_img_genome_list.py` | Export public IMG genome metadata using the current Genome Search table controls. |
 | `export_nucleotide_hit_rows.py` | Attach nucleotide retrieval records to every original BLAST row without dropping failures. |
+| `download_img_scaffolds.py` | Export mapped full IMG scaffolds directly, with validation, retries and common-cache persistence. |
+| `run_img_mapped_downloads.py` | Run resumable direct-export checkpoint batches; HTTP exports use ten scaffolds and three configured workers. |
+| `img_html_table.py` | Read paginated IMG JSON mapping tables from their HTML data-source controls. |
+| `img_scaffold_export.py` | Validate full-scaffold FASTA and explicit missing-file responses. |
 | `img_cached_contigs.py` | Extract full IMG contigs from the shared cache by exact protein/gene IDs. |
-| `img_download_scaffold.py` | Download complete IMG scaffolds using the normal authenticated cart. |
-| `img_gene_cart.py` | Batch exact gene-to-scaffold metadata using IMG Gene Cart's own controls. |
 | `img_project_cache.py` | Persistent IMG project/file cache; downloaded content is checksum-addressed. |
-| `img_scaffold_batch.py` | Retrieve IMG hits in batches through the live Gene/Scaffold Cart forms. |
 | `img_scaffold_cache.py` | Release- and taxon-scoped cache of selected, validated full IMG scaffolds. |
-| `img_scaffold_cart.py` | Use IMG's own Scaffold Cart upload, table and full-scaffold export forms. |
 | `img_scaffold_retrieval.py` | Prepare IMG Workspace batches, retrieve selected full scaffolds, or ingest exports. |
 | `img_scaffold_web.py` | Follow IMG's own gene/scaffold links and full-DNA export controls. |
 | `img_vr_cache.py` | Cache release-pinned IMG/VR metadata using JGI's grouped ZIP download API. |

@@ -344,12 +344,6 @@ class ImgWeb:
         if taxon is None:
             taxon = gene_taxon(gene_page)
         links = scaffold_links(gene_page, gene_url, taxon)
-        if 'scaffold_cart' in self.settings:
-            from img_scaffold_cart import export_cart
-            records = export_cart(self, taxon, links)
-            for record in records:
-                record['evidence']['gene_url'] = safe_url(gene_url)
-            return records
         records = []
         for link in links:
             text, scaffold_url = self.request('get', link['url'])

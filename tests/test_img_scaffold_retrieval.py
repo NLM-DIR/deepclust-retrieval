@@ -45,26 +45,6 @@ class WebFixture:
             if self.multiple:
                 links += '<a href="?section=ScaffoldDetail&amp;scaffold_oid=contig2&amp;taxon_oid=' + TAXON + '">contig2</a>'
             text = '<table><tr><td>Gene ID</td><td>' + query['gene_oid'][0] + '</td></tr><tr><td>Genome ID</td><td>' + TAXON + '</td></tr><tr><td>Scaffold ID</td><td>' + links + '</td></tr></table>'
-        elif section == 'ScaffoldCart':
-            if '_section_ScaffoldCart_exportFasta' in query:
-                text = ''.join('>' + item.split()[-1] + '\n' + (DNA[:6] if self.short else DNA) + '\n'
-                               for item in query['scaffold_oid'])
-            else:
-                files = kwargs.get('files')
-                if files:
-                    self.selected = next(iter(files.values()))[1].splitlines()[1:]
-                text = ('<script>var table = new YAHOO.util.DataSource("json_proxy.cgi?sid=fixture&cached_session=fixture&");'
-                        'var config = {initialRequest:"startIndex=0&results=50"};</script>'
-                        '<form action="main.cgi" method="post"><input name="section" value="ScaffoldCart" type="hidden">'
-                        '<input type="file" name="uploadFile"><input type="submit" '
-                        'name="_section_ScaffoldCart_uploadScaffoldCart" value="Upload from File"></form>'
-                        '<form action="main.cgi" method="post"><input type="hidden" name="section" value="ScaffoldCart">'
-                        '<input type="radio" name="export_type" value="fna-scaffold" checked>'
-                        '<input type="submit" name="_section_ScaffoldCart_exportFasta" value="Export Data"></form>')
-        elif urlsplit(url).path.endswith('json_proxy.cgi'):
-            text = json.dumps({'totalRecords':len(self.selected),'records':[
-                {'Select':'<input type="checkbox" name="scaffold_oid" value="' + item + '">',
-                 'ScaffoldNucleotideLengthbp':12} for item in self.selected]})
         elif section == 'ScaffoldDetail':
             scaffold = query['scaffold_oid'][0]
             text = ('<table><tr><td>Sequence Length</td><td>12 bp</td></tr></table>'
@@ -109,7 +89,7 @@ class ImgScaffoldTests(unittest.TestCase):
         with patch('img_scaffold_web.requests.Session', return_value=session):
             status = run(self.args())
         self.assertEqual((status['found_proteins'], status['full_contigs'], status['http_retrieved_scaffolds']), (1, 1, 1))
-        self.assertEqual(len(session.calls), 5)
+        self.assertEqual(len(session.calls), 3)
         self.assertEqual(session.calls[-1][0], 'post')
         self.assertEqual([(r['qseqid'], r['bitscore'], r['sequence']) for r in self.rows()], [('q1', '42', 'MTEST'), ('q2', '51', 'MTEST')])
         self.assertEqual(self.rows()[0]['img_contig_length'], '12')

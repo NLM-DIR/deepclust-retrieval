@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from download_img_scaffold_cart import download
+from download_img_scaffolds import download
 from nucleotide_common import now,write_json
 
 

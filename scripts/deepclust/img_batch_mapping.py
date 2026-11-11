@@ -8,7 +8,7 @@ from urllib.parse import urlencode, urljoin, urlsplit, parse_qs
 
 from img_mapping_cache import MappingCache
 from img_request_retry import configure
-from img_scaffold_cart import table_records
+from img_html_table import table_records
 from img_scaffold_web import ImgWeb, Page, safe_url
 from nucleotide_common import Unresolved
 

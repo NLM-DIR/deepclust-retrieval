@@ -1,13 +1,13 @@
 """Global full-scaffold objects remain reusable without transfer/batch files."""
 from pathlib import Path
 import sys,tempfile,unittest
-import json
+import json,hashlib
 import threading
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
 from img_contig_cache import ContigCache
-from download_img_scaffold_cart import download
+from download_img_scaffolds import download
 
 
 class ContigTests(unittest.TestCase):
@@ -17,21 +17,21 @@ class ContigTests(unittest.TestCase):
             snapshot=root/'snapshot.json';snapshot.write_text(json.dumps(entries))
             ctl=dict(query={},selection_column='Select',selection_field='scaffold_oid',max_export_scaffolds=1)
             settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py':{'queries':{'scaffold_cart':ctl}}}))
-            cfg=dict(snapshot=str(snapshot),output=str(root/'transfer'),source_settings=str(settings),base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,clear_downloaded_entries=False,retry_delays_seconds=[],scaffold_cache_database=str(root/'common.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1,download_workers=3,max_batches_this_run=3)
+            cfg=dict(snapshot=str(snapshot),output=str(root/'transfer'),source_settings=str(settings),base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,clear_downloaded_entries=False,selection_source='official_mapping',mapping_manifest={'path':str(snapshot),'sha256':hashlib.sha256(snapshot.read_bytes()).hexdigest()},export_request_fields=[['section','ScaffoldCart'],['export_type','fna-scaffold'],['_section_ScaffoldCart_exportFasta','Export Data']],retry_delays_seconds=[],scaffold_cache_database=str(root/'common.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1,download_workers=3,max_batches_this_run=3)
             class Web:
                 def __init__(self,*args):self.base_url=args[0]
                 def request(self,*args):return '',self.base_url
             rows=[dict(Select='<input type="checkbox" name="scaffold_oid" value="'+e['selection']+'">') for e in entries]
             barrier=threading.Barrier(3);sessions=set()
-            def export(web,controls,batch):
+            def export(web,controls,batch,fields):
                 sessions.add(id(web));barrier.wait(timeout=5)
                 return {(e['taxon'],e['scaffold']):'ACGT' for e in batch}
-            with patch('download_img_scaffold_cart.ImgWeb',Web),patch('download_img_scaffold_cart.table_records',return_value=rows),patch('download_img_scaffold_cart.export_existing',side_effect=export):
+            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',side_effect=export):
                 result=download(cfg)
             self.assertEqual(len(sessions),3);self.assertEqual(result['downloaded_scaffolds'],3)
             self.assertEqual(result['stage'],'paused_after_configured_batch_limit')
             cfg.pop('max_batches_this_run');cfg['download_workers']=1
-            with patch('download_img_scaffold_cart.ImgWeb',Web),patch('download_img_scaffold_cart.table_records',return_value=rows),patch('download_img_scaffold_cart.export_existing',return_value={('1','S3'):'ACGT'}) as exported:
+            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',return_value={('1','S3'):'ACGT'}) as exported:
                 result=download(cfg)
             self.assertEqual(result['downloaded_scaffolds'],4)
             self.assertEqual(result['reused_transfer_scaffolds'],3)
@@ -44,19 +44,19 @@ class ContigTests(unittest.TestCase):
             snapshot=root/'snapshot.json';snapshot.write_text(json.dumps(entries))
             ctl=dict(query={},selection_column='Select',selection_field='scaffold_oid',max_export_scaffolds=1)
             settings=root/'settings.json';settings.write_text(json.dumps({'img_scaffold_retrieval.py':{'queries':{'scaffold_cart':ctl}}}))
-            cfg=dict(snapshot=str(snapshot),output=str(root/'transfer'),source_settings=str(settings),base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,clear_downloaded_entries=False,retry_delays_seconds=[],scaffold_cache_database=str(root/'common.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1)
+            cfg=dict(snapshot=str(snapshot),output=str(root/'transfer'),source_settings=str(settings),base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,clear_downloaded_entries=False,selection_source='official_mapping',mapping_manifest={'path':str(snapshot),'sha256':hashlib.sha256(snapshot.read_bytes()).hexdigest()},export_request_fields=[['section','ScaffoldCart'],['export_type','fna-scaffold'],['_section_ScaffoldCart_exportFasta','Export Data']],retry_delays_seconds=[],scaffold_cache_database=str(root/'common.sqlite'),scaffold_cache_objects=str(root/'objects'),cache_timeout_seconds=1)
             class Web:
                 def __init__(self,*args):self.base_url=args[0]
                 def request(self,*args):return '',self.base_url
             rows=[dict(Select='<input type="checkbox" name="scaffold_oid" value="'+e['selection']+'">') for e in entries]
             calls=[]
-            def export(web,controls,batch):
+            def export(web,controls,batch,fields):
                 if calls:
                     c=ContigCache(root/'common.sqlite',root/'objects',1)
                     self.assertEqual(c.get('1','S1',4),'ACGT');c.close()
                 calls.append(batch)
                 return {(e['taxon'],e['scaffold']):'ACGT' for e in batch}
-            with patch('download_img_scaffold_cart.ImgWeb',Web),patch('download_img_scaffold_cart.table_records',return_value=rows),patch('download_img_scaffold_cart.export_existing',side_effect=export):
+            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',side_effect=export):
                 result=download(cfg)
                 self.assertEqual(result['newly_downloaded_scaffolds'],2)
                 result=download(cfg)

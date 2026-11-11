@@ -54,6 +54,42 @@
       "decision": "deleted",
       "reason": "Destructive cache-pruning utility superseded by permanent full-project retention.",
       "sha256": "24d1624cc9cd84587cb38656f0a9052a9dc0eea76b93380c58b157e271d2bef0"
+    },
+    {
+      "path": "scripts/deepclust/img_scaffold_cart.py",
+      "decision": "deleted",
+      "reason": "User requested removal of cart overhead; direct mapped-scaffold export retained.",
+      "sha256": "c8894fe175a50971eec0e1b890e0c82ba13a84b49d60ba53d5307b176776cc85"
+    },
+    {
+      "path": "scripts/deepclust/img_gene_cart.py",
+      "decision": "deleted",
+      "reason": "User requested removal of cart overhead; direct mapped-scaffold export retained.",
+      "sha256": "4d0a8ca6ea06b4ec6e955a3efd846fda6dbdc82634e14640b1f41c9abf30a7b7"
+    },
+    {
+      "path": "scripts/deepclust/img_scaffold_batch.py",
+      "decision": "deleted",
+      "reason": "User requested removal of cart overhead; direct mapped-scaffold export retained.",
+      "sha256": "f356d792ffa0aee05559ecd79f916a37ee2db5005d8cdf7dfad47c019626816f"
+    },
+    {
+      "path": "scripts/deepclust/img_download_scaffold.py",
+      "decision": "deleted",
+      "reason": "User requested removal of cart overhead; direct mapped-scaffold export retained.",
+      "sha256": "d2f46f1731adb69e19ae5cec2fc5699ca88b344fbe11ded02e533d2fcbe9d2da"
+    },
+    {
+      "path": "scripts/deepclust/run_img_scaffold_downloads.py",
+      "decision": "deleted",
+      "reason": "User requested removal of cart overhead; direct mapped-scaffold export retained.",
+      "sha256": "094d541f18fada7b08e6fb380515deede32705f7812dcb6ab5d1d8eafed990f5"
+    },
+    {
+      "path": "scripts/deepclust/prepare_img_scaffold_cart.py",
+      "decision": "deleted",
+      "reason": "User requested removal of cart overhead; direct mapped-scaffold export retained.",
+      "sha256": "ad5ca3f55d691a1e75e53541fddbc589847fa26410ab1c58d280a28ec2a6e955"
     }
   ],
   "reviewed_at": "2026-11-07T11:04:27.054137-05:00",

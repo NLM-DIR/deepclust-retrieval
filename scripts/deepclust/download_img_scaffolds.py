@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download a frozen IMG Scaffold Cart selection, verify it, then remove it."""
+"""Export explicitly mapped full IMG scaffolds directly into the shared cache."""
 import csv
 import fcntl
 import hashlib
@@ -13,39 +13,30 @@ import signal
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from contextlib import ExitStack
 from pathlib import Path
-from urllib.parse import urlencode,urljoin
 
-from img_scaffold_web import ImgWeb,Page
+from img_scaffold_web import ImgWeb
 from img_request_retry import configure,retry_delays,TRANSIENT
-from img_scaffold_cart import table_records,fasta_batch,ScaffoldSequences
+from img_scaffold_export import fasta_batch,ScaffoldSequences
 from img_missing_fasta import publish_report,load_report,validate_missing
-from img_gene_cart import remove_cart_selections
 from nucleotide_common import now,write_json,fasta_records,validate_nucleotide,Unresolved
 from script_config import ArgumentParser,default_value
 from img_contig_cache import ContigCache
 
 
 def export_existing(web,controls,entries,request_fields=None,missing_messages=()):
-    if request_fields is not None:
-        fields=[tuple(pair) for pair in request_fields]
-        if tuple(controls['full_scaffold_option']) not in fields:
-            raise ValueError('Direct export must explicitly request full-scaffold DNA')
-        if sum(name==controls['export_button'] for name,value in fields)!=1:
-            raise ValueError('Direct export requires the verified full-scaffold export control')
-        if any(name==controls['selection_field'] for name,value in fields):
-            raise ValueError('Direct export selection must come only from the frozen snapshot')
-        fields.extend((controls['selection_field'],e['selection']) for e in entries)
-        body,_=web.request('post',web.base_url,fields)
-    else:
-        text,url=web.request('get',web.base_url+'?'+urlencode(controls['query']))
-        forms=[(f,b) for f in Page(text).forms for b in f['buttons'] if b.get('name')==controls['export_button']]
-        if len(forms)!=1:raise ValueError('Expected one existing full-scaffold export form')
-        form,button=forms[0]
-        if tuple(controls['full_scaffold_option']) not in form['fields']:raise ValueError('Full-scaffold nucleotide export is not selected')
-        fields=[(n,v) for n,v in form['fields'] if n!=controls['selection_field']]
-        fields.extend((controls['selection_field'],e['selection']) for e in entries)
-        fields.append((button['name'],button['value']))
-        body,_=web.request(form['method'],urljoin(url,form['action']),fields)
+    if request_fields is None:
+        raise ValueError('Explicit direct-export request fields are required')
+    if not 1 <= len(entries) <= controls['max_export_scaffolds']:
+        raise ValueError('Export request exceeds the configured scaffold limit')
+    fields=[tuple(pair) for pair in request_fields]
+    if tuple(controls['full_scaffold_option']) not in fields:
+        raise ValueError('Direct export must explicitly request full-scaffold DNA')
+    if sum(name==controls['export_button'] for name,value in fields)!=1:
+        raise ValueError('Direct export requires the verified full-scaffold export control')
+    if any(name==controls['selection_field'] for name,value in fields):
+        raise ValueError('Direct export selection must come only from the frozen snapshot')
+    fields.extend((controls['selection_field'],e['selection']) for e in entries)
+    body,_=web.request('post',web.base_url,fields)
     wanted={(e['taxon'],e['scaffold']):e for e in entries}
     result=fasta_batch(body,wanted,missing_messages)
     for record in result.unavailable.values():
@@ -144,40 +135,31 @@ def download(cfg):
         if workers<1:raise ValueError('download_workers must be positive')
         pool=cleanup.enter_context(ThreadPoolExecutor(max_workers=workers));local=threading.local()
         previous_status=json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {}
-        state=dict(started=previous_status.get('started',now()),resumed=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,removed_scaffolds=0,reused_shared_scaffolds=0,reused_transfer_scaffolds=0,newly_downloaded_scaffolds=0,unavailable_scaffolds=0,processed_scaffolds=0,download_workers=workers)
+        state=dict(started=previous_status.get('started',now()),resumed=now(),requested_scaffolds=len(entries),expected_nucleotides=sum(e['length'] for e in entries),downloaded_scaffolds=0,reused_shared_scaffolds=0,reused_transfer_scaffolds=0,newly_downloaded_scaffolds=0,unavailable_scaffolds=0,processed_scaffolds=0,download_workers=workers,browser_cart_read=False,browser_cart_mutated=False)
         export_started=None
         def report(stage):
             if export_started is not None:state['export_elapsed_seconds']=round(time.monotonic()-export_started,3)
             state.update(stage=stage,updated=now());write_json(out/'status.json',state);print(json.dumps(state),flush=True)
-        expected={e['selection'] for e in entries}
-        if cfg.get('selection_source','cart')=='official_mapping':
-            if cfg['clear_downloaded_entries']:
-                raise ValueError('Direct mapped exports must preserve the browser cart')
-            if not cfg.get('export_request_fields'):
-                raise ValueError('Direct mapped exports require explicit verified request fields')
-            report('checking_mapping_manifest')
-            manifest=Path(cfg['mapping_manifest']['path']);raw=manifest.read_bytes()
-            if hashlib.sha256(raw).hexdigest()!=cfg['mapping_manifest']['sha256']:
-                raise ValueError('Official mapping manifest fingerprint mismatch')
-            official={}
-            for entry in json.loads(raw):
-                k=(entry['taxon'],entry['scaffold'])
-                value=(entry['length'],entry['selection'])
-                if k in official and official[k]!=value:raise ValueError('Conflicting official scaffold metadata')
-                official[k]=value
-            for entry in entries:
-                if official.get((entry['taxon'],entry['scaffold']))!=(entry['length'],entry['selection']):
-                    raise ValueError('Download selection differs from official mapped scaffold manifest')
-            write_json(out/'mapped_selection_verified.json',dict(verified=now(),scaffolds=len(entries),mapping_manifest=cfg['mapping_manifest'],snapshot_sha256=identity['snapshot_sha256'],browser_cart_read=False,browser_cart_mutated=False))
-        elif cfg.get('selection_source','cart')=='cart':
-            report('checking_cart')
-            text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));live=table_records(web,text,url)
-            selections=set()
-            for row in live:
-                for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
-                    selections.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
-            if not expected<=selections and not (out/'download_verified.json').exists() and not (out/'full_scaffolds.fna').exists():raise ValueError('Frozen scaffold selection is missing from the live cart')
-        else:raise ValueError('Unknown scaffold selection source')
+        if cfg.get('selection_source') != 'official_mapping':
+            raise ValueError('Direct exports require an official mapping manifest')
+        if cfg.get('clear_downloaded_entries'):
+            raise ValueError('Cart mutation is not supported by the direct exporter')
+        if not cfg.get('export_request_fields'):
+            raise ValueError('Explicit direct-export request fields are required')
+        report('checking_mapping_manifest')
+        manifest=Path(cfg['mapping_manifest']['path']);raw=manifest.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=cfg['mapping_manifest']['sha256']:
+            raise ValueError('Official mapping manifest fingerprint mismatch')
+        official={}
+        for entry in json.loads(raw):
+            k=(entry['taxon'],entry['scaffold'])
+            value=(entry['length'],entry['selection'])
+            if k in official and official[k]!=value:raise ValueError('Conflicting official scaffold metadata')
+            official[k]=value
+        for entry in entries:
+            if official.get((entry['taxon'],entry['scaffold']))!=(entry['length'],entry['selection']):
+                raise ValueError('Download selection differs from official mapped scaffold manifest')
+        write_json(out/'mapped_selection_verified.json',dict(verified=now(),scaffolds=len(entries),mapping_manifest=cfg['mapping_manifest'],snapshot_sha256=identity['snapshot_sha256'],browser_cart_read=False,browser_cart_mutated=False))
         batches=out/'batches';batches.mkdir(exist_ok=True);limit=ctl['max_export_scaffolds'];report('downloading')
         def fetch(missing):
             if cfg.get('export_python'):
@@ -185,10 +167,8 @@ def download(cfg):
             if not hasattr(local,'web'):
                 local.web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),cfg['max_hops'],queries,cfg['request_interval']),cfg)
             if messages:
-                return export_existing(local.web,ctl,missing,cfg.get('export_request_fields'),messages)
-            if cfg.get('export_request_fields'):
-                return export_existing(local.web,ctl,missing,cfg['export_request_fields'])
-            return export_existing(local.web,ctl,missing)
+                return export_existing(local.web,ctl,missing,cfg['export_request_fields'],messages)
+            return export_existing(local.web,ctl,missing,cfg['export_request_fields'])
         def publish(batch,path,result=None):
             if result is None:result=read_export_result(path,batch,messages)
             skipped=validate_missing(list(getattr(result,'unavailable',{}).values()),batch,messages)
@@ -263,22 +243,6 @@ def download(cfg):
         validation=dict(validated=now(),requested_scaffolds=len(entries),scaffolds=len(hashes),unavailable_scaffolds=len(unavailable),nucleotides=sum(e['length'] for e in available_entries),all_snapshot_ids_and_full_lengths_verified=not unavailable,all_returned_ids_and_full_lengths_verified=True,all_snapshot_ids_accounted_for=len(hashes)+len(unavailable)==len(entries),fasta_sha256=hashlib.sha256(final.read_bytes()).hexdigest())
         if unavailable:validation['unavailable_report_sha256']=hashlib.sha256((out/'unavailable_scaffolds.tsv').read_bytes()).hexdigest()
         write_json(out/'download_verified.json',validation);report('download_verified')
-        if cfg['clear_downloaded_entries']:
-            report('clearing_saved_entries')
-            # A prior removal may have succeeded despite a lost response. Re-read
-            # membership and remove only still-present, durably verified entries.
-            text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));before=set()
-            for row in table_records(web,text,url):
-                for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
-                    before.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
-            remove_cart_selections(web,ctl,expected&before)
-            text,url=web.request('get',web.base_url+'?'+urlencode(ctl['query']));remaining=table_records(web,text,url);current=set()
-            for row in remaining:
-                for form in Page('<form>'+row.get(ctl['selection_column'],'')+'</form>').forms:
-                    current.update(c['value'] for c in form['choices'] if c['name']==ctl['selection_field'])
-            if expected&current:raise ValueError('Some saved entries remain in the cart')
-            if not before-expected<=current:raise ValueError('Unrelated cart entries changed during cleanup')
-            state.update(removed_scaffolds=len(expected),cart_remaining_entries=len(remaining));write_json(out/'cart_cleanup_verified.json',dict(verified=now(),removed_scaffolds=len(expected),removed_this_attempt=len(expected&before),reported_unavailable_scaffolds=len(unavailable),remaining_entries=len(remaining),additional_entries_preserved=len(current-expected)))
         report('complete');return state
 
 

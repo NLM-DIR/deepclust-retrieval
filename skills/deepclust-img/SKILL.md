@@ -56,11 +56,10 @@ The current requested route is **direct full-scaffold exports: ten scaffolds
 per request, three requests in parallel**. Use `run_img_mapped_downloads.py`
 with explicit `export_request_fields`, `selection_source=official_mapping` and
 `clear_downloaded_entries=false`; read or mutate no browser cart. Reuse the
-permanent sequence cache and retain explicit missing-FASTA reports. Cart mode
-is inactive. If cart mode is requested again, the last authorized capacity
-was 1,000 scaffolds; preserve all cached contigs when resetting a cart. Scaffold Search History
-Cart counts history lines, not scaffold selections. See the memo for status
-paths and authentication renewal.
+permanent sequence cache and retain explicit missing-FASTA reports. The cart-loading and cleanup implementations have been removed. The provider
+export action retains the name `ScaffoldCart_exportFasta`; this does not require
+reading or populating the browser cart. See the memo for active worker status
+and browser authentication renewal.
 
 For failed tape-restoration submissions or missing web requests, read the
 [JGI restoration diagnostics](references/restoration-diagnostics.md). Distinguish
@@ -68,9 +67,8 @@ provider staging capacity from personal quota and local storage. Never describe 
 local queue as accepted by JGI without a provider request ID.
 
 Transient request errors use delayed, bounded retries from external configuration.
-Reconcile exact cart membership before retrying uncertain uploads; never blindly
-repeat a cart mutation. Preserve checkpoints on exhausted retries or validation
-failures. See the memo's current retry policy.
+Repeat only the configured read-only direct exports. Preserve checkpoints on
+exhausted retries or validation failures. See the memo's current retry policy.
 
 All resolved requested-protein relationships belong in the common permanent
 mapping cache named in the memo. Persist them before cache checks and contig

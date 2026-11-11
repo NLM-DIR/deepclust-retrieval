@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-from download_img_scaffold_cart import verify_saved
+from download_img_scaffolds import verify_saved
 from img_missing_fasta import verified_entries,load_report,publish_report,validate_missing
 from nucleotide_common import write_json, now
 
@@ -42,7 +42,7 @@ def run(cfg):
                     if hashlib.sha256(fasta.read_bytes()).hexdigest()!=saved['fasta_sha256']:raise ValueError('Completed batch checksum mismatch')
                     available,missing=verified_entries(Path(job['output']),batch);verify_saved(fasta,available)
                 else:
-                    command=[cfg['python'],str(Path(__file__).with_name('download_img_scaffold_cart.py')),'--config',str(out/'config.json')]
+                    command=[cfg['python'],str(Path(__file__).with_name('download_img_scaffolds.py')),'--config',str(out/'config.json')]
                     with (out/'worker.log').open('ab') as log:p=subprocess.run(command,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
                     if p.returncode:
                         detail=json.loads((Path(job['output'])/'status.json').read_text());raise RuntimeError(json.dumps(detail))

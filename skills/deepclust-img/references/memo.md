@@ -89,86 +89,62 @@ for JGI staging failures; retain accepted provider request IDs and distinguish
 provider capacity/maintenance from local disk or authentication. Do not delete
 local cache contents to repair a provider-side failure.
 
-## After mapping and verified boundaries
+## Direct full-scaffold retrieval
 
-Reuse full source records first. `prepare_img_scaffold_cart.py` can use the saved
-relationships to prepare an explicitly scoped selection;
-`download_img_scaffold_cart.py` consumes a frozen snapshot. Cart capacity is
-25,000 IDs; the tested immediate DNA export limit is ten per request, with three
-concurrent exports verified. These are DNA limits, not the protein batch size.
-Save full FASTA IDs, lengths and checksums before authorized cart cleanup.
-The batch mapper does not create a Gene Cart or all-project gene index.
+Current authorized route: `run_img_mapped_downloads.py` with external
+`config/img-mapped-downloads.example.json`; ten scaffolds per HTTP request and
+three concurrent requests. The direct worker is `download_img_scaffolds.py`.
+The Scaffold Cart loading, membership and cleanup implementations have been
+removed. Do not reconstruct cart state for this task. The protocol's export
+action and the backwards-compatible source-profile key still contain
+`ScaffoldCart`/`scaffold_cart`; these identify the provider endpoint, not cart use.
 
-For an explicitly requested maximum-size cart workflow, use
-`run_img_scaffold_downloads.py --config /absolute/job.json`, first with
-`--plan-only`, then under nohup without that flag. The external config example
-is `config/img-scaffold-downloads.example.json`; the guide documents every stage.
-The input is a frozen unique taxon/scaffold JSON list with official lengths and
-exact selection strings. Cache planning imports compatible whole records into
-the shared cache and freezes a missing-list checksum. Rotate explicitly configured carts,
-verify membership, export with configured workers, validate/cache all DNA, then
-verify removal before loading the next batch. Never mix a user's unrelated cart
-entries into a download. Common cart and job locks prevent competing controllers.
-The earlier November 11 instruction reduced carts to 1,000, but the user then
-explicitly switched to direct ten-scaffold exports with three parallel requests.
-The cart controller is stopped. Preserve
-its 550 verified contigs in the shared cache; do not download them again.
-Do not fill a cart beyond 1,000 even though IMG advertises 25,000 capacity.
-Use a new frozen job for a changed cart target and refreshed cache-exclusion queue.
+Require `selection_source=official_mapping`, a fingerprinted mapping manifest,
+explicit `export_request_fields`, and `clear_downloaded_entries=false`. Exact
+taxon/scaffold IDs and official full lengths are validated before accepting
+nucleotides. Cache valid full records in the permanent sequence store before
+advancing checkpoints. Do not slice CDSs or perform translation without request.
+Transient reads/exports use bounded delayed retries and configured HTTP/process
+deadlines; authentication or exhausted/invalid-data failures stop safely.
 
-Scaffold Search History Cart counts saved-search history lines, not scaffolds.
-Actual scaffold membership is at `section=ScaffoldCart&page=index`. A lightweight
-count is available at `section=WorkspaceScafSet&page=home` in the explicit
-"You have N Scaffold(s) in your cart" text. A streaming page's header may be old.
-Statistics/depth/lineage progress is cart display work, not DNA delivery.
-When explicitly clearing a large cart, use known selections in disjoint chunks
-of at most 5,000; verify membership/count after uncertain mutation responses.
-The 25,000-selection delete returned HTTP 200 without confirmed removal; smaller
-chunks reduced the count to zero. Do not infer a service parameter limit from
-this observation. Verify the actual empty cart before loading new scaffolds.
+The browser Cart Export Data button submits a POST to `main.cgi` using
+`section=ScaffoldCart`, `export_type=fna-scaffold`,
+`_section_ScaffoldCart_exportFasta=Export Data`, and repeated
+`scaffold_oid=TAXON assembled SCAFFOLD` selections. The direct exporter sends
+these verified fields without GETs, uploads, rendering or cart cleanup. The
+live form and prior exact ten-record probe support this route; historical
+IMG-ProPortal source is diagnostic context, not today's server implementation.
+No documented arbitrary scaffold-export-to-Globus route was found; Data Portal
+Globus staging refers to provider file IDs.
 
-Recognize IMG's HTTP-200 `window.open` redirect to official JGI OpenID sign-in as
-`browser_auth_required`; do not follow it, execute JavaScript, or log its session
-state/challenge. Import newly saved Copy-as-cURL text into the private cookie
-jar without executing it; instantiate new HTTP sessions. No fixed lifetime is known.
+## Current worker and status
 
-The current `run_img_mapped_downloads.py` direct-export runner is explicitly
-authorized for ten-scaffold HTTP requests and three parallel requests. Its official-mapping manifest is fingerprinted; IDs,
-full lengths, export type and returned FASTA are checked. Explicit external
-`export_request_fields` send a normal full-scaffold POST without cart rendering;
-`selection_source=official_mapping` and `clear_downloaded_entries=false` are
-required. The verified ten-scaffold probe bypassed a stalled cart page.
-Do not silently switch back to cart loading or change the requested concurrency.
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111`
+is the active job. Read root `status.json`, then its `transfer_status`. Root
+counts cover completed checkpoint batches; add active-child progress only once.
+The outer 1,000-record batches are local checkpoints, not carts or HTTP sizes.
+Do not resume superseded cart jobs when asked for current status.
 
-No documented Scaffold Cart-to-Globus route was found in current official help.
-Globus staging uses Data Portal file IDs. The current cart export remains HTTPS.
+The queue freezes 49,404 remaining scaffold IDs. It excludes 22,656 exact
+matching common-cache catalogue entries, whose objects were checked when
+published, and 21 earlier explicit unavailable outcomes. These partition the
+72,081 original requested IDs. Catalogue exclusion does not claim a new rehash
+of existing objects. Cached and pending manifests/checksums and prior receipts
+are retained. All cached contigs remain available across jobs.
 
-Resume the same semantic config; upload chunk size may change, with every
-resume config audited. Cart capacity is distinct from upload chunk size. Treat
-truncated HTTP-200 Loading pages as service failures, never as empty-cart
-proof. Use the external total request deadline for progress-streaming cart
-responses; it requires a main thread or isolated export process. A 25,000-ID
-single-file upload is not established: the live probe failed with truncated
-Loading HTML, while a 100-ID upload passed. The user subsequently requested
-one file containing up to 5,000 IDs per cart; that target was superseded by
-1,000 IDs on November 11 after cart-page retries exhausted the 90-second
-deadline. Set both `cart_capacity` and `cart_upload_size` to 1,000. The November 11 full-file probe returned truncated Loading HTML
-after 64.88 seconds, and the immediate membership check remained at 2,900
-of the intended 5,000 entries. A submitted file is not proof of an accepted
-upload. Reconcile delayed server changes before retrying only missing IDs;
-do not silently revert to 100-ID chunks. Verified DNA can replay cleanup without refilling the
-cart. All authentication/schema/exhausted-network errors stop with checkpoints.
-Read the active child status path from root `status.json`; do not report planned
-counts as completed retrievals. Final aggregate covers every requested scaffold.
+## Missing FASTA and resumability
 
-The route was discovered in historical public IMG-ProPortal source, commit
-`a913052644cfffa5ddc8ec93d6ce1b65e65e4040` (2018-04-25), then verified live.
-Old `.sdb`/ZIP paths describe internal server files, not public downloads or proof
-of today's architecture. Live 50- and 150-protein tests covered 15 and 44 datasets,
-respectively, with exact agreement to saved individual mappings. Timing/results,
-receipt hashes and failure checks belong in the single project evidence JSON
-and canonical PDF, not growing progress logs here. Do not promise provider limits
-or a long-run rate from those small samples.
+Enable `skip_missing_fasta` with explicit common `missing_fasta_report`:
+`IMG_cache/scaffolds/fasta_not_found.tsv`. Match only literal configured
+`Fasta file not found.` responses under exact requested headers. Validate/cache
+positive DNA from mixed responses and durably report missing IDs/reasons before
+checkpoint advancement. Sidecars preserve partial and all-missing outcomes.
+Report positive recoveries, unavailable records and processed totals separately.
+Final FASTA holds only valid complete scaffolds; positives and gaps must account
+for every frozen input. Authentication, unexpected IDs, other invalid data and
+exhausted network retries still stop. Reports are dated observations; a future
+job can recheck availability. Do not label an entire project unavailable because
+one scaffold file is missing.
 
 ## Plotting saved scaffold lengths
 
@@ -178,57 +154,3 @@ before downloading DNA. Use `plot_img_scaffold_lengths.py` with the external
 scaffold list. Count exact taxon/scaffold pairs once, reject conflicting lengths,
 and keep mapping-derived lengths separate from completed DNA retrieval counts.
 Input/PNG hashes, bin counts and statistics belong in the common evidence JSON.
-
-## Active cart job status entry point
-
-Current cart-based job (started 2026-11-10 23:24 EST):
-`IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110`.
-Read root `status.json`, then its active `transfer_status` for DNA counts;
-cart filling is not DNA download progress. `queue_plan.json` contains the frozen
-2257-cache / 69824-missing split. Common mappings and sequences remain in the
-provider-wide databases, independent of this job. The older direct trial and
-large-cart jobs are stopped. Do not resume them when asked for current status.
-
-## Explicit missing-FASTA responses: continue with a persistent list
-
-The user authorized: create a list when FASTA is not found, skip and continue.
-Enable `skip_missing_fasta` with an explicit `missing_fasta_report` path. The
-common list is `IMG_cache/scaffolds/fasta_not_found.tsv`. Match only configured
-literal provider messages under exact requested scaffold headers. Validate and
-cache valid records from mixed responses; record missing identities/reasons
-before advancing a checkpoint or clearing a processed cart. Report valid DNA,
-unavailable records and processed totals separately. Authentication, unexpected
-identities, other invalid data and exhausted network errors still stop safely.
-Sidecars preserve partial/all-missing outcomes across resume; final FASTA holds
-only valid complete scaffolds. Retain the missing list as dated observations;
-new inputs recheck availability rather than permanently excluding those IDs.
-One taxon can contain both retrievable and missing scaffold records. Do not
-label an entire project absent from a per-record `Fasta file not found.` reply.
-The root completion must partition its frozen request into DNA and reported
-gaps before moving on. Keep cart targets at or below 5,000.
-
-The 1,000-cart replacement job is
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111`.
-Its `transition/status.json` records reconciliation/removal of the old known cart
-with an externally configured 600-second request deadline. It launches the new
-controller only after actual empty membership is verified. The new input
-retains 72,060 original requested scaffolds, excluding 21 unavailable outcomes
-verified in the prior completed cart receipts; those prior outcomes remain
-reported, and all positive DNA is reused from the common cache. Do not restart
-the superseded 5,000-cart job or change its frozen queue.
-
-Current active job:
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111`.
-Its root `status.json` points to the active child `transfer_status`. The outer
-1,000-record batches are local checkpoints, not carts or HTTP request sizes.
-HTTP exports are limited to ten by the external source profile and scheduled
-with `download_workers=3`. Both root and child receipts record no browser-cart
-reads or mutations. Root totals cover completed local batches; add the active
-child counts only when reporting in-progress totals. The 21 unavailable outcomes
-from completed prior carts remain excluded and documented separately.
-
-The remaining-only queue excludes 22,656 exact matching common-cache catalogue
-entries, whose objects were validated when published, plus the 21 prior gaps.
-It freezes 49,404 remaining scaffold IDs. Catalogue exclusion does not claim a
-new rehash of the existing objects. Both cached and pending manifests and their
-checksums are retained in the active job directory.

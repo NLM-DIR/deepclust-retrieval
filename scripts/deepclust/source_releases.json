@@ -105,46 +105,28 @@
         }
       },
       "scaffold_cart": {
-        "max_cart_scaffolds": 25000,
-        "missing_fasta_messages": ["Fasta file not found."],
-        "query": {
-          "section": "ScaffoldCart",
-          "page": "index"
-        },
-        "upload_button": "_section_ScaffoldCart_uploadScaffoldCart",
+        "missing_fasta_messages": [
+          "Fasta file not found."
+        ],
         "export_button": "_section_ScaffoldCart_exportFasta",
         "full_scaffold_option": [
           "export_type",
           "fna-scaffold"
         ],
         "selection_field": "scaffold_oid",
-        "selection_column": "Select",
-        "length_column": "ScaffoldNucleotideLengthbp",
-        "remove_button": "_section_ScaffoldCart_removeFromScaffoldCart",
         "max_export_scaffolds": 10,
-        "job_button": "_section_WorkspaceScafSet_scaffoldFastaJob"
-      },
-      "gene_cart": {
-        "query": {
-          "section": "GeneCartStor",
-          "page": "geneCart"
-        },
-        "upload_button": "_section_GeneCartStor_uploadGeneCart",
-        "display_button": "_section_GeneCartStor_setGeneOutputCol",
-        "remove_button": "_section_GeneCartStor_deleteSelectedCartGenes",
-        "selection_field": "gene_oid",
-        "gene_column": "GeneID",
-        "genome_column": "GenomeID",
-        "scaffold_column": "ScaffoldID",
-        "length_column": "ScaffoldLengthbp",
-        "scaffold_options": [
+        "request_fields": [
           [
-            "scaffold_field_col",
-            "scaffold_oid"
+            "section",
+            "ScaffoldCart"
           ],
           [
-            "scaffold_field_col",
-            "seq_length"
+            "export_type",
+            "fna-scaffold"
+          ],
+          [
+            "_section_ScaffoldCart_exportFasta",
+            "Export Data"
           ]
         ]
       },
@@ -166,9 +148,6 @@
       "files-download.jgi.doe.gov",
       "genome.jgi.doe.gov"
     ]
-  },
-  "img_scaffold_batch.py": {
-    "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi"
   },
   "jgi_zip_transport.py": {
     "endpoint": "https://files-download.jgi.doe.gov/download_files/"

@@ -495,15 +495,16 @@ compatible source identity retained. Reuse checked full records from project
 files, existing exports and the common sequence cache
 (`IMG_cache/scaffolds/sequences.sqlite`, `scaffolds/objects/`) before requesting
 missing DNA. Mapping success is separate from downloaded-contig success.
-`prepare_img_scaffold_cart.py` can use the saved relationships to prepare a
-scoped selection; `download_img_scaffold_cart.py` downloads a frozen snapshot.
+`run_img_mapped_downloads.py` and `download_img_scaffolds.py` export a frozen
+selection directly, ten full scaffolds per HTTP request and three in parallel.
+The cart-loading and cleanup implementation has been removed.
 The 25,000-ID cart capacity and ten-scaffold immediate export limit apply to
 DNA export, not to this batch mapping request. Three concurrent exports were
 verified in the completed **5,000-scaffold / 11,895,880-nt** run. Records and
 checksums are durable before authorized cart cleanup. No CDS slicing or
 translation is part of this retrieval.
 
-The November 10 rolling controller `run_img_scaffold_downloads.py` used **5,000-ID
+The November 10 cart controller used **5,000-ID
 cart batches**. It fills and verifies a cart, downloads/cache-checks complete
 scaffolds, verifies removal after successful DNA retrieval, then fills the next
 cart. The earlier large cart was cleared under explicit authorization, with
@@ -543,6 +544,25 @@ cart form sends selected IDs as repeated `scaffold_oid` parameters to the same
 full-scaffold export action; direct requests avoid loading its statistics page
 before every export. The previous 21 unavailable outcomes remain reported
 separately. Evidence: `IMG_direct10x3_20261111`.
+
+At the user’s request, obsolete cart entrypoints and mutation paths were
+removed from the repository. Direct exports, full-record validation, mapping
+table pagination, cache persistence, missing-file reporting and bounded retries
+remain. The running job was isolated during cleanup and then resumed with the
+cleaned code and unchanged frozen inputs/configuration. **89 IMG tests passed**
+including three independent export sessions, resume/cache reuse, mixed valid
+DNA and missing-file replies, manifest tamper rejection, request limits and
+real stalled-HTTP deadlines. Evidence: `IMG_cart_code_removal_20261111`.
+
+Direct-download timing: one uninterrupted 1,000-scaffold checkpoint completed
+in **181.44 seconds** (about **331 scaffolds/minute; 19,841/hour**), including
+HTTP export, isolated-worker startup, nucleotide validation and shared-cache
+publication. A subsequent active interval produced about 316 scaffolds/minute.
+These are end-to-end recoveries, not just HTTP responses. The early samples
+therefore support roughly **320–330 scaffolds/minute** at three parallel
+ten-scaffold requests; remaining-download ETA is conditional on this rate and
+provider availability. Raw timings, counting scope and timestamped estimates
+are in the same evidence record.
 
 A **Scaffold Search History Cart** reports saved-search history lines, not
 scaffold entries. Use Scaffold Cart membership or the Workspace Scaffold Sets
@@ -1067,14 +1087,17 @@ network exception subtype and root cause remain unestablished.
 
 `map_img_requested_proteins.py`, `img_batch_mapping.py` and the explicit example
 configuration implement the primary cart-independent batch mapping pass.
-`prepare_img_scaffold_cart.py` can reuse its saved relationships and adds a target
-number of confirmed scaffolds; `download_img_scaffold_cart.py` downloads a frozen
-cart selection; `retrieve_img_online_contigs.py` runs mapping plus retrieval.
+`run_img_mapped_downloads.py` and `download_img_scaffolds.py` perform direct
+full-scaffold exports without loading, checking or changing a browser cart;
+`retrieve_img_online_contigs.py` supports mapping plus direct retrieval.
 All consume explicit external job configuration. `img_parallel_mapping.py`
-retains the individual diagnostic lookups with independent sessions; cart changes
-remain serial. The cookie parser, form discovery, paginated cart reads and exact
-FASTA checks live in `img_scaffold_web.py`, `img_scaffold_cart.py` and the relevant
-helpers. No fixed expiry or maximum server concurrency is inferred from them.
+retains individual diagnostic lookups with independent sessions. Cookie and
+scaffold-page parsing remain in `img_scaffold_web.py`; paginated JSON mapping
+tables use `img_html_table.py`, and FASTA validation uses
+`img_scaffold_export.py`. Cart preparation, upload, membership checks and cleanup
+code and their obsolete configuration/tests have been removed. The literal
+provider export action still contains `ScaffoldCart`; no browser cart is needed.
+No fixed session expiry or maximum server concurrency is inferred from this.
 
 Primary references: [JGI file API schema](https://files.jgi.doe.gov/apidoc/?format=openapi),
 [download API schema](https://files-download.jgi.doe.gov/apidoc/?format=openapi),
@@ -1432,10 +1455,8 @@ provider-wide totals until protein and contig overlaps have been reconciled.
 Execution code: commit `58fae8a`. Input/configuration, completion receipts,
 per-protein official URLs, outputs and checksums are recorded in
 `records.IMG_online_protein_to_scaffold_2000_20261110` in the consolidated evidence.
-A separate cart-preparation script, `prepare_img_scaffold_cart.py`, maps the next
-explicit protein list and adds a configured number of distinct uncached
-scaffolds without downloading them, with delayed transient-error retries and
-checkpoint-preserving stops on exhaustion or validation failure.
+The subsequently requested direct-export workflow reuses these permanent
+relationships and common-cache contigs. Cart preparation code has been removed.
 
 ## Measured parallel mapping and resumable cart preparation
 

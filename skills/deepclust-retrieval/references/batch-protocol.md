@@ -50,9 +50,8 @@ derivatives. For IMG/M and selected IMG/VR exports, use
 verified full-contig exports and common sequence objects. For the current explicitly requested direct workflow,
 use `run_img_mapped_downloads.py`: ten full scaffolds per HTTP request and three
 parallel requests, with no cart reads or mutations. Reuse the common sequence
-cache; keep input/mapping fingerprints and missing-FASTA outcomes. The previous
-cart workflow is inactive; its last authorized capacity was 1,000 IDs. Validate full IDs/lengths and durable common
-cache objects before cart removal and the next batch. Retain source files and
+cache; keep input/mapping fingerprints and missing-FASTA outcomes. Cart-loading and cleanup code has been removed. Validate full IDs/lengths and
+durable common-cache objects before advancing the next checkpoint batch. Retain source files and
 contig byte locations; do not create all-project gene indexes. The downstream
 search is TBLASTN against full contigs. Do not delete local IMG cache contents
 to address JGI staging failures.

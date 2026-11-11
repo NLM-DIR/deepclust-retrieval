@@ -1,10 +1,9 @@
 {
-  "download_img_scaffold_cart.py": {
+  "download_img_scaffolds.py": {
     "download_workers": 1
   },
   "img_request_retry.py": {
-    "retry_delays_seconds": [30, 60, 120],
-    "cart_retry_delays_seconds": [30, 60, 120]
+    "retry_delays_seconds": [30, 60, 120]
   },
   "LOGAN.download_blast_representatives.py": {
     "jobs": 4
@@ -129,18 +128,6 @@
   "img_project_cache.py": {
     "acquisition_mode": "scaffold_only",
     "index_cache_kib": 65536
-  },
-  "img_scaffold_batch.py": {
-    "protein_column": "member_id",
-    "batch_size": 250,
-    "max_proteins": 0,
-    "max_hops": 3,
-    "timeout": 120,
-    "request_interval": 0.5,
-    "progress_seconds": 60,
-    "max_projects_per_batch": 20,
-    "network_retries": 3,
-    "retry_seconds": 30
   },
   "jgi_zip_transport.py": {
     "timeout": [
