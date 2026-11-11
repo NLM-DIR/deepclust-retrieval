@@ -1171,7 +1171,10 @@ No reported HSP spans both endpoints of the full query or full subject
 counts avoid interpreting rounded percentages as proof of full coverage.
 The [query-coverage histogram](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/XPO98011.1_query_coverage_distribution.png)
 uses twenty 5-percentage-point bins over 0–100%, counting each reported HSP once;
-its counts sum to 671. Query-coverage mean is 29.7624%. The
+its counts sum to 671. Each bar is stacked by E-value band; colored segment
+heights give HSP counts. Band upper bounds are `1e-20`, `1e-10`, `1e-5`, `1e-3`
+and `1e-2`, with **146, 161, 156, 121 and 87 HSPs**, respectively. The palette
+matches the earlier E-value pileup figure. Query-coverage mean is 29.7624%. The
 [complete labeled hit table](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/XPO98011.1_diamond_hits.tsv)
 retains all sixteen fields. The plotting script, external configuration,
 retention check, native field probe, scheduler receipts and coverage statistics

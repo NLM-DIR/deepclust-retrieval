@@ -478,7 +478,7 @@
       "code_fingerprint_scope": "Source files at final report generation; launch receipts preserve recorded driver/settings fingerprints at runtime."
     },
     "DIAMOND_coverage_rerun_20261111": {
-      "updated": "2026-11-11T10:14:04.090286-05:00",
+      "updated": "2026-11-11T10:26:21.450029-05:00",
       "user_requirement": "Always retain qlen, slen, qcovhsp and scovhsp in every new DIAMOND search. Retain all hits under original settings; no added coverage threshold. Plot query-coverage distribution after completion.",
       "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041",
       "manifest": {
@@ -960,7 +960,7 @@
         "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/diamond.tsv",
         "input_sha256": "6e32379d01d8681e3839c5024ca7d5c664da82275147a7d92b511eb6e67bb4b8",
         "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/XPO98011.1_query_coverage_distribution.png",
-        "output_sha256": "cfeb3d45a26a3b974ae6a7b8327cb6323e0af72f73adb91006a6c51d2573020a",
+        "output_sha256": "67b0753d3225946c6e9cc366e8730269f79d3c915431e8291d9a22617362e6f0",
         "query_id": "XPO98011.1",
         "query_length": 609,
         "alignment_rows": 671,
@@ -1017,6 +1017,146 @@
           95.0,
           100.0
         ],
+        "evalue_band_edges": [
+          1e-20,
+          1e-10,
+          1e-05,
+          0.001,
+          0.01
+        ],
+        "evalue_band_labels": [
+          "E \u2264 1e-20",
+          "1e-20 < E \u2264 1e-10",
+          "1e-10 < E \u2264 1e-5",
+          "1e-5 < E \u2264 1e-3",
+          "1e-3 < E \u2264 1e-2"
+        ],
+        "evalue_band_colors": [
+          "#fde725",
+          "#5ec962",
+          "#21918c",
+          "#3b528b",
+          "#440154"
+        ],
+        "histogram_counts_by_evalue_band": [
+          [
+            0,
+            1,
+            0,
+            5,
+            8,
+            23,
+            14,
+            16,
+            17,
+            14,
+            10,
+            6,
+            6,
+            4,
+            3,
+            2,
+            3,
+            4,
+            10,
+            0
+          ],
+          [
+            0,
+            1,
+            6,
+            32,
+            37,
+            37,
+            17,
+            9,
+            3,
+            2,
+            0,
+            1,
+            1,
+            5,
+            0,
+            2,
+            3,
+            3,
+            2,
+            0
+          ],
+          [
+            0,
+            7,
+            22,
+            47,
+            21,
+            18,
+            15,
+            3,
+            8,
+            5,
+            3,
+            1,
+            3,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            27,
+            21,
+            13,
+            29,
+            8,
+            5,
+            3,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            18,
+            22,
+            20,
+            7,
+            4,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "evalue_band_totals": [
+          146,
+          161,
+          156,
+          121,
+          87
+        ],
         "counting_unit": "Reported representative-search HSP; no coverage filtering",
         "config": {
           "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/diamond.tsv",
@@ -1066,16 +1206,36 @@
             6
           ],
           "dpi": 180,
-          "color": "#267da9",
           "median_color": "#bd681d",
-          "title": "Query-coverage distribution \u2014 all DIAMOND hits"
+          "title": "Query coverage, colored by E-value",
+          "evalue_band_edges": [
+            1e-20,
+            1e-10,
+            1e-05,
+            0.001,
+            0.01
+          ],
+          "evalue_band_colors": [
+            "#fde725",
+            "#5ec962",
+            "#21918c",
+            "#3b528b",
+            "#440154"
+          ],
+          "evalue_band_labels": [
+            "E \u2264 1e-20",
+            "1e-20 < E \u2264 1e-10",
+            "1e-10 < E \u2264 1e-5",
+            "1e-5 < E \u2264 1e-3",
+            "1e-3 < E \u2264 1e-2"
+          ]
         },
         "matplotlib_version": "3.8.0",
         "numpy_version": "1.26.1"
       },
       "query_length_aa": 609,
       "coverage_counting_unit": "Reported representative-search HSP, including alternative HSPs for the same subject. No union across HSPs; expanded members inherit representative values.",
-      "validation": "All 53 farm tasks completed and merge receipts/checksums passed. Nine shard/schema fixtures and two synthetic Parquet expansion fixtures passed. Installed DIAMOND native field probe retained both a full hit and a 16.4%-query / 100%-subject hit. Projection onto the original twelve columns is byte-identical to the earlier 671-row output. Independently recomputed percent medians and histogram bins using Python statistics/bisect; bins account for all 671 HSPs. PNG visually reviewed.",
+      "validation": "All 53 farm tasks completed and merge receipts/checksums passed. Nine shard/schema fixtures and two synthetic Parquet expansion fixtures passed. Installed DIAMOND native field probe retained both a full hit and a 16.4%-query / 100%-subject hit. Projection onto the original twelve columns is byte-identical to the earlier 671-row output. Independently recomputed percent medians and histogram bins using Python statistics/bisect; bins account for all 671 HSPs. PNG visually reviewed. Colored histogram uses the existing pileup E-value boundaries/palette. Independent standard-library bisect counting reproduces every colored segment; per-bin stacked sums equal the original histogram, and all 671 HSPs remain represented.",
       "artifacts": [
         {
           "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/manifest.json",
@@ -1119,13 +1279,13 @@
         },
         {
           "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/analysis/query_coverage/config.json",
-          "bytes": 1137,
-          "sha256": "a59cbd9f1ce306cb86c929a53dcfcdfe46713e163fd9aba8e2215152ba2ee99a"
+          "bytes": 1453,
+          "sha256": "72bb1b41a6cc74def25a02e1580f0be93a9935593b42e41a118b2459315a9220"
         },
         {
           "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/analysis/query_coverage/receipt.json",
-          "bytes": 2504,
-          "sha256": "b7e8aee5ddad40f2fd663dc934355b9321e991bf0d13cc3b2c3524d3660f3fcd"
+          "bytes": 4317,
+          "sha256": "6ba54bf99eabe47f0ce4d919bc0a173881477c03b0e2d6f217764b5cdd4aa83b"
         },
         {
           "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/validation/merge-tests.log",
@@ -1149,8 +1309,8 @@
         },
         {
           "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/XPO98011.1_query_coverage_distribution.png",
-          "bytes": 109270,
-          "sha256": "cfeb3d45a26a3b974ae6a7b8327cb6323e0af72f73adb91006a6c51d2573020a"
+          "bytes": 126137,
+          "sha256": "67b0753d3225946c6e9cc366e8730269f79d3c915431e8291d9a22617362e6f0"
         },
         {
           "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/XPO98011.1_diamond_hits.tsv",
@@ -1159,13 +1319,13 @@
         },
         {
           "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/plot_query_coverage_distribution.py",
-          "bytes": 4637,
-          "sha256": "14f62d43d40227e08ece1f4d75ea630ceb245266734f603fa0a21982d9e8b2b2"
+          "bytes": 6045,
+          "sha256": "b9e5fc7a0fab3d7bf8d0a0064249ac8290743bbe5af12ca0cb1462622e020367"
         },
         {
           "path": "reports/project_report.pdf",
-          "bytes": 216638,
-          "sha256": "aa14d285efb43342c30be61060754642669f0f682bb4f33a32706e85ab857bd0"
+          "bytes": 216977,
+          "sha256": "81f28d1e48eabf7e8700ff341241ead70055bde4620cd1eed4c24adb2681675e"
         }
       ],
       "pdf_review": "IMG outcome and query-coverage statistics on pages 16 and 29 visually reviewed; complete coverage table, timings, unchanged-hit hash, histogram and full-hit table links checked."

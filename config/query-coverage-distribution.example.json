@@ -46,7 +46,27 @@
     6
   ],
   "dpi": 180,
-  "color": "#267da9",
   "median_color": "#bd681d",
-  "title": "Query-coverage distribution \u2014 all DIAMOND hits"
+  "title": "Query coverage, colored by E-value",
+  "evalue_band_edges": [
+    1e-20,
+    1e-10,
+    1e-05,
+    0.001,
+    0.01
+  ],
+  "evalue_band_colors": [
+    "#fde725",
+    "#5ec962",
+    "#21918c",
+    "#3b528b",
+    "#440154"
+  ],
+  "evalue_band_labels": [
+    "E \u2264 1e-20",
+    "1e-20 < E \u2264 1e-10",
+    "1e-10 < E \u2264 1e-5",
+    "1e-5 < E \u2264 1e-3",
+    "1e-3 < E \u2264 1e-2"
+  ]
 }
