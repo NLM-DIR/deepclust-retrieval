@@ -1,0 +1,22 @@
+{
+  "input": "/absolute/path/requested_scaffolds.json",
+  "output_png": "/absolute/path/IMG_mapped_scaffold_lengths.png",
+  "receipt": "/absolute/path/job/length_histogram_receipt.json",
+  "histogram_bins": 60,
+  "count_scale": "log",
+  "percentiles": [
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+  ],
+  "figure_inches": [
+    11,
+    6.5
+  ],
+  "dpi": 180,
+  "color": "#277da8",
+  "title": "IMG/M mapped full-scaffold length distribution"
+}

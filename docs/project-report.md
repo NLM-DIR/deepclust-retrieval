@@ -518,6 +518,18 @@ fills it in 100-ID uploads, and bounds streaming cart requests with a total
 90-second deadline and configured retries. Live full-cart rotation remains
 unverified. Evidence: `IMG_max_cart_download_queue_20261110`.
 
+The saved official mapping includes full scaffold length before DNA download.
+Across the 72,081 distinct taxon/scaffold pairs, the median is **536 bp**,
+interquartile range **361–936 bp**, 99th percentile **3,705 bp**, and full range
+**150–1,200,893 bp**; total length is **63,629,320 nt**. Each scaffold is counted
+once, regardless of the number of mapped proteins. The
+[length-distribution PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/IMG_mapped_scaffold_lengths.png)
+uses 60 logarithmic length bins and logarithmic axes to show the sparse long
+scaffold tail. `plot_img_scaffold_lengths.py` and its external configuration
+preserve the calculation; complete bin counts and fingerprints are under
+`IMG_mapped_scaffold_length_distribution_20261110` in the project evidence JSON.
+This includes pending DNA records; mapping lengths do not establish retrieval.
+
 ## What the Data Portal Elasticsearch index contains
 
 JGI Data Portal searches **file descriptors**, not GFF/FASTA contents. A file document includes its file ID, name, size, checksum, readiness, IMG taxon and analysis-project metadata. API results group files under `organisms[]`, often using JGI analysis-project groups. Search may return other files from the same group, so project/version and file-role matching must still be verified locally.

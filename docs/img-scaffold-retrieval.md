@@ -216,6 +216,23 @@ fixture rotation and first 100 live entries are verified.
 These are planned downloads, not completed retrieval counts. Evidence is in
 `IMG_max_cart_download_queue_20261110`.
 
+## Scaffold-length distribution from saved mappings
+
+The official expanded table includes `ScaffoldLength`, retained as `length` in
+saved mappings and scaffold queues. DNA retrieval is not required to obtain it.
+`plot_img_scaffold_lengths.py --config /absolute/config.json` reads the frozen
+scaffold JSON list, rejects invalid or conflicting lengths, and counts each
+exact taxon/scaffold pair once. Use
+[the external plotting configuration](../config/img-scaffold-lengths.example.json).
+The [PNG](../figures/IMG_mapped_scaffold_lengths.png) uses 60 logarithmic length
+bins and logarithmic count and length axes. It includes all 72,081 mapped
+scaffolds, both cached and pending, rather than one count per protein.
+Their median is 536 bp, interquartile range 361–936 bp, 99th percentile 3,705 bp,
+and full range 150–1,200,893 bp. Total length is 63,629,320 nt. These are lengths
+reported by IMG metadata; they are not proof of completed DNA retrieval.
+Statistics, bin counts, input and image fingerprints are consolidated under
+`IMG_mapped_scaffold_length_distribution_20261110` in the project evidence JSON.
+
 ## Appendix: individual protein pages and older exports
 
 For a diagnostic request or a numeric-ID lookup needing taxon discovery, the

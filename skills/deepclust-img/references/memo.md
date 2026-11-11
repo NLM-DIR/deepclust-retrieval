@@ -129,3 +129,12 @@ respectively, with exact agreement to saved individual mappings. Timing/results,
 receipt hashes and failure checks belong in the single project evidence JSON
 and canonical PDF, not growing progress logs here. Do not promise provider limits
 or a long-run rate from those small samples.
+
+## Plotting saved scaffold lengths
+
+Official batch mapping retains `ScaffoldLength` as `length`; it is available
+before downloading DNA. Use `plot_img_scaffold_lengths.py` with the external
+`config/img-scaffold-lengths.example.json` template to plot an explicit frozen
+scaffold list. Count exact taxon/scaffold pairs once, reject conflicting lengths,
+and keep mapping-derived lengths separate from completed DNA retrieval counts.
+Input/PNG hashes, bin counts and statistics belong in the common evidence JSON.
