@@ -2,6 +2,30 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "data_flow_scheme_20261111": {
+      "updated": "2026-11-11T14:44:40.229557-05:00",
+      "user_request": "Separate data-flow scheme, including data sources and caches.",
+      "artifacts": {
+        "figures/data_flow.dot": {
+          "sha256": "f102209c9efb0a1388f926566f5c212fbea532ae6bb9a4b794b0473a1fe0a104",
+          "bytes": 7145
+        },
+        "figures/data_flow.png": {
+          "sha256": "e076a08055a9223b405f8febcf33a3dfa8e030775c84cb28e69840745590fb8a",
+          "bytes": 1122644
+        },
+        "figures/data_flow.svg": {
+          "sha256": "996a16d7c6856b13b36bfd44626916d40e42bd50d43298f8b61f750d3b2e73a0",
+          "bytes": 38912
+        },
+        "figures/data_flow.pdf": {
+          "sha256": "0f7694cf2b0045cf9394add1f75578f33e7d9d3605e10adc62ca4788835994c6",
+          "bytes": 27137
+        }
+      },
+      "scope": "Nodes are files, databases and caches; arrows carry query/representative/member IDs, AA sequences, parent relationships, full DNA and provenance. This replaces the workflow-only front figure; previous workflow and cache diagrams are retained separately.",
+      "production_changed": false
+    },
     "query_to_contig_pairs_workflow_20261111": {
       "updated": "2026-11-11T14:40:18.576657-05:00",
       "scope": "Canonical PDF documentation: full query-to-protein/contig data flow, all documented provider/cache routes and final linked-FASTA representation.",

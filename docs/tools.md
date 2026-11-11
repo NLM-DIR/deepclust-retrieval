@@ -151,3 +151,9 @@ preserving aspect ratio. Render the canonical Markdown into the same PDF path
 with explicit input, output and font directory; inspect the resulting PDF pages.
 The front sections distinguish implemented per-provider exports from the final
 cross-provider linked-FASTA packaging contract.
+
+The separate data-flow diagram is `figures/data_flow.dot`, with PNG, SVG and
+standalone vector PDF outputs. Regenerate with `dot -Tpng -Gdpi=160`,
+`dot -Tsvg`, or `dot -Tpdf`, passing the source and output paths explicitly.
+It describes files/stores and labeled record flows, whereas
+`query_to_contig_pairs.dot` is the numbered workflow overview.

@@ -16,7 +16,9 @@ duplicate rows and exact source identifiers.
 
 ## Complete scheme: query proteins to full-contig/protein pairs
 
-![Figure 1. End-to-end data flow; the final linked-FASTA box is an output-packaging contract.](../figures/query_to_contig_pairs.png)
+![Figure 1. Data flow between query/search files, reference databases, provider metadata and sequence caches, and linked FASTA outputs. Final consolidated FASTA packaging remains the contract described below.](../figures/data_flow.png)
+
+The data-flow scheme is also available separately as [a standalone vector PDF](../figures/data_flow.pdf), [PNG](../figures/data_flow.png), and [zoomable SVG](../figures/data_flow.svg). Arrows name the identifiers, sequence data and relationships passed between stores.
 
 The main route searches representatives, then retrieves complete cluster members
 from Parquet. It does not search all 19.4 billion members individually. Each
