@@ -99,5 +99,60 @@ class TokenRefreshTests(unittest.TestCase):
             self.assertEqual(json.loads(state.read_text()),bundle)
             self.assertEqual(access.read_text().strip(),bundle['access_token'])
 
+    def test_upload_does_not_revert_rotation_after_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);state=root/'state';access=root/'access';seed=root/'seed'
+            old=dict(access_token=token(time.time()+3600),refresh_token='old')
+            seed.write_text(json.dumps(old))
+            self.assertEqual(refresh.import_response(seed,state,access),'activated')
+            new=dict(access_token=token(time.time()+7200),refresh_token='rotated')
+            state.write_text(json.dumps(new));access.write_text(new['access_token'])
+            self.assertEqual(refresh.import_response(seed,state,access),'unchanged')
+            Path(str(state)+'.imported.json').unlink()
+            self.assertEqual(refresh.import_response(seed,state,access),'older_upload_ignored')
+            self.assertEqual(json.loads(state.read_text()),new)
+            self.assertEqual(access.read_text(),new['access_token'])
+
+    def test_invalid_upload_preserves_active_credentials(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);state=root/'state';access=root/'access';seed=root/'seed'
+            state.write_text('retained-state');access.write_text('retained-access')
+            for value in ['{',json.dumps(dict(access_token=token(0),refresh_token='expired'))]:
+                seed.write_text(value)
+                with self.assertRaises(ValueError):refresh.import_response(seed,state,access)
+                self.assertEqual(state.read_text(),'retained-state')
+                self.assertEqual(access.read_text(),'retained-access')
+
+    def test_wrong_account_upload_is_not_activated(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);state=root/'state';access=root/'access';seed=root/'seed'
+            seed.write_text(json.dumps(dict(access_token=token(time.time()+3600),refresh_token='fixture')))
+            response=Mock(status_code=200);response.json.return_value={'email_address':'wrong@example.org'}
+            response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
+            with patch.object(refresh.requests,'get',return_value=response):
+                with self.assertRaises(ValueError):refresh.import_response(seed,state,access,'expected@example.org')
+            self.assertFalse(state.exists());self.assertFalse(access.exists())
+
+    def test_watch_waits_after_rejection_then_activates_new_upload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);state=root/'state';access=root/'access';seed=root/'seed'
+            old=dict(access_token=token(0),refresh_token='expired')
+            new=dict(access_token=token(time.time()+43200),refresh_token='fresh')
+            state.write_text(json.dumps(old));access.write_text(old['access_token'])
+            response=Mock(status_code=400)
+            response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
+            sleeps=[]
+            def tick(seconds):
+                sleeps.append(seconds)
+                if len(sleeps)==2:seed.write_text(json.dumps(new))
+                if len(sleeps)==3:raise KeyboardInterrupt()
+            argv=[refresh.__file__,'--state-file',str(state),'--token-file',str(access),
+                  '--import-response',str(seed),'--watch','--poll-seconds','60']
+            with patch.object(sys,'argv',argv),patch.object(refresh.requests,'post',return_value=response) as post,patch.object(refresh.time,'sleep',side_effect=tick):
+                with self.assertRaises(KeyboardInterrupt):refresh.main()
+                post.assert_called_once()
+            self.assertEqual(access.read_text().strip(),new['access_token'])
+            self.assertEqual(json.loads(state.read_text()),new)
+
 
 if __name__=='__main__':unittest.main()

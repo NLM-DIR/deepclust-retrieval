@@ -2,6 +2,118 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_requested_annotation_followup_20261112": {
+      "workdir": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112",
+      "scope": "14 known-taxon mapping failures within 54,316 shared search hits",
+      "result": {
+        "updated": "2026-11-12T17:11:45.844901-05:00",
+        "requested_proteins": 14,
+        "found_proteins": 9,
+        "unresolved_proteins": 5,
+        "input_rows": 14,
+        "mapping_rows": 14,
+        "full_contigs": 9,
+        "elapsed_seconds": 15.17,
+        "cache_read_only": true,
+        "translation_performed": false,
+        "source_pairs_sha256": "406bc83a1d19bb0ee2f98abfaa03071ad08c0834b32190cd3c2d71e17ea3fbf6",
+        "unresolved_mapping_rows": 5
+      },
+      "shared_cache_validation": {
+        "proteins": 9,
+        "full_contigs": 9,
+        "sequence_sha256_verified": true,
+        "common_mapping_lookup_verified": true
+      },
+      "restoration": {
+        "email_address": "tolstoy@nih.gov",
+        "available_disk_space": 0,
+        "daily_disk_remaining": 10995116277760,
+        "checked_at": 1794521508.7533545,
+        "requested_bytes": 301534184,
+        "restoration_submitted": false,
+        "reason": "provider_staging_capacity_zero"
+      },
+      "downloaded_gff_bytes": 500894527,
+      "remaining_shared_IMG_unresolved": 2087,
+      "manifest": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/config.json",
+          "bytes": 609,
+          "sha256": "28006120fde9ca0437724914e3760677881a7619401fc10e3555af4ecb663724"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/repair_plan.json",
+          "bytes": 2266,
+          "sha256": "e93348684bed6139c9ed63831146c3c176137bc92d60935394da83b1c414ef22"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/requested_hits.tsv",
+          "bytes": 7702,
+          "sha256": "7755b751cd10cbd23d9ca7143f08277536abd3fea271951a14f39c8fe08a5e56"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/restoration_capacity.json",
+          "bytes": 259,
+          "sha256": "f023b4523163311b3aef2abc9a0ada9a82c4164feadd29a563b5d1d24762c38b"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/status.json",
+          "bytes": 2519,
+          "sha256": "a82c396201bbd2b9be482fb9bf6a0625a2c2c697bb209957bc7fb25a0c00a57a"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/summary.json",
+          "bytes": 408,
+          "sha256": "77333aaf3a8284ce185c90cf12f0b8c0244b8e63c8fd7dd1629a494e76dc30fb"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/source_relationships.json",
+          "bytes": 3640,
+          "sha256": "bf2cb673a182380c26062848b1acaa1b1ae7120011aa64e690f0c8e62bd371fe"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv",
+          "bytes": 14582,
+          "sha256": "1c939a91a6a8a2ecab3d1e5c50aebc0d04f9d7d294858c667eeb2b2d4f0ab18b"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/full_contigs.fna",
+          "bytes": 14030,
+          "sha256": "a19ae3e6193a799b54a3bcba20d508a60fcba481b8d98c9ee6e9d82f8e443a6d"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/cache_import_config.json",
+          "bytes": 1233,
+          "sha256": "fa208992d863f75ed220507f01b0ecbebdeecee2bc32653add9270dfe7758b75"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/cache_import_validation.json",
+          "bytes": 119,
+          "sha256": "3dad68faa79eeea78dfb69ee8f9e993a4d65a3aabfea02037c617290ca2028bc"
+        }
+      ]
+    },
+    "JGI_automatic_credential_activation_20261112": {
+      "script": "scripts/deepclust/jgi_token_refresh.py",
+      "script_sha256": "2cf71d0fe591fd43025e602228c970ec4c3a800609b34671578aaa7dd5c23527",
+      "tests": 11,
+      "watch_seconds": 60,
+      "expected_account": "tolstoy@nih.gov",
+      "launch_receipt": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/renewal_launch_20261112.json",
+      "log": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/renewal.log",
+      "behavior": [
+        "continuously detect authorized login-response replacement",
+        "validate profile before activation",
+        "retain active credentials on malformed upload",
+        "prevent stale response reverting refresh rotation",
+        "stay alive after rejected renewal waiting for new login"
+      ],
+      "limits": [
+        "does not automate interactive login",
+        "does not automatically restart stopped retrieval jobs or replay uncertain restoration requests"
+      ]
+    },
     "Shared_search_first_three_gap_analysis_20261112": {
       "analyzed": "2026-11-12T16:04:44.430989-05:00",
       "configuration": {

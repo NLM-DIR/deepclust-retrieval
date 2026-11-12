@@ -2,6 +2,7 @@
 """Renew an authorized JGI OAuth session and atomically publish its access token."""
 import base64
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -24,7 +25,7 @@ def claims(token):
 
 
 def validate(bundle):
-    if not isinstance(bundle,dict) or not bundle.get('refresh_token'):
+    if not isinstance(bundle,dict) or not isinstance(bundle.get('refresh_token'),str) or not bundle.get('refresh_token'):
         raise ValueError('A token response containing refresh_token is required')
     c=claims(bundle.get('access_token',''))
     if c.get('iss')!=source_setting(__file__,'issuer') or c.get('azp')!=source_setting(__file__,'client_id'):
@@ -53,6 +54,43 @@ def renewal_deadline(bundle,c):
     except ValueError:
         expiry=None
     return min(c['exp'],expiry) if isinstance(expiry,(int,float)) and expiry>0 else c['exp']
+
+
+def fingerprint(*paths):
+    """Private content fingerprints; never emit credentials or their digests."""
+    return tuple(hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in paths)
+
+
+def import_response(source,state_file,token_file,expected_email=None):
+    """Activate each fresh upload once, without reverting a rotated session."""
+    if not source.exists():return 'upload_missing'
+    raw=source.read_bytes();digest=hashlib.sha256(raw).hexdigest()
+    receipt=Path(str(state_file)+'.imported.json')
+    if receipt.exists() and json.loads(receipt.read_text()).get('sha256')==digest:
+        return 'unchanged'
+    bundle=json.loads(raw);incoming=validate(bundle)
+    if incoming['exp']<=time.time():raise ValueError('Uploaded access token expired')
+    current=None;current_bundle={}
+    if state_file.exists():
+        try:
+            current_bundle=json.loads(state_file.read_text());current=validate(current_bundle)
+        except ValueError:current_bundle={}
+    # Uploaded responses survive refresh rotation. A restart must not restore them.
+    newer=current is None or incoming.get('iat',incoming['exp'])>current.get('iat',current['exp'])
+    identical=current_bundle.get('access_token')==bundle['access_token']
+    if not newer and not identical:return 'older_upload_ignored'
+    if expected_email:
+        with requests.get(source_setting(__file__,'profile_url'),
+                          headers={'Authorization':'Bearer '+bundle['access_token'],'Accept':'application/json'},
+                          timeout=tuple(default_value(__file__,'timeout')),allow_redirects=False) as response:
+            if response.status_code!=200:raise requests.RequestException('JGI login validation failed')
+            if response.json().get('email_address')!=expected_email:
+                raise ValueError('Uploaded login belongs to a different account')
+    if newer or not token_file.exists() or token_file.read_text().strip().removeprefix('Bearer ')!=bundle['access_token']:
+        secret_write(state_file,json.dumps(bundle)+'\n')
+        secret_write(token_file,bundle['access_token']+'\n')
+    secret_write(receipt,json.dumps(dict(sha256=digest,processed_at=time.time(),expires_at=incoming['exp']))+'\n')
+    return 'activated' if newer else 'already_active'
 
 
 def renew(state_file,token_file,margin,force=False):
@@ -94,36 +132,62 @@ def main():
     parser=ArgumentParser(source_id=__file__,description=__doc__)
     parser.add_argument('--state-file',type=Path,required=True,help='Private OAuth response containing access_token and refresh_token')
     parser.add_argument('--token-file',type=Path,required=True,help='Existing downloader token destination')
-    parser.add_argument('--import-response',type=Path,help='One-time private token response exported from an authorized login')
+    parser.add_argument('--import-response',type=Path,help='Private login response; continuously checked for replacements in watch mode')
     parser.add_argument('--watch',action='store_true')
+    parser.add_argument('--expected-email',help='Require this authenticated JGI profile before activating an upload')
     parser.add_argument('--force',action='store_true',help='Renew immediately instead of waiting until expiry margin')
     for option in ['margin_seconds','poll_seconds','retry_seconds']:
         parser.add_argument('--'+option.replace('_','-'),type=float,default=default_value(__file__,option))
     args=parser.parse_args()
     if args.state_file.resolve()==args.token_file.resolve():parser.error('State and access-token paths must differ')
+    if args.import_response and args.import_response.resolve() in (args.state_file.resolve(),args.token_file.resolve()):
+        parser.error('Upload path must differ from active credential paths')
     if min(args.margin_seconds,args.poll_seconds,args.retry_seconds)<=0:parser.error('Time settings must be positive')
     lock_path=Path(str(args.state_file)+'.lock')
     with lock_path.open('a') as lock:
         os.chmod(lock_path,0o600)
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if args.import_response:
-            bundle=json.loads(args.import_response.read_text());validate(bundle)
-            secret_write(args.state_file,json.dumps(bundle)+'\n')
-            # Explicit import authorizes replacing both parts of the saved session.
-            secret_write(args.token_file,bundle['access_token']+'\n')
-        if not args.state_file.exists():parser.exit(2,'One-time OAuth response with refresh_token is required; access token alone cannot renew itself.\n')
         force=args.force
+        blocked=None
+        last_event=None
+        def report(state,**fields):
+            nonlocal last_event
+            event=dict(state=state,**fields)
+            if event!=last_event:
+                print(json.dumps(dict(time=time.time(),**event)),flush=True);last_event=event
         while True:
+            if args.import_response:
+                try:
+                    result=import_response(args.import_response,args.state_file,args.token_file,args.expected_email)
+                    if result=='activated':
+                        blocked=None;report('credentials_activated')
+                except (ValueError,OSError,TypeError):
+                    # A browser may still be writing the upload. Retain working credentials.
+                    report('invalid_upload_retained_credentials')
+                    if not args.watch:parser.exit(2,'Invalid or inaccessible login response; original credentials retained.\n')
+                except requests.RequestException:
+                    report('upload_validation_retry')
+                    if not args.watch:parser.exit(1,'Could not validate uploaded credentials with JGI.\n')
             try:
+                current_fingerprint=fingerprint(args.state_file,args.token_file)
+                if blocked==current_fingerprint:
+                    time.sleep(args.poll_seconds);continue
                 expiry=renew(args.state_file,args.token_file,args.margin_seconds,force)
                 force=False
-                print(json.dumps(dict(state='valid',expires_at=expiry)),flush=True)
-            except LoginRequired as error:parser.exit(2,str(error)+'\n')
+                report('valid',expires_at=expiry)
+            except LoginRequired as error:
+                if not args.watch:parser.exit(2,str(error)+'\n')
+                blocked=fingerprint(args.state_file,args.token_file)
+                report('waiting_for_login',reason=str(error))
+                time.sleep(args.poll_seconds);continue
             except requests.RequestException:
-                print(json.dumps(dict(state='renewal_network_retry')),flush=True)
+                report('renewal_network_retry')
                 if not args.watch:parser.exit(1)
                 time.sleep(args.retry_seconds);continue
-            except (ValueError,OSError):parser.exit(2,'Invalid or inaccessible OAuth state; original credentials retained.\n')
+            except (ValueError,OSError,TypeError):
+                if not args.watch:parser.exit(2,'Invalid or inaccessible OAuth state; original credentials retained.\n')
+                report('waiting_for_valid_credentials')
+                time.sleep(args.poll_seconds);continue
             if not args.watch:return
             current=json.loads(args.state_file.read_text())
             deadline=renewal_deadline(current,validate(current))

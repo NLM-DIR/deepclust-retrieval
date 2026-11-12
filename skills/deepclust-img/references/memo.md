@@ -352,3 +352,23 @@ cache. That completed the 72,081-scaffold queue; it did not imply all 109,599 IM
 proteins were resolved. The subsequent audit found 100,163 full-scaffold proteins,
 three viral-only proteins and 9,433 without a recovered nucleotide record; the
 new all-input run will replace this availability audit with a consolidated export.
+
+
+## Automatic login-response activation (2026-11-12)
+
+`jgi_token_refresh.py --watch --import-response` now watches the existing private
+login-response upload continuously. Use `--expected-email tolstoy@nih.gov`.
+It activates valid new responses, preserves rotated credentials against stale
+uploads, and remains alive waiting for a new authorized login after renewal is
+rejected. The deployment launch receipt is
+`IMG_cache/credentials/renewal_launch_20261112.json`; status events are in
+`IMG_cache/credentials/renewal.log`. No secrets belong in this memo or Git.
+See restoration diagnostics for the operational procedure and limits.
+
+The same retry acquired the exact ready GFFs for Ga0070751 and Ga0070752
+(500,894,527 bytes total) and recovered nine of the 14 requested known-taxon
+mapping failures as full contigs. Mappings and sequences are now verified in the
+common caches. Ga0075460's five targets still need 77580.assembled.gff, file ID
+56a30fe90d878559e286c07c. Authenticated capacity was zero and request history had
+no entry for this file, so no restoration submission was made. See consolidated
+evidence `IMG_requested_annotation_followup_20261112` for receipts and hashes.

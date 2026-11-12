@@ -82,21 +82,37 @@ ORCID/contact metadata. Check authenticated whoami/email_address after activatin
 new credentials and compare with the intended identity. Use
 /globus/user_id/?username=tolstoy%40nih.gov to validate the Globus username.
 
-A replacement credentials/jgi_login_response.json is an upload, not automatically
-the live jgi.token or OAuth state. Compare file modification times without
-printing secrets. Validate that the replacement response is usable before
-changing a running renewal process. The current refresh watcher holds its OAuth
-state lock for its lifetime, so a second importer cannot run alongside it:
+Run `jgi_token_refresh.py --watch --import-response PATH` with explicit
+`--state-file`, `--token-file`, `--expected-email tolstoy@nih.gov` and timing
+arguments. The worker checks the authorized upload path every polling interval
+(60 seconds in the current deployment). It validates issuer/client, future expiry
+and the authenticated JGI profile before publishing the new OAuth response and
+access token using private atomic file replacements. It does not obtain a new
+interactive login for the user.
 
-1. Read the renewal launch receipt and verify the exact live PID/command line.
-2. Stop only that matching renewal watcher; leave download/index workers intact.
-3. Run jgi_token_refresh.py with explicit --state-file, --token-file and
-   --import-response paths to atomically activate the uploaded response.
-4. Restart --watch detached with explicit timing settings and record its launch.
-   Preserve a working renewal watcher even if import fails; do not silently lose
-   automatic renewal. Never re-import an older response after token rotation.
-5. Verify authenticated profile and request history. Reconcile uncertain prior
-   submissions before an authorized small retry; save response and trace ID.
+The current upload path is
+`/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/jgi_login_response.json`;
+the active state is `credentials/jgi_oauth.json` and downloader token is
+`jgi.token` under that same cache root. Save a complete login response containing
+both access_token and refresh_token. A bare access token cannot renew itself.
+Do not print credential contents or commit them.
+
+The worker retains a private `.imported.json` receipt next to the OAuth state,
+containing the processed upload digest and timestamps. Unchanged or older uploads
+cannot roll back a rotated session, including after a restart. Invalid/partial
+uploads leave active credentials intact and are checked again on the next poll.
+Rejected renewal enters `waiting_for_login` without exiting or repeatedly
+submitting the rejected refresh token. A replacement upload resumes renewal.
+Network failures use the configured retry delay. The state lock prevents duplicate
+watchers. Verify the existing launch receipt/PID before starting another worker;
+normal credential replacement no longer requires stopping/restarting it.
+
+Download entry points reread `jgi.token` before each source-file request; restoration
+polling also rereads it. A stopped job still requires resumption, and an already
+in-flight HTTP request keeps its original headers. Credential activation alone
+does not replay uncertain restoration POSTs. Check authenticated profile/history
+and reconcile prior submissions before a retry. Zero provider staging capacity
+is independent of successful authentication.
 
 The replacement activated on 2026-11-09 identified the intended NIH account.
 Globus staging still returned generic HTTP500, staging capacity remained zero,

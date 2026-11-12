@@ -64,8 +64,9 @@ Use explicit job paths, accessions and external runtime/release configuration.
 
 For this user's JGI/Globus work, use **tolstoy@nih.gov** for the account,
 Globus username, notifications and replies. Verify the active JGI profile after
-importing a replacement login response; a newly saved response is not necessarily
-the token used by workers. See the identity and token-activation procedure in
+importing a replacement login response. Keep the credential watcher running with
+`--watch --import-response` so new uploads activate automatically; the upload
+file alone is not the downloader token. See the identity and token-activation procedure in
 [restoration diagnostics](references/restoration-diagnostics.md).
 
 Full project bundles and complete source files remain cached for reuse.

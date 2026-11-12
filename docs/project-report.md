@@ -766,9 +766,9 @@ Fix priorities for this scope:
 
 1. **MGnify: 3,678** occurrence-metadata misses. Complete the historical-release
    mapping/parent-contig integration, and keep unresolved release identifiers separate.
-2. **IMG/M: 2,096** unresolved proteins: 2,082 lack verified project/taxon identity
-   and 14 lack a verified protein-to-scaffold relationship. These are mapping gaps,
-   not evidence that another bulk scaffold download is needed.
+2. **IMG/M: 2,087** remain unresolved after the annotation follow-up: 2,082 lack
+   verified project/taxon identity and five await an archived annotation. Nine of
+   the baseline 14 known-taxon mapping gaps now have full contigs in the common cache.
 3. **AGNOSTOS: 720** missing original assemblies: HMP 683, Malaspina 21 and OSD 16.
    The additional 22 GOS read recoveries cannot be counted as assembled contigs.
 4. **Metaclust: 89** unresolved proteins: 78 assembly-to-contig relationships and
@@ -849,24 +849,36 @@ candidate projects are metatranscriptomes, so genomic-context claims would also
 require care. The other 27 Ga-prefixed proteins belong to `Ga0307245`, which is
 absent from the checked local analysis catalogue.
 
-All **14 known-taxon mapping failures** are in three Delaware River/Bay projects.
-Their complete assembled FASTAs are cached, but matching GFF annotations are not.
-Fresh Data Portal inventory responses identify these exact compatible files:
+The baseline **14 known-taxon mapping failures** are in three Delaware River/Bay
+projects. Their complete assembled FASTAs were already cached. The authorized
+November 12 follow-up acquired the two ready matching annotations:
 
 | Project / taxon | Proteins | Matching annotation | Bytes | Current inventory state |
 |:--|--:|:--|--:|:--|
-| Ga0070751 / 3300007640 | 4 | 78514.assembled.gff | 250,440,692 | RESTORED |
-| Ga0070752 / 3300007345 | 5 | 77440.assembled.gff | 250,453,835 | RESTORED |
+| Ga0070751 / 3300007640 | 4 | 78514.assembled.gff | 250,440,692 | Cached and verified |
+| Ga0070752 / 3300007345 | 5 | 77440.assembled.gff | 250,453,835 | Cached and verified |
 | Ga0075460 / 3300007234 | 5 | 77580.assembled.gff | 301,534,184 | PURGED; restoration needed |
 
-The three annotations total **802,428,711 bytes**. An annotation-only acquisition
-could test the official mappings for all 14 without redownloading the assemblies
-or building a project-wide gene index. Nine proteins have a matching annotation
-listed ready; five require its tape restoration. File availability does not yet
-prove that these requested IDs occur in the annotation. No restoration or download
-was submitted during this analysis. The live browser mapping recheck returned
-`browser_auth_required`; renewed IMG browser authentication is needed for that
-route. The separate public Data Portal inventory remained accessible.
+The three annotations total **802,428,711 bytes**. The two ready files
+(**500,894,527 bytes**) downloaded and passed their official size/MD5 checks.
+Exact requested protein IDs in their GFF attributes mapped **nine proteins to
+nine full original contigs**, extracted from the cached FASTAs. Full-record
+length, nucleotide alphabet and sequence SHA-256 were checked; no translation
+was performed. The nine mappings and sequences were imported into the common
+permanent caches and read back successfully. The targeted run took about
+38 seconds, including about 15 seconds for requested-ID scanning/extraction.
+
+The remaining **five proteins** require `77580.assembled.gff` (301,534,184 bytes).
+Authenticated JGI checks returned HTTP 200 for tolstoy@nih.gov, but provider
+`available_disk_space` was **0** while daily allowance remained 10 TiB. The
+restoration capacity gate therefore prevented submission; no accepted request
+or tape-waiting claim is made. The file ID was absent from retrieved request
+history. Browser authentication is separate from this working Data Portal token.
+
+This follow-up reduces IMG/M unresolved proteins from the frozen audit's 2,096
+to **2,087** (2,082 project/taxon gaps plus five annotation-availability gaps).
+The earlier provider table retains its frozen audit scope. Evidence and output
+fingerprints are in `IMG_requested_annotation_followup_20261112`.
 
 ### AGNOSTOS: original assemblies versus alternative candidates
 
@@ -1166,6 +1178,18 @@ because the saved credentials had expired. The replacement login response was
 activated on November 11 and authenticated as tolstoy@nih.gov. All three files
 then downloaded and passed official size/MD5 verification; all 21 full records
 were recovered in approximately 84 seconds. Automatic token renewal was restarted.
+
+On November 12, credential activation was automated: the detached
+`jgi_token_refresh.py --watch --import-response` worker checks the designated
+login-response upload every 60 seconds, verifies the tolstoy@nih.gov profile,
+and publishes fresh credentials to the downloader token file. It records the
+processed upload digest so restart cannot roll back a refreshed session. Invalid
+uploads preserve active credentials. Rejected refresh waits for a replacement
+login instead of terminating. Interactive login is still required when JGI
+expires the underlying session; stopped retrieval jobs still require resumption.
+The implementation passed 11 focused tests. Operational paths and invocation
+are documented in the IMG restoration-diagnostics skill reference.
+
 
 The reusable recovery driver uses the exact inventory file ID/MD5/size and
 shared object cache. Direct file GET can fall back to grouped POST ZIP retrieval;

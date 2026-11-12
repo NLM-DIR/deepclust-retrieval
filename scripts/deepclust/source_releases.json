@@ -153,6 +153,7 @@
     "endpoint": "https://files-download.jgi.doe.gov/download_files/"
   },
   "jgi_token_refresh.py": {
+    "profile_url": "https://files.jgi.doe.gov/whoami/",
     "issuer": "https://auth.jgi.doe.gov/auth/realms/jgi-web",
     "client_id": "jgi-jdp",
     "token_endpoint": "https://auth.jgi.doe.gov/auth/realms/jgi-web/protocol/openid-connect/token"
