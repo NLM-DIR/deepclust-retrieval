@@ -2,6 +2,772 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "DeepClust_cluster_member_scores_20261112": {
+      "date": "2026-11-12",
+      "method": "All indexed members, unchanged sequences; one best local HSP per accession; exhaustive DIAMOND SWIPE with full-database statistical size. Diagnostic only; no production result modified.",
+      "largest_cluster": {
+        "configuration": {
+          "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/largest_cluster_member_scores",
+          "manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/manifest.json",
+          "query": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/query.faa",
+          "full_database_letters": 3489288897912,
+          "index_database": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/persistent",
+          "sequence_parquet": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+          "cluster": "Mgnify_MGYP003663532258",
+          "makeblastdb": "/usr/bin/makeblastdb",
+          "diamond": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/diamond-blast",
+          "threads": 8,
+          "reporting_evalue": 1e+100,
+          "acceptance_evalue": 0.01,
+          "png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/MGYP003663532258_member_score_distributions.png",
+          "query_label": "XPO98011.1",
+          "histogram_bins": 70,
+          "count_axis_scale": "log",
+          "dpi": 180,
+          "zero_evalue_plot_floor": 1e-300
+        },
+        "receipt": {
+          "status": "complete",
+          "cluster": "Mgnify_MGYP003663532258",
+          "members": 14167,
+          "row_groups": [
+            65723
+          ],
+          "aligned": 14167,
+          "unreported": 0,
+          "passing_acceptance_cutoff": 3,
+          "acceptance_evalue": 0.01,
+          "reporting_evalue": 1e+100,
+          "distribution": {
+            "bitscore": {
+              "min": 11.5,
+              "median": 20.0,
+              "max": 58.5
+            },
+            "evalue": {
+              "min": 0.00181,
+              "median": 1210000000.0,
+              "max": 566000000000.0
+            },
+            "pident": {
+              "min": 13.0,
+              "median": 28.8,
+              "max": 100.0
+            },
+            "qcovhsp": {
+              "min": 0.7,
+              "median": 6.7,
+              "max": 76.8
+            },
+            "scovhsp": {
+              "min": 2.2,
+              "median": 25.2,
+              "max": 100.0
+            }
+          },
+          "command": [
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/diamond-blast",
+            "blastp",
+            "--query",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/query.faa",
+            "--db",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/largest_cluster_member_scores/cluster_members",
+            "--threads",
+            "8",
+            "--very-sensitive",
+            "--swipe",
+            "--no-ranking",
+            "--evalue",
+            "1e+100",
+            "--max-target-seqs",
+            "0",
+            "--max-hsps",
+            "0",
+            "--block-size",
+            "0.5",
+            "--index-chunks",
+            "4",
+            "--dbsize",
+            "3489288897912",
+            "--out",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/largest_cluster_member_scores/hits.tsv",
+            "--outfmt",
+            "6",
+            "qseqid",
+            "sseqid",
+            "pident",
+            "length",
+            "mismatch",
+            "gapopen",
+            "qstart",
+            "qend",
+            "sstart",
+            "send",
+            "evalue",
+            "bitscore",
+            "qlen",
+            "slen",
+            "qcovhsp",
+            "scovhsp",
+            "score"
+          ],
+          "alignment_seconds": 1.615749489981681,
+          "elapsed_seconds": 5.533388923853636,
+          "query_sha256": "4640d731445cf7487e9c345e3d519f414c18ce3394005956ca81be7271a45a39",
+          "manifest_sha256": "d84e588bce4b39faa4a786e892e73f2ad12cf302148b581fde7142dbe84b9e98",
+          "config_sha256": "977ae1c8f36a81d469fc6a9a1b57a9ea6f93fb0a394e66fb26e49d3a253ab69e",
+          "script_sha256": "8cf1f2b8c55f9581b5d8c30d9ee0084c4606e1b70e0c392e8a8b841927cdd3fd",
+          "diamond_sha256": "d3d72578fa97e87cc0846a06d2f9d7dc481a2106265f9546bc91512972fcd1f1",
+          "full_database_letters": 3489288897912,
+          "sources": {
+            "index_database": {
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/persistent",
+              "bytes": 22995283968,
+              "mtime_ns": 1709631823953174114
+            },
+            "sequence_parquet": {
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+              "bytes": 1700270120977,
+              "mtime_ns": 1707674540911752223
+            }
+          },
+          "output_sha256": {
+            "best_hits.tsv": "4a1510f69e002b1a04396c5d90d9a4bd709cfeb51557d2409e57765b4195898e",
+            "cluster_members.faa": "314b68c8d123d8c8101044f3908f5748096a3e444d12073e85fbaadae26b1e61",
+            "cluster_members.phr": "bb9febd74c6a3454106e95c56012036ee06383b21050f356a7bf9d7619ed3f89",
+            "cluster_members.pin": "cf8b5432a9fdf451ba5eaacf13a886c293d98466a8406c458a9ec52f8c80db34",
+            "cluster_members.pjs": "146f4b84eb8bbe1c8b22736f8a56dd3e1e93ce92601a522ef60ca6fa604bca6a",
+            "cluster_members.psq": "d98d92d3344d4399f71a9a2091c6839c796856e742759b01c380745bd998a822",
+            "diamond.log": "b2b14072a9a1ba885610691fa018da9a0cb143e30174382bde0a9738a70f93ac",
+            "hits.tsv": "4d399414eb41cfd7e1ff57e331f79042e8e95b06a0ee022d1b716aa6704722b8",
+            "makeblastdb.log": "863bc635e8334f23a3ddccb765a97c93a0234d22aa002351c173e090237f4ef6",
+            "unreported_members.tsv": "7cbf6276e0d5a4f6c17c4d08cbfd3c48e0f953efedc24f1620cd893142f55a4a"
+          },
+          "plot_sha256": "a9bc71aeec46c7f794d51f8ea827cb7c8165ad4a5cd877263853923bee177f5a"
+        },
+        "receipt_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/largest_cluster_member_scores/complete.json",
+        "representative_alignment": {
+          "qseqid": "XPO98011.1",
+          "sseqid": "Mgnify_MGYP003663532258",
+          "pident": "24.2",
+          "length": "161",
+          "mismatch": "115",
+          "gapopen": "4",
+          "qstart": "23",
+          "qend": "182",
+          "sstart": "136",
+          "send": "290",
+          "evalue": "1.11e+03",
+          "bitscore": "40.0",
+          "qlen": "609",
+          "slen": "649",
+          "qcovhsp": "26.3",
+          "scovhsp": "23.9",
+          "score": "92"
+        },
+        "passing_alignments": [
+          {
+            "qseqid": "XPO98011.1",
+            "sseqid": "Environmental_JGI_Aquatic_Ga0102930_10097343",
+            "pident": "23.9",
+            "length": "322",
+            "mismatch": "187",
+            "gapopen": "11",
+            "qstart": "42",
+            "qend": "347",
+            "sstart": "53",
+            "send": "332",
+            "evalue": "1.81e-03",
+            "bitscore": "58.5",
+            "qlen": "609",
+            "slen": "544",
+            "qcovhsp": "50.2",
+            "scovhsp": "51.5",
+            "score": "140"
+          },
+          {
+            "qseqid": "XPO98011.1",
+            "sseqid": "Environmental_JGI_Aquatic_Ga0207421_100123242",
+            "pident": "22.7",
+            "length": "317",
+            "mismatch": "197",
+            "gapopen": "11",
+            "qstart": "42",
+            "qend": "347",
+            "sstart": "46",
+            "send": "325",
+            "evalue": "4.11e-03",
+            "bitscore": "57.4",
+            "qlen": "609",
+            "slen": "535",
+            "qcovhsp": "50.2",
+            "scovhsp": "52.3",
+            "score": "137"
+          },
+          {
+            "qseqid": "XPO98011.1",
+            "sseqid": "Environmental_JGI_Aquatic_Ga0209937_10154861",
+            "pident": "24.0",
+            "length": "325",
+            "mismatch": "183",
+            "gapopen": "11",
+            "qstart": "42",
+            "qend": "347",
+            "sstart": "24",
+            "send": "303",
+            "evalue": "3.02e-03",
+            "bitscore": "57.8",
+            "qlen": "609",
+            "slen": "514",
+            "qcovhsp": "50.2",
+            "scovhsp": "54.5",
+            "score": "138"
+          }
+        ]
+      },
+      "missed_1705_cluster_sizes": {
+        "clusters": 117,
+        "missed_hits": 1705,
+        "total_members_in_clusters": 115328,
+        "min_size": 3,
+        "median_size": 185,
+        "mean_size": 985.7094017094017,
+        "max_size": 14167,
+        "distribution": [
+          {
+            "size_range": "1",
+            "clusters": 0,
+            "missed_hits": 0
+          },
+          {
+            "size_range": "2\u20139",
+            "clusters": 8,
+            "missed_hits": 10
+          },
+          {
+            "size_range": "10\u201399",
+            "clusters": 41,
+            "missed_hits": 77
+          },
+          {
+            "size_range": "100\u2013999",
+            "clusters": 38,
+            "missed_hits": 174
+          },
+          {
+            "size_range": "1,000\u20139,999",
+            "clusters": 29,
+            "missed_hits": 1441
+          },
+          {
+            "size_range": "10,000\u201399,999",
+            "clusters": 1,
+            "missed_hits": 3
+          },
+          {
+            "size_range": "100,000+",
+            "clusters": 0,
+            "missed_hits": 0
+          }
+        ],
+        "largest_clusters": [
+          {
+            "cluster": "Mgnify_MGYP003663532258",
+            "cluster_size": 14167,
+            "missed_hits": 3
+          },
+          {
+            "cluster": "Environmental_JGI_Aquatic_Ga0133913_102602585",
+            "cluster_size": 8615,
+            "missed_hits": 2
+          },
+          {
+            "cluster": "Environmental_JGI_Aquatic_Ga0315320_101281142",
+            "cluster_size": 7771,
+            "missed_hits": 133
+          },
+          {
+            "cluster": "Environmental_JGI_Aquatic_Ga0133547_100232134",
+            "cluster_size": 7344,
+            "missed_hits": 734
+          },
+          {
+            "cluster": "Mgnify_MGYP000686510289",
+            "cluster_size": 6009,
+            "missed_hits": 1
+          },
+          {
+            "cluster": "MGV-GENOME-0372951_113",
+            "cluster_size": 5565,
+            "missed_hits": 92
+          },
+          {
+            "cluster": "Mgnify_MGYP003376773035",
+            "cluster_size": 5104,
+            "missed_hits": 9
+          },
+          {
+            "cluster": "HostAssociated_JGI_Ga0401694_1176_1042_5058",
+            "cluster_size": 3645,
+            "missed_hits": 3
+          },
+          {
+            "cluster": "Environmental_JGI_Aquatic_Ga0453066_0036264_493_1821",
+            "cluster_size": 3604,
+            "missed_hits": 1
+          },
+          {
+            "cluster": "SRC_SRR6266487_1746172",
+            "cluster_size": 3383,
+            "missed_hits": 1
+          }
+        ],
+        "most_missed_hits": [
+          {
+            "cluster": "Environmental_JGI_Aquatic_Ga0133547_100232134",
+            "cluster_size": 7344,
+            "missed_hits": 734
+          },
+          {
+            "cluster": "Mgnify_MGYP001622982444",
+            "cluster_size": 1434,
+            "missed_hits": 271
+          },
+          {
+            "cluster": "Environmental_JGI_Aquatic_Ga0315320_101281142",
+            "cluster_size": 7771,
+            "missed_hits": 133
+          },
+          {
+            "cluster": "MGV-GENOME-0372951_113",
+            "cluster_size": 5565,
+            "missed_hits": 92
+          },
+          {
+            "cluster": "NR_MBD3260355.1",
+            "cluster_size": 647,
+            "missed_hits": 66
+          }
+        ],
+        "exact_size_histogram": {
+          "3": 1,
+          "6": 1,
+          "7": 2,
+          "8": 1,
+          "9": 3,
+          "10": 3,
+          "12": 3,
+          "13": 1,
+          "15": 1,
+          "16": 2,
+          "18": 1,
+          "20": 1,
+          "24": 1,
+          "26": 1,
+          "28": 2,
+          "29": 1,
+          "31": 1,
+          "33": 1,
+          "34": 2,
+          "37": 2,
+          "39": 1,
+          "41": 1,
+          "43": 1,
+          "45": 1,
+          "49": 1,
+          "50": 2,
+          "54": 1,
+          "55": 1,
+          "57": 1,
+          "58": 1,
+          "63": 1,
+          "70": 1,
+          "72": 1,
+          "75": 1,
+          "88": 1,
+          "92": 1,
+          "97": 1,
+          "100": 1,
+          "108": 1,
+          "112": 1,
+          "119": 1,
+          "145": 1,
+          "150": 1,
+          "168": 1,
+          "171": 1,
+          "179": 1,
+          "185": 1,
+          "191": 1,
+          "194": 1,
+          "197": 1,
+          "211": 1,
+          "236": 1,
+          "296": 1,
+          "307": 1,
+          "317": 1,
+          "341": 1,
+          "352": 1,
+          "354": 1,
+          "356": 1,
+          "358": 1,
+          "374": 1,
+          "418": 1,
+          "423": 1,
+          "442": 1,
+          "448": 1,
+          "457": 1,
+          "465": 1,
+          "478": 1,
+          "526": 1,
+          "532": 1,
+          "564": 1,
+          "647": 1,
+          "700": 1,
+          "731": 1,
+          "922": 1,
+          "1045": 1,
+          "1115": 1,
+          "1243": 1,
+          "1300": 1,
+          "1339": 1,
+          "1434": 1,
+          "1453": 1,
+          "1466": 1,
+          "1503": 1,
+          "1510": 1,
+          "1552": 1,
+          "1648": 1,
+          "1776": 1,
+          "1784": 1,
+          "1988": 1,
+          "2094": 1,
+          "2249": 1,
+          "2553": 1,
+          "3047": 1,
+          "3087": 1,
+          "3383": 1,
+          "3604": 1,
+          "3645": 1,
+          "5104": 1,
+          "5565": 1,
+          "6009": 1,
+          "7344": 1,
+          "7771": 1,
+          "8615": 1,
+          "14167": 1
+        }
+      },
+      "missed_1705_rescore": {
+        "configuration": {
+          "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/missed_members_1705_rescore",
+          "manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/manifest.json",
+          "query": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/query.faa",
+          "original_hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/before_ranking_replay_merge_20261112/diamond.with_headers.tsv",
+          "selection": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/full_only_sequences.tsv",
+          "sequence_cache": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/full_search_sequences.jsonl",
+          "cache_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/complete.json",
+          "diamond": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond-blast",
+          "makeblastdb": "/usr/bin/makeblastdb",
+          "threads": 8,
+          "seed_algorithm": 1,
+          "no_ranking": true,
+          "accession_policy": "lexicographically_first",
+          "evalue_bin_upper_bounds": [
+            1e-20,
+            1e-10,
+            1e-05,
+            0.001,
+            0.01
+          ],
+          "examples": 3
+        },
+        "receipt": {
+          "status": "complete",
+          "selected_unique_sequences": 1705,
+          "reported_sequences": 1705,
+          "identical_to_original_all_fields": 1705,
+          "original_distribution": {
+            "bitscore": {
+              "min": 50.4,
+              "median": 62.4,
+              "max": 129.0
+            },
+            "evalue": {
+              "min": 9.27e-26,
+              "median": 4.53e-05,
+              "max": 0.00991
+            },
+            "pident": {
+              "min": 18.8,
+              "median": 27.3,
+              "max": 53.6
+            },
+            "qcovhsp": {
+              "min": 7.2,
+              "median": 33.8,
+              "max": 91.3
+            },
+            "scovhsp": {
+              "min": 14.5,
+              "median": 72.5,
+              "max": 100.0
+            }
+          },
+          "rerun_distribution": {
+            "bitscore": {
+              "min": 50.4,
+              "median": 62.4,
+              "max": 129.0
+            },
+            "evalue": {
+              "min": 9.27e-26,
+              "median": 4.53e-05,
+              "max": 0.00991
+            },
+            "pident": {
+              "min": 18.8,
+              "median": 27.3,
+              "max": 53.6
+            },
+            "qcovhsp": {
+              "min": 7.2,
+              "median": 33.8,
+              "max": 91.3
+            },
+            "scovhsp": {
+              "min": 14.5,
+              "median": 72.5,
+              "max": 100.0
+            }
+          },
+          "raw_score_distribution": {
+            "min": 119,
+            "median": 150,
+            "max": 324
+          },
+          "evalue_bins": [
+            {
+              "lower_exclusive": null,
+              "upper_inclusive": 1e-20,
+              "count": 35
+            },
+            {
+              "lower_exclusive": 1e-20,
+              "upper_inclusive": 1e-10,
+              "count": 72
+            },
+            {
+              "lower_exclusive": 1e-10,
+              "upper_inclusive": 1e-05,
+              "count": 602
+            },
+            {
+              "lower_exclusive": 1e-05,
+              "upper_inclusive": 0.001,
+              "count": 570
+            },
+            {
+              "lower_exclusive": 0.001,
+              "upper_inclusive": 0.01,
+              "count": 426
+            }
+          ],
+          "strongest_hits": [
+            {
+              "qseqid": "XPO98011.1",
+              "sseqid": "Mgnify_MGYP003515856523",
+              "pident": "25.5",
+              "length": "505",
+              "mismatch": "304",
+              "gapopen": "19",
+              "qstart": "91",
+              "qend": "575",
+              "sstart": "163",
+              "send": "615",
+              "evalue": "9.27e-26",
+              "bitscore": "128",
+              "qlen": "609",
+              "slen": "625",
+              "qcovhsp": "79.6",
+              "scovhsp": "72.5",
+              "score": "322"
+            },
+            {
+              "qseqid": "XPO98011.1",
+              "sseqid": "Mgnify_MGYP003583795882",
+              "pident": "25.5",
+              "length": "505",
+              "mismatch": "304",
+              "gapopen": "19",
+              "qstart": "91",
+              "qend": "575",
+              "sstart": "525",
+              "send": "977",
+              "evalue": "1.18e-25",
+              "bitscore": "129",
+              "qlen": "609",
+              "slen": "1005",
+              "qcovhsp": "79.6",
+              "scovhsp": "45.1",
+              "score": "324"
+            },
+            {
+              "qseqid": "XPO98011.1",
+              "sseqid": "Environmental_JGI_Aquatic_Ga0194136_10014933",
+              "pident": "25.5",
+              "length": "505",
+              "mismatch": "304",
+              "gapopen": "19",
+              "qstart": "91",
+              "qend": "575",
+              "sstart": "524",
+              "send": "976",
+              "evalue": "2.09e-25",
+              "bitscore": "128",
+              "qlen": "609",
+              "slen": "1004",
+              "qcovhsp": "79.6",
+              "scovhsp": "45.1",
+              "score": "322"
+            }
+          ],
+          "weakest_hits": [
+            {
+              "qseqid": "XPO98011.1",
+              "sseqid": "Mgnify_MGYP003529504563",
+              "pident": "28.9",
+              "length": "149",
+              "mismatch": "95",
+              "gapopen": "5",
+              "qstart": "48",
+              "qend": "188",
+              "sstart": "27",
+              "send": "172",
+              "evalue": "9.91e-03",
+              "bitscore": "53.9",
+              "qlen": "609",
+              "slen": "201",
+              "qcovhsp": "23.2",
+              "scovhsp": "72.6",
+              "score": "128"
+            },
+            {
+              "qseqid": "XPO98011.1",
+              "sseqid": "Environmental_JGI_Aquatic_Ga0114933_102814871",
+              "pident": "25.8",
+              "length": "209",
+              "mismatch": "136",
+              "gapopen": "5",
+              "qstart": "36",
+              "qend": "230",
+              "sstart": "38",
+              "send": "241",
+              "evalue": "9.89e-03",
+              "bitscore": "55.1",
+              "qlen": "609",
+              "slen": "284",
+              "qcovhsp": "32.0",
+              "scovhsp": "71.8",
+              "score": "131"
+            },
+            {
+              "qseqid": "XPO98011.1",
+              "sseqid": "metaclust_all_OM-RGC.v1.001112281",
+              "pident": "22.3",
+              "length": "395",
+              "mismatch": "253",
+              "gapopen": "14",
+              "qstart": "36",
+              "qend": "415",
+              "sstart": "38",
+              "send": "393",
+              "evalue": "9.86e-03",
+              "bitscore": "56.2",
+              "qlen": "609",
+              "slen": "573",
+              "qcovhsp": "62.4",
+              "scovhsp": "62.1",
+              "score": "134"
+            }
+          ],
+          "missing": [],
+          "command": [
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond-blast",
+            "blastp",
+            "--query",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/query.faa",
+            "--db",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/missed_members_1705_rescore/selected",
+            "--threads",
+            "8",
+            "--very-sensitive",
+            "--evalue",
+            "0.01",
+            "--max-target-seqs",
+            "0",
+            "--max-hsps",
+            "0",
+            "--block-size",
+            "0.5",
+            "--index-chunks",
+            "4",
+            "--algo",
+            "1",
+            "--dbsize",
+            "3489288897912",
+            "--no-ranking",
+            "--out",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/missed_members_1705_rescore/hits.tsv",
+            "--outfmt",
+            "6",
+            "qseqid",
+            "sseqid",
+            "pident",
+            "length",
+            "mismatch",
+            "gapopen",
+            "qstart",
+            "qend",
+            "sstart",
+            "send",
+            "evalue",
+            "bitscore",
+            "qlen",
+            "slen",
+            "qcovhsp",
+            "scovhsp",
+            "score"
+          ],
+          "full_database_letters": 3489288897912,
+          "alignment_seconds": 1.4274810920469463,
+          "elapsed_seconds": 3.208064903970808,
+          "input_sha256": {
+            "manifest": "3f6b02e438cd3cb4762098a7cbd6a353112731ab49403247d5f5e27a00a6547c",
+            "original_hits": "24d2b91c58e9540e872f0b9e108e4bc575cf6dca5dc5b6771b30f5064ac6f92a",
+            "query": "4640d731445cf7487e9c345e3d519f414c18ce3394005956ca81be7271a45a39",
+            "selection": "9d66c47d54cef168e357ff296f7c7028b3c3f8991249ce4e253e78287324729e",
+            "sequence_cache": "860534a2568296a2e5498c38fa31aab8823fe3c0938972c05320e85533a1ce35",
+            "cache_receipt": "103a2a49f03e125349af1ee14583e7b7b2b91788655a3ca14ce9797e21f0e59d"
+          },
+          "config_sha256": "ee27b776c8ec8f1445964d96322dbdc83b27bac46ddfe7360723e88d204d5ad3",
+          "script_sha256": "58f602d811aa5d29d2ff0f20c8756d1e105b5242385e4b743e62d769661bbe82",
+          "diamond_sha256": "d3d72578fa97e87cc0846a06d2f9d7dc481a2106265f9546bc91512972fcd1f1",
+          "output_sha256": {
+            "diamond.log": "4f2e8075a862e084ead3d76d5c77b885b8b9eb5e7ad47d805fb3d794c8bd86b8",
+            "hits.tsv": "9b6901e2f76e05b38f4ffd8d8d5d2568ffb8deb35bb6894c0631fffb042a77c4",
+            "hits.with_headers.tsv": "13171638009ab9480d78b75710934e2a8ea36e82007a77cdcca353fe99993e3a",
+            "makeblastdb.log": "b1dc895507e739e9b58227f8ea1c3b100172a8adf2e19d78b7fdcd76659f79f2",
+            "score_comparison.tsv": "a3004af0136c25cedc93d1b28d9ff42bbcc4237cb1f0efff4939d2c961b72811",
+            "selected.faa": "6a32f96a6f1fc2694456e289423dab92502e08520bd93145eda82785cfacb3df",
+            "selected.phr": "115442144538518a8f6c6f44ce71eaa8a2178f1ce05676011744a3b9cd9aff1a",
+            "selected.pin": "f34c3e09c0fe38e1805c4999b6ec152a318c94c0a2ed9c1f596e700071c2178f",
+            "selected.pjs": "679e388b1800d23718b5243cdaf4d084a4ebeee361b4df1da46a984ce19bc1b4",
+            "selected.psq": "a05da255be9c9b5f7a8a81f10710d6cd3effd071ecf9db5bc4cd3c59694531db",
+            "selection_provenance.json": "bae3de65a8411c46c95cdd82217e382adac0c816f08669eb34d7f3a8292ba8ec"
+          }
+        }
+      }
+    },
     "DeepClust_updated_sequence_comparison_20261112": {
       "status": "complete",
       "comparison_unit": "literal complete amino-acid strings; no normalization",

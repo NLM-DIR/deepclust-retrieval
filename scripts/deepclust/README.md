@@ -1,5 +1,32 @@
 # DeepClust data inspection
 
+## Score every member of one cluster
+
+`plot_cluster_member_scores.py --config /absolute/config.json` retrieves the
+complete cluster through the persistent index and sequence Parquet, checks the
+member count and unique accessions, then runs DIAMOND `--swipe --no-ranking`
+against the supplied query. Use the external
+[`cluster-member-scores.example.json`](../../config/cluster-member-scores.example.json).
+The query checksum and statistical database size must match the supplied full
+search manifest. Original sequences are preserved. The diagnostic reporting
+threshold permits weak alignments; the acceptance threshold only colors the plot.
+Each protein contributes its highest-bit-score HSP (lowest E-value breaks ties).
+Unreported members are listed separately and never assigned invented scores.
+Raw HSPs, best-hit TSV, combined FASTA, configuration, source fingerprints and
+completion receipts stay in the configured output directory. The PNG shows
+log10 E-values and bit scores, with configurable histogram bins and count scale.
+
+Dependencies are DuckDB/PyArrow for extraction and Matplotlib/NumPy for plotting.
+If these are installed in separate environments, run `--align-only` with the
+data environment, followed by `--plot-only` with the plotting environment and
+the same configuration. Plotting verifies the saved alignment checksum.
+This diagnostic does not modify any production search results.
+
+`rescore_sequence_subset.py --config /absolute/config.json` separately verifies
+selected exact sequence hashes against the source cache, rescoring one accession
+per hash with the full statistical database size and comparing all original hit
+fields. Its explicit configuration and receipt are preserved with each run.
+
 ## Evaluate representative search plus expansion
 
 Use `evaluate_representative_search.py --config /absolute/evaluation.json` with

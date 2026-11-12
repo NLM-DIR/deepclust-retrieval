@@ -402,6 +402,50 @@ receipt with input/configuration/output fingerprints. It retains one combined
 representative FASTA, not thousands of per-protein files. The procedure and its
 limits are documented in `scripts/deepclust/README.md`.
 
+**Cluster sizes and direct member-score validation (November 12)**
+
+The 1,705 sequence-distinct direct hits absent from representative expansion
+belong to 117 clusters containing 115,328 members in total. Full cluster sizes
+range from 3 to 14,167 (median 185); none is a singleton. Counts come from exact
+cluster-ID lookups in the persistent `clust_idx` index, not from hit-row counts.
+
+| Full cluster size | Clusters | Missed sequences |
+|---|---:|---:|
+| 2–9 | 8 | 10 |
+| 10–99 | 41 | 77 |
+| 100–999 | 38 | 174 |
+| 1,000–9,999 | 29 | 1,441 |
+| 10,000–99,999 | 1 | 3 |
+
+An independent local DIAMOND rerun of the 1,705 exact sequences reproduced all
+sixteen original alignment fields for every sequence. Bit scores range from
+50.4 to 129 (median 62.4); E-values range from 9.27e-26 to 0.00991 (median
+4.53e-5). Of these, 107 have E ≤ 1e-10, 709 have E ≤ 1e-5, and 1,279 have
+E ≤ 0.001. The rerun used the full statistical database size and disabled
+adaptive ranking; alignment took 1.43 seconds. It is a separate diagnostic.
+
+The largest of these 117 clusters, `Mgnify_MGYP003663532258`, contains 14,167
+members. Every member was extracted unchanged from the sequence Parquet and
+aligned to XPO98011.1 with DIAMOND 2.2.8 exhaustive `--swipe --no-ranking`, a
+permissive diagnostic E-value reporting limit of 1e100, and the full database
+size of 3,489,288,897,912 residues. The histogram counts one highest-bit-score
+local HSP per member; all 14,167 members have a reported alignment. Only **three**
+pass E ≤ 0.01, with E-values 0.00181, 0.00302 and 0.00411 and bit scores
+58.5, 57.8 and 57.4. The representative scores 40.0 bits, E=1,110 in this same
+full-database search space. Across all members, the median is 20.0 bits and
+E=1.21e9. Reporting a weak local alignment does not establish homology.
+
+![All 14,167 cluster members against XPO98011.1: E-values and bit scores](../figures/MGYP003663532258_member_score_distributions.png)
+
+The E-value axis shows log10(E); histogram counts use a logarithmic scale.
+Orange marks the three accepted members; the 0.01 cutoff does not truncate the
+histogram. Raw scores, coordinates, both coverages and all reported HSPs remain
+in the diagnostic output. Code: `plot_cluster_member_scores.py` and
+`rescore_sequence_subset.py`; configurations, completion receipts and checksums
+are consolidated in `DeepClust_cluster_member_scores_20261112` in
+`data/project-evidence.json`. These diagnostics do not replace the fresh,
+uniform 896-shard full search.
+
 **Member-level filtering and the final comparison**
 
 Every one of the 174,305 expanded proteins was searched against XPO98011.1 and

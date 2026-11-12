@@ -1,0 +1,20 @@
+{
+  "output": "/absolute/path/cluster_scores",
+  "manifest": "/absolute/path/full_search/manifest.json",
+  "query": "/absolute/path/query.faa",
+  "full_database_letters": 3489288897912,
+  "index_database": "/absolute/path/persistent",
+  "sequence_parquet": "/absolute/path/joined_with_index_RowGroupFinal.parquet",
+  "cluster": "Mgnify_MGYP003663532258",
+  "makeblastdb": "/absolute/path/makeblastdb",
+  "diamond": "/absolute/path/diamond-blast",
+  "threads": 8,
+  "reporting_evalue": 1e+100,
+  "acceptance_evalue": 0.01,
+  "png": "/absolute/path/member_scores.png",
+  "query_label": "XPO98011.1",
+  "histogram_bins": 70,
+  "count_axis_scale": "log",
+  "dpi": 180,
+  "zero_evalue_plot_floor": 1e-300
+}
