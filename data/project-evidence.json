@@ -532,8 +532,8 @@
         "finished": 1794444657.891067
       },
       "memory_recovery": {
-        "status": "first_failed_bucket_retry_running",
-        "diagnosis": "All sixteen initially audited failures exited 137 near 6 GiB RSS. Node diagnostic verifies whole-master cgroup limit 6442450944 bytes despite two slots; original DuckDB budget 6000000000 bytes leaves insufficient headroom. Kernel OOM event text was not available.",
+        "status": "pilot_validated_remaining_retries_running",
+        "diagnosis": "Seventeen old-limit tasks ended without successful receipts; the first sixteen audited accounting records show SIGKILL near 6 GiB RSS, and task 129 subsequently also exited 137. Node diagnostic verifies a 6442450944-byte whole-master cgroup despite two slots, with a 6000000000-byte DuckDB budget. The corrected retry verifies a 12884901888-byte cgroup and one previously failed bucket completed successfully. Kernel OOM event text was not available.",
         "diagnostic_log": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_diagnostic.log",
         "original_sort_accounting_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/sort_accounting_summary.json",
         "resource_override": {
@@ -629,7 +629,165 @@
         },
         "tests": "Three indexing fixture tests passed, including v1/v2 cgroup detection, ancestor ceiling, insufficient-headroom rejection, retry refusal for a live task, and rebuilding a failed bucket.",
         "documentation": "skills/deepclust-retrieval/references/accession-index.md",
-        "source_documentation": "https://duckdb.org/docs/current/guides/performance/oom"
+        "source_documentation": "https://duckdb.org/docs/current/guides/performance/oom",
+        "pilot_result": {
+          "status": "complete",
+          "original_task": 5,
+          "started": 1794446854.212493,
+          "memory": {
+            "duckdb_memory_bytes": 6000000000,
+            "cgroup_limit_bytes": 12884901888,
+            "max_memory_fraction": 0.6,
+            "cgroup_limits": {
+              "/sys/fs/cgroup/memory/UGE/1767526962.1/master/memory.limit_in_bytes": 12884901888
+            }
+          },
+          "job_id": "1767526962",
+          "removed_unpublished_bytes": 2288729234,
+          "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/receipts/bucket_04.json",
+          "finished": 1794447047.2757752
+        },
+        "remaining_retry_configuration": {
+          "attempt_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_retry_20261111",
+          "index_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
+          "tasks": [
+            9,
+            11,
+            12,
+            13,
+            24,
+            33,
+            38,
+            40,
+            45,
+            47,
+            68,
+            70,
+            86,
+            89,
+            110,
+            129
+          ],
+          "expected_worker_sha256": "9762d9f2a438200b890faa01f645074301d6f10fe395bfe10e3f889ee52f32d4",
+          "max_memory_fraction": 0.6,
+          "qstat": "/netmnt/gridengine/current/bin/lx-amd64/qstat",
+          "user": "tolstoy",
+          "original_sort_job": "1767485638",
+          "scheduler": {
+            "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "resources": "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G",
+            "max_parallel_jobs": 4,
+            "project": "unified",
+            "queue": "unified",
+            "parallel_environment": "multicore",
+            "slots": 2
+          },
+          "estimated_new_files_upper_bound": 400,
+          "purpose": "Retry failed sorting only; existing partition data and completed buckets preserved"
+        },
+        "remaining_submission": {
+          "job": "1767534961",
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "-terse",
+            "-N",
+            "dc_acc_recover",
+            "-P",
+            "unified",
+            "-q",
+            "unified",
+            "-pe",
+            "multicore",
+            "2",
+            "-l",
+            "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G",
+            "-t",
+            "1-16",
+            "-tc",
+            "4",
+            "-S",
+            "/bin/bash",
+            "-j",
+            "y",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_retry_20261111",
+            "-cwd",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_retry_20261111/remaining.sh"
+          ],
+          "original_tasks": [
+            9,
+            11,
+            12,
+            13,
+            24,
+            33,
+            38,
+            40,
+            45,
+            47,
+            68,
+            70,
+            86,
+            89,
+            110,
+            129
+          ],
+          "submitted": 1794447134.3093975,
+          "finalizer_dependency_update": {
+            "command": [
+              "/netmnt/gridengine/current/bin/lx-amd64/qalter",
+              "-hold_jid",
+              "1767485638,1767534961",
+              "1767485639"
+            ],
+            "returncode": 1,
+            "stdout": "rejected due to jsv_allowed_mod configuration which does not allow: hold_jid\n",
+            "stderr": ""
+          }
+        },
+        "replacement_finalizer": {
+          "job": "1767535315",
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "-terse",
+            "-N",
+            "dc_acc_finalize_fixed",
+            "-P",
+            "unified",
+            "-q",
+            "unified",
+            "-pe",
+            "multicore",
+            "2",
+            "-l",
+            "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G",
+            "-hold_jid",
+            "1767485638,1767534961",
+            "-S",
+            "/bin/bash",
+            "-j",
+            "y",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/logs",
+            "-cwd",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/finalize.sh"
+          ],
+          "submitted": 1794447180.5100105,
+          "replaces_held_job": "1767485639",
+          "reason": "Farm JSV forbids modifying hold_jid on an existing job",
+          "dependencies_verified": "jid_predecessor_list (req):  1767485638,1767534961",
+          "old_finalizer_cancelled": true
+        },
+        "total_old_limit_failures": 17,
+        "old_limit_tasks_still_running": 0,
+        "pilot_elapsed_seconds": 193.06328225135803,
+        "remaining_observed_cgroup_limits": {
+          "task_005.json": 12884901888,
+          "task_009.json": 12884901888,
+          "task_011.json": 12884901888,
+          "task_012.json": 12884901888,
+          "task_013.json": 12884901888
+        }
       }
     },
     "DIAMOND_full896_search_20261111": {

@@ -67,6 +67,10 @@ cannot prove scheduler headroom: verify the execution environment separately.
    recovery file count separately; ask permission if it reaches thousands.
 6. Attach sorting and retry jobs as finalizer dependencies before releasing its
    user hold. Require `complete.json` before accepting negative lookup results.
+   This farm's JSV also rejected changing `hold_jid` on an existing job. In that
+   case submit a replacement finalizer with both dependencies in its initial
+   `qsub`, verify them using `qstat -j`, then cancel the old held finalizer. Do not
+   release the old finalizer with incomplete dependencies.
 
 Record scheduler overrides and recovery receipts without changing the original
 frozen manifest/configuration. Extract recent accounting lines for the exact job
