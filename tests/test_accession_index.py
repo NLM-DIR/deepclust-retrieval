@@ -28,7 +28,8 @@ class AccessionIndexTest(unittest.TestCase):
                                      'f2': ['c1', 'c2', 'c3', 'c4', 'c1']}), src, row_group_size=2)
             c = dict(source=str(src), output=str(base / 'index'), partition_tasks=2,
                      threads=1, memory_limit='256MB', max_temp_directory_size='1GB',
-                     max_open_files=8, batch_rows=2, row_group_rows=2048, minimum_free_bytes=0)
+                     max_open_files=1024, partition_flush_rows=65536, batch_rows=2,
+                     row_group_rows=2048, minimum_free_bytes=0)
             config = base / 'config.json'
             config.write_text(json.dumps(c))
             module(SCRIPT).prepare(c, config)

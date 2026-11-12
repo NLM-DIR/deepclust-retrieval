@@ -63,6 +63,7 @@ def connect(c, scratch):
     con.execute('SET max_temp_directory_size = ' + quote(c['max_temp_directory_size']))
     con.execute('SET preserve_insertion_order = false')
     con.execute('SET partitioned_write_max_open_files = ' + str(c['max_open_files']))
+    con.execute('SET partitioned_write_flush_threshold = ' + str(c['partition_flush_rows']))
     return con
 
 

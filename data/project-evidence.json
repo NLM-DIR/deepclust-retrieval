@@ -4,7 +4,7 @@
   "records": {
     "DeepClust_accession_cluster_index_20261111": {
       "status": "running",
-      "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111",
+      "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
       "source": {
         "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
         "size": 1700270120977,
@@ -13,7 +13,32 @@
         "rows": 19388011922,
         "row_groups": 116210
       },
-      "jobs": {
+      "semantics": "Every sequence-Parquet row; accession, cluster, source row group. Exact accession matching with all duplicate and multiple memberships retained. No amino-acid columns read.",
+      "completion_required": "complete.json after exhaustive partition coverage, row conservation, sorted bucket statistics and checksum checks",
+      "configuration": {
+        "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
+        "partition_tasks": 128,
+        "threads": 2,
+        "memory_limit": "6GB",
+        "max_temp_directory_size": "32GB",
+        "max_open_files": 1024,
+        "batch_rows": 65536,
+        "row_group_rows": 16384,
+        "minimum_free_bytes": 1099511627776,
+        "scheduler": {
+          "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "python": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "project": "unified",
+          "queue": "unified",
+          "parallel_environment": "multicore",
+          "max_parallel_jobs": 16,
+          "resources": "h_rt=24:00:00,h_vmem=6G,m_mem_free=4G"
+        },
+        "partition_flush_rows": 65536
+      },
+      "validation": "Fixture test passed for multiple memberships, case-sensitive exact lookup, missing accessions, incomplete partitions, source mutation and overwrite rejection.",
+      "initial_submission": {
         "partition": {
           "job_id": "1767482415",
           "command": [
@@ -108,30 +133,103 @@
           "submitted": 1794443267.501492
         }
       },
-      "semantics": "Every sequence-Parquet row; accession, cluster, source row group. Exact accession matching with all duplicate and multiple memberships retained. No amino-acid columns read.",
-      "completion_required": "complete.json after exhaustive partition coverage, row conservation, sorted bucket statistics and checksum checks",
-      "configuration": {
-        "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
-        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111",
-        "partition_tasks": 128,
-        "threads": 2,
-        "memory_limit": "6GB",
-        "max_temp_directory_size": "32GB",
-        "max_open_files": 64,
-        "batch_rows": 65536,
-        "row_group_rows": 16384,
-        "minimum_free_bytes": 1099511627776,
-        "scheduler": {
-          "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
-          "python": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
-          "project": "unified",
-          "queue": "unified",
-          "parallel_environment": "multicore",
-          "max_parallel_jobs": 16,
-          "resources": "h_rt=24:00:00,h_vmem=6G,m_mem_free=4G"
+      "initial_output": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111",
+      "jobs": {
+        "partition": {
+          "job_id": "1767485637",
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "-terse",
+            "-N",
+            "dc_acc_partition",
+            "-P",
+            "unified",
+            "-q",
+            "unified",
+            "-pe",
+            "multicore",
+            "2",
+            "-l",
+            "h_rt=24:00:00,h_vmem=6G,m_mem_free=4G",
+            "-S",
+            "/bin/bash",
+            "-cwd",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/logs",
+            "-e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/logs",
+            "-t",
+            "1-128",
+            "-tc",
+            "16",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/partition.sh"
+          ],
+          "submitted": 1794443552.2493315
+        },
+        "sort": {
+          "job_id": "1767485638",
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "-terse",
+            "-N",
+            "dc_acc_sort",
+            "-P",
+            "unified",
+            "-q",
+            "unified",
+            "-pe",
+            "multicore",
+            "2",
+            "-l",
+            "h_rt=24:00:00,h_vmem=6G,m_mem_free=4G",
+            "-S",
+            "/bin/bash",
+            "-cwd",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/logs",
+            "-e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/logs",
+            "-t",
+            "1-256",
+            "-tc",
+            "16",
+            "-hold_jid",
+            "1767485637",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/sort.sh"
+          ],
+          "submitted": 1794443552.4376986
+        },
+        "finalize": {
+          "job_id": "1767485639",
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "-terse",
+            "-N",
+            "dc_acc_finalize",
+            "-P",
+            "unified",
+            "-q",
+            "unified",
+            "-pe",
+            "multicore",
+            "2",
+            "-l",
+            "h_rt=24:00:00,h_vmem=6G,m_mem_free=4G",
+            "-S",
+            "/bin/bash",
+            "-cwd",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/logs",
+            "-e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/logs",
+            "-hold_jid",
+            "1767485638",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/finalize.sh"
+          ],
+          "submitted": 1794443552.6227481
         }
       },
-      "validation": "Fixture test passed for multiple memberships, case-sensitive exact lookup, missing accessions, incomplete partitions, source mutation and overwrite rejection."
+      "writer_adjustment": "Initial run stopped because open-file eviction fragmented output. Replacement allows 1024 open writers with 65536-row flush threshold. Partial initial output retained; no existing cache deleted."
     },
     "DIAMOND_full896_search_20261111": {
       "checked": "2026-11-11T17:59:56.310562-05:00",
