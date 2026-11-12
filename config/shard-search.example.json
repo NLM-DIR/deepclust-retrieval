@@ -16,7 +16,8 @@
     "max_target_seqs": 0,
     "max_hsps": 0,
     "block_size": 0.5,
-    "index_chunks": 4
+    "index_chunks": 4,
+    "no_ranking": true
   },
   "scheduler": {
     "qsub": "qsub",

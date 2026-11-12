@@ -65,6 +65,35 @@ def coverage_summary(counts):
     return dict(count=total,min_percent=min(counts),median_percent=sum(middle)/2,max_percent=max(counts))
 
 
+def search_command(run, manifest, volume, scratch):
+    settings = manifest['search_settings']
+    if not isinstance(settings.get('no_ranking'), bool):
+        raise ValueError('search_settings.no_ranking must be explicitly true or false')
+    command = [str(run / 'diamond-blast'), 'blastp', '--db', volume['prefix'],
+               '--query', str(run / 'query.faa'), '--threads', str(manifest['threads']),
+               '--' + settings['sensitivity'], '--evalue', str(settings['evalue']), '--max-target-seqs', str(settings['max_target_seqs']),
+               '--max-hsps', str(settings['max_hsps']), '--block-size', str(settings['block_size']), '--index-chunks', str(settings['index_chunks']),
+               '--dbsize', str(manifest['full_database_letters']), '--tmpdir', str(scratch)]
+    if settings['no_ranking']:
+        command.append('--no-ranking')
+    return command
+
+
+def validate_run_receipt(run, manifest, receipt, index):
+    if manifest.get('run_protocol') != 'uniform-v1':
+        return
+    if receipt.get('origin') != 'fresh_shard_search' or receipt.get('manifest_sha256') != hashlib.sha256((run/'manifest.json').read_bytes()).hexdigest():
+        raise RuntimeError('Receipt is not from this fresh uniform run')
+    if receipt.get('runner_sha256') != manifest['runner_sha256'] or receipt.get('diamond_sha256') != manifest['diamond_sha256']:
+        raise RuntimeError('Worker code or executable differs from run manifest')
+    command = receipt['command']
+    scratch = Path(command[command.index('--tmpdir')+1])
+    expected = search_command(run,manifest,manifest['volumes'][index],scratch)
+    expected += ['--out',str(run/('shard_%02d'%index)/'hits.partial.tsv'),'--outfmt','6'] + manifest['columns']
+    if command != expected:
+        raise RuntimeError('Shard search settings differ from uniform run manifest')
+
+
 def worker(run, task):
     manifest = json.loads((run / 'manifest.json').read_text())
     columns=manifest.get('columns',BLAST_COLUMNS)
@@ -75,15 +104,15 @@ def worker(run, task):
         raise RuntimeError('Refusing to overwrite a completed shard')
     scratch = Path(os.environ.get('TMPDIR', str(work))) / ('diamond_shard_%s' % task)
     scratch.mkdir(parents=True, exist_ok=True)
-    settings = manifest['search_settings']
-    command = [str(run / 'diamond-blast'), 'blastp', '--db', volume['prefix'],
-               '--query', str(run / 'query.faa'), '--threads', str(manifest['threads']),
-               '--' + settings['sensitivity'], '--evalue', str(settings['evalue']), '--max-target-seqs', str(settings['max_target_seqs']),
-               '--max-hsps', str(settings['max_hsps']), '--block-size', str(settings['block_size']), '--index-chunks', str(settings['index_chunks']),
-               '--dbsize', str(manifest['full_database_letters']), '--tmpdir', str(scratch),
-               '--out', str(work / 'hits.partial.tsv'), '--outfmt', '6'] + columns
+    command = search_command(run,manifest,volume,scratch) + ['--out', str(work / 'hits.partial.tsv'), '--outfmt', '6'] + columns
+    runner_sha=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    diamond_sha=hashlib.sha256((run/'diamond-blast').read_bytes()).hexdigest()
+    if runner_sha != manifest['runner_sha256'] or diamond_sha != manifest['diamond_sha256'] or hashlib.sha256((run/'query.faa').read_bytes()).hexdigest() != manifest['query_sha256']:
+        raise RuntimeError('Run code, executable or query changed')
     state = dict(status='running', task=task, volume=volume, hostname=socket.getfqdn(),
-                 job_id=os.environ.get('JOB_ID'), started=now(), command=command)
+                 job_id=os.environ.get('JOB_ID'), started=now(), command=command,
+                 origin='fresh_shard_search',manifest_sha256=hashlib.sha256((run/'manifest.json').read_bytes()).hexdigest(),
+                 runner_sha256=runner_sha,diamond_sha256=diamond_sha)
     save(work / 'status.json', state)
     started = time.monotonic()
     try:
@@ -120,6 +149,7 @@ def merge(run):
         receipt = json.loads((work / 'complete.json').read_text())
         if receipt['status'] != 'complete' or receipt['volume'] != volume:
             raise RuntimeError('Incomplete or mismatched shard %s' % i)
+        validate_run_receipt(run,manifest,receipt,i)
         receipts.append(receipt)
     started = now()
     rows = 0
@@ -156,6 +186,7 @@ def merge(run):
     last = max(datetime.datetime.fromisoformat(r['finished']) for r in receipts)
     finished = now()
     save(run / 'summary.json', dict(status='complete', shards=len(receipts), alignment_rows=rows,
+         run_protocol=manifest.get('run_protocol','legacy'),search_settings=manifest.get('search_settings'),
          distinct_subjects=len(subjects), sha256=combined.hexdigest(), columns=columns,
          coverage=dict(counting_unit='reported alignment/HSP; every retained row counted once',query=coverage_summary(qcoverage),subject=coverage_summary(scoverage),full_coordinate_coverage=dict(query_hsps=full_q,subject_hsps=full_s,both_hsps=full_both),definition='qcovhsp/scovhsp are native DIAMOND percentages; full-coordinate counts require endpoints 1 through full sequence length and avoid rounding-based full-coverage claims') if qcoverage else None,merge_started=started,
          finished=finished, compute_span_seconds=(last-first).total_seconds(),
@@ -194,6 +225,8 @@ def parallel_tasks(scheduler,volume_count):
 
 def submit(config):
     settings = json.loads(config.read_text())
+    if not isinstance(settings['search_settings'].get('no_ranking'),bool):
+        raise ValueError('search_settings.no_ranking must be explicitly true or false')
     database = Path(settings["database"]).resolve()
     query = Path(settings["query"]).resolve()
     diamond = Path(settings["diamond"]).resolve()
@@ -229,7 +262,10 @@ def submit(config):
     shutil.copy2(query, run / 'query.faa')
     shutil.copy2(__file__, run / 'runner.py')
     shutil.copy2(diamond, run / 'diamond-blast')
+    shutil.copy2(config, run / 'submit_config.json')
     manifest = dict(created=now(), query_source=str(query), query_sha256=hashlib.sha256(query.read_bytes()).hexdigest(),
+                    run_protocol='uniform-v1',diamond_sha256=hashlib.sha256(diamond.read_bytes()).hexdigest(),
+                    config_sha256=hashlib.sha256(config.read_bytes()).hexdigest(),
                     search_settings=settings['search_settings'], resource_monitor=settings['resource_monitor'],
                     threads=threads, max_parallel_jobs=max_parallel, volumes=volumes, full_database_letters=sum(v['letters'] for v in volumes),
                     full_database_sequences=sum(v['sequences'] for v in volumes), columns=columns,

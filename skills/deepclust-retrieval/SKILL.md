@@ -205,11 +205,12 @@ Use `replay_search_context.py` and `summarize_search_context.py`; compare all
 original alignment fields, not just accession recovery. See the consolidated
 evidence/report for measured scope. Do not silently alter production defaults
 or claim ranking-disabled searches are exhaustive.
-When publishing validated shard replays, preserve the prior merged snapshot and
-use an explicit per-shard selection manifest. `merge_shard_replays.py` validates
-source checksums and preservation of every original row before publication.
-Report mixed search settings accurately; do not rerun the original-only merger
-over a revised result or reuse old comparison receipts against its changed hash.
+User instruction on 2026-11-12: **DO NOT PATCH search results.** When search
+settings change, produce a fresh complete run across all shards with identical
+settings. Merge only that run's validated outputs; diagnostic replays stay
+separate evidence. The mixed-result patching script was deleted. The canonical
+`search_diamond_shards.py` requires explicit `search_settings.no_ranking` and
+its uniform-run merger rejects foreign or differently configured receipts.
 
 For many HMM profiles, HMMER requires sequence input rather than BLAST index files. A useful starting point is PyHMMER `hmmsearch`: read bounded batches of representatives once, share each digital sequence block across model-search threads, and preserve the original centroid IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
 

@@ -43,3 +43,12 @@ DIAMOND jobs have standing approval for their temporary and result-file counts;
 do not ask again solely because a DIAMOND job creates thousands of files.
 Keep job inputs/settings explicit and retain completion/provenance records.
 This exception does not authorize unrelated indexing or cache-file proliferation.
+
+## Full search results: no patching
+
+User instruction on 2026-11-12: **“I don't need patched - I need full result from
+scratch, if required rerun. DO NOT PATCH.”** Produce a fresh complete run with
+one explicit parameter set across all database shards. Merge only validated
+outputs from that run. Do not add hits or substitute selected shards from runs
+with different settings into a final search result. Preserve diagnostic replays
+as evidence, not as replacements for a complete production search.

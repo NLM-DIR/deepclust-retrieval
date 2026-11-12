@@ -108,3 +108,40 @@ class NestedAliasTests(unittest.TestCase):
         self.assertEqual(shards.parallel_tasks({'max_parallel_jobs':100},896),100)
         self.assertEqual(shards.parallel_tasks({'max_parallel_jobs':100},53),53)
         with self.assertRaises(ValueError):shards.parallel_tasks({'max_parallel_jobs':0},896)
+
+
+class UniformRunTests(unittest.TestCase):
+    def fixture(self, root):
+        manifest=dict(run_protocol='uniform-v1',volumes=[dict(prefix='volume0')],threads=8,
+            full_database_letters=1000000,columns=shards.COLUMNS,runner_sha256='runner',diamond_sha256='diamond',
+            search_settings=dict(sensitivity='very-sensitive',evalue=0.01,max_target_seqs=0,
+                                 max_hsps=0,block_size=0.5,index_chunks=4,no_ranking=True))
+        (root/'manifest.json').write_text(json.dumps(manifest))
+        command=shards.search_command(root,manifest,manifest['volumes'][0],root/'tmp')
+        command+=['--out',str(root/'shard_00/hits.partial.tsv'),'--outfmt','6']+manifest['columns']
+        receipt=dict(origin='fresh_shard_search',manifest_sha256=hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest(),
+                     runner_sha256='runner',diamond_sha256='diamond',command=command)
+        return manifest,receipt
+
+    def test_uniform_command_includes_ranking_setting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);manifest,receipt=self.fixture(root)
+            self.assertIn('--no-ranking',receipt['command'])
+            shards.validate_run_receipt(root,manifest,receipt,0)
+            receipt['command'].remove('--no-ranking')
+            with self.assertRaisesRegex(RuntimeError,'settings differ'):
+                shards.validate_run_receipt(root,manifest,receipt,0)
+
+    def test_imported_receipt_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);manifest,receipt=self.fixture(root)
+            receipt['manifest_sha256']='different run'
+            with self.assertRaisesRegex(RuntimeError,'fresh uniform run'):
+                shards.validate_run_receipt(root,manifest,receipt,0)
+
+    def test_ranking_setting_cannot_be_implicit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);manifest,receipt=self.fixture(root)
+            del manifest['search_settings']['no_ranking']
+            with self.assertRaisesRegex(ValueError,'explicitly'):
+                shards.search_command(root,manifest,manifest['volumes'][0],root/'tmp')
