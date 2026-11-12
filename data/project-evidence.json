@@ -252,7 +252,7 @@
       "interpretation": "Allocated blocks, deduplicated hard links; symlinks not followed. Modification dates do not prove creation dates. No recent prior inventory establishes the exact net 2 TB change. New accession index is excluded and separately tracked."
     },
     "DeepClust_accession_cluster_index_20261111": {
-      "status": "running",
+      "status": "complete",
       "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
       "source": {
         "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
@@ -532,7 +532,7 @@
         "finished": 1794444657.891067
       },
       "memory_recovery": {
-        "status": "pilot_validated_remaining_retries_running",
+        "status": "complete",
         "diagnosis": "Seventeen old-limit tasks ended without successful receipts; the first sixteen audited accounting records show SIGKILL near 6 GiB RSS, and task 129 subsequently also exited 137. Node diagnostic verifies a 6442450944-byte whole-master cgroup despite two slots, with a 6000000000-byte DuckDB budget. The corrected retry verifies a 12884901888-byte cgroup and one previously failed bucket completed successfully. Kernel OOM event text was not available.",
         "diagnostic_log": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_diagnostic.log",
         "original_sort_accounting_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/sort_accounting_summary.json",
@@ -787,6 +787,67 @@
           "task_011.json": 12884901888,
           "task_012.json": 12884901888,
           "task_013.json": 12884901888
+        },
+        "successful_retries": 17,
+        "failed_retries": 0
+      },
+      "completion": {
+        "rows": 19388011922,
+        "sorted_buckets": 256,
+        "sorted_bytes": 320222285368,
+        "finished": 1794449741.957185,
+        "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/complete.json",
+        "receipt_sha256": "0650223f2d6f74318a32cf2f3c5e41d0727fdff79d18a6277bc920e17753d9a5",
+        "manifest_sha256": "66114d730d6cc24c77afe74243915269e0aa396363ddfb32f9036dbe73ad46a1"
+      },
+      "direct_only_lookup": {
+        "status": "submitted",
+        "input_accessions": 14500,
+        "submission": {
+          "job": "1767590764",
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "-terse",
+            "-N",
+            "dc_direct_only",
+            "-P",
+            "unified",
+            "-q",
+            "unified",
+            "-pe",
+            "multicore",
+            "8",
+            "-l",
+            "h_rt=02:00:00,h_vmem=12G,m_mem_free=1G",
+            "-j",
+            "y",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/lookup.log",
+            "-S",
+            "/bin/bash",
+            "-cwd",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/lookup.sh"
+          ],
+          "submitted": 1794450795.5491757,
+          "worker_sha256": "2245c37647d06120fd4e4ec259e9d3d0c73c769e6bac84d592097bfc66cd27ab",
+          "config_sha256": "3b8fefd1f3ccd72d7e79797dc02762d7d57376eb9f4ca9afaedb3c50af4070b6"
+        },
+        "config": {
+          "index_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
+          "ids": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_accessions.txt",
+          "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_cluster_mapping.tsv",
+          "summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_cluster_mapping.summary.json",
+          "workers": 8,
+          "source_expansion": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.full_clusters.tsv",
+          "direct_hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond.with_headers.tsv",
+          "scheduler": {
+            "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "project": "unified",
+            "queue": "unified",
+            "parallel_environment": "multicore",
+            "slots": 8,
+            "resources": "h_rt=02:00:00,h_vmem=12G,m_mem_free=1G"
+          }
         }
       }
     },
