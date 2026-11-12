@@ -2,6 +2,18 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "JGI_capacity_recheck_20261112_1831": {
+      "checked_at": "2026-11-12T18:31:55.982781-05:00",
+      "http_status": 200,
+      "email_address": "tolstoy@nih.gov",
+      "available_disk_space": 0,
+      "daily_disk_remaining": 10995116277760,
+      "file_id": "56a30fe90d878559e286c07c",
+      "file_name": "77580.assembled.gff",
+      "required_bytes": 301534184,
+      "restoration_submitted": false,
+      "reason": "Local pre-submission gate stopped at provider-reported zero staging capacity; no POST rejection claimed"
+    },
     "Shared_search_hit_retrieval_current_20261112": {
       "updated": "2026-11-12T18:29:25.303035-05:00",
       "scope": "Exact accession intersection of member-filtered representative expansion and fresh full DIAMOND; no coverage filter.",

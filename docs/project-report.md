@@ -772,7 +772,8 @@ Fix priorities for this scope:
 1. **MGnify: 3,678** occurrence-metadata misses. Complete the historical-release
    mapping/parent-contig integration, and keep unresolved release identifiers separate.
 2. **IMG/M: 2,087** remain unresolved after the annotation follow-up: 2,082 lack
-   verified project/taxon identity and five await an archived annotation. Nine of
+   verified project/taxon identity and five need an archived annotation whose
+   restoration has not been requested because JGI reports zero staging capacity. Nine of
    the baseline 14 known-taxon mapping gaps now have full contigs in the common cache.
 3. **AGNOSTOS: 720** missing original assemblies: HMP 683, Malaspina 21 and OSD 16.
    The additional 22 GOS read recoveries cannot be counted as assembled contigs.
@@ -867,7 +868,7 @@ November 12 follow-up acquired the two ready matching annotations:
 |:--|--:|:--|--:|:--|
 | Ga0070751 / 3300007640 | 4 | 78514.assembled.gff | 250,440,692 | Cached and verified |
 | Ga0070752 / 3300007345 | 5 | 77440.assembled.gff | 250,453,835 | Cached and verified |
-| Ga0075460 / 3300007234 | 5 | 77580.assembled.gff | 301,534,184 | PURGED; restoration needed |
+| Ga0075460 / 3300007234 | 5 | 77580.assembled.gff | 301,534,184 | PURGED; not requested—zero JGI staging capacity |
 
 The three annotations total **802,428,711 bytes**. The two ready files
 (**500,894,527 bytes**) downloaded and passed their official size/MD5 checks.
@@ -882,7 +883,8 @@ The remaining **five proteins** require `77580.assembled.gff` (301,534,184 bytes
 Authenticated JGI checks returned HTTP 200 for tolstoy@nih.gov, but provider
 `available_disk_space` was **0** while daily allowance remained 10 TiB. The
 restoration capacity gate therefore prevented submission; no accepted request
-or tape-waiting claim is made. The file ID was absent from retrieved request
+or tape-waiting claim is made. A repeat check at 18:31 EST on November 12
+confirmed HTTP 200 authentication and the same zero staging capacity. The file ID was absent from retrieved request
 history. Browser authentication is separate from this working Data Portal token.
 
 This follow-up reduces IMG/M unresolved proteins from the frozen audit's 2,096
