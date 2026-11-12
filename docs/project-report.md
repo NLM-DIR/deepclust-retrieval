@@ -725,14 +725,19 @@ run completed November 12. The full run contains 68,864 subjects, including ever
 one of these 54,316 accessions; its other 14,548 subjects are excluded here.
 No coverage filter or sequence-alias substitution is applied.
 
-**47,086 proteins (86.69%) have full nucleotide records; 7,230 lack full records.**
-Of the latter, 7,208 have no recovered nucleotide record and 22 have original GOS
+**47,095 proteins (86.71%) have full nucleotide records; 7,221 lack full records.**
+Of the latter, 7,199 have no recovered nucleotide record and 22 have original GOS
 reads only. Counts below are recomputed from saved validated retrieval records
-for the shared set, not scaled from the larger expansion.
+for the shared set, including the nine November 12 IMG/M cache recoveries.
+These are protein counts: unknown protein-to-scaffold relationships prevent
+counting or deduplicating the missing scaffolds themselves.
+The [complete missing-protein list](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/missing-scaffolds.tsv.gz)
+contains 7,221 rows with accession, provider, unresolved reason and available
+record kinds. Original-read-only recoveries remain in that list.
 
 | Source | Shared proteins | With full record | Without full record | Distinct full records |
 |:--|--:|--:|--:|--:|
-| IMG/M (includes IMG/VR) | 27,429 | 25,333 | 2,096 | 25,091 |
+| IMG/M (includes IMG/VR) | 27,429 | 25,342 | 2,087 | 25,100 |
 | MGnify | 20,174 | 16,496 | 3,678 | 20,536 |
 | AGNOSTOS | 1,472 | 730 | 742 | 724 |
 | NR | 1,067 | 1,067 | 0 | 2,062 |
@@ -781,19 +786,24 @@ records within this selected scope. MERC and both NovelFams sources have zero
 selected proteins; this is not a claim that their general resolvers are complete.
 
 Reproduce with `audit_shared_hit_retrieval.py --config /absolute/config.json`.
-The consolidated evidence entry `Shared_search_hit_retrieval_20261112` records
+The current consolidated evidence entry `Shared_search_hit_retrieval_current_20261112` records
 input/receipt checksums, selected provider-state fingerprints, configuration and
-the compressed per-protein audit path/checksum. This audit checks saved task and
-contig receipts; it does not repeat provider requests, rehash source FASTA bytes,
-perform translation or establish that every possible occurrence was discovered.
+the compressed per-protein audit and missing-list checksums. The audit rereads
+provider task/contig receipts and checks unresolved IMG entries against the common
+permanent mapping and sequence caches. The nine new IMG records passed full
+FASTA identity, length, nucleotide alphabet, object-hash and sequence-hash checks.
+Other source FASTA bytes were not rehashed. No provider requests or translation
+were performed, and this does not establish recovery of every possible occurrence.
 
 ## Detailed analysis of the first three unresolved sources
 
 This November 12 analysis uses only the **54,316 shared search hits** above.
 It rechecks the unresolved subset against historical mappings, existing source
-indexes and current service responses. It does not change production retrieval
-totals, launch bulk downloads, infer parent IDs from sequence similarity, or
-perform translation. Evidence: `Shared_search_first_three_gap_analysis_20261112`.
+indexes and current service responses. The original diagnostic analysis did not change production retrieval totals.
+The authorized IMG annotation follow-up below subsequently recovered nine
+proteins; those results are included in the rebuilt table above. Diagnostic
+MGnify candidates remain separate until integrated through the retrieval workflow.
+Evidence: `Shared_search_first_three_gap_analysis_20261112` and the follow-up entries.
 
 ### MGnify: historical release mapping and cached contig identities
 
@@ -877,8 +887,9 @@ history. Browser authentication is separate from this working Data Portal token.
 
 This follow-up reduces IMG/M unresolved proteins from the frozen audit's 2,096
 to **2,087** (2,082 project/taxon gaps plus five annotation-availability gaps).
-The earlier provider table retains its frozen audit scope. Evidence and output
-fingerprints are in `IMG_requested_annotation_followup_20261112`.
+The current provider table and missing-protein list include these nine recoveries.
+Evidence and output fingerprints are in `IMG_requested_annotation_followup_20261112`
+and `Shared_search_hit_retrieval_current_20261112`.
 
 ### AGNOSTOS: original assemblies versus alternative candidates
 

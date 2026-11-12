@@ -1,9 +1,13 @@
 import sys
+import tempfile
+import json
 import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from audit_shared_hit_retrieval import summarize
+from audit_shared_hit_retrieval import summarize, refresh_img_cache
+from img_mapping_cache import MappingCache
+from img_contig_cache import ContigCache
 
 
 class SharedRetrievalTests(unittest.TestCase):
@@ -26,6 +30,25 @@ class SharedRetrievalTests(unittest.TestCase):
         self.assertEqual(result['proteins_without_full_record'],2)
         self.assertEqual(result['unique_reads'],1)
         self.assertEqual(result['unresolved_reasons'],{'metadata absent':1})
+
+    def test_shared_cache_requires_verified_mapping_and_checked_sequence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);mapping=MappingCache(root/'mapping.sqlite',10)
+            seq=ContigCache(root/'sequences.sqlite',root/'objects',10)
+            for protein,quality,contig in [('found','verified','scaffold'),('candidate','candidate','scaffold'),('absent','verified','missing')]:
+                mapping.observe('IMG',protein,protein,'123',contig,4,'original_scaffold','','verified' if quality=='verified' else quality,{})
+            seq.put('123','scaffold',4,'ACGT','fixture');mapping.close();seq.close()
+            cfg=dict(mapping_database=str(root/'mapping.sqlite'),sequence_database=str(root/'sequences.sqlite'))
+            observations={p:dict(status='unresolved',reason='old missing',records=[]) for p in ['found','candidate','absent']}
+            result=refresh_img_cache(set(observations),observations,cfg)
+            self.assertEqual(result['newly_recovered_proteins'],['found'])
+            self.assertEqual(observations['found']['records'][0]['id'],'123|scaffold')
+            self.assertEqual(observations['candidate']['records'],[])
+            self.assertEqual(observations['absent']['records'],[])
+            next((root/'objects').iterdir()).write_text('corrupt')
+            observations['found']=dict(status='unresolved',reason='old missing',records=[])
+            with self.assertRaisesRegex(ValueError,'checksum mismatch'):
+                refresh_img_cache({'found'},observations,cfg)
 
 
 if __name__=='__main__':unittest.main()

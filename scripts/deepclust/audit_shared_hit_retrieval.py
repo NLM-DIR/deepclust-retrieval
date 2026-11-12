@@ -5,11 +5,12 @@ from collections import Counter, defaultdict
 import csv
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import sqlite3
 
-from nucleotide_common import SOURCES, now, source_of
+from nucleotide_common import SOURCES, fasta_records, validate_nucleotide, now, source_of
 
 
 def fingerprint(path):
@@ -56,6 +57,55 @@ def summarize(proteins, observations, full_kinds, read_kinds):
                   records_by_kind={k:len(v) for k,v in sorted(kinds.items())},
                   max_proteins_per_record=max(map(len, record_proteins.values()), default=0))
     return result
+
+
+def refresh_img_cache(proteins, observations, cfg):
+    """Check unresolved export rows against permanent verified mappings and DNA."""
+    mapping=sqlite3.connect(Path(cfg['mapping_database']).resolve().as_uri()+'?mode=ro',uri=True)
+    sequences=sqlite3.connect(Path(cfg['sequence_database']).resolve().as_uri()+'?mode=ro',uri=True)
+    sequences.row_factory=sqlite3.Row
+    digest=hashlib.sha256();checked=0;recovered=[]
+    try:
+        requested=sorted(p for p in proteins if not observations[p]['records'])
+        by_protein=defaultdict(list)
+        for start in range(0,len(requested),500):
+            batch=requested[start:start+500]
+            sql=("SELECT DISTINCT protein,taxon,contig,length FROM relationships INDEXED BY relationship_protein "
+                 "WHERE provider='IMG' AND quality='verified' AND kind='original_scaffold' AND protein IN ("+
+                 ','.join('?' for _ in batch)+') ORDER BY protein,taxon,contig,length')
+            for protein,taxon,contig,length in mapping.execute(sql,batch):
+                by_protein[protein].append((taxon,contig,length))
+        for protein in requested:
+            item=observations[protein]
+            checked+=1
+            links=by_protein[protein]
+            digest.update(json.dumps([protein,links]).encode())
+            for taxon,contig,length in links:
+                rows=sequences.execute('SELECT * FROM contigs WHERE taxon=? AND scaffold=? AND length=? '
+                                       'ORDER BY sequence_sha256',(taxon,contig,length)).fetchall()
+                if len({r['sequence_sha256'] for r in rows})>1:
+                    raise ValueError('Conflicting cached scaffold versions: '+protein)
+                for r in rows:
+                    digest.update(json.dumps(dict(r),sort_keys=True).encode())
+                    path=Path(r['object_path'])
+                    if not path.is_file():continue
+                    raw=path.read_bytes()
+                    if len(raw)!=r['bytes'] or hashlib.sha256(raw).hexdigest()!=r['object_sha256']:
+                        raise ValueError('Shared scaffold object checksum mismatch: '+protein)
+                    records=list(fasta_records(io.StringIO(raw.decode())))
+                    if len(records)!=1 or records[0][0]!=taxon+'|'+contig or len(records[0][1])!=length:
+                        raise ValueError('Shared scaffold identity/length mismatch: '+protein)
+                    seq=records[0][1];validate_nucleotide(seq)
+                    if hashlib.sha256(seq.encode()).hexdigest()!=r['sequence_sha256']:
+                        raise ValueError('Shared scaffold sequence checksum mismatch: '+protein)
+                    record=dict(id=taxon+'|'+contig,sha256=r['sequence_sha256'],kind='full_original_source_scaffold')
+                    if record not in item['records']:item['records'].append(record)
+            if item['records']:
+                item.update(status='recovered',reason='');recovered.append(protein)
+    finally:
+        mapping.close();sequences.close()
+    return dict(configuration=cfg,unresolved_proteins_checked=checked,newly_recovered_proteins=recovered,
+                selected_cache_rows_sha256=digest.hexdigest(),validation='Full cached FASTA identity, length, alphabet, object and sequence SHA-256')
 
 
 def run(cfg):
@@ -120,6 +170,17 @@ def run(cfg):
                 item.update(status='recovered',reason='')
     if shared-set(observations):
         raise ValueError('Selected proteins absent from retrieval audit: '+str(sorted(shared-set(observations))[:10]))
+    if cfg.get('img_shared_cache'):
+        snapshots['img_shared_cache']=refresh_img_cache(groups['jgi'],observations,cfg['img_shared_cache'])
+    # A later requested-only diagnosis refines failure reasons; never remove a
+    # recovery or count an unverified diagnostic row as a recovered sequence.
+    for path in cfg.get('img_diagnostic_tables',[]):
+        with Path(path).open() as stream:
+            for row in csv.DictReader(stream,delimiter='\t'):
+                protein=row['member_id']
+                if protein in groups['jgi'] and not observations[protein]['records'] and row['img_status']!='found':
+                    observations[protein].update(status=row['img_status'],reason=row['img_reason'] or row['img_status'])
+        snapshots.setdefault('img_diagnostics',[]).append(dict(path=path,sha256=fingerprint(path)))
     imgvr = set()
     with Path(cfg['imgvr_export']).open() as stream:
         for r in csv.DictReader(stream,delimiter='\t'):
@@ -142,14 +203,22 @@ def run(cfg):
         for p in sorted(shared):
             item=observations[p]
             writer.writerow([p,source_of(p),item['status'],item['reason'],int(any(r['kind'] in full_kinds for r in item['records'])),json.dumps(item['records'],sort_keys=True)])
+    if cfg.get('missing_proteins'):
+        with gzip.open(cfg['missing_proteins'],'wt') as stream:
+            writer=csv.writer(stream,delimiter='\t');writer.writerow(['protein','provider','reason','available_record_kinds'])
+            for p in sorted(shared):
+                item=observations[p];kinds={r['kind'] for r in item['records']}
+                if not kinds & full_kinds:
+                    writer.writerow([p,source_of(p),item['reason'] if not kinds else 'original_reads_only',';'.join(sorted(kinds))])
     return dict(updated=now(),scope='Exact accession intersection of member-filtered representative expansion and fresh full DIAMOND; no coverage filter.',
                 configuration=cfg,representative_proteins=len(representative),full_search_proteins=len(full),
                 shared_proteins=len(shared),representative_only=len(representative-full),full_only=len(full-representative),
                 providers=providers,imgvr_subset=summarize(imgvr,observations,full_kinds,read_kinds),total=total,
                 counting='Unique full protein accessions; nucleotide records deduplicated by provider, record ID and checksum. IMG/VR is a subset of IMG, not additive. Full catalogue records and untyped complete nucleotide records do not guarantee genomic host flanks.',
-                verification='Read-only saved retrieval metadata and task/contig receipt consistency. Source FASTA bytes were not rehashed; no provider API request or translation.',
+                verification='Read-only saved retrieval metadata and task/contig receipt consistency. Optional IMG shared-cache additions have full FASTA byte/hash validation. Other source FASTA bytes were not rehashed; no provider API request or translation.',
                 input_sha256={k:fingerprint(cfg[k]) for k in ['representative_hits','full_hits','img_export','imgvr_export','representative_completion','full_manifest','full_summary']},
-                script_sha256=fingerprint(__file__),provider_snapshots=snapshots,protein_audit_sha256=fingerprint(audit))
+                script_sha256=fingerprint(__file__),provider_snapshots=snapshots,protein_audit_sha256=fingerprint(audit),
+                missing_proteins_sha256=fingerprint(cfg['missing_proteins']) if cfg.get('missing_proteins') else None)
 
 
 def main():

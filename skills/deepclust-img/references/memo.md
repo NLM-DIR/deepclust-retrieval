@@ -372,3 +372,14 @@ common caches. Ga0075460's five targets still need 77580.assembled.gff, file ID
 56a30fe90d878559e286c07c. Authenticated capacity was zero and request history had
 no entry for this file, so no restoration submission was made. See consolidated
 evidence `IMG_requested_annotation_followup_20261112` for receipts and hashes.
+
+
+For missing-scaffold report rebuilds, `audit_shared_hit_retrieval.py` can recheck
+unresolved IMG exports against `img_shared_cache.mapping_database` and
+`img_shared_cache.sequence_database`. It batches exact verified protein lookups
+through the protein index and validates cached FASTA identity, length, alphabet,
+object hash and sequence hash before counting a recovery. Supply the latest
+requested-only table in `img_diagnostic_tables` to update unresolved reasons.
+`missing_proteins` writes the compressed per-protein missing-full-record list;
+read-only recoveries remain missing full scaffolds. Keep the exact shared-search
+scope and snapshot fingerprints in the consolidated evidence/report.

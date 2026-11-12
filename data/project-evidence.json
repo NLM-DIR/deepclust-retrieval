@@ -2,6 +2,463 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Shared_search_hit_retrieval_current_20261112": {
+      "updated": "2026-11-12T18:29:25.303035-05:00",
+      "scope": "Exact accession intersection of member-filtered representative expansion and fresh full DIAMOND; no coverage filter.",
+      "configuration": {
+        "representative_hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/filtered_hits.with_headers.tsv",
+        "representative_completion": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/complete.json",
+        "full_hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/diamond.with_headers.tsv",
+        "full_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/summary.json",
+        "full_manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/manifest.json",
+        "provider_root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db",
+        "img_export": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/protein_to_contig.tsv",
+        "imgvr_export": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/protein_to_nucleotide.tsv",
+        "imgvr_exact_classes": [
+          "Ga",
+          "numeric"
+        ],
+        "full_record_kinds": [
+          "full_nucleotide_record",
+          "full_source_assembly_contig",
+          "full_assembly_contig",
+          "full_original_source_scaffold",
+          "full_catalogue_nucleotide_record",
+          "full_source_contig",
+          "full_mapped_contig"
+        ],
+        "read_kinds": [
+          "full_original_sanger_read"
+        ],
+        "evalue": 0.01,
+        "protein_audit": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/protein_retrieval_audit_current.tsv.gz",
+        "evidence": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/project-evidence.json",
+        "evidence_key": "Shared_search_hit_retrieval_current_20261112",
+        "img_shared_cache": {
+          "mapping_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",
+          "sequence_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/sequences.sqlite"
+        },
+        "img_diagnostic_tables": [
+          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv"
+        ],
+        "missing_proteins": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/missing-scaffolds.tsv.gz"
+      },
+      "representative_proteins": 54316,
+      "full_search_proteins": 68864,
+      "shared_proteins": 54316,
+      "representative_only": 0,
+      "full_only": 14548,
+      "providers": {
+        "jgi": {
+          "selected_proteins": 27429,
+          "proteins_with_any_nucleotide": 25342,
+          "proteins_with_full_record": 25342,
+          "proteins_without_nucleotide": 2087,
+          "proteins_without_full_record": 2087,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 25100,
+          "unique_full_records": 25100,
+          "unique_reads": 0,
+          "status_counts": {
+            "unresolved": 2082,
+            "recovered": 25342,
+            "source_unavailable": 5
+          },
+          "unresolved_reasons": {
+            "taxon_not_in_official_catalogues": 2082,
+            "restoration_required": 5
+          },
+          "records_by_kind": {
+            "full_original_source_scaffold": 25100
+          },
+          "max_proteins_per_record": 3
+        },
+        "mgnify": {
+          "selected_proteins": 20174,
+          "proteins_with_any_nucleotide": 16496,
+          "proteins_with_full_record": 16496,
+          "proteins_without_nucleotide": 3678,
+          "proteins_without_full_record": 3678,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 20536,
+          "unique_full_records": 20536,
+          "unique_reads": 0,
+          "status_counts": {
+            "not_found_MGnify_release_metadata": 3678,
+            "downloaded": 16496
+          },
+          "unresolved_reasons": {
+            "not_found_MGnify_release_metadata": 3678
+          },
+          "records_by_kind": {
+            "full_assembly_contig": 20536
+          },
+          "max_proteins_per_record": 4
+        },
+        "agnostos": {
+          "selected_proteins": 1472,
+          "proteins_with_any_nucleotide": 752,
+          "proteins_with_full_record": 730,
+          "proteins_without_nucleotide": 720,
+          "proteins_without_full_record": 742,
+          "proteins_with_reads_only": 22,
+          "unique_nucleotide_records": 746,
+          "unique_full_records": 724,
+          "unique_reads": 22,
+          "status_counts": {
+            "downloaded": 752,
+            "needs_verified_source_assembly": 720
+          },
+          "unresolved_reasons": {
+            "HMP: needs_verified_source_assembly": 683,
+            "malaspina: needs_verified_source_assembly": 21,
+            "osd: needs_verified_source_assembly": 16
+          },
+          "records_by_kind": {
+            "full_nucleotide_record": 81,
+            "full_original_sanger_read": 22,
+            "full_source_assembly_contig": 643
+          },
+          "max_proteins_per_record": 2
+        },
+        "mgv": {
+          "selected_proteins": 1418,
+          "proteins_with_any_nucleotide": 1418,
+          "proteins_with_full_record": 1418,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 1267,
+          "unique_full_records": 1267,
+          "unique_reads": 0,
+          "status_counts": {
+            "downloaded": 1418
+          },
+          "unresolved_reasons": {},
+          "records_by_kind": {
+            "full_catalogue_nucleotide_record": 1267
+          },
+          "max_proteins_per_record": 3
+        },
+        "metaclust": {
+          "selected_proteins": 678,
+          "proteins_with_any_nucleotide": 589,
+          "proteins_with_full_record": 589,
+          "proteins_without_nucleotide": 89,
+          "proteins_without_full_record": 89,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 586,
+          "unique_full_records": 586,
+          "unique_reads": 0,
+          "status_counts": {
+            "downloaded": 589,
+            "needs_assembly_contig_mapping": 78,
+            "needs_verified_source_mapping": 11
+          },
+          "unresolved_reasons": {
+            "needs_assembly_contig_mapping": 78,
+            "needs_verified_source_mapping": 11
+          },
+          "records_by_kind": {
+            "full_nucleotide_record": 370,
+            "full_original_source_scaffold": 216
+          },
+          "max_proteins_per_record": 2
+        },
+        "gpd": {
+          "selected_proteins": 1439,
+          "proteins_with_any_nucleotide": 1439,
+          "proteins_with_full_record": 1439,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 1267,
+          "unique_full_records": 1267,
+          "unique_reads": 0,
+          "status_counts": {
+            "downloaded": 1439
+          },
+          "unresolved_reasons": {},
+          "records_by_kind": {
+            "full_catalogue_nucleotide_record": 1267
+          },
+          "max_proteins_per_record": 3
+        },
+        "src": {
+          "selected_proteins": 625,
+          "proteins_with_any_nucleotide": 0,
+          "proteins_with_full_record": 0,
+          "proteins_without_nucleotide": 625,
+          "proteins_without_full_record": 625,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 0,
+          "unique_full_records": 0,
+          "unique_reads": 0,
+          "status_counts": {
+            "protein_level_assembly_no_original_nucleotide_contig": 625
+          },
+          "unresolved_reasons": {
+            "protein_level_assembly_no_original_nucleotide_contig": 625
+          },
+          "records_by_kind": {},
+          "max_proteins_per_record": 0
+        },
+        "nr": {
+          "selected_proteins": 1067,
+          "proteins_with_any_nucleotide": 1067,
+          "proteins_with_full_record": 1067,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 2062,
+          "unique_full_records": 2062,
+          "unique_reads": 0,
+          "status_counts": {
+            "downloaded": 1067
+          },
+          "unresolved_reasons": {},
+          "records_by_kind": {
+            "full_nucleotide_record": 2062
+          },
+          "max_proteins_per_record": 3
+        },
+        "metaeuk": {
+          "selected_proteins": 13,
+          "proteins_with_any_nucleotide": 13,
+          "proteins_with_full_record": 13,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 13,
+          "unique_full_records": 13,
+          "unique_reads": 0,
+          "status_counts": {
+            "downloaded": 13
+          },
+          "unresolved_reasons": {},
+          "records_by_kind": {
+            "full_original_source_scaffold": 13
+          },
+          "max_proteins_per_record": 1
+        },
+        "merc": {
+          "selected_proteins": 0,
+          "proteins_with_any_nucleotide": 0,
+          "proteins_with_full_record": 0,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 0,
+          "unique_full_records": 0,
+          "unique_reads": 0,
+          "status_counts": {},
+          "unresolved_reasons": {},
+          "records_by_kind": {},
+          "max_proteins_per_record": 0
+        },
+        "topaz": {
+          "selected_proteins": 1,
+          "proteins_with_any_nucleotide": 1,
+          "proteins_with_full_record": 1,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 1,
+          "unique_full_records": 1,
+          "unique_reads": 0,
+          "status_counts": {
+            "downloaded": 1
+          },
+          "unresolved_reasons": {},
+          "records_by_kind": {
+            "full_source_contig": 1
+          },
+          "max_proteins_per_record": 1
+        },
+        "novh3ahu": {
+          "selected_proteins": 0,
+          "proteins_with_any_nucleotide": 0,
+          "proteins_with_full_record": 0,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 0,
+          "unique_full_records": 0,
+          "unique_reads": 0,
+          "status_counts": {},
+          "unresolved_reasons": {},
+          "records_by_kind": {},
+          "max_proteins_per_record": 0
+        },
+        "nov2m07a": {
+          "selected_proteins": 0,
+          "proteins_with_any_nucleotide": 0,
+          "proteins_with_full_record": 0,
+          "proteins_without_nucleotide": 0,
+          "proteins_without_full_record": 0,
+          "proteins_with_reads_only": 0,
+          "unique_nucleotide_records": 0,
+          "unique_full_records": 0,
+          "unique_reads": 0,
+          "status_counts": {},
+          "unresolved_reasons": {},
+          "records_by_kind": {},
+          "max_proteins_per_record": 0
+        }
+      },
+      "imgvr_subset": {
+        "selected_proteins": 4504,
+        "proteins_with_any_nucleotide": 4504,
+        "proteins_with_full_record": 4504,
+        "proteins_without_nucleotide": 0,
+        "proteins_without_full_record": 0,
+        "proteins_with_reads_only": 0,
+        "unique_nucleotide_records": 4360,
+        "unique_full_records": 4360,
+        "unique_reads": 0,
+        "status_counts": {
+          "recovered": 4504
+        },
+        "unresolved_reasons": {},
+        "records_by_kind": {
+          "full_original_source_scaffold": 4360
+        },
+        "max_proteins_per_record": 3
+      },
+      "total": {
+        "selected_proteins": 54316,
+        "proteins_with_any_nucleotide": 47117,
+        "proteins_with_full_record": 47095,
+        "proteins_without_nucleotide": 7199,
+        "proteins_without_full_record": 7221,
+        "proteins_with_reads_only": 22,
+        "unique_nucleotide_records": 51578,
+        "unique_full_records": 51556,
+        "unique_reads": 22,
+        "status_counts": {
+          "downloaded": 21775,
+          "needs_verified_source_assembly": 720,
+          "unresolved": 2082,
+          "recovered": 25342,
+          "source_unavailable": 5,
+          "not_found_MGnify_release_metadata": 3678,
+          "protein_level_assembly_no_original_nucleotide_contig": 625,
+          "needs_assembly_contig_mapping": 78,
+          "needs_verified_source_mapping": 11
+        },
+        "unresolved_reasons": {
+          "HMP: needs_verified_source_assembly": 683,
+          "malaspina: needs_verified_source_assembly": 21,
+          "osd: needs_verified_source_assembly": 16,
+          "taxon_not_in_official_catalogues": 2082,
+          "restoration_required": 5,
+          "not_found_MGnify_release_metadata": 3678,
+          "protein_level_assembly_no_original_nucleotide_contig": 625,
+          "needs_assembly_contig_mapping": 78,
+          "needs_verified_source_mapping": 11
+        },
+        "records_by_kind": {
+          "full_original_source_scaffold": 25329,
+          "full_assembly_contig": 20536,
+          "full_nucleotide_record": 2513,
+          "full_original_sanger_read": 22,
+          "full_source_assembly_contig": 643,
+          "full_catalogue_nucleotide_record": 2534,
+          "full_source_contig": 1
+        },
+        "max_proteins_per_record": 4
+      },
+      "counting": "Unique full protein accessions; nucleotide records deduplicated by provider, record ID and checksum. IMG/VR is a subset of IMG, not additive. Full catalogue records and untyped complete nucleotide records do not guarantee genomic host flanks.",
+      "verification": "Read-only saved retrieval metadata and task/contig receipt consistency. Optional IMG shared-cache additions have full FASTA byte/hash validation. Other source FASTA bytes were not rehashed; no provider API request or translation.",
+      "input_sha256": {
+        "representative_hits": "45b8b01f756a0a7339c5ac326458d8c0c7a40a12762d04d785dc3f0b1bae7f31",
+        "full_hits": "50116ec049cf2daee1aeff25dd483969fa973763c5f4f1c8a3172e9e19b19789",
+        "img_export": "95553688648d0bd0b9184012bc1dc5626c1c4a0406e86a8e958cb6af9e985d55",
+        "imgvr_export": "516a6f8000830697b733198686be9f88461afa7d541661aaee11981267bfdb64",
+        "representative_completion": "103a2a49f03e125349af1ee14583e7b7b2b91788655a3ca14ce9797e21f0e59d",
+        "full_manifest": "d84e588bce4b39faa4a786e892e73f2ad12cf302148b581fde7142dbe84b9e98",
+        "full_summary": "2913a91daf244b09e2ce8fe81ab6fd3163100fc341c75f29ed514ff691b66b5b"
+      },
+      "script_sha256": "458ff430f01f259b342a64508b2a426e929e4c1642b2d6eb15c92a0cf34b73fd",
+      "provider_snapshots": {
+        "mgnify": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/state.sqlite",
+          "selected_task_rows_sha256": "2a5b6cdee2d8ebb518f36d7608650695b8fd9dce885e04d06328d47aedb9148d"
+        },
+        "agnostos": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/state.sqlite",
+          "selected_task_rows_sha256": "cb85b167201cc258e4a76c8272778b403686bb68bb53c931c8910e04cd9db90c"
+        },
+        "mgv": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgv/state.sqlite",
+          "selected_task_rows_sha256": "903992462498a810ab65d943498836d820dc3e69741eed27a36e9df31e800a0f"
+        },
+        "metaclust": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/metaclust/state.sqlite",
+          "selected_task_rows_sha256": "cf87f4149227bbaee08aed8407755c13d5b1faf30b9c8c0f267e8d3e933fb500"
+        },
+        "gpd": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/gpd/state.sqlite",
+          "selected_task_rows_sha256": "d7d6c03acd564fec09f44f14cbc08061a7eefa76d51ae7da6e243428bd57d50f"
+        },
+        "src": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/state.sqlite",
+          "selected_task_rows_sha256": "5659bddbebf30e5ec6b15546eb17f0902110cfca092b9a68a6fc63fa8ede7970"
+        },
+        "nr": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/state.sqlite",
+          "selected_task_rows_sha256": "a79819e18aba5a959209894768b8694e332d18ca191d979f3a20cebe64380116"
+        },
+        "metaeuk": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/metaeuk/state.sqlite",
+          "selected_task_rows_sha256": "ae558dcffbe1e67cf923e01c1cbb94dce08ef7e745978edcc21ef8211920ff04"
+        },
+        "merc": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/state.sqlite",
+          "selected_task_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "topaz": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/topaz/state.sqlite",
+          "selected_task_rows_sha256": "eb1326861217275169bfc36da09fcabb3760571af28df5ebdf5fe0ebda6d9bd7"
+        },
+        "novh3ahu": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/novh3ahu/state.sqlite",
+          "selected_task_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nov2m07a": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nov2m07a/state.sqlite",
+          "selected_task_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "img_shared_cache": {
+          "configuration": {
+            "mapping_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",
+            "sequence_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/sequences.sqlite"
+          },
+          "unresolved_proteins_checked": 2096,
+          "newly_recovered_proteins": [
+            "Environmental_JGI_Aquatic_Ga0070751_10211985",
+            "Environmental_JGI_Aquatic_Ga0070751_10518284",
+            "Environmental_JGI_Aquatic_Ga0070751_11397041",
+            "Environmental_JGI_Aquatic_Ga0070751_12907491",
+            "Environmental_JGI_Aquatic_Ga0070752_10344222",
+            "Environmental_JGI_Aquatic_Ga0070752_10674351",
+            "Environmental_JGI_Aquatic_Ga0070752_11148552",
+            "Environmental_JGI_Aquatic_Ga0070752_12838411",
+            "Environmental_JGI_Aquatic_Ga0070752_16199781"
+          ],
+          "selected_cache_rows_sha256": "a4586d20c787aea543f7c3b2a9860544416ae4473de71ec0081e0346da075f66",
+          "validation": "Full cached FASTA identity, length, alphabet, object and sequence SHA-256"
+        },
+        "img_diagnostics": [
+          {
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv",
+            "sha256": "1c939a91a6a8a2ecab3d1e5c50aebc0d04f9d7d294858c667eeb2b2d4f0ab18b"
+          }
+        ]
+      },
+      "protein_audit_sha256": "4653e785bc391d4e3141de5c16c600413889c067761837651ac0f12985244cc6",
+      "missing_proteins_sha256": "e07ee7f83a7e3a313d53625092acbdd370bba8dcfebf10aeef1511c93e14ec5c"
+    },
     "IMG_requested_annotation_followup_20261112": {
       "workdir": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112",
       "scope": "14 known-taxon mapping failures within 54,316 shared search hits",
