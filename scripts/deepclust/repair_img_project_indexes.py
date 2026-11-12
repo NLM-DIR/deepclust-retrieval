@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Acquire an explicit compatible IMG repair plan, index it, and re-export hits."""
+"""Acquire explicit IMG sources and retrieve only requested proteins’ full contigs."""
 import fcntl
 import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from types import SimpleNamespace
 
 from img_project_cache import ProjectCache
-from img_cached_contigs import run as extract
+from retrieve_img_requested_contigs import retrieve as extract
 from manage_img_restoration import authenticate
 from nucleotide_common import now, write_json
 from script_config import ArgumentParser
@@ -46,21 +45,22 @@ def main():
             futures={pool.submit(acquire,item):item for item in plan}
             for future in as_completed(futures):
                 item=futures[future];state['projects'][item['project']]=future.result();report()
-        state['stage']='indexing';report();cache=ProjectCache(Path(cfg['cache']))
+        state['stage']='preparing_sources';report();cache=ProjectCache(Path(cfg['cache']))
         try:
             for project,entry in state['projects'].items():
                 if entry['state']!='acquired':continue
                 try:
                     versions=entry['versions'];key=entry['project_key']
-                    if 'bundle' in versions:cache.unpack_bundle(key,versions['bundle'])
-                    else:cache.index_project(key,versions['gff'],versions['nucleotide'])
-                    if not cache.has_compatible_index(project):raise ValueError('No compatible index after repair')
-                    entry['state']='indexed'
-                except Exception as e:entry.update(state='index_error',error=type(e).__name__+': '+str(e))
+                    entry['sources']=cache.prepare_sources(key,versions)
+                    entry['state']='sources_cached'
+                except Exception as e:entry.update(state='source_error',error=type(e).__name__+': '+str(e))
                 report()
         finally:cache.db.close()
         state['stage']='exporting';report()
-        state['extraction']=extract(SimpleNamespace(blast=Path(cfg['input']),accessions=None,protein_column=cfg['protein_column'],cache=Path(cfg['cache']),output=work/'retrieved',headerless=False,fields=None,project=None,project_column=None,nucleotide_version=None,verify_objects=False,resume=True))
-        state['stage']='complete' if all(e['state']=='indexed' for e in state['projects'].values()) else 'finished_with_unresolved';report()
+        pairs=[dict(project=project,**entry['sources']) if entry['state']=='sources_cached' else dict(project=project,unavailable_reason=entry.get('error',entry['state'])) for project,entry in state['projects'].items()]
+        write_json(work/'source_pairs.json',pairs)
+        state['extraction']=extract(dict(input=cfg['input'],protein_column=cfg['protein_column'],cache=cfg['cache'],output=str(work/'retrieved'),source_pairs=str(work/'source_pairs.json'),refresh_source_pairs=True))
+        state['stage']='complete' if state['extraction']['unresolved_mapping_rows']==0 else 'finished_with_unresolved';report()
+
 
 if __name__=='__main__':main()

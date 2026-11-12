@@ -27,6 +27,17 @@ appendix, not the primary bulk procedure.
 
 ## Exact requests and inputs
 
+Project acquisition is source-only: `ProjectCache.prepare_sources()` and
+`unpack_bundle()` must not call whole-project gene indexing. The ranked and
+restoration workers cache verified files. The retained
+`repair_img_project_indexes.py` filename now routes to requested-ID extraction;
+do not interpret `sources_cached` as a recovered-protein count. IMG/VR host
+extraction uses known original scaffold IDs plus verified taxon aliases and
+reports missing occurrences individually. Read the guide's **Cached project
+sources and requested-record extraction** section for manifest and resume rules.
+The shared project-cache sequence reader is `img_cached_sequences.py`, not the
+older online driver. Existing source objects and indexes remain readable.
+
 GET `https://img.jgi.doe.gov/cgi-bin/mer/main.cgi` with
 `section=MetaGeneTable`, `page=showExpandGeneTable`,
 `expand_gene_table=inc_gene_scaf` and repeated URL-encoded

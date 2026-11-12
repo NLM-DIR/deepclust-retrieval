@@ -971,6 +971,13 @@ A project bundle or original assembled FASTA is an independent recovery route,
 not a requirement for ordinary direct retrieval. Only requested records are
 extracted; no project-wide gene-indexing job is run. No translation is performed.
 
+Project-acquisition entry points enforce this separation: downloading or unpacking
+a bundle prepares verified source files; requested-ID extraction is a distinct
+step. IMG/VR host recovery uses its official original scaffold ID and taxon
+directly. Unavailable sources and missing occurrences remain explicit output rows.
+A cached project is not counted as a recovered full contig, and a protein with
+one recovered occurrence can still have another unresolved occurrence.
+
 A complete 1,000-scaffold direct-export checkpoint took 181.44 seconds including
 validation/cache publication (about 331 scaffolds/minute). Later early intervals
 were around 316/minute. These measurements explain the observed throughput;

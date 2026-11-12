@@ -2,6 +2,55 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_acquisition_refactor_20261112": {
+      "reviewed": "2026-11-12T12:59:23.496018-05:00",
+      "scope": "Code refactor and isolated fixture validation; no production downloads, indexing, cache mutations or changes to provider recovery counts.",
+      "behavior": [
+        "Bundle acquisition prepares verified source files without starting whole-project gene indexing.",
+        "Repair scans only requested protein IDs; IMG/VR reads supplied official scaffold IDs after taxon validation.",
+        "Unresolved occurrences and duplicate input rows are preserved; source readiness and retrieval completion remain distinct.",
+        "Shared cached sequence reader moved out of the older online driver."
+      ],
+      "validation": {
+        "initial_img_suite": {
+          "tests": 95,
+          "passed": 95
+        },
+        "final_focused_suite": {
+          "tests": 35,
+          "passed": 35,
+          "modules": [
+            "test_img_requested_contigs",
+            "test_imgvr_parent_projects",
+            "test_img_file_selection",
+            "test_ranked_img_acquisition",
+            "test_img_batch_retrieval",
+            "test_img_restoration_download",
+            "test_current_entry_points"
+          ]
+        },
+        "checks": [
+          "Resume reuses cached sources without downloads",
+          "No automatic index_project calls during acquisition/repair",
+          "Full sequences and original hit rows preserved",
+          "Wrong taxon rejected",
+          "Missing occurrence retained alongside recovered occurrence",
+          "Gzip source objects detected without filename extension"
+        ]
+      },
+      "code_sha256": {
+        "scripts/deepclust/img_cached_sequences.py": "44cc1f1d809e74ece974d742b8a5e15581f9cc68c503f740906cd50efaba19fc",
+        "scripts/deepclust/img_project_cache.py": "9036abb1e7a3e13a25f39726d751c3175486e6208a1ec113c6b503fa9694e423",
+        "scripts/deepclust/retrieve_img_requested_contigs.py": "326b9f71ab372dcc48e992f59730ce4f8c43085229fba4690453583e524db82c",
+        "scripts/deepclust/repair_img_project_indexes.py": "5637407d8cbcfc0fcbe8492b2476f1b73b38f32ce670e33c3eea5954e62848ba",
+        "scripts/deepclust/acquire_imgvr_parent_projects.py": "150bea5775209958df981465829518922be0863e9c169c8a579a386469360072",
+        "scripts/deepclust/acquire_ranked_img_projects.py": "38cd8c1b9bf92f5bbc7c104a2367e8c8527d8853c2fa60a53296322d13ba5007",
+        "scripts/deepclust/manage_img_restoration.py": "32af153e47ab1b7afa439ea51afc4ac53e46c955004dfcdc350322061958e6f2",
+        "scripts/deepclust/retrieve_img_batch.py": "7690a7a40af687175386c4d37c7da1a4207661d9205d42caaabe8e3aa6d6b30f",
+        "scripts/deepclust/retrieve_img_online_contigs.py": "22a71ca9c22b9d400438a828fb9807e19e007a40e2cbb7bdcdc935f487445ade"
+      },
+      "deletions": "None. Legacy file retirement remains pending review."
+    },
     "Provider_and_entry_point_review_20261112": {
       "reviewed": "2026-11-12T12:39:55.324560-05:00",
       "scope": "Existing 174,305-member representative-expansion retrieval input, not every DeepClust protein or the fresh full-search hit set.",

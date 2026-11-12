@@ -64,13 +64,13 @@ class ParentWorkerContractTests(unittest.TestCase):
                         items.append({'_id':fid,'file_name':f'{n}.assembled.{role}','file_size':len(data),'md5sum':hashlib.md5(data).hexdigest(),'file_status':'RESTORED','metadata':{'img':{'analysis_project_id':f'Ga{n}','taxon_oid':f'330{n}'}}})
                     return Response({'organisms':[{'id':f'org{n}','top_hit':{'_id':f'top{n}'},'files':items,'file_total':2}]})
                 fid=url.rstrip('/').split('/')[-1];events.append(('download',fid));return Response(content=payload[fid])
-            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=get),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),contextlib.redirect_stdout(io.StringIO()):worker.main()
+            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=get),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
             state=json.loads((work/'status.json').read_text());self.assertEqual(state['stage'],'complete');self.assertEqual(state['parent_extraction']['exact_original_scaffold_proteins'],2);self.assertEqual(events[:2],[('inventory',1),('inventory',2)])
-            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=AssertionError('Unexpected second download')),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),contextlib.redirect_stdout(io.StringIO()):worker.main()
+            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=AssertionError('Unexpected second download')),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
             state=json.loads((work/'status.json').read_text());self.assertEqual(state['stage'],'complete');self.assertEqual(state['parent_extraction']['exact_original_scaffold_proteins'],2)
 
-class ParentBundleIndexTests(unittest.TestCase):
-    def test_full_bundle_indexes_functional_annotation_instead_of_feature_gff(self):
+class ParentBundleSourceTests(unittest.TestCase):
+    def test_full_bundle_selects_functional_annotation_without_indexing(self):
         import io,tarfile
         from img_project_cache import ProjectCache
         with tempfile.TemporaryDirectory() as tmp:
@@ -79,7 +79,12 @@ class ParentBundleIndexTests(unittest.TestCase):
             with tarfile.open(bundle,'w:gz') as archive:
                 for name,data in files.items():
                     member=tarfile.TarInfo(name);member.size=len(data);archive.addfile(member,io.BytesIO(data))
-            version,_,_=cache.fetch(project,'bundle',bundle.as_uri(),bundle.name,'bundle',bundle.stat().st_size,acquisition_mode='whole_project');cache.unpack_bundle(project,version)
-            self.assertEqual(cache.retrieve_gene('Ga1','Ga1_gene1')[0]['sequence'],'ATGAAATTTCCC');cache.db.close()
+            version,_,_=cache.fetch(project,'bundle',bundle.as_uri(),bundle.name,'bundle',bundle.stat().st_size,acquisition_mode='whole_project');selected=cache.unpack_bundle(project,version)
+            from retrieve_img_requested_contigs import annotation_matches,full_records
+            self.assertEqual(set(annotation_matches(cache.cached(selected['gff']),{'Ga1_gene1'})),{'Ga1_gene1'})
+            self.assertEqual(full_records(cache.cached(selected['nucleotide']),{'contig1'})['contig1']['sequence'],'ATGAAATTTCCC')
+            self.assertEqual(cache.db.execute('SELECT count(*) FROM genes').fetchone()[0],0)
+            self.assertEqual(cache.db.execute('SELECT count(*) FROM indexes').fetchone()[0],0)
+            cache.db.close()
 
 if __name__=='__main__':unittest.main()

@@ -1,4 +1,4 @@
-"""Ranked batches reuse existing indexes and publish only verified source files."""
+"""Ranked batches reuse source objects and publish only verified source files."""
 import contextlib
 import csv
 import hashlib
@@ -33,7 +33,7 @@ class Response:
 
 
 class RankedAcquisitionTests(unittest.TestCase):
-    def test_batch_order_checksums_indexes_and_repeat_reuse(self):
+    def test_batch_order_checksums_no_indexes_and_repeat_reuse(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             cache = ProjectCache(root / 'cache')
@@ -63,21 +63,17 @@ class RankedAcquisitionTests(unittest.TestCase):
                     return Response({'next_page': False, 'organisms': [dict(id='organism%d' % n,
                         top_hit={'_id': 'top%d' % n}, files=files, file_total=len(files))]})
                 return Response(content=payloads[url.rstrip('/').split('/')[-1]])
-            original_index = ProjectCache.index_project
-            def index(instance, project, *versions):
-                original_index(instance, project, *versions)
-                events.append(('indexed', int(project[-1])))
             argv = ['worker', '--cache', str(root / 'cache'), '--ranked-projects', str(ranking),
                     '--token-file', str(token), '--workdir', str(root / 'work'), '--start-rank', '1',
                     '--end-rank', '2', '--batch-size', '1', '--poll-seconds', '0.01',
                     '--retry-seconds', '0.01', '--max-wait-hours', '1', '--acquisition-mode', 'whole_project']
-            with patch.object(sys, 'argv', argv), patch.object(acquisition.requests, 'get', side_effect=get), patch.object(ProjectCache, 'index_project', index), contextlib.redirect_stdout(io.StringIO()):
+            with patch.object(sys, 'argv', argv), patch.object(acquisition.requests, 'get', side_effect=get), patch.object(ProjectCache, 'index_project', side_effect=AssertionError('Whole-project indexing forbidden')), contextlib.redirect_stdout(io.StringIO()):
                 acquisition.main()
-            self.assertEqual(events, [('inventory', 1), ('indexed', 1), ('inventory', 2), ('indexed', 2)])
+            self.assertEqual(events, [('inventory', 1), ('inventory', 2)])
             state = json.loads((root / 'work/status.json').read_text())
             self.assertEqual(state['state'], 'complete')
             cache = ProjectCache(root / 'cache', readonly=True)
-            self.assertEqual(cache.db.execute('SELECT count(*) FROM indexes WHERE status="complete"').fetchone()[0], 2)
+            self.assertEqual(cache.db.execute('SELECT count(*) FROM indexes WHERE status="complete"').fetchone()[0], 0)
             cache.db.close()
             with patch.object(sys, 'argv', argv), patch.object(acquisition.requests, 'get') as network, contextlib.redirect_stdout(io.StringIO()):
                 acquisition.main()

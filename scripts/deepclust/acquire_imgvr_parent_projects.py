@@ -13,7 +13,7 @@ import requests
 
 from img_file_selection import select_project_files
 from img_project_cache import ProjectCache
-from img_cached_contigs import run as extract_cached
+from retrieve_img_requested_contigs import retrieve as extract_requested
 from manage_img_restoration import authenticate, connection, restore
 from nucleotide_common import now, write_json
 
@@ -68,13 +68,13 @@ def main():
         def report(stage):
             state.update(stage=stage,updated=now());write_json(work/'status.json',state);print(json.dumps(state),flush=True)
         cache=ProjectCache(cache_root);queue=connection(work);deadline=time.monotonic()+cfg['max_wait_hours']*3600
-        def is_indexed(project):
-            return cache.has_compatible_index(project)
+        def sources_cached(project):
+            return cache.cached_source_pair(project) is not None
         # Discover every target before waiting for restoration or transferring files.
         all_files={}
         for project,target in sorted(targets.items()):
             status=state['projects'].setdefault(project,dict(taxon=target['taxon'],proteins=len(target['proteins'])))
-            if is_indexed(project):status['state']='already_indexed';continue
+            if sources_cached(project):status['state']='already_cached';continue
             path=work/(project+'.inventory.json');error=None
             for attempt in range(cfg['inventory_attempts']):
                 try:
@@ -96,13 +96,19 @@ def main():
             queue.execute('INSERT OR IGNORE INTO files VALUES (?,?,?,?,?,?)',(f['file_id'],json.dumps(f),'ready' if f['file_status']=='RESTORED' else 'awaiting_restoration','','',time.time()))
         queue.commit();state.update(selected_files=len(files),source_bytes=sum(f['bytes'] for f in files));report('queue_prepared')
         def extract():
-            result=extract_cached(SimpleNamespace(blast=hits,accessions=None,protein_column='member_id',cache=cache_root,output=work/'host_scaffolds',headerless=False,fields=None,project=None,project_column='imgvr_taxon',nucleotide_version=None,verify_objects=False,resume=True))
-            expected={(r['member_id'],r['imgvr_taxon'],r['imgvr_original_scaffold']) for r in rows};found=set()
+            pairs=[]
+            for project in targets:
+                pair=cache.cached_source_pair(project)
+                pairs.append(dict(project=project,**pair) if pair else dict(project=project,unavailable_reason=state['projects'][project]['state']))
+            write_json(work/'source_pairs.json',pairs)
+            result=extract_requested(dict(input=str(hits),protein_column='member_id',native_column='imgvr_native_gene',scaffold_column='imgvr_original_scaffold',taxon_column='imgvr_taxon',cache=str(cache_root),output=str(work/'host_scaffolds'),source_pairs=str(work/'source_pairs.json'),refresh_source_pairs=True))
+            expected={(r['member_id'],r['imgvr_taxon'],r['imgvr_original_scaffold']) for r in rows};found=set();found_occurrences=set()
             with (work/'host_scaffolds/protein_to_contig.tsv').open() as f:
                 for r in csv.DictReader(f,delimiter='\t'):
-                    if r['img_status']=='found' and (r['member_id'],r['imgvr_taxon'],r['img_contig_id']) in expected:found.add(r['member_id'])
-            state['parent_extraction']=dict(exact_original_scaffold_proteins=len(found),requested_proteins=state['proteins_requested'],cache_gene_resolved_proteins=result['found_proteins'],scope='Exact original scaffold ID and taxon required; no AA/translation comparison')
-        indexed_before={p for p in targets if is_indexed(p)};blocked_token=None
+                    if r['img_status']=='found' and (r['member_id'],r['imgvr_taxon'],r['img_contig_id']) in expected:
+                        found.add(r['member_id']);found_occurrences.add((r['member_id'],r['imgvr_taxon'],r['img_contig_id']))
+            state['parent_extraction']=dict(exact_original_scaffold_occurrences=len(found_occurrences),requested_occurrences=len(expected),exact_original_scaffold_proteins=len(found),requested_proteins=state['proteins_requested'],source_scaffold_resolved_proteins=result['found_proteins'],scope='Exact original scaffold ID and taxon required; no AA/translation comparison')
+        cached_before={p for p in targets if sources_cached(p)};blocked_token=None
         while time.monotonic()<deadline:
             attempted_token=hashlib.sha256(token.read_bytes()).digest()
             if attempted_token==blocked_token:
@@ -133,22 +139,23 @@ def main():
                     queue.execute("update files set state='retry_wait',error=?,updated=? where file_id=?",(type(error).__name__+': '+str(error),time.time(),f['file_id']));queue.commit()
             for project,target in targets.items():
                 entry=state['projects'][project]
-                if entry['state'] in ['indexed','already_indexed','inventory_unresolved']:continue
+                if entry['state'] in ['sources_cached','already_cached','inventory_unresolved']:continue
                 selected=entry.get('files',[]);saved=[queue.execute('select state,version from files where file_id=?',(f['file_id'],)).fetchone() for f in selected]
                 if not selected or not all(q[0]=='cached' for q in saved):continue
                 try:
-                    key=cache.project(project,target['taxon']);versions={f['role']:q[1] for f,q in zip(selected,saved)};entry['state']='indexing';report('indexing')
-                    if 'bundle' in versions:cache.unpack_bundle(key,versions['bundle'])
-                    else:cache.index_project(key,versions['gff'],versions['nucleotide'])
-                    if not is_indexed(project):raise ValueError('Full-project index validation failed')
-                    entry['state']='indexed'
-                except Exception as error:entry.update(state='index_error',error=type(error).__name__+': '+str(error))
-            indexed={p for p in targets if is_indexed(p)}
-            if indexed!=indexed_before:extract();indexed_before=indexed
-            state['queue_files']=dict(queue.execute('select state,count(*) from files group by state'));state['indexed_projects']=len(indexed)
+                    key=cache.project(project,target['taxon']);versions={f['role']:q[1] for f,q in zip(selected,saved)};entry['state']='preparing_sources';report('preparing_sources')
+                    cache.prepare_sources(key,versions)
+                    if not sources_cached(project):raise ValueError('Cached source-pair validation failed')
+                    entry['state']='sources_cached'
+                except Exception as error:entry.update(state='source_error',error=type(error).__name__+': '+str(error))
+            cached={p for p in targets if sources_cached(p)}
+            extraction_updated=cached!=cached_before
+            if extraction_updated:extract();cached_before=cached
+            state['queue_files']=dict(queue.execute('select state,count(*) from files group by state'));state['cached_source_projects']=len(cached)
             remaining=queue.execute("select count(*) from files where state!='cached'").fetchone()[0]
             if not remaining:
-                extract();report('complete' if len(indexed)==len(targets) else 'finished_with_unresolved');return
+                if not extraction_updated:extract()
+                report('complete' if len(cached)==len(targets) and state['parent_extraction']['exact_original_scaffold_occurrences']==state['parent_extraction']['requested_occurrences'] else 'finished_with_unresolved');return
             if auth_failed:blocked_token=attempted_token
             report('authentication_required' if auth_failed else 'waiting_for_restoration_or_retries');time.sleep(cfg['poll_seconds'])
         report('waiting_timeout')

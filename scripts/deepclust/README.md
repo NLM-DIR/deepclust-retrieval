@@ -184,6 +184,15 @@ with `--resume`. It modifies neither cart and does not download DNA. See the
 [current procedure](../../docs/img-scaffold-retrieval.md) and
 [complete external configuration](../../config/img-batch-mapping.example.json).
 
+Project acquisition now stops at verified source files. Bundle extraction and
+ranked/restoration workers do not initiate gene indexing. The retained
+`repair_img_project_indexes.py` command retrieves only supplied IDs through
+`retrieve_img_requested_contigs.py`. The IMG/VR parent worker uses known original
+scaffold IDs and verifies their taxa. See the guide's **Cached project sources and
+requested-record extraction** section for manifests, output fields and resume.
+The shared cache reader is `img_cached_sequences.py`; the current batch driver
+does not import the older online workflow.
+
 ## Full-database inspection
 
 `hash_all_deepclust.py --config /path/to/job.json` hashes **every physical row**

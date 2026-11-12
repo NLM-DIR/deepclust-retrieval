@@ -323,6 +323,42 @@ produce DNA. Complete project bundles and compatible source annotations remain
 cached and reusable. No cache deletion or whole-project gene indexing is needed
 for this batch mapping method.
 
+## Cached project sources and requested-record extraction
+
+Project acquisition and nucleotide retrieval are separate checkpoints.
+`ProjectCache.prepare_sources()` verifies the exact compatible GFF/FNA versions;
+`unpack_bundle()` materializes source files and returns their selected versions.
+Neither operation builds a project-wide gene index. The restoration downloader
+and ranked-project worker report cached sources, not recovered proteins.
+
+`retrieve_img_requested_contigs.py --config /absolute/job.json` scans annotations
+only for the supplied native protein IDs, then exports complete matching FASTA
+records. It supports plain or gzip source objects, including checksum filenames.
+The existing `repair_img_project_indexes.py` entry point now uses this requested-ID
+extractor; its filename is retained for existing configurations. It reports
+unavailable sources and missing scaffolds while preserving every original hit row.
+
+The IMG/VR parent worker supplies the catalogue's original scaffold ID and taxon
+directly. It verifies the taxon's cache alias and reads the complete matching
+FASTA record; it does not scan gene annotations or translate sequences. Completion
+requires all requested protein/taxon/scaffold occurrences, even when one protein
+already has another recovered occurrence.
+
+The source-pair manifest pins `project`, `project_key`, `gff_version`, and
+`nucleotide_version`. An unavailable project must have an explicit
+`unavailable_reason`; an omitted project is a configuration error. Output receipts
+include the input fingerprint, source-pair fingerprint, source object checksums,
+full-contig checksums and unresolved mapping-row count. Acquisition workers set
+`refresh_source_pairs=true` to allow newly restored versions during resume; input
+and configuration fingerprints must still match. The latest exact manifest is
+retained as `sources.json` beside the export.
+
+`img_cached_sequences.py` contains the shared reader for existing project-cache
+sequence offsets. Both batch and older online drivers import this module, so the
+current batch route no longer depends on the older driver. Existing cache schemas
+and objects remain compatible. The explicit legacy `index` CLI/API remains a
+separate cleanup candidate; no acquisition driver calls it.
+
 ## View several scaffolds in one browser URL
 
 The read-only `main.cgi?section=ScaffoldDetail&page=selectedScaffolds` handler

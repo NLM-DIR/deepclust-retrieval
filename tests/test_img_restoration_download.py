@@ -42,19 +42,20 @@ class RestorationDownloadTests(unittest.TestCase):
             db.close()
 
     def test_pair_uses_compatible_queued_versions_instead_of_arbitrary_cache_roles(self):
-        from manage_img_restoration import index_cached_plan_pair
+        from manage_img_restoration import prepare_cached_plan_pair
         with tempfile.TemporaryDirectory() as temporary:
             db=connection(Path(temporary));cache=Mock()
             for identifier,name,role in [('rna','Ga1_rfam.gff','gff'),('raw','final.contigs.fasta','nucleotide'),('g','42.assembled.gff','gff'),('n','42.assembled.fna','nucleotide')]:
                 metadata=dict(project_key='IMG_1',file_name=name,role=role,bytes=10)
                 db.execute('INSERT INTO files VALUES (?,?,?,?,?,?)',(identifier,json.dumps(metadata),'cached',identifier+'-version','',0))
             db.commit()
-            self.assertTrue(index_cached_plan_pair(cache,'IMG_1',db))
-            cache.index_project.assert_called_once_with('IMG_1','g-version','n-version')
+            self.assertTrue(prepare_cached_plan_pair(cache,'IMG_1',db))
+            cache.prepare_sources.assert_called_once_with('IMG_1',{'gff':'g-version','nucleotide':'n-version'})
+            cache.index_project.assert_not_called()
             cache.db.execute.assert_not_called()
             db.close()
 
-    def test_http500_is_retried_and_bundle_indexed_after_success(self):
+    def test_http500_is_retried_and_bundle_prepared_after_success(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);db=connection(root)
             metadata=dict(project_key='IMG_fixture',file_name='fixture.tar.gz',role='bundle',bytes=4,md5=None)

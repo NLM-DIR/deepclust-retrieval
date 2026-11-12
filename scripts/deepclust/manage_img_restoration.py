@@ -19,8 +19,8 @@ from img_project_cache import ProjectCache
 from nucleotide_common import now,write_json
 
 
-def index_cached_plan_pair(cache, project, queue):
-    """Index the exact sources enrolled in this queue, not arbitrary cache roles."""
+def prepare_cached_plan_pair(cache, project, queue):
+    """Verify the exact cached source pair enrolled in this queue; do not index genes."""
     candidates=[]
     for identifier,metadata,version in queue.execute("SELECT file_id,metadata,version FROM files WHERE state='cached'"):
         item=json.loads(metadata)
@@ -30,8 +30,7 @@ def index_cached_plan_pair(cache, project, queue):
         return False
     selected=select_project_files(candidates)
     versions={f['role']:f['version_key'] for f in selected}
-    cache.index_project(project,versions['gff'],versions['nucleotide'])
-    return True
+    return cache.prepare_sources(project,versions)
 
 
 def authenticate(path):
@@ -209,11 +208,11 @@ def download(args,db,headers):
                 if file['role']=='bundle':
                     try:cache.unpack_bundle(file['project_key'],version)
                     except Exception as error:
-                        db.execute('UPDATE files SET error=? WHERE file_id=?',('bundle_index: '+str(error),identifier));db.commit()
+                        db.execute('UPDATE files SET error=? WHERE file_id=?',('bundle_sources: '+str(error),identifier));db.commit()
                 else:
-                    try:index_cached_plan_pair(cache,file['project_key'],db)
+                    try:prepare_cached_plan_pair(cache,file['project_key'],db)
                     except Exception as error:
-                        db.execute('UPDATE files SET error=? WHERE file_id=?',('project_index: '+str(error),identifier));db.commit()
+                        db.execute('UPDATE files SET error=? WHERE file_id=?',('project_sources: '+str(error),identifier));db.commit()
 
             except requests.HTTPError as error:
                 if error.response.status_code in [401,403]:

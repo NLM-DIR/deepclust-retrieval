@@ -206,6 +206,43 @@ class ProjectCache:
         target=directory/(version[:12]+'__'+Path(name).name)
         if not target.exists():target.symlink_to(path)
 
+    def cached_source_pair(self, alias):
+        """Return a compatible cached annotation/assembly pair, without indexing.
+
+        Absence is distinct from corrupt objects: corrupt selected sources raise.
+        Existing gene and sequence indexes are neither required nor modified.
+        """
+        from img_file_selection import select_project_files
+        row = self.db.execute('SELECT project_key FROM aliases WHERE alias=?', (alias,)).fetchone()
+        key = row[0] if row else alias
+        candidates = [dict(file_id=v, file_name=n, role=r, bytes=b, file_status='RESTORED')
+                      for v,n,r,b in self.db.execute(
+                          "SELECT version_key,name,role,bytes FROM files WHERE project_key=? "
+                          "AND state='complete' AND role IN ('gff','nucleotide')", (key,))]
+        try:
+            selected = select_project_files(candidates)
+        except ValueError:
+            return None
+        versions = {f['role']:f['file_id'] for f in selected}
+        return self.prepare_sources(key, versions)
+
+    def prepare_sources(self, project, versions):
+        """Materialize and verify explicit source versions; never build gene indexes."""
+        from img_file_selection import select_project_files
+        if 'bundle' in versions:
+            versions = self.unpack_bundle(project, versions['bundle'])
+        candidates = []
+        for role in ('gff', 'nucleotide'):
+            version = versions[role]
+            row = self.db.execute('SELECT project_key,name,role FROM files WHERE version_key=?', (version,)).fetchone()
+            if not row or row[0] != project or row[2] != role:
+                raise ValueError('Source version does not belong to expected project/role')
+            if self.cached(version) is None:
+                raise ValueError('Source version is not complete')
+            candidates.append(dict(file_id=version,file_name=row[1],role=role,file_status='RESTORED'))
+        select_project_files(candidates)
+        return dict(project_key=project, gff_version=versions['gff'], nucleotide_version=versions['nucleotide'])
+
     def has_compatible_index(self, alias):
         row = self.db.execute('SELECT project_key FROM aliases WHERE alias=?', (alias,)).fetchone()
         key = row[0] if row else alias
@@ -257,7 +294,6 @@ class ProjectCache:
         candidates=[dict(role=role,file_name=name,file_id=version,file_status='RESTORED',bytes=0)
                     for role,items in extracted.items() for name,version in items]
         selected={item['role']:item['file_id'] for item in select_project_files(candidates)}
-        self.index_project(project,selected['gff'],selected['nucleotide'])
         return selected
 
     def _index_project(self, project, gff_version, nucleotide_version):

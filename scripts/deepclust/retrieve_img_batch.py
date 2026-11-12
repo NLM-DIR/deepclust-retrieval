@@ -22,7 +22,7 @@ from img_batch_mapping import BatchMapper
 from img_contig_cache import ContigCache
 from img_mapping_cache import MappingCache
 from img_project_cache import ProjectCache
-from retrieve_img_online_contigs import cached_sequence
+from img_cached_sequences import cached_sequence
 from download_img_scaffolds import fetch_isolated
 from nucleotide_common import fasta_records, jgi_native, jgi_project, now, write_json, Unresolved
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acquire ranked IMG projects in explicit batches, reusing full project indexes."""
+"""Acquire ranked IMG projects in explicit batches, reusing verified cached source files."""
 import argparse
 import csv
 import fcntl
@@ -49,10 +49,10 @@ def main():
             progress['updated'] = now()
             write_json(a.workdir / 'status.json', progress)
             print(json.dumps(progress), flush=True)
-        def indexed(project):
+        def sources_cached(project):
             cache = ProjectCache(a.cache, readonly=True)
             try:
-                return cache.has_compatible_index(project)
+                return cache.cached_source_pair(project) is not None
             finally:
                 cache.db.close()
         def wait():
@@ -156,8 +156,8 @@ def main():
             for row in batch:
                 project = row['hit_project_label']
                 progress['projects'][project] = dict(rank=int(row['rank']), proteins=int(row['protein_count']))
-                if indexed(project):
-                    progress['projects'][project]['state'] = 'already_indexed'
+                if sources_cached(project):
+                    progress['projects'][project]['state'] = 'already_cached'
                     report()
                     continue
                 files = inventory(row, directory)
@@ -181,7 +181,7 @@ def main():
                 progress['projects'][project]['state'] = 'downloading'
                 report()
                 staged[project] = [stage(f, directory) for f in files]
-                progress['projects'][project]['state'] = 'verified_downloaded_waiting_for_index'
+                progress['projects'][project]['state'] = 'verified_downloaded_waiting_for_publication'
                 report()
             for row, files in pending:
                 project = row['hit_project_label']
@@ -200,17 +200,14 @@ def main():
                     queue.execute('INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?)', (f['file_id'], json.dumps(f), 'cached', version, '', time.time()))
                     queue.commit()
                     versions[f['role']] = version
-                progress['projects'][project]['state'] = 'indexing'
+                progress['projects'][project]['state'] = 'preparing_sources'
                 report()
-                if 'bundle' in versions:
-                    cache.unpack_bundle(key, versions['bundle'])
-                else:
-                    cache.index_project(key, versions['gff'], versions['nucleotide'])
+                cache.prepare_sources(key, versions)
                 cache.db.close()
                 queue.close()
-                if not indexed(project):
-                    raise ValueError('Full-project index validation failed')
-                progress['projects'][project]['state'] = 'indexed'
+                if not sources_cached(project):
+                    raise ValueError('Cached source-pair validation failed')
+                progress['projects'][project]['state'] = 'sources_cached'
                 report()
             report('batch_complete')
         report('complete')
