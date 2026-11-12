@@ -83,6 +83,8 @@ for node in soup.children:
   columns=len(rows[0])
   headers=[cell.get_text().strip() for cell in node.find_all('th')]
   if columns==4:widths=[80,143,143,143]
+  elif headers[0]=='Explanation for direct-only accessions':widths=[155,50,304]
+  elif headers[0]=='Cluster representative':widths=[309,100,100]
   elif headers[0]=='Protein accession':widths=[110,260,139]
   elif headers[0]=='Database / source label':widths=[170,180,159]
   elif headers[0]=='Extracted database':widths=[250,90,169]

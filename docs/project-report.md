@@ -212,7 +212,7 @@ The November 11 full-database search uses the same XPO98011.1 query and DIAMOND
 2.2.8, very-sensitive mode, E-value 0.01, unlimited target/HSP reporting, and all
 sixteen output fields including query/subject lengths and coverage. The verified
 6,103.4-GiB installation contains **896 physical volumes under 12 aliases**.
-It is scheduled as 896 independent tasks, **100 concurrent tasks**, eight threads
+It ran as 896 independent tasks, **100 concurrent tasks**, eight threads
 each (800 maximum running CPU slots), followed by a receipt/checksum-validated
 merge. No coverage filter was applied. All 896 shards and the validated merge
 completed at **18:57 EST on November 11** with no failed shards. The result is
@@ -228,6 +228,68 @@ amino-acid residues. This is a different installed population from the
 19,388,011,922-row Parquet. Shard E-values use the full BLAST residue count;
 representative-database E-values and full-database E-values therefore use
 different search spaces even when the numerical cutoff is the same.
+
+### Representative expansion versus direct hits
+
+The representative search selected 670 clusters and expanded to 174,305 unique
+protein accessions. The full search returned 68,586 unique subjects. Their
+intersection contains **54,086** accessions; **120,219** are expansion-only and
+**14,500** are direct-only. These are exact accession comparisons, not sequence
+identity or biological validation.
+
+The complete accession-to-cluster index was validated on November 11: all
+**19,388,011,922 sequence-Parquet rows**, in **256 sorted buckets (320.22 GB)**.
+It retains every membership and source row-group reference. An exact batch lookup
+of all 14,500 direct-only accessions took 31.8 seconds, with these results:
+
+| Explanation for direct-only accessions | Proteins | Interpretation |
+|---|---:|---|
+| Accession absent from the complete sequence Parquet | 12,795 | Full BLAST and Parquet have different accession populations. The cause of these individual omissions has not yet been established; the same sequence may exist under another ID. |
+| Accession belongs to a cluster not selected by the representative search | 1,705 | These proteins span 117 additional clusters. None of those cluster representatives was itself a hit in the full search either. |
+| Selected cluster, but member missing from its expansion | 0 | No such expansion gap was found among these 14,500 accessions. |
+
+The largest unselected clusters contribute 734 direct-only proteins from
+`Environmental_JGI_Aquatic_Ga0133547_100232134`, 271 from
+`Mgnify_MGYP001622982444`, and 133 from
+`Environmental_JGI_Aquatic_Ga0315320_101281142`. Even strong hits can lie outside
+the Parquet accession population: `MGV-GENOME-0367863_120` has 99.5% identity and
+100% query coverage, but its exact accession is absent from the index.
+
+Using direct hits as a reference set, expansion covers **78.86%** of all direct
+subjects (54,086/68,586). Among the **55,791** direct subjects accounted for in
+Parquet by the verified expansion or new index, coverage is **96.94%**
+(54,086/55,791). Conversely, only **31.03%** of expanded candidates have a direct
+hit (54,086/174,305): 3.22 candidates per directly supported hit. Set Jaccard
+overlap is 28.65%. These are comparison metrics, not biological precision/recall.
+
+The coverage rerun of the identical representative subject set took 451.0 seconds;
+the earlier verified expansion took 114.5 seconds. Their sum is 565.5 seconds,
+versus 3,498.4 seconds for the full search: an observed 6.19-fold wall-time
+difference including queues. Full-search summed worker time was 25.38 times
+representative-search worker time, excluding expansion. Different populations,
+search spaces and scheduling prevent treating these as intrinsic speed guarantees.
+
+The largest clusters contributing expanded proteins without a direct hit are:
+
+| Cluster representative | Expanded members | Without direct hit |
+|---|---:|---:|
+| Environmental_JGI_Aquatic_Ga0075110_10060654 | 20,581 | 19,772 |
+| Environmental_JGI_Aquatic_Ga0208305_100049054 | 14,839 | 9,385 |
+| Environmental_JGI_Aquatic_Ga0114977_1000138624 | 7,562 | 7,559 |
+| Mgnify_MGYP000392823660 | 4,722 | 4,533 |
+| HostAssociated_JGI_Ga0265301_100056399 | 7,013 | 4,532 |
+| Mgnify_MGYP002604014870 | 3,043 | 2,952 |
+| AGNOSTOS_HMP_SRS018791-3248_-_184_2133_orf-2\|- | 4,638 | 2,782 |
+| Mgnify_MGYP003384272422 | 3,869 | 2,537 |
+| Environmental_JGI_Aquatic_Ga0209728_10072382 | 3,528 | 2,330 |
+| Environmental_JGI_NON_Aquatic_Ga0310135_000235_21697_23463 | 3,341 | 2,308 |
+
+Expansion is useful for broad candidate collection; direct searching gives
+member-specific alignments and reaches accessions outside this Parquet release.
+The 14,500-row classification export retains all 16 original DIAMOND fields,
+cluster/row-group mappings where present and explicit absence reasons. The full
+670-cluster ranking and the calculation script are retained. Evidence and artifact
+checksums: `DeepClust_accession_cluster_index_20261111.direct_only_lookup`.
 
 # 3. Retrieval results and how to interpret them
 

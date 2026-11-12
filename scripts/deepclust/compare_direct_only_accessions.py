@@ -46,11 +46,63 @@ def lookup_bucket(root, bucket, accessions, receipt):
         p.close()
 
 
+def summarize_strategy(config):
+    """Calculate comparison metrics from completed exports without repeating lookups."""
+    clusters = collections.defaultdict(set)
+    with open(config['source_expansion']) as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            clusters[row['cluster_id']].add(row['member_id'])
+    expanded = set().union(*clusters.values())
+    with open(config['direct_hits']) as f:
+        direct = {row['sseqid'] for row in csv.DictReader(f, delimiter='\t')}
+    summary_path = Path(config['summary']); summary = json.loads(summary_path.read_text())
+    if summary['status'] != 'complete' or summary['input_accessions'] != len(direct - expanded):
+        raise RuntimeError('Comparison inputs disagree with completed lookup')
+    with open(summary['output']) as f:
+        mapped_clusters = {row['cluster_id'] for row in csv.DictReader(f, delimiter='\t') if row['cluster_id']}
+    common = len(expanded & direct)
+    available = len(direct) - summary['categories'].get('accession_absent_from_sequence_parquet', 0)
+    ranked = [dict(cluster_id=k, expanded_unique_members=len(v), direct_hit_members=len(v & direct),
+                   expanded_without_direct_hit=len(v - direct), support_percent=100 * len(v & direct) / len(v))
+              for k, v in clusters.items()]
+    ranked.sort(key=lambda row: (-row['expanded_without_direct_hit'], row['cluster_id']))
+    with open(config['cluster_ranking_output'], 'x') as f:
+        writer = csv.DictWriter(f, fieldnames=list(ranked[0]), delimiter='\t', lineterminator='\n')
+        writer.writeheader(); writer.writerows(ranked)
+    rep = json.loads(Path(config['representative_search_summary']).read_text())
+    full = json.loads(Path(config['direct_search_summary']).read_text())
+    expansion = json.loads(Path(config['expansion_summary']).read_text())
+    rep_seconds = rep['wall_seconds_including_queue'] + expansion['elapsed_seconds']
+    summary['strategy_comparison'] = dict(
+        expanded_unique_proteins=len(expanded), direct_unique_proteins=len(direct), common=common,
+        expanded_only=len(expanded - direct), direct_only=len(direct - expanded), union=len(expanded | direct),
+        selected_clusters=len(clusters), direct_hit_coverage_percent=100 * common / len(direct),
+        expansion_direct_support_percent=100 * common / len(expanded), jaccard_percent=100 * common / len(expanded | direct),
+        expansion_candidates_per_supported_hit=len(expanded) / common,
+        direct_hits_accounted_for_in_parquet=available,
+        parquet_accounted_direct_hit_coverage_percent=100 * common / available,
+        parquet_accounting_basis='Common IDs occur in the verified Parquet cluster expansion; direct-only IDs use the complete accession index.',
+        unselected_cluster_representatives_also_found_by_full_search=len(mapped_clusters & direct),
+        representative_search_plus_expansion_seconds=rep_seconds,
+        full_search_seconds=full['wall_seconds_including_queue'],
+        observed_wall_time_ratio=full['wall_seconds_including_queue'] / rep_seconds,
+        observed_worker_time_ratio=full['total_worker_seconds'] / rep['total_worker_seconds'],
+        caveats='Direct DIAMOND hits are a reference set, not biological truth. Search populations/search spaces differ. Wall time includes queues and is not an intrinsic speed guarantee. Representative timing is the coverage rerun; expansion timing is the earlier verified expansion of the identical representative subject set.',
+        cluster_ranking_output=config['cluster_ranking_output'],
+        top_clusters_by_expanded_without_direct_hit=ranked[:config['ranked_cluster_count']])
+    save(summary_path, summary)
+    print(json.dumps(summary['strategy_comparison'], indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True)
+    parser.add_argument('--summarize-existing', action='store_true')
     args = parser.parse_args()
     config = json.loads(Path(args.config).read_text())
+    if args.summarize_existing:
+        summarize_strategy(config)
+        return
     root = Path(config['index_directory'])
     output = Path(config['output']); summary_path = Path(config['summary'])
     if output.exists() or summary_path.exists():

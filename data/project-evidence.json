@@ -801,7 +801,7 @@
         "manifest_sha256": "66114d730d6cc24c77afe74243915269e0aa396363ddfb32f9036dbe73ad46a1"
       },
       "direct_only_lookup": {
-        "status": "submitted",
+        "status": "complete",
         "input_accessions": 14500,
         "submission": {
           "job": "1767590764",
@@ -848,6 +848,748 @@
             "slots": 8,
             "resources": "h_rt=02:00:00,h_vmem=12G,m_mem_free=1G"
           }
+        },
+        "result": {
+          "status": "complete",
+          "started": 1794450807.3693414,
+          "input_accessions": 14500,
+          "buckets_completed": 256,
+          "row_groups_read": 11500,
+          "membership_rows_found": 1705,
+          "updated": 1794450838.9460335,
+          "finished": 1794450839.1666765,
+          "categories": {
+            "cluster_not_selected_by_representative_search": 1705,
+            "accession_absent_from_sequence_parquet": 12795,
+            "selected_cluster_member_missing_from_expansion": 0
+          },
+          "mapped_accessions": 1705,
+          "distinct_mapped_clusters": 117,
+          "output_rows": 14500,
+          "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_cluster_mapping.tsv",
+          "output_sha256": "b50543b7b88cc093959bae9caec12ffc40aa497857178b66020de975a2a20196",
+          "input_sha256": "5b7c0b218d1006bbec35526b8a068a76e94c3a414ae2fc3a6976d79f5fb582b0",
+          "index_completion_sha256": "0650223f2d6f74318a32cf2f3c5e41d0727fdff79d18a6277bc920e17753d9a5",
+          "comparison_units": "Exact accession IDs; absence does not prove absence of the amino-acid sequence under another ID.",
+          "top_clusters": [
+            {
+              "cluster": "Environmental_JGI_Aquatic_Ga0133547_100232134",
+              "direct_only_members": 734,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP001622982444",
+              "direct_only_members": 271,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Environmental_JGI_Aquatic_Ga0315320_101281142",
+              "direct_only_members": 133,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "MGV-GENOME-0372951_113",
+              "direct_only_members": 92,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "NR_MBD3260355.1",
+              "direct_only_members": 66,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP001592237901",
+              "direct_only_members": 51,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP000629391776",
+              "direct_only_members": 34,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP001455370194",
+              "direct_only_members": 23,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Environmental_JGI_Aquatic_Ga0164310_1000037120",
+              "direct_only_members": 17,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Environmental_JGI_Aquatic_Ga0210043_1000044164",
+              "direct_only_members": 17,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Environmental_JGI_Aquatic_Ga0453210_0008786_3376_6702",
+              "direct_only_members": 12,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "metaclust_all_LULG01.1.fsa_nt_gb|LULG01011252.1|_1",
+              "direct_only_members": 12,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP001088680862",
+              "direct_only_members": 11,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "GPD_proteome_uvig_125342_13",
+              "direct_only_members": 9,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP003376773035",
+              "direct_only_members": 9,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Environmental_JGI_NON_Aquatic_C687J26623_100018263",
+              "direct_only_members": 8,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP001394101317",
+              "direct_only_members": 8,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Environmental_JGI_Aquatic_Ga0164320_101900881",
+              "direct_only_members": 7,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "HostAssociated_JGI_Ga0257076_115320291",
+              "direct_only_members": 7,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            },
+            {
+              "cluster": "Mgnify_MGYP000618858157",
+              "direct_only_members": 7,
+              "representative_selected": false,
+              "representative_in_direct_hits": false
+            }
+          ],
+          "examples": {
+            "cluster_not_selected_by_representative_search": [
+              {
+                "accession": "AGNOSTOS_GB_GCA_900066405.1_FMEA01000018.1_37_+_27500_30478_orf-37",
+                "clusters": [
+                  "Mgnify_MGYP001622982444"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_GB_GCA_900066405.1_FMEA01000018.1_37_+_27500_30478_orf-37",
+                  "pident": "21.3",
+                  "length": "488",
+                  "mismatch": "334",
+                  "gapopen": "13",
+                  "qstart": "90",
+                  "qend": "571",
+                  "sstart": "531",
+                  "send": "974",
+                  "evalue": "9.13e-11",
+                  "bitscore": "82.4",
+                  "qlen": "609",
+                  "slen": "993",
+                  "qcovhsp": "79.1",
+                  "scovhsp": "44.7"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS022071-38024_-_1_1542_orf-1|-",
+                "clusters": [
+                  "MGV-GENOME-0372951_113"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS022071-38024_-_1_1542_orf-1|-",
+                  "pident": "30.2",
+                  "length": "255",
+                  "mismatch": "135",
+                  "gapopen": "11",
+                  "qstart": "32",
+                  "qend": "251",
+                  "sstart": "22",
+                  "send": "268",
+                  "evalue": "2.47e-04",
+                  "bitscore": "61.2",
+                  "qlen": "609",
+                  "slen": "514",
+                  "qcovhsp": "36.1",
+                  "scovhsp": "48.1"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS049900-contig-100_-_3_2414_orf-86.84262|-",
+                "clusters": [
+                  "Mgnify_MGYP001622982444"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS049900-contig-100_-_3_2414_orf-86.84262|-",
+                  "pident": "22.4",
+                  "length": "492",
+                  "mismatch": "322",
+                  "gapopen": "14",
+                  "qstart": "90",
+                  "qend": "570",
+                  "sstart": "345",
+                  "send": "787",
+                  "evalue": "1.71e-09",
+                  "bitscore": "78.2",
+                  "qlen": "609",
+                  "slen": "804",
+                  "qcovhsp": "79.0",
+                  "scovhsp": "55.1"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS050752-contig-100_-_2_394_orf-29754.69919|-",
+                "clusters": [
+                  "Mgnify_MGYP003376773035"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS050752-contig-100_-_2_394_orf-29754.69919|-",
+                  "pident": "33.9",
+                  "length": "112",
+                  "mismatch": "68",
+                  "gapopen": "5",
+                  "qstart": "213",
+                  "qend": "320",
+                  "sstart": "18",
+                  "send": "127",
+                  "evalue": "1.25e-04",
+                  "bitscore": "57.8",
+                  "qlen": "609",
+                  "slen": "131",
+                  "qcovhsp": "17.7",
+                  "scovhsp": "84.0"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS057717-6689_-_10785_12752_orf-17|-",
+                "clusters": [
+                  "MGV-GENOME-0372951_113"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS057717-6689_-_10785_12752_orf-17|-",
+                  "pident": "24.2",
+                  "length": "450",
+                  "mismatch": "264",
+                  "gapopen": "17",
+                  "qstart": "26",
+                  "qend": "422",
+                  "sstart": "33",
+                  "send": "458",
+                  "evalue": "9.68e-05",
+                  "bitscore": "62.8",
+                  "qlen": "609",
+                  "slen": "655",
+                  "qcovhsp": "65.2",
+                  "scovhsp": "65.0"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_RS_GCF_000195515.1_NC_017188.1_1204_-_1224398_1227463_orf-1204",
+                "clusters": [
+                  "Mgnify_MGYP001622982444"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_RS_GCF_000195515.1_NC_017188.1_1204_-_1224398_1227463_orf-1204",
+                  "pident": "20.9",
+                  "length": "531",
+                  "mismatch": "354",
+                  "gapopen": "17",
+                  "qstart": "59",
+                  "qend": "572",
+                  "sstart": "522",
+                  "send": "1003",
+                  "evalue": "1.22e-10",
+                  "bitscore": "82.0",
+                  "qlen": "609",
+                  "slen": "1022",
+                  "qcovhsp": "84.4",
+                  "scovhsp": "47.2"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_RS_GCF_001426125.1_NZ_LMRK01000020.1_224_+_181563_184628_orf-224",
+                "clusters": [
+                  "Mgnify_MGYP001622982444"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_RS_GCF_001426125.1_NZ_LMRK01000020.1_224_+_181563_184628_orf-224",
+                  "pident": "21.2",
+                  "length": "532",
+                  "mismatch": "351",
+                  "gapopen": "17",
+                  "qstart": "59",
+                  "qend": "572",
+                  "sstart": "522",
+                  "send": "1003",
+                  "evalue": "9.26e-11",
+                  "bitscore": "82.4",
+                  "qlen": "609",
+                  "slen": "1022",
+                  "qcovhsp": "84.4",
+                  "scovhsp": "47.2"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_gos_GS008-JCVI_READ_1091138040177_+_95_1126_orf-1|-",
+                "clusters": [
+                  "Environmental_JGI_Aquatic_Ga0133547_100232134"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_gos_GS008-JCVI_READ_1091138040177_+_95_1126_orf-1|-",
+                  "pident": "26.5",
+                  "length": "272",
+                  "mismatch": "169",
+                  "gapopen": "8",
+                  "qstart": "34",
+                  "qend": "279",
+                  "sstart": "40",
+                  "send": "306",
+                  "evalue": "1.95e-05",
+                  "bitscore": "63.9",
+                  "qlen": "609",
+                  "slen": "344",
+                  "qcovhsp": "40.4",
+                  "scovhsp": "77.6"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_gos_GS013-JCVI_READ_1093012199170_+_2_1012_orf-1|-",
+                "clusters": [
+                  "Environmental_JGI_Aquatic_Ga0133547_100232134"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_gos_GS013-JCVI_READ_1093012199170_+_2_1012_orf-1|-",
+                  "pident": "26.3",
+                  "length": "338",
+                  "mismatch": "197",
+                  "gapopen": "16",
+                  "qstart": "69",
+                  "qend": "372",
+                  "sstart": "6",
+                  "send": "325",
+                  "evalue": "4.33e-03",
+                  "bitscore": "56.6",
+                  "qlen": "609",
+                  "slen": "337",
+                  "qcovhsp": "49.9",
+                  "scovhsp": "95.0"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_gos_GS020-JCVI_READ_1091138293442_+_3_1025_orf-1|-",
+                "clusters": [
+                  "Environmental_JGI_Aquatic_Ga0133547_100232134"
+                ],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_gos_GS020-JCVI_READ_1091138293442_+_3_1025_orf-1|-",
+                  "pident": "27.9",
+                  "length": "290",
+                  "mismatch": "178",
+                  "gapopen": "10",
+                  "qstart": "34",
+                  "qend": "297",
+                  "sstart": "25",
+                  "send": "309",
+                  "evalue": "3.15e-09",
+                  "bitscore": "75.5",
+                  "qlen": "609",
+                  "slen": "340",
+                  "qcovhsp": "43.3",
+                  "scovhsp": "83.8"
+                }
+              }
+            ],
+            "accession_absent_from_sequence_parquet": [
+              {
+                "accession": "AGNOSTOS_HMP_SRS011134-35518_-_16621_18363_orf-21|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS011134-35518_-_16621_18363_orf-21|-",
+                  "pident": "33.2",
+                  "length": "579",
+                  "mismatch": "347",
+                  "gapopen": "14",
+                  "qstart": "11",
+                  "qend": "571",
+                  "sstart": "4",
+                  "send": "560",
+                  "evalue": "1.08e-80",
+                  "bitscore": "279",
+                  "qlen": "609",
+                  "slen": "580",
+                  "qcovhsp": "92.1",
+                  "scovhsp": "96.0"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS011239-25052_+_12043_13785_orf-10|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS011239-25052_+_12043_13785_orf-10|-",
+                  "pident": "33.2",
+                  "length": "579",
+                  "mismatch": "347",
+                  "gapopen": "14",
+                  "qstart": "11",
+                  "qend": "571",
+                  "sstart": "4",
+                  "send": "560",
+                  "evalue": "1.08e-80",
+                  "bitscore": "279",
+                  "qlen": "609",
+                  "slen": "580",
+                  "qcovhsp": "92.1",
+                  "scovhsp": "96.0"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS011271-35654_+_3856_5661_orf-4|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS011271-35654_+_3856_5661_orf-4|-",
+                  "pident": "36.9",
+                  "length": "575",
+                  "mismatch": "328",
+                  "gapopen": "8",
+                  "qstart": "20",
+                  "qend": "574",
+                  "sstart": "25",
+                  "send": "584",
+                  "evalue": "7.44e-110",
+                  "bitscore": "356",
+                  "qlen": "609",
+                  "slen": "601",
+                  "qcovhsp": "91.1",
+                  "scovhsp": "93.2"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS011302-15182_+_29276_31030_orf-32|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS011302-15182_+_29276_31030_orf-32|-",
+                  "pident": "34.7",
+                  "length": "567",
+                  "mismatch": "332",
+                  "gapopen": "14",
+                  "qstart": "23",
+                  "qend": "572",
+                  "sstart": "11",
+                  "send": "556",
+                  "evalue": "4.58e-80",
+                  "bitscore": "278",
+                  "qlen": "609",
+                  "slen": "584",
+                  "qcovhsp": "90.3",
+                  "scovhsp": "93.5"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS011302-15204_+_5660_7465_orf-5|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS011302-15204_+_5660_7465_orf-5|-",
+                  "pident": "36.9",
+                  "length": "575",
+                  "mismatch": "328",
+                  "gapopen": "8",
+                  "qstart": "20",
+                  "qend": "574",
+                  "sstart": "25",
+                  "send": "584",
+                  "evalue": "7.44e-110",
+                  "bitscore": "356",
+                  "qlen": "609",
+                  "slen": "601",
+                  "qcovhsp": "91.1",
+                  "scovhsp": "93.2"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS012969-10818_+_43809_45614_orf-69|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS012969-10818_+_43809_45614_orf-69|-",
+                  "pident": "36.9",
+                  "length": "575",
+                  "mismatch": "328",
+                  "gapopen": "8",
+                  "qstart": "20",
+                  "qend": "574",
+                  "sstart": "25",
+                  "send": "584",
+                  "evalue": "7.44e-110",
+                  "bitscore": "356",
+                  "qlen": "609",
+                  "slen": "601",
+                  "qcovhsp": "91.1",
+                  "scovhsp": "93.2"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS012969-40689_-_21885_23648_orf-24|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS012969-40689_-_21885_23648_orf-24|-",
+                  "pident": "34.7",
+                  "length": "545",
+                  "mismatch": "326",
+                  "gapopen": "13",
+                  "qstart": "34",
+                  "qend": "567",
+                  "sstart": "28",
+                  "send": "553",
+                  "evalue": "3.88e-84",
+                  "bitscore": "288",
+                  "qlen": "609",
+                  "slen": "587",
+                  "qcovhsp": "87.7",
+                  "scovhsp": "89.6"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS013476-40159_+_1036_2841_orf-2|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS013476-40159_+_1036_2841_orf-2|-",
+                  "pident": "36.9",
+                  "length": "575",
+                  "mismatch": "328",
+                  "gapopen": "8",
+                  "qstart": "20",
+                  "qend": "574",
+                  "sstart": "25",
+                  "send": "584",
+                  "evalue": "7.44e-110",
+                  "bitscore": "356",
+                  "qlen": "609",
+                  "slen": "601",
+                  "qcovhsp": "91.1",
+                  "scovhsp": "93.2"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS013639-43499_-_11849_13555_orf-16|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS013639-43499_-_11849_13555_orf-16|-",
+                  "pident": "20.9",
+                  "length": "487",
+                  "mismatch": "331",
+                  "gapopen": "13",
+                  "qstart": "92",
+                  "qend": "570",
+                  "sstart": "102",
+                  "send": "542",
+                  "evalue": "4.62e-12",
+                  "bitscore": "85.9",
+                  "qlen": "609",
+                  "slen": "568",
+                  "qcovhsp": "78.7",
+                  "scovhsp": "77.6"
+                }
+              },
+              {
+                "accession": "AGNOSTOS_HMP_SRS015431-53285_-_32092_33897_orf-30|-",
+                "clusters": [],
+                "best_hit": {
+                  "qseqid": "XPO98011.1",
+                  "sseqid": "AGNOSTOS_HMP_SRS015431-53285_-_32092_33897_orf-30|-",
+                  "pident": "36.9",
+                  "length": "575",
+                  "mismatch": "328",
+                  "gapopen": "8",
+                  "qstart": "20",
+                  "qend": "574",
+                  "sstart": "25",
+                  "send": "584",
+                  "evalue": "7.44e-110",
+                  "bitscore": "356",
+                  "qlen": "609",
+                  "slen": "601",
+                  "qcovhsp": "91.1",
+                  "scovhsp": "93.2"
+                }
+              }
+            ]
+          },
+          "strategy_comparison": {
+            "expanded_unique_proteins": 174305,
+            "direct_unique_proteins": 68586,
+            "common": 54086,
+            "expanded_only": 120219,
+            "direct_only": 14500,
+            "union": 188805,
+            "selected_clusters": 670,
+            "direct_hit_coverage_percent": 78.85865920158633,
+            "expansion_direct_support_percent": 31.02951722555291,
+            "jaccard_percent": 28.64648711633696,
+            "expansion_candidates_per_supported_hit": 3.222737861923603,
+            "direct_hits_accounted_for_in_parquet": 55791,
+            "parquet_accounted_direct_hit_coverage_percent": 96.94395153340145,
+            "parquet_accounting_basis": "Common IDs occur in the verified Parquet cluster expansion; direct-only IDs use the complete accession index.",
+            "unselected_cluster_representatives_also_found_by_full_search": 0,
+            "representative_search_plus_expansion_seconds": 565.4846148451493,
+            "full_search_seconds": 3498.416309,
+            "observed_wall_time_ratio": 6.18658088506616,
+            "observed_worker_time_ratio": 25.384443498576346,
+            "caveats": "Direct DIAMOND hits are a reference set, not biological truth. Search populations/search spaces differ. Wall time includes queues and is not an intrinsic speed guarantee. Representative timing is the coverage rerun; expansion timing is the earlier verified expansion of the identical representative subject set.",
+            "cluster_ranking_output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/expanded_clusters_ranked.tsv",
+            "top_clusters_by_expanded_without_direct_hit": [
+              {
+                "cluster_id": "Environmental_JGI_Aquatic_Ga0075110_10060654",
+                "expanded_unique_members": 20581,
+                "direct_hit_members": 809,
+                "expanded_without_direct_hit": 19772,
+                "support_percent": 3.9308099703610124
+              },
+              {
+                "cluster_id": "Environmental_JGI_Aquatic_Ga0208305_100049054",
+                "expanded_unique_members": 14839,
+                "direct_hit_members": 5454,
+                "expanded_without_direct_hit": 9385,
+                "support_percent": 36.754498281555364
+              },
+              {
+                "cluster_id": "Environmental_JGI_Aquatic_Ga0114977_1000138624",
+                "expanded_unique_members": 7562,
+                "direct_hit_members": 3,
+                "expanded_without_direct_hit": 7559,
+                "support_percent": 0.03967204443268976
+              },
+              {
+                "cluster_id": "Mgnify_MGYP000392823660",
+                "expanded_unique_members": 4722,
+                "direct_hit_members": 189,
+                "expanded_without_direct_hit": 4533,
+                "support_percent": 4.002541296060991
+              },
+              {
+                "cluster_id": "HostAssociated_JGI_Ga0265301_100056399",
+                "expanded_unique_members": 7013,
+                "direct_hit_members": 2481,
+                "expanded_without_direct_hit": 4532,
+                "support_percent": 35.37715670896906
+              },
+              {
+                "cluster_id": "Mgnify_MGYP002604014870",
+                "expanded_unique_members": 3043,
+                "direct_hit_members": 91,
+                "expanded_without_direct_hit": 2952,
+                "support_percent": 2.9904699309891556
+              },
+              {
+                "cluster_id": "AGNOSTOS_HMP_SRS018791-3248_-_184_2133_orf-2|-",
+                "expanded_unique_members": 4638,
+                "direct_hit_members": 1856,
+                "expanded_without_direct_hit": 2782,
+                "support_percent": 40.017248814144025
+              },
+              {
+                "cluster_id": "Mgnify_MGYP003384272422",
+                "expanded_unique_members": 3869,
+                "direct_hit_members": 1332,
+                "expanded_without_direct_hit": 2537,
+                "support_percent": 34.427500646161796
+              },
+              {
+                "cluster_id": "Environmental_JGI_Aquatic_Ga0209728_10072382",
+                "expanded_unique_members": 3528,
+                "direct_hit_members": 1198,
+                "expanded_without_direct_hit": 2330,
+                "support_percent": 33.956916099773245
+              },
+              {
+                "cluster_id": "Environmental_JGI_NON_Aquatic_Ga0310135_000235_21697_23463",
+                "expanded_unique_members": 3341,
+                "direct_hit_members": 1033,
+                "expanded_without_direct_hit": 2308,
+                "support_percent": 30.918886560909908
+              }
+            ]
+          }
+        },
+        "summary_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_cluster_mapping.summary.json",
+        "summary_sha256": "5e774955c6af41ef7e44151eaa876765cf12529c1e1e1f72d58c869355e90f6f",
+        "strategy_config": {
+          "index_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
+          "ids": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_accessions.txt",
+          "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_cluster_mapping.tsv",
+          "summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_cluster_mapping.summary.json",
+          "workers": 8,
+          "source_expansion": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.full_clusters.tsv",
+          "direct_hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond.with_headers.tsv",
+          "scheduler": {
+            "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "project": "unified",
+            "queue": "unified",
+            "parallel_environment": "multicore",
+            "slots": 8,
+            "resources": "h_rt=02:00:00,h_vmem=12G,m_mem_free=1G"
+          },
+          "cluster_ranking_output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/expanded_clusters_ranked.tsv",
+          "ranked_cluster_count": 10,
+          "representative_search_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_coverage_shards_20261111_100041/summary.json",
+          "direct_search_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/summary.json",
+          "expansion_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.full_clusters.tsv.json"
+        },
+        "cluster_ranking_sha256": "35fee78faaee6fde13454814721e49d9057ceb9389f1ce52afa4e45b2800e71c",
+        "elapsed_seconds": 31.797335147857666,
+        "original_input_fingerprints": {
+          "source_expansion": "de5de2829ad04a1b72328157f60a78a7db609dc4342bccc7ea07cde677c73285",
+          "direct_hits": "24d2b91c58e9540e872f0b9e108e4bc575cf6dca5dc5b6771b30f5064ac6f92a",
+          "ids": "5b7c0b218d1006bbec35526b8a068a76e94c3a414ae2fc3a6976d79f5fb582b0"
+        },
+        "publication_checksums": {
+          "reports/project_report.pdf": "bdec53a383e91f7de7971b212edb7867de9478e2aeae9c0bc851d5576098ffc6",
+          "docs/project-report.md": "bd44fbee2ceb923fd1887819aed9c51d4638a554c01f4d49a5a5f8881c35f51d",
+          "scripts/deepclust/compare_direct_only_accessions.py": "05540bafcf849b0622264bc01c3b7777d73e0fa32e3fcb4e3cefbf7952f19b37"
         }
       }
     },
