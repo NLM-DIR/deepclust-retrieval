@@ -478,7 +478,59 @@
           "submitted": 1794443552.6227481
         }
       },
-      "writer_adjustment": "Initial run stopped because open-file eviction fragmented output. Replacement allows 1024 open writers with 65536-row flush threshold. Partial initial output retained; no existing cache deleted."
+      "writer_adjustment": "Initial run stopped because open-file eviction fragmented output. Replacement allows 1024 open writers with 65536-row flush threshold. Initial partial data subsequently deleted with explicit user authorization; logs and provenance retained. Active buffered build unchanged.",
+      "initial_writer_cleanup": {
+        "status": "complete",
+        "started": 1794444503.5479364,
+        "directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111",
+        "preserved": [
+          "logs",
+          "receipts",
+          "config.json",
+          "manifest.json",
+          "submission.json",
+          "worker.py",
+          "scheduler scripts"
+        ],
+        "removed_files": 354882,
+        "removed_allocated_bytes": 12921003520,
+        "completed_targets": [
+          "parts/0001",
+          "scratch/partition_0001",
+          "scratch/partition_0002",
+          "scratch/partition_0003",
+          "scratch/partition_0004",
+          "scratch/partition_0005",
+          "scratch/partition_0006",
+          "scratch/partition_0007",
+          "scratch/partition_0008",
+          "scratch/partition_0009",
+          "scratch/partition_0010",
+          "scratch/partition_0011",
+          "scratch/partition_0012",
+          "scratch/partition_0013",
+          "scratch/partition_0014",
+          "scratch/partition_0015",
+          "scratch/partition_0016",
+          "parts/0002",
+          "parts/0006",
+          "parts/0010",
+          "parts/0016",
+          "parts/0015",
+          "parts/0009",
+          "parts/0008",
+          "parts/0004",
+          "parts/0014",
+          "parts/0011",
+          "parts/0003",
+          "parts/0012",
+          "parts/0005",
+          "parts/0013",
+          "parts/0007"
+        ],
+        "target_count": 32,
+        "finished": 1794444657.891067
+      }
     },
     "DIAMOND_full896_search_20261111": {
       "checked": "2026-11-11T17:59:56.310562-05:00",
