@@ -2,6 +2,104 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "DeepClust_sequence_duplicate_comparison_20261111": {
+      "status": "complete",
+      "direct_accessions": 68586,
+      "expanded_accessions": 174305,
+      "common_accessions": 54086,
+      "direct_only_accessions": 14500,
+      "identical_statistics_groups": 6133,
+      "candidate_accessions": 21230,
+      "sequences_verified": 21230,
+      "unresolved": 0,
+      "cached_sequences_reused": 21230,
+      "newly_extracted_sequences": 0,
+      "candidate_sequences_matching_saved_expansion": 8159,
+      "identical_statistics_groups_with_different_sequences": 1511,
+      "confirmed_redundant_rows": 12792,
+      "direct_only_explained": 12475,
+      "direct_only_remaining": 2025,
+      "statistic_only_direct_only_candidates_with_expansion_match": 12482,
+      "statistic_only_candidates_not_confirmed_by_full_sequence": 7,
+      "redundant_direct_only_copies_without_expansion_match": 317,
+      "removed_by_original_category": {
+        "accession_absent_from_sequence_parquet": 12792
+      },
+      "explained_by_original_category": {
+        "accession_absent_from_sequence_parquet": 12475
+      },
+      "remaining_by_original_category": {
+        "cluster_not_selected_by_representative_search": 1705,
+        "accession_absent_from_sequence_parquet": 320
+      },
+      "coverage_after_excluding_explained_copies_percent": 96.39108196253854,
+      "fully_collapsed_direct_rows": 55794,
+      "fully_collapsed_common": 54086,
+      "fully_collapsed_direct_only": 1708,
+      "fully_collapsed_remaining_by_category": {
+        "cluster_not_selected_by_representative_search": 1705,
+        "accession_absent_from_sequence_parquet": 3
+      },
+      "fully_collapsed_missing_accessions": [
+        "HostAssociated_JGI_Ga0224413_100163554",
+        "HostAssociated_JGI_Ga0257091_101993541",
+        "HostAssociated_JGI_Ga0268252_11424142"
+      ],
+      "fully_collapsed_coverage_percent": 96.9387389325017,
+      "method": "Exact equality of all reported hit fields except sseqid prefilters candidates; complete decoded amino-acid strings must then match exactly. No residue normalization, trimming or reduced alphabet. Keep an expanded accession when available, then lexicographically smallest accession. Equality is scoped to statistic groups.",
+      "limitations": "Not a global sequence deduplication: differing-statistic pairs and expansion-only proteins were not sequence-compared. Collapsing accessions does not discard their source mappings. Binary title-search failures are unresolved, never absence.",
+      "config": {
+        "direct_hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond.with_headers.tsv",
+        "source_expansion": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/diamond.full_clusters.tsv",
+        "manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/manifest.json",
+        "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916",
+        "direct_only_mapping": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/direct_only_cluster_mapping.tsv",
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/sequence_duplicates",
+        "workers": 8,
+        "progress_every_volumes": 50,
+        "reuse_sequence_cache_sha256": "b16fe73e169edc3dbc07ac9620cb75b10b3ed882868ab76208e76ae63d401e3d"
+      },
+      "input_sha256": {
+        "direct_hits": "24d2b91c58e9540e872f0b9e108e4bc575cf6dca5dc5b6771b30f5064ac6f92a",
+        "source_expansion": "de5de2829ad04a1b72328157f60a78a7db609dc4342bccc7ea07cde677c73285",
+        "manifest": "3f6b02e438cd3cb4762098a7cbd6a353112731ab49403247d5f5e27a00a6547c",
+        "direct_only_mapping": "b50543b7b88cc093959bae9caec12ffc40aa497857178b66020de975a2a20196"
+      },
+      "script_sha256": "d92e520fc1a4576fe4bd1940543bededb94c4d65a43123f90d03fbd976328339",
+      "config_sha256": "e7545298908eaef8c03246f6f208595751521888e51dbf90554d2dc9c5e06bfe",
+      "output_sha256": {
+        "candidate_sequences.jsonl": "b16fe73e169edc3dbc07ac9620cb75b10b3ed882868ab76208e76ae63d401e3d",
+        "candidate_audit.tsv": "bebc46715fd1729398a044bc6664b29499a8aca57b86ee84eb466507e2f74fca",
+        "direct_hits_sequence_collapsed.tsv": "30b12f1d59d2bcb0be092050262e9313f412dce043a0d6fa42ee8c815641a778",
+        "direct_only_remaining.tsv": "1deae25263cb86661971f5ba9ea25c0c318f5331174ac57e5899d9dda0cf34e9"
+      },
+      "elapsed_seconds": 8.008983373641968,
+      "redundant_unrepresented_copies_by_retained_accession_category": {
+        "cluster_not_selected_by_representative_search": 316,
+        "accession_absent_from_sequence_parquet": 1
+      },
+      "source_file_fingerprint_count": 1662,
+      "completion_summary_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/sequence_duplicates/summary.json",
+      "completion_summary_sha256": "0c6728276e2b69889b240aecb45a7da689fb3ec81d961cf3ae8a4ac26fa9eab1",
+      "source_repository_commit_before_changes": "2f113c7",
+      "validation": "All 21,230 candidate proteins retrieved; exact title and slen checks; 8,159 saved-expansion sequences identical; zero unresolved. Decoder fixtures passed for BLAST v4/v5 including internal/terminal stops; equal-statistics/different-sequence and unrepresented duplicates tested.",
+      "publication_checksums": {
+        "docs/project-report.md": "4862f39c7367392151d4ea8ed8263dfd37153cf2597b0010fa6456c6278e60bc",
+        "reports/project_report.pdf": "c43c925342e01730965228d7df83dc25565eb1200a87927ae048a0f2af2e7d1b",
+        "scripts/deepclust/compare_hit_sequence_duplicates.py": "d92e520fc1a4576fe4bd1940543bededb94c4d65a43123f90d03fbd976328339"
+      },
+      "published_population_counts": {
+        "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41592-026-03030-z/MediaObjects/41592_2026_3030_MOESM1_ESM.pdf",
+        "pdf_page": 12,
+        "raw_records": 22788215153,
+        "deduplicated_sequences": 19387935704,
+        "redundant_records": 3400279449,
+        "installed_blast": 22788145167,
+        "installed_parquet": 19388011922,
+        "installed_record_difference": 3400133245,
+        "interpretation": "Published hash-based deduplication explains the scale of the difference. Exact release/record reconciliation remains incomplete."
+      }
+    },
     "Storage_audit_20261111": {
       "audit_path": "/netmnt/vast01/cbb01/tolstoy/storage_review_20261111/audit.json",
       "audit_only": true,
@@ -1587,8 +1685,8 @@
           "ids": "5b7c0b218d1006bbec35526b8a068a76e94c3a414ae2fc3a6976d79f5fb582b0"
         },
         "publication_checksums": {
-          "reports/project_report.pdf": "bdec53a383e91f7de7971b212edb7867de9478e2aeae9c0bc851d5576098ffc6",
-          "docs/project-report.md": "bd44fbee2ceb923fd1887819aed9c51d4638a554c01f4d49a5a5f8881c35f51d",
+          "reports/project_report.pdf": "c43c925342e01730965228d7df83dc25565eb1200a87927ae048a0f2af2e7d1b",
+          "docs/project-report.md": "4862f39c7367392151d4ea8ed8263dfd37153cf2597b0010fa6456c6278e60bc",
           "scripts/deepclust/compare_direct_only_accessions.py": "05540bafcf849b0622264bc01c3b7777d73e0fa32e3fcb4e3cefbf7952f19b37"
         }
       }

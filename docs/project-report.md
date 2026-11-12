@@ -229,6 +229,17 @@ amino-acid residues. This is a different installed population from the
 representative-database E-values and full-database E-values therefore use
 different search spaces even when the numerical cutoff is the same.
 
+The authors' [supplementary methods, PDF page 12](https://static-content.springer.com/esm/art%3A10.1038%2Fs41592-026-03030-z/MediaObjects/41592_2026_3030_MOESM1_ESM.pdf)
+report 22,788,215,153 downloaded records and 19,387,935,704 unique sequences after
+hash-based deduplication, removing 3,400,279,449 redundant records before
+clustering. This explains the scale of the installed BLAST-to-Parquet difference
+of 3,400,133,245 records; it does not establish that this many distinct sequences
+are missing. The installed BLAST has 69,986 fewer records than the published raw
+input, and the sequence Parquet has 76,218 more rows than the published unique
+count. Those smaller discrepancies remain unreconciled. An absent accession
+may have an identical sequence retained under another source accession; exact
+accession and exact sequence comparisons must therefore be reported separately.
+
 ### Representative expansion versus direct hits
 
 The representative search selected 670 clusters and expanded to 174,305 unique
@@ -244,7 +255,7 @@ of all 14,500 direct-only accessions took 31.8 seconds, with these results:
 
 | Explanation for direct-only accessions | Proteins | Interpretation |
 |---|---:|---|
-| Accession absent from the complete sequence Parquet | 12,795 | Full BLAST and Parquet have different accession populations. The cause of these individual omissions has not yet been established; the same sequence may exist under another ID. |
+| Accession absent from the complete sequence Parquet | 12,795 | Different accession populations; full-sequence duplicate checks below explain most of this gap. |
 | Accession belongs to a cluster not selected by the representative search | 1,705 | These proteins span 117 additional clusters. None of those cluster representatives was itself a hit in the full search either. |
 | Selected cluster, but member missing from its expansion | 0 | No such expansion gap was found among these 14,500 accessions. |
 
@@ -253,7 +264,8 @@ The largest unselected clusters contribute 734 direct-only proteins from
 `Mgnify_MGYP001622982444`, and 133 from
 `Environmental_JGI_Aquatic_Ga0315320_101281142`. Even strong hits can lie outside
 the Parquet accession population: `MGV-GENOME-0367863_120` has 99.5% identity and
-100% query coverage, but its exact accession is absent from the index.
+100% query coverage, but its exact accession is absent from the index. Its full
+610-residue sequence is identical to expanded member `MGV-GENOME-0367547_21`.
 
 Using direct hits as a reference set, expansion covers **78.86%** of all direct
 subjects (54,086/68,586). Among the **55,791** direct subjects accounted for in
@@ -261,6 +273,52 @@ Parquet by the verified expansion or new index, coverage is **96.94%**
 (54,086/55,791). Conversely, only **31.03%** of expanded candidates have a direct
 hit (54,086/174,305): 3.22 candidates per directly supported hit. Set Jaccard
 overlap is 28.65%. These are comparison metrics, not biological precision/recall.
+
+**Correction for sequence-confirmed duplicate accessions**
+
+The direct search contains 6,133 groups (21,230 accessions) whose fifteen reported
+fields other than subject accession are identical, including score, E-value,
+alignment coordinates, identities, lengths and coverage. Every candidate's full
+protein sequence was retrieved from its original BLAST volume, matched to its
+exact title and checked against `slen`. Full amino-acid strings were compared
+without trimming, residue replacement or reduced alphabets. All 8,159 candidate
+accessions shared with the expansion also matched its saved Parquet sequence.
+No candidate sequence remained unresolved.
+
+Of the 14,500 direct-only accessions, **12,475 (86.03%)** have an identical full
+sequence already represented in the expansion. A further **317** are redundant
+copies among the remaining direct-only hits: 316 match retained proteins in
+unselected clusters, and one matches another accession absent from Parquet.
+Thus **12,792** redundant rows can be excluded from this comparison, preserving
+their accessions and source relationships in the audit.
+
+| Comparison | Direct hits counted | Represented / coverage | Remaining direct-only |
+|---|---:|---:|---:|
+| Original accession comparison | 68,586 | 54,086 / 78.86% | 14,500 |
+| Exclude copies already represented in expansion | 56,111 | 54,086 / 96.39% | 2,025 |
+| Collapse all confirmed duplicate groups | 55,794 | 54,086 / 96.94% | 1,708 |
+
+The remaining 1,708 comprise the same **1,705 proteins in 117 unselected clusters**
+and three retained accessions absent from Parquet:
+`HostAssociated_JGI_Ga0224413_100163554`,
+`HostAssociated_JGI_Ga0257091_101993541`, and
+`HostAssociated_JGI_Ga0268252_11424142`. Their sequences have not been established
+as absent from the complete Parquet sequence set.
+
+Identical alignment statistics alone are insufficient: **1,511 candidate groups
+contain different full sequences**. Seven of the 12,482 direct-only accessions
+whose statistics matched an expanded hit failed the full-sequence equivalence
+check and were not counted as explained copies. For a confirmed example,
+`Mgnify_MGYP000460415575`, `NR_DAZ21247.1` and expanded member
+`GPD_proteome_uvig_115200_2` have exactly the same 609-residue sequence.
+
+This correction is limited to the identical-statistic candidate groups; it is
+not global sequence deduplication of either search set. The collapsed table keeps
+an expanded accession when available, otherwise the lexicographically first
+accession. Original hit tables remain intact. The reusable script is
+`compare_hit_sequence_duplicates.py`; its audit retains all sixteen original
+columns, sequence SHA-256, retained accession and exclusion flags. Evidence:
+`DeepClust_sequence_duplicate_comparison_20261111`.
 
 The coverage rerun of the identical representative subject set took 451.0 seconds;
 the earlier verified expansion took 114.5 seconds. Their sum is 565.5 seconds,

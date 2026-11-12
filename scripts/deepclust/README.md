@@ -1,5 +1,33 @@
 # DeepClust data inspection
 
+## Sequence-confirmed duplicate hits
+
+`compare_hit_sequence_duplicates.py --config /absolute/job.json` groups direct
+hits with identical values in every reported column except subject accession,
+then retrieves and compares full amino-acid sequences from their original BLAST
+volumes. Equal alignment statistics alone never justify exclusion. Stops and
+other residue symbols are preserved without normalization. Candidate accessions
+shared with the representative expansion must also match its saved full sequence.
+
+Use [the external configuration example](../../config/hit-sequence-duplicates.example.json).
+The original hit files stay intact. The output directory contains a single
+sequence cache, a candidate audit preserving all hit columns, a collapsed hit
+table, remaining direct-only rows, and one completion summary. To resume a
+verified partial sequence cache, explicitly supply its current SHA-256 as
+`reuse_sequence_cache_sha256` in the configuration. It requires one direct hit
+row per subject; multiple-HSP inputs are rejected instead of silently reduced.
+
+The raw database lacks an accession lookup index. Retrieval uses source shard
+provenance, exact title lookup and BLAST sequence offsets. Binary search is only
+an optimization for ordered titles: a failed lookup remains unresolved. The
+decoder is tested against original FASTA and the official BLAST reader, including
+internal/terminal stops. Full source lengths must agree with DIAMOND `slen`.
+No complete-dataset deduplication or global sequence sensitivity is claimed:
+only identical-statistic groups are sequence-compared. Within confirmed groups,
+retain a member already in the expansion when possible, then use accession
+lexicographic order to break ties. Preserve the full alias audit for source
+contig retrieval.
+
 ## IMG batch protein-to-scaffold mapping
 
 `map_img_requested_proteins.py --config /absolute/job.json` is the primary

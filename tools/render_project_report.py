@@ -82,7 +82,8 @@ for node in soup.children:
   rows=[[Paragraph(fmt(cell),styles['Cell']) for cell in tr.find_all(['th','td'])] for tr in node.find_all('tr')]
   columns=len(rows[0])
   headers=[cell.get_text().strip() for cell in node.find_all('th')]
-  if columns==4:widths=[80,143,143,143]
+  if headers[0]=='Comparison' and 'Direct hits counted' in headers:widths=[190,85,130,104]
+  elif columns==4:widths=[80,143,143,143]
   elif headers[0]=='Explanation for direct-only accessions':widths=[155,50,304]
   elif headers[0]=='Cluster representative':widths=[309,100,100]
   elif headers[0]=='Protein accession':widths=[110,260,139]

@@ -1,0 +1,10 @@
+{
+  "direct_hits": "/path/to/full-search/diamond.with_headers.tsv",
+  "source_expansion": "/path/to/representative-search/diamond.full_clusters.tsv",
+  "manifest": "/path/to/full-search/manifest.json",
+  "run": "/path/to/full-search",
+  "direct_only_mapping": "/path/to/comparison/direct_only_cluster_mapping.tsv",
+  "output": "/path/to/comparison/sequence_duplicates",
+  "workers": 8,
+  "progress_every_volumes": 50
+}

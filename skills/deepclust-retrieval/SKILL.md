@@ -152,6 +152,18 @@ to preserve every original field. Representative coverage is not member-specific
 alignment coverage after expansion. Plot query-coverage distributions with
 `plot_query_coverage_distribution.py` and explicit external configuration.
 
+For representative-versus-full-search comparisons, distinguish accession overlap
+from full-sequence equivalence. Identical score, E-value, coordinates and coverage
+only select duplicate candidates; compare complete amino-acid strings before
+excluding them. `compare_hit_sequence_duplicates.py` preserves all raw rows and
+records exclusions separately, checks candidate sequences shared with the saved
+Parquet expansion, and produces a collapsed comparison. Do not trim stops or use
+a reduced amino-acid alphabet for exact sequence equality. The raw BLAST lacks
+original-accession lookup support; use source-shard provenance and validated
+title/sequence offsets. Unresolved lookup is not evidence of absence. See
+`scripts/deepclust/README.md` and `config/hit-sequence-duplicates.example.json`.
+The method only compares equal-statistic groups, not all sequences globally.
+
 For many HMM profiles, HMMER requires sequence input rather than BLAST index files. A useful starting point is PyHMMER `hmmsearch`: read bounded batches of representatives once, share each digital sequence block across model-search threads, and preserve the original centroid IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
