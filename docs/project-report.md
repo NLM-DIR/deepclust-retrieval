@@ -718,31 +718,79 @@ checksums: `DeepClust_accession_cluster_index_20261111.direct_only_lookup`.
 
 # 3. Retrieval results and how to interpret them
 
-The table uses the latest verified exports for the original 174,305-member
-representative-expansion input. The November 12 review checked provider task
-states and verified all three output checksums of the completed November 11 IMG
-export. It is not a retrieval audit of the fresh full-search hit set or of all
-DeepClust proteins. Older snapshots below retain their explicit historical scope.
+The current cleaned scope is **54,316 unique protein accessions identified by both
+search routes**: representatives followed by cluster expansion and member-specific
+E ≤ 0.01 filtering, intersected with the fresh uniform 896-shard full DIAMOND
+run completed November 12. The full run contains 68,864 subjects, including every
+one of these 54,316 accessions; its other 14,548 subjects are excluded here.
+No coverage filter or sequence-alias substitution is applied.
 
-The table counts expanded proteins. Sources/records can overlap: IMG/VR is a subset of IMG and must not be added to its total. GOS reads, viral regions and full host scaffolds retain distinct record kinds.
+**47,086 proteins (86.69%) have full nucleotide records; 7,230 lack full records.**
+Of the latter, 7,208 have no recovered nucleotide record and 22 have original GOS
+reads only. Counts below are recomputed from saved validated retrieval records
+for the shared set, not scaled from the larger expansion.
 
-| Source | Retrieved / requested proteins | Nucleotide result and limitation |
-|:--|:--|:--|
-| IMG/M, including exact IMG/VR overlap | 101,363 / 109,599 | 98,508 full scaffolds; 8,006 unresolved taxon identities and 230 unverified parent mappings |
-| IMG/VR overlap | 8,564 / 8,564 exact-ID members within the IMG request | All now have full original scaffolds in the completed IMG export; legacy candidates remain separate |
-| MGnify | 41,343 / 49,225 | 53,374 full contigs; all 56,306 mapped occurrences recovered; 7,882 occurrence-metadata misses |
-| NR | 1,617 / 1,617 | 2,556 unique complete records, including suppressed WP cases |
-| AGNOSTOS | 3,280 / 4,923 | All 49 GTDB failures recovered; 1,643 HMP/OSD/Malaspina proteins remain; GOS supplies reads |
-| Metaclust | 1,720 / 2,318 | 1,678 records; 580 assembly mappings, 17 source mappings and one non-FASTA response error remain |
-| MGV | 2,356 / 2,356 | 1,620 full viral catalogue records; host flanks are not guaranteed |
-| GPD | 2,283 / 2,283 | 1,587 full viral catalogue records; host-scaffold scope is separate |
-| MetaEuk | 29 / 29 | 26 full original Tara contigs |
-| TOPAZ | 2 / 2 | Two original contigs, 7,854 and 3,688 nt; general resolver still incomplete |
-| NovelFams | 1 / 3 | One full UHGG contig; GMGB and GEM gene-to-contig links unresolved |
-| SRC | 0 officially mapped / 1,936 | Protein-level assembly has no supplied nucleotide parent; one LOGAN trial found a partial candidate |
-| MERC | 0 officially mapped / 14 | Protein-level assembly has no supplied nucleotide parent; one LOGAN trial found a partial candidate; transcript context differs from genomic flanks |
+| Source | Shared proteins | With full record | Without full record | Distinct full records |
+|:--|--:|--:|--:|--:|
+| IMG/M (includes IMG/VR) | 27,429 | 25,333 | 2,096 | 25,091 |
+| MGnify | 20,174 | 16,496 | 3,678 | 20,536 |
+| AGNOSTOS | 1,472 | 730 | 742 | 724 |
+| NR | 1,067 | 1,067 | 0 | 2,062 |
+| MGV | 1,418 | 1,418 | 0 | 1,267 |
+| GPD | 1,439 | 1,439 | 0 | 1,267 |
+| Metaclust | 678 | 589 | 89 | 586 |
+| SRC | 625 | 0 | 625 | 0 |
+| MetaEuk | 13 | 13 | 0 | 13 |
+| TOPAZ | 1 | 1 | 0 | 1 |
+| MERC | 0 | 0 | 0 | 0 |
+| NovelFams NOVH3AHU | 0 | 0 | 0 | 0 |
+| NovelFams NOV2M07A | 0 | 0 | 0 | 0 |
+| IMG/VR subset of IMG/M | 4,504 | 4,504 | 0 | 4,360 |
 
+IMG/VR is included in IMG/M and is not added again. Distinct records are counted
+by provider, official record ID and sequence checksum; no cross-provider DNA
+deduplication is claimed. Multiple proteins can share one scaffold, and one
+protein can occur on several scaffolds. This explains why record counts can be
+lower or higher than recovered-protein counts. The recovered IMG/VR subset has
+**4,360 full original scaffolds for 4,504 proteins**, with no remaining
+viral-region-only recovery in this subset.
 
+Record context remains explicit. MGV and GPD counts are complete viral catalogue
+records, which do not guarantee host flanks. NR includes complete nucleotide
+records whose genomic-versus-transcript context is not classified in this audit.
+AGNOSTOS has 724 full records for 730 proteins, plus 22 original GOS reads that
+are excluded from the full-record column. MetaEuk and TOPAZ have few records
+because only 13 and one proteins, respectively, remain in the cleaned set.
+
+Fix priorities for this scope:
+
+1. **MGnify: 3,678** occurrence-metadata misses. Complete the historical-release
+   mapping/parent-contig integration, and keep unresolved release identifiers separate.
+2. **IMG/M: 2,096** unresolved proteins: 2,082 lack verified project/taxon identity
+   and 14 lack a verified protein-to-scaffold relationship. These are mapping gaps,
+   not evidence that another bulk scaffold download is needed.
+3. **AGNOSTOS: 720** missing original assemblies: HMP 683, Malaspina 21 and OSD 16.
+   The additional 22 GOS read recoveries cannot be counted as assembled contigs.
+4. **Metaclust: 89** unresolved proteins: 78 assembly-to-contig relationships and
+   11 source/protein relationships. No non-FASTA-response error remains in this subset.
+5. **SRC: 625** proteins have no official nucleotide-parent relationship. LOGAN
+   sequence-search candidates remain separate from original-parent retrieval.
+
+NR, MGV, GPD, MetaEuk, TOPAZ and the exact IMG/VR subset have no missing full
+records within this selected scope. MERC and both NovelFams sources have zero
+selected proteins; this is not a claim that their general resolvers are complete.
+
+Reproduce with `audit_shared_hit_retrieval.py --config /absolute/config.json`.
+The consolidated evidence entry `Shared_search_hit_retrieval_20261112` records
+input/receipt checksums, selected provider-state fingerprints, configuration and
+the compressed per-protein audit path/checksum. This audit checks saved task and
+contig receipts; it does not repeat provider requests, rehash source FASTA bytes,
+perform translation or establish that every possible occurrence was discovered.
+
+## Earlier expanded-input audits
+
+The following paragraphs retain the original, broader expansion scope. They are
+not the denominators for the cleaned table above.
 
 The latest IMG-wide export contains **101,363 proteins with full original
 scaffolds**. All **8,564 exact IMG/VR members** are included; they must not be

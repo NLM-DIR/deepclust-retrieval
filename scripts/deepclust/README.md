@@ -176,6 +176,16 @@ contig retrieval.
 
 ## IMG batch protein-to-scaffold mapping
 
+For a retrieval audit restricted to proteins found by both search routes, run
+`audit_shared_hit_retrieval.py --config /absolute/job.json`. Supply the filtered
+member hit table/completion receipt, fresh full-search table/manifest/summary,
+provider state root, completed IMG and exact IMG/VR exports, record-kind classes,
+cutoff, compressed per-protein audit path, and consolidated evidence path/key.
+The script verifies the search query, statistical size and output fingerprints,
+joins exact accessions, excludes read-only recoveries from full-record totals and
+keeps IMG/VR as a non-additive subset. The current configuration and results are
+under `Shared_search_hit_retrieval_20261112` in `data/project-evidence.json`.
+
 `map_img_requested_proteins.py --config /absolute/job.json` is the primary
 known-taxon mapper: Expanded Gene List HTML → paginated JSON, 50 proteins per
 batch and three concurrent batches in the verified configuration. It reuses
