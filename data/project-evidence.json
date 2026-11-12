@@ -2,6 +2,255 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Storage_audit_20261111": {
+      "audit_path": "/netmnt/vast01/cbb01/tolstoy/storage_review_20261111/audit.json",
+      "audit_only": true,
+      "deleted_files": 0,
+      "allocated_bytes_excluding_new_accession_index": 14912716182016,
+      "top_level_directories": {
+        "test_tools": {
+          "allocated": 137243136,
+          "apparent": 137228445,
+          "files": 54
+        },
+        "storage_review_20261111": {
+          "allocated": 5632,
+          "apparent": 3218,
+          "files": 8
+        },
+        "storage_review_20261031": {
+          "allocated": 20992,
+          "apparent": 19792,
+          "files": 3
+        },
+        "storage_audit_stage4_20261031": {
+          "allocated": 104314880,
+          "apparent": 104308086,
+          "files": 40
+        },
+        "software": {
+          "allocated": 398842880,
+          "apparent": 397865104,
+          "files": 3891
+        },
+        "reorganization_checks_20261031": {
+          "allocated": 534528,
+          "apparent": 532188,
+          "files": 14
+        },
+        "reference_text_cleanup_20261031": {
+          "allocated": 6656,
+          "apparent": 6142,
+          "files": 2
+        },
+        "nr_identity_work_20261030": {
+          "allocated": 112640,
+          "apparent": 112161,
+          "files": 2
+        },
+        "nr_category_comparison_20261108": {
+          "allocated": 76363369984,
+          "apparent": 76363160193,
+          "files": 963
+        },
+        "nr20_retirement_20261031": {
+          "allocated": 1024,
+          "apparent": 786,
+          "files": 1
+        },
+        "deepclust_representatives_blast_20261031": {
+          "allocated": 393268282368,
+          "apparent": 393268246761,
+          "files": 177
+        },
+        "deepclust_centroids_20261031": {
+          "allocated": 105517416448,
+          "apparent": 105517411595,
+          "files": 27
+        },
+        "deepclust_centroid_hashes_20261031": {
+          "allocated": 59695845376,
+          "apparent": 59695843946,
+          "files": 8
+        },
+        "deepclust_audit_20261109": {
+          "allocated": 2675712,
+          "apparent": 2663196,
+          "files": 55
+        },
+        "deepclust_audit_20261108": {
+          "allocated": 580608,
+          "apparent": 579379,
+          "files": 6
+        },
+        "deepclust_all_hashes_20261107": {
+          "allocated": 690347833856,
+          "apparent": 690347822994,
+          "files": 41
+        },
+        "deepclust_Aug2025": {
+          "allocated": 1330191872,
+          "apparent": 1330187425,
+          "files": 16
+        },
+        "deepclust": {
+          "allocated": 11199033388032,
+          "apparent": 11198976347093,
+          "files": 276454
+        },
+        "TOPAZ_cache": {
+          "allocated": 24215040,
+          "apparent": 24203127,
+          "files": 44
+        },
+        "SRA_reference_comparison40_20261030": {
+          "allocated": 1914469888,
+          "apparent": 1914462627,
+          "files": 35
+        },
+        "NovelFams_cache": {
+          "allocated": 3151271936,
+          "apparent": 3151260163,
+          "files": 55
+        },
+        "NR_substring_1million_20261030": {
+          "allocated": 1186816,
+          "apparent": 1173685,
+          "files": 48
+        },
+        "NR_reduced_identity_pilot_20261030": {
+          "allocated": 159679351808,
+          "apparent": 159679349368,
+          "files": 14
+        },
+        "NR_reduced_identity_full_20261030": {
+          "allocated": 43854976000,
+          "apparent": 43854691507,
+          "files": 1241
+        },
+        "NR_containment_stage3_10million_20261031": {
+          "allocated": 8879289344,
+          "apparent": 8878504985,
+          "files": 2753
+        },
+        "NR": {
+          "allocated": 72519647232,
+          "apparent": 72519549933,
+          "files": 558
+        },
+        "NCBI_taxonomy_cache": {
+          "allocated": 650697216,
+          "apparent": 650694621,
+          "files": 13
+        },
+        "NCBI_ID_cache": {
+          "allocated": 1717383168,
+          "apparent": 1716317544,
+          "files": 8195
+        },
+        "Metaclust_cache": {
+          "allocated": 11619988480,
+          "apparent": 11619622831,
+          "files": 1893
+        },
+        "MetaEuk_cache": {
+          "allocated": 3540677632,
+          "apparent": 3540676381,
+          "files": 7
+        },
+        "MGnify_cache": {
+          "allocated": 1705245882368,
+          "apparent": 1705238405441,
+          "files": 44187
+        },
+        "MGV_cache": {
+          "allocated": 1042226176,
+          "apparent": 1042223560,
+          "files": 18
+        },
+        "LOGAN_cache": {
+          "allocated": 1888539136,
+          "apparent": 1888532049,
+          "files": 30
+        },
+        "LOGAN.publish_20261030": {
+          "allocated": 578048,
+          "apparent": 525809,
+          "files": 178
+        },
+        "IPG": {
+          "allocated": 42635131392,
+          "apparent": 42635129534,
+          "files": 8
+        },
+        "IMG_VR_cache": {
+          "allocated": 150629017088,
+          "apparent": 150628767611,
+          "files": 947
+        },
+        "AGNOSTOS_cache": {
+          "allocated": 177520986624,
+          "apparent": 177519955478,
+          "files": 4981
+        }
+      },
+      "mgnify_assembly_cache_breakdown": {
+        "compressed_source": {
+          "bytes": 242006146048,
+          "files": 5551
+        },
+        "decompressed_fasta": {
+          "bytes": 793768326144,
+          "files": 5549
+        },
+        "sqlite_index": {
+          "bytes": 82843881472,
+          "files": 5549
+        },
+        "metadata_other": {
+          "bytes": 2842624,
+          "files": 16652
+        }
+      },
+      "allocated_bytes_by_file_modification_date": {
+        "2026-10-31": 550531475456,
+        "2026-11-05": 281879254016,
+        "2026-11-06": 657658146304,
+        "2026-11-11": 154897920,
+        "2026-11-07": 1214051917824,
+        "2026-10-30": 119947016192,
+        "2026-11-08": 767359319552,
+        "2026-11-01": 59695843840,
+        "2026-11-09": 173257413632,
+        "2024-04-24": 4375201792,
+        "2025-09-09": 5533531648,
+        "2026-11-04": 1477148049920,
+        "2025-07-01": 7388526080,
+        "2026-11-10": 2595328,
+        "2026-05-23": 393266347520,
+        "2026-05-07": 1024,
+        "2026-04-23": 1522243930624,
+        "2026-04-24": 13824,
+        "2026-04-22": 2256937842688,
+        "2026-04-21": 1706445782016,
+        "2026-04-20": 1067848449024,
+        "2024-02-28": 77292641792,
+        "2024-02-24": 278807924224,
+        "2024-03-28": 512,
+        "2024-03-05": 426288768512,
+        "2024-02-14": 4651428864,
+        "2024-02-11": 1700270121472,
+        "2026-10-29": 159679529984,
+        "2026-10-28": 114688,
+        "2026-10-27": 87040,
+        "2026-10-26": 8704
+      },
+      "errors": [],
+      "excluded": [
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes"
+      ],
+      "interpretation": "Allocated blocks, deduplicated hard links; symlinks not followed. Modification dates do not prove creation dates. No recent prior inventory establishes the exact net 2 TB change. New accession index is excluded and separately tracked."
+    },
     "DeepClust_accession_cluster_index_20261111": {
       "status": "running",
       "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
