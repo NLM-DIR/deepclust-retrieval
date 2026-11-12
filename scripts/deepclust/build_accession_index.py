@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import shlex
@@ -54,7 +55,61 @@ def quote(value):
     return "'" + str(value).replace("'", "''") + "'"
 
 
+def memory_bytes(value):
+    match = re.fullmatch(r'\s*([0-9]+(?:\.[0-9]+)?)\s*(B|KB|MB|GB|TB|KiB|MiB|GiB|TiB)\s*', value)
+    if not match:
+        raise ValueError('Memory must be an explicit byte quantity: ' + str(value))
+    unit = match[2]
+    power = {'B': 0, 'K': 1, 'M': 2, 'G': 3, 'T': 4}[unit[0]]
+    return int(float(match[1]) * (1024 if 'i' in unit else 1000) ** power)
+
+
+def cgroup_memory_limits(membership=Path('/proc/self/cgroup'), mount=Path('/sys/fs/cgroup')):
+    """Read finite v1/v2 memory ceilings, including tighter ancestor limits."""
+    limits = {}
+    if not membership.exists():
+        return limits
+    for line in membership.read_text().splitlines():
+        _, controllers, relative = line.split(':', 2)
+        if controllers == '':
+            base, filename = mount, 'memory.max'
+        elif 'memory' in controllers.split(','):
+            base, filename = mount / 'memory', 'memory.limit_in_bytes'
+        else:
+            continue
+        current = base / relative.lstrip('/')
+        if '..' in Path(relative).parts:
+            continue
+        while True:
+            path = current / filename
+            if path.exists():
+                raw = path.read_text().strip()
+                if raw.isdigit() and 0 < int(raw) < (1 << 60):
+                    limits[str(path)] = int(raw)
+            if current == base:
+                break
+            current = current.parent
+    return limits
+
+
+def memory_preflight(c, limits=None):
+    fraction = float(c['max_memory_fraction'])
+    if not 0 < fraction < 1:
+        raise ValueError('max_memory_fraction must be strictly between zero and one')
+    limits = cgroup_memory_limits() if limits is None else limits
+    requested = memory_bytes(c['memory_limit'])
+    ceiling = min(limits.values()) if limits else None
+    result = dict(duckdb_memory_bytes=requested, cgroup_limit_bytes=ceiling,
+                  max_memory_fraction=fraction, cgroup_limits=limits)
+    if ceiling is not None and requested > ceiling * fraction:
+        raise RuntimeError(f'Insufficient process memory headroom: DuckDB requests {requested} bytes '
+                           f'under a {ceiling}-byte cgroup ceiling; maximum fraction is {fraction}. '
+                           'Increase the scheduler memory limit or lower DuckDB memory_limit.')
+    return result
+
+
 def connect(c, scratch):
+    memory_preflight(c)
     scratch.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
     con.execute('SET threads = ' + str(int(c['threads'])))

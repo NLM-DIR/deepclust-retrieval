@@ -530,6 +530,106 @@
         ],
         "target_count": 32,
         "finished": 1794444657.891067
+      },
+      "memory_recovery": {
+        "status": "first_failed_bucket_retry_running",
+        "diagnosis": "All sixteen initially audited failures exited 137 near 6 GiB RSS. Node diagnostic verifies whole-master cgroup limit 6442450944 bytes despite two slots; original DuckDB budget 6000000000 bytes leaves insufficient headroom. Kernel OOM event text was not available.",
+        "diagnostic_log": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_diagnostic.log",
+        "original_sort_accounting_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/sort_accounting_summary.json",
+        "resource_override": {
+          "changed": 1794446656.3440757,
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qalter",
+            "-l",
+            "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G",
+            "1767485638"
+          ],
+          "verified_resource_list": "hard resource_list:         h_rt=86400,h_vmem=12G,m_mem_free=4G",
+          "duckdb_memory_limit": "6GB",
+          "cgroup_original_limit_bytes": 6442450944,
+          "diagnostic_job": "1767524196",
+          "finalizer_user_hold_retained": true
+        },
+        "retry_configuration": {
+          "attempt_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_retry_20261111",
+          "index_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
+          "tasks": [
+            5,
+            9,
+            11,
+            12,
+            13,
+            24,
+            33,
+            38,
+            40,
+            45,
+            47,
+            68,
+            70,
+            86,
+            89,
+            110
+          ],
+          "expected_worker_sha256": "9762d9f2a438200b890faa01f645074301d6f10fe395bfe10e3f889ee52f32d4",
+          "max_memory_fraction": 0.6,
+          "qstat": "/netmnt/gridengine/current/bin/lx-amd64/qstat",
+          "user": "tolstoy",
+          "original_sort_job": "1767485638",
+          "scheduler": {
+            "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "resources": "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G",
+            "max_parallel_jobs": 4,
+            "project": "unified",
+            "queue": "unified",
+            "parallel_environment": "multicore",
+            "slots": 2
+          },
+          "estimated_new_files_upper_bound": 400,
+          "purpose": "Retry failed sorting only; existing partition data and completed buckets preserved"
+        },
+        "pilot_submission": {
+          "job": "1767526962.1-1:1",
+          "command": [
+            "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+            "-terse",
+            "-N",
+            "dc_acc_retry",
+            "-P",
+            "unified",
+            "-q",
+            "unified",
+            "-pe",
+            "multicore",
+            "2",
+            "-l",
+            "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G",
+            "-t",
+            "1-1",
+            "-tc",
+            "1",
+            "-S",
+            "/bin/bash",
+            "-j",
+            "y",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_retry_20261111",
+            "-cwd",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/memory_retry_20261111/retry.sh"
+          ],
+          "original_task": 5
+        },
+        "pilot_observed_memory": {
+          "duckdb_memory_bytes": 6000000000,
+          "cgroup_limit_bytes": 12884901888,
+          "max_memory_fraction": 0.6,
+          "cgroup_limits": {
+            "/sys/fs/cgroup/memory/UGE/1767526962.1/master/memory.limit_in_bytes": 12884901888
+          }
+        },
+        "tests": "Three indexing fixture tests passed, including v1/v2 cgroup detection, ancestor ceiling, insufficient-headroom rejection, retry refusal for a live task, and rebuilding a failed bucket.",
+        "documentation": "skills/deepclust-retrieval/references/accession-index.md",
+        "source_documentation": "https://duckdb.org/docs/current/guides/performance/oom"
       }
     },
     "DIAMOND_full896_search_20261111": {

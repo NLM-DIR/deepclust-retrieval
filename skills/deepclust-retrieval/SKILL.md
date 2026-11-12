@@ -74,6 +74,11 @@ Choose a fresh output prefix: upstream overwrites `<prefix>.tsv` and `<prefix>.i
 
 ## Retrieve full protein clusters
 
+For persistent accession-to-cluster indexing, read
+[the indexing and memory-recovery procedure](references/accession-index.md).
+It covers file-count permission, cgroup-aware memory headroom, verified completion
+and retries that preserve partitions and completed buckets.
+
 Installed launcher: `/home/tolstoy/.local/bin/deepclust-extract` (upstream `cluster_index.py`). Confirm the large database files exist before promising real sequence extraction:
 
 - `joined_with_index_RowGroupFinal.parquet`: sequence IDs `f0`, amino-acid sequences `f1`, cluster IDs `f2`, global row numbers `f3`.

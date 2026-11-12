@@ -356,3 +356,12 @@ against the checksum-validated completion receipts, then reads only candidate ro
 groups. A negative lookup before completion is prohibited. Source sequence bytes
 are never read by this index. Intermediate partition files are retained and disk
 usage must distinguish them from final sorted buckets.
+
+The external memory budget must leave room beyond DuckDB's buffer manager. The
+example keeps DuckDB at `6GB`, requests `h_vmem=12G`, and enforces a maximum
+fraction of 0.6 against cgroup v1/v2 limits at startup. On the verified farm,
+`h_vmem` limits the whole master process; multiplying it by CPU slots is incorrect.
+Use `retry_accession_sort.py` with an explicit recovery configuration for failed
+buckets, preserving original frozen workers and complete outputs. See the
+[indexing procedure](../../skills/deepclust-retrieval/references/accession-index.md)
+for memory diagnosis, safe retry conditions and file-count permission.

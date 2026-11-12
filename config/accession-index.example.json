@@ -4,6 +4,7 @@
   "partition_tasks": 128,
   "threads": 2,
   "memory_limit": "6GB",
+  "max_memory_fraction": 0.6,
   "max_temp_directory_size": "32GB",
   "max_open_files": 1024,
   "partition_flush_rows": 65536,
@@ -14,6 +15,6 @@
     "qsub": "/path/to/qsub", "python": "/path/to/python",
     "project": "your-project", "queue": "your-queue",
     "parallel_environment": "multicore", "max_parallel_jobs": 16,
-    "resources": "h_rt=24:00:00,h_vmem=6G,m_mem_free=4G"
+    "resources": "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G"
   }
 }

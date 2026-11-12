@@ -1,0 +1,19 @@
+{
+  "attempt_directory": "/path/to/existing/index/retry_attempt",
+  "index_directory": "/path/to/existing/index",
+  "tasks": [1],
+  "expected_worker_sha256": "COPY_FROM_ORIGINAL_MANIFEST",
+  "max_memory_fraction": 0.6,
+  "qstat": "/path/to/qstat",
+  "user": "your-user",
+  "original_sort_job": "ORIGINAL_ARRAY_JOB_ID",
+  "scheduler": {
+    "qsub": "/path/to/qsub",
+    "resources": "h_rt=24:00:00,h_vmem=12G,m_mem_free=4G",
+    "max_parallel_jobs": 4,
+    "project": "your-project",
+    "queue": "your-queue",
+    "parallel_environment": "multicore",
+    "slots": 2
+  }
+}
