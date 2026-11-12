@@ -2,6 +2,193 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "DeepClust_merged_search_revision_20261112": {
+      "status": "complete",
+      "date": "2026-11-12",
+      "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916",
+      "active_summary": {
+        "status": "complete",
+        "shards": 896,
+        "alignment_rows": 68839,
+        "distinct_subjects": 68839,
+        "sha256": "a9aef00c42302e80705ff8aa9e0742471b7836395b6ff443fdbc2ccfb8973f17",
+        "columns": [
+          "qseqid",
+          "sseqid",
+          "pident",
+          "length",
+          "mismatch",
+          "gapopen",
+          "qstart",
+          "qend",
+          "sstart",
+          "send",
+          "evalue",
+          "bitscore",
+          "qlen",
+          "slen",
+          "qcovhsp",
+          "scovhsp"
+        ],
+        "coverage": {
+          "counting_unit": "reported alignment/HSP; every retained row counted once",
+          "query": {
+            "count": 68839,
+            "min_percent": 5.9,
+            "median_percent": 35.5,
+            "max_percent": 100.0
+          },
+          "subject": {
+            "count": 68839,
+            "min_percent": 6.2,
+            "median_percent": 89.1,
+            "max_percent": 100.0
+          },
+          "full_coordinate_coverage": {
+            "query_hsps": 15,
+            "subject_hsps": 2038,
+            "both_hsps": 10
+          },
+          "definition": "qcovhsp/scovhsp are native DIAMOND percentages; full-coordinate counts require endpoints 1 through full sequence length and avoid rounding-based full-coverage claims"
+        },
+        "finished": "2026-11-12T10:34:30.843427-05:00",
+        "merge_revision": "ranking_replay_merge_20261112",
+        "original_alignment_rows": 68586,
+        "added_alignment_rows": 253,
+        "original_rows_preserved": true,
+        "replayed_shards": 100,
+        "original_settings_shards": 796,
+        "replay_extra_options": [
+          "--no-ranking"
+        ],
+        "search_settings_scope": "Mixed merge: explicit replay overrides plus unchanged original shards; see merge_selection.json.",
+        "previous_results": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/before_ranking_replay_merge_20261112",
+        "selection_manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/merge_selection.json",
+        "original_run_timing_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/before_ranking_replay_merge_20261112/summary.json",
+        "total_selected_worker_seconds": 299932.7657153498
+      },
+      "publication_receipt": {
+        "status": "complete",
+        "revision": "ranking_replay_merge_20261112",
+        "started": "2026-11-12T10:34:30.843427-05:00",
+        "backup": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/before_ranking_replay_merge_20261112",
+        "input_sha256": {
+          "config": "5c87bceaad3daa42c88ac04548517be6842d4d1d77d4a5f5ed6107b6eb14e932",
+          "manifest": "3f6b02e438cd3cb4762098a7cbd6a353112731ab49403247d5f5e27a00a6547c",
+          "coverage_module": "c38aaf709bae76b64c220289a703052885c32bc5b764bd5854bfc232553a0d6f"
+        },
+        "script_sha256": "4d757dc340b709398a0f392ca22082c6a6d0041ba5c22a0c2d5c55aa35abfa81",
+        "original_files_sha256": {
+          "diamond.tsv": "34c026fb577de64fc82e089a0b083446da19a1367a00b4a04bbb53202c8cf823",
+          "diamond.with_headers.tsv": "24d2b91c58e9540e872f0b9e108e4bc575cf6dca5dc5b6771b30f5064ac6f92a",
+          "diamond.subject_ids.txt": "901de8b2a535b7414acc24a174c2fc79b578063f3df7bde8d77659e07c22214a",
+          "timing.tsv": "1a6f9132a497b819fca0b481d050b8ef911ac40b481cdafe70e01892c64eb74a",
+          "summary.json": "08c8d60293e84a9dbfd39d63074eb8ce3877a1f7096d2f71c11f0941d8e32fa0",
+          "manifest.json": "3f6b02e438cd3cb4762098a7cbd6a353112731ab49403247d5f5e27a00a6547c"
+        },
+        "output_sha256": {
+          "diamond.tsv": "a9aef00c42302e80705ff8aa9e0742471b7836395b6ff443fdbc2ccfb8973f17",
+          "diamond.with_headers.tsv": "1f8cfc7dc14cc28c0c489f8bea375083cde4f7791cd22cfb2b7c5aac1e320b5a",
+          "diamond.subject_ids.txt": "77e0801c71902aa3fa22c09dee6d99a4216e406465d0b28070241ceb053710c6",
+          "timing.tsv": "75174ac180202d09588a0948b62cddd0f222330f812fcd54e42094b5c719d858",
+          "summary.json": "bba6a68d005f99aea1e393c6bc9d01cf6752feff35cb209b9c06d63478cf4e23",
+          "merge_selection.json": "7ac84fcc5157abe5a6263197de5a67edebb6e0391302847fc42a9bb2b238510a"
+        },
+        "finished": "2026-11-12T10:34:31.672132-05:00",
+        "summary": {
+          "status": "complete",
+          "shards": 896,
+          "alignment_rows": 68839,
+          "distinct_subjects": 68839,
+          "sha256": "a9aef00c42302e80705ff8aa9e0742471b7836395b6ff443fdbc2ccfb8973f17",
+          "columns": [
+            "qseqid",
+            "sseqid",
+            "pident",
+            "length",
+            "mismatch",
+            "gapopen",
+            "qstart",
+            "qend",
+            "sstart",
+            "send",
+            "evalue",
+            "bitscore",
+            "qlen",
+            "slen",
+            "qcovhsp",
+            "scovhsp"
+          ],
+          "coverage": {
+            "counting_unit": "reported alignment/HSP; every retained row counted once",
+            "query": {
+              "count": 68839,
+              "min_percent": 5.9,
+              "median_percent": 35.5,
+              "max_percent": 100.0
+            },
+            "subject": {
+              "count": 68839,
+              "min_percent": 6.2,
+              "median_percent": 89.1,
+              "max_percent": 100.0
+            },
+            "full_coordinate_coverage": {
+              "query_hsps": 15,
+              "subject_hsps": 2038,
+              "both_hsps": 10
+            },
+            "definition": "qcovhsp/scovhsp are native DIAMOND percentages; full-coordinate counts require endpoints 1 through full sequence length and avoid rounding-based full-coverage claims"
+          },
+          "finished": "2026-11-12T10:34:30.843427-05:00",
+          "merge_revision": "ranking_replay_merge_20261112",
+          "original_alignment_rows": 68586,
+          "added_alignment_rows": 253,
+          "original_rows_preserved": true,
+          "replayed_shards": 100,
+          "original_settings_shards": 796,
+          "replay_extra_options": [
+            "--no-ranking"
+          ],
+          "search_settings_scope": "Mixed merge: explicit replay overrides plus unchanged original shards; see merge_selection.json.",
+          "previous_results": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/before_ranking_replay_merge_20261112",
+          "selection_manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/merge_selection.json",
+          "original_run_timing_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/before_ranking_replay_merge_20261112/summary.json",
+          "total_selected_worker_seconds": 299932.7657153498
+        }
+      },
+      "independent_validation": {
+        "status": "verified",
+        "rows": 68839,
+        "distinct_subjects": 68839,
+        "original_rows_preserved": 68586,
+        "investigated_hits_present": 227,
+        "investigated_hits_identical_fields": 227,
+        "other_added_accessions_present": 26,
+        "sha256": "a9aef00c42302e80705ff8aa9e0742471b7836395b6ff443fdbc2ccfb8973f17",
+        "backup_sha256": "34c026fb577de64fc82e089a0b083446da19a1367a00b4a04bbb53202c8cf823",
+        "headered_and_subject_exports_consistent": true
+      },
+      "provenance": {
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/ranking_replay_merge_20261112.complete.json": "6794f5e2ceabb76c2d4fe30b31edb0b969d1fdab09928bd1d2d2ff8a524109a4",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/context_diagnosis/merge.config.json": "5c87bceaad3daa42c88ac04548517be6842d4d1d77d4a5f5ed6107b6eb14e932",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/context_diagnosis/merged_result_validation.json": "c5f6514931c41a2c86b4bb6cbc759bd4d0851a27e82800a7b44044a6de01fdcb",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/merge_selection.json": "7ac84fcc5157abe5a6263197de5a67edebb6e0391302847fc42a9bb2b238510a",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/before_ranking_replay_merge_20261112/snapshot.json": "38cf6bdee91d8ab153718e6fd22e5804c482e51a0ebb08ecf0b31006921d7f92"
+      },
+      "code_sha256": {
+        "scripts/deepclust/merge_shard_replays.py": "4d757dc340b709398a0f392ca22082c6a6d0041ba5c22a0c2d5c55aa35abfa81",
+        "tests/test_merge_shard_replays.py": "9dd044782ac32d116f6f2a4885b42c4586fdbaf310b6256282a1b405b8a74191",
+        "scripts/deepclust/evaluate_representative_search.py": "439b9dbf1f2abb0fc9e758e3450ee2d23e2947aa3b362a64ff324d31e43910e5"
+      },
+      "interpretation": "Active merged full-search results now contain the 100 no-ranking shard replays and 796 unchanged original shards. The 68,586-row baseline is backed up; earlier sequence-deduplicated comparison statistics refer to that baseline.",
+      "validation": "All 896 source outputs validated by receipt/checksum; replacement commands checked; every original row preserved with multiplicity; all 227 alignments match all 16 fields; 26 additional accessions included; headered and subject exports agree; two preservation fixtures passed.",
+      "publication_checksums": {
+        "docs/project-report.md": "da911bdd6f552741a57e0090fd1418d004f02628b211281a742db3eeb742672c",
+        "reports/project_report.pdf": "b4a504092722327b613439a51e709f0e3d5d2d13fceb04f68724320c43caf8c5"
+      },
+      "timing_compatibility": "Evaluator leaves wall time and speed ratio unset for a mixed-replay summary instead of using obsolete baseline timing; three evaluator fixtures passed."
+    },
     "DeepClust_adaptive_ranking_diagnosis_20261112": {
       "status": "complete",
       "date": "2026-11-12",

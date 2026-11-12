@@ -485,6 +485,19 @@ sequence-deduplication comparison. These are results for the 100 affected shards
 not a rerun of all 896 volumes. Earlier full-versus-representative percentages
 remain comparisons to the original full-search output.
 
+At the user's request, the active merged full-search files were updated on
+12 November with these 100 replay outputs and the unchanged outputs of the
+other 796 shards. The active result now contains **68,839 rows and 68,839 distinct
+subject accessions**, including all 227 investigated proteins and the 26 other
+new accessions. All 68,586 original rows are preserved. `diamond.tsv`,
+`diamond.with_headers.tsv`, `diamond.subject_ids.txt`, `summary.json` and
+`timing.tsv` agree; `merge_selection.json` records the exact source selected for
+every shard. The previous merged files and their checksums are preserved in
+`before_ranking_replay_merge_20261112/` under the original full-search directory.
+The earlier sequence-deduplicated comparisons use that preserved original
+snapshot; their counts have not been relabeled as a new all-volume ranking-disabled
+search. The active merge's SHA-256 is recorded in the consolidated evidence.
+
 DIAMOND ranks seed-hit targets by ungapped score, then extends candidate chunks.
 Its adaptive stopping rule can terminate processing after an unproductive chunk,
 leaving lower-ranked candidates unextended even when their final gapped alignments

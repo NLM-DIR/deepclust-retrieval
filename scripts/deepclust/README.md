@@ -512,3 +512,19 @@ the explicit list of completed replay `receipts`, expected `extra_options`, and
 proteins separately from additional replay hits; a replay of affected shards
 is not a new complete search of every database volume. The consolidated evidence
 and project report contain the measured results and their scope.
+
+To publish completed replay outputs into an existing original merge, use
+`merge_shard_replays.py --config /absolute/merge.json`. Its external config
+supplies `run`, a fresh `backup` directory, `expected_original_sha256`, the
+original runner as `coverage_module`, explicit `replay_receipts`, `extra_options`,
+`revision`, and `receipt_name`. It verifies all original and replacement shards,
+rejects loss or modification of any original row (including duplicate counts),
+backs up the old merged files, and republishes raw/headered TSV, subject IDs,
+coverage summary and selected-source timing. `merge_selection.json` records the
+mixed selection; original shard outputs and receipts remain immutable. This is
+a one-time publication onto the original merged snapshot, not an implicit full
+rerun. Do not regenerate this revised merge with the legacy original-only merger,
+which does not know about replay overrides. Baseline analyses must use the backup
+snapshot; new comparisons must pin the revised merge checksum.
+Mixed merges have no single search wall-time benchmark. The evaluator leaves
+that duration and its speed ratio unset instead of reusing an obsolete timing.
