@@ -2,6 +2,341 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Shared_search_first_three_gap_analysis_20261112": {
+      "analyzed": "2026-11-12T16:04:44.430989-05:00",
+      "configuration": {
+        "shared_audit": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/protein_retrieval_audit.tsv.gz",
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/first_three_analysis",
+        "mgnify": {
+          "header_files": [
+            {
+              "matches": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_1/mgy_seq_headers_1.tsv.gz.matches.tsv",
+              "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_1/mgy_seq_headers_1.tsv.gz.complete.json"
+            },
+            {
+              "matches": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_2/mgy_seq_headers_2.tsv.gz.matches.tsv",
+              "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_2/mgy_seq_headers_2.tsv.gz.complete.json"
+            },
+            {
+              "matches": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_3/mgy_seq_headers_3.tsv.gz.matches.tsv",
+              "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_3/mgy_seq_headers_3.tsv.gz.complete.json"
+            },
+            {
+              "matches": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_4/mgy_seq_headers_4.tsv.gz.matches.tsv",
+              "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_4/mgy_seq_headers_4.tsv.gz.complete.json"
+            }
+          ],
+          "assembly_manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_parent_cache_audit.json",
+          "alias_delimiters": [
+            "-"
+          ],
+          "validate_cached_records": true
+        },
+        "jgi": {
+          "project_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/cache.sqlite",
+          "catalogue": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/metadata.sqlite",
+          "live_probe": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/first_three_analysis/img14_live_probe.json"
+        },
+        "agnostos": {
+          "aws_coverage": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_AWS_requested_coverage_20261109.json",
+          "aws_alignments": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/alignments.tsv",
+          "hmasm2_manifest": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_missing_143_HMASM2_manifest_20261109.tsv",
+          "ena_manifest": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_missing_ENA_preferred_candidate_assemblies_20261109.tsv"
+        }
+      },
+      "summary": {
+        "mgnify": {
+          "requested": 3678,
+          "protein_groups": {
+            "cached_identifier_and_coordinates_match": 198,
+            "cached_assembly_identifier_not_resolved": 419,
+            "historical_header_but_no_cached_assembly": 446,
+            "no_parsed_historical_header": 2615
+          },
+          "historical_assemblies": 804,
+          "unparsed_header_proteins": 0,
+          "matched_locations": 226,
+          "matched_contigs": 226,
+          "all_known_locations_index_matched_proteins": 177,
+          "partially_index_matched_proteins": 21,
+          "validated_cached_full_records": 226,
+          "validated_cached_bases": 3168327,
+          "mapping_evidence": {
+            "unique_original_contig_id_prefix": 226
+          },
+          "source_receipts": [
+            {
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_1/mgy_seq_headers_1.tsv.gz.complete.json",
+              "sha256": "303818ebf48820c655a5c490cd1cd26b9bab29895f229405e3e2ca24e918d248",
+              "matches_sha256": "62fa2534eb1764f1d19374317220249fe89227ea77be34b0e2aa8f7980752111"
+            },
+            {
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_2/mgy_seq_headers_2.tsv.gz.complete.json",
+              "sha256": "7fb10b5983912cd0131d5a504b7aef006efafe1737259885b848fb426e6d2709",
+              "matches_sha256": "a7ab5dc6fc8992ddff2f668592090576f47de0d61df3620bea356ab44f1228c7"
+            },
+            {
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_3/mgy_seq_headers_3.tsv.gz.complete.json",
+              "sha256": "7272109afc408f57b3c4e638a82a17b99969915012a9731584aa7fd73d75c451",
+              "matches_sha256": "b48f93986b372e198752ceaadf4399eeeb846ed4cc0906d33f7d78054a757eb4"
+            },
+            {
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_4/mgy_seq_headers_4.tsv.gz.complete.json",
+              "sha256": "8d20281d5026891cea4adad31397c8648ca6dbd3a0c2f42b7e054b5943f789c3",
+              "matches_sha256": "7a2feecfa5fa17139228ad77e1072b4fb1e2691996a023833c87535962854f17"
+            }
+          ],
+          "interpretation": "Exact historical header plus unique delimiter-qualified original contig ID. Optional validation reads complete cached DNA; no production export or state update."
+        },
+        "jgi": {
+          "requested": 2096,
+          "unknown_taxon_proteins": 2082,
+          "identifier_classes": {
+            "Ga": 32,
+            "JGI": 546,
+            "other_legacy": 631,
+            "loc": 873
+          },
+          "distinct_nonloc_project_labels": 190,
+          "labels_by_class": {
+            "Ga": 3,
+            "JGI": 112,
+            "other_legacy": 75
+          },
+          "known_taxon_projects": {
+            "Ga0070751": {
+              "proteins": 4,
+              "project_key": "IMG_3300007640",
+              "files": [
+                {
+                  "version": "7ff3d5caa462847b5bb7d394dd9c45b263484df87ba5d41ffa200436b18e4645",
+                  "name": "78514.assembled.fna",
+                  "role": "nucleotide",
+                  "bytes": 722117366
+                }
+              ]
+            },
+            "Ga0070752": {
+              "proteins": 5,
+              "project_key": "IMG_3300007345",
+              "files": [
+                {
+                  "version": "7e4aa851588c59f394269140a1e82ad3c632df3e58c1953c523cdc5f12cf34ba",
+                  "name": "77440.assembled.fna",
+                  "role": "nucleotide",
+                  "bytes": 754417983
+                }
+              ]
+            },
+            "Ga0075460": {
+              "proteins": 5,
+              "project_key": "IMG_3300007234",
+              "files": [
+                {
+                  "version": "3463e8797c793e82e845089761348b3b33d40fce4c0c9433583003a9108b3535",
+                  "name": "77580.assembled.fna",
+                  "role": "nucleotide",
+                  "bytes": 734031702
+                }
+              ]
+            }
+          },
+          "unverified_compound_label_candidates": [
+            {
+              "legacy_label": "Ga0004534J46558",
+              "proteins": 2,
+              "gold_id": "Ga0004534",
+              "name": "Metatranscriptome of biogas fermentation microbial communities from Germany - Plant 1 RNA1 (Metagenome Metatranscriptome)",
+              "taxa": "3300003306",
+              "verified_crosswalk": false
+            },
+            {
+              "legacy_label": "Ga0006576J49610",
+              "proteins": 3,
+              "gold_id": "Ga0006576",
+              "name": "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-6-R (Metagenome Metatranscriptome, Counting Only)",
+              "taxa": "3300003328",
+              "verified_crosswalk": false
+            }
+          ],
+          "live_probe": {
+            "requested": 14,
+            "error": "browser_auth_required"
+          }
+        },
+        "agnostos": {
+          "requested": 742,
+          "hmp": {
+            "proteins": 683,
+            "samples": 279,
+            "older_aws_samples": 179,
+            "older_aws_proteins": 419,
+            "missing_aws_samples": 100,
+            "missing_aws_proteins": 264,
+            "missing_samples_with_hmasm2_manifest": 100,
+            "proteins_with_existing_similarity_candidates": 395,
+            "proteins_with_full_query_identical_hsp": 114,
+            "older_aws_proteins_without_candidate": 24,
+            "newer_ena_alternative_samples": 3,
+            "newer_ena_alternative_proteins": 7
+          },
+          "osd": {
+            "proteins": 16,
+            "samples": 12,
+            "by_sample": {
+              "OSD171_2014-06-25_3m_NPL022": 1,
+              "OSD173_2014-06-25_3m_NPL022": 1,
+              "OSD178_2014-06-24_3m_NPL022": 2,
+              "OSD182_2014-06-24_3m_NPL022": 1,
+              "OSD184_2014-06-24_3m_NPL022": 1,
+              "OSD185_2014-06-24_3m_NPL022": 1,
+              "OSD29_2014-06-21_0.2m_NPL022": 2,
+              "OSD43_2014-06-21_0m_NPL022": 1,
+              "OSD46_2014-06-21_0m_NPL022": 1,
+              "OSD56_2014-06-24_0m_NPL022": 1,
+              "OSD64_2014-06-21_1m_NPL022": 3,
+              "OSD91_2014-06-21_2m_NPL022": 1
+            }
+          },
+          "malaspina": {
+            "proteins": 21,
+            "samples": 12,
+            "by_sample": {
+              "ICM0006MP0311": 1,
+              "ICM0011MP0321": 2,
+              "ICM0019MP1421": 5,
+              "ICM0026MP1529": 1,
+              "ICM0033MP1684": 2,
+              "ICM0045MP2241": 2,
+              "ICM0050MP2815": 1,
+              "ICM0053MP2821": 1,
+              "ICM0060MP0540": 1,
+              "ICM0061MP0778": 2,
+              "ICM0073MP0888": 1,
+              "ICM0132MP2122": 2
+            }
+          },
+          "gos_reads": 22,
+          "interpretation": "Existing similarity candidates and newer assemblies do not establish the original AGNOSTOS parent. No new alignment or translation."
+        }
+      },
+      "shared_audit_sha256": "639cf6e471021ca7bdf2826ec06e4aca1fef4f2135c53cff2700c42018fce796",
+      "script_sha256": "3921e6bca8a4099cc6d7001a30823b653027954609af777c90b62459b8a111de",
+      "details_sha256": "f6fdb4d4536a3ba94ae399987405dd9fffecb9eff5bc0fe2cb1922ac8d422e2e",
+      "production_state_updated": false,
+      "translation_performed": false,
+      "jgi_annotation_inventory": [
+        {
+          "project": "Ga0070751",
+          "taxon": "3300007640",
+          "nucleotide": "78514.assembled.fna",
+          "files": [
+            {
+              "file_id": "56b378540d878559e2873160",
+              "name": "78514.assembled.gff",
+              "bytes": 250440692,
+              "status": "RESTORED",
+              "md5": "c8f16a06e4dcc17ba7e98910f8ac96b3",
+              "official_project": "Ga0070751",
+              "official_taxon": "3300007640"
+            }
+          ]
+        },
+        {
+          "project": "Ga0070752",
+          "taxon": "3300007345",
+          "nucleotide": "77440.assembled.fna",
+          "files": [
+            {
+              "file_id": "569ccdde0d8785737066f20f",
+              "name": "77440.assembled.gff",
+              "bytes": 250453835,
+              "status": "RESTORED",
+              "md5": "3581ddeddd0456341fa9b185fab4dd12",
+              "official_project": "Ga0070752",
+              "official_taxon": "3300007345"
+            }
+          ]
+        },
+        {
+          "project": "Ga0075460",
+          "taxon": "3300007234",
+          "nucleotide": "77580.assembled.fna",
+          "files": [
+            {
+              "file_id": "56a30fe90d878559e286c07c",
+              "name": "77580.assembled.gff",
+              "bytes": 301534184,
+              "status": "PURGED",
+              "md5": "4ad37b0faf0affaa365b4dfa71bc1201",
+              "official_project": "Ga0075460",
+              "official_taxon": "3300007234"
+            }
+          ]
+        }
+      ],
+      "live_service_probe": {
+        "checked": "2026-11-12T16:00:53.262831-05:00",
+        "http": [
+          {
+            "url": "https://hmpdcc.s3.amazonaws.com/hmp1/hhs/microbiome/wms/analysis/community_prof/metaphlan2_2017/hmp1-II_metaphlan2-mtd-qcd.pcl.bz2",
+            "status": 403,
+            "content_type": "application/xml",
+            "snippet": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AllAccessDisabled</Code><Message>All access to this object has been disabled</Message><RequestId>249RJQGR4E08X57W</RequestId><HostId>11SNXYxfVfNz7PSBxJQsyuAJZGDK6wVRF0QUDcVdtGV1SQRWkN1vnISifx/Nk//FZBRHDtIizwo=</HostId></Error>"
+          },
+          {
+            "url": "https://data.ocean-sampling-day.org/OSD2014/",
+            "status": 206,
+            "content_type": "text/html; charset=utf-8",
+            "snippet": "<!DOCTYPE html>\n<html>\n    <head>\n        <title>RO-Crate preview index for ocean-sampling-day/OSD2014</title>\n        <meta name=\"description\" content=\"Index page for the rocrates in this repository\" />\n        <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n        <meta name=\"author\" content=\"@cedricdcc\" />\n        <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css\" integrity=\"sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65\" crossorigin=\"anonymous\" />\n        <link href=\"https://open-science.vliz.be/rocrate-preview-widget/static/css/main.css\" rel=\"stylesheet\">\n        <script defer=\"defer\" src="
+          },
+          {
+            "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BSST457",
+            "status": 200,
+            "content_type": "application/json;charset=UTF-8",
+            "snippet": "{\n  \"accno\" : \"S-BSST457\",\n  \"attributes\" : [ {\n    \"name\" : \"Title\",\n    \"value\" : \"Deep ocean metagenomes provide insight into the metabolic architecture of bathypelagic microbial communities. Supplementary materials\"\n  }, {\n    \"name\" : \"ReleaseDate\",\n    \"value\" : \"2021-04-29\"\n  } ],\n  \"section\" : {\n    \"type\" : \"Study\",\n    \"attributes\" : [ {\n      \"name\" : \"Title\",\n      \"value\" : \"Deep ocean metagenomes provide insight into the metabolic architecture of bathypelagic microbial communities. Supplementary materials\"\n    }, {\n      \"name\" : \"Description\",\n      \"value\" : \"Bathypelagic gene collection (M-GeneDB), Metagenome Assembled Genomes (MAGs) sequences and associated data from 58 met"
+          },
+          {
+            "url": "https://files.jgi.doe.gov/img_file_list/?img_taxon_oid=3300007640",
+            "status": 206,
+            "content_type": "application/json",
+            "snippet": "{\"timings\":{\"total\":\"0.942\",\"file_fetch\":\"0.556\",\"organisms\":\"0.184\",\"facets\":\"0.197\",\"count_file_total\":\"0.197\"},\"hits_total\":61,\"file_total\":103,\"unique_file_total\":103,\"total\":1,\"prioritized_file_total\":103,\"prioritized_total\":1,\"num_tape_files\":97,\"score_threshold\":8.0,\"start\":1,\"end\":1,\"next_page\":false,\"max_page_size\":50,\"cursor_id\":\"97bfd22d643e9668d6b8e1e7d6441ac0a9bb62e40a1ef9e070c242e779c4e3d3:1\",\"organisms\":[{\"agg\":\"IMG_AP\",\"agg_id\":1064167,\"kingdom\":\"img\",\"label\":\"Metagenome\",\"top_hit\":{\"_id\":\"5e4c3be7211eb3bdb2b35979\",\"_highlight\":null,\"metadata\":{\"proposal\":{\"award_doi\":\"10.46936/10.25585/60000748\",\"year\":2015,\"pi\":{\"country\":\"United States\",\"institution\":\"Clemson University\",\""
+          }
+        ],
+        "dns": {
+          "host": "mb3is.megx.net",
+          "error": "[Errno -2] Name or service not known"
+        }
+      },
+      "validation_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/first_three_analysis/mgnify_cached_sequence_validation.json",
+      "artifact_sha256": {
+        "config.json": "c21c1ff830e11530e7006d7caf12867680db8da27a0b6cad3ce59a8a066c46e1",
+        "details.json.gz": "f6fdb4d4536a3ba94ae399987405dd9fffecb9eff5bc0fe2cb1922ac8d422e2e",
+        "summary.json": "8fe9ce73e3a186f86ca6d4b8ab8e8e04f3d89500a3b1a92f850d24d1fa63c203",
+        "img14_live_probe.json": "39c492964473c1100b4b67347d6a155fd192fe6428bea3707f25dbee86afa0d0",
+        "img_gff_inventory.json": "7e6ed976f75b4d863a3b0e00a8a87f3917b47c00d9190be4b82f46907b277890",
+        "public_service_probes.json": "a592578610b6aa6b469d6b2a25c998bf6fd719d20d298cf1a7333d57c227cf0f",
+        "mgnify_cached_sequence_validation.json": "c471623b2eb1b2f3017dba686c7182d19451ab291a5b5d2db0ea6cd73d4c567e"
+      },
+      "artifact_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/first_three_analysis",
+      "input_sha256": {
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/protein_retrieval_audit.tsv.gz": "639cf6e471021ca7bdf2826ec06e4aca1fef4f2135c53cff2700c42018fce796",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_1/mgy_seq_headers_1.tsv.gz.matches.tsv": "62fa2534eb1764f1d19374317220249fe89227ea77be34b0e2aa8f7980752111",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_1/mgy_seq_headers_1.tsv.gz.complete.json": "303818ebf48820c655a5c490cd1cd26b9bab29895f229405e3e2ca24e918d248",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_2/mgy_seq_headers_2.tsv.gz.matches.tsv": "a7ab5dc6fc8992ddff2f668592090576f47de0d61df3620bea356ab44f1228c7",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_2/mgy_seq_headers_2.tsv.gz.complete.json": "7fb10b5983912cd0131d5a504b7aef006efafe1737259885b848fb426e6d2709",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_3/mgy_seq_headers_3.tsv.gz.matches.tsv": "b48f93986b372e198752ceaadf4399eeeb846ed4cc0906d33f7d78054a757eb4",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_3/mgy_seq_headers_3.tsv.gz.complete.json": "7272109afc408f57b3c4e638a82a17b99969915012a9731584aa7fd73d75c451",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_4/mgy_seq_headers_4.tsv.gz.matches.tsv": "7a2feecfa5fa17139228ad77e1072b4fb1e2691996a023833c87535962854f17",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/headers_4/mgy_seq_headers_4.tsv.gz.complete.json": "8d20281d5026891cea4adad31397c8648ca6dbd3a0c2f42b7e054b5943f789c3",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/mgnify/metadata_misses_20261109/legacy_parent_cache_audit.json": "8c145d0b13f9f5266055718c5c24ed3c85b728391c938906621c759897025ac8",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/shared_hit_retrieval_review/first_three_analysis/img14_live_probe.json": "39c492964473c1100b4b67347d6a155fd192fe6428bea3707f25dbee86afa0d0",
+        "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_AWS_requested_coverage_20261109.json": "c3af53b5e94b403ef0d5ef5cba026ce5f7f15535664d8251f425f7edf5336317",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/agnostos/hmp_aws_tblastn_all_20261109/alignments.tsv": "4a595d96034b2f2b968cd51e90e831b43815a3868624150555e7a2b3dde639fe",
+        "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_missing_143_HMASM2_manifest_20261109.tsv": "d98681e96f2bfff022060c4d015f78b98169434e726a18aca766268e905f8001",
+        "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/HMP_missing_ENA_preferred_candidate_assemblies_20261109.tsv": "37b97d4c51a16da51751e740162c995bc4861b0d5ca4e1e894cee1a6a495e85f"
+      }
+    },
     "Shared_search_hit_retrieval_20261112": {
       "updated": "2026-11-12T14:56:18.298990-05:00",
       "scope": "Exact accession intersection of member-filtered representative expansion and fresh full DIAMOND; no coverage filter.",

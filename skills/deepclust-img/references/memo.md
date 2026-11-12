@@ -27,6 +27,17 @@ appendix, not the primary bulk procedure.
 
 ## Exact requests and inputs
 
+`taxon_not_in_official_catalogues` means the implemented local alias/GOLD lookup
+did not resolve the requested ID; it does not establish deletion from JGI.
+Legacy `loc_...`, JGI and compound Ga/J labels require an official crosswalk.
+An apparent GOLD prefix is a candidate only; never trim a suffix and promote
+the result to a verified taxon assignment. For known-taxon mapping failures,
+check compatible annotation availability separately from already cached FASTA.
+Requesting only the exact GFF can avoid redownloading a project bundle. Scan only
+the supplied protein IDs. IMG browser authentication and public Data Portal
+inventory availability are independent. The cleaned-set analysis and live file
+states are preserved in `Shared_search_first_three_gap_analysis_20261112`.
+
 Project acquisition is source-only: `ProjectCache.prepare_sources()` and
 `unpack_bundle()` must not call whole-project gene indexing. The ranked and
 restoration workers cache verified files. The retained

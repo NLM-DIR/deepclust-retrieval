@@ -787,6 +787,123 @@ the compressed per-protein audit path/checksum. This audit checks saved task and
 contig receipts; it does not repeat provider requests, rehash source FASTA bytes,
 perform translation or establish that every possible occurrence was discovered.
 
+## Detailed analysis of the first three unresolved sources
+
+This November 12 analysis uses only the **54,316 shared search hits** above.
+It rechecks the unresolved subset against historical mappings, existing source
+indexes and current service responses. It does not change production retrieval
+totals, launch bulk downloads, infer parent IDs from sequence similarity, or
+perform translation. Evidence: `Shared_search_first_three_gap_analysis_20261112`.
+
+### MGnify: historical release mapping and cached contig identities
+
+The 3,678 release-metadata misses partition into four disjoint groups:
+
+| Finding | Proteins | Next operation |
+|:--|--:|:--|
+| Historical header maps to a validated full contig already cached | 198 | Merge checked records through the normal retrieval/export workflow |
+| Historical header exists; assembly is cached, but its contig identifiers do not match | 419 | Resolve the original processed-FASTA namespace or an official identifier crosswalk |
+| Historical header exists; no indexed assembly in the saved cache inventory | 446 | Locate and acquire the exact original processed assembly |
+| No match in the four completed 2019_05 header scans | 2,615 | Investigate additional historical release membership; do not classify as deleted |
+
+The matching historical headers cover **1,063 proteins and 804 assemblies**;
+none of these selected headers failed parsing. This is an exact MGYP lookup,
+not a similarity search. The 198 proteins map to **226 complete contigs**, totaling
+**3,168,327 nt**. Every matching record was read from cache and checked for the
+expected identifier, full indexed length and valid nucleotide alphabet. The
+match uses a unique, hyphen-delimited extension of the complete original contig
+identifier, not an ordinal inferred from a different assembly.
+
+For example, the original header for `MGYP001024513887` identifies
+`ERZ778607.62720`; the cached full record is
+`ERZ778607.62720-NODE-62720-length-2395-cov-2.802137`, **2,395 nt**.
+All known historical occurrences were matched for **177 proteins**. The other
+**21** have at least one validated contig but additional unmatched occurrences.
+These are validated recovery candidates, not yet merged production results.
+
+The 419 identifier failures are a different problem. For example,
+`MGYP000002360451` points to `ERZ650125.20854`, while the inspected cached assembly
+uses `ENA-OVKD...NODE-...` identifiers. The requested original identifier was not
+found. Sharing an ERZ accession does not establish a numeric contig crosswalk.
+Use the original processed FASTA or an authoritative mapping; do not select the
+20,854th record or substitute a sequence-similarity match. MGnify documents the
+protein-to-assembly/contig relationships and historical original-header exports
+in its [2020 resource paper](https://doi.org/10.1093/nar/gkz1035) and
+[current protein metadata documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-parquet-queries.html).
+
+### IMG/M: legacy identifiers and three known projects
+
+The **2,082 unresolved taxon identities** comprise 873 `loc_...` accessions,
+546 `JGI...` legacy accessions, 631 other legacy accessions, and 32 accessions
+starting with `Ga`. Excluding the `loc_...` IDs, these span **190 distinct project
+labels**. The current resolver checks verified common mappings, exact project
+aliases and GOLD analysis IDs; it cannot resolve every legacy identifier format.
+Thus `taxon_not_in_official_catalogues` is a result of the checked local lookup
+routes, not proof that JGI has deleted the protein or project.
+
+Five proteins have compound labels `Ga0004534J46558` or `Ga0006576J49610`.
+Their apparent GOLD prefixes exist in the local catalogue, with taxa 3300003306
+and 3300003328 respectively. These are **unverified candidate crosswalks**:
+the suffix must not simply be stripped and the assignment accepted. Both
+candidate projects are metatranscriptomes, so genomic-context claims would also
+require care. The other 27 Ga-prefixed proteins belong to `Ga0307245`, which is
+absent from the checked local analysis catalogue.
+
+All **14 known-taxon mapping failures** are in three Delaware River/Bay projects.
+Their complete assembled FASTAs are cached, but matching GFF annotations are not.
+Fresh Data Portal inventory responses identify these exact compatible files:
+
+| Project / taxon | Proteins | Matching annotation | Bytes | Current inventory state |
+|:--|--:|:--|--:|:--|
+| Ga0070751 / 3300007640 | 4 | 78514.assembled.gff | 250,440,692 | RESTORED |
+| Ga0070752 / 3300007345 | 5 | 77440.assembled.gff | 250,453,835 | RESTORED |
+| Ga0075460 / 3300007234 | 5 | 77580.assembled.gff | 301,534,184 | PURGED; restoration needed |
+
+The three annotations total **802,428,711 bytes**. An annotation-only acquisition
+could test the official mappings for all 14 without redownloading the assemblies
+or building a project-wide gene index. Nine proteins have a matching annotation
+listed ready; five require its tape restoration. File availability does not yet
+prove that these requested IDs occur in the annotation. No restoration or download
+was submitted during this analysis. The live browser mapping recheck returned
+`browser_auth_required`; renewed IMG browser authentication is needed for that
+route. The separate public Data Portal inventory remained accessible.
+
+### AGNOSTOS: original assemblies versus alternative candidates
+
+The **742 proteins without full contigs** comprise 683 HMP, 21 Malaspina,
+16 OSD and 22 GOS read-only recoveries. HMP covers **279 samples**:
+
+- **419 proteins across 179 samples** are covered by the older AWS SOAP-assembly
+  collection. Existing completed TBLASTN output has candidates for 395 proteins,
+  including 114 with a 100%-identity HSP spanning the full query coordinates;
+  24 have no candidate. These relationships are not verified original AGNOSTOS
+  parents, and the analysis performed no new alignment or translation.
+- **264 proteins across 100 samples** are absent from that older collection.
+  All 100 samples have preserved HMASM2 file-manifest entries. The manifest proves
+  original file names/checksums exist; it does not establish downloadable payloads.
+  A fresh probe of the support-published `hmpdcc` object still returns HTTP 403
+  `AllAccessDisabled`. The cause of that provider failure remains unknown.
+- Newer ENA assembly candidates cover **seven proteins across three samples**:
+  SRS011084, SRS017007 and SRS147126. They remain alternative assemblies, not an
+  official original-contig crosswalk.
+
+The **16 OSD proteins span 12 samples**. The
+[OSD metadata portal](https://data.ocean-sampling-day.org/OSD2014/) still responds,
+but the documented assembly host `mb3is.megx.net` fails DNS resolution in the
+current environment. The **21 Malaspina proteins span 12 samples**. The
+[BioStudies S-BSST457 metadata API](https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BSST457)
+responds, but this does not resolve the original AGNOSTOS RAY-Meta contig IDs to
+the newer assembly products. The 22 GOS records are original Sanger reads;
+they cannot be promoted to assembled contigs by changing a status label.
+
+The most direct next work is therefore to integrate the **198 locally validated
+MGnify recoveries**, then test the **14 IMG identifiers against their exact
+annotations**. AGNOSTOS needs source-version and identifier reconciliation;
+repeating downloads alone does not resolve its main gap. Reproduction uses
+`analyze_shared_retrieval_gaps.py --config /absolute/config.json`. The configuration,
+source receipts, per-protein diagnostics, full-record checksums and live probes
+are retained under the artifact directory recorded in the consolidated evidence.
+
 ## Earlier expanded-input audits
 
 The following paragraphs retain the original, broader expansion scope. They are

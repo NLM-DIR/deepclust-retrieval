@@ -78,6 +78,17 @@ https://docs.mgnify.org/src/docs/mgnify-proteins-parquet-queries.html
 
 ## Evidence and maintenance
 
+For a cleaned shared-search subset, use `analyze_shared_retrieval_gaps.py` with
+the compressed shared-hit audit, complete historical-header scan receipts and
+saved processed-assembly inventory. Separate absent historical IDs, uncached
+assemblies, incompatible contig namespaces, and validated cached full records.
+The configured hyphen-delimited original-ID extension must have a unique match;
+do not replace it with ordinal matching. Count proteins with at least one parent
+separately from those with every known historical occurrence matched. The latest
+analysis read and validated complete cached DNA without translation; these
+candidates are not yet merged production recoveries. Counts and source fingerprints
+are in `Shared_search_first_three_gap_analysis_20261112` and the canonical report.
+
 Current counts, dated provider failures and result fingerprints belong in the
 single `data/project-evidence.json` and `docs/project-report.md`, rather than in
 appended progress logs here. Preserve historical receipts; replace obsolete

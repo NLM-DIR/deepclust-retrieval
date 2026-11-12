@@ -182,6 +182,16 @@ contig mapping. No official RAY-to-newer-contig crosswalk was found.
 
 ## Evidence and restart
 
+For a cleaned shared-search subset, intersect the exact requested accessions with
+the preserved AWS coverage, HMASM2 file and ENA alternative manifests, plus the
+completed HMP alignment table. Do not reuse all-expansion denominators. Require
+full query endpoints and alignment length as well as 100% identity before calling
+an existing HSP full-query identical; rounded coverage alone is insufficient.
+Even that match remains candidate evidence for original-parent identity. Keep
+GOS read recoveries outside assembled-contig totals. The reusable read-only
+`analyze_shared_retrieval_gaps.py` and evidence entry
+`Shared_search_first_three_gap_analysis_20261112` preserve the current partition.
+
 The example's authoritative task counts, completed release inventory, HMP AWS
 candidate search, missing-sample manifests and web probes are distinct records
 in `data/project-evidence.json`. Their full input/config/output fingerprints and

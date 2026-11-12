@@ -186,6 +186,16 @@ joins exact accessions, excludes read-only recoveries from full-record totals an
 keeps IMG/VR as a non-additive subset. The current configuration and results are
 under `Shared_search_hit_retrieval_20261112` in `data/project-evidence.json`.
 
+`analyze_shared_retrieval_gaps.py --config /absolute/job.json` investigates the
+remaining MGnify, IMG and AGNOSTOS gaps within that audit. It checks historical
+MGYP headers against existing contig indexes, optionally reads full cached DNA,
+classifies IMG legacy identifiers, and intersects HMP assembly/candidate manifests.
+It writes two audit artifacts and does not change production states or translate
+proteins. Pass all source paths and the allowed historical-ID delimiter explicitly.
+Results and the live-probe receipts are recorded under
+`Shared_search_first_three_gap_analysis_20261112`; recovered candidates remain
+separate from production retrieval counts until integrated.
+
 `map_img_requested_proteins.py --config /absolute/job.json` is the primary
 known-taxon mapper: Expanded Gene List HTML → paginated JSON, 50 proteins per
 batch and three concurrent batches in the verified configuration. It reuses
