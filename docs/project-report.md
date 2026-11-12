@@ -302,8 +302,8 @@ The remaining 1,708 comprise the same **1,705 proteins in 117 unselected cluster
 and three retained accessions absent from Parquet:
 `HostAssociated_JGI_Ga0224413_100163554`,
 `HostAssociated_JGI_Ga0257091_101993541`, and
-`HostAssociated_JGI_Ga0268252_11424142`. Their sequences have not been established
-as absent from the complete Parquet sequence set.
+`HostAssociated_JGI_Ga0268252_11424142`. The complete-sequence comparison below
+resolves all three under other expanded accessions; their sequences are present.
 
 Identical alignment statistics alone are insufficient: **1,511 candidate groups
 contain different full sequences**. Seven of the 12,482 direct-only accessions
@@ -319,6 +319,185 @@ accession. Original hit tables remain intact. The reusable script is
 `compare_hit_sequence_duplicates.py`; its audit retains all sixteen original
 columns, sequence SHA-256, retained accession and exclusion flags. Evidence:
 `DeepClust_sequence_duplicate_comparison_20261111`.
+
+**Why the remaining clusters were not expanded**
+
+The reusable `evaluate_representative_search.py` procedure was run on this query,
+reusing the completed searches and verified duplicate audit. All **117 missed
+cluster representatives are present** in the representative BLAST database.
+None of their 1,705 hit members is its own representative, so these are not
+singleton cases. The three accession-only differences are resolved by the later
+complete-sequence comparison; exact accession lookup alone did not recover them.
+
+The diagnostic retains DIAMOND 2.2.8, very-sensitive settings, BLOSUM62 and 11/1
+gap penalties. It runs seeded search at the original 0.01 cutoff, permissive
+seeded search, and exhaustive `--swipe` alignments with a diagnostic reporting
+limit of 1e20. Exhaustive runs use each original database size: 170,880,450,020
+residues for representatives and 3,489,288,897,912 for the full database. The
+small 117-sequence subset's size is never substituted into these E-values.
+Full gapped alignments, raw scores, bit scores, coordinates and coverage are saved.
+
+Seeded replay at 0.01 again returns no representative hits. Exhaustive alignment
+reports scores for all 117: **116 representatives still fail the original cutoff**,
+accounting for **1,704 missed members**. One representative,
+`HostAssociated_JGI_Ga0257077_104787072`, scores 49.3 bits with E=0.00977 in the
+representative search space, but is missed by seeded search even with permissive
+reporting. Its cluster contributes one member. This establishes a seeded versus
+exhaustive discrepancy; the specific internal heuristic responsible is not isolated.
+In the full database search space that representative's E-value is 0.199.
+
+| Missed representative | Members missed | Best member / repr bits | Repr E-value |
+|---|---:|---:|---:|
+| Environmental_JGI_Aquatic_Ga0133547_100232134 | 734 | 84.3 / 37.0 | 554 |
+| Mgnify_MGYP001622982444 | 271 | 129 / 36.6 | 695 |
+| Environmental_JGI_Aquatic_Ga0315320_101281142 | 133 | 67.0 / 42.4 | 10.1 |
+| MGV-GENOME-0372951_113 | 92 | 68.2 / 23.1 | 9.47e6 |
+| NR_MBD3260355.1 | 66 | 81.6 / 45.4 | 1.30 |
+
+Representative E-values in this table use the original representative database
+size. The 271-member example's strongest member has E=1.18e-25 even in the larger
+full search space, while its representative fails badly. Thus the main loss is
+using the representative's query match to decide whether to expand its cluster.
+This does not by itself establish why that representative and member differ in
+similarity, or validate their cluster membership biologically.
+
+Across all 1,708 retained direct-only hits, bit scores range from **50.4 to 129**
+(median **62.4**), E-values from **9.27e-26 to 0.00991** (median **4.455e-5**),
+and query coverage from **7.2% to 91.3%** (median **33.8%**). They are not all
+borderline matches. The following comparison keeps the original representative
+expansion fixed and tightens only the confidence threshold on duplicate-corrected
+full-search hits:
+
+| Full-search E-value cutoff | Direct hits counted | Missed | Recovered |
+|---|---:|---:|---:|
+| 1e-100 | 890 | 0 | 100% |
+| 1e-50 | 7,102 | 0 | 100% |
+| 1e-30 | 12,362 | 0 | 100% |
+| 1e-20 | 18,494 | 35 | 99.81% |
+| 1e-10 | 29,507 | 107 | 99.64% |
+| 1e-5 | 43,061 | 712 | 98.35% |
+| 0.001 | 51,128 | 1,282 | 97.49% |
+| 0.01 | 55,794 | 1,708 | 96.94% |
+
+The direct-only accession difference is therefore 12,792 confirmed redundant
+copies + 1,704 hits behind below-cutoff representatives + one hit behind a seeded
+search miss + three sequence matches under other expanded accessions = **14,500**. The reverse
+difference, **120,219 expansion-only accessions**, follows from adding cluster
+members without requiring their own query alignment. Their individual failures
+to appear in the direct search have not been separated into below-cutoff
+alignments and heuristic misses. They remain candidates, not individually
+validated hits. Duplicate correction was restricted to equal-statistic groups,
+and these results characterize one query rather than general protein-family
+sensitivity. Evidence: `DeepClust_representative_reliability_20261111`.
+
+For another query, generate matched representative and full searches, expand
+the representative clusters, then supply their manifests, hit tables, expansion,
+timing receipts and existing accession index through
+`config/representative-evaluation.example.json`. Run
+`python scripts/deepclust/evaluate_representative_search.py --config /path/to/evaluation.json`.
+The procedure reuses validated mappings and duplicate receipts when supplied,
+otherwise calculates them, checks representative presence, reruns the four
+diagnostics, and writes per-cluster scores, a confidence table and a completion
+receipt with input/configuration/output fingerprints. It retains one combined
+representative FASTA, not thousands of per-protein files. The procedure and its
+limits are documented in `scripts/deepclust/README.md`.
+
+**Member-level filtering and the final comparison**
+
+Every one of the 174,305 expanded proteins was searched against XPO98011.1 and
+filtered by its own E-value at **0.01**, using the full database's 3,489,288,897,912
+residues for statistics. An inherited representative E-value is not a member
+alignment score. The filtering search took **18.018 seconds** and retained
+**54,316 proteins**. It reproduced every original field for all 54,086 shared
+accession hits. DIAMOND's default is 0.001; these searches explicitly use 0.01.
+
+All 68,586 full-search protein sequences were retrieved and compared directly,
+without trimming or residue normalization. They contain **55,794 distinct full
+sequences**. The expansion and filtered set have no identical-sequence duplicates.
+
+| Sequence-level comparison | Expanded before filtering | After member E <= 0.01 |
+|---|---:|---:|
+| Candidate sequences | 174,305 | 54,316 |
+| Shared with full-search reference | 54,089 | 54,089 |
+| Present only on representative/expansion side | 120,216 | 227 |
+| Present only in full-search reference | 1,705 | 1,705 |
+
+Recovery of the full-search reference is **96.944%**; **99.582%** of filtered
+sequences occur in that reference. No reference sequence already available in
+the expanded candidates was lost during filtering. The 1,705 missing sequences
+correspond to 2,021 source accessions (316 duplicate copies) and all lie in the
+117 unselected clusters. These are operational comparisons, not biological
+sensitivity or false-positive rates.
+
+The earlier three accession gaps are exact sequence matches:
+
+| Full-search accession | Identical expanded accession |
+|---|---|
+| HostAssociated_JGI_Ga0224413_100163554 | HostAssociated_JGI_Ga0187907_101807783 |
+| HostAssociated_JGI_Ga0257091_101993541 | HostAssociated_JGI_Ga0187907_103070631 |
+| HostAssociated_JGI_Ga0268252_11424142 | HostAssociated_JGI_Ga0209463_11309792 |
+
+All **227 filtered-only sequences exist unchanged in the full BLAST database**.
+They span 52 selected clusters and have E-values from **2.01e-18 to 0.00996**
+(median 0.000212), and bit scores from 51.2 to 105 (median 58.9). E-value bins
+contain 18 at <=1e-10, 53 at >1e-10 to 1e-5, 80 at >1e-5 to 0.001, and 76 at
+>0.001 to 0.01. The strongest example, `Environmental_JGI_Aquatic_Ga0209511_10103539`,
+has 105 bits, E=2.01e-18 and 92.4% query coverage.
+
+Retrieving these 227 directly from the original BLAST database and rerunning
+both seeded and exhaustive alignment with an effectively unrestricted E-value
+limit of 1e100 returned **all 227**, with **all sixteen original member-filter
+fields identical**. The frozen full-search and member-filter DIAMOND executables
+have the same SHA-256. Sensitivity, scoring, threads, target/HSP limits, block
+size, index chunks and statistical database size agree. Original logs show the
+same query-indexed algorithm that the member filter explicitly selects. The
+target population/batching differs. This supports a search-context/heuristic
+discrepancy; the specific internal filter is not isolated. The original full run
+reported no rows for these proteins, so it has **no recorded E-values** for them.
+They cannot be called false positives solely because that run omitted them.
+
+**Representative cutoff evaluation**
+
+Tightening the representative cutoff loses genuine full-search sequences while
+leaving many extra candidates. For example, 0.005 leaves 108,349 extra candidate
+sequences and misses 1,992 reference sequences; 0.001 leaves 82,703 extras and
+misses 2,958. At 0.01, 543 selected clusters mix reference hits and other members.
+A representative cutoff selects whole clusters and cannot separate their members.
+Keep this distinct from the per-member 0.01 filter.
+
+The graph below counts **representatives only**. Blue points are actual seeded
+reruns on the 117 missed representatives, using each displayed cutoff. Orange
+shows the count admitted by the previously measured exhaustive alignment scores.
+The left panel enlarges modest changes; the right shows the full tested range.
+
+![Representative-only recovery at different E-value cutoffs](../figures/representative_cutoff_recovery.png)
+
+Seeded reruns recover 7 representatives at 0.02, 24 at 0.1, 38 at 1, 53 at 10,
+59 at 100, 70 at 1,000, 76 at 5,000, and 77 at 117,000. These are representative
+counts, not cluster-member counts. The 117,000 run was checked to recover the
+same 77 IDs as the earlier permissive run. A theoretical cutoff admitting all
+117 exhaustive alignments would be approximately **1.25e9**, based on rounded
+reported scores. Even the seeded diagnostic at 1e20 misses 40 representatives
+covering 433 missing member sequences. No practical representative cutoff was
+demonstrated to produce full equivalence, and the 227 additional member hits
+would still prevent identical lists. Subset diagnostics do not measure how many
+whole-database candidates a relaxed threshold would generate.
+
+The representative at the seeded 117,000 boundary is
+`Environmental_JGI_Aquatic_Ga0133913_102602585`: 29.3 bits, 25.6% identity,
+20.4% query coverage, E=1.17e5 in representative space. Its cluster contributes
+two full-search hits. The strongest, `Mgnify_MGYP003333031768`, is a 584-aa protein
+with 56.6 bits, E=0.00756, 32.1% identity and 24.3% query coverage. Its query
+alignment spans query 36-183 and subject 39-192 and was reproduced exactly.
+The full FASTAs and local alignment are under `alignments/`. These query
+alignments do not validate the member-to-representative clustering relationship.
+
+`refine_expanded_hits.py` saves both difference lists, complete sequences,
+accession aliases and original hit columns. `diagnose_filtered_only_hits.py`
+performs the unfiltered diagnostic, and `plot_representative_cutoff_recovery.py`
+preserves measured cutoff probes and redraws without repeating searches when
+requested. All use external configurations. Evidence is consolidated in
+`DeepClust_representative_reliability_20261111`.
 
 The coverage rerun of the identical representative subject set took 451.0 seconds;
 the earlier verified expansion took 114.5 seconds. Their sum is 565.5 seconds,

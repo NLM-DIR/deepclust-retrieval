@@ -164,6 +164,30 @@ title/sequence offsets. Unresolved lookup is not evidence of absence. See
 `scripts/deepclust/README.md` and `config/hit-sequence-duplicates.example.json`.
 The method only compares equal-statistic groups, not all sequences globally.
 
+For a reproducible reliability evaluation, use `evaluate_representative_search.py`
+with `config/representative-evaluation.example.json`. Reuse completed matched
+searches, verify query/settings and expansion coverage, audit duplicates, and
+retrieve the actual representatives of missed clusters. Compare seeded replay
+with exhaustive DIAMOND `--swipe` at each original database's full search-space
+size. A permissive diagnostic reporting threshold is not a new acceptance cutoff.
+Preserve all alignments and distinguish representative score failure, seeded
+versus exhaustive differences, and unresolved database membership. Report both
+directions of the search-set difference, confidence-stratified recovery and
+original runtime costs. Do not call expansion-only members validated query hits,
+or generalize a single-query audit to every protein family. See the procedure in
+`scripts/deepclust/README.md` for inputs, completion checks and current limits.
+
+For effective representative-search results, score every expanded member
+against the query before accepting it. Use `refine_expanded_hits.py` through the
+evaluator with `refine_members: true`; retain the full-search E-value cutoff and
+full database residue count. Compare literal complete sequences in both
+directions, preserving all accession aliases and full hit rows. Missing output
+has no recorded E-value. Extra subset-search hits may be full-search heuristic
+misses; verify original database presence and sequence identity before calling
+them false positives. The representative-cutoff PNG must count representatives
+only when requested, with measured seeded recovery distinguished from exhaustive
+score projections. Do not generalize subset diagnostics to whole-database costs.
+
 For many HMM profiles, HMMER requires sequence input rather than BLAST index files. A useful starting point is PyHMMER `hmmsearch`: read bounded batches of representatives once, share each digital sequence block across model-search threads, and preserve the original centroid IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.

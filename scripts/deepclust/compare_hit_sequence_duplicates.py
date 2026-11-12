@@ -239,7 +239,9 @@ def main():
                           retained_accession=retained, equal_sequence_group_size=count,
                           represented_in_expansion=int(supported), direct_only_explained=int(a in explained),
                           removed_in_collapsed_comparison=int(a in collapsed)))
-    write_tsv(out/'candidate_audit.tsv', list(audit[0]), audit)
+    audit_columns = columns + ['sequence_sha256', 'retained_accession', 'equal_sequence_group_size',
+                               'represented_in_expansion', 'direct_only_explained', 'removed_in_collapsed_comparison']
+    write_tsv(out/'candidate_audit.tsv', audit_columns, audit)
     write_tsv(out/'direct_hits_sequence_collapsed.tsv', columns, (r for r in hits if r['sseqid'] not in collapsed))
     write_tsv(out/'direct_only_remaining.tsv', columns + ['comparison_status'],
               (dict(r, comparison_status=categories[r['sseqid']]) for r in hits if r['sseqid'] not in expanded and r['sseqid'] not in explained))

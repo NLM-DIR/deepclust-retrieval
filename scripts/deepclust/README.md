@@ -1,5 +1,103 @@
 # DeepClust data inspection
 
+## Evaluate representative search plus expansion
+
+Use `evaluate_representative_search.py --config /absolute/evaluation.json` with
+[the external configuration template](../../config/representative-evaluation.example.json).
+This is a single-query audit against a completed full-search reference. It reuses
+searches; it does not silently launch another multi-terabyte search or build a
+new accession index. The scientific question is how many direct hits are retained
+by representative selection and expansion, and why the remaining hits are missed.
+
+1. Use `search_diamond_shards.py` for a representative and all-member search of
+   the same query, engine version, sensitivity and reporting settings. Preserve
+   all sixteen mandatory hit fields and completion receipts. The original runs
+   use each database's full residue count for E-values, not a shard's size.
+2. Expand the selected clusters using `LOGAN.expand_diamond_hit_clusters.py`,
+   preserving member accessions and full amino-acid sequences. Supply the labeled
+   representative/full hit tables, manifests, expansion and timing receipts.
+3. The evaluator checks query fingerprints, engine/settings agreement, exact
+   expansion coverage, original hit rows and any reused mapping/duplicate
+   receipts. Set `mapping_summary` and `duplicate_summary` to verified existing
+   receipts, or leave them null to run the existing index lookup and sequence
+   duplicate comparison automatically. A completed accession index is required
+   when mapping must be calculated.
+4. Report raw accession overlap and the corrected comparison after collapsing
+   full-sequence-confirmed duplicate candidates. Track Parquet accession absence
+   separately from unselected clusters. Preserve source aliases and raw hits.
+5. Retrieve every missed cluster's actual representative from the installed
+   representative BLAST database. Check exact titles and decode complete
+   sequences. A failed ordered-title lookup remains unresolved, not evidence
+   that a representative is absent. Retrieve all representatives into one FASTA,
+   never one file per cluster.
+6. Run DIAMOND four ways: original seeded cutoff; permissive seeded diagnostic;
+   exhaustive `--swipe` at the original representative search-space size; and
+   exhaustive alignment at the full-search size. The latter two bypass seed
+   selection. Both use a permissive diagnostic reporting threshold, retaining
+   raw/bit scores, E-values, coverage and gapped alignment strings. Classify using
+   the original cutoff, never the permissive diagnostic threshold. Match
+   `seed_algorithm` to the original logs (1 is query-indexed for this example).
+7. Export every missed cluster's representative and strongest member scores,
+   counts of missed members, cutoff failures and seeded/exhaustive discrepancies.
+   Summarize recovery as the direct-hit confidence threshold tightens while
+   keeping the original representative expansion fixed. Include expansion yield
+   and original runtimes; these are not biological precision/recall or intrinsic
+   speed guarantees.
+8. With `refine_members: true`, `refine_expanded_hits.py` searches the query
+   against **every expanded member**, using the full-search cutoff and full
+   database residue count. An inherited representative E-value is never treated
+   as a member score. All original full-search protein sequences are retrieved
+   into one cache, and literal full-sequence sets are compared in both directions.
+   `full_only_sequences.tsv` and `filtered_only_sequences.tsv` contain one row
+   per sequence with all accession aliases; corresponding hit tables preserve
+   the original alignment columns. The evaluator also verifies whether each
+   filtered-only protein exists unchanged in the original full BLAST database.
+9. `representative_cutoffs` evaluates modest representative thresholds while
+   leaving the full reference fixed. `confidence_cutoffs` instead stratifies the
+   full-reference hit confidence while keeping expansion fixed; do not confuse
+   these two analyses. The relaxation projection uses measured permissive and
+   exhaustive representative scores to estimate what a larger representative
+   E-value would admit. It launches no relaxed whole-database search and does
+   not promise seeded recovery from an exhaustive score.
+
+The main outputs are `complete.json`, `missed_cluster_diagnostics.tsv`,
+`coverage_by_direct_hit_confidence.tsv` and four labeled diagnostic alignment
+tables. There are a few dozen files, independent of the number of clusters.
+Full-sequence caches, source references, configurations and checksums are retained.
+A repeated command validates a completed audit's inputs, helper code, dependency
+receipts and output checksums. `--rerun` explicitly repeats the small diagnostic
+and preserves the previous completion receipt; original full searches stay intact.
+
+The current implementation requires a nonempty full-search reference and one
+direct row per subject; multiple queries or multiple direct HSPs per subject are
+rejected pending an explicit aggregation policy. The initial duplicate audit is
+limited to equal-statistic candidates; member refinement compares every full-hit
+sequence with every expanded sequence. A successful result for one query cannot establish
+reliability across unrelated protein families: run the same procedure separately
+for additional user-selected queries and retain per-query results.
+
+`diagnose_filtered_only_hits.py --config /absolute/diagnostic.json` separately
+reruns filtered-only proteins retrieved from the original full BLAST database.
+Supply `output`, `query`, `direct_manifest`, `direct_hits`, `filtered_only_hits`,
+`expansion`, `source_presence`, `diamond`, `member_filter_diamond`, `makeblastdb`,
+`threads`, `seed_algorithm` and `diagnostic_evalue`. It compares seeded and
+exhaustive results with the original member-filter rows, verifies all requested
+proteins are returned exhaustively, and records both executable checksums.
+Missing output from the original search has no recorded E-value; never replace
+it with an invented E-value above the cutoff. A permissive diagnostic E-value
+such as 1e100 removes effective significance filtering but is not an acceptance
+threshold for production results.
+
+`plot_representative_cutoff_recovery.py --config /absolute/plot.json` measures
+seeded recovery on the missed-representative subset at each configured cutoff.
+Its graph counts representatives only, never weights by cluster-member proteins.
+The second curve projects the existing exhaustive scores. Supply `output`,
+`diagnostic_completion`, `cluster_diagnostics`, `cutoffs`, `zoom_max`,
+`annotate_cutoffs`, `dpi` and `png`. Probe alignments and logs are combined into
+two files; `--reuse-probes` validates their fingerprints and redraws without new
+searches. Counts on this diagnostic subset do not forecast whole-database output
+size or guarantee identical heuristic behavior in a full representative search.
+
 ## Sequence-confirmed duplicate hits
 
 `compare_hit_sequence_duplicates.py --config /absolute/job.json` groups direct

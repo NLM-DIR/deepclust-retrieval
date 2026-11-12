@@ -1,0 +1,17 @@
+Query: XPO98011.1 (609 aa)
+Subject: Mgnify_MGYP003333031768 (584 aa)
+Bit score: 56.6; E-value: 0.00756; identity: 32.1%; query coverage: 24.3%; subject coverage: 26.4%
+All original full-search columns reproduced exactly. Full database size: 3489288897912 residues.
+
+Query  36  RRNVELFAEHYL----------GISLFPFQKLVLHLMMTNNVFVWIAARAIGKSFLTALF  85
+             |   ||  |            | |  |||  |   | |      | | |||  |    
+Hit    39  KKNILHFASNYFYIINVDEGRQKIKLHKFQKRILKALMENRFNILLASRQIGKTTLMTIY  98
+
+Query  86  ICCYAILYPGARIVIVASKLSQAGLIITEKIEKELMRMSPNLRREILKITTGNNEY---E  142
+               |      ||  || |   |  |   |  |    | ||       |  |  ||    
+Hit    99  ALWVALFEDDQRILVVANKEQTAKMIL--KRIKTAFEMMPNF------IKAGAVEYGQTN  150
+
+Query 143  VKFRNGSSI-IVTAHNDNSRGLRSNLIILEEFRTLNKGIVDS  183
+               ||||| | |   |  ||   |  || |   |  |   |
+Hit   151  ISLSNGSSIGISTTSSDAGRGEYVNCLILDELGFLDAGLLES  192
+
