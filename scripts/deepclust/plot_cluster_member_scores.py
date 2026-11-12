@@ -16,6 +16,7 @@ def plot(config, best, total, output):
     import matplotlib.pyplot as plt
     import numpy as np
     cutoff = config['acceptance_evalue']
+    representative = best.get(config['cluster'])
     accepted = [r for r in best.values() if float(r['evalue']) <= cutoff]
     rejected = [r for r in best.values() if float(r['evalue']) > cutoff]
     positive = [float(r['evalue']) for r in best.values() if float(r['evalue']) > 0]
@@ -33,7 +34,17 @@ def plot(config, best, total, output):
         ax.set_xlabel(xlabel);ax.grid(axis='y',alpha=0.2);ax.set_axisbelow(True)
         ax.spines[['top','right']].set_visible(False)
     axes[0].axvline(math.log10(cutoff),color='#b53f24',linestyle='--',linewidth=1.4,label=f'Acceptance threshold: {cutoff:g}')
+    if representative is not None:
+        axes[0].axvline(loge(representative),color='#7137a8',linewidth=2,
+                       label=f"Representative: E = {float(representative['evalue']):,.6g}")
+        axes[1].axvline(float(representative['bitscore']),color='#7137a8',linewidth=2,
+                       label=f"Representative: {float(representative['bitscore']):.1f} bits")
+    else:
+        for ax in axes:
+            ax.text(0.98,0.98,'Representative: no reported alignment',transform=ax.transAxes,
+                    ha='right',va='top',color='#7137a8',fontsize=9)
     axes[0].legend(fontsize=9,loc='upper left')
+    axes[1].legend(fontsize=9,loc='upper right')
     axes[0].set_title('E-value distribution');axes[1].set_title('Bit-score distribution')
     fig.suptitle(f"{config['cluster']} — all {total:,} cluster members\nQuery {config['query_label']}; {len(best):,} aligned; {total-len(best):,} without a reported alignment",fontsize=14)
     zero = sum(float(r['evalue'])==0 for r in best.values())
@@ -55,7 +66,10 @@ def main():
         receipt=json.loads((out/'alignment_complete.json').read_text())
         if sha(out/'hits.tsv')!=receipt['output_sha256']['hits.tsv']:raise ValueError('Alignment file changed')
         best=best_rows(out/'hits.tsv',columns);plot(c,best,receipt['members'],c['png'])
-        receipt['plot_sha256']=sha(c['png']);save(out/'complete.json',receipt);return
+        receipt['plot_sha256']=sha(c['png'])
+        receipt['plot_script_sha256']=sha(__file__)
+        receipt['plot_config_sha256']=sha(args.config)
+        save(out/'complete.json',receipt);return
     if (out/'alignment_complete.json').exists():raise ValueError('Completed cluster score run exists')
     start=time.monotonic()
     import duckdb
@@ -101,6 +115,8 @@ def main():
         print(json.dumps({k:result[k] for k in ('members','aligned','unreported','passing_acceptance_cutoff','alignment_seconds')},indent=2))
         return
     plot(c,best,total,c['png']);result['plot_sha256']=sha(c['png'])
+    result['plot_script_sha256']=sha(__file__)
+    result['plot_config_sha256']=sha(args.config)
     result['output_sha256']={p.name:sha(p) for p in out.iterdir() if p.is_file() and p.name!='config.json'}
     save(out/'complete.json',result)
     print(json.dumps({k:v for k,v in result.items() if k not in ('command','sources','output_sha256')},indent=2))

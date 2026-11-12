@@ -15,6 +15,8 @@ Unreported members are listed separately and never assigned invented scores.
 Raw HSPs, best-hit TSV, combined FASTA, configuration, source fingerprints and
 completion receipts stay in the configured output directory. The PNG shows
 log10 E-values and bit scores, with configurable histogram bins and count scale.
+Purple vertical lines and legend labels mark the representative’s own best-HSP
+E-value and bit score; an unreported representative is explicitly labeled.
 
 Dependencies are DuckDB/PyArrow for extraction and Matplotlib/NumPy for plotting.
 If these are installed in separate environments, run `--align-only` with the

@@ -437,7 +437,9 @@ E=1.21e9. Reporting a weak local alignment does not establish homology.
 
 ![All 14,167 cluster members against XPO98011.1: E-values and bit scores](../figures/MGYP003663532258_member_score_distributions.png)
 
-The E-value axis shows log10(E); histogram counts use a logarithmic scale.
+Both cluster figures mark the representative with purple vertical lines and
+numeric E-value/bit-score labels. The E-value axis shows log10(E); histogram
+counts use a logarithmic scale.
 Orange marks the three accepted members; the 0.01 cutoff does not truncate the
 histogram. Raw scores, coordinates, both coverages and all reported HSPs remain
 in the diagnostic output. Code: `plot_cluster_member_scores.py` and

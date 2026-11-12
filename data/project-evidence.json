@@ -143,7 +143,9 @@
           "makeblastdb.log": "2115a39babcb7cab71fc9d126a6e200424a6ad5572146015b90285b3fd8ecf0d",
           "unreported_members.tsv": "7cbf6276e0d5a4f6c17c4d08cbfd3c48e0f953efedc24f1620cd893142f55a4a"
         },
-        "plot_sha256": "30bc84d6252b997eda91fb1ade8dfb56fc2c2f11dae0671ce269968e0291c547"
+        "plot_sha256": "64d6155c03d2a0b2f56ab7699be6ab0a48a1a381e8308320667ebe26cc5253db",
+        "plot_script_sha256": "e761e1b724e88287045e4746198d5b6b9a0bb4483b2ab76413f3d5537fbba402",
+        "plot_config_sha256": "a998102c4b1d6eac49795ba1d6a77a9b399473093817730f3ceec0ad1ba8e627"
       },
       "representative_alignment": {
         "qseqid": "XPO98011.1",
@@ -286,7 +288,8 @@
         "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/full_search_sequences.jsonl": "860534a2568296a2e5498c38fa31aab8823fe3c0938972c05320e85533a1ce35",
         "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/missed_cluster_diagnostics.tsv": "dc62166e4001850de3e80c08dd59d0f9c0035013528adcf6ad7a63bedefb9ec5"
       },
-      "code_commit": "33c9da1"
+      "code_commit": "33c9da1",
+      "plot_annotation": "Purple vertical lines mark the representative best-HSP E-value and bit score; legends give their numeric values."
     },
     "DeepClust_cluster_member_scores_20261112": {
       "date": "2026-11-12",
@@ -429,7 +432,9 @@
             "makeblastdb.log": "863bc635e8334f23a3ddccb765a97c93a0234d22aa002351c173e090237f4ef6",
             "unreported_members.tsv": "7cbf6276e0d5a4f6c17c4d08cbfd3c48e0f953efedc24f1620cd893142f55a4a"
           },
-          "plot_sha256": "a9bc71aeec46c7f794d51f8ea827cb7c8165ad4a5cd877263853923bee177f5a"
+          "plot_sha256": "97b3f42edf829840c856dbb76ab4e26bbcf1a29042a0ab33b8db31fe6be5017e",
+          "plot_script_sha256": "e761e1b724e88287045e4746198d5b6b9a0bb4483b2ab76413f3d5537fbba402",
+          "plot_config_sha256": "977ae1c8f36a81d469fc6a9a1b57a9ea6f93fb0a394e66fb26e49d3a253ab69e"
         },
         "receipt_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/largest_cluster_member_scores/complete.json",
         "representative_alignment": {
@@ -509,7 +514,8 @@
             "scovhsp": "54.5",
             "score": "138"
           }
-        ]
+        ],
+        "plot_annotation": "Purple vertical lines mark the representative best-HSP E-value and bit score; legends give their numeric values."
       },
       "missed_1705_cluster_sizes": {
         "clusters": 117,
