@@ -528,3 +528,13 @@ which does not know about replay overrides. Baseline analyses must use the backu
 snapshot; new comparisons must pin the revised merge checksum.
 Mixed merges have no single search wall-time benchmark. The evaluator leaves
 that duration and its speed ratio unset instead of reusing an obsolete timing.
+
+`refresh_merged_comparison.py --config /absolute/comparison.json` recomputes
+accession and literal whole-sequence sets after publication. Supply `merged_hits`,
+`sequence_cache`, `sequence_cache_receipt`, `expansion`, `filtered_hits`,
+`source_presence`, `selection_manifest`, and a fresh `output` directory. It
+validates the original sequence-cache checksum, retrieves every added protein
+from the selected source BLAST volume, verifies exact titles/lengths and shared
+Parquet sequences, and saves all added sequences with source OIDs. It distinguishes
+extra accession aliases from genuinely new sequences and derives replay scope
+from the source-selection manifest. It performs no new DIAMOND search.

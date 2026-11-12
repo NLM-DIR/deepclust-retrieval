@@ -480,8 +480,8 @@ rows** in those shards were preserved; the replays reported **32,992 rows**, an
 increase of 253. This confirms adaptive ranking as the cause of the complete
 227-protein discrepancy, rather than an E-value-size error, missing sequences,
 or dropped merge rows. The 253 added rows include the 227 investigated proteins
-and 26 additional accession hits; the latter have not undergone a new complete
-sequence-deduplication comparison. These are results for the 100 affected shards,
+and 26 additional accession hits; the updated sequence comparison below resolves
+their redundancy. These are results for the 100 affected shards,
 not a rerun of all 896 volumes. Earlier full-versus-representative percentages
 remain comparisons to the original full-search output.
 
@@ -514,6 +514,42 @@ implements chunk sizing at lines 119-131, termination at 151-159 and the candida
 loop at 296-340. `replay_search_context.py` preserves the original commands,
 per-shard receipts and diagnostic outputs; `summarize_search_context.py` verifies
 the intended single-option change and compares every original output field.
+
+**Updated comparison after publishing the replay hits**
+
+The revised full-search result has **68,839 accessions representing 56,023 distinct
+complete protein sequences**, with **12,816 redundant accession copies**. The 253
+added accessions contribute 229 new distinct sequences: the 227 investigated
+sequences plus two more. The other 24 additions are redundant copies. Specifically,
+23 of the 26 extra accessions match sequences already represented after adding the
+227; their remaining three accessions represent two distinct new sequences.
+
+| Exact full-sequence comparison | Representative expansion | After member filtering |
+|---|---:|---:|
+| Selected sequences | 174,305 | 54,316 |
+| Shared with updated full search | 54,316 | 54,316 |
+| Only in representative-based results | 119,989 | 0 |
+| Only in updated full search | 1,707 | 1,707 |
+
+The filtered workflow now recovers **96.953%** of the updated full-search unique
+sequences, and **100%** of its retained sequences occur in that reference. All
+1,707 remaining full-only sequences lie outside the expanded candidates: the
+previous 1,705 plus two newly recovered sequences. No full-reference sequence
+inside the expanded candidates was lost by member filtering.
+
+At the accession level, the intersection is **54,315**, the full-only count is
+**14,524**, and the filtered-only count is **one**. That single accession,
+`HostAssociated_JGI_Ga0209463_11309792`, is sequence-identical to full-search
+accession `HostAssociated_JGI_Ga0268252_11424142`; it is not a missing sequence.
+Before filtering, accession-level expansion-only is 119,990. These accession
+counts must not replace the sequence counts in the table.
+
+`refresh_merged_comparison.py` validates the original full-sequence cache by its
+completion checksum, retrieves all 253 added sequences from their exact physical
+BLAST source records, checks titles and lengths, and compares literal complete
+strings without normalization. This refreshed comparison covers the current
+mixed merge (100 replayed and 796 original shards), not a uniform ranking-disabled
+search across all 896 volumes.
 
 **Representative cutoff evaluation**
 

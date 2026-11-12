@@ -2,6 +2,96 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "DeepClust_updated_sequence_comparison_20261112": {
+      "status": "complete",
+      "comparison_unit": "literal complete amino-acid strings; no normalization",
+      "full_accessions": 68839,
+      "full_unique_sequences": 56023,
+      "duplicate_accession_copies": 12816,
+      "expanded_accessions": 174305,
+      "expanded_unique_sequences": 174305,
+      "filtered_accessions": 54316,
+      "filtered_unique_sequences": 54316,
+      "accession_comparison": {
+        "expanded_common": 54315,
+        "expanded_only": 119990,
+        "full_only_vs_expanded": 14524,
+        "filtered_common": 54315,
+        "filtered_only": 1,
+        "full_only_vs_filtered": 14524
+      },
+      "sequence_comparison": {
+        "expanded_common": 54316,
+        "expanded_only": 119989,
+        "full_only_vs_expanded": 1707,
+        "filtered_common": 54316,
+        "filtered_only": 0,
+        "full_only_vs_filtered": 1707
+      },
+      "sequence_metrics": {
+        "full_unique_sequences": 56023,
+        "filtered_unique_sequences": 54316,
+        "common_sequences": 54316,
+        "full_only_sequences": 1707,
+        "filtered_only_sequences": 0,
+        "full_only_outside_expanded_candidates": 1707,
+        "full_only_inside_expanded_candidates": 0,
+        "candidate_stage_maximum_recovery_percent": 96.95303714545811,
+        "recovery_percent": 96.95303714545811,
+        "agreement_among_filtered_percent": 100.0,
+        "jaccard_percent": 96.95303714545811,
+        "identical_sequence_sets": false
+      },
+      "filtered_accession_aliases": {
+        "HostAssociated_JGI_Ga0209463_11309792": [
+          "HostAssociated_JGI_Ga0268252_11424142"
+        ]
+      },
+      "added_accessions": 253,
+      "added_unique_sequences": 229,
+      "added_duplicate_copies": 24,
+      "newly_added_full_only_sequences": [
+        {
+          "sha256": "94c449fffa57dc03320d9da8ccd238cca0eb6deca5af2c32a2dd2c48e69aa679",
+          "length": 607,
+          "accessions": [
+            "HostAssociated_JGI_Ga0394155_0012541_3203_5026"
+          ]
+        },
+        {
+          "sha256": "a37332c7809e68dc0de6415d26bd78d85886ed36df90e72252321ecda2baf4ae",
+          "length": 612,
+          "accessions": [
+            "MGV-GENOME-0352718_35",
+            "MGV-GENOME-0372134_41"
+          ]
+        }
+      ],
+      "source_scope": {
+        "replayed_shards": 100,
+        "unchanged_shards": 796,
+        "interpretation": "Comparison uses the explicit selected-source manifest."
+      },
+      "input_sha256": {
+        "merged_hits": "1f8cfc7dc14cc28c0c489f8bea375083cde4f7791cd22cfb2b7c5aac1e320b5a",
+        "sequence_cache": "860534a2568296a2e5498c38fa31aab8823fe3c0938972c05320e85533a1ce35",
+        "sequence_cache_receipt": "103a2a49f03e125349af1ee14583e7b7b2b91788655a3ca14ce9797e21f0e59d",
+        "expansion": "de5de2829ad04a1b72328157f60a78a7db609dc4342bccc7ea07cde677c73285",
+        "filtered_hits": "45b8b01f756a0a7339c5ac326458d8c0c7a40a12762d04d785dc3f0b1bae7f31",
+        "source_presence": "8ec64fdd4dd6ce8a292a379a2e5b8e2884817e1acb1067d856c138395fb52d5e",
+        "selection_manifest": "7ac84fcc5157abe5a6263197de5a67edebb6e0391302847fc42a9bb2b238510a"
+      },
+      "config_sha256": "aed3b097ca010378eefa90cc1634100b07f74a7237a9e6c0c503a3111e991a97",
+      "script_sha256": "af8feff4b2f858c6e4973bf52500774073bde08e834941e1d484bd3d59cbe8bf",
+      "added_sequences_sha256": "86a6490993eb590de5a4b17fbc11fb01aacd90a7b57a49c55439d371d1e686c2",
+      "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/context_diagnosis/merged_comparison/complete.json",
+      "completion_sha256": "45264724f058e0a227b326a1b2028ac5d12d5ab2f60b5deec0557210979ddd9f",
+      "date": "2026-11-12",
+      "publication_checksums": {
+        "docs/project-report.md": "fdf9248e568c7ea1f77c576d481061a98fc333e9808d5c86e76c5e5f6fd16545",
+        "reports/project_report.pdf": "7a7703432ff2ce0f16e50b02058c4d91766e41bff662e477737631f08328306a"
+      }
+    },
     "DeepClust_merged_search_revision_20261112": {
       "status": "complete",
       "date": "2026-11-12",
