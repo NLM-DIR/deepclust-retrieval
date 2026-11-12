@@ -491,3 +491,24 @@ Use `retry_accession_sort.py` with an explicit recovery configuration for failed
 buckets, preserving original frozen workers and complete outputs. See the
 [indexing procedure](../../skills/deepclust-retrieval/references/accession-index.md)
 for memory diagnosis, safe retry conditions and file-count permission.
+## Diagnosing full-search versus subset-search omissions
+
+`replay_search_context.py --config /absolute/replay.json --task 1` replays a
+completed shard's recorded DIAMOND command, replacing only output/scratch paths
+and appending the configured diagnostic options. An SGE array can supply
+`SGE_TASK_ID` instead of `--task`. The external JSON contains `output`, `manifest`,
+`source_presence`, and `tasks`; each task supplies `name`, `original_receipt`,
+and `extra_options`. Preserve the original database, binary, query, reporting
+cutoff and statistical database size. Keep unchanged, `--no-ranking`, and
+`--gapped-filter-evalue 0` controls separate. Unlimited target reporting does
+not imply exhaustive candidate extension.
+
+`summarize_search_context.py --config /absolute/summary.json` validates source
+and replay output checksums, checks every expected source shard, compares all
+original fields of recovered alignments, and reports any original rows lost.
+The configuration supplies `manifest`, `source_presence`, `filtered_only_hits`,
+the explicit list of completed replay `receipts`, expected `extra_options`, and
+`output`. Report tested
+proteins separately from additional replay hits; a replay of affected shards
+is not a new complete search of every database volume. The consolidated evidence
+and project report contain the measured results and their scope.

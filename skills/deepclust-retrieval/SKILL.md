@@ -21,6 +21,12 @@ a task does not authorize an undisclosed large file count. If file creation
 unexpectedly grows into thousands, stop the affected producer and ask before
 continuing; do not silently allow uncontrolled proliferation.
 
+Standing exception authorized by the user on 2026-11-12: **“for diamond always allow.”**
+DIAMOND jobs have standing approval for their temporary and result-file counts;
+do not ask again solely because a DIAMOND job creates thousands of files.
+Keep job inputs/settings explicit and retain completion/provenance records.
+This exception does not authorize unrelated indexing or cache-file proliferation.
+
 ## Source-controlled workspace
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
@@ -187,6 +193,18 @@ misses; verify original database presence and sequence identity before calling
 them false positives. The representative-cutoff PNG must count representatives
 only when requested, with measured seeded recovery distinguished from exhaustive
 score projections. Do not generalize subset diagnostics to whole-database costs.
+
+
+When a selected-protein search reports hits missing from the full search, replay
+the original physical source shards before blaming E-value scaling or the merge.
+DIAMOND 2.2.8 keeps adaptive ranking active with `--max-target-seqs 0`; unlimited
+reporting does not mean every seeded target reaches gapped extension. Compare an
+unchanged replay with `--no-ranking` and a separate `--gapped-filter-evalue 0`
+control. Preserve the full statistical database size and every other parameter.
+Use `replay_search_context.py` and `summarize_search_context.py`; compare all
+original alignment fields, not just accession recovery. See the consolidated
+evidence/report for measured scope. Do not silently alter production defaults
+or claim ranking-disabled searches are exhaustive.
 
 For many HMM profiles, HMMER requires sequence input rather than BLAST index files. A useful starting point is PyHMMER `hmmsearch`: read bounded batches of representatives once, share each digital sequence block across model-search threads, and preserve the original centroid IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
 

@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-11"
+date: "Updated 2026-11-12"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -451,10 +451,56 @@ fields identical**. The frozen full-search and member-filter DIAMOND executables
 have the same SHA-256. Sensitivity, scoring, threads, target/HSP limits, block
 size, index chunks and statistical database size agree. Original logs show the
 same query-indexed algorithm that the member filter explicitly selects. The
-target population/batching differs. This supports a search-context/heuristic
-discrepancy; the specific internal filter is not isolated. The original full run
-reported no rows for these proteins, so it has **no recorded E-values** for them.
-They cannot be called false positives solely because that run omitted them.
+target population/batching differs. The original full run reported no rows for
+these proteins, so it has **no recorded E-values** for them. The controlled
+original-shard replays below investigate this omission directly.
+
+**Why the full search omitted significant subset hits**
+
+The 12 November diagnostic first verified that all 227 proteins were absent
+from their original 100 source-shard outputs: this was not a merge failure.
+Replaying original shard 168 with the frozen DIAMOND 2.2.8 executable and
+unchanged search parameters reproduced all 81 original rows exactly.
+
+| Original-shard replay | Reported rows | Missing proteins recovered |
+|---|---:|---:|
+| Unchanged settings | 81 | 0 of 2 |
+| Only gapped prefilter disabled | 81 | 0 of 2 |
+| Only adaptive ranking disabled | 83 | 2 of 2 |
+
+The ranking-disabled replay retained all 81 original rows and reproduced all
+16 member-filter fields for both additional proteins. These were
+`Environmental_JGI_Aquatic_Ga0209511_10103539` (105 bits, E=2.01e-18) and
+`Environmental_JGI_Aquatic_Ga0209512_11870921` (61.2 bits, E=7.96e-5).
+
+The complete follow-up replay of **all 100 affected original shards**, adding
+only `--no-ranking`, recovered **all 227 of 227 missing proteins**. Every recovered
+alignment matched all 16 member-filter fields exactly. All **32,739 original
+rows** in those shards were preserved; the replays reported **32,992 rows**, an
+increase of 253. This confirms adaptive ranking as the cause of the complete
+227-protein discrepancy, rather than an E-value-size error, missing sequences,
+or dropped merge rows. The 253 added rows include the 227 investigated proteins
+and 26 additional accession hits; the latter have not undergone a new complete
+sequence-deduplication comparison. These are results for the 100 affected shards,
+not a rerun of all 896 volumes. Earlier full-versus-representative percentages
+remain comparisons to the original full-search output.
+
+DIAMOND ranks seed-hit targets by ungapped score, then extends candidate chunks.
+Its adaptive stopping rule can terminate processing after an unproductive chunk,
+leaving lower-ranked candidates unextended even when their final gapped alignments
+would pass the reporting threshold. A small selected database presents a different
+candidate population, so those same proteins can reach alignment there.
+`--max-target-seqs 0` removes the reporting limit; it does not disable this ranking
+heuristic. Adding `--no-ranking` bypasses candidate ranking/chunk termination.
+Other seed and alignment filters remain active, so this option does not turn
+DIAMOND into an exhaustive all-pairs aligner.
+
+The behavior is documented in the [official advanced options](https://github.com/bbuchfink/diamond/wiki/Advanced-options).
+The pinned [v2.2.8 extension source](https://github.com/bbuchfink/diamond/blob/v2.2.8/src/align/extend.cpp)
+implements chunk sizing at lines 119-131, termination at 151-159 and the candidate
+loop at 296-340. `replay_search_context.py` preserves the original commands,
+per-shard receipts and diagnostic outputs; `summarize_search_context.py` verifies
+the intended single-option change and compares every original output field.
 
 **Representative cutoff evaluation**
 

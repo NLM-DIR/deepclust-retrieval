@@ -37,3 +37,9 @@ and whether a design with fewer files is available. General approval to perform
 a task does not authorize an undisclosed large file count. If file creation
 unexpectedly grows into thousands, stop the affected producer and ask before
 continuing; do not silently allow uncontrolled proliferation.
+
+Standing exception authorized by the user on 2026-11-12: **“for diamond always allow.”**
+DIAMOND jobs have standing approval for their temporary and result-file counts;
+do not ask again solely because a DIAMOND job creates thousands of files.
+Keep job inputs/settings explicit and retain completion/provenance records.
+This exception does not authorize unrelated indexing or cache-file proliferation.
