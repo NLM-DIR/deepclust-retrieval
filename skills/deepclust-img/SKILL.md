@@ -12,6 +12,15 @@ Carry out explicit instructions as given. Ask the user before an unspecified
 choice, assumption, approach or scope change. Do not describe an assistant's
 implementation decision as a user request.
 
+Before starting any operation that will create thousands of files, ask for the
+user's explicit permission. This includes temporary fragments, cache objects,
+logs and final outputs across all workers and stages, not only files per job.
+Explain the estimated file count, total size, purpose, destination and retention,
+and whether a design with fewer files is available. General approval to perform
+a task does not authorize an undisclosed large file count. If file creation
+unexpectedly grows into thousands, stop the affected producer and ask before
+continuing; do not silently allow uncontrolled proliferation.
+
 ## Complete input reporting and automatic retrieval
 
 For an explicitly requested IMG protein/hit table, use the resumable
