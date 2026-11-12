@@ -6,6 +6,7 @@ from script_config import ArgumentParser, default_value, source_setting
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import shlex
 import subprocess
@@ -24,9 +25,12 @@ def main():
     parser.add_argument('--max-target-seqs',type=int,default=default_value(__file__,'max_target_seqs'))
     parser.add_argument('--max-hsps',type=int,default=default_value(__file__,'max_hsps'))
     parser.add_argument('--sensitivity',choices=['fast','mid-sensitive','sensitive','more-sensitive','very-sensitive','ultra-sensitive'],default=default_value(__file__,'sensitivity'))
+    parser.add_argument('--ranking',action=argparse.BooleanOptionalAction,default=default_value(__file__,'ranking'),help='Enable adaptive ranking; --no-ranking disables it')
     args = parser.parse_args()
     if args.threads < 1:
         parser.error('--threads must be positive')
+    if not math.isfinite(args.evalue) or args.evalue <= 0:
+        parser.error('--evalue must be finite and positive')
     args.output_dir.mkdir(parents=True, exist_ok=False)
     scratch = args.output_dir / 'scratch'
     scratch.mkdir()
@@ -36,7 +40,8 @@ def main():
              'query': str(args.query.resolve()),
              'query_sha256': hashlib.sha256(args.query.read_bytes()).hexdigest(),
              'threads': args.threads, 'evalue': args.evalue,
-             'max_target_seqs': args.max_target_seqs, 'max_hsps': args.max_hsps,'sensitivity':args.sensitivity}
+             'max_target_seqs': args.max_target_seqs, 'max_hsps': args.max_hsps,'sensitivity':args.sensitivity,
+             'no_ranking':not args.ranking}
 
     def save():
         temporary = state_path.with_suffix('.json.tmp')
@@ -53,13 +58,16 @@ def main():
                 break
             time.sleep(15)
         fields = ['qseqid', 'sseqid', 'pident', 'length', 'mismatch', 'gapopen',
-                  'qstart', 'qend', 'sstart', 'send', 'evalue', 'bitscore']
+                  'qstart', 'qend', 'sstart', 'send', 'evalue', 'bitscore',
+                  'qlen', 'slen', 'qcovhsp', 'scovhsp']
         output = args.output_dir / 'all_hits.tsv'
         command = [str(args.diamond), 'blastp', '--db', reconstruction['database_prefix'],
                    '--query', str(args.query), '--threads', str(args.threads),
                    '--'+args.sensitivity, '--evalue', str(args.evalue), '--max-target-seqs', str(args.max_target_seqs),
                    '--max-hsps', str(args.max_hsps), '--tmpdir', str(scratch), '--out', str(output),
                    '--outfmt', '6', *fields]
+        if not args.ranking:
+            command.insert(2,'--no-ranking')
         (args.output_dir / 'command.sh').write_text(shlex.join(command) + '\n')
         state.update(status='running', command=command, columns=fields,
                      search_started_utc=datetime.now(timezone.utc).isoformat())
@@ -73,7 +81,12 @@ def main():
             for line in handle:
                 digest.update(line)
                 row = line.decode().rstrip('\n').split('\t')
-                if len(row) != len(fields) or float(row[10]) > 0.01:
+                if len(row) != len(fields):
+                    raise ValueError(f'Invalid output row: {row}')
+                evalue=float(row[10]);coverage=[float(row[14]),float(row[15])]
+                if (not math.isfinite(evalue) or not 0 <= evalue <= args.evalue
+                    or any(not math.isfinite(v) or not 0 <= v <= 100 for v in coverage)
+                    or int(row[12]) <= 0 or int(row[13]) <= 0):
                     raise ValueError(f'Invalid output row: {row}')
                 subjects.add(row[1])
                 count += 1

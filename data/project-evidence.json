@@ -2,6 +2,181 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Provider_and_entry_point_review_20261112": {
+      "reviewed": "2026-11-12T12:39:55.324560-05:00",
+      "scope": "Existing 174,305-member representative-expansion retrieval input, not every DeepClust protein or the fresh full-search hit set.",
+      "provider_task_states": {
+        "agnostos": {
+          "downloaded": 3280,
+          "needs_verified_source_assembly": 1643
+        },
+        "gpd": {
+          "downloaded": 2283
+        },
+        "merc": {
+          "protein_level_assembly_no_original_nucleotide_contig": 14
+        },
+        "metaclust": {
+          "downloaded": 1720,
+          "error": 1,
+          "needs_assembly_contig_mapping": 580,
+          "needs_verified_source_mapping": 17
+        },
+        "metaeuk": {
+          "downloaded": 29
+        },
+        "mgnify": {
+          "downloaded": 41343,
+          "not_found_MGnify_release_metadata": 7882
+        },
+        "mgv": {
+          "downloaded": 2356
+        },
+        "nov2m07a": {
+          "needs_source_assembly_contig_mapping": 1
+        },
+        "novh3ahu": {
+          "downloaded": 1,
+          "needs_source_assembly_contig_mapping": 1
+        },
+        "nr": {
+          "downloaded": 1617
+        },
+        "src": {
+          "protein_level_assembly_no_original_nucleotide_contig": 1936
+        },
+        "topaz": {
+          "downloaded": 2
+        }
+      },
+      "img_completion": {
+        "completed": "2026-11-11T17:07:11.813695-05:00",
+        "requested_proteins": 109599,
+        "recovered_proteins": 101363,
+        "unresolved_proteins": 8236,
+        "full_scaffolds": 98508,
+        "input_rows": 109721,
+        "all_inputs_accounted_for": true,
+        "translation_performed": false,
+        "top_scaffolds": [
+          {
+            "taxon": "3300028591",
+            "scaffold": "Ga0247611_10020100",
+            "length": 7141,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300028797",
+            "scaffold": "Ga0265301_10000053",
+            "length": 181400,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300028805",
+            "scaffold": "Ga0247608_10000152",
+            "length": 133082,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300028805",
+            "scaffold": "Ga0247608_10102793",
+            "length": 2707,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300028805",
+            "scaffold": "Ga0247608_10219669",
+            "length": 1865,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300028833",
+            "scaffold": "Ga0247610_10000632",
+            "length": 48151,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300028887",
+            "scaffold": "Ga0265299_10029259",
+            "length": 4605,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300028914",
+            "scaffold": "Ga0265300_10001669",
+            "length": 20469,
+            "proteins": 6
+          },
+          {
+            "taxon": "3300009775",
+            "scaffold": "Ga0116164_10027275",
+            "length": 3112,
+            "proteins": 5
+          },
+          {
+            "taxon": "3300028591",
+            "scaffold": "Ga0247611_10002381",
+            "length": 30485,
+            "proteins": 5
+          }
+        ],
+        "outputs": {
+          "protein_to_contig.tsv": "95553688648d0bd0b9184012bc1dc5626c1c4a0406e86a8e958cb6af9e985d55",
+          "unresolved.tsv": "a425f625cde7682970085fc6f9cc0cddca0389279ba83555da1105bf95c1ff34",
+          "full_contigs.fna": "5db22c3a7183c7321ff1077f34447f5af56235ae595beb111ced9e3988dd2559"
+        }
+      },
+      "img_completion_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/completion.json",
+      "img_output_checksums_verified": {
+        "protein_to_contig.tsv": true,
+        "unresolved.tsv": true,
+        "full_contigs.fna": true
+      },
+      "img_unresolved_unique_proteins": {
+        "taxon_not_in_official_catalogues": 8006,
+        "mapping_unverified": 230
+      },
+      "img_original_subjects": {
+        "requested": 156,
+        "recovered": 142,
+        "unresolved": 14
+      },
+      "imgvr_exact": {
+        "proteins": 8564,
+        "full_original_scaffold_in_completed_IMG_export": 8564,
+        "still_missing_full_scaffold": 0,
+        "membership_export": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/protein_to_nucleotide.tsv",
+        "membership_export_sha256": "516a6f8000830697b733198686be9f88461afa7d541661aaee11981267bfdb64"
+      },
+      "entry_point_fixes": [
+        "Launcher selects current IMG batch and NR internal/public routes with explicit configurations and dry-run planning",
+        "Standalone representative search reports all 16 fields and validates selected E-value cutoff; ranking is explicit"
+      ],
+      "validation": {
+        "new_regression_tests": 9,
+        "related_provider_configuration_and_shard_tests": 31,
+        "production_jobs_launched": false
+      },
+      "cleanup": {
+        "files_deleted": [],
+        "reviewed_tracked_files_before_changes": 319,
+        "python_files": 200,
+        "markdown_files": 52,
+        "exact_duplicate_tracked_files": 0,
+        "pending_candidates": [
+          "scripts/deepclust/parallel_hash_sort.py",
+          "scripts/deepclust/refresh_merged_comparison.py",
+          "Old workspace hardcoded search launchers",
+          "Retired cart/Workspace scripts in the former LOGAN deployment",
+          "15 superseded local human-readable reports, after preserving unique content"
+        ],
+        "requires_refactoring_before_removal": [
+          "Whole-project gene-indexing call chain",
+          "retrieve_img_online_contigs.cached_sequence remains imported by retrieve_img_batch",
+          "Overlapping script inventories and dated validation/cleanup JSON records"
+        ]
+      }
+    },
     "DeepClust_Ga0133547_cluster_scores_20261112": {
       "date": "2026-11-12",
       "selection": "User selected recommended cluster with most missed sequences in the 1,000\u20139,999 member range.",

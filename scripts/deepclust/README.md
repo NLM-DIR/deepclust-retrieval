@@ -1,5 +1,24 @@
 # DeepClust data inspection
 
+## Current launch routes
+
+`launch_nucleotide_jobs.py` uses `retrieve_img_batch.py --config` for IMG and
+`nr_internal_id.py --update-run` for NR. Supply `--img-config` and `--nr-config`
+when those inputs are present; `--project-cache` alone no longer selects the
+older IMG path. Use `--dry-run` to inspect all commands before launch. See
+[the workflow](../../docs/workflow.md#retrieve-complete-source-contigs) and
+[`nr-internal-route.example.json`](../../config/nr-internal-route.example.json).
+The legacy `retrieve_nr_contigs.py` remains a public-only standalone wrapper;
+it is not the batch launcher's NR route. The legacy `retrieve_jgi_contigs.py`
+is likewise not selected by the launcher. They remain pending cleanup review.
+
+The standalone `LOGAN.search_representatives.py` reports the standard twelve
+fields plus `qlen`, `slen`, `qcovhsp`, and `scovhsp`, retains partial-coverage
+hits, and validates the actual configured E-value cutoff. Adaptive ranking is
+disabled by the external default; `--ranking`/`--no-ranking` explicitly select
+and record the behavior. The canonical farm runner remains
+`search_diamond_shards.py`; this standalone entry point does not modify it.
+
 ## Score every member of one cluster
 
 `plot_cluster_member_scores.py --config /absolute/config.json` retrieves the

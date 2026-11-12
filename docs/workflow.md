@@ -50,6 +50,35 @@ which of these sets is being counted.
 
 ## Retrieve complete source contigs
 
+For a prepared multi-provider run, `launch_nucleotide_jobs.py` dispatches IMG
+through `retrieve_img_batch.py` and NR through `nr_internal_id.py`, including
+its internal/public mapping and full-record retrieval fallbacks. Supply an
+[IMG batch configuration](../config/img-retrieval-batch.example.json) and an
+[NR route configuration](../config/nr-internal-route.example.json) when those
+providers are present. The IMG input must be this run's `jgi/hits.tsv`; the NR
+accession file must cover exactly the unique proteins in `nr/proteins.tsv`, one
+versioned accession per line (with or without the `NR_` prefix). NR results are
+published back into the supplied run using `--update-run`. Connection credentials
+remain in the existing private connection/configuration files, never in the
+route JSON. Server/database/user and runtime values can use the existing external
+source/default settings or the supported NR route overrides.
+
+```bash
+python scripts/deepclust/launch_nucleotide_jobs.py \
+  --root /path/to/nucleotide_jobs \
+  --img-config /path/to/img-job.json \
+  --nr-config /path/to/nr-route.json \
+  --mgnify-cache /path/to/MGnify_cache \
+  --dry-run
+```
+
+Remove `--dry-run` to launch the configured workers. Missing route settings or
+mismatched inputs stop planning before any worker starts; no automatic fallback
+to the old public-only NR or project-index-only IMG wrapper is made. IMG locks
+are checked at the configured output directory as well as the prepared source
+directory. Its consolidated export is at the configured IMG output, while the
+other source workers retain their documented per-provider output contracts.
+
 Use the source-specific memo and matching release. NR supports internal mapping
 with public fallbacks. IMG uses the verified **Expanded Gene List → JSON table** batch route for
 known-taxon proteins, with saved relationships checked first. Use

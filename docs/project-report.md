@@ -718,17 +718,18 @@ checksums: `DeepClust_accession_cluster_index_20261111.direct_only_lookup`.
 
 # 3. Retrieval results and how to interpret them
 
-The protein-level table below is the last reconciled provider export snapshot;
-it is not a live count of every sequence now present in the shared caches.
-Later IMG physical-scaffold recoveries are summarized separately. All numerical
-results retain their input/release/snapshot scope in the consolidated evidence.
+The table uses the latest verified exports for the original 174,305-member
+representative-expansion input. The November 12 review checked provider task
+states and verified all three output checksums of the completed November 11 IMG
+export. It is not a retrieval audit of the fresh full-search hit set or of all
+DeepClust proteins. Older snapshots below retain their explicit historical scope.
 
 The table counts expanded proteins. Sources/records can overlap: IMG/VR is a subset of IMG and must not be added to its total. GOS reads, viral regions and full host scaffolds retain distinct record kinds.
 
 | Source | Retrieved / requested proteins | Nucleotide result and limitation |
 |:--|:--|:--|
-| IMG/M | 15,122 / 109,599 across verified exports | 16,347 contigs in the shared export; 15 further original-hit proteins resolved; source coverage incomplete |
-| IMG/VR overlap | 8,564 exact-ID members within the IMG request | All have nucleotide records; 8,550 have full original scaffolds, 14 only viral regions |
+| IMG/M, including exact IMG/VR overlap | 101,363 / 109,599 | 98,508 full scaffolds; 8,006 unresolved taxon identities and 230 unverified parent mappings |
+| IMG/VR overlap | 8,564 / 8,564 exact-ID members within the IMG request | All now have full original scaffolds in the completed IMG export; legacy candidates remain separate |
 | MGnify | 41,343 / 49,225 | 53,374 full contigs; all 56,306 mapped occurrences recovered; 7,882 occurrence-metadata misses |
 | NR | 1,617 / 1,617 | 2,556 unique complete records, including suppressed WP cases |
 | AGNOSTOS | 3,280 / 4,923 | All 49 GTDB failures recovered; 1,643 HMP/OSD/Malaspina proteins remain; GOS supplies reads |
@@ -743,21 +744,22 @@ The table counts expanded proteins. Sources/records can overlap: IMG/VR is a sub
 
 
 
-The verified IMG-wide union is **22,367 proteins with nucleotide records**, of
-which **22,353 have a full original scaffold** and **14 only a viral region**.
-IMG/VR overlaps IMG/M and must not be added again. The authorized HMP AWS search
+The latest IMG-wide export contains **101,363 proteins with full original
+scaffolds**. All **8,564 exact IMG/VR members** are included; they must not be
+added again. The **8,236 unresolved proteins** are partitioned below. The authorized HMP AWS search
 found candidates for 776 of 888 searched proteins, including 215 with a full-query
 identical HSP; these are exploratory and do not increase AGNOSTOS official-parent
 recovery. No new translation audit was performed.
 
 ## Current all-input audit and automated retrieval
 
-The latest audit joins the explicit 109,599-protein input to verified permanent
+The pre-run availability audit joined the explicit 109,599-protein input to verified permanent
 relationships, the current scaffold catalogue, and previously validated IMG/M
-and exact-ID IMG/VR exports. It deduplicates by full protein accession:
-100,163 have a full original scaffold, three have only viral-region records, and
-9,433 have no recovered nucleotide record. Thus 9,436 still need full scaffolds.
-This is an availability audit; older objects were not all rehashed during it.
+and exact-ID IMG/VR exports. It deduplicated by full protein accession:
+100,163 then had a full original scaffold, three had only viral-region records,
+and 9,433 had no recovered nucleotide record. That pre-run checkpoint left 9,436
+without full scaffolds; it is superseded by the completed export below. Older
+objects were not all rehashed during that availability audit.
 
 The maximum expanded-member count is six proteins per recovered scaffold, tied
 across eight scaffolds. For example, Ga0247611_10020100 (taxon 3300028591) is
@@ -776,9 +778,15 @@ occurrences remain explicit. Missing taxon identities or unavailable official
 relationships remain unresolved, never guessed. This workflow does not yet
 register new tape-restoration requests or select arbitrary source bundles.
 
-The all-input production job was launched under nohup on November 11 at 16:19 EST.
-Its final consolidated results are pending; the frozen export table above remains
-a dated reference rather than the current availability count.
+The all-input job finished on **November 11 at 17:07 EST**. Its consolidated
+export accounts for all **109,599 proteins / 109,721 input rows**: **101,363**
+proteins recovered on **98,508 full scaffolds**, **8,006** with no official
+taxon/catalogue identity, and **230** without a verified protein-to-scaffold
+relationship. These are unresolved identifiers, not 8,236 failed downloads.
+All three output checksums were rechecked on November 12. The previous 14 exact
+IMG/VR host-context gaps are recovered in this export; seven legacy-name
+candidates remain outside the exact-ID count. Evidence:
+`Provider_and_entry_point_review_20261112`.
 
 ## Latest IMG scaffold-cache completion
 
@@ -792,8 +800,8 @@ The merged queue FASTA was independently rechecked for its SHA-256, exact unique
 IDs, official full lengths and valid nucleotides; all 72,060 positive ID/length
 keys are present in the shared sequence catalogue. Older baseline objects were
 not all rehashed in this completion audit. This is a scaffold-cache result;
-provider-wide protein counts have not been recomputed through a new joined
-export. Evidence: `IMG_direct10x3_completed_20261111`.
+provider-wide protein counts were subsequently reconciled in the completed
+all-input export above. Evidence: `IMG_direct10x3_completed_20261111`.
 
 A subsequent selective-failure diagnosis repeated exports for all 21 remaining
 records and four successful controls from the same three projects: all 21 still
@@ -828,9 +836,9 @@ This includes pending DNA records; mapping lengths do not establish retrieval.
 
 ## Deduplicated IMG protein-level export snapshot
 
-These protein-level totals describe the frozen joined export snapshot. The
-completed standalone scaffold-cache recoveries have not yet been
-rejoined to all protein rows; their physical-scaffold counts are separate.
+These totals describe the earlier frozen export snapshot, before the completed
+all-input export of 101,363 full-scaffold proteins above. They are retained as
+dated provenance and are not current unresolved counts.
 
 Join by full DeepClust protein accession, excluding the 632 labeled IMG/VR legacy
 candidates. The IMG/M exports cover **15,122 proteins**, exact-ID IMG/VR covers
@@ -849,9 +857,10 @@ They do not establish universal supplied-protein/translated-CDS agreement.
 
 ## Original IMG subjects versus expanded members
 
-Of **156 original IMG hit subjects**, **137** have exported full nucleotide
-contigs and **19** remain unresolved. One requires restoration of the source project; eighteen need further
-source/project checks. These counts are distinct from the
+Of **156 original IMG hit subjects**, **142** have exported full nucleotide
+contigs and **14** remain unresolved in the completed all-input export. They
+need verified source identities/relationships; older restoration categories
+are not used as current diagnoses. These counts are distinct from the
 109,599 expanded IMG members and from project-file or cache-entry counts.
 
 Source data remain cached. Retrieval outputs preserve entire nucleotide records;
@@ -859,11 +868,11 @@ TBLASTN will use full contigs rather than CDS-only sequences. Protein identifier
 and annotations provide source relationships only; they are not separate search
 products. No translation validation is implied by an identifier mapping.
 
-For the expanded set of **109,599 IMG proteins**, verified exports cover **22,367
-with any nucleotide record** and **22,353 with a full original scaffold**; fourteen
-have viral-region context only. Thus **87,246 expanded proteins still lack an
-exported full original scaffold**. A fresh provider-file readiness classification
-has not been completed for every unresolved expanded member.
+For the expanded set of **109,599 IMG proteins**, the completed export covers
+**101,363 with full original scaffolds**. The **8,236 unresolved** inputs comprise
+8,006 taxon-identification failures and 230 unverified mappings; assigning them
+to file availability or tape restoration before a verified parent is found
+would be premature.
 
 ## What “retrieved protein” establishes
 
@@ -891,7 +900,7 @@ The standard worker's `--limit 0` means all input proteins, not all occurrences 
 | Full nucleotide records, molecule type not globally audited | NR: 2,556 unique records / 2,921 protein-record links. Accession/version and full length checked. DNA versus RNA/transcript type was not systematically summarized and must not be inferred from the word full. |
 | Full processed assembly contigs, molecule type not globally audited | MGnify: 53,374 unique records / 56,306 links (November 9 recovery). Full parent assembly contigs, not CDS windows; this report does not establish that every source assembly is genomic DNA rather than transcript-derived. |
 | Complete viral catalogue records | MGV 1,620 and GPD 1,587 unique records. “Complete record” means the whole deposited sequence, not a biologically complete viral genome or full host scaffold. MGV removes host flanks. |
-| Viral regions | Current verified IMG union has 14 proteins with viral-region-only context after the November 9 host refresh. Viral-region records remain separately retained even when a full host scaffold is additionally recovered; do not count these as extra proteins. |
+| Viral regions | The November 9 export had 14 exact IMG/VR proteins with viral-region-only context; all have full scaffolds in the completed November 11 IMG export. Original viral-region records remain retained and do not count as extra proteins. |
 | Original Sanger reads | AGNOSTOS recovers 133 protein-to-read links. These are full original GOS reads, not assemblies. Its other links are 3,013 source-assembly-contig links and 134 versioned nucleotide-record links after the GTDB repairs. |
 | Transcript-derived alignment candidate | MERC LOGAN trial yields a 985-nt same-run candidate; it is not an official parent mapping or genomic-flank recovery. SRC's 1,880-nt candidate is likewise not an exact official parent. |
 
@@ -1099,9 +1108,9 @@ The protein index contains **220,799,163 FASTA headers / 220,413,380 distinct na
 
 IMG/VR members in DeepClust usually carry **IMG/JGI identifiers**, not a separate IMG/VR prefix. Full-database matching found **44,183,272 exact native-ID memberships**, associated with **7,673,734 viral units**. An additional 2,258,417 legacy-name candidates remain a separate class. There are **25,795 exact-ID cases with multiple taxon assignments**; native-ID overlap alone is not proof of globally unambiguous taxon provenance or a release-wide amino-acid validation. These are overlap counts within IMG, not an additional source to add to the full-database census.
 
-For the original search subjects, **33 exact IMG/VR matches** were recovered; three further legacy-name candidates remain labelled. For expanded clusters, **all 8,564 exact-ID proteins have nucleotide records**. **8,550 now have full original scaffolds** and **14 still have only a viral region** (cache refresh 2026-11-09). The resolver uses whole viral records when they are the source scaffold and checks cached IMG original scaffolds for missing host context. The refreshed cache supplies 16 full host scaffolds covering 19 exact proteins, including 13 newly recovered scaffolds covering 14 previously unresolved proteins.
+For the original search subjects, **33 exact IMG/VR matches** were recovered; three further legacy-name candidates remain labelled. For expanded clusters, **all 8,564 exact-ID proteins now have full original scaffolds**, verified by joining the release membership export to the completed November 11 IMG export. The earlier November 9 snapshot had 8,550 full-scaffold proteins and 14 viral-region-only proteins; those 14 gaps are now closed. The resolver uses whole viral records when they are the source scaffold and checks cached IMG original scaffolds for missing host context. The refreshed cache supplies 16 full host scaffolds covering 19 exact proteins, including 13 newly recovered scaffolds covering 14 previously unresolved proteins.
 
-The broader candidate-inclusive export contains 9,196 proteins (8,564 exact plus 632 legacy candidates), 8,075 viral nucleotide records and 16 supplementary host scaffolds. Candidate exports are opt-in and are not counted as confirmed exact mappings. There are now 21 remaining full-scaffold gaps in that broader set: 14 exact and seven legacy cases. Original rows and fields are preserved; eight supported extra links expand 174,543 input rows to 174,551 mapping rows. FASTA lengths/checksums were validated.
+The broader candidate-inclusive export contains 9,196 proteins (8,564 exact plus 632 legacy candidates), 8,075 viral nucleotide records and 16 supplementary host scaffolds. Candidate exports are opt-in and are not counted as confirmed exact mappings. That November 9 export had 21 full-scaffold gaps: 14 exact and seven legacy cases. The completed IMG export closes all 14 exact gaps; the seven legacy candidates remain unresolved. Original rows and fields are preserved; eight supported extra links expand 174,543 input rows to 174,551 mapping rows. FASTA lengths/checksums were validated.
 
 The targeted parent-project acquisition has 12 projects fully cached and indexed; nine project bundles remain archived with no accepted new JGI restoration request. Globus successfully transferred a tutorial file into the cache disk, but JGI Globus staging returned HTTP 500 for both archived and restored source files. An ordinary grouped download of the same restored file succeeded; the exact staging exception is not exposed. No additional IMG/VR catalogue download is needed.
 

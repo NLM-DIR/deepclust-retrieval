@@ -59,6 +59,7 @@ each command's `--help`; dated investigation notes can show earlier interfaces.
 | Expand all members of hit clusters | `scripts/deepclust/LOGAN.expand_diamond_hit_clusters.py` |
 | Split expanded hits by original source | `scripts/deepclust/prepare_nucleotide_jobs.py` |
 | Retrieve source nucleotide records | Source-specific `retrieve_*` and provider helpers |
+| Launch prepared provider jobs using current IMG/NR routes | `scripts/deepclust/launch_nucleotide_jobs.py` with explicit `--img-config`, `--nr-config` and `--mgnify-cache` where required; [configuration and dry run](docs/workflow.md#retrieve-complete-source-contigs) |
 | Preserve original BLAST rows with nucleotide sequences/reasons | `scripts/deepclust/export_nucleotide_hit_rows.py` |
 | Batch-map IMG proteins without cart changes | `scripts/deepclust/map_img_requested_proteins.py` ([guide](docs/img-scaffold-retrieval.md)) |
 | Acquire IMG projects in ranked batches | `scripts/deepclust/acquire_ranked_img_projects.py` |

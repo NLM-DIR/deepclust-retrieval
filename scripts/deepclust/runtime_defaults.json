@@ -29,7 +29,8 @@
     "evalue": 0.01,
     "max_target_seqs": 0,
     "max_hsps": 0,
-    "sensitivity": "very-sensitive"
+    "sensitivity": "very-sensitive",
+    "ranking": false
   },
   "audit_img_restoration.py": {
     "batch_size": 15
