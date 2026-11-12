@@ -446,6 +446,53 @@ are consolidated in `DeepClust_cluster_member_scores_20261112` in
 `data/project-evidence.json`. These diagnostics do not replace the fresh,
 uniform 896-shard full search.
 
+**A 7,344-member cluster responsible for 734 missed sequences**
+
+The user-selected `Environmental_JGI_Aquatic_Ga0133547_100232134` has the most
+missed sequences among the 29 clusters with 1,000–9,999 members: 734 of their
+1,441 missed sequences. The same exhaustive member-scoring procedure reports
+alignments for all 7,344 members; **735 (10.01%) pass E ≤ 0.01**, and 6,609 do
+not. Every previously missed sequence in this cluster is recovered. Counts use
+one best local HSP per member; the 735 passing members also have 735 distinct
+complete sequences.
+
+| Measurement | Result |
+|---|---:|
+| Bit score, minimum / median / maximum | 12.7 / 24.6 / 84.3 |
+| E-value, minimum / median / maximum | 4.58e-12 / 3.56e7 / 2.55e11 |
+| Members with E ≤ 1e-10 | 6 |
+| Members with E ≤ 1e-5 | 412 |
+| Members with E ≤ 0.001 | 670 |
+| Members with E ≤ 0.01 | 735 |
+| Representative, bit score / full-space E-value | 37.0 / 11,300 |
+
+![All 7,344 Ga0133547 cluster members against XPO98011.1](../figures/Ga0133547_100232134_member_score_distributions.png)
+
+The representative also fails in the smaller representative-database search
+space (E=554, from the earlier diagnostic). Selecting clusters solely by their
+representative therefore excludes this group even though hundreds of its
+members pass individually. The strongest member,
+`Environmental_JGI_Aquatic_Ga0181566_103390281`, scores 84.3 bits, E=4.58e-12,
+with 55.7% query coverage and 99.2% subject coverage. Most cluster members still
+fail, so expanding the whole cluster without member scoring would add many
+sequences above the selected threshold. These query scores alone do not
+establish whether the cluster is biologically coherent.
+
+The difference between 735 passing members here and the earlier 734 missed
+sequences is `Environmental_JGI_Aquatic_Ga0070749_100897482`: 59.3 bits,
+E=0.00103, 44.2% query coverage and 53.7% subject coverage. Its complete sequence
+has no exact match in the original full-search hit-sequence cache. This member
+is detected by the exhaustive diagnostic but was absent from the original full
+result; its specific omission mechanism has not been isolated. No diagnostic
+hit was inserted into the full-search output. The fresh uniform farm run
+remains separate.
+
+Alignment took 0.95 seconds using eight threads; extraction and plotting are
+additional work. The same existing `plot_cluster_member_scores.py` generated
+this figure. Configuration, fingerprints, original comparison inputs and
+completion receipt are in `DeepClust_Ga0133547_cluster_scores_20261112` within
+`data/project-evidence.json`.
+
 **Member-level filtering and the final comparison**
 
 Every one of the 174,305 expanded proteins was searched against XPO98011.1 and
