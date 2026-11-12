@@ -214,7 +214,14 @@ sixteen output fields including query/subject lengths and coverage. The verified
 6,103.4-GiB installation contains **896 physical volumes under 12 aliases**.
 It is scheduled as 896 independent tasks, **100 concurrent tasks**, eight threads
 each (800 maximum running CPU slots), followed by a receipt/checksum-validated
-merge. No coverage filter is applied. Search results are pending.
+merge. No coverage filter was applied. All 896 shards and the validated merge
+completed at **18:57 EST on November 11** with no failed shards. The result is
+**68,586 alignment rows and 68,586 distinct subject proteins**, in **58 minutes
+18 seconds** including queue time. Median query coverage is **35.6%** and median
+subject coverage **89.1%**. Exact coordinate coverage spans the full query for
+15 hits, the full subject for 2,033, and both for ten. All sixteen output fields
+are retained. The merged TSV checksum was independently rechecked against the
+merge receipt. Evidence: `DIAMOND_full896_search_20261111`.
 
 The all-member BLAST master declares 22,788,145,167 sequences and 3,489,288,897,912
 amino-acid residues. This is a different installed population from the

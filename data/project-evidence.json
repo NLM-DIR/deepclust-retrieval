@@ -68,9 +68,9 @@
       "threads_per_task": 8,
       "max_running_slots": 800,
       "observed_states": {
-        "running": 100,
-        "queued": 796,
-        "merge": "held"
+        "completed": 896,
+        "failed": 0,
+        "merge": "complete"
       },
       "database_sequences": 22788145167,
       "database_letters": 3489288897912,
@@ -138,11 +138,90 @@
         "sha256": "dd0357b077b5fb4e625584058fbc14a11769da7632342e111c294bf0d59c30f4"
       },
       "tests": "11 shard/coverage/merge/nested-alias/concurrency fixtures passed",
-      "result_status": "running; final results not yet available",
+      "result_status": "complete",
       "pdf": {
         "path": "reports/project_report.pdf",
-        "bytes": 1247899,
-        "sha256": "e73ebae5ad6d46e692fce24aed7262621604f59081c8306ad3423a4824b05c21"
+        "bytes": 1248292,
+        "sha256": "1be09161762e8ed2b68097d91f23567f49ccd37e31a11e3a0da38f5d911765d2"
+      },
+      "summary": {
+        "status": "complete",
+        "shards": 896,
+        "alignment_rows": 68586,
+        "distinct_subjects": 68586,
+        "sha256": "34c026fb577de64fc82e089a0b083446da19a1367a00b4a04bbb53202c8cf823",
+        "columns": [
+          "qseqid",
+          "sseqid",
+          "pident",
+          "length",
+          "mismatch",
+          "gapopen",
+          "qstart",
+          "qend",
+          "sstart",
+          "send",
+          "evalue",
+          "bitscore",
+          "qlen",
+          "slen",
+          "qcovhsp",
+          "scovhsp"
+        ],
+        "coverage": {
+          "counting_unit": "reported alignment/HSP; every retained row counted once",
+          "query": {
+            "count": 68586,
+            "min_percent": 5.9,
+            "median_percent": 35.6,
+            "max_percent": 100.0
+          },
+          "subject": {
+            "count": 68586,
+            "min_percent": 6.2,
+            "median_percent": 89.1,
+            "max_percent": 100.0
+          },
+          "full_coordinate_coverage": {
+            "query_hsps": 15,
+            "subject_hsps": 2033,
+            "both_hsps": 10
+          },
+          "definition": "qcovhsp/scovhsp are native DIAMOND percentages; full-coordinate counts require endpoints 1 through full sequence length and avoid rounding-based full-coverage claims"
+        },
+        "merge_started": "2026-11-11T18:57:31.877304-05:00",
+        "finished": "2026-11-11T18:57:34.838290-05:00",
+        "compute_span_seconds": 3473.27115,
+        "total_worker_seconds": 302677.3524330162,
+        "wall_seconds_including_queue": 3498.416309
+      },
+      "merged_tsv_sha256_rechecked": "34c026fb577de64fc82e089a0b083446da19a1367a00b4a04bbb53202c8cf823",
+      "output_files": {
+        "diamond.tsv": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond.tsv",
+          "bytes": 7398131,
+          "sha256": "34c026fb577de64fc82e089a0b083446da19a1367a00b4a04bbb53202c8cf823"
+        },
+        "diamond.with_headers.tsv": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond.with_headers.tsv",
+          "bytes": 7398242,
+          "sha256": "24d2b91c58e9540e872f0b9e108e4bc575cf6dca5dc5b6771b30f5064ac6f92a"
+        },
+        "diamond.subject_ids.txt": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/diamond.subject_ids.txt",
+          "bytes": 2502637,
+          "sha256": "901de8b2a535b7414acc24a174c2fc79b578063f3df7bde8d77659e07c22214a"
+        },
+        "timing.tsv": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/timing.tsv",
+          "bytes": 135825,
+          "sha256": "1a6f9132a497b819fca0b481d050b8ef911ac40b481cdafe70e01892c64eb74a"
+        },
+        "summary.json": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/summary.json",
+          "bytes": 1316,
+          "sha256": "08c8d60293e84a9dbfd39d63074eb8ce3877a1f7096d2f71c11f0941d8e32fa0"
+        }
       }
     },
     "IMG_original_project_fasta_recovery_completed_20261111": {
