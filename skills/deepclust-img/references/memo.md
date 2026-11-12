@@ -383,3 +383,20 @@ requested-only table in `img_diagnostic_tables` to update unresolved reasons.
 `missing_proteins` writes the compressed per-protein missing-full-record list;
 read-only recoveries remain missing full scaffolds. Keep the exact shared-search
 scope and snapshot fingerprints in the consolidated evidence/report.
+
+
+Direct retry of the five Ga0075460 targets at 18:34 EST on November 12 returned
+`browser_auth_required`. Earlier authenticated responses (November 10) returned
+their identities but no valid scaffold IDs. Do not call GFF acquisition mandatory:
+it is a fallback while the direct relation is unavailable. Renewed Data Portal
+OAuth credentials do not renew IMG/M browser cookies. Evidence and exact requests
+are in `IMG_five_direct_mapping_retry_20261112`; no per-protein absence conclusion
+can be drawn from the latest authentication failure.
+
+The follow-up session check found the active browser cookie jar and source cURL
+last updated November 10 at 23:02 EST; the November 12 17:02 upload was instead
+the JGI Data Portal login response. A fresh one-protein request returned HTTP 200
+with an executable browser sign-in action, no requested protein ID and no table.
+Check for a newly saved browser-session file at another user-supplied path before
+assuming that the user's current browser session itself expired. Raw diagnostic
+HTML is private and must not be committed.

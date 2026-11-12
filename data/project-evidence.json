@@ -2,6 +2,72 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_five_direct_mapping_retry_20261112": {
+      "checked_at": "2026-11-12T18:34:34-05:00",
+      "requested_proteins": 5,
+      "result": "browser_auth_required",
+      "detail": "Expanded-table request redirected to JGI browser sign-in; no current protein mappings returned",
+      "previous_authenticated_results": [
+        {
+          "native": "Ga0075460_100103664",
+          "taxon": "3300007234",
+          "reason": "mapping_unverified",
+          "detail": "Missing/invalid scaffold identifier",
+          "checked_at": "2026-11-10T16:23:24.339479-05:00"
+        },
+        {
+          "native": "Ga0075460_100155872",
+          "taxon": "3300007234",
+          "reason": "mapping_unverified",
+          "detail": "Missing/invalid scaffold identifier",
+          "checked_at": "2026-11-10T16:23:24.339793-05:00"
+        },
+        {
+          "native": "Ga0075460_100168733",
+          "taxon": "3300007234",
+          "reason": "mapping_unverified",
+          "detail": "Missing/invalid scaffold identifier",
+          "checked_at": "2026-11-10T16:23:24.339893-05:00"
+        },
+        {
+          "native": "Ga0075460_100319091",
+          "taxon": "3300007234",
+          "reason": "mapping_unverified",
+          "detail": "Missing/invalid scaffold identifier",
+          "checked_at": "2026-11-10T16:23:24.340715-05:00"
+        },
+        {
+          "native": "Ga0075460_100448851",
+          "taxon": "3300007234",
+          "reason": "mapping_unverified",
+          "detail": "Missing/invalid scaffold identifier",
+          "checked_at": "2026-11-10T16:23:24.341106-05:00"
+        }
+      ],
+      "interpretation": "GFF is a fallback, not a prerequisite for direct mapping. Earlier authenticated responses had missing/invalid scaffold identifiers.",
+      "manifest": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/config.json",
+          "sha256": "6f87b015ddc4c41ac6c0e4b81ee78e0d85f9adcf4e11800c0f48c3730ec9ea29"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/proteins.tsv",
+          "sha256": "3c984020c04d9307805c9bb4988558793a294ab831853ae50aa2a201897e5c84"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/result/status.json",
+          "sha256": "7a85d643d632f7d8694089290a606a846377efbcd54e649108ccb126a21c4f0b"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/request_events.jsonl",
+          "sha256": "84b7a8b502914e62b49549cc7f38ab98b2c940f8b084a7542dec905e243d13a2"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/previous_mapping_failures.json",
+          "sha256": "7c0bde227ae838ac8e9349395ed7aed20b50200f10d8d7e9e292e7b00720e082"
+        }
+      ]
+    },
     "JGI_capacity_recheck_20261112_1831": {
       "checked_at": "2026-11-12T18:31:55.982781-05:00",
       "http_status": 200,

@@ -772,8 +772,9 @@ Fix priorities for this scope:
 1. **MGnify: 3,678** occurrence-metadata misses. Complete the historical-release
    mapping/parent-contig integration, and keep unresolved release identifiers separate.
 2. **IMG/M: 2,087** remain unresolved after the annotation follow-up: 2,082 lack
-   verified project/taxon identity and five need an archived annotation whose
-   restoration has not been requested because JGI reports zero staging capacity. Nine of
+   verified project/taxon identity and five have no verified online scaffold mapping.
+   Their direct retry requires renewed IMG browser authentication; the archived
+   GFF fallback is not requested because JGI reports zero staging capacity. Nine of
    the baseline 14 known-taxon mapping gaps now have full contigs in the common cache.
 3. **AGNOSTOS: 720** missing original assemblies: HMP 683, Malaspina 21 and OSD 16.
    The additional 22 GOS read recoveries cannot be counted as assembled contigs.
@@ -879,7 +880,14 @@ was performed. The nine mappings and sequences were imported into the common
 permanent caches and read back successfully. The targeted run took about
 38 seconds, including about 15 seconds for requested-ID scanning/extraction.
 
-The remaining **five proteins** require `77580.assembled.gff` (301,534,184 bytes).
+The remaining **five proteins** have an alternative source in
+`77580.assembled.gff` (301,534,184 bytes). This GFF is a fallback, not a
+prerequisite for direct IMG mapping. The November 10 authenticated table returned
+all five IDs with missing/invalid scaffold identifiers. A fresh request for just
+these five at 18:34 EST on November 12 redirected to browser sign-in, so no
+current mapping results were obtained. Renewed IMG/M browser cookies are needed
+to retry this route; the working Data Portal bearer token does not authenticate
+the browser mapping endpoint. Evidence: `IMG_five_direct_mapping_retry_20261112`.
 Authenticated JGI checks returned HTTP 200 for tolstoy@nih.gov, but provider
 `available_disk_space` was **0** while daily allowance remained 10 TiB. The
 restoration capacity gate therefore prevented submission; no accepted request
@@ -888,7 +896,7 @@ confirmed HTTP 200 authentication and the same zero staging capacity. The file I
 history. Browser authentication is separate from this working Data Portal token.
 
 This follow-up reduces IMG/M unresolved proteins from the frozen audit's 2,096
-to **2,087** (2,082 project/taxon gaps plus five annotation-availability gaps).
+to **2,087** (2,082 project/taxon gaps plus five unresolved scaffold mappings).
 The current provider table and missing-protein list include these nine recoveries.
 Evidence and output fingerprints are in `IMG_requested_annotation_followup_20261112`
 and `Shared_search_hit_retrieval_current_20261112`.
