@@ -1,0 +1,18 @@
+{
+  "source": "/path/to/joined_with_index_RowGroupFinal.parquet",
+  "output": "/path/to/persistent/accession_index",
+  "partition_tasks": 128,
+  "threads": 2,
+  "memory_limit": "6GB",
+  "max_temp_directory_size": "32GB",
+  "max_open_files": 64,
+  "batch_rows": 65536,
+  "row_group_rows": 16384,
+  "minimum_free_bytes": 1099511627776,
+  "scheduler": {
+    "qsub": "/path/to/qsub", "python": "/path/to/python",
+    "project": "your-project", "queue": "your-queue",
+    "parallel_environment": "multicore", "max_parallel_jobs": 16,
+    "resources": "h_rt=24:00:00,h_vmem=6G,m_mem_free=4G"
+  }
+}

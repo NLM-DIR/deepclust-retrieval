@@ -324,3 +324,35 @@ The source-pair manifest supplies each project key and exact annotation/nucleoti
 version. Outputs are `protein_to_contig.tsv`, `full_contigs.fna`, per-project source
 relationships and a completion summary. Source cache contents remain read-only;
 no translation or sequence-similarity search is performed.
+
+### Persistent DeepClust accession-to-cluster index
+
+`build_accession_index.py` reads only `f0` and `f2` from the complete sequence
+Parquet, retaining accession, cluster and source row-group number. The separate
+`SeqIdMapClustId.parquet` has fewer rows and is not used to establish absence.
+Use `config/accession-index.example.json` with explicit source, persistent output,
+memory, disk reserve and scheduler settings. `prepare --config ...` freezes the
+worker and configuration; invoke the frozen `worker.py submit --config ...` to
+schedule partitioning, bucket sorting and completion validation in dependency order.
+
+Routing uses the first two hexadecimal characters of MD5(accession UTF-8), solely
+to distribute exact strings across 256 buckets. This does not hash protein
+sequences or collapse collisions. Every input row is retained, including repeated
+accessions and multiple cluster memberships. Source row groups are divided into
+disjoint exhaustive ranges. Arrow streams bounded batches into DuckDB; sorted
+Parquet buckets expose accession min/max statistics for selective exact lookup.
+
+The completion check verifies source metadata fingerprint, exhaustive row-group
+coverage, conserved row counts and output checksums. Source identity includes
+path, bytes, modification time and Parquet-footer SHA-256, not a full source-file
+SHA-256. SGE dependency release is not treated as success: missing worker receipts
+prevent sorting or final publication. Existing partition outputs are never silently
+overwritten; failed work requires inspection before an explicit retry.
+
+After `complete.json` exists, run `worker.py lookup --config ... --ids IDs.txt
+--output mappings.tsv`. This preserves all matching rows and reports exact misses
+as `absent_from_complete_index`. Lookup validates file size and modification time
+against the checksum-validated completion receipts, then reads only candidate row
+groups. A negative lookup before completion is prohibited. Source sequence bytes
+are never read by this index. Intermediate partition files are retained and disk
+usage must distinguish them from final sorted buckets.
