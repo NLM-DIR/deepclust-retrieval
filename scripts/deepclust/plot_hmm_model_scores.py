@@ -93,7 +93,16 @@ def collect(config):
 
 
 def plot(config, snapshot):
-    panels = snapshot['panels']; cols = config['columns']; rows = math.ceil(len(panels) / cols)
+    if config['panel_order'] == 'hits_desc':
+        panels = sorted(snapshot['panels'], key=lambda p: (-p['count'], p['model']))
+        order_label = 'Panels ordered by decreasing hit count'
+    elif config['panel_order'] == 'model':
+        panels = sorted(snapshot['panels'], key=lambda p: p['model'])
+        order_label = 'Panels ordered by model name'
+    else:
+        raise ValueError('Unknown panel_order')
+    snapshot['panels'] = panels
+    cols = config['columns']; rows = math.ceil(len(panels) / cols)
     fig, axes = plt.subplots(rows, cols, figsize=(cols * 4, rows * 2.8), squeeze=False)
     for ax, panel in zip(axes.flat, panels):
         edges = np.asarray(panel['edges'])
@@ -113,7 +122,8 @@ def plot(config, snapshot):
     label = 'FINAL — validated merged results' if snapshot['status'] == 'final' else 'IN PROGRESS — partial output snapshot'
     fig.suptitle(f"{config['title']}\n{label}\n"
                  f"{len(panels)} models | {snapshot['total_rows']:,} protein–model hit rows | {snapshot['captured_utc'][:19]} UTC\n"
-                 f"Independent linear axes; {config['bins']} bins per model; dashed orange = sequence GA cutoff. Reported hits only.", fontsize=17, y=.995)
+                 f"{order_label}; independent linear axes.\n"
+                 f"{config['bins']} bins per model; dashed orange = sequence GA cutoff. Reported hits only.", fontsize=17, y=.995)
     fig.tight_layout(rect=(0, 0, 1, .965), h_pad=1.8, w_pad=1.3)
     output = Path(config['output']); output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix('.partial.png'); fig.savefig(temp, dpi=config['dpi']); plt.close(fig)

@@ -6,6 +6,7 @@
   "poll_seconds": 60,
   "bins": 40,
   "columns": 6,
+  "panel_order": "hits_desc",
   "dpi": 160,
   "title": "HMM library: score distributions",
   "output": "/path/to/repository/figures/model_score_distributions.png",

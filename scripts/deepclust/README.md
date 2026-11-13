@@ -16,7 +16,8 @@ For partial input, set `input` to the raw table glob and provide
 completion receipt before plotting. Rebuild the same PNG when the scan finishes.
 Bin counts, model metadata, source fingerprints, configuration and PNG checksum
 are saved under the selected key in the consolidated evidence file. Axis ranges
-are independent and linear. The figure includes reported hits only; a protein
+are independent and linear. Set `panel_order: hits_desc` for decreasing hit count
+(ties by model name), or `model` for alphabetical order. The figure includes reported hits only; a protein
 may contribute a row to several models. No new score or E-value filter is applied.
 
 ## Current launch routes
