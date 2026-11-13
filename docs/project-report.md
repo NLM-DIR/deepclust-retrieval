@@ -1579,6 +1579,19 @@ see `SRC_ERR1700690_515029_cutoff_retry_20261112`.
 
 
 
+An additional raw-read reconstruction route is now implemented in
+`assemble_sra_protein.py`: protein FASTA + SRA run + explicitly supplied genetic
+code → **SAUTE_PROT nucleotide assembly candidates**. Official SAUTE 1.3.0
+binaries were installed; the real executable reconstructed a synthetic target
+with flanking sequence. Three fixture tests passed. **Live SRA access has not yet
+been validated.** Complete emitted nucleotide FASTAs and GFA graphs are retained,
+with the configured variant cap; unambiguous end extension does not guarantee a
+full original contig. This method is separate from official identifier mapping
+and LOGAN searches. The wrapper, external settings, provenance and limitations
+are documented in `docs/workflow.md`; see `SAUTE_installation_20261112` in the
+consolidated evidence and the [NCBI SAUTE documentation](https://github.com/ncbi/SKESA#saute---sequence-assembly-using-target-enrichment)
+and [SAUTE paper](https://doi.org/10.1186/s12859-021-04174-9).
+
 ### MERC — Marine Eukaryotic Reference Catalog
 
 - Requested: **14 proteins from 10 SRA runs**.

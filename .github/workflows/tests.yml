@@ -11,5 +11,5 @@ jobs:
           cache: pip
       - run: sudo apt-get update && sudo apt-get install -y zstd g++ libssl-dev zlib1g-dev ncbi-blast+ tabix samtools pigz
       - run: python -m pip install -r requirements.txt -r requirements-hash-export.txt
-      - run: python -m compileall -q download_deepclust.py search_diamond_shards.py retrieve_nucleotides.py search_logan_proteins.py scripts tools
+      - run: python -m compileall -q download_deepclust.py search_diamond_shards.py retrieve_nucleotides.py search_logan_proteins.py assemble_sra_protein.py scripts tools
       - run: python -m unittest discover -s tests -v

@@ -52,6 +52,10 @@ The current job is LOGAN_cache/searches/SRC_union_20261112. Both the unfiltered
 SRC_all_20261112 job and the too-restrictive SRC_filtered_20261112 job were stopped.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
+For explicitly requested raw-read reconstruction, use `assemble_sra_protein.py`
+and NCBI `saute_prot` as described in the memo. Require an explicit genetic code;
+retain complete graph/FASTA outputs as new assembly candidates. The installed
+binary passed a synthetic assembly test; live SRA retrieval is not yet validated.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source
 contigs with CDS or sequence-remapped newer assemblies. Record new verified steps and
 failed approaches in this source's memo and synchronize the installed and repository copies.

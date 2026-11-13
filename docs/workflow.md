@@ -256,6 +256,9 @@ and provenance are also retained by the source workers.
 
 ## Catalogue and census reuse
 
+Protein-guided raw-read assembly is documented separately below; it is an
+explicit candidate reconstruction route, not an identifier-mapping fallback.
+
 - `download_img_genome_list.py` exports public IMG search/browser partitions.
   `merge_img_catalogues.py` validates and merges them by taxon ID.
 - `build_img_metadata_search.py` combines the full GOLD SQLite database and
@@ -270,3 +273,70 @@ and provenance are also retained by the source workers.
 Run long jobs detached with file logging and saved launch manifests. The actual
 working environment uses separate source caches; paths in historical memos are
 records of that deployment, not executable defaults for a new installation.
+
+## Protein-guided assembly from raw SRA reads
+
+`assemble_sra_protein.py` accepts protein FASTA targets and one SRR/ERR/DRR run.
+It uses NCBI **saute_prot**, which assembles nucleotide paths from Illumina reads
+guided by protein sequences. `saute` itself takes nucleotide targets.
+See the [official documentation](https://github.com/ncbi/SKESA#saute---sequence-assembly-using-target-enrichment)
+and [SAUTE paper](https://doi.org/10.1186/s12859-021-04174-9).
+
+Installed official release: [skesa.2.4.0_saute.1.3.0_2](https://github.com/ncbi/SKESA/releases/tag/skesa.2.4.0_saute.1.3.0_2).
+On the current host the binaries are under
+`/netmnt/vast01/cbb01/tolstoy/software/saute/1.3.0_2/`.
+That directory contains `saute`, `saute_prot`, pinned README/license and
+`installation.json` with download URLs, sizes and SHA-256 checksums.
+Both binaries report version 1.3.0; the protein binary includes `--sra_run`.
+The official binary worked on this host without compiling or installing dependencies.
+
+Copy [the external configuration](../config/saute-protein.example.json), set its
+executable path and resource/assembly settings, then plan:
+
+```bash
+python assemble_sra_protein.py --protein-fasta /path/to/targets.faa \
+  --sra-accession "$SRA_RUN" --genetic-code "$GENETIC_CODE" \
+  --config /path/to/saute.json --output /path/to/new-output --plan
+```
+
+Remove `--plan` to run. Planning reads inputs and the binary's help/version;
+it does not access SRA or create output files. `--genetic-code` is required:
+the protein assembler translates graph segments internally, so the caller must
+choose the appropriate code. No separate translated-CDS validation is performed.
+`cores`, `estimated_kmers`, `max_variants`, `extend_ends` and `additional_args`
+are external settings. The template enables `extend_ends` to request unambiguous
+extension beyond the protein-guided graph; it does not guarantee recovery of a
+whole chromosome, original contig, or every possible variant. `estimated_kmers`
+is a sizing hint in millions, **not a RAM limit**. Remaining biological settings
+use the pinned executable's documented defaults; overrides belong in
+`additional_args`. Output/input/identity flags cannot be overridden there.
+
+The default read route is native NGS/SRA access (`--sra_run`). It records the run
+accession but does not independently fingerprint the streamed reads or manage
+an SRA Toolkit cache. A live remote SRA run has not yet been validated with this
+installation. Existing local raw reads can instead be supplied with
+`--reads /path/to/mate1.fastq.gz,/path/to/mate2.fastq.gz` (or one file; use
+`--interleaved` for interleaved mates). Local reads are SHA-256 fingerprinted;
+their association with the supplied run is the caller's assertion. The wrapper
+does not download extra FASTQs, delete supplied reads, or touch LOGAN caches.
+
+Each run creates a new directory with seven files: the unchanged `targets.faa`,
+`request.json`, `saute.log`, `summary.json`, `assembly.gfa`, `all_variants.fna`
+and `selected_variants.fna`. Existing output directories are refused. The full
+sequences emitted by SAUTE are retained without trimming to the target. The
+all-variants output is capped per graph by `max_variants`; selected variants
+represent graph elements and are not a list of all possible paths. The graph
+is preserved. Outputs are **new assembly candidates**, not official accession
+relationships; they are not inserted into the authoritative mapping cache.
+Run receipts record input/configuration/software fingerprints, command, timing,
+output checksums, nucleotide FASTA integrity and failure/no-assembly outcomes.
+They do not claim that a similarity target proves original-parent identity.
+
+Validation used a synthetic protein and tiled raw reads, reconstructing its
+known nucleotide sequence with additional flanking sequence. CI uses mock
+binaries for failure and provenance tests; to repeat the real synthetic test:
+
+```bash
+SAUTE_PROT_BINARY=/path/to/saute_prot python -m unittest discover \
+  -s tests -p test_saute_protein.py -v
+```

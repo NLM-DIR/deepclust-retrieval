@@ -171,3 +171,28 @@ Exported complete contigs are checked for ID, length, alphabet and SHA-256.
 Candidate links remain distinct from official original-parent mappings. Resume
 requires identical inputs/configuration/code. Consolidated evidence records
 launch counts; read the live status/summary before claiming completion.
+
+## Protein-guided assembly from raw reads (2026-11-12)
+
+The user requested an additional protein-FASTA/SRA assembly script and installation
+of NCBI SAUTE first. Official release `skesa.2.4.0_saute.1.3.0_2` binaries
+`saute` and `saute_prot` were installed under
+`/netmnt/vast01/cbb01/tolstoy/software/saute/1.3.0_2/`; installation.json records
+URLs and checksums. `saute_prot` is the protein-target executable and has native
+SRA support. Both version checks passed. No compilation or large test archive
+was needed. The wrapper is `assemble_sra_protein.py`; settings are in
+`config/saute-protein.example.json`, and the full procedure is in
+`docs/workflow.md#protein-guided-assembly-from-raw-sra-reads`.
+
+Require explicit FASTA, run, genetic code, configuration and new output directory.
+Do not infer the genetic code from an SRC prefix. It is intrinsic to this
+protein-guided assembly, not an optional translation-validation add-on. Native
+SRA access reads via the bundled NGS interface; remote read bytes are not
+independently hashed. Explicit supplied reads are also supported and fingerprinted.
+No production SRA assembly has yet been tested. A real-binary synthetic assembly
+test recovered the target sequence plus flanks; mocked tests cover failures,
+provenance and output overwrite protection. All results are assembly candidates,
+not original SRC mappings. Preserve complete FASTA/GFA outputs, with the configured
+variant cap and extension limitations. Do not change LOGAN candidate caches.
+Numerical validation/provenance is in the canonical project-evidence.json record
+`SAUTE_installation_20261112`.

@@ -1,0 +1,8 @@
+{
+  "saute_prot": "/path/to/saute_prot",
+  "cores": 4,
+  "estimated_kmers": 1000,
+  "max_variants": 1000,
+  "extend_ends": true,
+  "additional_args": []
+}

@@ -71,6 +71,7 @@ files. See [configuration, provider coverage and cache reuse](docs/workflow.md#p
 |---|---|
 | Protein ID list → nucleotide ID mappings and combined nucleotide FASTA | `retrieve_nucleotides.py` |
 | Authorized SRC/MERC searches against same-run LOGAN contigs | `search_logan_proteins.py plan/run --config FILE`; shared run databases, parallel workers and combined candidate outputs |
+| Assemble nucleotide candidates from raw reads using protein targets | `assemble_sra_protein.py --protein-fasta FILE --sra-accession RUN --genetic-code CODE --config FILE --output DIR`; [SAUTE procedure](docs/workflow.md#protein-guided-assembly-from-raw-sra-reads) |
 | Download and verify the complete published DeepClust inventory | `download_deepclust.py` |
 | Search existing BLAST volumes as separate SGE jobs and merge | `search_diamond_shards.py` |
 | Expand all members of hit clusters | `scripts/deepclust/LOGAN.expand_diamond_hit_clusters.py` |
