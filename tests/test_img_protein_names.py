@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
 from backfill_img_protein_names import run, fetch_names
@@ -15,6 +16,10 @@ REPO=Path(__file__).resolve().parents[1]
 
 
 class ProteinNamesTests(unittest.TestCase):
+    def setUp(self):
+        self.pool=patch("backfill_img_protein_names.ProcessPoolExecutor",side_effect=lambda max_workers,mp_context:ThreadPoolExecutor(max_workers=max_workers))
+        self.pool.start();self.addCleanup(self.pool.stop)
+
     def test_offline_import_fingerprint_and_idempotence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);file=root/'rows.json';file.write_text(json.dumps([dict(GeneID='1 assembled G1',TaxonID='1',GeneName='terminase')]))

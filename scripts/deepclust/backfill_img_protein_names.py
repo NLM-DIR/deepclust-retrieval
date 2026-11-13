@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 import sqlite3
 import time
-import threading
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from urllib.parse import urlencode
 
 from img_batch_mapping import validated_links
@@ -44,6 +44,14 @@ def fetch_names(web, controls, rows):
         valid.append(record)
     validated_links(valid,rows,controls,url,unmapped={},annotations=annotations)
     return annotations,safe_url(url),rejected
+
+
+def fetch_batch(cfg,settings,rows):
+    # A process main thread is required for ImgWeb's hard SIGALRM deadline.
+    web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),
+        cfg['max_hops'],settings,cfg['request_interval']),cfg)
+    try:return fetch_names(web,settings['batch_mapping'],rows)
+    finally:web.session.close()
 
 
 def run(cfg):
@@ -81,13 +89,6 @@ def run(cfg):
                 raise ValueError('Cached identity needs taxon/native resolution before annotation retrieval')
             with state:state.executemany('INSERT OR IGNORE INTO tasks VALUES (?,?,?,"pending","")',[tuple(r) for r in rows])
             write_json(receipt,request)
-        local=threading.local();sessions=[];session_lock=threading.Lock()
-        def fetch_batch(rows):
-            if not hasattr(local,'web'):
-                local.web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),
-                    cfg['max_hops'],settings,cfg['request_interval']),cfg)
-                with session_lock:sessions.append(local.web)
-            return fetch_names(local.web,controls,rows)
         def report(status,**extra):
             counts=dict(state.execute('SELECT status,count(*) FROM tasks GROUP BY status').fetchall())
             result=dict(status=status,updated=now(),requested=sum(counts.values()),outcomes=counts,workers=cfg['workers'],**extra)
@@ -95,7 +96,7 @@ def run(cfg):
             return result
         report('running')
         try:
-            with ThreadPoolExecutor(max_workers=cfg['workers']) as pool:
+            with ProcessPoolExecutor(max_workers=cfg['workers'],mp_context=multiprocessing.get_context('fork')) as pool:
                 while True:
                     rows=[dict(r) for r in state.execute('SELECT taxon,native,protein FROM tasks WHERE status="pending" ORDER BY taxon,native LIMIT ?',(cfg['batch_size']*cfg['workers'],))]
                     if not rows:break
@@ -108,7 +109,7 @@ def run(cfg):
                     if not pending:continue
                     batches=[pending[i:i+cfg['batch_size']] for i in range(0,len(pending),cfg['batch_size'])]
                     report('requesting',batch_proteins=len(pending),parallel_batches=len(batches),first_protein=pending[0]['protein'])
-                    futures={pool.submit(fetch_batch,batch):batch for batch in batches}
+                    futures={pool.submit(fetch_batch,cfg,settings,batch):batch for batch in batches}
                     errors=[]
                     for future in as_completed(futures):
                         try:names,source,rejected=future.result()
@@ -139,7 +140,6 @@ def run(cfg):
             report('paused_on_error',reason=error.reason if isinstance(error,Unresolved) else type(error).__name__)
             raise
         finally:
-            for web in sessions:web.session.close()
             state.close();cache.close()
 
 
