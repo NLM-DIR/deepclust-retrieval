@@ -1619,6 +1619,22 @@ The supplied 485-symbol protein sequence, including its original terminal stop
 symbols, and the complete contig are in `data/src-logan-longest-example/`.
 See `SRC_LOGAN_longest_example_20261113` for provenance and the full HSP row.
 
+The SRC union batch subsequently completed all **50 available runs**: **603**
+proteins have alignment candidates, **31** were searched without hits, and **11**
+lacked LOGAN contig assemblies. It exported **1,513 distinct full contigs**.
+The TBLASTN cutoff was 1e-5, separate from the DIAMOND eligibility cutoff of 0.01.
+The best-contig E-value distribution counts one saved best HSP per protein
+(highest bit score, then lowest E-value, then highest query coverage). It includes
+**538 positive reported E-values** and **65 reported zeros**, displayed separately
+without an artificial logarithmic floor. Proteins without hits are not assigned
+an E-value. Per-run search-space sizes differ. Plot script:
+`scripts/deepclust/plot_src_best_contig_evalues.py`; selected data:
+`data/src-best-contig-evalues.tsv`; external configuration template:
+`config/src-best-contig-evalues.example.json`. Provenance, bin counts and output
+fingerprints are in `SRC_LOGAN_best_contig_evalues_20261113`.
+
+![SRC protein best-contig TBLASTN E-value distribution](../figures/SRC_best_contig_evalue_distribution.png)
+
 ### MERC — Marine Eukaryotic Reference Catalog
 
 - Requested: **14 proteins from 10 SRA runs**.
