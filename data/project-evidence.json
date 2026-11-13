@@ -63,7 +63,7 @@
       "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/SRC_best_contig_evalue_distribution.png",
       "png_sha256": "e19ce92d7ac813ae4eba2a1fc406770f0954ccb0318b9a6dc966d892bd1db1e6",
       "output_tsv": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/src-best-contig-evalues.tsv",
-      "tsv_sha256": "2ee1428629341292ec2a0da77d9fdab4f451227ab517a8d7c80ed8aba0fe3bfb",
+      "tsv_sha256": "fb899c5de8787a840d342f9f564f8bed5306df1153e741ce30b9cdfaeb9f6e5a",
       "configuration": {
         "input": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/proteins.tsv",
         "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/summary.json",
@@ -113,7 +113,7 @@
         "color": "#28749c",
         "zero_color": "#163f5a"
       },
-      "script_sha256": "5557f535a0ecbebec8dfd985009210877762238ebc1a35e500b55b39c2e348e2",
+      "script_sha256": "3f96a833128a78c94dbc8667d73dd3bbf1c14b6f5ba5cf3fd049a4ea9f2c7bdf",
       "python": "/opt/python-3.11/bin/python",
       "matplotlib_version": "3.8.0",
       "numpy_version": "1.26.1",

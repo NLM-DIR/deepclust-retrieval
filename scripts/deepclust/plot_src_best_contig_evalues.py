@@ -102,7 +102,7 @@ def run(cfg):
     fig.savefig(output,dpi=cfg['dpi'],facecolor='white');plt.close(fig)
     table=Path(cfg['output_tsv']);table.parent.mkdir(parents=True,exist_ok=True)
     with table.open('w') as handle:
-        writer=csv.DictWriter(handle,fieldnames=list(selected[0]),delimiter='\t')
+        writer=csv.DictWriter(handle,fieldnames=list(selected[0]),delimiter='\t',lineterminator='\n')
         writer.writeheader();writer.writerows(selected)
     result=dict(input=str(source),input_sha256=sha(source),completion_receipt=str(cfg['completion_receipt']),
                 completion_receipt_sha256=sha(cfg['completion_receipt']),protein_outcomes=states,
