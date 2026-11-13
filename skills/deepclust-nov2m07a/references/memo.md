@@ -15,10 +15,10 @@ Requires explicit GEM genome/contig mapping; no automatic all-release resolver.
 
 ## Local implementation and cache
 
-Cache: `Historical run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nov2m07a/`.
+Cache: `Example per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/nov2m07a/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_nov2m07a_contigs.py`
+- `scripts/deepclust/retrieve_nov2m07a_contigs.py`
 
 Legacy run source key: `nov2m07a`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -60,10 +60,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
@@ -74,10 +74,10 @@ need an explicit --token-file for restoration/download. Check --help for each to
 ## 2026-11-07: published NovelFams metadata cached
 
 Official archive: https://zenodo.org/records/10242439 (v2, 2023-12-01).
-The eight selected assets completed at 17:20 EST: 3,148,388,377 bytes,
+The eight selected assets completed: 3,148,388,377 bytes,
 verified against inventory size and published MD5. This supersedes earlier
 statements that no bulk metadata URL/cache had been verified. The cache is
-`/netmnt/vast01/cbb01/tolstoy/NovelFams_cache/`; `metadata_ready.json` records
+`${NOVELFAMS_CACHE}/`; `metadata_ready.json` records
 immutable object paths/checksums, `catalogue/metadata_plan.json` pins selection,
 and `assets/` gives original-name symlinks into checksum-addressed `objects/`.
 All selected files: FESNov_families.fasta.tar.gz,

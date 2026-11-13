@@ -52,3 +52,13 @@ one explicit parameter set across all database shards. Merge only validated
 outputs from that run. Do not add hits or substitute selected shards from runs
 with different settings into a final search result. Preserve diagnostic replays
 as evidence, not as replacements for a complete production search.
+
+## Documentation scope
+
+Keep procedures, memos and PDFs general. Do not embed transient scheduler IDs,
+PIDs, machine-specific run directories, personal collection IDs, launch clocks
+or live progress as reusable instructions. Keep those values in run receipts
+and the consolidated evidence file. Use explicit configurable path roles in
+examples. Preserve scientific identifiers, release provenance, checksums and
+completed results with their input/snapshot scope. Rebuild topic PDFs and their
+master directory from the canonical source after documentation changes.

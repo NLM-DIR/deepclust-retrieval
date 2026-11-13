@@ -2,14 +2,436 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Documentation_deployment_context": {
+      "updated": "2026-11-13T19:51:00.464163+00:00",
+      "purpose": "Deployment-specific locators retained separately from reusable documentation; historical run paths are provenance, not runtime defaults.",
+      "deployment_variables": {
+        "REPOSITORY": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval",
+        "UPSTREAM_RETRIEVAL": "/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval",
+        "IMG_CACHE": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
+        "NCBI_INTERFACE_ROOT": "/netmnt/vast01/gp/home/tolstoy/universum/interface",
+        "GLOBUS_RECEIVER_ROOT": "/home/tolstoy/.local/share/globus-connect-personal",
+        "SKILLS_ROOT": "/home/tolstoy/.codex/skills",
+        "TOOLS_BIN": "/home/tolstoy/.local/bin",
+        "LOGAN_CATALOGUE": "/home/tolstoy/LOGAN.dir/data/catalogs/LOGAN.dir.list.txt",
+        "SEQUENCE_DATA": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet",
+        "ANNOTATION_ROOT": "/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025",
+        "REPRESENTATIVE_DB_ROOT": "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031",
+        "CENTROID_SOURCE_ROOT": "/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031",
+        "SAUTE_ROOT": "/netmnt/vast01/cbb01/tolstoy/software/saute/1.3.0_2",
+        "NR_COMPARISON_OUTPUT": "/netmnt/vast01/cbb01/tolstoy/nr_category_comparison_20261108",
+        "HASH_OUTPUT": "/netmnt/vast01/cbb01/tolstoy/deepclust_all_hashes_20261107",
+        "AUDIT_OUTPUT": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261108",
+        "CENTROID_HASH_OUTPUT": "/netmnt/vast01/cbb01/tolstoy/deepclust_centroid_hashes_20261031",
+        "SORT_SCRATCH": "/netmnt/vast01/cbb01/tolstoy/deepclust_hash_scratch",
+        "LOGAN_WORKSPACE": "/home/tolstoy/LOGAN.dir",
+        "DATA_ROOT": "/netmnt/vast01/cbb01/tolstoy",
+        "SHARED_ROOT": "/netmnt/vast01/gp/home/tolstoy",
+        "INPUT_DIR": "/home/tolstoy/DEEPCLUST.dir",
+        "NCBI_ID_CACHE": "/netmnt/vast01/cbb01/tolstoy/NCBI_ID_cache",
+        "IMG_VR_CACHE": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache",
+        "MGNIFY_CACHE": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache",
+        "METACLUST_CACHE": "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache",
+        "AGNOSTOS_CACHE": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+        "MGV_CACHE": "/netmnt/vast01/cbb01/tolstoy/MGV_cache",
+        "METAEUK_CACHE": "/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache",
+        "TOPAZ_CACHE": "/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache",
+        "NOVELFAMS_CACHE": "/netmnt/vast01/cbb01/tolstoy/NovelFams_cache",
+        "LOGAN_CACHE": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache"
+      },
+      "prior_document_path_references": {
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json": [
+          "scripts/deepclust/README.md",
+          "skills/deepclust-mgv/references/memo.md",
+          "skills/deepclust-gpd/references/memo.md",
+          "skills/deepclust-nr/references/memo.md",
+          "skills/deepclust-metaclust/references/memo.md",
+          "skills/deepclust-metaeuk/references/memo.md",
+          "skills/deepclust-src/references/memo.md",
+          "skills/deepclust-merc/references/memo.md",
+          "skills/deepclust-topaz/references/memo.md",
+          "skills/deepclust-novh3ahu/references/memo.md",
+          "skills/deepclust-nov2m07a/references/memo.md",
+          "skills/logan-accession-presence/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/": [
+          "scripts/deepclust/README.md",
+          "skills/deepclust-agnostos/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/": [
+          "scripts/deepclust/README.md",
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval": [
+          "scripts/deepclust/README.md",
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/home/tolstoy/.local/bin/deepclust-find": [
+          "scripts/deepclust/README.md",
+          "docs/project-report.md",
+          "skills/deepclust-retrieval/SKILL.md",
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/home/tolstoy/.local/bin/deepclust-extract": [
+          "scripts/deepclust/README.md",
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031/downloads/centroids.dedup.faa.zst.{00,01,02,03,04}": [
+          "scripts/deepclust/README.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_centroid_hashes_20261031": [
+          "scripts/deepclust/README.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_hash_scratch": [
+          "scripts/deepclust/README.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031": [
+          "scripts/deepclust/README.md",
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031": [
+          "scripts/deepclust/README.md",
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/home/tolstoy/.local/bin/diamond-blast": [
+          "scripts/deepclust/README.md",
+          "docs/project-report.md",
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/": [
+          "scripts/deepclust/README.md",
+          "docs/project-report.md",
+          "skills/deepclust-retrieval/references/jgi-img.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/": [
+          "scripts/deepclust/README.md",
+          "docs/project-report.md",
+          "skills/deepclust-metaclust/references/memo.md",
+          "skills/deepclust-metaclust/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache/": [
+          "scripts/deepclust/README.md",
+          "skills/deepclust-metaeuk/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/software/saute/1.3.0_2/": [
+          "docs/workflow.md",
+          "skills/deepclust-src/references/memo.md"
+        ],
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval": [
+          "docs/cache-and-recovery.md",
+          "skills/deepclust-retrieval/SKILL.md",
+          "skills/deepclust-img/SKILL.md",
+          "skills/deepclust-img/references/memo.md",
+          "skills/deepclust-img-vr/SKILL.md",
+          "skills/deepclust-mgnify/SKILL.md",
+          "skills/deepclust-agnostos/SKILL.md",
+          "skills/deepclust-mgv/SKILL.md",
+          "skills/deepclust-gpd/SKILL.md",
+          "skills/deepclust-nr/SKILL.md",
+          "skills/deepclust-metaclust/SKILL.md",
+          "skills/deepclust-metaeuk/SKILL.md",
+          "skills/deepclust-src/SKILL.md",
+          "skills/deepclust-merc/SKILL.md",
+          "skills/deepclust-topaz/SKILL.md",
+          "skills/deepclust-novh3ahu/SKILL.md",
+          "skills/deepclust-nov2m07a/SKILL.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/": [
+          "docs/cache-and-recovery.md",
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval/": [
+          "docs/project-report.md"
+        ],
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/model_library/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/universum/interface/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/NCBI_ID_cache/nucleotides/": [
+          "docs/project-report.md",
+          "skills/deepclust-nr/references/memo.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite": [
+          "docs/project-report.md",
+          "docs/project-report.md",
+          "docs/img-scaffold-retrieval.md",
+          "skills/deepclust-img/references/memo.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/": [
+          "docs/project-report.md",
+          "skills/deepclust-retrieval/SKILL.md",
+          "skills/deepclust-retrieval/references/jgi-img.md",
+          "skills/deepclust-metaclust/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/.": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/blast/": [
+          "docs/project-report.md",
+          "skills/deepclust-src/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/NovelFams_cache/": [
+          "docs/project-report.md",
+          "skills/deepclust-novh3ahu/references/memo.md",
+          "skills/deepclust-nov2m07a/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy": [
+          "docs/project-report.md"
+        ],
+        "/home/tolstoy/LOGAN.dir": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/nr_category_comparison_20261108/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_all_hashes_20261107/results/IPG20_only_not_in_DeepClust/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261108/": [
+          "docs/project-report.md"
+        ],
+        "/home/tolstoy/.codex/skills/deepclust-*/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img-session.curl": [
+          "docs/project-report.md",
+          "docs/project-report.md"
+        ],
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python": [
+          "docs/project-report.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/img_chrome_session.py": [
+          "docs/project-report.md",
+          "skills/deepclust-img/references/memo.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img_browser.cookies": [
+          "docs/project-report.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache": [
+          "docs/globus-jgi.md"
+        ],
+        "/home/tolstoy/.local/share/globus-connect-personal/": [
+          "docs/globus-jgi.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/globus_incoming": [
+          "docs/globus-jgi.md"
+        ],
+        "/home/tolstoy/.local/share/globus-connect-personal/receiver.log": [
+          "docs/globus-jgi.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/inputs/clust.dedup2.gretq5.eq_NR_id_for_centroid.with_NR_headers_and_UP_info.NR_or_UP_NOT_NA.Aug2025.txt.gz": [
+          "skills/deepclust-retrieval/SKILL.md",
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/analysis/": [
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/L36_search": [
+          "skills/deepclust-retrieval/SKILL.md"
+        ],
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/": [
+          "skills/deepclust-retrieval/references/jgi-img.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/jgi.token": [
+          "skills/deepclust-retrieval/references/jgi-img.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/img_vr_cache.py": [
+          "skills/deepclust-retrieval/references/jgi-img.md"
+        ],
+        "/home/tolstoy/DEEPCLUST.dir/bork.68subfam.hmm.gz": [
+          "skills/deepclust-retrieval/references/hmm-library-scans.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/": [
+          "skills/deepclust-retrieval/references/hmm-library-scans.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111": [
+          "skills/deepclust-img/references/memo.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/jgi_login_response.json": [
+          "skills/deepclust-img/references/restoration-diagnostics.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache": [
+          "skills/deepclust-img-vr/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/MGnify_cache": [
+          "skills/deepclust-mgnify/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/MGV_cache": [
+          "skills/deepclust-mgv/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py": [
+          "skills/deepclust-mgv/references/memo.md",
+          "skills/deepclust-mgv/references/memo.md",
+          "skills/deepclust-mgv/references/memo.md",
+          "skills/deepclust-mgv/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_mgv_contigs.py": [
+          "skills/deepclust-mgv/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json": [
+          "skills/deepclust-mgv/references/memo.md",
+          "skills/deepclust-gpd/references/memo.md",
+          "skills/deepclust-nr/references/memo.md",
+          "skills/deepclust-metaclust/references/memo.md",
+          "skills/deepclust-metaeuk/references/memo.md",
+          "skills/deepclust-src/references/memo.md",
+          "skills/deepclust-merc/references/memo.md",
+          "skills/deepclust-topaz/references/memo.md",
+          "skills/deepclust-novh3ahu/references/memo.md",
+          "skills/deepclust-nov2m07a/references/memo.md",
+          "skills/logan-accession-presence/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/gpd/": [
+          "skills/deepclust-gpd/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_gpd_contigs.py": [
+          "skills/deepclust-gpd/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/": [
+          "skills/deepclust-nr/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_nr_contigs.py": [
+          "skills/deepclust-nr/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/ipg_audit_20261106/": [
+          "skills/deepclust-nr/references/memo.md"
+        ],
+        "/netmnt/vast01/gp/home/tolstoy/universum/interface": [
+          "skills/deepclust-nr/references/memo.md"
+        ],
+        "/home/tolstoy/interface": [
+          "skills/deepclust-nr/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/nr_internal_id.py.": [
+          "skills/deepclust-nr/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_metaclust_contigs.py": [
+          "skills/deepclust-metaclust/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/assets/": [
+          "skills/deepclust-metaclust/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/metaeuk/": [
+          "skills/deepclust-metaeuk/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_metaeuk_contigs.py": [
+          "skills/deepclust-metaeuk/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/metaeuk_source_contigs.py": [
+          "skills/deepclust-metaeuk/references/memo.md",
+          "skills/deepclust-metaeuk/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/": [
+          "skills/deepclust-src/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py": [
+          "skills/deepclust-src/references/memo.md",
+          "skills/deepclust-merc/references/memo.md",
+          "skills/deepclust-merc/references/memo.md",
+          "skills/logan-accession-presence/references/memo.md",
+          "skills/logan-accession-presence/references/memo.md",
+          "skills/logan-accession-presence/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/data/catalogs/LOGAN.dir.list.txt": [
+          "skills/deepclust-src/references/memo.md",
+          "skills/logan-accession-presence/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/logan_presence_20261106/": [
+          "skills/deepclust-src/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/": [
+          "skills/deepclust-src/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/": [
+          "skills/deepclust-merc/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_merc_contigs.py": [
+          "skills/deepclust-merc/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/logan_presence_20261106/": [
+          "skills/deepclust-merc/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/merc_logan_tblastn.py": [
+          "skills/deepclust-merc/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/blast/ERR1712091/": [
+          "skills/deepclust-merc/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/logan_tblastn_explicit_config_20261106/": [
+          "skills/deepclust-merc/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/topaz/": [
+          "skills/deepclust-topaz/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_topaz_contigs.py": [
+          "skills/deepclust-topaz/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache": [
+          "skills/deepclust-topaz/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache.": [
+          "skills/deepclust-topaz/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache/assemblies/TOPAZ_IOD3_E010.fna.gz": [
+          "skills/deepclust-topaz/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/novh3ahu/": [
+          "skills/deepclust-novh3ahu/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_novh3ahu_contigs.py": [
+          "skills/deepclust-novh3ahu/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/NovelFams_cache": [
+          "skills/deepclust-novh3ahu/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/NovelFams_cache.": [
+          "skills/deepclust-novh3ahu/references/memo.md"
+        ],
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nov2m07a/": [
+          "skills/deepclust-nov2m07a/references/memo.md"
+        ],
+        "/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_nov2m07a_contigs.py": [
+          "skills/deepclust-nov2m07a/references/memo.md"
+        ]
+      },
+      "receiving_collection": {
+        "name": "tolstoy-cbbdev12-IMG-incoming",
+        "uuid": "c9eb4d32-dc54-11f1-8b1d-0affd629e535",
+        "host": "cbbdev12.be-md.ncbi.nlm.nih.gov",
+        "directory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/globus_incoming"
+      },
+      "documentation_review": {
+        "markdown_documents_reviewed": 54,
+        "topic_pdfs_rebuilt": 19,
+        "master_directory_pdfs_rebuilt": 1,
+        "scientific_accession_or_sha256_removals": 0,
+        "rendered_pdf_local_identifier_findings": 0,
+        "installed_skill_copies_synchronized": true,
+        "validation": "Report-section fixture passed; relative Markdown links checked; rendered master and recombinase pages visually reviewed."
+      }
+    },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "761264655cebcdb5e995a4665148bc73ef826c8fef2b3b489c7a851962feb5eb",
+      "source_sha256": "33ad39cd6f2872a42b9dbc5dfa163cf5fe17fcdf89f22163dd817f270679cdcb",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "9d2ccbfa345191308b0d1237de0425844be4dca3b926a3027d9a682e6f6ae67d"
+        "sha256": "8e7794d1c6c507e658ffb3ced2d1580c6e5de820e1b68da111b7d597e9158cf8"
       },
       "sections": [
         {
@@ -17,155 +439,155 @@
           "title": "Installation and reference data",
           "path": "sections/01-installation-data.pdf",
           "pages": 2,
-          "bytes": 68245,
-          "sha256": "d36b1f39d0d11f1e1086e587954dadec5e3ab2fa895ba8742ec8578882222867"
+          "bytes": 68563,
+          "sha256": "959133cd822cdc6f147d40251018dc33f2795e90b55c12354107b6882ba7cb66"
         },
         {
           "id": "02-workflow",
           "title": "Query-to-protein and nucleotide workflow",
           "path": "sections/02-workflow.pdf",
           "pages": 3,
-          "bytes": 546928,
-          "sha256": "e15e8ae6cdb04c8746c6a137f81db7fb6083968dd4debb6cfca574caaf52d194"
+          "bytes": 547308,
+          "sha256": "6eff5ad943859e71769ae9d0f54330f348cdd0e39bb92272266208e5c2276316"
         },
         {
           "id": "03-diamond-comparisons",
           "title": "DIAMOND searches and representative-versus-full comparisons",
           "path": "sections/03-diamond-comparisons.pdf",
           "pages": 10,
-          "bytes": 686134,
-          "sha256": "739a115926e1dba55356ff4c9eded380d70c1bc060ea301991a83a81240c1889"
+          "bytes": 686376,
+          "sha256": "3efd7060b6164f87399cedee47eee1c038ae4def97f11616b7a31efa3e39e343"
         },
         {
           "id": "04-hmm-searches",
           "title": "HMM search methods and completed terminase results",
           "path": "sections/04-hmm-searches.pdf",
           "pages": 2,
-          "bytes": 67626,
-          "sha256": "53abee04ca89d0d8b9a3a9a703e2bcc4df32b9be66e09ce209e557f79dc2126d"
+          "bytes": 67984,
+          "sha256": "1a11f30786848fda3619a9337a9d14a620cef1570a68f562da775cea8fc31ca6"
         },
         {
           "id": "05-recombinases",
           "title": "Recombinase HMM-library scan project",
           "path": "sections/05-recombinases.pdf",
           "pages": 1,
-          "bytes": 64817,
-          "sha256": "b74377fc76287a524c8e024844afbe53f9551295b980ed40d9ba31096dbbe165"
+          "bytes": 65040,
+          "sha256": "edc0ba85c57b8f8f80277ab53740d76f7d13d96a1c5bb349e3e951ccbba55384"
         },
         {
           "id": "06-retrieval-results",
           "title": "Retrieval results and counting units",
           "path": "sections/06-retrieval-results.pdf",
-          "pages": 7,
-          "bytes": 90953,
-          "sha256": "9fe9eae26e8df6098bd38777514e632562d9894b96b1fe0cf01cb61925881863"
+          "pages": 8,
+          "bytes": 91793,
+          "sha256": "4ebe8ae744eb9279134e37a99db894327f0639d46a01bedf2cccb48cd51737d0"
         },
         {
           "id": "07-nr-retrieval",
           "title": "NCBI NR nucleotide retrieval",
           "path": "sections/07-nr-retrieval.pdf",
           "pages": 2,
-          "bytes": 66781,
-          "sha256": "9c98121b0a2c15534bf4992008fee29225476dbb64e8aa5a420726f5847453b1"
+          "bytes": 67119,
+          "sha256": "72dc28a5708a6d4240fb7a591bc8e8a9276cd206573277f6508a62f785afcfa1"
         },
         {
           "id": "08-img-m",
           "title": "IMG/M mapping and scaffold retrieval",
           "path": "sections/08-img-m.pdf",
           "pages": 3,
-          "bytes": 72451,
-          "sha256": "bcbb2d469a297cf62774b4118fa9fb182d4309761fa04e0497d37f9da0500dd8"
+          "bytes": 72758,
+          "sha256": "faf3f7dcab16dcc5739b1e0b8ef7535e57d76891f3dd0d2044b974e82061e2d2"
         },
         {
           "id": "09-img-vr",
           "title": "IMG/VR catalogue and original host scaffolds",
           "path": "sections/09-img-vr.pdf",
           "pages": 2,
-          "bytes": 68309,
-          "sha256": "932caed3f78c99614c93716052fc762cea707f82bf7a07026182ec23a8fdd6e6"
+          "bytes": 68697,
+          "sha256": "7a526ad9f222baba8de924ed94db83c165182a0609963d27c054dd062be07ab6"
         },
         {
           "id": "10-mgnify",
           "title": "MGnify occurrences and source assemblies",
           "path": "sections/10-mgnify.pdf",
           "pages": 3,
-          "bytes": 71434,
-          "sha256": "10760c1a4eca9cff1b01f5147a5b956ab953a6748b7208e9fff8f975a0d4e2cb"
+          "bytes": 71792,
+          "sha256": "d717d07debd9ee864fdf2cadea2a567d965655ce91bb613b72fbe28adc185b84"
         },
         {
           "id": "11-metaclust",
           "title": "Metaclust identifiers and original sources",
           "path": "sections/11-metaclust.pdf",
           "pages": 1,
-          "bytes": 64347,
-          "sha256": "99a9343096adde26018340216513f34a27e8f748dd4d82aaeac0242abf6af744"
+          "bytes": 64720,
+          "sha256": "1ecb9bd5e8798c3289a6e1dcfdef7d9b10c1f431cd449174290c3644ab8b4804"
         },
         {
           "id": "12-agnostos",
           "title": "AGNOSTOS source mapping and assemblies",
           "path": "sections/12-agnostos.pdf",
           "pages": 3,
-          "bytes": 59948,
-          "sha256": "758838af70467c4d5830cfea582e926dcad4d9339f445095fa0a7ec49a07e40c"
+          "bytes": 60311,
+          "sha256": "c991439ed5e8516efea60e2d46e81f6c606da53bc7052d2558e3bf533eb8eaf3"
         },
         {
           "id": "13-src-merc",
           "title": "SRC and MERC candidate-contig searches",
           "path": "sections/13-src-merc.pdf",
           "pages": 3,
-          "bytes": 263558,
-          "sha256": "79de82c932dea63a35282e927885947ba4916fe2d3d801c57a940d1a38733d4a"
+          "bytes": 263907,
+          "sha256": "9734747e232aa10e23f3bd876444b9a096076fa38b7a7619f467544bde4b7ed7"
         },
         {
           "id": "14-other-providers",
           "title": "Other source-specific retrieval routes",
           "path": "sections/14-other-providers.pdf",
           "pages": 2,
-          "bytes": 66985,
-          "sha256": "38623be54d45c690066e907f21b6611b62b65f3c360ed90aaf30df1979586f3e"
+          "bytes": 67335,
+          "sha256": "e09e77949052bc81b55ec83b5b9164017720a0e616c8b4025bb4d32643dc74dc"
         },
         {
           "id": "15-caches",
           "title": "Data sources, caches and access-layer review",
           "path": "sections/15-caches.pdf",
           "pages": 4,
-          "bytes": 600887,
-          "sha256": "4c343ed3f4b7eabc162a2e1fd8c9b7e216228d0a011db74d527c57ec546ad403"
+          "bytes": 601295,
+          "sha256": "f5fedfaca5df1938139dd16695bdd9a254245c97e876fe2e72bddb2da2d919de"
         },
         {
           "id": "16-validation",
           "title": "Validation and scientific interpretation",
           "path": "sections/16-validation.pdf",
           "pages": 2,
-          "bytes": 48001,
-          "sha256": "8497e289e6b76d07d8b94224b785da1925f3b215d93c28c18f65faeff2bc5600"
+          "bytes": 48417,
+          "sha256": "653d58efc66d842ba66be5a2218705ff93c929b7616fdf9b49a4195e3db56772"
         },
         {
           "id": "17-hashes-nr",
           "title": "Whole-protein hashes and NR classification",
           "path": "sections/17-hashes-nr.pdf",
           "pages": 6,
-          "bytes": 82314,
-          "sha256": "904a3628c3be1d9ebc3060a427745d789695de785448c929c14ca62c6c44317a"
+          "bytes": 82628,
+          "sha256": "d4f4388aa42a80234c5ad136513f39edd5e1c212f68b904a01877e65674cbe31"
         },
         {
           "id": "18-provenance",
           "title": "Reproducibility, releases and references",
           "path": "sections/18-provenance.pdf",
           "pages": 3,
-          "bytes": 80045,
-          "sha256": "d8f0198e222fc766bd5d4706c0adc18fed26cd58d9b9f8b265dafe1ef3474ad5"
+          "bytes": 80122,
+          "sha256": "62876299ac6f8ec640a9eff6b2e75671ac75f301576417b33bff7d08c83d139a"
         },
         {
           "id": "19-img-interfaces",
           "title": "IMG interfaces, authentication and recovery",
           "path": "sections/19-img-interfaces.pdf",
           "pages": 4,
-          "bytes": 76612,
-          "sha256": "8cd69a8b7d0f88318d6f3b366f5262733b2345bfd45a0d118de4376e162ab31a"
+          "bytes": 76880,
+          "sha256": "dc6979a54a6af185ea9de1bc4e083864dc4aa9d7a7973dabefcb83f697886cee"
         }
       ],
-      "updated": "2026-11-13T19:44:49.032352+00:00"
+      "updated": "2026-11-13T20:02:01.715289+00:00"
     },
     "Recombinase_HMM_library_20261113": {
       "updated": "2026-11-13T19:43:57.825812+00:00",

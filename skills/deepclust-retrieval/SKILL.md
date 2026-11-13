@@ -30,7 +30,7 @@ This exception does not authorize unrelated indexing or cache-file proliferation
 ## Source-controlled workspace
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
-Local checkout: `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`.
+Use the configured repository checkout (`REPOSITORY`).
 Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve
@@ -53,30 +53,40 @@ columns, source/member AA, unresolved reasons and separate candidate evidence.
 
 Use the installed [drostlab/deepclust_dataretrieval](https://github.com/drostlab/deepclust_dataretrieval) tools.
 
-Use the canonical checkout above for code and VAST for scratch, outputs and large files. Earlier LOGAN.dir paths identify historical deployments. The software checkout is `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval`, pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e`. Its isolated `.venv` includes PyArrow and **DuckDB 1.5.6**. Do not upgrade this environment to DuckDB 2.0: upstream calls `con.sql(...).fetchone()`, which 2.0 removed. The main LOGAN environment may use a different DuckDB version.
+Use the canonical checkout above for code and VAST for scratch, outputs and large files. Earlier LOGAN.dir paths identify historical deployments. The software checkout is `${UPSTREAM_RETRIEVAL}`, pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e`. Its isolated `.venv` includes PyArrow and **DuckDB 1.5.6**. Do not upgrade this environment to DuckDB 2.0: upstream calls `con.sql(...).fetchone()`, which 2.0 removed. The main LOGAN environment may use a different DuckDB version.
+
+## General documentation and local context
+
+Use configured path roles in procedures; supply concrete paths explicitly when
+executing. Resolve deployment locations from `Documentation_deployment_context`
+and the relevant experiment record in the repository's consolidated evidence.
+Keep scheduler/PID values, personal collection IDs, dated run paths and live
+progress in receipts/evidence, not guides or PDFs. Preserve scientific accessions,
+release identifiers, checksums and validated results. Check current receipts
+before reporting status or resuming an experiment.
 
 ## Locate clusters using annotations
 
-Installed launcher: `/home/tolstoy/.local/bin/deepclust-find`. It puts the isolated DuckDB CLI on PATH for the upstream annotation-search script.
+Installed launcher: `${TOOLS_BIN}/deepclust-find`. It puts the isolated DuckDB CLI on PATH for the upstream annotation-search script.
 
 The annotation source is:
 
 ```text
-/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/inputs/clust.dedup2.gretq5.eq_NR_id_for_centroid.with_NR_headers_and_UP_info.NR_or_UP_NOT_NA.Aug2025.txt.gz
+${ANNOTATION_ROOT}/inputs/clust.dedup2.gretq5.eq_NR_id_for_centroid.with_NR_headers_and_UP_info.NR_or_UP_NOT_NA.Aug2025.txt.gz
 ```
 
-Its complete-file analysis is under `/netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/analysis/`. It has eight tab-separated columns: `cluster_rep`, `cluster_type`, `rep_altern`, `nr_id`, `nr_header`, `uniprot_id`, `uniprot_header`, `uniprot_keyword`; `NA` marks missing values.
+Its complete-file analysis is under `${ANNOTATION_ROOT}/analysis/`. It has eight tab-separated columns: `cluster_rep`, `cluster_type`, `rep_altern`, `nr_id`, `nr_header`, `uniprot_id`, `uniprot_header`, `uniprot_keyword`; `NA` marks missing values.
 
 The original **`cluster_rep`** identifies the cluster to retrieve. `rep_altern` is an NR-linked alternate representative, not the cluster lookup key. This annotation table contains no sequences, full member lists or pair identities. Size categories are 5–9 and >=10; exact sizes require the cluster index.
 
 For a basic annotation search:
 
 ```bash
-/home/tolstoy/.local/bin/deepclust-find \
+${TOOLS_BIN}/deepclust-find \
   -p '50S ribosomal protein L36' \
   -k nr_header \
-  -o /netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/L36_search \
-  -i /netmnt/vast01/cbb01/tolstoy/deepclust_Aug2025/inputs/clust.dedup2.gretq5.eq_NR_id_for_centroid.with_NR_headers_and_UP_info.NR_or_UP_NOT_NA.Aug2025.txt.gz
+  -o ${ANNOTATION_ROOT}/L36_search \
+  -i ${ANNOTATION_ROOT}/inputs/clust.dedup2.gretq5.eq_NR_id_for_centroid.with_NR_headers_and_UP_info.NR_or_UP_NOT_NA.Aug2025.txt.gz
 ```
 
 Choose a fresh output prefix: upstream overwrites `<prefix>.tsv` and `<prefix>.id.txt`. Allowed search keys are `cluster_rep`, `nr_id`, `nr_header`, `uniprot_id`, `uniprot_header`, and `uniprot_keyword`. Matching uses case-insensitive SQL `ILIKE`, so `%` and `_` are wildcards and accession searches are not inherently exact. The script interpolates SQL and does not reliably propagate SQL errors. For exact IDs or patterns containing apostrophes, use a parameterized Python DuckDB query instead; whitelist the column name and bind the search string. Check the actual TSV and ID output before treating a search as successful. Do not interpret a zero shell exit status alone as proof of a valid search.
@@ -88,7 +98,7 @@ For persistent accession-to-cluster indexing, read
 It covers file-count permission, cgroup-aware memory headroom, verified completion
 and retries that preserve partitions and completed buckets.
 
-Installed launcher: `/home/tolstoy/.local/bin/deepclust-extract` (upstream `cluster_index.py`). Confirm the large database files exist before promising real sequence extraction:
+Installed launcher: `${TOOLS_BIN}/deepclust-extract` (upstream `cluster_index.py`). Confirm the large database files exist before promising real sequence extraction:
 
 - `joined_with_index_RowGroupFinal.parquet`: sequence IDs `f0`, amino-acid sequences `f1`, cluster IDs `f2`, global row numbers `f3`.
 - `clust_index_RowGroup.parquet`: `RowStart`, `NMEMBER`, `CLUSTER`, `RowGroup`.
@@ -116,7 +126,7 @@ Update the relevant source memo after new work; preserve dated evidence and both
 For DeepClust hit-to-contig mapping, JGI metadata, file availability, restoration,
 or cache reuse, read [references/jgi-img.md](references/jgi-img.md). It documents
 the verified APIs, native project-ID parsing, authentication, size estimation,
-and persistent cache at `/netmnt/vast01/gp/home/tolstoy/IMG_cache/`.
+and persistent cache at `${IMG_CACHE}/`.
 Reuse cached project source files, retrieved full contigs and contig-location data.
 The requested search is TBLASTN against full contigs; process supplied protein IDs only.
 Preserve full BLAST rows in result mappings and retrieve complete nucleotide
@@ -128,14 +138,14 @@ missing mappings rather than inventing nucleotide sequences.
 
 For all centroids, distinguish `deepclust_reps_blast.tar.zst.000` through `.005` from `deepclust_all_blast.tar.zst.*`, which contains the much larger all-member database. The representative FASTA is split into `centroids.dedup.faa.zst.00` through `.04`. These are split streams: concatenate in numeric order before zstd decompression; an individual part is not an independently compressed database.
 
-Current local jobs:
+Acquisition manifests and configured database roots:
 
-- BLAST: `/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031`. `reconstruction.json` must say `complete`; `database_prefix.txt` then gives the usable database prefix.
-- FASTA: `/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031`. `fasta_verification.json` records whole-stream MD5 and protein counts once complete. The five compressed source parts remain under `downloads/`; there is no permanent full uncompressed FASTA.
+- BLAST: `${REPRESENTATIVE_DB_ROOT}`. `reconstruction.json` must say `complete`; `database_prefix.txt` then gives the usable database prefix.
+- FASTA: `${CENTROID_SOURCE_ROOT}`. `fasta_verification.json` records whole-stream MD5 and protein counts once complete. The five compressed source parts remain under `downloads/`; there is no permanent full uncompressed FASTA.
 
 Use the download/reconstruction/verification scripts listed in `scripts/deepclust/README.md` for resumable acquisition. Check live states rather than assuming a prior job finished. When both formats are requested, stream-extract the BLAST archive with `--discard-archive-parts` to reclaim verified compressed intermediates as they are consumed. Preserve the FASTA compressed parts and all source/checksum manifests.
 
-The installed `/home/tolstoy/.local/bin/diamond-blast` is the official DIAMOND 2.2.8 binary with BLAST support. The older DIAMOND on the original PATH reports that it lacks BLAST support. DIAMOND 2.2.8 can query BLAST databases directly; no `.dmnd` conversion or legacy `prepdb` call is needed. Its metadata and direct BLAST self-search were validated on a small fixture. Record versions when running new searches.
+The installed `${TOOLS_BIN}/diamond-blast` is the official DIAMOND 2.2.8 binary with BLAST support. The older DIAMOND on the original PATH reports that it lacks BLAST support. DIAMOND 2.2.8 can query BLAST databases directly; no `.dmnd` conversion or legacy `prepdb` call is needed. Its metadata and direct BLAST self-search were validated on a small fixture. Record versions when running new searches.
 
 The all-member master alias has 12 nested database aliases containing **896
 physical volumes**. The shard runner resolves aliases recursively, rejects

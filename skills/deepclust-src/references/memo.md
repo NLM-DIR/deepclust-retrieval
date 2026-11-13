@@ -15,7 +15,7 @@ No original nucleotide contig defined by the protein-level catalogue accession a
 
 ## Local implementation and cache
 
-Original identifier-only run state and assets: ` /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/`.
+Original identifier-only run state and assets: ` ${SEARCH_OUTPUT}/nucleotide_by_db/src/`.
 
 Scripts:
 - `scripts/deepclust/retrieve_src_contigs.py`: identifier-only retrieval.
@@ -51,19 +51,19 @@ On future work append the date, exact source/release, attempted command or API r
 
 The user explicitly requested checking only whether SRC SRA accessions exist in
 LOGAN. This is now implemented in
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py`. Do not treat
+`scripts/deepclust/check_logan_accessions.py`. Do not treat
 SRC as having no accessible nucleotide data: its SRA source can have LOGAN contigs
 or unitigs. The remaining issue is linking a particular SRC protein to a particular
 LOGAN record, which this presence-only task does not attempt.
 
-The local catalogue `/home/tolstoy/LOGAN.dir/data/catalogs/LOGAN.dir.list.txt`
+The local catalogue `${LOGAN_CATALOGUE}`
 (1630143843bytes, PRE accession directories) was reused; no bulk metadata or LOGAN
 assemblies were downloaded. Search it once with rg for exact run boundaries, then
 optionally verify both public S3 objects by HEAD. A listing-only miss is not proof
 that a unitig object is absent. Full source SRA annotation metadata is unnecessary
 for this accession-availability question.
 
-Live results at14:07 EST for the example1936 SRC proteins /1942 hit rows:
+Dated example results for the example1936 SRC proteins /1942 hit rows:
 238 unique runs;205 have contigs and unitigs,29 have unitigs only,4 have neither.
 Thus234/238 runs and1926/1936 proteins have at least one available LOGAN assembly
 kind. The4 missing runs (both contig/unitig HEAD404) are SRR4028118(1protein),
@@ -74,7 +74,7 @@ absence from all LOGAN data.
 
 Run command and outputs are documented in the sibling `logan-accession-presence`
 skill. Example output directory is
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/logan_presence_20261106/`.
+`${PRESENCE_OUTPUT}/`.
 `runs.tsv` distinguishes contig/unitig states, sizes, URLs and check timestamps;
 `proteins_to_logan.tsv` retains all original hit columns and supplied AA sequences.
 `http_checks.json` preserves HTTP status/ETag/check time; summary.json records
@@ -108,10 +108,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
@@ -126,8 +126,8 @@ protein_id and sequence, an explicit protein ID, shared cache and output paths.
 The source run is parsed from the accession; its numeric protein suffix is not
 used as a contig ID. Pass settings explicitly or via the external runtime config.
 Use `--verify-cache` to rehash cached database files. The shared BLAST cache is
-`/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/blast/`; retained candidate search outputs
-are under `/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/`.
+`${LOGAN_CACHE}/blast/`; retained candidate search outputs
+are under `${LOGAN_CACHE}/searches/`.
 
 On November 12 the user explicitly requested another SRC example. The existing
 script reused SRR5574344 for SRC_SRR5574344_352795, searched with the previous
@@ -146,16 +146,15 @@ TBLASTN invocation per run. Configuration is external; `plan` is read-only and
 `run` supports ten processes. Terminal and internal stops are preserved, unlike
 the older single-protein helper's restrictive input check. Common candidate
 mappings/outcomes are in `LOGAN_cache/candidate_mappings.sqlite`.
-The current config, launch receipt and outputs are under
-`LOGAN_cache/searches/SRC_union_20261112/`. The config references the fresh
-presence snapshot. The earlier SRC_all_20261112 job was stopped because its
-unfiltered cluster-expanded input was outside the requested search-selected scope.
-Do not resume that job. Its completed run databases remain reusable.
+Keep the configuration, launch receipt and outputs in the configured search
+directory. Pin the presence snapshot and input-selection fingerprints. Do not
+resume a batch whose scope differs from the requested selection; its validated
+run databases can still be reused.
 
 The driver requires selection configuration. Use search_union and the measured
 member-refinement/full-search tables at strict E-value < 0.01. A protein qualifies
 if either search passes; requiring both is incorrect for this requested scope.
-SRC_filtered_20261112 was stopped when the user clarified the union rule. The original protein table is
+The original protein table is
 only an AA source; representative scores do not qualify all cluster members.
 Selection checksums and included/excluded IDs are saved before processing.
 Counts and the scope correction are recorded in the consolidated evidence.
@@ -177,7 +176,7 @@ launch counts; read the live status/summary before claiming completion.
 The user requested an additional protein-FASTA/SRA assembly script and installation
 of NCBI SAUTE first. Official release `skesa.2.4.0_saute.1.3.0_2` binaries
 `saute` and `saute_prot` were installed under
-`/netmnt/vast01/cbb01/tolstoy/software/saute/1.3.0_2/`; installation.json records
+`${SAUTE_ROOT}/`; installation.json records
 URLs and checksums. `saute_prot` is the protein-target executable and has native
 SRA support. Both version checks passed. No compilation or large test archive
 was needed. The wrapper is `assemble_sra_protein.py`; settings are in
@@ -203,8 +202,7 @@ The user selected genetic code 11, then requested a restart with 16 threads and
 a large initial Bloom filter. The original four-thread job was stopped and its
 logs/settings retained. The replacement config uses estimated_kmers=8000, in
 millions, based on the original run's observed distinct-k-mer estimate. This is
-an explicit experiment setting, not a new universal default. Results are under
-`LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/`.
+an explicit experiment setting, not a new universal default. The evidence record identifies the result directory.
 The completed run validated direct SRA reading but produced no assembly. All
 counts, timings, input/output/source fingerprints and diagnosis are recorded in
 `SAUTE_SRC_ERR1700690_515029_completed_20261113` in project-evidence.json.

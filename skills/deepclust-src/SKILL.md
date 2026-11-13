@@ -24,7 +24,7 @@ continuing; do not silently allow uncontrolled proliferation.
 ## Source-controlled workspace
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
-Local checkout: `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`.
+Use the configured repository checkout (`REPOSITORY`).
 Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve
@@ -48,8 +48,8 @@ E-value < 0.01 in either refined representative or fresh full DIAMOND search.
 Use search_union; a qualifying hit in one source is sufficient. The old expanded
 protein table supplies AA, not eligibility. Never schedule every expanded member
 or substitute its representative's HSP score for a measured member alignment.
-The current job is LOGAN_cache/searches/SRC_union_20261112. Both the unfiltered
-SRC_all_20261112 job and the too-restrictive SRC_filtered_20261112 job were stopped.
+Check the selection manifest before starting or resuming a batch. A stopped
+batch with different selection rules must not be resumed as the current scope.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 For explicitly requested raw-read reconstruction, use `assemble_sra_protein.py`

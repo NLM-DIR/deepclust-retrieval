@@ -65,7 +65,7 @@ def build(args):
         for entry,body in parts:
             name=entry['id']+'.pdf';destination=staging/name
             local_meta=re.sub(r'^title: .*$', 'title: '+json.dumps(entry['title']),meta,flags=re.M)
-            content='---'+local_meta+'---\n\n[Master report directory]('+master_url+')\n\n'+body+'\n'
+            content='---'+local_meta+'---\n\n[Master report directory]('+master_url+')\n\nPath symbols identify operator-configured locations. Exact run identifiers and deployment paths are retained in the [consolidated evidence]('+cfg['evidence_url']+').\n\n'+body+'\n'
             pages=render(content,destination,args.source.parent,args.renderer,args.font_dir,args.pdfinfo)
             results.append(dict(id=entry['id'],title=entry['title'],path='sections/'+name,pages=pages,bytes=destination.stat().st_size,sha256=hashlib.sha256(destination.read_bytes()).hexdigest()))
             print('Built '+name+' ('+str(pages)+' pages)',file=sys.stderr,flush=True)
@@ -73,7 +73,7 @@ def build(args):
         content='---'+index_meta+'---\n\n'+intro+'\n\nThis directory links to smaller topic PDFs. They are built from one canonical source document; all project statistics remain in `data/project-evidence.json`. The GitHub repository is private, so opening linked files may require signing in.\n\n# Topic PDFs\n\n'
         for i,item in enumerate(results,1):
             url=cfg['base_url'].rstrip('/')+'/'+item['path']
-            content+=str(i)+'. ['+item['title']+']('+url+') — '+str(item['pages'])+' pages.\n'
+            content+=str(i)+'. ['+item['title']+']('+url+') — '+str(item['pages'])+(' page.\n' if item['pages']==1 else ' pages.\n')
         content+='\nEach topic PDF links back to this directory. [Canonical Markdown source]('+cfg['source_url']+') and [consolidated evidence]('+cfg['evidence_url']+').\n'
         master=staging/'project_report.pdf';pages=render(content,master,args.source.parent,args.renderer,args.font_dir,args.pdfinfo)
         for entry in results:(staging/Path(entry['path']).name).replace(args.output_dir/entry['path'])

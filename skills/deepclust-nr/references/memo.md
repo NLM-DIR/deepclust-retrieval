@@ -15,10 +15,10 @@ coded_by, single-accession IPG group and direct ELink retrieval implemented; a c
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/`.
+Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/nr/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_nr_contigs.py`
+- `scripts/deepclust/retrieve_nr_contigs.py`
 
 Legacy run source key: `nr`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -62,10 +62,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
@@ -73,7 +73,7 @@ Example: `img_cached_contigs.py` needs --cache as well as input/output;
 need an explicit --token-file for restoration/download. Check --help for each tool.
 
 
-## Completed NR accession audit: 2026-11-06 16:23 EST
+## Completed NR accession audit: 2026-11-06
 
 All 514 previously unresolved proteins were WP RefSeq accessions. The original
 worker stopped after coded_by and therefore missed the official IPG route.
@@ -102,7 +102,7 @@ the audit leaves source task state unchanged. Do not report 1587 as already
 retrieved FASTAs; it is 1103 retrieved plus 484 newly mapped proteins.
 
 Audit exports:
-/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/ipg_audit_20261106/
+${NR_AUDIT_OUTPUT}/
 - all_protein_accessions.tsv: every input protein and audit outcome.
 - no_nucleotide_found.tsv and no_nucleotide_found.accessions.txt: all 30 failures.
 - official_nucleotide_links.tsv: all retained official mapping rows.
@@ -127,7 +127,7 @@ exact versions, sequence mismatches, full-contig retrieval and ELink rescue.
 Failure-reason reporting update (2026-11-06): resolve_nr now queries the official protein status when all nucleotide-link routes are empty and emits suppressed_protein_no_nucleotide_mapping with the NCBI explanation. Other missing mappings, protein-version/AA mismatches and request errors retain separate detailed reasons in unresolved.tsv. The existing audit exports already contain provider reasons; failure_reasons.tsv is a concise accession/status/reason export for the 30 suppressed proteins. Six NR tests pass, including suppression-reason propagation and transient status errors.
 
 
-## Internal ID recovery supersedes public-only failures: 2026-11-06 16:37 EST
+## Internal ID recovery supersedes public-only failures: 2026-11-06
 
 User preference: prefer the internal ID interface when available; preserve the
 public coded_by/IPG/ELink procedure as a fallback for other environments. Do not
@@ -135,7 +135,7 @@ remove earlier public-interface evidence or describe suppression as proof of
 unrecoverable historical DNA.
 
 The working legacy interface directory is
-/netmnt/vast01/gp/home/tolstoy/universum/interface (the old /home/tolstoy/interface
+${NCBI_INTERFACE_ROOT} (the old ${LEGACY_INTERFACE_ROOT}
 symlink points to an absent /panfs target). FindWP.sh demonstrates the exact
 internal relation: IdMain..SeqId -> protein GI -> EntrezControl..NucWPLinks ->
 nucleotide GI -> primary nucleotide SeqId and IdMain..GI.sequence_version.
@@ -162,7 +162,7 @@ to connect to its PUBSEQ_OS server as the configured personal user and was stopp
 after a bounded 45-second probe. No automatic public fallback was used for the
 successful 30-protein retrieval. Do not reuse the old retry=100 config blindly.
 
-Reusable script: /home/tolstoy/LOGAN.dir/scripts/deepclust/nr_internal_id.py.
+Reusable script: scripts/deepclust/nr_internal_id.py.
 Required parameters: --root, --accessions (versioned WP list), --cache, --output,
 --connection-script, --sql-client, --fetcher, --fetcher-config. --update-run opts
 into publishing recovered tasks/contigs into the supplied NR run. Server/database/
@@ -171,12 +171,12 @@ SELECT-only; the supplied old script is never evaluated. This resolver currently
 accepts WP identifiers; non-WP proteins retain the documented public official-link
 route until an equivalent internal adapter is verified.
 
-Persistent cache: /netmnt/vast01/cbb01/tolstoy/NCBI_ID_cache/nucleotides/ contains
+Persistent cache: ${NCBI_ID_CACHE}/nucleotides/ contains
 ACCESSION.VERSION.fna, .json receipts with file SHA256/GI/length/fetch date, per-record
 locks and fetch logs. Validate exact FASTA ID, complete length against ID metadata,
 nucleotide alphabet and cached checksum. Reuse cached records on later searches.
 
-Results: .../nucleotide_by_db/nr/id_database_20261106/ contains internal_nucleotide_links.tsv,
+Results: the configured NR mapping output directory contains internal_nucleotide_links.tsv,
 retrieval_report.tsv, recovered_full_contigs.fna (32 records), query SQL/raw receipts,
 summary.json, launch.json, internal_id2.ini and worker.log. All 30 downloaded and
 published into NR state. NR total is now 1133 retrieved proteins; the other 484
@@ -237,7 +237,7 @@ length, incorrect-version rejection, partial-link preservation, public mapping
 without DNA download, and sanitization of credential-bearing timeout errors.
 
 Applied under nohup to the remaining 484 NR proteins:
-.../nucleotide_by_db/nr/internal_public_fallback_20261106/
+the configured NR fallback output directory
 Input is remaining_accessions.txt; state.before.sqlite preserves the initial task
 state. launch.json records all explicit arguments. Internal mapping found all 484
 proteins, 1785 relationships and 1612 distinct nucleotide records with no internal
@@ -299,7 +299,7 @@ in this memo.
 
 The original IPG digest conversion manifest explicitly records upstream sequence
 normalization and alphabet as unverified. IPG20 is a local label on the internal
-ID-9406 hash-only export, not proof of a dated public release or identical
+internal Cassandra hash-only export, not proof of a dated public release or identical
 normalization. Keep verified digest-set arithmetic separate from biological
 protein-absence conclusions. Source query and provenance gaps are preserved in
 records.validation_provenance_audit of data/project-evidence.json.

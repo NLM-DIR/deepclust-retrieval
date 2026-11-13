@@ -91,7 +91,7 @@ access token using private atomic file replacements. It does not obtain a new
 interactive login for the user.
 
 The current upload path is
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/jgi_login_response.json`;
+`${IMG_CACHE}/credentials/jgi_login_response.json`;
 the active state is `credentials/jgi_oauth.json` and downloader token is
 `jgi.token` under that same cache root. Save a complete login response containing
 both access_token and refresh_token. A bare access token cannot renew itself.

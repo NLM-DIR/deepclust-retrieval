@@ -15,11 +15,11 @@ Shared release cache and exact protein-membership lookup ready; full viral recor
 
 ## Local implementation and cache
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/MGV_cache`.
+Cache: `${MGV_CACHE}`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py`
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_mgv_contigs.py`
+- `scripts/deepclust/mgv_cache.py`
+- `scripts/deepclust/retrieve_mgv_contigs.py`
 
 Legacy run source key: `mgv`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -32,16 +32,16 @@ legacy source classifier; do not assume IMG/VR IDs are automatically routed by i
 4. Export full viral records from the FASTA byte index. Join sample/contig metadata and label prophages explicitly.
 
 ```bash
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py prepare
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py extract --accessions proteins.txt --output new_mgv_output
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/mgv_cache.py extract --blast hits.tsv --protein-column sseqid --output new_mgv_output
+python3 scripts/deepclust/mgv_cache.py prepare
+python3 scripts/deepclust/mgv_cache.py extract --accessions proteins.txt --output new_mgv_output
+python3 scripts/deepclust/mgv_cache.py extract --blast hits.tsv --protein-column sseqid --output new_mgv_output
 ```
 
 Add `--headerless` for standard outfmt6 and `--require-original-scaffold` to reject prophage records lacking original host flanks. Use a fresh output directory.
 
 ## Verified investigation, failures and limits
 
-Release MGV_v1.0_2021_07_08. Prepared 2026-11-06 09:53 EST: 11837198 proteins and 189680 viral records; mgv_contigs.fna 8809657814 B, SHA256 1243a0359e9a2ab92c2960b49e0b2fbd0f23cab21fe83c0602b1328edcd149ef. Existing FASTA and byte index were hardlinked from the example run cache, avoiding duplicate download.
+Release MGV_v1.0_2021_07_08. Prepared 2026-11-06: 11837198 proteins and 189680 viral records; mgv_contigs.fna 8809657814 B, SHA256 1243a0359e9a2ab92c2960b49e0b2fbd0f23cab21fe83c0602b1328edcd149ef. Existing FASTA and byte index were hardlinked from the example run cache, avoiding duplicate download.
 
 Metadata sizes: contig22236480 B, sample23664005 B, host17288606 B, PC281336520 B. `catalogue.sqlite` contains exact protein membership and metadata, `cache.sqlite` records source objects, `objects/<sha256>` retains content, and `ready.json` pins the release and indexes. The first PC parse hit Python's default CSV field-size limit; comma-separated gene lists require `csv.field_size_limit(2**30)`, now implemented. Temporary DB publication validates final protein/record counts.
 
@@ -76,10 +76,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,

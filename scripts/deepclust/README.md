@@ -359,8 +359,8 @@ CLI flags for individual settings. Missing required job inputs fail before work.
 
 All 44 original Python tools/modules were audited; `script_config.py` supplies the
 shared configuration loader. See `configuration_audit.json` for changes.
-Current-run parameters and complete explicit commands are saved outside code in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+Run parameters and complete commands are saved with the run in
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 Older case notes are historical; consult `--help` for newly required arguments.
 
 The one-protein LOGAN driver is `merc_logan_tblastn.py`; pass `--proteins-tsv`,
@@ -379,20 +379,20 @@ preserves all original hit columns in mapping exports.
 retrieves and caches original Tara assembly tables, NCBI genomic FASTAs, GTDB UBA
 genomes and GOS reads, and saves complete nucleotide records. Unsupported original
 source URLs and mismatched/reassembled contig IDs remain explicit unresolved
-records. Persistent cache: `/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/`.
+records. Persistent cache: `${AGNOSTOS_CACHE}/`.
 
 [mgnify_bulk_mapping.py](mgnify_bulk_mapping.py) downloads the MGnify 2026_07
 occurrence metadata with resumable parallel HTTP ranges, indexes requested MGYP
 proteins, preserves full hit rows in occurrence exports, and can hand off to
 full-contig retrieval. Persistent metadata and assemblies live under
-`/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. See
+`${MGNIFY_CACHE}/`. See
 [workflow](../../docs/workflow.md) and [MGnify procedure](../../skills/deepclust-mgnify/references/memo.md) for launch, cache and status details.
 
 [LOGAN.inspect_deepclust.py](LOGAN.inspect_deepclust.py) validates a downloaded gzip/HTTP checksum, reads its complete eight-column TSV strictly, and reports exact identifier counts, annotation coverage, representative source prefixes, examples and annotation summaries. Its temporary DuckDB database and spill files are removed after analysis; the compressed source and small reports remain on VAST.
 
 Run from the repository root using the isolated Python environment. Supply `--output-dir`, `--scratch-dir`, and optionally `--http-headers`; existing summaries are never overwritten.
 
-The upstream retrieval tool is installed at `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval`, with launchers `/home/tolstoy/.local/bin/deepclust-find` and `/home/tolstoy/.local/bin/deepclust-extract`. Use the [retrieval skill](../../skills/deepclust-retrieval/SKILL.md) for validated command syntax, required Parquet inputs and output checks. DuckDB 1.5.6 is pinned in the tool environment because upstream uses an API removed in 2.0.
+The upstream retrieval tool is installed at `${UPSTREAM_RETRIEVAL}`, with launchers `${TOOLS_BIN}/deepclust-find` and `${TOOLS_BIN}/deepclust-extract`. Use the [retrieval skill](../../skills/deepclust-retrieval/SKILL.md) for validated command syntax, required Parquet inputs and output checks. DuckDB 1.5.6 is pinned in the tool environment because upstream uses an API removed in 2.0.
 
 ## Representative databases
 
@@ -407,9 +407,9 @@ Generate comparison-ready lists using VAST for outputs and sort scratch:
 
 ```bash
 .venv/bin/python scripts/deepclust/LOGAN.hash_centroids.py \
-  --input /netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031/downloads/centroids.dedup.faa.zst.{00,01,02,03,04} \
-  --output-dir /netmnt/vast01/cbb01/tolstoy/deepclust_centroid_hashes_20261031 \
-  --scratch-dir /netmnt/vast01/cbb01/tolstoy/deepclust_hash_scratch \
+  --input ${CENTROID_SOURCE_ROOT}/downloads/centroids.dedup.faa.zst.{00,01,02,03,04} \
+  --output-dir ${CENTROID_HASH_OUTPUT} \
+  --scratch-dir ${SORT_SCRATCH} \
   --alphabet 10 15 20 \
   --threads 24 \
   --sort-memory 96G \
@@ -420,11 +420,11 @@ Outputs are `centroids.A10.sha256.sorted.gz`, `centroids.A15.sha256.sorted.gz`, 
 
 `--compress-sort-temp` uses zstd-compressed GNU sort spill files. The production launch uses 96 GiB of sort memory after checking available memory; the script's portable default remains 24 GiB. Progress is logged every ten million proteins.
 
-Current job roots are `/netmnt/vast01/cbb01/tolstoy/deepclust_centroids_20261031` and `/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031`. Check `download.json`, `fasta_verification.json`, and `reconstruction.json` for actual completion before using outputs. DIAMOND with BLAST support is `/home/tolstoy/.local/bin/diamond-blast` (v2.2.8); the older DIAMOND on the original PATH lacks BLAST database support.
+Configured acquisition roots are `${CENTROID_SOURCE_ROOT}` and `${REPRESENTATIVE_DB_ROOT}`. Check `download.json`, `fasta_verification.json`, and `reconstruction.json` for actual completion before using outputs. DIAMOND with BLAST support is `${TOOLS_BIN}/diamond-blast` (v2.2.8); the older DIAMOND on the original PATH lacks BLAST database support.
 
 
 `img_vr_cache.py --watch` prepares release-pinned IMG/VR v4.1 metadata in
-`/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/`. It uses JGI's grouped POST ZIP API
+`${IMG_VR_CACHE}/`. It uses JGI's grouped POST ZIP API
 (the single-file GET can return 404 for these files), verifies each original
 file against inventory size/MD5, and reuses checksum-addressed objects across
 searches. Run under nohup; monitor `status.json`, `metadata_download.log`, and
@@ -435,7 +435,7 @@ fetched by this metadata helper.
 
 
 Metaclust bulk acquisition uses four helpers with a shared permanent cache at
-`/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/`: `metaclust_genbank.py` follows
+`${METACLUST_CACHE}/`: `metaclust_genbank.py` follows
 UniParc -> versioned GenBank protein coded_by/IPG and PATRIC parent-scaffold links;
 `metaclust_jgi.py` inventories/registers/restores exact original JGI assembly
 FASTAs; `metaclust_omrgc_metadata.py` prepares the complete OM-RGC v1 identifier
@@ -456,7 +456,7 @@ MGnify skill memo for measured throughput and restart/recovery procedures.
 
 `metaeuk_source_contigs.py --root /path/to/prepared/nucleotide_by_db` retrieves
 MetaEuk's original2019_11 Tara target scaffolds from the publisher's checksum-verified
-3.54GB FASTA. Its shared cache is `/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache/`.
+3.54GB FASTA. Its shared cache is `${METAEUK_CACHE}/`.
 It matches the target contig before strand/score, preserves complete scaffolds,
 and exports all original hit columns in `hits_with_nucleotides.tsv`.
 

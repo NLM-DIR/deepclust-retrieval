@@ -52,7 +52,7 @@ See [CLI login](https://docs.globus.org/cli/reference/login/),
 
 Prefer an institutional collection that exposes the persistent IMG cache's
 filesystem. Confirm its mount mapping: the server path
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache` need not have the same name inside a
+`${IMG_CACHE}` need not have the same name inside a
 collection. Installing the CLI alone does not expose that directory through Globus.
 
 NIH documents the **NIH HPC Data Transfer (Biowulf)** collection, UUID
@@ -190,31 +190,27 @@ the exact backend exception remains unknown. See
 [restoration diagnostics](../skills/deepclust-img/references/restoration-diagnostics.md).
 Globus has **not yet been demonstrated to bypass that admission blocker**.
 
-Server CLI authorization subsequently succeeded as `tolstoy@nih.gov`. No owned
-personal collections were returned. Listing the Biowulf collection requested
-additional collection consent; its mapping to VAST remains unverified. Public
-NCBI/NLM collection searches did not establish a destination for this cache.
+Authorize the CLI with the identity used by the JGI Data Portal, then inspect
+available collections and collection-specific consent. A successful login does
+not establish access to a receiving path or a mapping to the local cache.
 
-The user selected the existing IMG cache disk. Globus Connect Personal 3.3.2 was
-installed under `/home/tolstoy/.local/share/globus-connect-personal/` and registered
-successfully with separate official `gcp_install` authorization.
+For a personal receiver, install Globus Connect Personal, register it with the
+official installation flow, and expose only a dedicated incoming directory.
+Record the following in the deployment configuration or evidence record:
 
-| Receiving configuration | Verified value |
+| Receiving setting | What must be established |
 |---|---|
-| Host | `cbbdev12.be-md.ncbi.nlm.nih.gov` |
-| Collection name | `tolstoy-cbbdev12-IMG-incoming` |
-| Collection UUID | `c9eb4d32-dc54-11f1-8b1d-0affd629e535` |
-| Collection-visible and local directory | `/netmnt/vast01/gp/home/tolstoy/IMG_cache/globus_incoming` |
-| Path permission | Read/write for that incoming directory, sharing disabled |
-| Background receiver | Detached `globusconnectpersonal -start`; log outside repository at `/home/tolstoy/.local/share/globus-connect-personal/receiver.log` |
+| Host and collection UUID | The registered receiver and its ownership |
+| Collection path and local path | Verified mapping to the intended cache disk |
+| Path permissions | Required read/write access; sharing restricted as intended |
+| Receiver process and log | How to check connectivity and restart the receiver |
 
-The receiver reported connected/idle, and an authenticated `globus ls` of the
-incoming directory succeeded. `~/.globusonline/lta/config-paths` contains only the
-incoming directory with flags `0,1`; the configuration root is mode 0700 and path
-file mode 0600. Existing source objects and credentials are outside the exposed
-path. No reboot autostart has been configured. Check receiver status after a host
-restart before submitting transfers. This configuration is for this user's
-account and does not establish a general institutional Globus service.
+Keep source objects and credentials outside the exposed incoming path. Protect
+the receiver configuration and verify the connection after a host restart.
+Check listing access and complete a small external test transfer before asking
+JGI to stage a large acquisition. A personal setup does not establish a general
+institutional Globus service. Deployment values and controlled-test evidence
+are in `data/project-evidence.json`; do not copy another installation's UUID.
 See [official Linux setup and path permissions](https://docs.globus.org/globus-connect-personal/install/linux/).
 
 ## Confirmed JGI Globus failure and controlled retry
@@ -264,9 +260,8 @@ For escalation to JGI, provide the ordinary-download success trace and the paire
 Globus-failure trace from the evidence record, exact file and organism IDs, minimal
 payload with no credentials, and the successful tutorial transfer task ID. Ask JGI
 to inspect its Globus staging handler and capacity reporting. Contact is
-[jdp@lbl.gov](mailto:jdp@lbl.gov). An explicitly authorized support message was submitted from tolstoy@nih.gov
-and accepted by the NIH mail relay. A copy was subsequently submitted to
-tolstoy@nih.gov. Relay acceptance does not establish delivery or a JGI reply.
+[jdp@lbl.gov](mailto:jdp@lbl.gov). Send a support message only with explicit authorization and record its delivery
+evidence separately. Mail-relay acceptance does not establish delivery or a reply.
 Preserve the
 runtime request journal and reconcile provider history before any further POST.
 Existing source files and project indexing remain independent of failed staging.

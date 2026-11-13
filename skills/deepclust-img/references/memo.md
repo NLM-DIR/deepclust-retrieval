@@ -18,7 +18,7 @@ This maps relationships; it does not download DNA or change either cart.
 
 Read the [complete current guide](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/img-scaffold-retrieval.md)
 and [external configuration example](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/config/img-batch-mapping.example.json).
-Local checkout: `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`.
+Use the configured repository checkout (`REPOSITORY`).
 Use its `scripts/deepclust/` for new jobs/edits. Detailed current controls,
 launch/resume commands, JSON columns and validation live in that guide and in
 `source_releases.json` under `img_scaffold_retrieval.py.queries.batch_mapping`.
@@ -68,7 +68,7 @@ or project-wide gene indexing is performed by this mapping pass.
 ## Permanent caches and output contract
 
 Common provider mappings:
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite`.
+`${IMG_CACHE}/protein_contig_mappings.sqlite`.
 Pass `mapping_cache` and `mapping_cache_timeout_seconds` explicitly. Reuse
 consistent saved relationships before HTTP; preserve aliases, supported multiple
 parents and source evidence. Save every verified requested relationship before
@@ -97,7 +97,7 @@ IMG/MER browser cookies and JGI Data Portal bearer tokens are separate. Use
 Private inputs: `IMG_cache/credentials/img-session.curl` and
 `IMG_cache/credentials/img_browser.cookies`. Never expose their contents.
 The deployed importer is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/img_chrome_session.py`, invoked with
+`scripts/deepclust/img_chrome_session.py`, invoked with
 explicit `--input`, `--output`, `--origin https://img.jgi.doe.gov` and `--replace`
 using the repository Python environment. It parses copied cURL as inert text;
 never execute the copied request. Copy as cURL lacks original expiry attributes;
@@ -139,11 +139,10 @@ IMG-ProPortal source is diagnostic context, not today's server implementation.
 No documented arbitrary scaffold-export-to-Globus route was found; Data Portal
 Globus staging refers to provider file IDs.
 
-## Last completed worker and status
+## Queue completion and status interpretation
 
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111`
-completed at 15:12 EST on 2026-11-11. No worker remains active for this queue.
-Read root `status.json`, `completion.json`, and `completion_validated_20261111.json`. Root
+Read the configured queue's `status.json`, `completion.json` and validation
+receipt. The consolidated evidence identifies the completed example. Root
 counts cover completed checkpoint batches; add active-child progress only once.
 The outer 1,000-record batches are local checkpoints, not carts or HTTP sizes.
 Do not resume superseded cart jobs when asked for current status.
@@ -155,10 +154,10 @@ published, and 21 earlier explicit unavailable outcomes. These partition the
 of existing objects. Cached and pending manifests/checksums and prior receipts
 are retained. All cached contigs remain available across jobs.
 
-The direct-export queue completed on 2026-11-11 at 15:12 EST: all
+The direct-export queue completed on 2026-11-11: all
 49,404 queued scaffolds were recovered, totaling 42,271,733 nt, with
 zero new unavailable records. Together with 22,656 previously cached
-scaffolds, the original 72,081-scaffold request now has 72,060 positive
+scaffolds, the original 72,081-scaffold request then had 72,060 positive
 recoveries (99.97%) and 21 previously reported missing-FASTA outcomes.
 The merged queue FASTA was independently rechecked for its SHA-256, exact unique
 IDs, official full lengths and valid nucleotides; all 72,060 positive ID/length
@@ -308,7 +307,7 @@ sequence cache. No translation or protein-sequence validation is performed.
 The November 11 authorized recovery of 21 scaffolds in three projects stopped
 with HTTP 401 before any source assembly was downloaded. All 21 original-ID
 mappings are saved. The three RESTORED files total 2,210,567,051 bytes. The job is
-`IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/`; it records
+`${PROJECT_RECOVERY_OUTPUT}/`; it records
 status and original request fingerprints. Resume with the same configuration
 only after credential renewal. Changed configuration is rejected; a resumed code
 fingerprint is appended without replacing the original request receipt.
@@ -324,7 +323,7 @@ blindly or interpret RESTORED inventory status as successful transfer access.
 
 Use `scripts/deepclust/retrieve_img_batch.py --config /absolute/job.json` for an
 explicit IMG protein/hit table. The production configuration is under
-`IMG_cache/scaffolds/jobs/all_img_proteins_20261111/`. It preserves input columns,
+`${IMG_EXPORT_OUTPUT}/`. It preserves input columns,
 duplicates and supported one-to-many mappings. It validates/imports earlier full
 IMG/IMG-VR exports into the common scaffold cache, resolves official cached taxon
 identities, maps known-taxon proteins in batches of 50 with three workers, checks
@@ -344,7 +343,7 @@ report. No assertion of exhaustive official occurrence enumeration is made.
 New tape-restoration submissions and arbitrary remote assembly selection are
 outside this driver; missing source/taxon relationships remain explicit.
 
-The three-project original-FASTA recovery succeeded at 16:09 EST after importing
+The three-project original-FASTA recovery succeeded after importing
 the renewed login response into live OAuth/token state. All three complete FASTAs
 (2,210,567,051 bytes) remain in the shared project cache. All 21 requested original
 scaffolds (17,193 nt) passed full-length/ID/checksum checks and are in the scaffold
@@ -361,7 +360,7 @@ login-response upload continuously. Use `--expected-email tolstoy@nih.gov`.
 It activates valid new responses, preserves rotated credentials against stale
 uploads, and remains alive waiting for a new authorized login after renewal is
 rejected. The deployment launch receipt is
-`IMG_cache/credentials/renewal_launch_20261112.json`; status events are in
+`the configured credential-watcher launch receipt`; status events are in
 `IMG_cache/credentials/renewal.log`. No secrets belong in this memo or Git.
 See restoration diagnostics for the operational procedure and limits.
 
@@ -388,7 +387,7 @@ scope and snapshot fingerprints in the consolidated evidence/report.
 After the initial authentication failure, the November 12 18:50 browser upload
 contained multiple copied cURL commands. Parse these as inert text, select only
 the single verified IMG main.cgi request, and import its cookies; never execute
-the copied shell text. The renewed 18:51 batch request returned HTTP 200 but
+the copied shell text. The renewed batch request returned HTTP 200 but
 all five Ga0075460 targets still lacked valid scaffold IDs. Individual pages
 explicitly returned Cannot find gene. This is not evidence of absence from the
 archived annotation. Keep raw HTML/cookies private.
@@ -424,8 +423,8 @@ worker and five-second pauses between waves;
 pause, while missing annotations are checkpointed and skipped. Renew browser
 cookies and rerun the same command to resume. A frozen task table and sanitized
 request log avoid files per protein. The job must not update scaffold identities
-or retrieve nucleotide files. Current job directory:
-IMG_cache/catalogue/protein_names_backfill_20261113/.
+or retrieve nucleotide files. Keep its queue and checkpoints under the
+configured catalogue output directory, recorded in the launch receipt.
 
 The guide documents the current implementation; the live field-discovery probe
 is IMG_mapping_protein_names_probe_20261113 in the consolidated evidence.

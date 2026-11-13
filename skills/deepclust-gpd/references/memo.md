@@ -15,10 +15,10 @@ Implemented catalogue retrieval; original host scaffold is not guaranteed for pr
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/gpd/`.
+Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/gpd/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_gpd_contigs.py`
+- `scripts/deepclust/retrieve_gpd_contigs.py`
 
 Legacy run source key: `gpd`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -62,10 +62,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,

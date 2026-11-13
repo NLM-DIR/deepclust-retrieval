@@ -15,10 +15,10 @@ Original 2019_11 Tara contig downloader and exact target-ID extractor implemente
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/metaeuk/`.
+Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/metaeuk/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_metaeuk_contigs.py`
+- `scripts/deepclust/retrieve_metaeuk_contigs.py`
 
 Legacy run source key: `metaeuk`.
 
@@ -55,13 +55,13 @@ identifies these as Tara contigs over5kb classified as eukaryotic and used for t
 MetaEuk manuscript. A ranged probe returned actual FASTA header
 `ERR868459_k119_1314194`, confirming the exact target ID grammar.
 
-New helper `/home/tolstoy/LOGAN.dir/scripts/deepclust/metaeuk_source_contigs.py`:
+New helper `scripts/deepclust/metaeuk_source_contigs.py`:
 
 ```bash
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/metaeuk_source_contigs.py --root /path/to/prepared/nucleotide_by_db
+python3 scripts/deepclust/metaeuk_source_contigs.py --root /path/to/prepared/nucleotide_by_db
 ```
 
-Default permanent cache is `/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache/`.
+Default permanent cache is `${METAEUK_CACHE}/`.
 It verifies the original gzip's full size/MD5, stores immutable content through
 ProjectCache, streams the complete gzip, matches exact target FASTA IDs, and
 exports complete scaffolds. It preserves per-source state and all original
@@ -95,10 +95,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,

@@ -133,3 +133,11 @@ PDFs together; do not overwrite the master with the single-document renderer.
   --font-dir /usr/share/fonts/dejavu \
   --pdfinfo /usr/bin/pdfinfo
 ```
+
+### Documentation conventions
+
+Keep guides, memos and PDFs reusable. Scheduler/PID values, temporary run paths,
+personal receiver IDs and live status belong in run receipts and consolidated
+evidence, not procedure text. Use configured path roles described in
+[cache and execution conventions](docs/cache-and-recovery.md#configured-paths-and-execution-records).
+Preserve scientific accessions, release versions, checksums and completed results.

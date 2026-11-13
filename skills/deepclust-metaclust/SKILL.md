@@ -24,7 +24,7 @@ continuing; do not silently allow uncontrolled proliferation.
 ## Source-controlled workspace
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
-Local checkout: `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`.
+Use the configured repository checkout (`REPOSITORY`).
 Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve

@@ -15,10 +15,10 @@ No original nucleotide contig defined by the protein-level catalogue accession a
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/`.
+Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/merc/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_merc_contigs.py`
+- `scripts/deepclust/retrieve_merc_contigs.py`
 
 Legacy run source key: `merc`.
 
@@ -45,11 +45,11 @@ Provider URLs:
 On future work append the date, exact source/release, attempted command or API route (without secrets), observed result, validation and remaining action. A script name alone is not evidence of full provider support.
 
 
-## MERC SRA -> LOGAN availability: 2026-11-06 14:53 EST
+## MERC SRA -> LOGAN availability: 2026-11-06
 
 The user requested SRA run presence only. All14 MERC protein accessions encode an
 unambiguous ERR run; there are10 unique runs. The reusable
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py` checked the
+`scripts/deepclust/check_logan_accessions.py` checked the
 existing local1.6GB catalogue and live S3 HEAD for both contig/unitig objects.
 All10 runs are present:9 have contigs and unitigs;1 has unitigs only. Available
 runs cover all14 input proteins. No HTTP unknown states or missing runs remained.
@@ -58,11 +58,11 @@ Unitig-only run: ERR1711965.
 Example invocation:
 
 ```bash
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py --blast /path/to/nucleotide_by_db/merc/hits.tsv --protein-column member_id --verify-http --output fresh_presence_output
+python3 scripts/deepclust/check_logan_accessions.py --blast /path/to/nucleotide_by_db/merc/hits.tsv --protein-column member_id --verify-http --output fresh_presence_output
 ```
 
 Example result directory:
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/logan_presence_20261106/`.
+`${PRESENCE_OUTPUT}/`.
 Read runs.tsv for exact URLs/check times and proteins_to_logan.tsv for all original
 hit columns and protein AA sequences. summary.json and http_checks.json retain
 counts and HTTP evidence. The local listing matched9 runs; it does not establish
@@ -93,10 +93,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
@@ -113,7 +113,7 @@ change the identifier-only policy for other sources or authorize searching all
 MERC/SRC proteins automatically.
 
 One driver script:
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/merc_logan_tblastn.py`.
+`scripts/deepclust/merc_logan_tblastn.py`.
 Required arguments: --proteins-tsv,--protein-id,--cache,--output. Runtime controls
 --threads,--evalue,--seg,--max-target-seqs are CLI parameters with externally stored
 generic defaults. The script never silently chooses the historical example protein.
@@ -122,7 +122,7 @@ external user-supplied files are not deleted. A valid shared BLAST DB is reused
 before any HEAD/GET call, even when no source FASTA/zstd remains.
 
 Shared BLAST cache used for the trial:
-`/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/blast/ERR1712091/`.
+`${LOGAN_CACHE}/blast/ERR1712091/`.
 The script streamed `zstd -dc` directly into makeblastdb with -parse_seqids, validated
 all DB records with blastdbcheck -full, saved source SHA256/ETag/size and DB file
 checksums, then deleted its owned248742626-byte temporary download. It never wrote
@@ -137,7 +137,7 @@ This is a strong same-run sequence candidate, NOT an exact full-length protein
 match and NOT an inferred original MERC nucleotide-parent ID. Full-length exact
 match flag is false. Preserve these distinctions in reports and downstream data.
 
-First-run observed wall time was about187seconds (15:03:29–15:06:36 EST):
+First-run observed wall time was about187seconds:
 network transfer about4seconds, makeblastdb109.479seconds, with validation/hash/
 startup/search/extraction making up the remainder. Cached search function took
 2.727seconds (cache check0.404,TBLASTN1.981,extraction/reporting0.309). After the
@@ -147,7 +147,7 @@ Use timings_seconds and whole_process_wall_seconds receipts rather than equating
 function timing with process startup/total wall time.
 
 Full contig and alignment outputs for the current explicit-parameter test:
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/logan_tblastn_explicit_config_20261106/`.
+`${CANDIDATE_SEARCH_OUTPUT}/`.
 Files: query.faa,hits.tsv,tblastn.raw.tsv,best_contig.fna,
 matching_full_contigs.fna,summary.json. Source version and search command are recorded.
 Only one real SRA run was downloaded. Repeated benchmarks reused its DB.
@@ -193,6 +193,6 @@ merc_logan_tblastn.py now accepts explicit --sra-accession for protein IDs witho
 an encoded run; preserve the original protein accession and the authoritative
 SRS/run mapping separately. A supplied run conflicting with an embedded MERC/SRC
 run is rejected. Cached database reuse and input cleanup are unchanged. Evidence:
-AGNOSTOS run/logan_trials_20261109/, summarized in the single project evidence
+the configured AGNOSTOS LOGAN trial output, summarized in the single project evidence
 file and PDF. The default original-parent policy for other sources is unchanged;
 this similarity exploration was explicitly requested for these HMP examples.

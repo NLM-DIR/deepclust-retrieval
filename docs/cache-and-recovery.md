@@ -4,6 +4,33 @@ For the JGI Globus route, see [authorization, staging, transfer monitoring and
 cache import](globus-jgi.md). A transfer task and a completed cache index are
 separate receipts.
 
+## Configured paths and execution records
+
+Documentation uses uppercase path symbols such as `${REPOSITORY}`, `${IMG_CACHE}`
+and `${SEARCH_OUTPUT}`. Supply actual absolute paths through the command line or
+external configuration. Shell examples expand these symbols only after the
+operator assigns them; the names are not hidden script defaults. Run relative
+script paths from the configured repository checkout.
+
+| Path role | Meaning |
+|---|---|
+| `REPOSITORY`, `TOOLS_BIN`, `UPSTREAM_RETRIEVAL`, `SAUTE_ROOT` | Configured source checkout and tool installations |
+| `DATA_ROOT`, `SHARED_ROOT`, `SEQUENCE_DATA` | Shared storage and the selected database installation |
+| Provider-specific `*_CACHE` | Permanent stores reused across searches; preserve their documented internal layout |
+| `SEARCH_OUTPUT` and other `*_OUTPUT` symbols | A chosen experiment/export directory, separate from reusable source caches |
+| `SORT_SCRATCH`, `INPUT_DIR`, `LOGAN_CATALOGUE` | Explicit working space, supplied inputs and catalogue location |
+
+Deployment values and earlier experiment locators are retained in
+`data/project-evidence.json` under `Documentation_deployment_context` and the
+applicable experiment record. A recorded historical path is provenance, not a
+current default. Credentials remain outside Git.
+
+Keep scheduler IDs, PIDs, personal collection UUIDs, exact launch times and live
+progress in run manifests/status/receipts and consolidated evidence. Procedures
+explain how to find and validate those records. Scientific accessions, release
+identifiers, checksums, approved parameters and completed results retain their
+explicit source/snapshot scope.
+
 ## IMG project cache
 
 The cache root is an explicit input. Its layout is:
@@ -96,7 +123,7 @@ absence. See each source memo for tested recovery commands and known failures.
 
 ## Source checkout deployment
 
-The source-controlled checkout is `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval`. Earlier live jobs continue using their recorded `/home/tolstoy/LOGAN.dir/scripts/deepclust/` paths until completion. New jobs should use this repository. Source/data cache paths remain explicit, so moving code does not relocate or duplicate downloaded databases.
+Use the configured source-controlled checkout for new jobs. Preserve active workers' frozen source until completion. Source/data cache paths remain explicit, so moving code does not relocate or duplicate downloaded databases.
 
 
 ## AGNOSTOS and HMP candidate searches

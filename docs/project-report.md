@@ -29,17 +29,17 @@ The workflow supports annotation-guided cluster discovery, representative or all
 
 ## Installation and software
 
-The upstream package `drostlab/deepclust_dataretrieval` is pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e` under `/netmnt/vast01/cbb01/tolstoy/software/deepclust_dataretrieval/`. Its isolated environment supplies PyArrow and DuckDB **1.5.6**; upstream uses an API removed in DuckDB 2.0.
+The upstream package `drostlab/deepclust_dataretrieval` is pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e` under `${UPSTREAM_RETRIEVAL}/`. Its isolated environment supplies PyArrow and DuckDB **1.5.6**; upstream uses an API removed in DuckDB 2.0.
 
-Installed launchers are `/home/tolstoy/.local/bin/deepclust-find` for annotation searches and `deepclust-extract` for indexed cluster extraction. The annotation table can locate candidate clusters by NR/UniProt names, accessions and keywords, but does not contain all member sequences. The original cluster representative is the retrieval key; an NR-linked alternate is not interchangeable.
+Installed launchers are `${TOOLS_BIN}/deepclust-find` for annotation searches and `deepclust-extract` for indexed cluster extraction. The annotation table can locate candidate clusters by NR/UniProt names, accessions and keywords, but does not contain all member sequences. The original cluster representative is the retrieval key; an NR-linked alternate is not interchangeable.
 
-DIAMOND **2.2.8**, `/home/tolstoy/.local/bin/diamond-blast`, was validated against BLAST databases directly. The older DIAMOND on PATH lacked this support. Direct BLAST access avoids another multi-terabyte `.dmnd` copy.
+DIAMOND **2.2.8**, `${TOOLS_BIN}/diamond-blast`, was validated against BLAST databases directly. The older DIAMOND on PATH lacked this support. Direct BLAST access avoids another multi-terabyte `.dmnd` copy.
 
-The canonical code/procedure repository is https://github.com/tolstoy-cbb/deepclust-retrieval, checked out under `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/`. Older running workers may still use `/home/tolstoy/LOGAN.dir/scripts/deepclust/`; their source files remain available until completion. Large databases, cache objects and outputs reside on VAST.
+The canonical code/procedure repository is https://github.com/tolstoy-cbb/deepclust-retrieval. Use the configured checkout for new work and preserve each active worker's frozen source until completion. Large databases, reusable caches and run outputs reside outside Git at explicitly configured locations.
 
 ## Installed data and indexes
 
-All four source tar archives were extracted and verified; their tars were deleted after validation and `.tar.verified.json` receipts retained. The all-member BLAST verification completed 6 November at 16:21 EST. The extraction root is `/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/`.
+All four source tar archives were extracted and verified; their tars were deleted after validation and `.tar.verified.json` receipts retained. The all-member BLAST verification completed 6 November. The extraction root is `${DATA_ROOT}/deepclust/extracted/`.
 
 | Extracted database | Verified files | Extracted size |
 |:--|:--|:--|
@@ -52,7 +52,7 @@ The main Parquet links accession, sequence, cluster and global row index (`f0`�
 
 ## Complete source census
 
-Census completed 2026-11-07 10:23 EST. Every row of the installed full protein Parquet was scanned, reading the f0 accession column: 19,388,011,922 rows across 116,210 row groups. This is the full installed database, independent of any BLAST query.
+Census completed 2026-11-07. Every row of the installed full protein Parquet was scanned, reading the f0 accession column: 19,388,011,922 rows across 116,210 row groups. This is the full installed database, independent of any BLAST query.
 
 | Database / source label | Protein identifier rows | Share |
 |---|---:|---:|
@@ -227,7 +227,7 @@ sixteen output fields including query/subject lengths and coverage. The verified
 It ran as 896 independent tasks, **100 concurrent tasks**, eight threads
 each (800 maximum running CPU slots), followed by a receipt/checksum-validated
 merge. No coverage filter was applied. All 896 shards and the validated merge
-completed at **18:57 EST on November 11** with no failed shards. The result is
+completed on **November 11** with no failed shards. The result is
 **68,586 alignment rows and 68,586 distinct subject proteins**, in **58 minutes
 18 seconds** including queue time. Median query coverage is **35.6%** and median
 subject coverage **89.1%**. Exact coordinate coverage spans the full query for
@@ -598,7 +598,7 @@ new accessions. All 68,586 original rows are preserved. `diamond.tsv`,
 `diamond.with_headers.tsv`, `diamond.subject_ids.txt`, `summary.json` and
 `timing.tsv` agree; `merge_selection.json` records the exact source selected for
 every shard. The previous merged files and their checksums are preserved in
-`before_ranking_replay_merge_20261112/` under the original full-search directory.
+the original full-search evidence archive.
 The earlier sequence-deduplicated comparisons use that preserved original
 snapshot; their counts have not been relabeled as a new all-volume ranking-disabled
 search. The active merge's SHA-256 is recorded in the consolidated evidence.
@@ -794,17 +794,15 @@ not be equal because their reporting thresholds are applied separately.
 The HMM run completed in approximately **12 minutes 47 seconds** from run
 preparation. All **19,388,011,922 Parquet rows** were checked: **one row** is
 longer than 100,000 residues. This count alone does not identify its accession.
-Boundary,
-checkpoint-resume and merge-validation fixtures passed. An actual BLAST-to-filter-
+Boundary, checkpoint-resume and merge-validation fixtures passed. An actual BLAST-to-filter-
 to-HMMER smoke test retained a short X-containing record, excluded a 100,001-residue
 record and recovered the model consensus. See evidence records
 `Terminase_HMM_length_filter_20261113` and `DeepClust_length_outliers_20261113`.
 
-The terminase project was stopped by the user after the representative scan.
-Its 50-job member-validation plan was prepared and tested but **never submitted**.
-No terminase jobs remain active. The unfinished sequence-extraction files were
-removed when the workflow changed to direct Parquet streaming. Completed
-representative results and validation receipts remain available.
+The terminase example establishes representative-level search results only.
+Member-level validation was not performed for this example. Its completed
+representative results and validation receipts remain available in the evidence
+record; they must not be described as member-level HMM results.
 
 Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
 [HMM download](https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03354/?annotation=hmm),
@@ -812,8 +810,7 @@ Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
 
 ## Recombinase HMM-library scan project
 
-This is a separate project from the stopped terminase work. Its input is the
-user-supplied `bork.68subfam.hmm.gz`, uploaded on November 13, with SHA-256
+The recombinase example uses the supplied `bork.68subfam.hmm.gz`, with SHA-256
 `0df151d2e8793ea5e1861221ad8e6180ef618935b2c137e293a25068ddc5e805`.
 Local inspection found **68 distinct protein HMMs**, all with GA score cutoffs;
 42 also contain TC/NC cutoffs. Model lengths range from **52 to 548 positions**.
@@ -824,7 +821,7 @@ publication or release provenance has not been established.
 HMMER 3.4 `hmmpress` successfully built the `.h3m`, `.h3i`, `.h3f` and `.h3p`
 library indexes: 68 names and 42 model accessions. The source, uncompressed
 models, indexes, inventory and checksums are under
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/model_library/`.
+`${SEARCH_OUTPUT}/model_library/`.
 The library and its validation files occupy about **19 MB**.
 
 The prepared route is **BLAST representative shard → sequence stream → configured
@@ -832,11 +829,11 @@ length filter → hmmscan against all 68 models**. It reads each representative
 shard once and writes no intermediate FASTA. The planned target is all
 **1,697,450,317 representatives in 53 physical shards**. The approved input rule
 allows X and excludes length >100,000; each model's embedded GA values supply
-the sequence/domain cutoffs. Farm array **1769107925** was submitted on
-November 13 at 14:43 EST, with **53 parallel tasks** and eight slots per task.
-Dependent merge job **1769107926** checks every completion receipt and checksum
-before publishing combined results. No intermediate FASTA is written.
-The production scan is running; final hit counts are not yet available.
+the sequence/domain cutoffs. The configured example uses **53 parallel tasks**
+and eight slots per task. A dependent merge validates every completion receipt
+and checksum before publishing combined results. Execution identifiers and live
+status are retained in the consolidated evidence and run receipts. Final hit
+counts are reported only after those completion checks pass.
 
 Unlike `hmmsearch`, `hmmscan` treats the model library as its statistical database.
 Its sequence and independent-domain E-values therefore use **68 models**, while
@@ -1022,16 +1019,16 @@ The remaining **five proteins** have an alternative source in
 prerequisite for direct IMG mapping. The November 10 authenticated table returned
 all five IDs with missing/invalid scaffold identifiers. A fresh request for just
 these five initially redirected to browser sign-in. After renewed browser cookies
-were imported, the 18:51 EST retry completed with HTTP 200: all five rows still
+were imported, the authenticated retry completed with HTTP 200: all five rows still
 lacked a valid scaffold. Individual gene pages returned **Cannot find gene** for
 each requested identifier. This does not establish absence from the archived GFF.
 Evidence: `IMG_five_authenticated_retry_and_GFF_20261112`.
 Authenticated JGI checks returned HTTP 200 for tolstoy@nih.gov, but provider
 `available_disk_space` was **0** while daily allowance remained 10 TiB. The
 restoration capacity gate therefore prevented submission; no accepted request
-or tape-waiting claim is made. A repeat check at 18:31 EST on November 12
+or tape-waiting claim is made. A repeat check on November 12
 confirmed HTTP 200 authentication and the same zero staging capacity. The file ID was absent from retrieved request
-history. A direct GFF download at 18:55 EST returned **HTTP 409**, explicitly
+history. A direct GFF download returned **HTTP 409**, explicitly
 requiring tape restoration first. The fresh inventory still labeled the GFF
 PURGED, and the authenticated capacity check still reported zero staging space.
 No restoration POST was submitted, no provider request ID exists for this retry,
@@ -1119,7 +1116,7 @@ occurrences remain explicit. Missing taxon identities or unavailable official
 relationships remain unresolved, never guessed. This workflow does not yet
 register new tape-restoration requests or select arbitrary source bundles.
 
-The all-input job finished on **November 11 at 17:07 EST**. Its consolidated
+The all-input job finished on **November 11**. Its consolidated
 export accounts for all **109,599 proteins / 109,721 input rows**: **101,363**
 proteins recovered on **98,508 full scaffolds**, **8,006** with no official
 taxon/catalogue identity, and **230** without a verified protein-to-scaffold
@@ -1131,11 +1128,11 @@ candidates remain outside the exact-ID count. Evidence:
 
 ## Latest IMG scaffold-cache completion
 
-The direct-export queue completed on **2026-11-11 at 15:12 EST**: all
+The direct-export queue completed on **2026-11-11**: all
 **49,404 queued scaffolds** were recovered, totaling **42,271,733 nt**, with
 **zero new unavailable records**. Together with 22,656 previously cached
 scaffolds, that direct-export checkpoint covered **72,060 of 72,081** requested scaffolds.
-The remaining **21** were recovered from original project FASTAs at **16:09 EST**,
+The remaining **21** were recovered from original project FASTAs,
 completing this scaffold request.
 The merged queue FASTA was independently rechecked for its SHA-256, exact unique
 IDs, official full lengths and valid nucleotides; all 72,060 positive ID/length
@@ -1263,15 +1260,15 @@ For the remaining **30**, public IPG/ELink gave no location and NCBI marked the 
 
 ### Working internal route and reusable fallback order
 
-Legacy connection information in `/netmnt/vast01/gp/home/tolstoy/universum/interface/` enabled read-only **ID_INTERNAL_16K / IdMain** queries: exact protein SeqId/GI -> **EntrezControl..NucWPLinks** -> nucleotide GI, primary accession/version, length, BioSample and update date. Relationship states 0 and 2 are retained as raw evidence without assuming undocumented semantics.
+Legacy connection information in `${NCBI_INTERFACE_ROOT}/` enabled read-only **ID_INTERNAL_16K / IdMain** queries: exact protein SeqId/GI -> **EntrezControl..NucWPLinks** -> nucleotide GI, primary accession/version, length, BioSample and update date. Relationship states 0 and 2 are retained as raw evidence without assuming undocumented semantics.
 
 Full-record retrieval uses **idfetch/seqfetch with ID2_INTERNAL**, explicit version, FASTA format and single-Bioseq output. An older PUBSEQ_OS configuration failed a bounded probe; the minimal ID2 configuration worked. No connection secrets are included in the repository or report.
 
-The required order is **validated cache -> internal mapping -> public mapping if needed -> internal full-record retrieval -> public nuccore retrieval if needed**. The public fallback preserves coded_by, official single-accession IPG and ELink. Final retrieval of the remaining 484 mapped proteins completed on 6 November at 17:56 EST; overlapping batch counts are not added again to the global total.
+The required order is **validated cache -> internal mapping -> public mapping if needed -> internal full-record retrieval -> public nuccore retrieval if needed**. The public fallback preserves coded_by, official single-accession IPG and ELink. Final retrieval of the remaining 484 mapped proteins completed on 6 November; overlapping batch counts are not added again to the global total.
 
 `scripts/deepclust/nr_internal_id.py` accepts explicit inputs, connection-script path, SQL client, sequence-fetch configuration, internal/public cache paths and outputs. The legacy script is parsed for connection information, never executed. Server/database settings and operational defaults are external.
 
-The persistent cache is `/netmnt/vast01/cbb01/tolstoy/NCBI_ID_cache/nucleotides/`. Versioned FASTAs have length/checksum receipts and per-record locks. Mapping/retrieval provenance, exact versions, full lengths and nucleotide alphabets are validated; corruption is not converted into a network miss. The final table preserves **1,619 original hit rows as 2,923 mapping rows**, reflecting official one-to-many links. Partial successes and explicit unresolved reasons are retained in future runs.
+The persistent cache is `${NCBI_ID_CACHE}/nucleotides/`. Versioned FASTAs have length/checksum receipts and per-record locks. Mapping/retrieval provenance, exact versions, full lengths and nucleotide alphabets are validated; corruption is not converted into a network miss. The final table preserves **1,619 original hit rows as 2,923 mapping rows**, reflecting official one-to-many links. Partial successes and explicit unresolved reasons are retained in future runs.
 
 ### Three suppressed-protein examples
 
@@ -1338,14 +1335,14 @@ original assembled nucleotide files through the Data Portal route:
 | Ga0070751 / 3300007640 | `78514.assembled.fna` | 722,117,366 bytes; RESTORED |
 
 The total transfer was 2,210,567,051 bytes. Initial requests returned HTTP401
-because the saved credentials had expired. The replacement login response was
-activated on November 11 and authenticated as tolstoy@nih.gov. All three files
-then downloaded and passed official size/MD5 verification; all 21 full records
-were recovered in approximately 84 seconds. Automatic token renewal was restarted.
+because the saved credentials had expired. Importing a replacement login response
+and verifying the expected account restored access. All three files downloaded
+and passed official size/MD5 verification; all 21 full records were recovered
+in approximately 84 seconds.
 
-On November 12, credential activation was automated: the detached
+For automated credential activation, the detached
 `jgi_token_refresh.py --watch --import-response` worker checks the designated
-login-response upload every 60 seconds, verifies the tolstoy@nih.gov profile,
+login-response upload at a configured interval, verifies the expected account,
 and publishes fresh credentials to the downloader token file. It records the
 processed upload digest so restart cannot roll back a refreshed session. Invalid
 uploads preserve active credentials. Rejected refresh waits for a replacement
@@ -1366,7 +1363,7 @@ or all-project gene index is required. Unmatched targets remain explicit.
 ### Permanent relationships and source reuse
 
 The authoritative mapping database is
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite`.
+`${IMG_CACHE}/protein_contig_mappings.sqlite`.
 It is common provider data, independent of a BLAST batch directory. Batch JSONL
 and TSV files remain exports and execution evidence. They are never the sole
 copy of a newly verified relationship.
@@ -1410,7 +1407,7 @@ Example independent lookup by protein accession:
 
 ```bash
 sqlite3 -readonly -header -separator $'\t' \
-  /netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite <<'SQL'
+  ${IMG_CACHE}/protein_contig_mappings.sqlite <<'SQL'
 SELECT DISTINCT provider, protein, native, taxon, contig,
        length, kind, release, quality
 FROM relationships
@@ -1426,7 +1423,7 @@ without an HTTP call, aliases and multiple parents, conflict protection,
 idempotent source imports, and preserving a successful mapping when another
 parallel request fails.
 
-The persistent cache at `/netmnt/vast01/gp/home/tolstoy/IMG_cache/` retains project
+The persistent cache at `${IMG_CACHE}/` retains project
 aliases, file inventories, source versions, complete downloaded files, provider
 checksums and full-contig byte locations. Downloaded source files, retrieval
 mappings and exported nucleotide records are separate checkpoints. A source-file
@@ -1516,7 +1513,7 @@ A full viral record is not automatically a full host scaffold. Proviral boundari
 
 One verified example, native gene Ga0256793_10153912, is 478 aa on a complete 2,007-nt linear source contig. The coding interval is nt 574–2,007: 573 nt upstream and no downstream extension because the source assembly ends there. The resolver does not invent flanks beyond that boundary.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/`. `imgvr_cached_contigs.py` connects protein-membership and nucleotide indexes; the source release, candidate class and full-scaffold limitations accompany every result.
+Cache: `${IMG_VR_CACHE}/`. `imgvr_cached_contigs.py` connects protein-membership and nucleotide indexes; the source release, candidate class and full-scaffold limitations accompany every result.
 
 ### Source-project access limitations
 
@@ -1563,7 +1560,7 @@ The targeted repair recovered all 27 previously unresolved proteins and 20 addit
 
 The final occurrence audit compares assembly, exact contig name, coordinates and normalized strand for every requested protein. Expected and stored distinct keys both equal **56,306**, with **zero missing or extra keys**. Exported full-contig lengths and sequence SHA256 values are checked against saved state. **1,141 historical links lack a saved pipeline-version field**; the audit reports this provenance gap rather than filling it by assumption. The new bulk resolver records the pinned version and selects a compatible analysis, or documents an exact ENA fallback. None of these checks establishes amino-acid translation agreement for every recovered protein.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/MGnify_cache/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence, configuration and output fingerprints are in the consolidated evidence file (`mgnify_complete_occurrence_recovery_20261109`, alongside historical `mgnify_error_recovery` and `mgnify_recovered_links`). Final audit code is pinned at commit `f8f8103`; the manifest distinguishes that audit from earlier working-tree recovery stages.
+Cache: `${MGNIFY_CACHE}/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence, configuration and output fingerprints are in the consolidated evidence file (`mgnify_complete_occurrence_recovery_20261109`, alongside historical `mgnify_error_recovery` and `mgnify_recovered_links`). Final audit code is pinned at commit `f8f8103`; the manifest distinguishes that audit from earlier working-tree recovery stages.
 
 ## Metaclust: accession systems and exact original sources
 
@@ -1578,7 +1575,7 @@ Many required tape restoration. One old portal redirected to the wrong project; 
 
 The recorded outcome is 1,720 proteins / 1,678 records, with 580 assembly/contig mappings, 17 source mappings and one error unresolved. These are workflow outcomes, not proof of absent DNA. Previously recovered contigs remain cached, including 206 JGI-derived proteins retained through the earlier cleanup. The Metaclust JGI bridge has its own plan/request ledger; main IMG queue activity alone does not establish its progress. Record kind distinguishes genomic DNA from transcripts.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/`. JGI sources reuse the persistent full-project IMG cache; already cached Tara metadata/assets are reused across sources. Historical whole-project JGI file inventories are provenance records, not current downloads.
+Cache: `${METACLUST_CACHE}/`. JGI sources reuse the persistent full-project IMG cache; already cached Tara metadata/assets are reused across sources. Historical whole-project JGI file inventories are provenance records, not current downloads.
 
 ## AGNOSTOS: source mapping and original-assembly availability
 
@@ -1636,7 +1633,7 @@ The user authorized an exploratory SRS-to-run-to-LOGAN protein search, separate 
 
 **Malaspina: 92 proteins / 33 samples.** The [companion data site](https://malaspina-public.gitlab.io/malaspina-deep-ocean-microbiome/page/data/) and [BioStudies S-BSST457](https://www.ebi.ac.uk/biostudies/studies/S-BSST457) API return HTTP200; the latter advertises 14 files including gene collections and 317 MAGs. ENA PRJEB40454 lists two analysis records, including the 58-sample deep-ocean coassembly; PRJEB52452 lists 152 analysis records for the [newer vertical-profile collection](https://pmc.ncbi.nlm.nih.gov/articles/PMC10834958/), with **24 of our 33 sample labels** represented. These record counts are not unique genome or sample counts. AGNOSTOS used the older **116-sample RAY-Meta assemblies**; the later MEGAHIT assemblies/coassemblies are not interchangeable original parents. No original ICM/MP contig crosswalk has yet been established.
 
-Both have live data resources; their unresolved problem is the specific original assembly release and identifier relationship. Next investigate an OSD original-assembly mirror and the original Malaspina RAY-Meta assets. Keep exploratory similarity candidates separate from verified original parents. Evidence, inputs and completion receipts are consolidated in data/project-evidence.json under the AGNOSTOS recovery, release-component, HMP stewardship/LOGAN and OSD/Malaspina records. Persistent cache: /netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/.
+Both have live data resources; their unresolved problem is the specific original assembly release and identifier relationship. Next investigate an OSD original-assembly mirror and the original Malaspina RAY-Meta assets. Keep exploratory similarity candidates separate from verified original parents. Evidence, inputs and completion receipts are consolidated in data/project-evidence.json under the AGNOSTOS recovery, release-component, HMP stewardship/LOGAN and OSD/Malaspina records. Persistent cache: ${AGNOSTOS_CACHE}/.
 
 ## SRC and MERC: candidate searches versus original parents
 
@@ -1766,7 +1763,7 @@ MERC derives from RNA sequencing. Recovering a corresponding transcript assembly
 
 The shared script `merc_logan_tblastn.py` now accepts either SRC or MERC protein IDs, one protein per invocation. It parses the source run, reuses a validated run-specific BLAST database, or streams the downloaded compressed assembly into `makeblastdb`. After full validation, owned temporary compressed input is deleted; no complete decompressed FASTA is retained. Matching **full contigs** are extracted using `blastdbcmd`.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/blast/<SRA>/`.
+Cache: `${LOGAN_CACHE}/blast/<SRA>/`.
 
 Inputs, protein ID, cache/output paths and machine-specific paths are explicit parameters. Runtime defaults and pinned source settings reside in external JSON configuration. Two SRC proteins from one run and one MERC protein/run were tested; these results do not establish batch success for all runs. Unitig-only runs need a separately verified unitig retrieval/search path.
 
@@ -1786,7 +1783,7 @@ Family FASTA headers preserve source, genome and native gene identifiers. The NO
 
 For NOVH3AHU, the original UHGG v1.0 embedded GFF maps GUT_GENOME254156_00140 to **GUT_GENOME254156_1**, a full **153,351-nt contig**, with an exact annotated-CDS translation. The other requested member belongs to GMGB genome GMBC10.039_862; genome and exact protein are available but the original parent-contig mapping remains unresolved. NOV2M07A's GEM member also remains unresolved. These are provenance gaps, not evidence that nucleotide genomes never existed. No sequence remapping to newer assemblies is used.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/NovelFams_cache/`; the immutable download receipt, inventory and original family headers preserve the release and evidence.
+Cache: `${NOVELFAMS_CACHE}/`; the immutable download receipt, inventory and original family headers preserve the release and evidence.
 
 ### MGV and GPD
 
@@ -1798,7 +1795,7 @@ Both provide viral nucleotide records. A full viral record is not necessarily th
 
 ### MetaEuk and Tara coverage
 
-All **29 requested MetaEuk proteins were retrieved on 26 full original Tara contigs**. The source pass completed at 14:56 EST on 6 November, and current task state confirms completion. The publisher supplies the original 2019_11 Tara eukaryotic target contigs longer than 5 kb in a 3.54-GB compressed file. The exact-ID extraction procedure is validated for this input/release. Protein IDs can contain a reference-protein run accession as well as the actual target-contig run accession, so parsing the first ERR/SRR token is unsafe.
+All **29 requested MetaEuk proteins were retrieved on 26 full original Tara contigs**. The source pass completed on 6 November, and current task state confirms completion. The publisher supplies the original 2019_11 Tara eukaryotic target contigs longer than 5 kb in a 3.54-GB compressed file. The exact-ID extraction procedure is validated for this input/release. Protein IDs can contain a reference-protein run accession as well as the actual target-contig run accession, so parsing the first ERR/SRR token is unsafe.
 
 DeepClust lists no separate complete Tara input. Tara-derived proteins enter through MetaEuk, SMAGs and other contributing collections, including verified OM-RGC routes. This establishes representation, not exhaustive coverage of all Tara catalogues or releases. Completeness requires a defined Tara release and an inventory comparison against DeepClust members.
 
@@ -1816,18 +1813,19 @@ historical protein occurrences.
 
 The searchable IMG/GOLD metadata cache contains **249,898 IMG dataset records**. The IMG/GOLD search database has 460,567 GOLD analysis records and 637,738 sequencing-project records in addition to IMG datasets; record classes overlap and are not unique project counts. Full-text search spans 1,348,203 indexed records. Comparing current public IMG project labels with DeepClust found 19,205 of 19,209 direct Ga labels; the four not represented were Ga0006864, Ga0455834, Ga0480442 and Ga0480448. Absence from the current public catalogue does not establish deletion, privacy status or missing nucleotide files.
 
-For compact paths below, the aliases describe the current installation, not
-script defaults. New BLAST runs receive explicit new output/configuration paths.
+For compact paths below, the aliases identify configured storage roles. They
+are not embedded defaults. Select a fresh output directory for each search;
+reuse the provider caches independently of that directory.
 
 ```text
-C = /netmnt/vast01/cbb01/tolstoy
-G = /netmnt/vast01/gp/home/tolstoy
-D = C/deepclust/extracted/DeepClustParquet/DeepClustParquet
-R = C/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db
-L = /home/tolstoy/LOGAN.dir
+C = ${DATA_ROOT}
+G = ${SHARED_ROOT}
+D = ${SEQUENCE_DATA}
+R = ${SEARCH_OUTPUT}/nucleotide_by_db
+L = ${LOGAN_WORKSPACE}
 ```
 
-| Source and current cache root | Mapping/source data reused before transfer | Retrieved record and remaining boundary |
+| Source and configured cache root | Mapping/source data reused before transfer | Retrieved record and remaining boundary |
 |:--|:--|:--|
 | NR: `C/NCBI_ID_cache/nucleotides/`; public request cache `R/cache/`; state `R/nr/` | Internal ID/ID2 where supported; public protein `coded_by`, IPG and ELink fallbacks. Versioned nucleotide FASTA and JSON receipts are reused | Complete versioned nucleotide records. Internal/public mapping and sequence-retrieval fallbacks are separate; do not silently select one of several official occurrences |
 | IMG/M: `G/IMG_cache/` | Project inventories/aliases in `cache.sqlite`; searchable IMG/GOLD metadata; permanent `protein_contig_mappings.sqlite`; retained source objects and targeted official mappings | Exact full scaffold via the shared sequence cache or direct export (ten scaffolds/request, three requests in parallel). No cart workflow or project-wide gene indexing |
@@ -1851,9 +1849,9 @@ explains which files supply each shared lookup or reusable sequence layer.
 | Representative search inputs: `C/deepclust/extracted/deepclust_reps_blast/`; `C/deepclust_centroids_20261031/` | Existing representative BLAST volumes and retained compressed centroid FASTA parts; reconstruction receipts also remain in `C/deepclust_representatives_blast_20261031/`. The search manifest pins exact volume paths; these stores do not replace all-member Parquet retrieval |
 | DeepClust reference store: `D/` | Full all-member `joined_with_index_RowGroupFinal.parquet` (`f0` accession, `f1` AA, `f2` cluster, `f3` row); `clust_index_RowGroup.parquet` and release-compatible DuckDB `persistent` index. Reuse published BLAST volumes listed in the search manifest; representative and all-member search databases are distinct |
 | IMG project/source-file cache: `G/IMG_cache/cache.sqlite`, `objects/`, `catalogue/` | Project aliases, official file inventories, pinned source objects, transfer/restoration receipts and source indexes. An inventory, tape request or downloaded bundle is not itself proof of an extracted full scaffold |
-| IMG metadata/mapping cache: `G/IMG_cache/metadata/img_gold_search_20261107.sqlite`; `protein_contig_mappings.sqlite`; `scaffolds/metadata/` | Searchable project/environment descriptors and permanent accession/native ID/taxon/scaffold relationships with context, quality, release and evidence; exact official original-scaffold aliases are retained in `scaffolds/metadata/`. These stores are independent of search batches |
+| IMG metadata/mapping cache: the configured IMG/GOLD metadata SQLite index; `protein_contig_mappings.sqlite`; `scaffolds/metadata/` | Searchable project/environment descriptors and permanent accession/native ID/taxon/scaffold relationships with context, quality, release and evidence; exact official original-scaffold aliases are retained in `scaffolds/metadata/`. These stores are independent of search batches |
 | IMG sequence cache: `G/IMG_cache/scaffolds/sequences.sqlite`, `scaffolds/objects/` | Complete verified scaffold FASTA objects, exact taxon/scaffold identity, lengths and checksums; `scaffolds/fasta_not_found.tsv` retains dated explicit missing-file observations |
-| IMG/VR indexes: `C/IMG_VR_cache/catalogue/deepclust_membership_20261107/` and `indexes/IMG_VR_2022-12-19_7/` | Protein-header membership Parquet and completion receipts; full-release nucleotide BGZF plus FAI/GZI and record metadata. Indexed viral catalogue extraction and IMG parent-context retrieval are separate joins |
+| IMG/VR indexes: the configured IMG/VR protein-membership index and `indexes/IMG_VR_2022-12-19_7/` | Protein-header membership Parquet and completion receipts; full-release nucleotide BGZF plus FAI/GZI and record metadata. Indexed viral catalogue extraction and IMG parent-context retrieval are separate joins |
 | LOGAN catalogue: `L/data/catalogs/LOGAN.dir.list.txt` | Local run-presence inventory; optional live contig/unitig checks distinguish available, missing, forbidden and network-unknown. A run's presence is not a protein-to-contig mapping |
 | Validated nucleotide BLAST stores: `C/LOGAN_cache/blast/<run>/`; `C/AGNOSTOS_cache/blastdb/HMP_AWS/<sample>/<source_md5>/` | Reusable complete source-assembly BLAST databases, source fingerprints, build/validation receipts and indexes. After successful construction/validation, owned raw compressed/decompressed FASTA inputs are removed; `blastdbcmd` retrieves selected full matching contigs |
 | HTTP, transfer and per-search state: provider `cache/`/`http/`, `R/cache/`, per-provider `state.sqlite`, manifests and receipts | Reusable URL-response objects; exact accession/occurrence tasks; fsynced range journals for large downloads; source checksums, restored/ready states, extraction offsets, attempt logs and output checksums. They are durable artifacts; query-specific state is not a complete global accession index |
@@ -2012,7 +2010,7 @@ For NR hashes outside H, all defline candidates were considered. Per-volume rows
 
 The final **gzip-compressed plain-text TSV contains 494,636,962 data rows** plus its header, and occupies **25,035,163,665 bytes** (25.04 decimal GB). Columns are `sha256`, `category`, `protein_accession`, `taxid`. Temporary aggregation Parquet was removed after TSV conversion validated the row count.
 
-The NR output directory is `/netmnt/vast01/cbb01/tolstoy/nr_category_comparison_20261108/`; its representative file is `NR_outside_input.representatives.tsv.gz`. The input export directory is `/netmnt/vast01/cbb01/tolstoy/deepclust_all_hashes_20261107/results/IPG20_only_not_in_DeepClust/`; its file is `reference_only.sha256.sorted.gz`.
+The NR output directory is `${NR_COMPARISON_OUTPUT}/`; its representative file is `NR_outside_input.representatives.tsv.gz`. The input export directory is `${HASH_OUTPUT}/results/IPG20_only_not_in_DeepClust/`; its file is `reference_only.sha256.sorted.gz`.
 
 The hash-export and NR jobs use explicit external JSON configurations, source fingerprints, completed-volume receipts and shared masks. The NR run used eight volume workers; global aggregation used 16 DuckDB threads and a configured 64-GB memory limit. Interrupted/incomplete volumes cannot establish final absence. Restart reused 177 successful volumes and replayed only five affected volumes after an explicitly validated decoder-compatible change; repeated mask updates are idempotent. Final publication verified input-count reconciliation and the representative-file fingerprint. Fixture tests cover multiple deflines, cross-category matches, merged taxids, global representative selection, restart, compressed TSV output and stop decoding.
 
@@ -2034,7 +2032,7 @@ Canonical calculation entry points are `hash_all_deepclust.py`, `export_referenc
 
 ## IPG20 provenance and normalization gap
 
-IPG20 is a local label for an existing 20-alphabet reference lookup index derived from internal task ID-9406. The source was 24 headerless CSV files exported from the internal Cassandra table `ipg_storage.ipg_info`. The saved query selects only `hash`, using token ranges for partitioning; it has no additional biological filter. The upstream database's own eligibility criteria and a dated biological release are not recorded. Conversion ran from 2026-10-30 02:48:53 to 04:43:34 UTC; these are processing times, not a source release date.
+IPG20 is a local label for an existing 20-alphabet reference lookup index derived from an internal Cassandra export. The source was 24 headerless CSV files exported from the internal Cassandra table `ipg_storage.ipg_info`. The saved query selects only `hash`, using token ranges for partitioning; it has no additional biological filter. The upstream database's own eligibility criteria and a dated biological release are not recorded. Conversion receipts record processing times, which do not establish a source release date.
 
 The original conversion manifest explicitly states: **“Input digests copied without rehashing; sequence normalization and alphabet unverified.”** The converter removes the 0x prefix, lowercases hexadecimal text, sorts uniquely and compresses it. It does not inspect or normalize amino-acid sequences. Therefore identical uppercase/terminal-stop/internal-symbol semantics have not been established for IPG. An alphabet=20 index label cannot supply that missing evidence. The earlier wording implying known equivalence is corrected in this edition.
 
@@ -2105,7 +2103,7 @@ The final compressed NR TSV was newly scanned in full for SHA-256:
 
 Its size is 25,035,163,665 bytes. This file checksum is an added integrity check, separate from the production conversion's 494,636,962-row validation. The manifest includes 356 newly computed full-file checksums of selected receipts, inputs, mappings and result exports. Historical binary-IPG checksums and streamed uncompressed-text hash receipts are labeled as historical rather than falsely described as recomputed. Large original Parquet/BLAST source files remain pinned by metadata/fingerprints where full content digests were not acquired. Every configured artifact existed at audit time.
 
-A checksum proves byte identity, not source biological eligibility, molecule type, all-occurrence recovery, or AA-to-CDS correctness. A missing validation claim is retained as a gap rather than converted into a passed check. Runtime copies of the audit and manifest are under `/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261108/`; the repository keeps the results in its one consolidated evidence file. The reusable audit and manifest scripts take explicit paths/configuration and perform no provider downloads.
+A checksum proves byte identity, not source biological eligibility, molecule type, all-occurrence recovery, or AA-to-CDS correctness. A missing validation claim is retained as a gap rather than converted into a passed check. Runtime audit and manifest locations are recorded in the consolidated evidence file. The reusable audit and manifest scripts take explicit paths/configuration and perform no provider downloads.
 
 ## Release identity
 
@@ -2114,7 +2112,7 @@ The references below include actual source papers and official documentation. A 
 | Source | Release identity established for this work |
 |:--|:--|
 | DeepClust | Installed full Parquet and representative BLAST assets, file fingerprints and archive verification; original contributing-source collection March–April 2022. Retrieval package pinned to b406fec8460d8044697c057bcb8c34f63549d98e. |
-| IPG20 local index | Internal ID-9406 digest export, converted 2026-10-30; upstream biological release and normalization unknown. |
+| IPG20 local index | Internal Cassandra digest export, converted 2026-10-30; upstream biological release and normalization unknown. |
 | NR classification / taxonomy | NR metadata timestamp 2026-11-04T04:25:00; taxonomy Last-Modified 2026-11-08 16:30:31 UTC. These are separate from the earlier targeted NR nucleotide-retrieval state. |
 | IMG/M | Per-project source file IDs, versions and checksums; no single release covers every retrieved project. Current project catalogue and dated inventories have their own snapshots. |
 | IMG/VR | IMG_VR_2022-12-19_7, selected v4.1 assets, source and derived-index receipts. |
@@ -2145,9 +2143,13 @@ The references below include actual source papers and official documentation. A 
 - [Official NCBI IPG description](https://www.ncbi.nlm.nih.gov/ipg/docs/about/) and [taxonomy dump](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). Public IPG documentation does not establish the eligibility or normalization of this internal hash-only export.
 - [JGI Data Portal API tutorial](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial) supports file discovery, restoration and downloads. Observed cart limits and server BioPerl failures are dated local tests, not universal API guarantees.
 
-The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, completed A20/IPG20 comparison and NR classification results, stop-symbol validation, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `/home/tolstoy/.codex/skills/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
+The [consolidated supporting evidence](../data/project-evidence.json) contains the full source-count table, completed A20/IPG20 comparison and NR classification results, stop-symbol validation, ranked IMG project descriptors, IMG/VR membership/cache/retrieval records, MGnify recovery links and report validation. Provider procedures and per-source memos remain separate reusable instructions. Installed skills are under `${SKILLS_ROOT}/deepclust-*/`, mirrored in the canonical repository and the earlier LOGAN deployment. Credentials, live caches and multi-terabyte data are excluded from Git.
 
-The example's durable output root is `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/`. NR receipts are under `nr/internal_public_fallback_20261106/`; refreshed IMG extraction is `jgi/shared_cache_extract_20261107/`; Frozen IMG/VR exact/candidate validations are under `imgvr/resolved_20261107/`; the November 9 host-context refresh is `imgvr/resolved_20261109/`, with full original scaffolds in `host_scaffolds/full_contigs.fna`. The MGnify task database distinguishes each completed and unresolved outcome. IMG server-export diagnostics remain under the project workspace's `reports/img_workspace_340_export_20261106/`.
+The consolidated evidence links each result to its configured output directory,
+source release, input fingerprints and completion receipts. NR mappings, IMG
+cache exports, IMG/VR catalogue versus host-scaffold results, MGnify task outcomes
+and server-export diagnostics retain separate provenance. Retrieve exact local
+paths from those records; they are not reusable defaults for another search.
 
 # Appendix. Current interfaces and recovery procedures
 
@@ -2332,10 +2334,10 @@ it does not prove that every original Chrome cookie was a session-only cookie.
 The saved file therefore cannot reveal either the original browser expiry or
 IMG's server-side session timeout. A fixed hours/days guarantee is unavailable.
 
-Observed on **2026-11-10 at 11:30 EST**: the saved jar had last been updated on
-**2026-11-09 at 23:19 EST**, and authenticated mapping was still succeeding about
-**12 hours later**. This is a dated observation, not a promised lifetime or a
-prediction of when the session will expire.
+A successful authenticated request establishes access at the time of that
+request. It does not guarantee a fixed session lifetime or predict expiry.
+Retain observed renewal/test times in the credential diagnostics, not as a
+reusable timeout assumption.
 
 ## Recognizing expiry versus a temporary network failure
 
@@ -2370,7 +2372,7 @@ chmod 600 "$HOME/img-session.curl"
    an email: its Cookie header authorizes access to the user's session.
 
 ```text
-/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img-session.curl
+${IMG_CACHE}/credentials/img-session.curl
 ```
 
 ## Operator steps: import, verify and resume
@@ -2379,10 +2381,10 @@ The deployed local importer parses the saved cURL **as text**. It does not run
 the command or make a network request. The current installed command is:
 
 ```bash
-/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python \
-  /home/tolstoy/LOGAN.dir/scripts/deepclust/img_chrome_session.py \
-  --input /netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img-session.curl \
-  --output /netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/img_browser.cookies \
+${REPOSITORY}/.venv/bin/python \
+  scripts/deepclust/img_chrome_session.py \
+  --input ${IMG_CACHE}/credentials/img-session.curl \
+  --output ${IMG_CACHE}/credentials/img_browser.cookies \
   --origin https://img.jgi.doe.gov --replace
 ```
 

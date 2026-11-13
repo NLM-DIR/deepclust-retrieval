@@ -111,7 +111,7 @@ project-wide gene indexing is performed.
 
 Verified relationships are saved in the **common permanent mapping database**
 before the job checkpoint advances. The deployed path is
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite`.
+`${IMG_CACHE}/protein_contig_mappings.sqlite`.
 Pass it explicitly as `mapping_cache`. A future input list reuses a consistent
 saved relationship before making an HTTP request. Batch result files are audit
 exports, never the only mapping copy.
@@ -232,14 +232,14 @@ IDs, other invalid data and exhausted transient errors stop with checkpoints.
 Retries use external delays; total HTTP and isolated-process deadlines prevent
 indefinite streaming responses. Do not change concurrency without instruction.
 
-The completed remaining-only job is
-`IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111`.
+In the completed remaining-only example, the evidence record identifies the
+frozen queue, source checksums and validated output.
 Its frozen queue has 49,404 scaffolds, with 22,656 exact shared-cache catalogue
 matches excluded and 21 earlier explicit missing-file outcomes retained in
 prior receipts (72,081 original requested scaffolds in total). Exclusion matches
 taxon/scaffold/full length against previously published cache metadata; it
 is not a new rehash of every cached object. Both excluded and pending manifests
-and their SHA-256 values are retained. The queue completed at 15:12 EST on
+and their SHA-256 values are retained. The queue completed on
 November 11: all 49,404 records (42,271,733 nt), no new missing records. The
 original request now has 72,060 positive cached scaffolds and 21 prior explicit
 missing-file outcomes. The merged FASTA checksum, IDs, lengths and nucleotide

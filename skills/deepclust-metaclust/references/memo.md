@@ -15,10 +15,10 @@ Implemented INSDC, UniParc/GenBank/IPG/PATRIC, original JGI scaffold, and OM-RGC
 
 ## Local implementation and cache
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/`; per-search state remains in that search's `nucleotide_by_db/metaclust/`.
+Cache: `${METACLUST_CACHE}/`; per-search state remains in that search's `nucleotide_by_db/metaclust/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_metaclust_contigs.py`
+- `scripts/deepclust/retrieve_metaclust_contigs.py`
 
 Legacy run source key: `metaclust`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -48,7 +48,7 @@ On future work append the date, exact source/release, attempted command or API r
 
 ## Bulk resolver implementation and live acquisition: 2026-11-06
 
-Permanent Metaclust cache is now `/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/`.
+Permanent Metaclust cache is now `${METACLUST_CACHE}/`.
 Do not use the earlier "no dedicated cache" description as current state.
 
 Input audit of the example 2318 proteins: 1067 embedded INSDC accessions were
@@ -114,7 +114,7 @@ selection, source grouping, request payloads, statuses and errors. The initial
 was added in a separate request after reloading the plan. Check live request
 rows for the final ID. Preserve existing request IDs; do not duplicate POSTs.
 
-The downloader reuses `/netmnt/vast01/gp/home/tolstoy/IMG_cache/` immutable objects,
+The downloader reuses `${IMG_CACHE}/` immutable objects,
 project aliases `Metaclust_JGI_<portal>`, source checksums and FASTA byte indexes.
 For encoded original scaffold IDs, a GFF is unnecessary. Match the entire exact
 FASTA ID and export complete scaffolds with project-qualified record IDs. Token
@@ -140,12 +140,12 @@ For example OM-RGC.v1.000586443 ->
 TARA_037_MES_0.1-0.22_scaffold11745_1_gene12232 -> original scaffold
 TARA_037_MES_0.1-0.22_scaffold11745_1. The source table exposes this exact header.
 
-Reuse already downloaded Tara assets in `/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/assets/`
+Reuse already downloaded Tara assets in `${AGNOSTOS_CACHE}/assets/`
 when present; otherwise fetch once into Metaclust_cache/assets. Source URL hashes,
 locks and receipts prevent duplicate transfer. Source state/plan are
 omrgc_contigs_status.json and omrgc_source_download_plan.json. The first source
 groups retrieved successfully, bringing total Metaclust retrieval to1308 proteins
-at10:40 EST; this is a dated observation, not a final/current total.
+in the dated audit; this is a dated observation, not a final/current total.
 
 An exploratory ENA project manifest is saved as ena_tara.tsv/ena_tara_assemblies.tsv.
 A direct nuccore text search for an original Tara scaffold found no record; the
@@ -188,10 +188,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,

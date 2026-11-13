@@ -284,7 +284,7 @@ and [SAUTE paper](https://doi.org/10.1186/s12859-021-04174-9).
 
 Installed official release: [skesa.2.4.0_saute.1.3.0_2](https://github.com/ncbi/SKESA/releases/tag/skesa.2.4.0_saute.1.3.0_2).
 On the current host the binaries are under
-`/netmnt/vast01/cbb01/tolstoy/software/saute/1.3.0_2/`.
+`${SAUTE_ROOT}/`.
 That directory contains `saute`, `saute_prot`, pinned README/license and
 `installation.json` with download URLs, sizes and SHA-256 checksums.
 Both binaries report version 1.3.0; the protein binary includes `--sra_run`.

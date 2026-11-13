@@ -10,18 +10,18 @@ implementation decision as a user request.
 Recorded2026-11-06. Use this for accession availability, including DeepClust SRC
 runs, without downloading or searching nucleotide assemblies.
 
-Helper: `/home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py`.
+Helper: `scripts/deepclust/check_logan_accessions.py`.
 It accepts accession/protein lists or headered/headerless BLAST TSVs and extracts
 exact SRR/ERR/DRR runs. Use --protein-column member_id for expanded DeepClust hits;
 for headered protein tables choose --protein-column protein_id.
 
 ```bash
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py --accessions runs_or_proteins.txt --verify-http --output new_presence_output
-python3 /home/tolstoy/LOGAN.dir/scripts/deepclust/check_logan_accessions.py --blast hits.tsv --protein-column member_id --verify-http --workers 8 --output new_presence_output
+python3 scripts/deepclust/check_logan_accessions.py --accessions runs_or_proteins.txt --verify-http --output new_presence_output
+python3 scripts/deepclust/check_logan_accessions.py --blast hits.tsv --protein-column member_id --verify-http --workers 8 --output new_presence_output
 ```
 
 The default catalogue is the existing1.6GB
-`/home/tolstoy/LOGAN.dir/data/catalogs/LOGAN.dir.list.txt`. rg performs an exact-run
+`${LOGAN_CATALOGUE}`. rg performs an exact-run
 boundary search in one pass; absent catalogue is allowed when using live checks.
 The filtered WGS/metagenome CSV is not a complete LOGAN availability catalogue and
 must not be used to declare arbitrary SRA runs missing. Neither a full11GB SRA
@@ -44,7 +44,7 @@ protein_to_contig_mapping_attempted=false.
 Initial production check:238 runs from1936 SRC proteins.205 contig objects and234
 unitig objects were available, giving29 unitig-only runs and4 absent from both.
 Available runs cover1926 proteins. Missing: SRR4028118,SRR4029077,SRR4029078,
-SRR4029079. Results are dated14:07EST2026-11-06 and should be refreshed before
+SRR4029079. Results are dated 2026-11-06 and should be refreshed before
 claiming current availability. Detailed SRC evidence/output path is in the
 `deepclust-src/references/memo.md` sibling skill.
 
@@ -60,7 +60,7 @@ without repeating completed HEAD checks. Future findings should update both
 installed and repository copies of this memo.
 
 
-MERC production check at2026-11-06 14:53 EST:14 proteins ->10 unique runs;9 have contigs and all10 have unitigs. The unitig-only run is ERR1711965. All14 proteins have an available source run. No nucleotide download/mapping was attempted. Detailed evidence is in the sibling deepclust-merc memo.
+MERC production check at2026-11-06:14 proteins ->10 unique runs;9 have contigs and all10 have unitigs. The unitig-only run is ERR1711965. All14 proteins have an available source run. No nucleotide download/mapping was attempted. Detailed evidence is in the sibling deepclust-merc memo.
 
 
 ## Explicit parameters and external settings (2026-11-06)
@@ -79,10 +79,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
@@ -104,6 +104,6 @@ merc_logan_tblastn.py now accepts explicit --sra-accession for protein IDs witho
 an encoded run; preserve the original protein accession and the authoritative
 SRS/run mapping separately. A supplied run conflicting with an embedded MERC/SRC
 run is rejected. Cached database reuse and input cleanup are unchanged. Evidence:
-AGNOSTOS run/logan_trials_20261109/, summarized in the single project evidence
+the configured AGNOSTOS LOGAN trial output, summarized in the single project evidence
 file and PDF. The default original-parent policy for other sources is unchanged;
 this similarity exploration was explicitly requested for these HMP examples.

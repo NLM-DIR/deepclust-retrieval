@@ -35,7 +35,7 @@ Use the canonical repository's `scripts/deepclust/`:
 - `assembly_tblastn.py` and `assembly_tblastn_batch.py`: explicitly configured
   candidate searches against reusable nucleotide BLAST databases.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/`.
+Cache: `${AGNOSTOS_CACHE}/`.
 
 - `catalogue/`: immutable release inventories, contextual SQLite, CFDE HMP
   manifests, ENA relationships, provider probes and source checksums.

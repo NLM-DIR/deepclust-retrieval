@@ -15,10 +15,10 @@ Conditional local-assembly adapter; bulk source discovery and mapping metadata n
 
 ## Local implementation and cache
 
-Cache: `Historical run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/topaz/`.
+Cache: `Example per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/topaz/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_topaz_contigs.py`
+- `scripts/deepclust/retrieve_topaz_contigs.py`
 
 Legacy run source key: `topaz`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -31,7 +31,7 @@ With --fasta, strip TOPAZ_ and the terminal _gene… suffix using the existing p
 
 Accession family: `TOPAZ_…`.
 
-Official OSF inventories and the selected original assembly are cached under `/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache`. Do not infer complete batch support from the existence of a wrapper script. Keep source assembly/release and record kind explicit.
+Official OSF inventories and the selected original assembly are cached under `${TOPAZ_CACHE}`. Do not infer complete batch support from the existence of a wrapper script. Keep source assembly/release and record kind explicit.
 
 ## Evidence and future updates
 
@@ -60,10 +60,10 @@ and are not silently selected from these bundled generic files. Launchers propag
 configuration-file overrides to child workers.
 
 Current explicit job parameters and30 complete example invocations are in
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json`.
+`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 This is data for review/reuse, not an automatic launcher. Executed launch histories
 were preserved rather than rewritten. Code audit record is
-`/home/tolstoy/LOGAN.dir/scripts/deepclust/configuration_audit.json`.
+`scripts/deepclust/configuration_audit.json`.
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
@@ -83,7 +83,7 @@ A ranged download of one prokaryotic fna.gz returned206 and gzip magic.
 The eukaryotic MAG folders provide original fna.gz, faa.gz, nr.gff3.gz,
 all.gff3.gz and masking/taxonomy files. Follow observed relationships.files
 links and links.download, not guessed file URLs. Cache complete inventory,
-checksums and provenance in /netmnt/vast01/cbb01/tolstoy/TOPAZ_cache.
+checksums and provenance in ${TOPAZ_CACHE}.
 
 The official README maps regionIO + depthD + size20-180(3) to IOD3.
 There are14 eukaryotic IOD3 MAG folders. Searching their original nr.gff3.gz
@@ -103,7 +103,7 @@ this dated investigation.
 
 TOPAZ retrieval completion2026-11-07: both original FAA records matched the
 DeepClust input sequences (terminal stop normalized). Wrapper with explicit
---fasta /netmnt/vast01/cbb01/tolstoy/TOPAZ_cache/assemblies/TOPAZ_IOD3_E010.fna.gz
+--fasta ${TOPAZ_CACHE}/assemblies/TOPAZ_IOD3_E010.fna.gz
 and --retry-unresolved completed2/2 proteins,2full contigs:9498713=7854nt,
 11220781=3688nt. Per-input mappings and full_contigs.fna exported in the run
 topaz directory. Original FNA/FAA sizes, gzip integrity and SHA256 verified;

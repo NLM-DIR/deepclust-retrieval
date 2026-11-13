@@ -12,7 +12,7 @@ membership index and nucleotide index are cached. The former metadata-only /
 resolver-incomplete description is obsolete. Completion of this catalogue does
 not imply that every original host assembly is included.
 
-Cache: `/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache`.
+Cache: `${IMG_VR_CACHE}`.
 Pin release folder `IMG_VR_2022-12-19_7`; do not substitute a different homepage
 date label. `img_vr_cache.py` inventories and verifies selected assets;
 `count_imgvr_membership.py` builds the complete protein-header membership index;

@@ -139,8 +139,8 @@ The complete selected IMG/VR viral release remains cached. Cache-only refresh of
 the existing expanded-hit mapping recovered additional full original scaffolds
 from newly indexed IMG/M projects. Aggregate totals and artifact fingerprints are
 in records.imgvr_host_refresh_20261109 in the one data/project-evidence.json file.
-Current output is imgvr/resolved_20261109/ beside the frozen resolved_20261107/
-result. protein_to_nucleotide.tsv and viral_records.fna reuse the frozen originals;
+Keep each refreshed export beside its immutable baseline result, using
+explicit output directories from the evidence record. protein_to_nucleotide.tsv and viral_records.fna reuse the frozen originals;
 new full original scaffolds and every input alignment/protein field are in
 host_scaffolds/full_contigs.fna and host_scaffolds/protein_to_contig.tsv. The
 unresolved_original_scaffolds.tsv and summary.json reflect refreshed coverage.

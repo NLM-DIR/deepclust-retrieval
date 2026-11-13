@@ -13,11 +13,11 @@ approach or scope change.
 
 ## Persistent locations and scripts
 
-Cache root: `/netmnt/vast01/gp/home/tolstoy/IMG_cache/`.
+Cache root: `${IMG_CACHE}/`.
 Keep project assets here across searches; run-specific hit tables and results can
 remain under their search directories on VAST.
 
-Scripts live in `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/`:
+Scripts live in `${REPOSITORY}/scripts/deepclust/`:
 
 - `download_img_catalogue.py`: download/reuse public GOLD Excel exports and build
   `catalogue/metadata.sqlite`.
@@ -259,7 +259,7 @@ Public search metadata was accessible without authentication. Restoration and
 data download require JGI authentication. Direct the user to
 `https://data.jgi.doe.gov/`, sign in, avatar menu -> **Copy My Session Token**.
 The agreed credential file is
-`/netmnt/vast01/gp/home/tolstoy/IMG_cache/jgi.token`, mode 600.
+`${IMG_CACHE}/jgi.token`, mode 600.
 Read it directly into the request header without printing it, exposing it in
 process arguments, or storing it in repository/skill files. Copy the token into
 the `Authorization` header. The checked OpenAPI schema requires
@@ -388,9 +388,9 @@ Read the Bearer token from the established secret file; do not put it in command
 arguments. A 404 from single-file GET does not prove the data are unavailable.
 Try the documented grouped POST before treating such files as blocked.
 
-Reusable helper: `/home/tolstoy/LOGAN.dir/scripts/deepclust/img_vr_cache.py`.
+Reusable helper: `scripts/deepclust/img_vr_cache.py`.
 Run `python3 .../img_vr_cache.py --watch` under nohup. Its persistent cache is
-`/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/`; it pins the inventory selection in
+`${IMG_VR_CACHE}/`; it pins the inventory selection in
 `metadata_download_plan.json`, reports `status.json`, and publishes
 `metadata_ready.json` only after all three files pass size and MD5 checks.
 Verified content uses `objects/<sha256>` and `cache.sqlite`, with release links
@@ -412,7 +412,7 @@ polling/downloads. In watch mode an expired token leaves queued files pending
 and waits for replacement. This is automatic credential reload, not automatic
 token issuance or refresh; an access token alone cannot supply a refresh token.
 
-IMG/VR outcome at 2026-11-06 10:10 EST: all three metadata files passed size/MD5 verification; `metadata_ready.json` is published. The grouped POST route resolved the single-file GET 404 blocker. See the separate `deepclust-img-vr/references/memo.md` for the exact observed table headers and remaining resolver work.
+IMG/VR outcome in the dated example: all three metadata files passed size/MD5 verification; `metadata_ready.json` is published. The grouped POST route resolved the single-file GET 404 blocker. See the separate `deepclust-img-vr/references/memo.md` for the exact observed table headers and remaining resolver work.
 
 
-Full catalogue scan/comparison completed2026-11-06/07. Reuse IMG_cache/catalogue/genome_comparison_20261106/deepclust_all; it accounts for every row of the full19.39billion-row DeepClust table. Current IMG public catalogue249,898datasets;19,209directly identified DeepClust Ga projects. See deepclust-img/references/memo.md for UI filter/export pitfalls, unresolved identifiers and validated difference lists. Do not redo this full scan for a BLAST-hit status report.
+Full catalogue scan/comparison completed2026-11-06/07. Reuse the completed whole-database IMG catalogue comparison; it accounts for every row of the full19.39billion-row DeepClust table. Current IMG public catalogue249,898datasets;19,209directly identified DeepClust Ga projects. See deepclust-img/references/memo.md for UI filter/export pitfalls, unresolved identifiers and validated difference lists. Do not redo this full scan for a BLAST-hit status report.
