@@ -15,10 +15,11 @@ No original nucleotide contig defined by the protein-level catalogue accession a
 
 ## Local implementation and cache
 
-Cache: `No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/`.
+Original identifier-only run state and assets: ` /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/`.
 
 Scripts:
-- `/home/tolstoy/LOGAN.dir/scripts/deepclust/retrieve_src_contigs.py`
+- `scripts/deepclust/retrieve_src_contigs.py`: identifier-only retrieval.
+- `scripts/deepclust/merc_logan_tblastn.py`: authorized SRC/MERC same-run alignment candidates.
 
 Legacy run source key: `src`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -116,3 +117,57 @@ Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
 --inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
 need an explicit --token-file for restoration/download. Check --help for each tool.
+
+
+## Authorized LOGAN candidate retrieval
+
+The existing `merc_logan_tblastn.py` supports SRC and MERC. It needs a TSV with
+protein_id and sequence, an explicit protein ID, shared cache and output paths.
+The source run is parsed from the accession; its numeric protein suffix is not
+used as a contig ID. Pass settings explicitly or via the external runtime config.
+Use `--verify-cache` to rehash cached database files. The shared BLAST cache is
+`/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/blast/`; retained candidate search outputs
+are under `/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/`.
+
+On November 12 the user explicitly requested another SRC example. The existing
+script reused SRR5574344 for SRC_SRR5574344_352795, searched with the previous
+E-value/SEG/thread settings, and extracted matching full records from the BLAST
+database. No assembly was downloaded or decompressed. Results, timing and file
+fingerprints are in SRC_LOGAN_cached_trial_20261112 in project-evidence.json.
+The best result is a partial similarity candidate, not an exact full-length
+protein match or an authoritative original SRC nucleotide parent. Preserve this
+status when combining with identifier-based retrieval. The ID-only main driver
+does not automatically invoke this AA-dependent candidate-search procedure.
+
+## Parallel batch procedure
+
+`search_logan_proteins.py` uses the existing database builder and one multi-query
+TBLASTN invocation per run. Configuration is external; `plan` is read-only and
+`run` supports ten processes. Terminal and internal stops are preserved, unlike
+the older single-protein helper's restrictive input check. Common candidate
+mappings/outcomes are in `LOGAN_cache/candidate_mappings.sqlite`.
+The current config, launch receipt and outputs are under
+`LOGAN_cache/searches/SRC_union_20261112/`. The config references the fresh
+presence snapshot. The earlier SRC_all_20261112 job was stopped because its
+unfiltered cluster-expanded input was outside the requested search-selected scope.
+Do not resume that job. Its completed run databases remain reusable.
+
+The driver requires selection configuration. Use search_union and the measured
+member-refinement/full-search tables at strict E-value < 0.01. A protein qualifies
+if either search passes; requiring both is incorrect for this requested scope.
+SRC_filtered_20261112 was stopped when the user clarified the union rule. The original protein table is
+only an AA source; representative scores do not qualify all cluster members.
+Selection checksums and included/excluded IDs are saved before processing.
+Counts and the scope correction are recorded in the consolidated evidence.
+
+The user approved the estimated 2,050 BLAST database files, deletion of downloaded
+LOGAN inputs after validation, and cleanup of successful logs. Keep database
+receipts and structured failure evidence. Fixed scratch paths avoid per-protein
+directories. Contig availability is checked before scheduling; unitig-only runs
+are reported separately. The production configuration allows three run attempts
+with delayed retries. Failed runs do not stop other runs.
+
+Exported complete contigs are checked for ID, length, alphabet and SHA-256.
+Candidate links remain distinct from official original-parent mappings. Resume
+requires identical inputs/configuration/code. Consolidated evidence records
+launch counts; read the live status/summary before claiming completion.

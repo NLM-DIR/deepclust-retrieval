@@ -1,5 +1,12 @@
 # Shared batch retrieval contract
 
+Select retrieval inputs using the user's stated search rule. For the current
+SRC LOGAN batch, a protein qualifies when its own E-value is strictly < 0.01
+in either the member-refined representative results or the fresh full search.
+Use search_union; do not require both sources. Old cluster-expanded tables may
+supply AA but are not eligibility lists. Never transfer a representative's HSP
+significance to every member. Save the selection rule, evidence and audit.
+
 Current instructions, reviewed 2026-11-09. Use the canonical checkout for code;
 older deployment paths in saved execution receipts remain provenance only.
 Numerical results and measured validation limits are maintained in the one

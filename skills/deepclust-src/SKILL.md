@@ -34,7 +34,22 @@ to this repository, and keep installed source memos synchronized.
 Read [the SRC procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: LOGAN SRA run presence checks implemented. SRC protein-to-specific-LOGAN-contig mapping remains unresolved and is outside a presence-only check.
+Current implementation boundary: LOGAN run presence checks and explicitly authorized same-run TBLASTN candidate searches are implemented. Use scripts/deepclust/merc_logan_tblastn.py for SRC or MERC, with a protein sequence table, explicit protein ID and common BLAST-cache/output paths. Reuse validated run databases and extract full contigs with blastdbcmd. Similarity candidates are not authoritative original protein-to-contig mappings.
+
+For an authorized batch use repository-root `search_logan_proteins.py` with an
+external configuration. It groups queries by run and supports parallel processes,
+common candidate SQLite storage, delayed retries and resume. The November 12
+SRC batch has explicit approval for the estimated 2,050 BLAST files plus discussed
+provenance/log handling. Delete owned LOGAN downloads after validated database
+construction and clean successful logs. This approval is specific to that batch.
+
+For the current retrieval scope, select only proteins passing member-level
+E-value < 0.01 in either refined representative or fresh full DIAMOND search.
+Use search_union; a qualifying hit in one source is sufficient. The old expanded
+protein table supplies AA, not eligibility. Never schedule every expanded member
+or substitute its representative's HSP score for a measured member alignment.
+The current job is LOGAN_cache/searches/SRC_union_20261112. Both the unfiltered
+SRC_all_20261112 job and the too-restrictive SRC_filtered_20261112 job were stopped.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source

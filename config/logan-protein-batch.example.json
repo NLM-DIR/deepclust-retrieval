@@ -1,0 +1,33 @@
+{
+  "proteins_tsv": "/path/to/proteins.tsv",
+  "protein_column": "protein_id",
+  "sequence_column": "sequence",
+  "catalogues": ["SRC"],
+  "selection": {
+    "mode": "search_union",
+    "evalue": 0.01,
+    "representative_member_hits": "/path/to/member_refinement/filtered_hits.with_headers.tsv",
+    "full_hits": "/path/to/full-search/diamond.with_headers.tsv"
+  },
+  "presence_tsv": "/path/to/presence/runs.tsv",
+  "cache": "/path/to/LOGAN_cache/blast",
+  "mapping_cache": "/path/to/LOGAN_cache/candidate_mappings.sqlite",
+  "output": "/path/to/batch-output",
+  "sources_file": "/path/to/repository/scripts/deepclust/source_releases.json",
+  "defaults_file": "/path/to/repository/scripts/deepclust/runtime_defaults.json",
+  "workers": 10,
+  "threads_per_worker": 4,
+  "evalue": 0.00001,
+  "seg": "yes",
+  "max_target_seqs": 10000,
+  "verify_cache": true,
+  "delete_success_logs": true,
+  "progress_seconds": 60,
+  "run_attempts": 3,
+  "run_retry_delay_seconds": 60,
+  "sqlite_timeout_seconds": 600,
+  "error_log_tail_bytes": 8192,
+  "tblastn": "/path/to/tblastn",
+  "blastdbcmd": "/path/to/blastdbcmd",
+  "existing_contigs": {}
+}

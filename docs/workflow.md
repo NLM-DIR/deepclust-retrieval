@@ -129,6 +129,53 @@ provider process/validation failure. Exit code 0 can still mean
 Independent jobs cannot write the same provider cache concurrently; an occupied
 provider lock is reported as `provider_cache_in_use` and can be retried later.
 
+## Authorized SRC/MERC searches against LOGAN
+
+`search_logan_proteins.py` runs the same-run LOGAN approach in batches. It requires
+both protein IDs and AA sequences in a TSV and produces alignment candidates.
+Copy `config/logan-protein-batch.example.json` and supply a fresh LOGAN presence
+table, shared BLAST-cache path, common candidate SQLite path and output:
+
+```bash
+python search_logan_proteins.py plan --config /path/to/logan-batch.json
+python search_logan_proteins.py run --config /path/to/logan-batch.json
+```
+
+The configuration requires an explicit selection mode. For this project use
+`search_union`: a protein must have its own E-value strictly < 0.01 in either
+the member-refined representative results or the fresh full search. A qualifying
+hit in one source is sufficient; do not require both. Raw
+cluster-expanded `proteins.tsv` supplies AA sequences only; membership or a
+representative's score does not qualify a member. The driver records source
+checksums, emits `selection_audit.tsv` with the measured qualifying E-values,
+and writes the actual `selected_proteins.tsv`. An omitted selection configuration
+fails before downloads. `explicit_input` is available only as an explicit choice
+for an independently supplied protein list.
+
+Each process handles all queries from one source run. Existing databases are
+validated and reused. New downloaded assemblies are streamed from zstd into
+`makeblastdb`, validated, and retained as BLAST databases; owned compressed input
+is then deleted. No decompressed whole-assembly FASTA is retained. Successful
+logs can be removed with `delete_success_logs`. Database receipts and candidate
+evidence remain. Fixed worker scratch paths avoid per-protein output folders.
+
+The script uppercases AA and preserves all stop symbols. E-value, SEG, target
+limit, worker count and threads are explicit configuration. No coverage filter is
+added. Matching full contigs are extracted with `blastdbcmd` and checked for
+identifier, length, alphabet and SHA-256. Similarity does not establish an original
+catalogue parent, even when a candidate alignment is exact.
+
+Common SQLite storage retains candidate links and run/protein outcomes. After all
+attempts, the driver exports `proteins.tsv`, `hits.tsv`, `unresolved.tsv`,
+`matching_full_contigs.fna` and `summary.json`. Unitig-only runs remain unavailable
+for this contig workflow. Failed runs get configured delayed retries while other
+runs continue. Repeat the identical command to resume; input/configuration/code
+fingerprints must match. It can run under `nohup`; inspect `status.json` for progress.
+
+The November 12 SRC batch has explicit user approval for the per-run database file
+count and deletion of downloaded LOGAN inputs after validation. This does not
+authorize unspecified bulk file creation for future projects.
+
 ## Search and cluster expansion
 
 1. Validate the representative database and query FASTA.

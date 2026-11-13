@@ -7,7 +7,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
 import merc_logan_tblastn as prototype
@@ -21,6 +21,25 @@ class MercLoganTest(unittest.TestCase):
         # even without -must_have_taxids. Keep this fixture self-contained.
         # Format: NCBI seqdbtax.cpp, CTaxDBFileInfo / CSeqDBTaxInfo.
         install_taxonomy_fixture(self)
+
+    def test_complete_owned_download_reused_after_interrupted_build(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);original=root/'source.fa';original.write_text('>ERR00001_7\nACGTACGTACGT\n')
+            cache=root/'cache';run=cache/'ERR00001';run.mkdir(parents=True)
+            compressed=run/'ERR00001.contigs.fa.zst.partial'
+            subprocess.run(['zstd','-q',str(original),'-o',str(compressed)],check=True)
+            response=MagicMock();response.headers={'Content-Length':str(compressed.stat().st_size),'ETag':'fixture'}
+            response.__enter__.return_value=response
+            execute=prototype.execute
+            def guard(command,**kwargs):
+                if command[0]=='curl':raise AssertionError('Complete archive downloaded again')
+                return execute(command,**kwargs)
+            args=SimpleNamespace(cache=cache,existing_contigs=None,verify_cache=True)
+            with patch('requests.head',return_value=response),patch.object(prototype,'execute',side_effect=guard):
+                _,_,reused=prototype.prepare_database(args,'ERR00001',{})
+            self.assertFalse(reused)
+            self.assertTrue((run/'database.json').exists())
+            self.assertFalse(compressed.exists(),'Owned archive is deleted only after validation')
 
     def test_explicit_run_for_original_protein_identifier(self):
         with tempfile.TemporaryDirectory() as temp:

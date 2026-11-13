@@ -89,10 +89,14 @@ def prepare_database(args,accession,timings):
             if download_receipt.exists() and json.loads(download_receipt.read_text())!=identity:
                 raise ValueError('LOGAN source version changed; refusing to resume mixed bytes')
             save(download_receipt,identity)
-            print(stamp(),'DOWNLOAD one LOGAN run',accession,'bytes',expected,flush=True)
-            execute(['curl','--fail','--location','--silent','--show-error','--connect-timeout','15',
-                     '--retry','5','--retry-delay','5','--retry-all-errors','--continue-at','-',
-                     '--output',source,url])
+            if source.exists() and source.stat().st_size>expected:raise ValueError('Partial LOGAN download exceeds expected size')
+            if not source.exists() or source.stat().st_size!=expected:
+                print(stamp(),'DOWNLOAD one LOGAN run',accession,'bytes',expected,flush=True)
+                execute(['curl','--fail','--location','--silent','--show-error','--connect-timeout','15',
+                         '--retry','5','--retry-delay','5','--retry-all-errors','--continue-at','-',
+                         '--output',source,url])
+            else:
+                print(stamp(),'REUSE complete downloaded LOGAN input for interrupted database build',accession,flush=True)
             if source.stat().st_size!=expected:raise ValueError('LOGAN compressed file size differs from source')
             info=identity
         timings['download_or_adoption_seconds']=time.perf_counter()-stage_started

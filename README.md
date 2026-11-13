@@ -70,6 +70,7 @@ files. See [configuration, provider coverage and cache reuse](docs/workflow.md#p
 | Task | Entry point |
 |---|---|
 | Protein ID list → nucleotide ID mappings and combined nucleotide FASTA | `retrieve_nucleotides.py` |
+| Authorized SRC/MERC searches against same-run LOGAN contigs | `search_logan_proteins.py plan/run --config FILE`; shared run databases, parallel workers and combined candidate outputs |
 | Download and verify the complete published DeepClust inventory | `download_deepclust.py` |
 | Search existing BLAST volumes as separate SGE jobs and merge | `search_diamond_shards.py` |
 | Expand all members of hit clusters | `scripts/deepclust/LOGAN.expand_diamond_hit_clusters.py` |

@@ -2,6 +2,224 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "SRC_LOGAN_union_batch_20261112": {
+      "scope": "Protein qualifies if its own E-value is strictly < 0.01 in either member-refined representative or fresh full DIAMOND search",
+      "selection": {
+        "mode": "search_union",
+        "evalue": 0.01,
+        "comparison": "strict_less_than",
+        "source_proteins": 1956,
+        "selected_proteins": 645,
+        "excluded_proteins": 1311,
+        "source_fingerprints": {
+          "representative_member_hits": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/filtered_hits.with_headers.tsv",
+            "sha256": "45b8b01f756a0a7339c5ac326458d8c0c7a40a12762d04d785dc3f0b1bae7f31"
+          },
+          "full_hits": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/diamond.with_headers.tsv",
+            "sha256": "50116ec049cf2daee1aeff25dd483969fa973763c5f4f1c8a3172e9e19b19789"
+          }
+        },
+        "max_selected_representative_evalue": 0.00974,
+        "max_selected_full_evalue": 0.00974
+      },
+      "qualified_proteins": 645,
+      "representative_qualifying": 625,
+      "full_qualifying": 645,
+      "additional_full_only": 20,
+      "eligible_proteins": 634,
+      "eligible_runs": 50,
+      "unavailable_proteins": 11,
+      "unavailable_runs": 5,
+      "launch": {
+        "pid": 282400,
+        "command": [
+          "nohup",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "-u",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/search_logan_proteins.py",
+          "run",
+          "--config",
+          "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/config.json"
+        ],
+        "started": "2026-11-12T20:51:14-0500",
+        "workers": 10,
+        "threads_per_worker": 4,
+        "selection": "E-value < 0.01 in either search",
+        "selected_proteins": 645,
+        "output": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112"
+      },
+      "status": "launch_snapshot_not_completion",
+      "review_table": {
+        "path": "data/src-logan-selection.tsv",
+        "sha256": "f81e22fda65419d959d37cb35377c170fbed4ce94a04bcd0646a292cfaea189c"
+      },
+      "validation": {
+        "batch_tests_passed": 3,
+        "cache_helper_tests_passed": 4,
+        "all_selected_proteins_pass_either_source": true,
+        "additional_AA_recovered": 20
+      },
+      "manifest": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/config.json",
+          "sha256": "b899a7bee92a3fc6e0bfe49e13b3b0cda13039f8d35cad84da67e8f9e254f0db"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/request.json",
+          "sha256": "f51089e23ed327c33a82558f6749f0d1266529c02e2750906ba4ece07e0bfdc5"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/selection_audit.tsv",
+          "sha256": "7186a97624c9cb35baebad1e036ecd71b7d28c775ffb64cb343b826aaca87f5e"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/selected_proteins.tsv",
+          "sha256": "7a2c76f3e3efe013494dd99299891dbca610485e5c1b52c7f2a4ae9199ab238f"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/sequence_input_provenance.json",
+          "sha256": "702cfb28ccc485cb31ad282fa24693d538b2856d83b3edcc4e67bcf21bc7a238"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/launch.json",
+          "sha256": "b047fa63e8ef5f2dd97c282f9201b3ed36480f6605149b1aa76117281511690a"
+        }
+      ]
+    },
+    "SRC_LOGAN_filtered_batch_20261112": {
+      "scope": "Same query/protein intersection: measured member-refined representative and fresh full DIAMOND, both E-value <= 0.01",
+      "input_scope": {
+        "mode": "search_intersection",
+        "evalue": 0.01,
+        "source_proteins": 1936,
+        "selected_proteins": 625,
+        "excluded_proteins": 1311,
+        "source_fingerprints": {
+          "representative_member_hits": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/member_refinement/filtered_hits.with_headers.tsv",
+            "sha256": "45b8b01f756a0a7339c5ac326458d8c0c7a40a12762d04d785dc3f0b1bae7f31"
+          },
+          "full_hits": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/diamond.with_headers.tsv",
+            "sha256": "50116ec049cf2daee1aeff25dd483969fa973763c5f4f1c8a3172e9e19b19789"
+          }
+        },
+        "max_selected_representative_evalue": 0.00974,
+        "max_selected_full_evalue": 0.00974
+      },
+      "eligible_proteins": 614,
+      "eligible_runs": 47,
+      "unavailable_proteins": 11,
+      "unavailable_runs": 5,
+      "launch": {
+        "pid": 247508,
+        "command": [
+          "nohup",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "-u",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/search_logan_proteins.py",
+          "run",
+          "--config",
+          "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/config.json"
+        ],
+        "started": "2026-11-12T20:45:10-0500",
+        "output": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112",
+        "workers": 10,
+        "threads_per_worker": 4,
+        "selected_proteins": 625,
+        "evalue_selection": 0.01
+      },
+      "initial_wrong_scope_job_stopped": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_all_20261112/stopped_wrong_scope.json",
+      "status": "superseded_by_union_selection",
+      "validation": {
+        "batch_fixture_tests_passed": 3,
+        "cache_helper_tests_passed": 4,
+        "selection_table_checked": true
+      },
+      "manifest": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/config.json",
+          "sha256": "1d1d2353f14fa1aafd8268b39e6809e1f9719e2d0939f8020572802be5025eab"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/request.json",
+          "sha256": "e4ed470e8e71dbc37e3c58e50b6aa18c0d309f21f5a675359325cd52ee2b3edc"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/selection_audit.tsv",
+          "sha256": "69c30192bd22c084c12019748db2693db0e141f7726e5324eccc6f9793998222"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/selected_proteins.tsv",
+          "sha256": "390d09cc06745543c14fdd67f9ebd3cb2dfcb189d149940d26325e5f7cbf842b"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/launch.json",
+          "sha256": "d9f1106e0ade185339830161e8e188ea8a9c90ff7540fa1c69b67101da722510"
+        }
+      ],
+      "superseded_reason": "User clarified that E-value < 0.01 in either search qualifies; intersection was too restrictive"
+    },
+    "SRC_LOGAN_cached_trial_20261112": {
+      "protein_id": "SRC_SRR5574344_352795",
+      "protein_length": 404,
+      "sra_accession": "SRR5574344",
+      "database_reused": true,
+      "matching_full_contigs": 63,
+      "best_hit": {
+        "qseqid": "SRC_SRR5574344_352795",
+        "sseqid": "SRR5574344_76579",
+        "pident": "46.291",
+        "length": "337",
+        "qstart": "42",
+        "qend": "373",
+        "sstart": "1598",
+        "send": "588",
+        "evalue": "1.51e-92",
+        "bitscore": "298",
+        "qlen": "404",
+        "slen": "2401",
+        "sframe": "-3",
+        "qcovhsp": "82"
+      },
+      "timings_seconds": {
+        "cache_validation_seconds": 3.452187070157379,
+        "tblastn_seconds": 2.3069882611744106,
+        "contig_extraction_and_reporting_seconds": 0.39403636660426855,
+        "total_seconds": 6.170741986017674
+      },
+      "full_length_exact_protein_match": false,
+      "interpretation": "Same-run LOGAN alignment candidates; no authoritative original SRC parent established",
+      "validation": "All 63 complete FASTA records checked; best record ID and 2401-nt length agree with BLAST; cached BLAST database files rehashed before reuse",
+      "manifest": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/request.json",
+          "sha256": "ebc26ef00576b05c703ff50eefa64aa1e05eb1fbb91d5057535cd7de00062d19"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/query.faa",
+          "sha256": "b4554d06e2e2285b1c9123fd6eca1103f2a71b8d532336794bf14828f2c94f52"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/hits.tsv",
+          "sha256": "98056adc475df855efaa2428978a8bd4c75f6316616523a2d085a1a7c13810ae"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/matching_full_contigs.fna",
+          "sha256": "15067ac42753dc94a4bae0f6b2dcbbfb68fbc5298de26a1c0d7cfd06322f021c"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/best_contig.fna",
+          "sha256": "f87cc83ed1af4664b59a42b5597c5779c5efadca32bf80e96605128bff71af67"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/summary.json",
+          "sha256": "4d9178b7c421f2dac2860d1989059e4258dbb295b1eef10cdf945041a1ca01a7"
+        }
+      ]
+    },
     "Protein_ID_entrypoint_20261112": {
       "entrypoint": "retrieve_nucleotides.py",
       "input": "One protein ID per line; no supplied AA required",

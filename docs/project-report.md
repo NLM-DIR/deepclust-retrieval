@@ -1117,7 +1117,7 @@ A provider summary's retrieved-protein count means **at least one valid nucleoti
 | Metaclust | Mixed routes: embedded accession, original source crosswalk and UniParc cross-reference recovery. Enumeration/availability is route-specific; no global exhaustive occurrence guarantee. |
 | MGV / GPD | Catalogue protein/genome identifier selects the corresponding complete catalogue record, not every genomic occurrence of an identical protein. |
 | NovelFams | The recovered UHGG case follows its exact original gene and parent; remaining source mappings are unresolved. |
-| SRC / MERC | No official nucleotide-parent recovery. Two authorized alignment trials are candidates and excluded from official successful-protein counts. |
+| SRC / MERC | No official nucleotide-parent recovery. The authorized alignment trials are candidates and excluded from official successful-protein counts. |
 
 The standard worker's `--limit 0` means all input proteins, not all occurrences in every provider. MGnify's representative-search endpoint is a separate discovery API with a capped single-page result; this workflow's release occurrence lookup does not use it. Counting a completed task or saved FASTA must not substitute for an occurrence-completeness audit.
 
@@ -1541,6 +1541,37 @@ An explicitly authorized one-protein test used **SRC_SRR5574344_996606**, 578 am
 
 Timing: acquisition 3.82 s, source hashing 1.04 s, database build 52.85 s, validation/publication 20.35 s, TBLASTN 2.49 s, extraction/reporting 0.34 s. This is a candidate from an independent same-run assembly, not proof of an original SRC nucleotide parent.
 
+A second SRC protein, **SRC_SRR5574344_352795** (404 aa), was processed on
+November 12 with the existing script and the same run's cached BLAST database.
+The run took **6.17 s**: cache checksum validation 3.45 s, TBLASTN 2.31 s and
+contig extraction/reporting 0.39 s. It recovered **63 full candidate contigs**.
+The best was **SRR5574344_76579**, **2,401 nt**, with **46.291% identity**, **82%
+query coverage**, **298 bits** and E-value **1.51e-92**. The alignment covers
+protein residues 42–373 and reverse-strand nucleotide coordinates 1598–588.
+No assembly download was required. This is a significant partial match, not an
+exact protein match or a verified original parent. Evidence and output hashes:
+`SRC_LOGAN_cached_trial_20261112`.
+
+The current ten-process SRC batch uses the user's **union** rule: a protein
+qualifies when its own E-value is strictly **< 0.01 in either search**. This gives
+**645 proteins**: 625 qualify in the member-refined representative results and
+645 in the fresh full DIAMOND results, including **20 full-search-only proteins**.
+Their AA sequences were recovered from saved exact-ID sequence exports and
+verified source-record caches. LOGAN contigs are available for **634 proteins
+across 50 runs**; **11 proteins across five runs** lack contigs.
+
+The original expanded input included **1,311 members without a qualifying hit**;
+these are excluded. The initial unfiltered job was stopped, and the subsequent
+intersection-only job was superseded by the requested union. Completed nucleotide
+databases are reused, while the current candidate search has a fresh request and
+selection audit. The script's configuration explicitly records the selection
+mode and cutoff. No qualifying protein is excluded merely because the other
+search lacks a qualifying hit. The earlier provider table describes its frozen
+shared-search scope; it is not the eligibility rule for this broader SRC batch.
+This is a launch snapshot, not completed bulk recovery. See
+`SRC_LOGAN_union_batch_20261112` and `data/src-logan-selection.tsv`.
+
+
 ### MERC — Marine Eukaryotic Reference Catalog
 
 - Requested: **14 proteins from 10 SRA runs**.
@@ -1558,7 +1589,7 @@ The shared script `merc_logan_tblastn.py` now accepts either SRC or MERC protein
 
 Cache: `/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/blast/<SRA>/`.
 
-Inputs, protein ID, cache/output paths and machine-specific paths are explicit parameters. Runtime defaults and pinned source settings reside in external JSON configuration. Only one real SRC and one real MERC run were tested; these results do not establish batch success for all runs. Unitig-only runs need a separately verified unitig retrieval/search path.
+Inputs, protein ID, cache/output paths and machine-specific paths are explicit parameters. Runtime defaults and pinned source settings reside in external JSON configuration. Two SRC proteins from one run and one MERC protein/run were tested; these results do not establish batch success for all runs. Unitig-only runs need a separately verified unitig retrieval/search path.
 
 ## Other source-specific routes
 
