@@ -1571,6 +1571,13 @@ shared-search scope; it is not the eligibility rule for this broader SRC batch.
 This is a launch snapshot, not completed bulk recovery. See
 `SRC_LOGAN_union_batch_20261112` and `data/src-logan-selection.tsv`.
 
+A requested single-query retry of **SRC_ERR1700690_515029** (114 aa),
+previously without a LOGAN hit at 1e-5, also returned **zero hits at E-value
+0.01** with SEG enabled. Its same-run cached database was reused. The retry took
+**7.49 s**, including **2.92 s** of TBLASTN. This changes no bulk-search setting;
+see `SRC_ERR1700690_515029_cutoff_retry_20261112`.
+
+
 
 ### MERC — Marine Eukaryotic Reference Catalog
 

@@ -2,6 +2,41 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "SRC_ERR1700690_515029_cutoff_retry_20261112": {
+      "protein_id": "SRC_ERR1700690_515029",
+      "sra_accession": "ERR1700690",
+      "protein_length": 114,
+      "evalue": 0.01,
+      "seg": "yes",
+      "matching_contigs": 0,
+      "hsps": 0,
+      "database_reused": true,
+      "timings_seconds": {
+        "cache_validation_seconds": 4.5233159912750125,
+        "tblastn_seconds": 2.921564307063818,
+        "contig_extraction_and_reporting_seconds": 0.011198246851563454,
+        "total_seconds": 7.488608967978507
+      },
+      "scope": "Only this query; bulk run cutoff unchanged",
+      "manifest": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/request.json",
+          "sha256": "a2a15557da74fa2374d107dd6b506c506a96287390d18619b8466d4656466f03"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/query.faa",
+          "sha256": "a23fbd95ebecb1450fc2234639b0d36c80b4dc15790b27952eb0ea3bccbe739a"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/hits.tsv",
+          "sha256": "5f099847378a67ee8eccc27b61ff8f54a724981e919e33be7218eea17b380119"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/summary.json",
+          "sha256": "1f9aa664115f17978dbe7b67985bc9e8bb115711b1b8c2b635e97b3d12a387d8"
+        }
+      ]
+    },
     "SRC_LOGAN_union_batch_20261112": {
       "scope": "Protein qualifies if its own E-value is strictly < 0.01 in either member-refined representative or fresh full DIAMOND search",
       "selection": {
