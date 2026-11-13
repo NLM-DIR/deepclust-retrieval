@@ -2044,7 +2044,12 @@ gene_oid=TAXON assembled NATIVE_PROTEIN_ID_2
 **Request 2: retrieve the mapping rows as JSON.** Extract the returned HTML
 page's actual YUI `DataSource` URL and `initialRequest`, then GET the generated
 **`json_proxy.cgi`** table and follow pagination through `totalRecords`. Read
-**GeneID, TaxonID, Assembled, Scaffold, ScaffoldLength and ScaffoldDisp**. This
+**GeneID, TaxonID, Assembled, Scaffold, ScaffoldLength and ScaffoldDisp**.
+The same JSON also includes **GeneName** and **GeneNameDisp**, verified live on
+November 13. The current parser discards those annotation fields; preserving
+them during future mapping would need no extra requests. Existing mappings
+would need saved raw responses or an explicit annotation backfill. See
+`IMG_mapping_protein_names_probe_20261113`. This
 avoids one complete protein-detail page per target. Dynamic table session/cache
 parameters remain private and must not be hardcoded.
 

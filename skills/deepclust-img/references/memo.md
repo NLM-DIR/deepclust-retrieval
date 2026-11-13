@@ -404,3 +404,15 @@ The root retrieve_nucleotides.py can dispatch an ID list through retrieve_img_ba
 using an explicit provider configuration and common caches. It also optionally
 imports verified whole IMG/VR records before mapping/downloading missing parents.
 It does not start whole-project acquisition or create a full-project gene index.
+
+## Protein names in mapping responses (2026-11-13)
+
+The same table also supplies **GeneName** (protein/product annotation) and
+**GeneNameDisp** (display form). A live two-protein check on November 13 returned
+“Terminase-like family” for Ga0066906_100274462 and “hypothetical protein” for
+Ga0066906_100928702. These annotations arrive with the scaffold mapping, so future
+capture needs no additional per-protein request. The current validated-links
+parser retains only scaffold ID, length and URL; it does not yet preserve these
+names in the mapping cache. Existing cached mappings require saved raw responses
+or an explicit backfill. This inspection changed no production parser or cache.
+Evidence: `IMG_mapping_protein_names_probe_20261113`.

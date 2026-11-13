@@ -2,6 +2,62 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_mapping_protein_names_probe_20261113": {
+      "checked_at": "2026-11-13T16:08:30.664092+00:00",
+      "query_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneTable&page=showExpandGeneTable&expand_gene_table=inc_gene_scaf&gene_oid=3300004634+assembled+Ga0066906_100274462&gene_oid=3300004634+assembled+Ga0066906_100928702",
+      "status": "success",
+      "rows": [
+        {
+          "GeneID": "3300004634 assembled Ga0066906_100274462",
+          "TaxonID": "3300004634",
+          "GeneName": "Terminase-like family",
+          "GeneNameDisp": "Terminase-like family",
+          "Scaffold": "Ga0066906_10027446",
+          "ScaffoldLength": "2896",
+          "ScaffoldGC": "0.30",
+          "ScaffoldDepth": "24",
+          "ofGenesonScaffold": "3"
+        },
+        {
+          "GeneID": "3300004634 assembled Ga0066906_100928702",
+          "TaxonID": "3300004634",
+          "GeneName": "hypothetical protein",
+          "GeneNameDisp": "hypothetical protein",
+          "Scaffold": "Ga0066906_10092870",
+          "ScaffoldLength": "1737",
+          "ScaffoldGC": "0.29",
+          "ScaffoldDepth": "6",
+          "ofGenesonScaffold": "2"
+        }
+      ],
+      "columns": [
+        "Assembled",
+        "AssembledDisp",
+        "GeneID",
+        "GeneIDDisp",
+        "GeneName",
+        "GeneNameDisp",
+        "Scaffold",
+        "ScaffoldDepth",
+        "ScaffoldDepthDisp",
+        "ScaffoldDisp",
+        "ScaffoldGC",
+        "ScaffoldGCDisp",
+        "ScaffoldLength",
+        "ScaffoldLengthDisp",
+        "Select",
+        "TaxonID",
+        "TaxonIDDisp",
+        "_img_yuirow_id",
+        "ofGenesonScaffold",
+        "ofGenesonScaffoldDisp"
+      ],
+      "seconds": 3.997793023008853,
+      "probe_sha256": "398cfb6fee93bd729fae32cc67f0e66dea13c43a8fe711550a150b10ec7f42a7",
+      "probe_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_protein_name_probe_20261113/probe.json",
+      "current_parser": "img_batch_mapping.validated_links retains scaffold, length and url; GeneName is not retained",
+      "scope": "Read-only live inspection; no bulk backfill or production parser change"
+    },
     "SRC_LOGAN_best_contig_evalues_20261113": {
       "input": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/proteins.tsv",
       "input_sha256": "a0a4460df85087598b92dc76f77ed8c81556bdfd549cc35cc44663df0ab189be",

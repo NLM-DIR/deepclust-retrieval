@@ -28,6 +28,17 @@ gene_oid=TAXON assembled NATIVE_PROTEIN_ID_2
 `ScaffoldDisp`. Session/cache parameters belong to that generated table; never
 hardcode or commit them. The HTML is a bridge to JSON, not one detail page per protein.
 
+
+The same table also supplies **GeneName** (protein/product annotation) and
+**GeneNameDisp** (display form). A live two-protein check on November 13 returned
+“Terminase-like family” for Ga0066906_100274462 and “hypothetical protein” for
+Ga0066906_100928702. These annotations arrive with the scaffold mapping, so future
+capture needs no additional per-protein request. The current validated-links
+parser retains only scaffold ID, length and URL; it does not yet preserve these
+names in the mapping cache. Existing cached mappings require saved raw responses
+or an explicit backfill. This inspection changed no production parser or cache.
+Evidence: `IMG_mapping_protein_names_probe_20261113`.
+
 Example read-only request, using a private Netscape cookie jar:
 
 ```bash
