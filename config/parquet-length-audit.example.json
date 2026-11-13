@@ -17,5 +17,5 @@
     "max_parallel_jobs": 16,
     "slots": 2
   },
-  "length_threshold": null
+  "length_threshold": 100000
 }

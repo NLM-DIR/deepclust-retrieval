@@ -22,6 +22,7 @@
     "max_parallel_jobs": 53,
     "slots": 8
   },
-  "sequence_filter": "exclude_any_x",
-  "filter_executable": "/path/to/filter_fasta_x"
+  "sequence_filter": "exclude_length_gt",
+  "filter_executable": "/path/to/filter_fasta_length",
+  "length_limit": 100000
 }

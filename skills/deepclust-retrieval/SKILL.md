@@ -219,6 +219,6 @@ For many HMM profiles, distinguish database versions: PyHMMER `SequenceFile(form
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
 
-For the explicitly requested representative HMM search and X audit, read
-[the current X-exclusion and counting memo](references/x-sequence-exclusion.md).
-The later request for length-outlier counts does not change the X-only filter.
+For the representative HMM search and requested length count, read
+[the length-filter procedure](references/hmm-length-filter.md). The current
+rule permits X and excludes only length >100,000; X counting/listing is cancelled.

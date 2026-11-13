@@ -57,7 +57,7 @@ def worker(run,task):
     receipt=prefix.with_suffix('.complete.json')
     if receipt.exists():raise ValueError('Refusing to overwrite completed shard')
     extract=[cfg['blastdbcmd'],'-db',volume['prefix'],'-entry','all','-outfmt','%f']
-    filter_command=[str(run/'filter_fasta_x'),'filter',str(prefix.with_suffix('.qc.json')),
+    filter_command=[str(run/'filter_fasta_length'),str(cfg['length_limit']),str(prefix.with_suffix('.qc.json')),
                     str(prefix.with_suffix('.excluded.tsv.gz'))]
     search=[cfg['hmmsearch'],'--tformat','fasta','--cpu',str(cfg['hmm_threads']),
             '-Z',str(m['total_sequences']),'--cut_ga','--noali',
@@ -85,9 +85,9 @@ def worker(run,task):
                 for process in processes:process.wait()
                 raise
         state.update(extract_returncode=extract_rc,filter_returncode=filter_rc,search_returncode=search_rc)
-        if extract_rc or filter_rc or search_rc:raise RuntimeError('BLAST extraction, X exclusion or HMM search failed; see logs')
+        if extract_rc or filter_rc or search_rc:raise RuntimeError('BLAST extraction, length exclusion or HMM search failed; see logs')
         qc=json.loads(prefix.with_suffix('.qc.json').read_text())
-        if not qc['complete'] or qc['input_records']!=volume['sequences'] or qc['input_records']!=qc['retained_records']+qc['records_with_x']:
+        if not qc['complete'] or qc['input_records']!=volume['sequences'] or qc['input_records']!=qc['retained_records']+qc['excluded_records'] or qc['length_limit']!=cfg['length_limit']:
             raise RuntimeError('Filter counts do not reconcile with BLAST volume')
         log=prefix.with_suffix('.hmm.log').read_text()
         count=re.search(r'Target sequences:\s+(\d+)',log)
@@ -138,17 +138,17 @@ def merge(run):
         final=run/(name+'.tsv');partial.replace(final)
         outputs[name]=dict(path=final.name,rows=count,sha256=sha(final))
     if all('qc' in r for r in receipts):
-        qc={key:sum(r['qc'][key] for r in receipts) for key in ['input_records','retained_records','records_with_x','excluded_records']}
+        qc={key:sum(r['qc'][key] for r in receipts) for key in ['input_records','retained_records','excluded_records']}
         partial=run/'excluded.partial.tsv.gz';count=0
         with gzip.open(partial,'wt',compresslevel=1) as out:
-            out.write('shard\toid\taccession\toriginal_length\tx_count\treason\n')
+            out.write('shard\toid\taccession\toriginal_length\treason\n')
             for receipt in receipts:
                 local_count=0
                 with gzip.open(run/receipt['outputs']['excluded']['path'],'rt') as source:
                     next(source)
                     for line in source:out.write(str(receipt['task'])+'\t'+line);count+=1;local_count+=1
                 if local_count!=receipt['qc']['excluded_records']:raise ValueError('Exclusion row count mismatch')
-        if count!=qc['records_with_x']:raise ValueError('Exclusion counts differ')
+        if count!=qc['excluded_records']:raise ValueError('Exclusion counts differ')
         final=run/'excluded.tsv.gz';partial.replace(final)
         outputs['excluded']=dict(path=final.name,rows=count,sha256=sha(final))
     else:qc=None
@@ -166,8 +166,9 @@ def prepare(config):
     if len(re.findall(r'^HMMER3',model,re.M))!=1 or not re.search(r'^GA\s',model,re.M):
         raise ValueError('Require one HMMER3 model with curated GA cutoffs')
     if cfg['hmm_threads']<1 or cfg['scheduler']['slots']<cfg['hmm_threads']+3:
-        raise ValueError('Allocate HMM workers plus master, X filter and BLAST producer slots')
-    if cfg['sequence_filter']!='exclude_any_x':raise ValueError('Explicit exclude_any_x policy required')
+        raise ValueError('Allocate HMM workers plus master, length filter and BLAST producer slots')
+    if cfg['sequence_filter']!='exclude_length_gt':raise ValueError('Only explicit length filtering is supported')
+    if not isinstance(cfg['length_limit'],int) or cfg['length_limit']<1:raise ValueError('Invalid length_limit')
     volumes=leaf_volumes(cfg['database'])
     if len(volumes)*12+25>=1000:raise ValueError('This file count requires explicit user approval and a different layout')
     def describe(prefix):
@@ -185,11 +186,11 @@ def prepare(config):
     total=int(re.search(r'([\d,]+) sequences;',master)[1].replace(',',''))
     if total!=sum(v['sequences'] for v in volumes):raise ValueError('Master and shard sequence counts differ')
     (run/'database_info.txt').write_text(master)
-    for source,name in [(Path(__file__),'runner.py'),(Path(__file__).with_name('search_diamond_shards.py'),'search_diamond_shards.py'),(Path(cfg['model']),'model.hmm'),(config,'config.json'),(Path(cfg['filter_executable']),'filter_fasta_x')]:shutil.copy2(source,run/name)
+    for source,name in [(Path(__file__),'runner.py'),(Path(__file__).with_name('search_diamond_shards.py'),'search_diamond_shards.py'),(Path(cfg['model']),'model.hmm'),(config,'config.json'),(Path(cfg['filter_executable']),'filter_fasta_length')]:shutil.copy2(source,run/name)
     manifest=dict(created=now(),config=cfg,total_sequences=total,volumes=volumes,
         model={key:re.search(r'^'+key+r'\s+(.+)$',model,re.M)[1] for key in ['NAME','ACC','DESC','LENG','GA','DATE']},
         executables={key:dict(path=cfg[key],sha256=sha(cfg[key])) for key in ['hmmsearch','blastdbcmd']},
-        frozen_files={name:sha(run/name) for name in ['runner.py','search_diamond_shards.py','model.hmm','config.json','filter_fasta_x']},
+        frozen_files={name:sha(run/name) for name in ['runner.py','search_diamond_shards.py','model.hmm','config.json','filter_fasta_length']},
         input_fingerprint_policy='BLAST index SHA256 and all core volume sizes/mtimes; no full .psq/.phr content hashing')
     save(run/'manifest.json',manifest)
     for mode in ['worker','merge']:

@@ -761,14 +761,14 @@ Parquet. The model covers one terminase domain family; a hit is not proof of a
 complete terminase, and other terminase families may not match this model.
 
 Each task requests eight slots: five HMM search workers plus capacity for its
-master, streaming X filter and BLAST producer. All tasks use `-Z 1697450317`, giving sequence and
+master, streaming length filter and BLAST producer. All tasks use `-Z 1697450317`, giving sequence and
 independent-domain E-values a common whole-database search space. The output
 keeps conditional domain E-values explicitly **shard-local**; they must not be
 interpreted as whole-database conditional E-values. `domains.tsv` includes
 full target/model lengths, alignment coordinates and span-based coverage for
 both, without a coverage filter. `hits.tsv` contains per-sequence results.
 
-A completion receipt requires successful BLAST, X-filter and HMMER exits,
+A completion receipt requires successful BLAST, length-filter and HMMER exits,
 HMMER's completion marker, and reconciled counts: original volume records equal
 retained plus excluded records; HMMER targets equal retained records. Result
 tables, exclusion lists and QC receipts have checksums. The merge waits for all tasks and validates every
@@ -777,40 +777,34 @@ large BLAST sequence/header files are fingerprinted by size and modification
 time, while the volume indexes have SHA-256 checksums. They are not advertised
 as full sequence-file content hashes.
 
-The user subsequently requested exclusion of **every protein containing any X**
-(including terminal and lowercase x), with retained sequences unchanged. The
-streaming filter implements this before HMMER; there is no trimming, length
-filter or source-database modification. The complete 53-shard search was
-restarted uniformly. The original run's results are not spliced into this run.
-`excluded.tsv.gz` records each rejected accession and within-volume record OID.
-Final input, excluded and retained counts are validated before merge publication.
-Sequence and independent-domain E-values retain the original representative
-record count as a conservative search space rather than a shard-local count.
+The current filter excludes only sequences **longer than 100,000 residues**.
+X is allowed, including internal and terminal X; retained sequences are unchanged.
+There is no trimming or source-database modification. The complete 53-shard
+search was restarted uniformly with this rule; prior search results are not
+spliced into it. `excluded.tsv.gz` lists length exclusions only, with accession
+and within-volume record OID. Sequence and independent-domain E-values retain
+the original representative count as a conservative search space.
 
-The motivating record, `metaclust_all_UPI000745AC2E`, has 179,518 X symbols in
-179,598 positions (99.955456%). Its last symbol is M, so terminal-X trimming
-would not repair it. The local FASTA sequence exactly matches UniParc, including
-MD5 `85d8ba50f72a8e22e15f8650ee7dfaa6`. UniParc annotates a short dynein-light-chain
-domain near the beginning. This extreme example does not establish that every
-protein containing X is biologically erroneous; the exclusion is the user's
-explicit conservative search policy.
+Exactly **one representative** exceeds 100,000 residues:
+`metaclust_all_UPI000745AC2E`, length **179,598**. This was established by checking
+all 53 volume maxima and enumerating all 4,680,446 records of the only volume
+exceeding the threshold. Its local sequence matches UniParc exactly (MD5
+`85d8ba50f72a8e22e15f8650ee7dfaa6`).
 
-The X audit has exactly two scopes: **1,697,450,317 representative records**,
-counted during this streaming search, and **19,388,011,922 sequence Parquet rows**,
-counted by `count_parquet_x.py` with `config/parquet-x-audit.example.json`.
-The Parquet scan reads only `f1` using Arrow batches, partitions row groups
-without overlap, and counts each row once when it contains at least one X.
-It writes small checkpoint/count files rather than protein FASTA or one file per
-record. The 22.788-billion-record BLAST database is excluded from this audit. The
-user subsequently requested a separate count above 100,000 residues; that
-diagnostic does not change the X-only search exclusion rule. The representative
-count is exactly one, established by checking all volume maxima and enumerating
-the only volume exceeding the threshold. The Parquet length count is running
-in a separate column scan because the earlier X-only checkpoints lacked lengths.
-See `DeepClust_length_outliers_20261113`. These are row counts, not unique amino-acid sequence counts.
-Both jobs are running; final counts are not yet available. The actual-stream
-smoke test, X filter fixtures, Parquet partition/resume tests and merge checksum
-checks passed. Current evidence: `DeepClust_X_exclusion_audit_20261113`.
+The separate length count covers **19,388,011,922 sequence Parquet rows** using
+`count_parquet_lengths.py` and `config/parquet-length-audit.example.json`.
+It reads only the configured sequence column, counts original lengths strictly
+above the threshold, and checkpoints nonoverlapping row groups. Validated
+length checkpoints from the stopped combined audit were retained; X counts
+were not imported. These are row counts, not unique sequence counts. The
+22.788-billion-record BLAST database is outside this audit. The user cancelled
+X counting and listing; their maintained code and configuration were removed.
+
+The length-filtered HMM run and Parquet length count are in progress. Boundary,
+checkpoint-resume and merge-validation fixtures passed. An actual BLAST-to-filter-
+to-HMMER smoke test retained a short X-containing record, excluded a 100,001-residue
+record and recovered the model consensus. See evidence records
+`Terminase_HMM_length_filter_20261113` and `DeepClust_length_outliers_20261113`.
 
 Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
 [HMM download](https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03354/?annotation=hmm),
