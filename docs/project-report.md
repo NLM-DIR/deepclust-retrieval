@@ -760,28 +760,57 @@ date. The user selected all representatives and the curated gathering cutoff:
 Parquet. The model covers one terminase domain family; a hit is not proof of a
 complete terminase, and other terminase families may not match this model.
 
-Each task requests eight slots: six HMM search workers plus capacity for its
-master and BLAST producer. All tasks use `-Z 1697450317`, giving sequence and
+Each task requests eight slots: five HMM search workers plus capacity for its
+master, streaming X filter and BLAST producer. All tasks use `-Z 1697450317`, giving sequence and
 independent-domain E-values a common whole-database search space. The output
 keeps conditional domain E-values explicitly **shard-local**; they must not be
 interpreted as whole-database conditional E-values. `domains.tsv` includes
 full target/model lengths, alignment coordinates and span-based coverage for
 both, without a coverage filter. `hits.tsv` contains per-sequence results.
 
-A completion receipt requires successful BLAST and HMMER exits, HMMER's final
-completion marker, a target sequence count matching the volume, and checksums
-of both result tables. The merge waits for all tasks and validates every
+A completion receipt requires successful BLAST, X-filter and HMMER exits,
+HMMER's completion marker, and reconciled counts: original volume records equal
+retained plus excluded records; HMMER targets equal retained records. Result
+tables, exclusion lists and QC receipts have checksums. The merge waits for all tasks and validates every
 receipt and checksum. Source/model and executable fingerprints are frozen;
 large BLAST sequence/header files are fingerprinted by size and modification
 time, while the volume indexes have SHA-256 checksums. They are not advertised
 as full sequence-file content hashes.
 
-The real streaming smoke test and checksum rejection test passed. The farm run
-started, but one volume encountered HMMER 3.4's hard **100,000-residue** protein
-limit. It failed explicitly; no long sequence has been silently split or omitted.
-The remaining tasks continue. Handling those long records awaits the user's
-choice, so this run is not a completed all-representative result. Launch and
-validation evidence: `Terminase_HMM_representatives_20261113`.
+The user subsequently requested exclusion of **every protein containing any X**
+(including terminal and lowercase x), with retained sequences unchanged. The
+streaming filter implements this before HMMER; there is no trimming, length
+filter or source-database modification. The complete 53-shard search was
+restarted uniformly. The original run's results are not spliced into this run.
+`excluded.tsv.gz` records each rejected accession and within-volume record OID.
+Final input, excluded and retained counts are validated before merge publication.
+Sequence and independent-domain E-values retain the original representative
+record count as a conservative search space rather than a shard-local count.
+
+The motivating record, `metaclust_all_UPI000745AC2E`, has 179,518 X symbols in
+179,598 positions (99.955456%). Its last symbol is M, so terminal-X trimming
+would not repair it. The local FASTA sequence exactly matches UniParc, including
+MD5 `85d8ba50f72a8e22e15f8650ee7dfaa6`. UniParc annotates a short dynein-light-chain
+domain near the beginning. This extreme example does not establish that every
+protein containing X is biologically erroneous; the exclusion is the user's
+explicit conservative search policy.
+
+The X audit has exactly two scopes: **1,697,450,317 representative records**,
+counted during this streaming search, and **19,388,011,922 sequence Parquet rows**,
+counted by `count_parquet_x.py` with `config/parquet-x-audit.example.json`.
+The Parquet scan reads only `f1` using Arrow batches, partitions row groups
+without overlap, and counts each row once when it contains at least one X.
+It writes small checkpoint/count files rather than protein FASTA or one file per
+record. The 22.788-billion-record BLAST database is excluded from this audit. The
+user subsequently requested a separate count above 100,000 residues; that
+diagnostic does not change the X-only search exclusion rule. The representative
+count is exactly one, established by checking all volume maxima and enumerating
+the only volume exceeding the threshold. The Parquet length count is running
+in a separate column scan because the earlier X-only checkpoints lacked lengths.
+See `DeepClust_length_outliers_20261113`. These are row counts, not unique amino-acid sequence counts.
+Both jobs are running; final counts are not yet available. The actual-stream
+smoke test, X filter fixtures, Parquet partition/resume tests and merge checksum
+checks passed. Current evidence: `DeepClust_X_exclusion_audit_20261113`.
 
 Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
 [HMM download](https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03354/?annotation=hmm),
@@ -1799,6 +1828,18 @@ and final pair export must be checked separately. Named global caches above
 are independent of batches; remaining run-based caches are identified as such,
 not advertised as new provider-wide databases. Private cookies/tokens are
 external authentication inputs and are never part of the exported pair package.
+
+## Access-layer maintenance review
+
+The [access-layer review](access-layer-review.md) records each provider's current
+routing, authentication, metadata, cache and occurrence contract. The principal
+implementation gaps are per-contig intermediate-file growth, release-agnostic
+consolidated cache lookup, inconsistent cache-hit byte-limit enforcement,
+nontransient HTTP retries, and specialized recovery routes not automatically
+dispatched by the universal ID-only entry point. These are code-review findings,
+not new provider outages or changes to the retrieval totals. The review separates
+proposed improvements from the implemented IMG annotation/cache work; no broad
+cache migration or new biological validation was performed.
 
 # 6. Validation and scientific interpretation
 

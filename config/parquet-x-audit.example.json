@@ -1,0 +1,21 @@
+{
+  "parquet": "/path/to/sequences.parquet",
+  "sequence_column": "f1",
+  "output": "/path/to/new-audit",
+  "python": "/path/to/python",
+  "tasks": 16,
+  "batch_size": 32768,
+  "progress_seconds": 60,
+  "scheduler": {
+    "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+    "project": "your-project",
+    "queue": "your-queue",
+    "shell": "/bin/bash",
+    "parallel_environment": "multicore",
+    "worker_resources": "h_rt=24:00:00,h_vmem=8G,m_mem_free=8G",
+    "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+    "max_parallel_jobs": 16,
+    "slots": 2
+  },
+  "length_threshold": null
+}

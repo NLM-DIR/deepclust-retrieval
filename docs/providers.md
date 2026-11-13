@@ -1,22 +1,22 @@
 # Source nucleotide retrieval capabilities
 
 Statuses below retain their provider-specific evidence dates; the IMG batch
-mapping procedure was updated on 2026-11-10. They do not claim complete nucleotide coverage of each source.
+mapping/name-cache procedure was updated on 2026-11-13. They do not claim complete nucleotide coverage of each source.
 
 | Source | Verified route | Remaining limits |
 |---|---|---|
 | NR | Internal protein-to-nucleotide relationships; public coded_by/IPG/ELink fallback; internal full-record fetch then public nuccore fallback | Explicit reasons for truly missing or failed links; suppressed public WP records can retain internal links |
 | IMG/M | [Expanded Gene List → JSON batch mapping](img-scaffold-retrieval.md), permanent relationships, cached full records and selected-scaffold DNA export | Requires native IDs and known taxa; absent/legacy records are skipped and reported. Mapping is separate from nucleotide download; authentication and file availability can still block retrieval. |
 | MGnify | Full release occurrence Parquet, assembly/analysis mapping, exact source contig | v5 individual-contig endpoint; v4.1 processed assembly download; current-release misses have a completed historical assembly-link investigation; exact legacy gene-to-contig recovery remains unresolved |
-| TOPAZ | Public OSF original MAG GFF/FNA/FAA; exact gene IDs and protein validation | Both example proteins resolved; general source-MAG discovery is not fully automated |
+| TOPAZ | Public OSF original MAG GFF/FNA/FAA; exact gene IDs and original parent records | Both example proteins resolved; general source-MAG discovery is not fully automated |
 | MetaEuk | Original 2019_11 Tara nucleotide catalogue, exact encoded source scaffold | Source and release identity must be preserved |
 | MGV | Published viral nucleotide catalogue and official encoded genome ID | Viral records, not necessarily surrounding host chromosomes |
 | GPD | Published viral nucleotide catalogue and official encoded genome ID | Viral records, not necessarily surrounding host chromosomes |
 | AGNOSTOS | Published protein/contig/sample metadata and original source assemblies | Tara/GTDB/GOS example retrieval complete; original HMP/OSD/Malaspina assemblies remain unresolved. HMP similarity candidates are separate; GOS inputs are reads |
 | Metaclust | Versioned GenBank/UniParc relationships, PATRIC/JGI/Tara metadata bridges | Some assembly/contig and original-source mappings remain unresolved |
-| SRC | Same-run LOGAN availability and an explicitly authorized TBLASTN trial | Protein-level assembly; no official original nucleotide parent. Partial matches are candidates |
-| MERC | Same-run LOGAN availability and an explicitly authorized TBLASTN trial | Protein-level assembly; no official original nucleotide parent. Partial matches are candidates |
-| NovelFams UHGG | Exact original GFF with embedded full FASTA and CDS translation validation | One current NOVH3AHU member resolved |
+| SRC | Same-run LOGAN availability and the reusable batch TBLASTN workflow | Protein-level assembly; no official original nucleotide parent. Partial matches are candidates |
+| MERC | Same-run LOGAN availability and the reusable batch TBLASTN workflow | Protein-level assembly; no official original nucleotide parent. Partial matches are candidates |
+| NovelFams UHGG | Exact original GFF with embedded full FASTA; earlier translation checks are optional historical validation | One current NOVH3AHU member resolved |
 | NovelFams GMGB | Original genome and exact protein downloadable; family API confirms membership | Current context API omits parent contig; original GFF/neighbor mapping required |
 | NovelFams GEM | Explicit supplied-mapping adapter | NOV2M07A original-source download/mapping still unverified |
 | IMG/VR | Complete v4.1 source cache, native-ID protein membership, BGZF nucleotide index and cache-only batch resolver | Legacy names remain candidates; full host scaffolds come from matching whole IMG/VR records or the optional IMG cache. Viral-region host gaps require source IMG projects and provider restoration. See [procedure](imgvr-retrieval.md). |
@@ -37,3 +37,7 @@ Latest per-provider totals and unresolved partitions are maintained in the
 means at least one valid nucleotide result, not all possible occurrences, unless
 an explicit all-occurrence audit is stated. Similarity-search candidates are
 reported separately from authoritative original-parent mappings.
+
+The [access-layer review](access-layer-review.md) distinguishes automatic routes
+from procedures needing supplied assets, documents occurrence/validation semantics,
+and lists concrete cache, transport and file-count improvements.

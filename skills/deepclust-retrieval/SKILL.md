@@ -218,3 +218,7 @@ its uniform-run merger rejects foreign or differently configured receipts.
 For many HMM profiles, distinguish database versions: PyHMMER `SequenceFile(format="ncbi")` supports direct BLAST access through Easel, whose checked reader supports v4 only. The first physical DeepClust all-member volume checked on November 12 has v5 format. For v5, use a compatible sequence reader or stream `blastdbcmd` output; do not assume native Easel compatibility. A possible approach is PyHMMER `hmmsearch`: read bounded sequence batches once, share each digital sequence block across model-search threads, and preserve the original IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+
+For the explicitly requested representative HMM search and X audit, read
+[the current X-exclusion and counting memo](references/x-sequence-exclusion.md).
+The later request for length-outlier counts does not change the X-only filter.

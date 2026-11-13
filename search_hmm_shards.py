@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
@@ -56,40 +57,50 @@ def worker(run,task):
     receipt=prefix.with_suffix('.complete.json')
     if receipt.exists():raise ValueError('Refusing to overwrite completed shard')
     extract=[cfg['blastdbcmd'],'-db',volume['prefix'],'-entry','all','-outfmt','%f']
+    filter_command=[str(run/'filter_fasta_x'),'filter',str(prefix.with_suffix('.qc.json')),
+                    str(prefix.with_suffix('.excluded.tsv.gz'))]
     search=[cfg['hmmsearch'],'--tformat','fasta','--cpu',str(cfg['hmm_threads']),
             '-Z',str(m['total_sequences']),'--cut_ga','--noali',
             '--tblout',str(prefix.with_suffix('.hits.partial')),
             '--domtblout',str(prefix.with_suffix('.domains.partial')),
             str(run/'model.hmm'),'-']
     state=dict(status='running',task=task,started=now(),hostname=socket.getfqdn(),
-               volume=volume['prefix'],extract_command=extract,search_command=search,
+               volume=volume['prefix'],extract_command=extract,filter_command=filter_command,search_command=search,
                manifest_sha256=sha(run/'manifest.json'),job_id=os.environ.get('JOB_ID'))
     save(prefix.with_suffix('.status.json'),state);started=time.monotonic()
     try:
         with prefix.with_suffix('.extract.log').open('wb') as elog,prefix.with_suffix('.hmm.log').open('wb') as hlog:
             producer=subprocess.Popen(extract,stdout=subprocess.PIPE,stderr=elog)
+            processes=[producer]
             try:
+                filtered=subprocess.Popen(filter_command,stdin=producer.stdout,stdout=subprocess.PIPE,stderr=elog)
+                processes.append(filtered);producer.stdout.close()
                 consumer=subprocess.Popen(cfg['resource_monitor']+['-o',str(prefix.with_suffix('.resources.txt'))]+search,
-                    stdin=producer.stdout,stdout=hlog,stderr=subprocess.STDOUT)
+                    stdin=filtered.stdout,stdout=hlog,stderr=subprocess.STDOUT)
+                processes.append(consumer);filtered.stdout.close()
+                search_rc=consumer.wait();filter_rc=filtered.wait();extract_rc=producer.wait()
             except BaseException:
-                producer.stdout.close();producer.terminate();producer.wait();raise
-            producer.stdout.close()
-            try:
-                search_rc=consumer.wait();extract_rc=producer.wait()
-            except BaseException:
-                consumer.terminate();producer.terminate();consumer.wait();producer.wait();raise
-        state.update(extract_returncode=extract_rc,search_returncode=search_rc)
-        if extract_rc or search_rc:raise RuntimeError('BLAST extraction or HMM search failed; see logs')
+                for process in reversed(processes):
+                    if process.poll() is None:process.terminate()
+                for process in processes:process.wait()
+                raise
+        state.update(extract_returncode=extract_rc,filter_returncode=filter_rc,search_returncode=search_rc)
+        if extract_rc or filter_rc or search_rc:raise RuntimeError('BLAST extraction, X exclusion or HMM search failed; see logs')
+        qc=json.loads(prefix.with_suffix('.qc.json').read_text())
+        if not qc['complete'] or qc['input_records']!=volume['sequences'] or qc['input_records']!=qc['retained_records']+qc['records_with_x']:
+            raise RuntimeError('Filter counts do not reconcile with BLAST volume')
         log=prefix.with_suffix('.hmm.log').read_text()
         count=re.search(r'Target sequences:\s+(\d+)',log)
-        if not count or int(count[1])!=volume['sequences'] or '[ok]' not in log:
+        if not count or int(count[1])!=qc['retained_records'] or '[ok]' not in log:
             raise RuntimeError('HMMER target count/completion does not match the BLAST volume')
         outputs={}
         for name,nfields in [('hits',18),('domains',22)]:
             partial=prefix.with_suffix('.'+name+'.partial');count=sum(1 for _ in rows(partial,nfields))
             final=prefix.with_suffix('.'+name+'.tbl');partial.replace(final)
             outputs[name]=dict(path=final.name,sha256=sha(final),rows=count)
-        state.update(status='complete',outputs=outputs,target_sequences=volume['sequences'],finished=now(),elapsed_seconds=time.monotonic()-started)
+        for name,suffix in [('qc','.qc.json'),('excluded','.excluded.tsv.gz')]:
+            path=prefix.with_suffix(suffix);outputs[name]=dict(path=path.name,sha256=sha(path))
+        state.update(status='complete',outputs=outputs,qc=qc,target_sequences=qc['retained_records'],finished=now(),elapsed_seconds=time.monotonic()-started)
         save(receipt,state)
     except BaseException as error:
         state.update(status='failed',error=str(error),finished=now(),elapsed_seconds=time.monotonic()-started)
@@ -126,10 +137,25 @@ def merge(run):
                 if local_count!=receipt['outputs'][name]['rows']:raise ValueError('Shard row count mismatch')
         final=run/(name+'.tsv');partial.replace(final)
         outputs[name]=dict(path=final.name,rows=count,sha256=sha(final))
-    save(run/'summary.json',dict(status='complete',finished=now(),model=m['model'],shards=len(receipts),
+    if all('qc' in r for r in receipts):
+        qc={key:sum(r['qc'][key] for r in receipts) for key in ['input_records','retained_records','records_with_x','excluded_records']}
+        partial=run/'excluded.partial.tsv.gz';count=0
+        with gzip.open(partial,'wt',compresslevel=1) as out:
+            out.write('shard\toid\taccession\toriginal_length\tx_count\treason\n')
+            for receipt in receipts:
+                local_count=0
+                with gzip.open(run/receipt['outputs']['excluded']['path'],'rt') as source:
+                    next(source)
+                    for line in source:out.write(str(receipt['task'])+'\t'+line);count+=1;local_count+=1
+                if local_count!=receipt['qc']['excluded_records']:raise ValueError('Exclusion row count mismatch')
+        if count!=qc['records_with_x']:raise ValueError('Exclusion counts differ')
+        final=run/'excluded.tsv.gz';partial.replace(final)
+        outputs['excluded']=dict(path=final.name,rows=count,sha256=sha(final))
+    else:qc=None
+    save(run/'summary.json',dict(status='complete',finished=now(),model=m['model'],shards=len(receipts),qc=qc,
         searched_sequences=sum(r['target_sequences'] for r in receipts),outputs=outputs,
         threshold='Pfam model GA sequence and domain bit-score cutoffs',
-        evalue_policy='Sequence and independent-domain E-values use global sequence count. Conditional domain E-values remain explicitly shard-local.',
+        evalue_policy='Sequence and independent-domain E-values use the original unfiltered global sequence count, a conservative search space. Conditional domain E-values remain explicitly shard-local.',
         wall_seconds=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(m['created'])).total_seconds(),
         summed_worker_seconds=sum(r['elapsed_seconds'] for r in receipts)))
 
@@ -139,10 +165,11 @@ def prepare(config):
     model=Path(cfg['model']).read_text()
     if len(re.findall(r'^HMMER3',model,re.M))!=1 or not re.search(r'^GA\s',model,re.M):
         raise ValueError('Require one HMMER3 model with curated GA cutoffs')
-    if cfg['hmm_threads']<1 or cfg['scheduler']['slots']<cfg['hmm_threads']+2:
-        raise ValueError('Allocate HMM workers plus master and BLAST producer slots')
+    if cfg['hmm_threads']<1 or cfg['scheduler']['slots']<cfg['hmm_threads']+3:
+        raise ValueError('Allocate HMM workers plus master, X filter and BLAST producer slots')
+    if cfg['sequence_filter']!='exclude_any_x':raise ValueError('Explicit exclude_any_x policy required')
     volumes=leaf_volumes(cfg['database'])
-    if len(volumes)*10+20>=1000:raise ValueError('This file count requires explicit user approval and a different layout')
+    if len(volumes)*12+25>=1000:raise ValueError('This file count requires explicit user approval and a different layout')
     def describe(prefix):
         info=subprocess.check_output([cfg['blastdbcmd'],'-db',prefix,'-info'],text=True)
         match=re.search(r'([\d,]+) sequences; ([\d,]+) total residues',info)
@@ -158,16 +185,16 @@ def prepare(config):
     total=int(re.search(r'([\d,]+) sequences;',master)[1].replace(',',''))
     if total!=sum(v['sequences'] for v in volumes):raise ValueError('Master and shard sequence counts differ')
     (run/'database_info.txt').write_text(master)
-    for source,name in [(Path(__file__),'runner.py'),(Path(__file__).with_name('search_diamond_shards.py'),'search_diamond_shards.py'),(Path(cfg['model']),'model.hmm'),(config,'config.json')]:shutil.copy2(source,run/name)
+    for source,name in [(Path(__file__),'runner.py'),(Path(__file__).with_name('search_diamond_shards.py'),'search_diamond_shards.py'),(Path(cfg['model']),'model.hmm'),(config,'config.json'),(Path(cfg['filter_executable']),'filter_fasta_x')]:shutil.copy2(source,run/name)
     manifest=dict(created=now(),config=cfg,total_sequences=total,volumes=volumes,
         model={key:re.search(r'^'+key+r'\s+(.+)$',model,re.M)[1] for key in ['NAME','ACC','DESC','LENG','GA','DATE']},
         executables={key:dict(path=cfg[key],sha256=sha(cfg[key])) for key in ['hmmsearch','blastdbcmd']},
-        frozen_files={name:sha(run/name) for name in ['runner.py','search_diamond_shards.py','model.hmm','config.json']},
+        frozen_files={name:sha(run/name) for name in ['runner.py','search_diamond_shards.py','model.hmm','config.json','filter_fasta_x']},
         input_fingerprint_policy='BLAST index SHA256 and all core volume sizes/mtimes; no full .psq/.phr content hashing')
     save(run/'manifest.json',manifest)
     for mode in ['worker','merge']:
         (run/(mode+'.sh')).write_text('#!/bin/bash\nset -eu\nexec '+shlex.join([cfg['python'],str(run/'runner.py'),mode,'--run',str(run)])+'\n')
-    print(json.dumps(dict(prepared=str(run),shards=len(volumes),sequences=total,estimated_files=len(volumes)*10+20)))
+    print(json.dumps(dict(prepared=str(run),shards=len(volumes),sequences=total,estimated_files=len(volumes)*12+25)))
 
 
 def submit(run):

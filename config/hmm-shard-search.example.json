@@ -5,7 +5,7 @@
   "python": "/path/to/python",
   "hmmsearch": "/path/to/hmmsearch",
   "blastdbcmd": "/path/to/blastdbcmd",
-  "hmm_threads": 6,
+  "hmm_threads": 5,
   "metadata_workers": 4,
   "resource_monitor": [
     "/usr/bin/time",
@@ -21,5 +21,7 @@
     "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
     "max_parallel_jobs": 53,
     "slots": 8
-  }
+  },
+  "sequence_filter": "exclude_any_x",
+  "filter_executable": "/path/to/filter_fasta_x"
 }
