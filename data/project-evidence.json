@@ -2,9 +2,74 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Terminase_HMM_member_stream_20261113": {
+      "updated": "2026-11-13T19:20:01.354954+00:00",
+      "status": "ready_awaiting_search_space_setting",
+      "configuration": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/config_members_stream.json",
+      "plan": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/member_stream_plan.json",
+      "plan_sha256": "44bba52335f4b533f5fae4a7ab5c5ad5a9d353e7b08693c6846a8ec3ad27185e",
+      "clusters": 5204,
+      "parallel_jobs": 50,
+      "indexed_clusters": 4393,
+      "indexed_member_rows": 1972607,
+      "unindexed_clusters": 811,
+      "candidate_rowgroups": 4839,
+      "policy": "Parquet to pipe to length filter to HMMER; no intermediate FASTA or sequence TSV",
+      "validation": {
+        "status": "passed",
+        "summary": {
+          "status": "complete",
+          "finished": "2026-11-13T19:18:49.471115+00:00",
+          "model": {
+            "NAME": "TerL_ATPase",
+            "ACC": "PF03354.22",
+            "DESC": "Terminase large subunit, ATPase domain",
+            "LENG": "178",
+            "GA": "23.7 23.7;",
+            "DATE": "Tue Jun 23 15:37:16 2026"
+          },
+          "shards": 2,
+          "qc": {
+            "input_records": 4,
+            "retained_records": 3,
+            "excluded_records": 1
+          },
+          "cluster_expansion": {
+            "clusters": 2,
+            "cluster_member_records": 4,
+            "indexed_clusters": 2,
+            "unindexed_clusters": 0,
+            "verified_singletons": 0
+          },
+          "searched_sequences": 3,
+          "outputs": {
+            "hits": {
+              "path": "hits.tsv",
+              "rows": 2,
+              "sha256": "36a27211bd813333f7855d52b1bcd8ebc399faa5d05769182f94fbbb0ce97522"
+            },
+            "domains": {
+              "path": "domains.tsv",
+              "rows": 2,
+              "sha256": "422794cf96478862f335df8ebca630283a2390202f08dd400d60764dfa614760"
+            },
+            "excluded": {
+              "path": "excluded.tsv.gz",
+              "rows": 1,
+              "sha256": "93e7037a9c4a45d0b70a7ac103b7fc56f6c1ead2b0240a14700e41d6077b7345"
+            }
+          },
+          "threshold": "Pfam model GA sequence and domain bit-score cutoffs",
+          "evalue_policy": "Sequence and independent-domain E-values use explicit -Z 4. Conditional domain E-values remain explicitly shard-local.",
+          "wall_seconds": 3.527152,
+          "summed_worker_seconds": 3.393057728651911
+        },
+        "no_intermediate_fasta": true
+      }
+    },
     "Terminase_HMM_length_filter_20261113": {
-      "updated": "2026-11-13T17:24:59.993048+00:00",
-      "status": "running",
+      "updated": "2026-11-13T19:09:58.967662+00:00",
+      "status": "complete",
       "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run_length_100k",
       "policy": "Exclude only original length >100000; allow X; no trimming, X counting or X listing",
       "model": "PF03354.22",
@@ -87,13 +152,53 @@
       },
       "validation": "Six fixture tests and actual BLAST/filter/HMMER smoke test passed",
       "observed_shards": {
-        "complete": 1,
-        "running": 52,
+        "complete": 53,
+        "running": 0,
         "failed": 0
+      },
+      "completion": {
+        "status": "complete",
+        "finished": "2026-11-13T17:36:23.435019+00:00",
+        "model": {
+          "NAME": "TerL_ATPase",
+          "ACC": "PF03354.22",
+          "DESC": "Terminase large subunit, ATPase domain",
+          "LENG": "178",
+          "GA": "23.7 23.7;",
+          "DATE": "Tue Jun 23 15:37:16 2026"
+        },
+        "shards": 53,
+        "qc": {
+          "input_records": 1697450317,
+          "retained_records": 1697450316,
+          "excluded_records": 1
+        },
+        "searched_sequences": 1697450316,
+        "outputs": {
+          "hits": {
+            "path": "hits.tsv",
+            "rows": 5204,
+            "sha256": "c99cb3d4453c053425c9e0de8e32bcd365f891059dcbf9eb1c1d78f88fb56eac"
+          },
+          "domains": {
+            "path": "domains.tsv",
+            "rows": 5023,
+            "sha256": "61c732fca5fac131d03e2bcb217049b2237a3dcddbe1a061d547651fc77a204c"
+          },
+          "excluded": {
+            "path": "excluded.tsv.gz",
+            "rows": 1,
+            "sha256": "9ed281aa858466a37541265d8566c799cb76515e67eb7c13d4006f4badcfa7f1"
+          }
+        },
+        "threshold": "Pfam model GA sequence and domain bit-score cutoffs",
+        "evalue_policy": "Sequence and independent-domain E-values use the original unfiltered global sequence count, a conservative search space. Conditional domain E-values remain explicitly shard-local.",
+        "wall_seconds": 766.499164,
+        "summed_worker_seconds": 16647.48108023632
       }
     },
     "DeepClust_length_outliers_20261113": {
-      "updated": "2026-11-13T17:24:59.993048+00:00",
+      "updated": "2026-11-13T19:09:58.967662+00:00",
       "threshold": "strictly greater than 100000 original sequence residues",
       "representatives": {
         "records": 1697450317,
@@ -117,7 +222,7 @@
       "parquet": {
         "total_rows": 19388011922,
         "run": "/netmnt/vast01/cbb01/tolstoy/deepclust_length_only_20261113",
-        "status": "running",
+        "status": "complete",
         "submission": {
           "array_job_id": "1769023367",
           "array_command": [
@@ -183,6 +288,15 @@
           "imported_rows": 2735001590,
           "imported_tasks": 16,
           "policy": "Import validated length counts only; original source and rowgroup partitions unchanged"
+        },
+        "completion": {
+          "status": "complete",
+          "finished": "2026-11-13T17:46:25.946291+00:00",
+          "rows": 19388011922,
+          "policy": "Original sequence length strictly exceeds configured threshold; count each Parquet row once without deduplication",
+          "manifest_sha256": "ef245d63e9d8024cf7f597e81ee3693f1e6ada962584064cffae623d5d7045a5",
+          "length_threshold": 100000,
+          "rows_over_length": 1
         }
       }
     },

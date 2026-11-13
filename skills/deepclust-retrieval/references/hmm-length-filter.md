@@ -27,3 +27,19 @@ checkpoints, which lack length counts. No per-protein files are created.
 
 Current counts, jobs and validation belong in `data/project-evidence.json` and
 the canonical report. Inspect live receipts before reporting completion.
+
+For HMM validation of every member in selected clusters, the user explicitly
+requires on-the-fly Parquet streaming, no intermediate FASTA, and allows 50–100
+parallel farm jobs. The current plan uses 50. Build one shared metadata plan
+with `LOGAN.expand_diamond_hit_clusters.py --hits-format hmmer --prepare-plan-tasks 50`.
+Then use `search_hmm_shards.py prepare-parquet` with explicit configuration,
+followed by `submit`. Workers select disjoint whole clusters, read the planned
+Parquet rowgroups, and pipe original full sequences through the length filter
+into HMMER. Only results, validation counts, exclusions and logs persist.
+
+The selected representative's score is not a member score. Validate all requested
+clusters, indexed member counts, extraction/filter/HMMER record totals and all
+50 completion receipts before publishing the merged result. The statistical
+search-space size must be explicit and common to every task; do not silently
+choose a per-task size. See `config/hmm-parquet-stream.example.json` and the
+streaming section in `scripts/deepclust/README.md`.

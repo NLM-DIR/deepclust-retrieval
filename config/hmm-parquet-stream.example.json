@@ -1,0 +1,33 @@
+{
+  "model": "/path/to/model.hmm",
+  "output": "/path/to/new-run",
+  "python": "/path/to/python",
+  "hmmsearch": "/path/to/hmmsearch",
+  "hmm_threads": 5,
+  "resource_monitor": [
+    "/usr/bin/time",
+    "-v"
+  ],
+  "scheduler": {
+    "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+    "project": "your-project",
+    "queue": "your-queue",
+    "shell": "/bin/bash",
+    "parallel_environment": "multicore",
+    "worker_resources": "h_rt=04:00:00,h_vmem=8G,m_mem_free=8G",
+    "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+    "max_parallel_jobs": 50,
+    "slots": 8
+  },
+  "sequence_filter": "exclude_length_gt",
+  "filter_executable": "/path/to/filter_fasta_length",
+  "length_limit": 100000,
+  "sequences": "/path/to/sequence.parquet",
+  "cluster_index": "/path/to/cluster-index.parquet",
+  "representative_hits": "/path/to/representative-search/hits.tsv",
+  "representative_search_receipt": "/path/to/representative-search/summary.json",
+  "search_space_sequences": null,
+  "parquet_threads": 2,
+  "parquet_memory_limit": "4GB",
+  "cluster_plan": "/path/to/shared-cluster-plan.json"
+}

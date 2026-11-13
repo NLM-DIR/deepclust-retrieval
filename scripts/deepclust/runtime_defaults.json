@@ -105,6 +105,7 @@
     "memory_limit": "8GB"
   },
   "LOGAN.expand_diamond_hit_clusters.py": {
+    "hits_format": "diamond",
     "threads": 4,
     "memory_limit": "8GB"
   },

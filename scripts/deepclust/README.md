@@ -48,6 +48,41 @@ selected exact sequence hashes against the source cache, rescoring one accession
 per hash with the full statistical database size and comparing all original hit
 fields. Its explicit configuration and receipt are preserved with each run.
 
+## Stream HMM-hit cluster members directly into HMMER
+
+Use `LOGAN.expand_diamond_hit_clusters.py --hits-format hmmer` with labeled
+`hits.tsv` from `search_hmm_shards.py`. The `target` column is the cluster key.
+Pass sequence Parquet, cluster index, output prefix, threads and memory limit
+explicitly. First use `--prepare-plan-tasks N` to write a shared JSON plan. This
+reads cluster-index metadata and Parquet rowgroup bounds, not protein sequences.
+It partitions sorted cluster IDs into disjoint tasks, keeping each cluster whole.
+Unindexed IDs are checked by exact `f2` matches during streaming; absence from the
+cluster index alone is not interpreted as absence from the sequence Parquet.
+
+Use `search_hmm_shards.py prepare-parquet --config /absolute/config.json`, then
+its `submit` mode. See `config/hmm-parquet-stream.example.json`. Explicit
+`search_space_sequences` sets the common HMMER `-Z`; do not use each task's count
+as a replacement for the chosen statistical search space. The frozen run includes
+the extraction code, shared plan, representative hits and their completed receipt.
+Each farm worker calls the expander with `--plan-file`, `--plan-task` and
+`--stream-fasta`, piping full sequences through the length filter into HMMER.
+No FASTA or member-sequence TSV is written during this streaming route. Preserve
+X; exclude only the explicitly configured length limit. Whole-cluster member
+counts and rowgroup membership are validated before successful completion.
+
+The final merge checks that every requested cluster was processed exactly once,
+that indexed member counts agree, and that extractor/filter/HMMER counts reconcile.
+HMM member scores are calculated independently of representative scores. Raw
+HMMER outputs, labeled hit/domain tables, compressed length exclusions, logs and
+completion receipts are retained. A failure at any pipeline stage prevents a
+successful result. The November 13 request uses 50 parallel tasks and fewer than
+1,000 files across the run, including logs and receipts.
+
+The expander also supports consolidated TSV export, preserving all original hit
+fields plus `cluster_id`, `member_id` and `member_sequence`. Optional
+`--fasta-output` exports full-member FASTA when explicitly requested; `.gz`
+suffixes enable compression. These export modes are not used by the farm stream.
+
 ## Evaluate representative search plus expansion
 
 Use `evaluate_representative_search.py --config /absolute/evaluation.json` with

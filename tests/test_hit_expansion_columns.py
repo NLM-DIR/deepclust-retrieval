@@ -46,3 +46,46 @@ class ExpansionSchemaTests(unittest.TestCase):
             with output.open() as f:result=list(csv.reader(f,delimiter='\t'))
             self.assertEqual(result[0][:12],expand_hits.COLUMNS)
             self.assertEqual(len(result)-1,4)
+
+    def test_hmmer_fields_preserved_and_fasta_not_multiplied_by_hits(self):
+        import gzip
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);hits,seq,index,manifest,_,_=self.fixture(root,False)
+            pq.write_table(pa.table(dict(f0=['member_a','member_b'],f1=['ACX*F','ACDEF'],f2=['clusterA','clusterA'],f3=[0,1])),seq)
+            hits.write_text('target\tmodel_accession\tsequence_evalue\tsequence_score\nclusterA\tPF03354.22\t1e-10\t50\nclusterA\tPF03354.22\t2e-10\t49\n')
+            output=root/'expanded.tsv.gz';fasta=root/'members.faa.gz'
+            r=expand_hits.expand(hits,seq,index,output,threads=1,memory_limit='128MB',hits_format='hmmer',fasta_output=fasta)
+            self.assertEqual((r['hit_rows'],r['cluster_members'],r['output_rows'],r['fasta']['records']),(2,2,4,2))
+            with gzip.open(output,'rt') as f:rows=list(csv.DictReader(f,delimiter='\t'))
+            self.assertEqual({r['sequence_score'] for r in rows},{'49','50'})
+            self.assertEqual(gzip.open(fasta,'rt').read(),'>member_a cluster_id=clusterA\nACX*F\n>member_b cluster_id=clusterA\nACDEF\n')
+
+    def test_streams_complete_members_without_sequence_files(self):
+        import io,contextlib
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);hits,seq,index,manifest,_,_=self.fixture(root,False)
+            output=root/'stream';stream=io.StringIO()
+            with contextlib.redirect_stdout(stream):
+                r=expand_hits.expand(hits,seq,index,output,threads=1,memory_limit='128MB',stream_fasta=True)
+            self.assertEqual(stream.getvalue(),'>member_a cluster_id=clusterA\nACGTF\n>member_b cluster_id=clusterA\nACDEF\n')
+            self.assertEqual(r['streamed_records'],2);self.assertIsNone(r['output_sha256'])
+            self.assertFalse(output.exists());self.assertFalse(Path(str(output)+'.partial').exists())
+            self.assertTrue(Path(str(output)+'.json').exists())
+
+    def test_partitioned_stream_covers_each_cluster_once(self):
+        import io,contextlib
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);hits=root/'hits.tsv';hits.write_text('target\tmodel_accession\tsequence_evalue\tsequence_score\nA\tPFtest\t1e-9\t50\nB\tPFtest\t1e-8\t45\n')
+            seq=root/'seq.parquet';index=root/'index.parquet'
+            pq.write_table(pa.table(dict(f0=['a1','a2','b1'],f1=['AAA','XXX','CCC'],f2=['A','A','B'],f3=[0,1,2])),seq,row_group_size=1)
+            pq.write_table(pa.table(dict(CLUSTER=['A'],NMEMBER=[2],RowGroup=['0,1'])),index)
+            plan=expand_hits.expand(hits,seq,index,root/'plan',threads=1,memory_limit='128MB',hits_format='hmmer',plan_tasks=2)
+            self.assertEqual(plan['tasks'],[['A'],['B']]);results=[];combined=''
+            for task in (1,2):
+                stream=io.StringIO()
+                with contextlib.redirect_stdout(stream):
+                    r=expand_hits.expand(hits,seq,index,root/str(task),threads=1,memory_limit='128MB',hits_format='hmmer',stream_fasta=True,plan_file=root/'plan.json',plan_task=task)
+                combined+=stream.getvalue();results.append(r)
+            self.assertEqual(combined.count('>'),3);self.assertIn('XXX',combined)
+            self.assertEqual([r['cluster_members'] for r in results],[2,1])
+            self.assertFalse(any(root.glob('*.faa')))

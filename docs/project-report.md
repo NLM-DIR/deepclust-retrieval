@@ -800,11 +800,30 @@ were not imported. These are row counts, not unique sequence counts. The
 22.788-billion-record BLAST database is outside this audit. The user cancelled
 X counting and listing; their maintained code and configuration were removed.
 
-The length-filtered HMM run and Parquet length count are in progress. Boundary,
+Both jobs completed successfully on November 13. All **53 HMM shards** searched
+**1,697,450,316 representatives** after excluding one overlength record. The
+merged output contains **5,204 sequence-hit rows** and **5,023 domain-hit rows**
+under their respective GA thresholds. Sequence and domain table counts need
+not be equal because their reporting thresholds are applied separately.
+The HMM run completed in approximately **12 minutes 47 seconds** from run
+preparation. All **19,388,011,922 Parquet rows** were checked: **one row** is
+longer than 100,000 residues. This count alone does not identify its accession.
+Boundary,
 checkpoint-resume and merge-validation fixtures passed. An actual BLAST-to-filter-
 to-HMMER smoke test retained a short X-containing record, excluded a 100,001-residue
 record and recovered the model consensus. See evidence records
 `Terminase_HMM_length_filter_20261113` and `DeepClust_length_outliers_20261113`.
+
+The 5,204 representative hits are being prepared for member-level validation.
+The cluster index identifies 4,393 clusters with **1,972,607 member rows**;
+811 additional IDs require exact matching in the sequence Parquet. A shared
+lookup plan covers 4,839 candidate row groups. This is a planned scope, not a
+completed extraction count. The user requested **50 parallel farm jobs** that
+stream sequences directly from Parquet through the length filter into HMMER,
+without an intermediate FASTA. Every member receives its own HMM score.
+The streaming implementation passed an actual HMMER test, including X retention
+and overlength exclusion. Submission is awaiting the explicit E-value search-space
+setting; the model and GA bit-score cutoff are unchanged.
 
 Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
 [HMM download](https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03354/?annotation=hmm),
