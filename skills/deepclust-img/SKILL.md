@@ -94,5 +94,11 @@ mapping cache named in the memo. Persist them before cache checks and contig
 deduplication. Batch directories must never hold the sole authoritative copy.
 
 Official GeneName/GeneNameDisp annotations now persist in the common mapping
-cache. Read the memo for the explicitly authorized, single-worker name backfill
+cache. Read the memo for the explicitly authorized, five-worker name backfill
 and its pacing, resume and authentication-stop policy.
+
+On November 13 the user authorized five parallel name batches of 50. Each
+worker retains five-second request pacing; waves retain a five-second pause.
+Only the coordinator writes SQLite. A numeric gene with an empty returned taxon
+is reported as taxon_not_returned; no taxon or name is guessed. Successful
+batches are checkpointed even when another batch fails authentication.

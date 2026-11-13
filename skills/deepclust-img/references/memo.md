@@ -428,3 +428,9 @@ IMG_cache/catalogue/protein_names_backfill_20261113/.
 
 The guide documents the current implementation; the live field-discovery probe
 is IMG_mapping_protein_names_probe_20261113 in the consolidated evidence.
+
+On November 13 the user authorized five parallel name batches of 50. Each
+worker retains five-second request pacing; waves retain a five-second pause.
+Only the coordinator writes SQLite. A numeric gene with an empty returned taxon
+is reported as taxon_not_returned; no taxon or name is guessed. Successful
+batches are checkpointed even when another batch fails authentication.

@@ -42,8 +42,12 @@ responses without HTTP. `backfill_img_protein_names.py --config FILE` fills name
 for a frozen snapshot of existing cached IMG/IMG-VR identities without changing
 parent mappings or sequences. See
 [the external backfill configuration](../config/img-protein-name-backfill.example.json).
-The configured single worker uses batches of 50, at least five seconds between
-request starts and a five-second pause after a batch. Transient errors receive
+The user-authorized configuration uses five workers, batches of 50, at least
+five seconds between request starts within each worker, and a five-second pause
+after each wave. Each worker owns its HTTP session; one coordinator writes the
+common cache and checkpoints. Successful batches are retained if a peer fails.
+Numeric genes returned with an empty taxon link are skipped and reported as
+`taxon_not_returned`, never assigned to a guessed taxon. Transient errors receive
 bounded 60/180/600-second retries; authentication/access failures pause the job.
 It reuses stored names, checkpoints each batch in one SQLite file, and reports
 missing names separately. Restart the same command after renewing cookies.

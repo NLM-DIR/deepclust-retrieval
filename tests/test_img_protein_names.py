@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from backfill_img_protein_names import run
+from backfill_img_protein_names import run, fetch_names
 from cache_img_protein_names import import_names
 from img_mapping_cache import MappingCache
 
@@ -45,7 +45,7 @@ class ProteinNamesTests(unittest.TestCase):
             calls=[]
             def fetch(web,controls,rows):
                 calls.append([r['native'] for r in rows])
-                return {('1','G2'):dict(gene_name='new')},'https://example.org/table'
+                return {('1','G2'):dict(gene_name='new')},'https://example.org/table',{}
             cfg['cookie_file']=str(root/'unused.cookies')
             with patch('backfill_img_protein_names.ImgWeb',return_value=Web()),patch('backfill_img_protein_names.fetch_names',side_effect=fetch),patch('backfill_img_protein_names.time.sleep'):
                 run(cfg);run(cfg)
@@ -56,6 +56,43 @@ class ProteinNamesTests(unittest.TestCase):
             self.assertEqual(cache.annotation('1','G2')['gene_name'],'new')
             self.assertEqual(cache.db.execute('SELECT count(*) FROM relationships').fetchone()[0],before)
             cache.close()
+
+    def test_numeric_gene_missing_taxon_is_reported_without_guessing(self):
+        controls=json.loads((REPO/'scripts/deepclust/source_releases.json').read_text())['img_scaffold_retrieval.py']['queries']['batch_mapping']
+        web=type('Web',(),{'base_url':'https://example.org/main.cgi','request':lambda *a: ('page','https://example.org/main.cgi')})()
+        records=[dict(GeneID='123',TaxonID='<a href="main.cgi?taxon_oid="></a>',Assembled='assembled',GeneName='hypothetical protein')]
+        with patch('backfill_img_protein_names.table_records',return_value=records):
+            names,source,rejected=fetch_names(web,controls,[dict(taxon='1',native='123')])
+        self.assertEqual(names,{})
+        self.assertEqual(rejected,{('1','123'):'taxon_not_returned'})
+        records[0]['GeneID']='999'
+        from nucleotide_common import Unresolved
+        with patch('backfill_img_protein_names.table_records',return_value=records),self.assertRaises(Unresolved):
+            fetch_names(web,controls,[dict(taxon='1',native='123')])
+
+    def test_parallel_batches_checkpoint_success_even_when_peer_fails(self):
+        import threading
+        from nucleotide_common import Unresolved
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);cache=MappingCache(root/'common.sqlite',1)
+            for gene in ['G1','G2']:
+                cache.remember(dict(protein=gene,native=gene,taxon='1'),[dict(scaffold='S'+gene,length=100,url='https://example.org/scaffold')],'https://example.org/detail')
+            cache.close()
+            cfg=json.loads((REPO/'config/img-protein-name-backfill.example.json').read_text())
+            cfg.update(mapping_cache=str(root/'common.sqlite'),output=str(root/'out'),source_settings=str(REPO/'scripts/deepclust/source_releases.json'),cookie_file=str(root/'unused'),request_log=str(root/'requests.jsonl'),workers=2,batch_size=1)
+            barrier=threading.Barrier(2)
+            class Web:
+                session=type('Session',(),{'close':lambda self:None})()
+            def fetch(web,controls,rows):
+                barrier.wait(timeout=5)
+                if rows[0]['native']=='G2':raise Unresolved('browser_auth_required','fixture')
+                return {('1','G1'):dict(gene_name='found')},'https://example.org/table',{}
+            with patch('backfill_img_protein_names.ImgWeb',side_effect=lambda *a:Web()),patch('backfill_img_protein_names.fetch_names',side_effect=fetch),self.assertRaises(Unresolved):run(cfg)
+            status=json.loads((root/'out/status.json').read_text())
+            self.assertEqual(status['outcomes'],dict(found=1,pending=1))
+            cfg['workers']=1
+            with patch('backfill_img_protein_names.ImgWeb',side_effect=lambda *a:Web()),patch('backfill_img_protein_names.fetch_names',return_value=({},'https://example.org/table',{})),patch('backfill_img_protein_names.time.sleep'):run(cfg)
+            self.assertEqual(json.loads((root/'out/status.json').read_text())['outcomes'],dict(found=1,missing=1))
 
 
 if __name__=='__main__':unittest.main()

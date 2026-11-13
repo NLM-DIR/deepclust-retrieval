@@ -7,6 +7,7 @@
   "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
   "cookie_file": "/path/to/private/img_browser.cookies",
   "batch_size": 50,
+  "workers": 5,
   "request_interval": 5,
   "batch_pause_seconds": 5,
   "timeout": [15,90],
