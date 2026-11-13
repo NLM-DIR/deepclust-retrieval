@@ -101,7 +101,9 @@
           "assembly_type": "Assembled",
           "scaffold": "Scaffold",
           "length": "ScaffoldLength",
-          "scaffold_display": "ScaffoldDisp"
+          "scaffold_display": "ScaffoldDisp",
+          "gene_name": "GeneName",
+          "gene_name_display": "GeneNameDisp"
         }
       },
       "scaffold_cart": {

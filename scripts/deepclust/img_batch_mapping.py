@@ -13,7 +13,7 @@ from img_scaffold_web import ImgWeb, Page, safe_url
 from nucleotide_common import Unresolved
 
 
-def validated_links(records, requested, controls, base_url, unmapped=None):
+def validated_links(records, requested, controls, base_url, unmapped=None, annotations=None):
     """Validate every returned identity/link; missing inputs retain empty lists."""
     wanted = {(str(r['taxon']), r['native']) for r in requested}
     links = {key: {} for key in wanted}
@@ -35,6 +35,18 @@ def validated_links(records, requested, controls, base_url, unmapped=None):
             if key not in wanted or record[fields['assembly_type']] != 'assembled':
                 key = None
                 raise ValueError('Unexpected protein or assembly type in table')
+            if annotations is not None:
+                annotation = {}
+                for field in ('gene_name', 'gene_name_display'):
+                    value = record.get(fields[field]) if fields.get(field) else None
+                    if value is not None and not isinstance(value,str):
+                        raise Unresolved('batch_mapping_invalid','Protein annotation must be text')
+                    if value and value.strip() not in ('','-'):
+                        annotation[field] = value.strip()
+                if annotation:
+                    if key in annotations and annotations[key] != annotation:
+                        raise Unresolved('batch_mapping_invalid','Conflicting names for one protein in the same response')
+                    annotations[key] = annotation
             if unmapped is not None and key in unmapped:
                 continue
             scaffold = str(record[fields['scaffold']])
@@ -92,6 +104,8 @@ class BatchMapper:
                 self.cache.remember(row, saved['links'], saved['source'], verified_now=False)
                 results[i] = dict(row=row, links=saved['links'], source=saved['source'],
                                   mapping_cache_hit=True)
+                if saved.get('annotation'):
+                    results[i]['annotation'] = saved['annotation']
             else:
                 missing.append((i, row))
         if missing:
@@ -107,9 +121,12 @@ class BatchMapper:
                 raise Unresolved('batch_mapping_interface_unrecognized',
                                  'Expected expanded-table data source is absent')
             records = table_records(self.web, text, url)
-            failures = {}
-            links = validated_links(records, [r for _, r in missing], self.controls, url, failures)
+            failures, annotations = {}, {}
+            links = validated_links(records, [r for _, r in missing], self.controls, url, failures, annotations)
             source = safe_url(url)
+            for (taxon,native),annotation in annotations.items():
+                self.cache.store_annotation(taxon,native,annotation,source,
+                    dict(kind='official_expanded_table_response',taxon=taxon,native=native))
             for i, row in missing:
                 key = (str(row['taxon']), row['native'])
                 found = links[key]
@@ -132,6 +149,10 @@ class BatchMapper:
                     continue
                 results[i] = dict(row=row, links=found, source=source,
                                   mapping_cache_hit=False, mapping_method='expanded_table')
+        for i,row in enumerate(rows):
+            annotation = self.cache.annotation(row['taxon'],row['native'])
+            if annotation:
+                results[i]['annotation'] = annotation
         elapsed = time.monotonic()-started
         return [dict(results[i], seconds=elapsed) for i in range(len(rows))]
 

@@ -92,3 +92,7 @@ exhausted retries or validation failures. See the memo's current retry policy.
 All resolved requested-protein relationships belong in the common permanent
 mapping cache named in the memo. Persist them before cache checks and contig
 deduplication. Batch directories must never hold the sole authoritative copy.
+
+Official GeneName/GeneNameDisp annotations now persist in the common mapping
+cache. Read the memo for the explicitly authorized, single-worker name backfill
+and its pacing, resume and authentication-stop policy.

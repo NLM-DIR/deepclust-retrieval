@@ -18,7 +18,8 @@ BASE = 'https://example.org/cgi-bin/mer/main.cgi'
 CONTROLS = dict(query=dict(section='MetaGeneTable', page='showExpandGeneTable',
                           expand_gene_table='inc_gene_scaf'), protein_parameter='gene_oid',
                 columns=dict(protein='GeneID', taxon='TaxonID', assembly_type='Assembled',
-                             scaffold='Scaffold', length='ScaffoldLength', scaffold_display='ScaffoldDisp'))
+                             scaffold='Scaffold', length='ScaffoldLength', scaffold_display='ScaffoldDisp',
+                             gene_name='GeneName',gene_name_display='GeneNameDisp'))
 
 
 def record(native, scaffold):
@@ -81,7 +82,7 @@ class BatchMappingTests(unittest.TestCase):
             cfg=dict(mapping_cache=str(Path(directory)/'common.sqlite'), mapping_cache_timeout_seconds=1,
                      base_url=BASE, cookie_file=str(Path(directory)/'private.cookies'), timeout=[1, 1],
                      max_hops=1, request_interval=0, retry_delays_seconds=[], read_mapping_cache=True)
-            calls=[]; records=[record('G1', 'S1'), record('G2', 'S2')]
+            calls=[]; records=[dict(record('G1', 'S1'),GeneName='Terminase-like family',GeneNameDisp='Terminase-like family'), record('G2', 'S2')]
             class FakeWeb:
                 def __init__(self, *args):
                     self.base_url=BASE
@@ -102,12 +103,16 @@ class BatchMappingTests(unittest.TestCase):
                 result=mapper.map_rows(rows)
                 self.assertEqual(len(calls), 3)
                 self.assertTrue(all(not r['mapping_cache_hit'] for r in result))
+                self.assertEqual(result[0]['annotation']['gene_name'],'Terminase-like family')
+                self.assertNotIn('annotation',result[1])
                 self.assertTrue(all(r['mapping_cache_hit'] for r in mapper.map_rows(rows)))
                 self.assertEqual(len(calls), 3)
                 mapper.close()
             cache=MappingCache(cfg['mapping_cache'], 1)
             self.assertEqual(cache.stats()['verified_proteins'], 2)
             self.assertEqual(cache.stats()['complete_native_lookups'], 0)
+            self.assertEqual(cache.lookup('1','G1')['annotation']['gene_name'],'Terminase-like family')
+            self.assertIsNone(cache.annotation('2','G1'))
             cache.close()
 
     def test_missing_inputs_skipped_and_valid_returned_mapping_retained(self):
@@ -117,7 +122,7 @@ class BatchMappingTests(unittest.TestCase):
                      max_hops=1, request_interval=0, retry_delays_seconds=[], read_mapping_cache=True)
             web=types.SimpleNamespace(base_url=BASE, request=lambda *a: ('new YAHOO.util.DataSource("json_proxy.cgi");', BASE), session=types.SimpleNamespace(close=lambda: None))
             rows=[dict(protein='P1', native='G1', taxon='1'), dict(protein='P2', native='G2', taxon='1'), dict(protein='P3', native='G3', taxon='1')]
-            missing=record('G2', '-');missing.update(ScaffoldLength='-', ScaffoldDisp='-')
+            missing=record('G2', '-');missing.update(ScaffoldLength='-', ScaffoldDisp='-',GeneName='hypothetical protein')
             with patch('img_batch_mapping.ImgWeb', return_value=web), patch('img_batch_mapping.table_records', return_value=[record('G1', 'S1'), missing]):
                 mapper=BatchMapper(cfg, dict(batch_mapping=CONTROLS))
                 results=mapper.map_rows(rows)
@@ -126,6 +131,8 @@ class BatchMappingTests(unittest.TestCase):
                 self.assertEqual(results[1]['status'], 'unmapped')
                 self.assertIsNotNone(mapper.cache.lookup('1', 'G1'))
                 self.assertIsNone(mapper.cache.lookup('1', 'G2'))
+                self.assertEqual(results[1]['annotation']['gene_name'],'hypothetical protein')
+                self.assertEqual(mapper.cache.annotation('1','G2')['gene_name'],'hypothetical protein')
                 with patch.object(web, 'request', return_value=('unrecognized page', BASE)):
                     with self.assertRaises(Unresolved) as error: mapper.map_rows(rows)
                     self.assertEqual(error.exception.reason, 'batch_mapping_interface_unrecognized')

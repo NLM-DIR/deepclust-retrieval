@@ -407,12 +407,24 @@ It does not start whole-project acquisition or create a full-project gene index.
 
 ## Protein names in mapping responses (2026-11-13)
 
-The same table also supplies **GeneName** (protein/product annotation) and
-**GeneNameDisp** (display form). A live two-protein check on November 13 returned
-“Terminase-like family” for Ga0066906_100274462 and “hypothetical protein” for
-Ga0066906_100928702. These annotations arrive with the scaffold mapping, so future
-capture needs no additional per-protein request. The current validated-links
-parser retains only scaffold ID, length and URL; it does not yet preserve these
-names in the mapping cache. Existing cached mappings require saved raw responses
-or an explicit backfill. This inspection changed no production parser or cache.
-Evidence: `IMG_mapping_protein_names_probe_20261113`.
+GeneName and GeneNameDisp are returned by the existing expanded table. The
+production batch mapper now persists official names in protein_annotations in
+IMG_cache/protein_contig_mappings.sqlite, independently of scaffold availability.
+Use MappingCache.annotation(taxon,native); lookup also includes annotation when
+present. Preserve provenance and history, isolate taxa with the same native ID,
+and never replace names with empty values. This does not change parent mappings.
+
+Saved official response JSON can be imported by cache_img_protein_names.py with
+explicit source settings, file hashes, observation dates/bases and cache path.
+The user explicitly requested all cached proteins' names at a non-aggressive rate.
+Use backfill_img_protein_names.py and the external example config: one worker,
+50 proteins/batch, five-second request spacing and five-second batch pauses;
+60/180/600-second retries for transient errors. Authentication/access failures
+pause, while missing annotations are checkpointed and skipped. Renew browser
+cookies and rerun the same command to resume. A frozen task table and sanitized
+request log avoid files per protein. The job must not update scaffold identities
+or retrieve nucleotide files. Current job directory:
+IMG_cache/catalogue/protein_names_backfill_20261113/.
+
+The guide documents the current implementation; the live field-discovery probe
+is IMG_mapping_protein_names_probe_20261113 in the consolidated evidence.

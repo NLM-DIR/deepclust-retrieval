@@ -29,15 +29,26 @@ gene_oid=TAXON assembled NATIVE_PROTEIN_ID_2
 hardcode or commit them. The HTML is a bridge to JSON, not one detail page per protein.
 
 
-The same table also supplies **GeneName** (protein/product annotation) and
-**GeneNameDisp** (display form). A live two-protein check on November 13 returned
-“Terminase-like family” for Ga0066906_100274462 and “hypothetical protein” for
-Ga0066906_100928702. These annotations arrive with the scaffold mapping, so future
-capture needs no additional per-protein request. The current validated-links
-parser retains only scaffold ID, length and URL; it does not yet preserve these
-names in the mapping cache. Existing cached mappings require saved raw responses
-or an explicit backfill. This inspection changed no production parser or cache.
-Evidence: `IMG_mapping_protein_names_probe_20261113`.
+The same table supplies **GeneName** (protein/product annotation) and
+**GeneNameDisp** (display form). The batch mapper now stores them in the common
+mapping SQLite database's `protein_annotations` table, keyed by taxon and native
+protein ID, with source, observation time and preserved history. Names are saved
+even when a returned protein has no usable scaffold mapping. Cached mapping
+results include an `annotation` object. Old mappings remain usable without a name;
+missing annotation values do not erase earlier saved names.
+
+`cache_img_protein_names.py --config FILE` imports fingerprinted saved JSON
+responses without HTTP. `backfill_img_protein_names.py --config FILE` fills names
+for a frozen snapshot of existing cached IMG/IMG-VR identities without changing
+parent mappings or sequences. See
+[the external backfill configuration](../config/img-protein-name-backfill.example.json).
+The configured single worker uses batches of 50, at least five seconds between
+request starts and a five-second pause after a batch. Transient errors receive
+bounded 60/180/600-second retries; authentication/access failures pause the job.
+It reuses stored names, checkpoints each batch in one SQLite file, and reports
+missing names separately. Restart the same command after renewing cookies.
+Raw requests and cached result provenance remain distinct from original-parent
+mapping or translated-sequence validation.
 
 Example read-only request, using a private Netscape cookie jar:
 

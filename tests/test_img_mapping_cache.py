@@ -15,6 +15,27 @@ from nucleotide_common import Unresolved
 
 
 class MappingTests(unittest.TestCase):
+    def test_names_persist_with_history_without_changing_parent_mapping(self):
+        with tempfile.TemporaryDirectory() as t:
+            path=Path(t)/'cache.sqlite';c=MappingCache(path,1)
+            row=dict(protein='P1',native='G1',taxon='1')
+            c.remember(row,[dict(scaffold='S1',length=100,url='https://example.org/scaffold')],'https://example.org/detail')
+            before=c.db.execute('SELECT digest FROM complete_lookups').fetchone()[0]
+            old=dict(gene_name='hypothetical protein',gene_name_display='hypothetical protein')
+            new=dict(gene_name='Terminase-like family',gene_name_display='Terminase-like family')
+            c.store_annotation('1','G1',new,'https://example.org/detail?session=SECRET',{},'2026-11-13T12:00:00+00:00')
+            c.store_annotation('1','G1',old,'https://example.org/detail',{},'2026-11-10T12:00:00+00:00')
+            self.assertFalse(c.store_annotation('1','G1',dict(gene_name='-'),'https://example.org/detail',{}))
+            c.close();c=MappingCache(path,1)
+            self.assertEqual(c.lookup('1','G1')['annotation']['gene_name'],'Terminase-like family')
+            self.assertNotIn('SECRET',c.annotation('1','G1')['source'])
+            self.assertEqual(c.db.execute('SELECT count(*) FROM protein_annotations').fetchone()[0],2)
+            self.assertEqual(c.db.execute('SELECT digest FROM complete_lookups').fetchone()[0],before)
+            c.store_annotation('2','G1',old,'https://example.org/detail',{},'2026-11-14T12:00:00+00:00')
+            self.assertEqual(c.annotation('1','G1')['gene_name'],'Terminase-like family')
+            self.assertEqual(c.annotation('2','G1')['gene_name'],'hypothetical protein')
+            c.close()
+
     def test_persists_aliases_and_one_to_many_without_an_http_request(self):
         with tempfile.TemporaryDirectory() as t:
             path=Path(t)/'permanent.sqlite';c=MappingCache(path,1)

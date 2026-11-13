@@ -1,0 +1,17 @@
+{
+  "mapping_cache": "/path/to/IMG_cache/protein_contig_mappings.sqlite",
+  "mapping_cache_timeout_seconds": 30,
+  "providers": ["IMG", "IMG/VR"],
+  "source_settings": "/path/to/repository/scripts/deepclust/source_releases.json",
+  "output": "/path/to/IMG_cache/catalogue/name-backfill-job",
+  "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+  "cookie_file": "/path/to/private/img_browser.cookies",
+  "batch_size": 50,
+  "request_interval": 5,
+  "batch_pause_seconds": 5,
+  "timeout": [15,90],
+  "request_deadline_seconds": 120,
+  "max_hops": 4,
+  "retry_delays_seconds": [60,180,600],
+  "request_log": "/path/to/IMG_cache/catalogue/name-backfill-job/request_events.jsonl"
+}

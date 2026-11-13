@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 import csv
+import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -32,7 +33,45 @@ class MappingCache:
         CREATE TABLE IF NOT EXISTS imports(
           sha256 TEXT PRIMARY KEY,path TEXT,provider TEXT,rows_read INTEGER,
           resolved_rows INTEGER,imported_at TEXT);
+        CREATE TABLE IF NOT EXISTS protein_annotations(
+          digest TEXT PRIMARY KEY,taxon TEXT NOT NULL,native TEXT NOT NULL,
+          gene_name TEXT NOT NULL,gene_name_display TEXT NOT NULL,source TEXT NOT NULL,
+          evidence_json TEXT NOT NULL,observed_at TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS annotation_identity ON
+          protein_annotations(taxon,native,observed_at);
         ''')
+
+    def store_annotation(self, taxon, native, annotation, source, evidence, observed_at=None):
+        """Keep versioned official names independently of scaffold availability."""
+        taxon = str(taxon)
+        if not taxon.isdigit() or not native or any(c.isspace() for c in native):
+            raise ValueError('Annotation requires an exact taxon/native identity')
+        values = []
+        for field in ('gene_name', 'gene_name_display'):
+            value = annotation.get(field) or ''
+            if not isinstance(value, str):
+                raise ValueError('Protein annotation must be text')
+            values.append(value.strip() if value.strip() != '-' else '')
+        if not any(values):
+            return False  # An empty/missing name never replaces a saved annotation.
+        stamp = datetime.datetime.fromisoformat(observed_at or now())
+        if stamp.tzinfo is None:
+            raise ValueError('Annotation observation time needs an explicit timezone')
+        timestamp = stamp.astimezone(datetime.timezone.utc).isoformat()
+        body = dict(taxon=taxon,native=native,gene_name=values[0],gene_name_display=values[1],
+                    source=safe_url(source),evidence=evidence)
+        digest = hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
+        with self.db:
+            self.db.execute('INSERT INTO protein_annotations VALUES (?,?,?,?,?,?,?,?) '
+                'ON CONFLICT(digest) DO UPDATE SET observed_at=MAX(protein_annotations.observed_at,excluded.observed_at)',
+                (digest,taxon,native,*values,body['source'],json.dumps(evidence,sort_keys=True),timestamp))
+        return True
+
+    def annotation(self, taxon, native):
+        row = self.db.execute('SELECT gene_name,gene_name_display,source,observed_at,digest '
+            'FROM protein_annotations WHERE taxon=? AND native=? '
+            'ORDER BY observed_at DESC,digest DESC LIMIT 1',(str(taxon),native)).fetchone()
+        return dict(row) if row else None
 
     def _record(self, provider, protein, native, taxon, contig, length, kind, release, quality, evidence):
         if not protein or not native or not taxon or not contig or int(length)<=0:
@@ -76,7 +115,11 @@ class MappingCache:
     def lookup(self, taxon, native):
         r=self.db.execute('SELECT source,links_json FROM complete_lookups WHERE taxon=? AND native=?',
             (str(taxon),native)).fetchone()
-        if r:return dict(source=r['source'],links=json.loads(r['links_json']),complete=True)
+        if r:
+            result=dict(source=r['source'],links=json.loads(r['links_json']),complete=True)
+            annotation=self.annotation(taxon,native)
+            if annotation:result['annotation']=annotation
+            return result
         rows=self.db.execute("SELECT contig,length,MIN(digest) AS digest FROM relationships "
             "WHERE provider='IMG' AND taxon=? AND native=? AND quality='verified' "
             "AND kind='original_scaffold' GROUP BY contig,length",(str(taxon),native)).fetchall()
@@ -85,7 +128,10 @@ class MappingCache:
         # Multiple/conflicting versioned parents require a fresh official lookup.
         if len(rows)==1:
             r=rows[0];source='img-mapping-cache:sha256:'+r['digest']
-            return dict(source=source,links=[dict(scaffold=r['contig'],length=r['length'],url=source)],complete=False)
+            result=dict(source=source,links=[dict(scaffold=r['contig'],length=r['length'],url=source)],complete=False)
+            annotation=self.annotation(taxon,native)
+            if annotation:result['annotation']=annotation
+            return result
         return None
 
     def stats(self):
