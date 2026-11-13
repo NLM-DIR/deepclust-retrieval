@@ -1610,6 +1610,15 @@ The next diagnostic would require per-seed rejection counters; no further assemb
 was launched. See `SAUTE_SRC_ERR1700690_515029_completed_20261113` in the consolidated
 evidence for source-code references, fingerprints and individual timings.
 
+The longest complete contig exported by the completed SRC LOGAN batch is
+**SRR5699024_11012 (30,117 nt)**, with matches from 15 SRC proteins. Its lowest
+E-value match is **SRC_SRR5699024_4273513**: 23.725% identity, 91% reported query
+coverage, E-value 4.24e-22 and 105 bits, on the reverse strand at 24,390–23,143.
+This is a homologous-contig candidate, not an exact original-parent mapping.
+The supplied 485-symbol protein sequence, including its original terminal stop
+symbols, and the complete contig are in `data/src-logan-longest-example/`.
+See `SRC_LOGAN_longest_example_20261113` for provenance and the full HSP row.
+
 ### MERC — Marine Eukaryotic Reference Catalog
 
 - Requested: **14 proteins from 10 SRA runs**.

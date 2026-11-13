@@ -2,6 +2,47 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "SRC_LOGAN_longest_example_20261113": {
+      "contig_id": "SRR5699024_11012",
+      "contig_length": 30117,
+      "matching_proteins": 15,
+      "protein_id": "SRC_SRR5699024_4273513",
+      "protein_length": 485,
+      "selection": "Longest complete contig in finished SRC union batch; associated protein with lowest E-value, then highest bit score",
+      "status": "similarity_candidate_not_original_parent",
+      "best_hit": {
+        "sra_accession": "SRR5699024",
+        "qseqid": "SRC_SRR5699024_4273513",
+        "sseqid": "SRR5699024_11012",
+        "pident": "23.725",
+        "length": "451",
+        "qstart": "36",
+        "qend": "477",
+        "sstart": "24390",
+        "send": "23143",
+        "evalue": "4.24e-22",
+        "bitscore": "105",
+        "qlen": "485",
+        "slen": "30117",
+        "sframe": "-1",
+        "qcovhsp": "91",
+        "qseq": "NDKFNRQMHIWVSYYRANPHRFAKEFLGLNLHLFQAILLWGMMHHNIFMFIASRGIGKSFLSAIYLVTRCVLYPESKIVIAAGQKGQAINVLLKIQDELLPKTNLLAREISE--IKTSQQNPIIRFHNGSWIRVVAANDGA--RSARANILLVDEFRMVDKTIVDTVLKPFLTSQRKPGFTQKPEYKDYNEPNKQMYLSSAWYKNHWSFDAMMAYTKKMVEGAKYFVAHVPYQVG-----IKEGIYDKQRIIDEMTEDSFNEISWMMEYEAMWFGESEKAYFKFQDLESNRKEPDAFYPKETLEMVNGLENPKKKPNEIRILSADIAMTGGAENDASVFSLLQLKPNGNRYERFVNYMETQEGQHTDIQAIRIRQLMNDFDVDYLVIDSMGVGVAIIDALMTPLYDEERGDKYEPINVMNDDIMAERCSYVDAEPVIFVIKATKELNMEIA",
+        "sseq": "DDEFYDYIGQMIEFYREHPVEAAYDILGMSLSEYQKVTLENAWFKTSVYLCQSRGSGKSFIMALISVLTAILYSHQSILMLGPSYRQSLMLYDKIINDVYNKSFSVRHEIPKNGMKKGTMDASITFFSSSAIKFLPIGDGSSIRGERATFIMLDEHAQHDETMINRVIVPMAAAN----LDYDPENPEDDYEAKFLYATSAYFQFNHSYKTFQNHLHRMTFDDDYYAAVVPYSLPRDAKLTNESFIEMQR--REMTNDDFE-----MEMNCKWISGNDSSFINIQTWDKYIRYDDGLEP-----LFEG------RLDRDYVLFADIAREEGGDNASLKLAEIQGNKLAIVRQKALNGLSYQEIRD------EIRRLLINFNVVDLWMDKLGGGTAVRDLLDEDWLDYNTGMIHPP-------ILEKESSRSDGIKVLTLITADNAFNHRIG"
+      },
+      "source_output": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112",
+      "files": [
+        {
+          "path": "data/src-logan-longest-example/contig.fna",
+          "sha256": "2cccc6f9a5389af5121e62daf624daf0d9b92dbaad2d96a109b7b8bf375fb646"
+        },
+        {
+          "path": "data/src-logan-longest-example/protein.faa",
+          "sha256": "f4ffadcfe1538fc4e8eb91135cfb68b23ded40e0aed5535da7332d9f35a4a258"
+        }
+      ],
+      "protein_sha256": "8d6e9de002b602c1d8a23d530e38892ca71b38683da659a230be30111673b633",
+      "residue_handling": "Original sequence retained including leading and terminal * symbols"
+    },
     "SAUTE_SRC_ERR1700690_515029_completed_20261113": {
       "protein_id": "SRC_ERR1700690_515029",
       "sra_accession": "ERR1700690",
