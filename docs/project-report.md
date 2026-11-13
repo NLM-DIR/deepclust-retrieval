@@ -1626,8 +1626,12 @@ The TBLASTN cutoff was 1e-5, separate from the DIAMOND eligibility cutoff of 0.0
 The best-contig E-value distribution counts one saved best HSP per protein
 (highest bit score, then lowest E-value, then highest query coverage). It includes
 **538 positive reported E-values** and **65 reported zeros**, displayed separately
-without an artificial logarithmic floor. Proteins without hits are not assigned
-an E-value. Per-run search-space sizes differ. Plot script:
+without an artificial logarithmic floor. Each bar, including reported zeros, is
+stacked by the best HSP's native query coverage: <25%, 25–<50%, 50–<75%,
+75–<100%, and 100%. Segment heights count proteins in each coverage band;
+coverage is not combined across separate HSPs. Total bar heights are unchanged.
+Proteins without hits are not assigned an E-value. Per-run search-space sizes
+differ. Plot script:
 `scripts/deepclust/plot_src_best_contig_evalues.py`; selected data:
 `data/src-best-contig-evalues.tsv`; external configuration template:
 `config/src-best-contig-evalues.example.json`. Provenance, bin counts and output

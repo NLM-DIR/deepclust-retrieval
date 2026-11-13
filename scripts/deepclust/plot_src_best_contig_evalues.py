@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot saved best-HSP E-values, counting each protein once and zeros separately."""
+"""Plot best-HSP E-values with query-coverage stacks and a separate zero category."""
 import argparse
 import collections
 import csv
@@ -60,11 +60,34 @@ def run(cfg):
     counts, edges = np.histogram(positive, bins=edges)
     if int(counts.sum()) + zeros != len(selected):
         raise ValueError('Histogram bins exclude positive E-values')
+    coverage = np.asarray([float(row['qcovhsp']) for row in selected])
+    band_edges = np.asarray(cfg['coverage_band_edges'], dtype=float)
+    colors, labels = cfg['coverage_colors'], cfg['coverage_labels']
+    if (not np.all(np.isfinite(coverage)) or np.any(coverage < 0) or np.any(coverage > 100)
+            or len(band_edges) != len(colors)+1 or len(colors) != len(labels)
+            or not np.all(np.isfinite(band_edges)) or not np.all(np.diff(band_edges)>0)
+            or band_edges[0] != 0 or band_edges[-1] <= 100):
+        raise ValueError('Invalid coverage values or coverage-band configuration')
+    band_ids = np.searchsorted(band_edges, coverage, side='right')-1
+    by_band = np.asarray([np.histogram([float(-v.log10()) for v,b in zip(values,band_ids)
+                                       if v>0 and b==i],bins=edges)[0]
+                          for i in range(len(colors))])
+    zero_by_band = np.asarray([sum(v==0 and b==i for v,b in zip(values,band_ids))
+                               for i in range(len(colors))])
+    if not np.array_equal(by_band.sum(axis=0),counts) or int(zero_by_band.sum()) != zeros:
+        raise ValueError('Coverage stacks do not preserve all histogram counts')
     fig, axes = plt.subplots(1,2,figsize=cfg['figure_inches'],
                             gridspec_kw={'width_ratios':[6,1.2]},sharey=True)
     ax, zero_ax = axes
-    ax.bar(edges[:-1],counts,width=np.diff(edges),align='edge',color=cfg['color'],
-           edgecolor='white',linewidth=.8)
+    bottom = np.zeros(len(counts),dtype=int)
+    zero_bottom = 0
+    for band_counts,zero_count,color,label in zip(by_band,zero_by_band,colors,labels):
+        ax.bar(edges[:-1],band_counts,width=np.diff(edges),align='edge',bottom=bottom,
+               color=color,label=label,edgecolor='white',linewidth=.6)
+        zero_ax.bar([0],[zero_count],width=.65,bottom=zero_bottom,color=color,
+                    edgecolor='white',linewidth=.6)
+        bottom += band_counts
+        zero_bottom += int(zero_count)
     for left,right,count in zip(edges[:-1],edges[1:],counts):
         if count:
             ax.text((left+right)/2,count+.8,str(int(count)),ha='center',va='bottom',fontsize=9)
@@ -77,7 +100,6 @@ def run(cfg):
     ax.axvline(cutoff,color='#a94b33',linestyle='--',linewidth=1.2)
     ax.text(cutoff+.8, .98,'Search cutoff',transform=ax.get_xaxis_transform(),
             rotation=90,va='top',ha='left',fontsize=8,color='#a94b33')
-    zero_ax.bar([0],[zeros],width=.65,color=cfg['zero_color'])
     zero_ax.set_xlim(-.7,.7)
     zero_ax.set_xticks([0],['E = 0'])
     zero_ax.text(0,zeros+.8,str(zeros),ha='center',va='bottom',fontsize=11)
@@ -92,12 +114,16 @@ def run(cfg):
         panel.grid(axis='y',color='#e2e8ef',linewidth=.7)
     fig.suptitle(cfg['title'],fontsize=18,fontweight='bold',x=.08,ha='left',y=.97)
     fig.text(.08,.905,f'{len(selected):,} proteins with hits / {len(rows):,} selected proteins  •  one saved best HSP per protein',fontsize=11,color='#41546a')
+    fig.legend(*ax.get_legend_handles_labels(),loc='upper left',bbox_to_anchor=(.075,.87),
+               ncol=len(labels),frameon=False,title='Query coverage of the selected HSP (%)',
+               fontsize=10,title_fontsize=10)
     fig.text(.08,.045,
              f"Excluded from bars: {states.get('no_hit',0)} searched without hits; {states.get('unavailable',0)} without LOGAN contig assemblies.\n"
+             'Colored segment heights count proteins in each query-coverage band; bar totals and hit selection are unchanged.\n'
              'Best HSP: highest bit score, then lowest E-value, then highest query coverage. No additional coverage/identity filter.\n'
              'Zero E-values are kept separate. Each protein was searched against its own SRA-run assembly; search-space sizes differ.',
              fontsize=9,color='#41546a',linespacing=1.6)
-    fig.subplots_adjust(left=.08,right=.97,top=.80,bottom=.25,wspace=.09)
+    fig.subplots_adjust(left=.08,right=.97,top=.73,bottom=.27,wspace=.09)
     output=Path(cfg['output_png']);output.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(output,dpi=cfg['dpi'],facecolor='white');plt.close(fig)
     table=Path(cfg['output_tsv']);table.parent.mkdir(parents=True,exist_ok=True)
@@ -109,6 +135,10 @@ def run(cfg):
                 plotted_proteins=len(selected),positive_evalues=len(positive),reported_zero_evalues=zeros,
                 minimum_positive_evalue=str(min(v for v in values if v>0)) if positive else None,
                 maximum_evalue=str(max(values)),histogram_edges_minus_log10=edges.tolist(),histogram_counts=counts.tolist(),
+                coverage_field='TBLASTN qcovhsp of the selected best HSP; not union coverage across HSPs',
+                coverage_band_edges=band_edges.tolist(),coverage_band_labels=labels,
+                coverage_histogram_counts=by_band.tolist(),coverage_zero_counts=zero_by_band.tolist(),
+                coverage_band_totals=(by_band.sum(axis=1)+zero_by_band).tolist(),
                 counting_unit='One saved best TBLASTN HSP per protein; ties ranked by bit score, E-value, query coverage',
                 search_evalue=cfg['search_evalue'],output_png=str(output),png_sha256=sha(output),
                 output_tsv=str(table),tsv_sha256=sha(table),configuration=cfg,
