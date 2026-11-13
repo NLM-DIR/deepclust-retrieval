@@ -52,8 +52,24 @@ each command's `--help`; dated investigation notes can show earlier interfaces.
 
 ## Main entry points
 
+For a list of protein IDs, use the single entry point below. Copy and edit
+[`config/protein-id-retrieval.example.json`](config/protein-id-retrieval.example.json)
+with your contact email and provider/cache configuration first:
+
+```bash
+python retrieve_nucleotides.py --input /path/to/proteins.txt \
+  --output /path/to/results --cache /path/to/shared-cache \
+  --config /path/to/retrieval.json
+```
+
+Input is one protein ID per line. Outputs are `protein_to_nucleotide.tsv`,
+`nucleotides.fna`, `unresolved.tsv` and `report.json`. Independent providers can
+run in parallel. Add `--plan` to inspect commands without downloading or creating
+files. See [configuration, provider coverage and cache reuse](docs/workflow.md#protein-ids-to-nucleotide-fasta-in-one-command).
+
 | Task | Entry point |
 |---|---|
+| Protein ID list → nucleotide ID mappings and combined nucleotide FASTA | `retrieve_nucleotides.py` |
 | Download and verify the complete published DeepClust inventory | `download_deepclust.py` |
 | Search existing BLAST volumes as separate SGE jobs and merge | `search_diamond_shards.py` |
 | Expand all members of hit clusters | `scripts/deepclust/LOGAN.expand_diamond_hit_clusters.py` |

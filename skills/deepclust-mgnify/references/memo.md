@@ -96,3 +96,14 @@ operational instructions when policy or implementation changes.
 Use explicit input, cache, output and executable paths. Runtime and source-release
 settings live in external configuration. Never store tokens in documentation.
 Canonical workflow: https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md
+
+
+## ID-only external entry point
+
+The repository-root `retrieve_nucleotides.py` prepares provider tasks from IDs,
+optionally prepares pinned occurrence metadata, and runs the current MGnify
+adapter with `--accessions-only`. It reuses a persistent metadata/assembly cache
+and exports complete records with unresolved occurrences preserved. Missing
+supplied AA no longer causes a false sequence-mismatch error; callers providing
+AA still retain that check. This does not integrate historical recovery outputs
+or establish all-release completeness. No translation is performed.

@@ -1,0 +1,64 @@
+{
+  "contact_email": "you@example.org",
+  "max_parallel_providers": 3,
+  "progress_seconds": 60,
+  "defaults_file": null,
+  "sources_file": null,
+  "full_record_kinds": [
+    "full_nucleotide_record",
+    "full_source_assembly_contig",
+    "full_assembly_contig",
+    "full_original_source_scaffold",
+    "full_catalogue_nucleotide_record",
+    "full_source_contig",
+    "full_mapped_contig",
+    "full_viral_contig"
+  ],
+  "providers": {
+    "nr": {
+      "enabled": true
+    },
+    "jgi": {
+      "enabled": true,
+      "config": null,
+      "imgvr": null
+    },
+    "mgnify": {
+      "enabled": true,
+      "prepare_metadata": true
+    },
+    "agnostos": {
+      "enabled": true,
+      "prepare_metadata": true
+    },
+    "metaeuk": {
+      "enabled": true,
+      "published_catalogue": true
+    },
+    "mgv": {
+      "enabled": true
+    },
+    "gpd": {
+      "enabled": true
+    },
+    "metaclust": {
+      "enabled": true,
+      "genbank_bridge": true
+    },
+    "src": {
+      "enabled": true
+    },
+    "merc": {
+      "enabled": true
+    },
+    "topaz": {
+      "enabled": true
+    },
+    "novh3ahu": {
+      "enabled": true
+    },
+    "nov2m07a": {
+      "enabled": true
+    }
+  }
+}

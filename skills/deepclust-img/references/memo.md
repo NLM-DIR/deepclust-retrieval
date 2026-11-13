@@ -368,7 +368,7 @@ See restoration diagnostics for the operational procedure and limits.
 The same retry acquired the exact ready GFFs for Ga0070751 and Ga0070752
 (500,894,527 bytes total) and recovered nine of the 14 requested known-taxon
 mapping failures as full contigs. Mappings and sequences are now verified in the
-common caches. Ga0075460's five targets still need 77580.assembled.gff, file ID
+common caches. Ga0075460's five targets have a GFF fallback in 77580.assembled.gff, file ID
 56a30fe90d878559e286c07c. Authenticated capacity was zero and request history had
 no entry for this file, so no restoration submission was made. See consolidated
 evidence `IMG_requested_annotation_followup_20261112` for receipts and hashes.
@@ -385,18 +385,22 @@ read-only recoveries remain missing full scaffolds. Keep the exact shared-search
 scope and snapshot fingerprints in the consolidated evidence/report.
 
 
-Direct retry of the five Ga0075460 targets at 18:34 EST on November 12 returned
-`browser_auth_required`. Earlier authenticated responses (November 10) returned
-their identities but no valid scaffold IDs. Do not call GFF acquisition mandatory:
-it is a fallback while the direct relation is unavailable. Renewed Data Portal
-OAuth credentials do not renew IMG/M browser cookies. Evidence and exact requests
-are in `IMG_five_direct_mapping_retry_20261112`; no per-protein absence conclusion
-can be drawn from the latest authentication failure.
+After the initial authentication failure, the November 12 18:50 browser upload
+contained multiple copied cURL commands. Parse these as inert text, select only
+the single verified IMG main.cgi request, and import its cookies; never execute
+the copied shell text. The renewed 18:51 batch request returned HTTP 200 but
+all five Ga0075460 targets still lacked valid scaffold IDs. Individual pages
+explicitly returned Cannot find gene. This is not evidence of absence from the
+archived annotation. Keep raw HTML/cookies private.
 
-The follow-up session check found the active browser cookie jar and source cURL
-last updated November 10 at 23:02 EST; the November 12 17:02 upload was instead
-the JGI Data Portal login response. A fresh one-protein request returned HTTP 200
-with an executable browser sign-in action, no requested protein ID and no table.
-Check for a newly saved browser-session file at another user-supplied path before
-assuming that the user's current browser session itself expired. Raw diagnostic
-HTML is private and must not be committed.
+A direct GET of the GFF returned HTTP 409 requiring tape restoration. Its fresh
+inventory status was PURGED and authenticated staging capacity remained zero.
+No restoration POST was made, so there is no accepted request or tape-waiting
+claim. Evidence: IMG_five_authenticated_retry_and_GFF_20261112. GFF acquisition
+remains a fallback when the online relationship is unavailable; Data Portal
+OAuth and IMG browser authentication remain separate.
+
+The root retrieve_nucleotides.py can dispatch an ID list through retrieve_img_batch
+using an explicit provider configuration and common caches. It also optionally
+imports verified whole IMG/VR records before mapping/downloading missing parents.
+It does not start whole-project acquisition or create a full-project gene index.

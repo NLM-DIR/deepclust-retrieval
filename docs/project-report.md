@@ -108,7 +108,8 @@ alignment of every expanded member. No coverage cutoff is added.
 | Source jobs | `prepare_nucleotide_jobs.py`; route by member accession, retain source provenance and source-specific identifier rules | All expanded rows in provider `hits.tsv`; unique accession/AA retrieval tasks in `proteins.tsv`; source manifest and checksums |
 | Resolve and retrieve | Provider-specific official mappings, cached source metadata and full-sequence records; cache misses use the routes in Figure 2/table below | Supported one-to-many protein-to-parent links, source release/version, full records, evidence and typed unresolved reasons |
 | Export relationships | Common provider task exporters and `export_nucleotide_hit_rows.py`; IMG/VR and IMG-specific mapping exporters retain their native evidence columns | Mapping TSV, full nucleotide FASTA, original hit rows with sequences or paths and status/reason; unresolved rows are preserved |
-| Final FASTA pairing | Link expanded AA sequences to recovered full nucleotide records by exact identifiers | Protein FASTA + nucleotide FASTA + a relationship table; this final cross-provider packaging is a contract, not a claim that a universal consolidated FASTA exporter already exists |
+| ID-list retrieval | `retrieve_nucleotides.py`; mixed protein IDs, explicit provider configuration and common cache | Combined nucleotide FASTA, protein-to-nucleotide table, unresolved reasons and completion report; no supplied AA sequence required |
+| Final FASTA pairing | Link expanded AA sequences to recovered full nucleotide records by exact identifiers | Add protein sequences and original HSP fields to the ID relationship table; the ID-only entry point does not reconstruct those missing inputs |
 
 
 ## What the final protein/contig pairs contain
@@ -121,11 +122,35 @@ FASTA record per unambiguous sequence identity and retain every supported link
 in the mapping table. Include provider, release/version and taxon/assembly
 context in keys to avoid merging unrelated records with the same short name.
 
-The final package below specifies the output representation. Existing tools
-already provide the expanded AA table, provider mapping TSVs, recovered DNA
-FASTAs and original-row exports. There is currently no universal cross-provider
-exporter that writes all three consolidated files in a single command. This
-documentation update does not claim that such a package has already been built.
+The main ID-list entry point now provides consolidated nucleotide FASTA and
+protein-to-nucleotide relationships in one command:
+
+```bash
+python retrieve_nucleotides.py --input proteins.txt --output results \
+  --cache /path/to/shared-cache --config /path/to/retrieval.json
+```
+
+The configuration template is `config/protein-id-retrieval.example.json`.
+Independent providers can run in parallel. The common SQLite cache retains
+verified nucleotide bytes, identifiers, evidence and outcomes across jobs.
+Duplicate input rows and one-to-many relationships survive export. Unsupported
+identifiers, missing provider configuration, failed occurrences and records with
+incomplete genomic context remain explicit in `unresolved.tsv`. No translation
+is performed. Fixture tests cover cache reuse, partial recoveries, mixed-provider
+failure isolation and accession-only NR/MGnify mapping; these tests do not establish
+live completeness for every provider or historical release.
+
+This is one command from an installed repository, with source-specific adapters
+underneath. External users use public NR access; IMG requires their own browser
+credentials and cache/catalogue configuration. IMG/VR uses configured completed
+indexes. MGnify historical recovery, special Metaclust source acquisition and
+unresolved TOPAZ/NovelFams mappings still require the documented source assets
+or mapping configuration. No unavailable original relationship is inferred.
+Detailed setup and provider coverage are in `docs/workflow.md`.
+
+The broader search package below also includes AA sequences and original HSP
+fields. Those are not present in an ID-only input and are not fabricated by the
+new entry point. Existing expansion and original-row exporters supply them.
 
 | Final artifact (illustrative filename) | Required content |
 |:--|:--|
@@ -773,7 +798,7 @@ Fix priorities for this scope:
    mapping/parent-contig integration, and keep unresolved release identifiers separate.
 2. **IMG/M: 2,087** remain unresolved after the annotation follow-up: 2,082 lack
    verified project/taxon identity and five have no verified online scaffold mapping.
-   Their direct retry requires renewed IMG browser authentication; the archived
+   Renewed authenticated direct requests still found no scaffold mapping; the archived
    GFF fallback is not requested because JGI reports zero staging capacity. Nine of
    the baseline 14 known-taxon mapping gaps now have full contigs in the common cache.
 3. **AGNOSTOS: 720** missing original assemblies: HMP 683, Malaspina 21 and OSD 16.
@@ -884,16 +909,22 @@ The remaining **five proteins** have an alternative source in
 `77580.assembled.gff` (301,534,184 bytes). This GFF is a fallback, not a
 prerequisite for direct IMG mapping. The November 10 authenticated table returned
 all five IDs with missing/invalid scaffold identifiers. A fresh request for just
-these five at 18:34 EST on November 12 redirected to browser sign-in, so no
-current mapping results were obtained. Renewed IMG/M browser cookies are needed
-to retry this route; the working Data Portal bearer token does not authenticate
-the browser mapping endpoint. Evidence: `IMG_five_direct_mapping_retry_20261112`.
+these five initially redirected to browser sign-in. After renewed browser cookies
+were imported, the 18:51 EST retry completed with HTTP 200: all five rows still
+lacked a valid scaffold. Individual gene pages returned **Cannot find gene** for
+each requested identifier. This does not establish absence from the archived GFF.
+Evidence: `IMG_five_authenticated_retry_and_GFF_20261112`.
 Authenticated JGI checks returned HTTP 200 for tolstoy@nih.gov, but provider
 `available_disk_space` was **0** while daily allowance remained 10 TiB. The
 restoration capacity gate therefore prevented submission; no accepted request
 or tape-waiting claim is made. A repeat check at 18:31 EST on November 12
 confirmed HTTP 200 authentication and the same zero staging capacity. The file ID was absent from retrieved request
-history. Browser authentication is separate from this working Data Portal token.
+history. A direct GFF download at 18:55 EST returned **HTTP 409**, explicitly
+requiring tape restoration first. The fresh inventory still labeled the GFF
+PURGED, and the authenticated capacity check still reported zero staging space.
+No restoration POST was submitted, no provider request ID exists for this retry,
+and the GFF was not downloaded. Browser authentication is separate from this
+working Data Portal token.
 
 This follow-up reduces IMG/M unresolved proteins from the frozen audit's 2,096
 to **2,087** (2,082 project/taxon gaps plus five unresolved scaffold mappings).

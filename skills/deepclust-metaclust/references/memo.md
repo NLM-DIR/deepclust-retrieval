@@ -205,3 +205,14 @@ The temporary scaffold-only policy is superseded. The user authorized selected
 whole-project downloads and persistent indexes for reuse. Pass the driver’s
 explicit whole_project scope and all job/cache paths. Preserve existing cache.
 The optional targeted-export route remains documented in docs/img-scaffold-retrieval.md.
+
+
+## ID-only external entry point
+
+The root `retrieve_nucleotides.py` runs direct official INSDC mappings and the
+optional UniParc/GenBank/IPG bridge. For an ID-only UniParc task, the exact UPI
+record supplies the source AA for existing cross-reference checks; the code
+checks the returned UniParc ID. No nucleotide translation is introduced.
+OM-RGC and JGI-specific acquisition remain separate procedures unless verified
+mapping/full-contig assets are supplied to the generic adapter. Do not describe
+all historical Metaclust source routes as automatically acquired by this driver.

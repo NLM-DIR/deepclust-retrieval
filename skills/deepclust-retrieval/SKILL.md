@@ -42,8 +42,11 @@ workflow, all source-provider routes and cache locations. Diagram sources are
 `figures/query_to_contig_pairs.dot` and `figures/provider_cache_scheme.dot`;
 PNG images are embedded in the PDF and SVG copies permit detailed zooming.
 Keep both diagrams and the cache inventory aligned with implemented procedures.
-A final cross-provider paired-FASTA layout is a documented packaging contract;
-do not claim that a universal consolidated exporter already exists. Pair records
+For a protein ID list, use the repository-root `retrieve_nucleotides.py` with
+explicit --input, --output, --cache and --config. It dispatches configured providers
+and exports consolidated nucleotide FASTA, ID relationships and unresolved reasons.
+See docs/workflow.md and config/protein-id-retrieval.example.json. It does not
+reconstruct AA sequences or original HSP fields from an ID-only input. Pair records
 by explicit provider-aware identifiers and a many-to-many relationship table,
 never by FASTA order. Preserve authoritative links, context type, original hit
 columns, source/member AA, unresolved reasons and separate candidate evidence.

@@ -128,6 +128,13 @@ artifacts are retained under `figures/`. Keep the scheme current with actual
 entrypoints, release scope, resolver gaps and persistent cache roles. A cache
 inventory is not a completeness claim; run-based assets remain labeled as such.
 Final protein/nucleotide FASTAs require an explicit ID relationship manifest;
-current provider tables and FASTAs are implemented, while a single universal
-cross-provider paired exporter is not yet implemented. No production retrieval
-changes are implied by documentation or diagram edits.
+the root `retrieve_nucleotides.py` now exports a consolidated nucleotide FASTA
+and ID relationship table from a mixed protein-ID list. It preserves duplicates,
+one-to-many mappings and typed unresolved/partial results. Its persistent
+protein_nucleotide.sqlite stores verified records independently of job outputs.
+The command needs external provider configuration and source assets; it does not
+invent missing official links or provide AA/HSP information absent from the input.
+Independent providers may run concurrently. NR uses public interfaces for external
+users; configured IMG/VR indexes augment IMG/M. Viral regions and original reads
+are retained as typed records and do not count as full original scaffolds. No
+translation is performed. See docs/workflow.md for capabilities and limitations.

@@ -100,6 +100,8 @@ class Client:
         self.root = Path(root)
         self.cache = self.root / 'cache'
         self.cache.mkdir(parents=True, exist_ok=True)
+        self.rate_cache=Path(os.environ.get('DEEPCLUST_HTTP_RATE_CACHE',str(self.cache)))
+        self.rate_cache.mkdir(parents=True,exist_ok=True)
         self.session = requests.Session()
         self.session.headers['User-Agent'] = f'DeepClust-contig-retrieval/1.0 ({CONTACT_EMAIL})'
 
@@ -108,7 +110,7 @@ class Client:
         host = urllib.parse.urlparse(url).netloc
         pacing=default_value(__file__,'http_pacing_seconds')
         delay = pacing['ncbi'] if 'ncbi.nlm.nih.gov' in host else pacing['default']
-        lock_path = self.cache / ('rate_' + re.sub(r'\W', '_', host))
+        lock_path = self.rate_cache / ('rate_' + re.sub(r'\W', '_', host))
         attempts=default_value(__file__,'http_attempts')
         timeout=tuple(default_value(__file__,'http_timeout_seconds'))
         transient=default_value(__file__,'http_transient_statuses')
@@ -305,14 +307,14 @@ def map_nr_public(client, protein, expected):
     root = ET.fromstring(client.text(url))
     record = next((row for row in root.findall('.//GBSeq')
                    if row.findtext('GBSeq_accession-version') == accession), None)
-    if record is None:
+    if record is None and expected is not None:
         raise Unresolved('protein_record_unavailable',
                          accession + ': NCBI did not return the requested protein accession/version')
-    actual = record.findtext('GBSeq_sequence', '').upper()
-    if not actual or actual.rstrip('*') != expected.upper().rstrip('*'):
+    actual = record.findtext('GBSeq_sequence', '').upper() if record is not None else ''
+    if expected is not None and (not actual or actual.rstrip('*') != expected.upper().rstrip('*')):
         raise Unresolved('protein_sequence_mismatch',
                          accession + ': NCBI protein sequence does not match the supplied amino-acid sequence')
-    coded = [x.findtext('GBQualifier_value', '') for x in root.findall('.//GBQualifier')
+    coded = [x.findtext('GBQualifier_value', '') for x in (record.findall('.//GBQualifier') if record is not None else [])
              if x.findtext('GBQualifier_name') == 'coded_by']
     ids = list(dict.fromkeys(re.findall(r'([A-Z][A-Z_]*\d+(?:\.\d+)?):', ','.join(coded))))
     ipg_rows = []
@@ -500,7 +502,7 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
             if error.response.status_code == 404:
                 raise Unresolved('needs_MGnify_release_occurrence_mapping', accession)
             raise
-        if metadata.get('sequence', '').rstrip('*') != expected.rstrip('*'):
+        if expected is not None and metadata.get('sequence', '').rstrip('*') != expected.rstrip('*'):
             raise Unresolved('protein_sequence_mismatch', accession)
         locations = metadata.get('study_assembly_contigs', [])
     results, failures, transport_errors,unresolved = [], [], [],[]
@@ -583,7 +585,7 @@ def parallel_mgnify_results(rows, args, workers):
     clients_lock = threading.Lock()
     def resolve(row):
         if not hasattr(local, 'client'):
-            local.client = Client(args.root)
+            local.client = Client(getattr(args,'http_cache',None) or args.root)
             with clients_lock:
                 clients.append(local.client)
         return resolve_mgnify(local.client, row[0], row[1], args.mgnify_cache)
@@ -620,7 +622,7 @@ class Runner:
         self.args, self.source = args, source
         self.directory = args.root / source
         self.directory.mkdir(parents=True, exist_ok=True)
-        self.client = Client(args.root)
+        self.client = Client(getattr(args,'http_cache',None) or args.root)
         self.db = sqlite3.connect(self.directory / 'state.sqlite',
                                  timeout=default_value(__file__, 'state_sqlite_timeout_seconds'))
         self.db.execute('CREATE TABLE IF NOT EXISTS tasks(protein TEXT PRIMARY KEY, expected TEXT, priority INTEGER, status TEXT, detail TEXT, records TEXT)')
@@ -664,7 +666,7 @@ class Runner:
         with (self.directory / 'proteins.tsv').open() as handle:
             for row in csv.DictReader(handle, delimiter='\t'):
                 self.db.execute('INSERT INTO tasks VALUES (?,?,?,?,?,?)',
-                                (row['protein_id'], row['sequence'], int(row['priority']), 'pending', '', '[]'))
+                                (row['protein_id'], None if getattr(self.args,'accessions_only',False) else row['sequence'], int(row['priority']), 'pending', '', '[]'))
         self.db.commit()
 
     def resolve(self, protein, expected):
@@ -856,6 +858,8 @@ def main(source):
                         help='Persistent MGnify metadata occurrence and assembly cache')
     parser.add_argument('--limit', type=int, default=default_value(__file__, 'limit'), help='0 processes all proteins, in best-hit order')
     parser.add_argument('--retry-unresolved', action='store_true')
+    parser.add_argument('--accessions-only', action='store_true',help='Map exact official IDs without a supplied amino-acid sequence; no translation validation')
+    parser.add_argument('--http-cache',type=Path,help='Persistent HTTP/catalogue cache shared across jobs')
     parser.add_argument('--mgnify-workers',type=int,default=default_value(__file__,'mgnify_workers'),
                         help='Concurrent MGnify retrievals; shared host pacing and assembly cache locks remain active')
     args = parser.parse_args()

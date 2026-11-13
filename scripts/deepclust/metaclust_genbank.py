@@ -107,7 +107,8 @@ def patric_links(runner,client):
         records = {}
         try:
             entry = client.json('https://rest.uniprot.org/uniparc/'+upi+'.json')
-            if entry['sequence']['value'].rstrip('*')!=expected.rstrip('*'):
+            if expected is None:expected=entry['sequence']['value']
+            if entry.get('uniParcId')!=upi or entry['sequence']['value'].rstrip('*')!=expected.rstrip('*'):
                 raise ValueError('UniParc sequence mismatch')
             refs = client.json(refs_url)['results']
             ids = sorted({x['id'] for x in refs if x['database'] in ['PATRIC','SEED']
@@ -168,11 +169,14 @@ def resolve(args):
     mappings = {}
     evidence = {}
     issues = {}
+    accession_sequences = {}
     for index,(protein,expected) in enumerate(requested,1):
         upi = protein.removeprefix('metaclust_all_')
         url = 'https://rest.uniprot.org/uniparc/'+upi+'.json'
         try:
             entry = client.json(url)
+            if expected is None:expected=entry['sequence']['value']
+            accession_sequences[protein]=expected
             if entry.get('uniParcId')!=upi or entry['sequence']['value'].rstrip('*')!=expected.rstrip('*'):
                 raise ValueError('UniParc accession sequence differs from input')
             # Streaming cross-references avoids truncating entries with many links.
@@ -219,10 +223,11 @@ def resolve(args):
             errors.append(dict(stage='genbank_ipg',accessions=batch,error=repr(error)))
     for index,(protein,expected) in enumerate(requested,1):
         records = {}
+        expected=accession_sequences.get(protein,expected)
         row_errors = []
         for accession in mappings.get(protein,[]):
             link = links.get(accession,{})
-            if link.get('sequence') and link['sequence'].rstrip('*')!=expected.rstrip('*'):
+            if expected is not None and link.get('sequence') and link['sequence'].rstrip('*')!=expected.rstrip('*'):
                 row_errors.append(dict(protein_accession=accession,error='GenBank sequence version mismatch'))
                 continue
             nucleotide_ids = link.get('nucleotide_ids',[]) or sorted(ipg.get(accession,{}))

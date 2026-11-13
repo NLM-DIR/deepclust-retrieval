@@ -317,3 +317,14 @@ Retrieval success means at least one full record, not a proven all-occurrence
 census. Public mapping validates supplied protein sequence; internal NucWPLinks
 does not independently translate each nucleotide CDS. Do not conflate source
 protein equality, nucleotide byte integrity, and translation validation.
+
+
+## ID-only external entry point
+
+`retrieve_nucleotides.py` accepts mixed protein IDs without supplied AA sequences.
+Its NR adapter uses public coded_by/IPG/ELink mapping and full-record retrieval,
+so it can run outside NIH. `--accessions-only` stores expected AA as NULL;
+identifier relationships are authoritative evidence, not supplied-AA validation.
+Existing callers supplying AA still enforce the sequence check. No translation
+was added. The NIH internal/public fallback workflow remains separate and may
+recover suppressed records unavailable through public interfaces.

@@ -21,6 +21,114 @@ single compressed stream: concatenate in order before decompression. They are
 not independent BLAST volumes. The `.pal` alias lists the actual searchable
 volumes; the SGE shard launcher reads that alias rather than guessing filenames.
 
+## Protein IDs to nucleotide FASTA in one command
+
+`retrieve_nucleotides.py` is the main entry point for a mixed list of protein
+accessions. It calls the provider adapters, joins their results, and writes one
+nucleotide FASTA plus an explicit protein-to-nucleotide relationship table. Run
+it from a checkout with the Python requirements installed; helper modules remain
+part of the repository. No DeepClust sequence Parquet, query FASTA, protein
+sequence, search or cluster expansion is required for this input mode.
+
+Copy `config/protein-id-retrieval.example.json` outside the repository and edit
+your contact email, provider options, cache paths and parallelism. Then run:
+
+```bash
+python retrieve_nucleotides.py --input /path/to/proteins.txt \
+  --output /path/to/results --cache /path/to/shared-cache \
+  --config /path/to/retrieval.json
+```
+
+Use one ID per line; blank lines and lines starting with `#` are ignored.
+Canonical DeepClust prefixes identify providers. Native MGYP, Ga-project and
+standard NCBI protein accessions are also recognized. For ambiguous native IDs,
+such as numeric IMG IDs, supply `--provider jgi` for that single-provider list.
+Unrecognized identifiers are retained with an explicit reason. No namespace
+guess based on sequence similarity is made.
+
+The same command with `--plan` prints the provider commands and missing
+configuration without creating files or accessing providers. A plan is not an
+availability, capacity or file-count check. First-use catalogue and assembly
+downloads can be large, and adapters can create per-record cache files. Review
+the requested scope and storage before starting a bulk run.
+
+| Configuration/provider | Route and requirements |
+|---|---|
+| `max_parallel_providers`, `progress_seconds` | Provider subprocess concurrency and progress interval. Within-provider rate limits/retries come from external runtime settings. |
+| `defaults_file`, `sources_file` | Optional overrides for bundled runtime settings and pinned source releases. Input IDs, outputs and cache paths are explicit. |
+| NR | Public NCBI `coded_by`, official single-accession IPG group and ELink routes, followed by complete nucleotide-record retrieval. NIH internal tools are not required. Suppressed/unlinked proteins can remain unresolved; the separate internal workflow remains available on the NIH network. |
+| IMG/M | Set `providers.jgi.config` to an edited `config/img-retrieval-batch.example.json`. Supply its shared mapping/sequence/project caches, project catalogue, browser cookies and mapping/download settings. The driver overrides only the job input, output and protein-column fields. It uses current direct mapping/export, without scaffold-cart operation or automatic whole-project acquisition. |
+| IMG/VR | Optional `providers.jgi.imgvr` object points to completed protein/nucleotide indexes. Exact unambiguous relationships are exported; legacy or taxon/contig-ambiguous candidates are excluded. Whole original viral contigs can feed IMG/M's shared cache before its pass. Viral regions remain labeled and do not count as full scaffolds. |
+| MGnify | `prepare_metadata` prepares the pinned complete occurrence metadata, optionally from `metadata` (a local file). The adapter uses pipeline-specific full-contig routes and persistent assembly caches. Historical metadata recovery is still a separate procedure; this entry point does not silently merge historical candidate results. |
+| AGNOSTOS | `prepare_metadata` resolves original source IDs from the pinned archive, optionally local `metadata`; `source_manifest` may supply verified source assets. The source adapter then retrieves available original records. Inaccessible historical assemblies remain unresolved; GOS original reads remain typed as reads. |
+| MetaEuk | `published_catalogue` enables the verified original nucleotide-catalogue route. |
+| MGV / GPD | Published nucleotide catalogues and their official protein/parent naming relationships. |
+| Metaclust | Explicit INSDC identifiers plus optional `genbank_bridge` for UniParc/GenBank/IPG/BV-BRC. OM-RGC and JGI-specific asset acquisition are separate procedures unless a verified mapping/source FASTA is supplied. |
+| TOPAZ / NovelFams | Supply source `mapping`/`fasta` or `gff`/`fasta` where available. This entry point does not invent missing source metadata or automatically download unresolved assemblies. |
+| SRC / MERC | Reports the missing original nucleotide-parent relationship. A supplied verified mapping can recover records. LOGAN similarity searches are not automatically performed. |
+
+Each provider can be disabled with `enabled: false`. Optional `mapping`, `fasta`
+and `gff` paths configure generic adapters; the mapping TSV uses `protein_id`,
+`contig_id`, and either `nucleotide_url`, `nucleotide_accession`, or a paired
+full-contig FASTA. IDs in the mapping must match input IDs exactly. Specialized
+IMG and published MetaEuk routes use their own configurations instead.
+Keep source FASTAs immutable at their indexed paths; use a new path for a changed
+source asset. Existing catalogue byte indexes are tied to the original file.
+
+Example IMG/VR object (replace every path and choose the installed release):
+
+```json
+{
+  "protein_index": "/path/to/completed/protein-index",
+  "nucleotide_index": "/path/to/completed/nucleotide-index",
+  "samtools": "/path/to/samtools",
+  "release": "IMG_VR_2022-12-19_7",
+  "memory_limit": "4GB",
+  "threads": 2,
+  "id_format": "deepclust"
+}
+```
+
+Use `id_format: "native"` for native IMG IDs. IMG/VR index acquisition is a
+separate setup operation; configuring these paths does not download a release.
+
+`protein_to_nucleotide.tsv` preserves duplicate input rows and every returned
+one-to-many link, along with provider, original nucleotide ID, FASTA ID, length,
+SHA-256, record kind and mapping evidence. `nucleotides.fna` deduplicates by
+provider, nucleotide ID and sequence checksum. It contains complete returned
+records; no CDS trimming or translation is performed. A viral region or original
+read can be a complete provider record without being a full genomic scaffold.
+The externally configured `full_record_kinds` controls this classification.
+
+`unresolved.tsv` includes missing IDs, failed occurrences and proteins recovered
+only as shorter context types. `report.json` counts unique requested proteins,
+proteins with any record, proteins with a full record, incomplete cases and
+distinct nucleotide records. Success means at least one verified record, not a
+guarantee of every occurrence across every source release. Provider-specific
+selection rules are retained, including NR's ordered fallback and MGnify's
+first successful compatible analysis per occurrence. An ID-only run cannot
+validate against an amino-acid sequence supplied by the user. It checks identifier
+relationships, nucleotide alphabet, lengths and byte checksums.
+
+The common durable cache is `CACHE/protein_nucleotide.sqlite`, with compressed
+DNA, mapping evidence and per-protein outcomes. Provider metadata, HTTP responses
+and catalogues live under `CACHE/PROVIDER/`; IMG uses the shared caches specified
+in its configuration. Recovered full records can be reused in a new output
+directory without the earlier job's files. The cache retains verified historical
+relationships; changing release settings does not erase previous evidence. Use
+a separate cache for a strictly isolated release comparison.
+When a new list mixes cached and new proteins, only missing/incomplete proteins
+are submitted to providers. HTTP host pacing is shared across these subprocesses
+through `CACHE/rate_limits/`, even when provider data caches are separate.
+
+Repeat the identical command to resume. An existing output rejects changed IDs
+or configuration. Failed providers do not suppress successful providers' exports;
+inspect `report.json` and `work/PROVIDER/step-*.log`. Exit code 1 indicates a
+provider process/validation failure. Exit code 0 can still mean
+`finished_with_unresolved`; always inspect the report and unresolved table.
+Independent jobs cannot write the same provider cache concurrently; an occupied
+provider lock is reported as `provider_cache_in_use` and can be retried later.
+
 ## Search and cluster expansion
 
 1. Validate the representative database and query FASTA.

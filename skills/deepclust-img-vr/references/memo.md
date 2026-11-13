@@ -64,3 +64,14 @@ operational instructions when policy or implementation changes.
 Use explicit input, cache, output and executable paths. Runtime and source-release
 settings live in external configuration. Never store tokens in documentation.
 Canonical workflow: https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md
+
+
+## Mixed-ID entry point
+
+`retrieve_nucleotides.py` accepts `providers.jgi.imgvr` with explicit completed
+protein/nucleotide index paths, release, samtools and resources. The existing
+cache resolver runs before configured IMG/M retrieval. Only exact unambiguous
+exports enter the combined sequence cache. Whole original viral records can be
+imported into IMG/M caches; proviral regions retain their context type and stay
+in the incomplete-context list unless a full parent is recovered. Index/release
+acquisition remains a separate setup operation. No translation is performed.

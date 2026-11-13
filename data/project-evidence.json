@@ -2,6 +2,85 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Protein_ID_entrypoint_20261112": {
+      "entrypoint": "retrieve_nucleotides.py",
+      "input": "One protein ID per line; no supplied AA required",
+      "outputs": [
+        "protein_to_nucleotide.tsv",
+        "nucleotides.fna",
+        "unresolved.tsv",
+        "report.json"
+      ],
+      "tests": {
+        "test_protein_id_entrypoint.py": 9,
+        "test_nr_mapping_audit.py": 7,
+        "test_metaclust_retrieval.py": 6,
+        "test_mgnify_parallel_retrieval.py": 4,
+        "test_mgnify_error_recovery.py": 13
+      },
+      "tests_passed": 39,
+      "validation_scope": "Local integration fixtures and mocked provider tests; not a live all-provider production download",
+      "checks": [
+        "mixed providers",
+        "one-to-many mappings",
+        "duplicate input rows",
+        "provider failure isolation",
+        "cross-job common cache reuse",
+        "submit only missing IDs from an enlarged list",
+        "corrupt sequence cache rejection",
+        "partial and region-only context reporting",
+        "IMG/VR ambiguity rejection",
+        "accession-only NR and MGnify without translation"
+      ],
+      "source_sha256": {
+        "retrieve_nucleotides.py": "44cbe0c226afbe88332419f431a3badeaeaac18c572053e50e0c0c5d4498b79f",
+        "config/protein-id-retrieval.example.json": "673e5eae2d4f8385ffab27034a13c90429d9c955805be906add6804e03bc7563",
+        "scripts/deepclust/nucleotide_common.py": "ae044227c7924be3fe3dc0130f95f6448fbaf222ae4bd28eb8d3d6e485295570",
+        "scripts/deepclust/metaclust_genbank.py": "086db234f46ee4a205c37f9272e21728955388ae1a979ecba9196b790f25df2a",
+        "tests/test_protein_id_entrypoint.py": "b59a3dde02ea71a61a05374756f4970eceb5579fe7ffd077b383668dc7e067bd",
+        "tests/test_nr_mapping_audit.py": "7ae8894fd055cf9295d5c9ca64d0f9ab8aae7c2c46ccee98b3e4152f6610f609",
+        "tests/test_metaclust_retrieval.py": "548b265c068e205578e6ebfd332ffc5f937970f170b2d88a9558e4fbd1cbcb77",
+        "tests/test_mgnify_parallel_retrieval.py": "4250afc10fadd6b7bcbeb3b67e20f64e25cdbc991d10f0e0ba7c5a0d5ce90785",
+        "tests/test_mgnify_error_recovery.py": "f7d3674ce3b39ead9c83f403522c0d3afefb8b517e45fa687c2ac9dc03a6d7a0"
+      }
+    },
+    "IMG_five_authenticated_retry_and_GFF_20261112": {
+      "checked_at": "2026-11-12T18:55:00-05:00",
+      "requested_proteins": 5,
+      "authenticated_batch_http_status": 200,
+      "verified_scaffold_mappings": 0,
+      "individual_gene_pages": "Cannot find gene for each of the five requested IDs",
+      "gff": {
+        "name": "77580.assembled.gff",
+        "file_id": "56a30fe90d878559e286c07c",
+        "bytes": 301534184,
+        "status": "PURGED",
+        "direct_download_http_status": 409,
+        "downloaded": false,
+        "restoration_post_submitted": false,
+        "provider_request_id": null
+      },
+      "available_disk_space": 0,
+      "daily_disk_remaining": 10995116277760,
+      "manifest": [
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/result/completion.json",
+          "sha256": "9576ce43941496bd6a1a8535334ca3fd970fda227cb9e7e38de397385268a807"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/individual_page_messages.json",
+          "sha256": "5f56b5a331bb8aa1a89bb7de11dceced475a55356e58ff4c8f3f503242cff240"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/gff_direct_retry_result.json",
+          "sha256": "70ed846312993cc0964461f14a1e7bfee06a0e004d27b67bea34006706e312d3"
+        },
+        {
+          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/gff_direct_retry_diagnostics.json",
+          "sha256": "d7214db0c18694707e37e70613197a21de0c813a611817f0c31fe2aa5f18cf4f"
+        }
+      ]
+    },
     "IMG_five_direct_mapping_retry_20261112": {
       "checked_at": "2026-11-12T18:34:34-05:00",
       "requested_proteins": 5,
