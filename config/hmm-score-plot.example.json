@@ -1,0 +1,14 @@
+{
+  "model_library": "/path/to/run/model.hmm",
+  "input_format": "merged",
+  "input": "/path/to/run/hits.tsv",
+  "completion_receipt": "/path/to/run/summary.json",
+  "poll_seconds": 60,
+  "bins": 40,
+  "columns": 6,
+  "dpi": 160,
+  "title": "HMM library: score distributions",
+  "output": "/path/to/repository/figures/model_score_distributions.png",
+  "evidence": "/path/to/repository/data/project-evidence.json",
+  "evidence_key": "Model_score_distributions"
+}

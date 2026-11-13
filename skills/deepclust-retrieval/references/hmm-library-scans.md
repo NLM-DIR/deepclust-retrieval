@@ -37,3 +37,10 @@ run locators are in `Recombinase_HMM_library_20261113` in
 Keep procedures general and completed scientific results scoped to their inputs.
 Update the canonical report source and rebuild the topic PDFs/master directory
 with `tools/build_project_report.py` when methods or verified results change.
+
+For score plots, use `scripts/deepclust/plot_hmm_model_scores.py` with explicit
+external configuration. Label live snapshots partial, use full-sequence scores,
+and preserve per-model bins/fingerprints in the consolidated evidence. After the
+validated merge completes, rebuild the same PNG from the merged hits and verify
+the completion receipt's checksum and row count. Do not leave an interim plot
+labelled as the final distribution.

@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Plot per-model sequence bit scores from live hmmscan or validated merged hits."""
+import argparse
+import collections
+import csv
+import datetime
+import glob
+import hashlib
+import io
+import json
+import math
+from pathlib import Path
+import time
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def sha(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def collect(config):
+    models = {}
+    for block in Path(config['model_library']).read_text().split('//'):
+        fields = {line.split()[0]: line.split()[1:] for line in block.splitlines() if line.strip()}
+        if 'NAME' in fields:
+            name = fields['NAME'][0]
+            if name in models:
+                raise ValueError('Duplicate model: ' + name)
+            models[name] = {'accession': fields.get('ACC', ['-'])[0],
+                            'ga_sequence': float(fields['GA'][0].rstrip(';'))}
+    scores = collections.defaultdict(list)
+    sources = []
+    receipt = None
+    if config['input_format'] == 'merged':
+        receipt = json.loads(Path(config['completion_receipt']).read_text())
+        path = Path(config['input'])
+        if receipt['status'] != 'complete' or sha(path) != receipt['outputs']['hits']['sha256']:
+            raise ValueError('Merged hits are not validated by completion receipt')
+        with path.open() as handle:
+            for row in csv.DictReader(handle, delimiter='\t'):
+                scores[row['model']].append(float(row['sequence_score']))
+        if sum(map(len, scores.values())) != receipt['outputs']['hits']['rows']:
+            raise ValueError('Merged row count mismatch')
+        sources.append({'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size})
+    elif config['input_format'] == 'hmmscan':
+        paths = sorted(Path(p) for p in glob.glob(config['input']))
+        if len(paths) != config['expected_input_files']:
+            raise ValueError('Unexpected number of input tables')
+        # Freeze each read at its initial byte length; discard only an unfinished last line.
+        for path in paths:
+            with path.open('rb') as handle:
+                data = handle.read(path.stat().st_size)
+            end = data.rfind(b'\n') + 1
+            complete = data[:end]
+            sources.append({'path': str(path), 'bytes_read': len(data), 'complete_bytes': end,
+                            'complete_prefix_sha256': hashlib.sha256(complete).hexdigest()})
+            for line in complete.decode().splitlines():
+                if not line.strip() or line.startswith('#'):
+                    continue
+                row = line.split(maxsplit=18)
+                if len(row) < 18:
+                    raise ValueError('Malformed complete HMMER row')
+                scores[row[0]].append(float(row[5]))
+    else:
+        raise ValueError('Unsupported input format')
+    if set(scores) - set(models):
+        raise ValueError('Hits contain unknown models')
+    panels = []
+    for name in sorted(models):
+        values = np.asarray(scores[name], dtype=float)
+        if not np.isfinite(values).all():
+            raise ValueError('Non-finite score')
+        counts, edges = np.histogram(values, bins=config['bins'])
+        assert int(counts.sum()) == len(values)
+        panels.append(dict(model=name, **models[name], count=len(values),
+                           median=float(np.median(values)) if len(values) else None,
+                           counts=counts.tolist(), edges=edges.tolist()))
+    return dict(status='final' if receipt else 'partial',
+                captured_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                metric='Full-sequence bit score; one reported protein-model row',
+                selection='Model-specific sequence/domain GA thresholds; reported hits only',
+                total_rows=sum(p['count'] for p in panels), panels=panels, sources=sources,
+                model_library_sha256=sha(config['model_library']),
+                completion_receipt_sha256=sha(config['completion_receipt']) if receipt else None)
+
+
+def plot(config, snapshot):
+    panels = snapshot['panels']; cols = config['columns']; rows = math.ceil(len(panels) / cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 4, rows * 2.8), squeeze=False)
+    for ax, panel in zip(axes.flat, panels):
+        edges = np.asarray(panel['edges'])
+        ax.bar(edges[:-1], panel['counts'], width=np.diff(edges), align='edge',
+               color='#337eac', linewidth=0)
+        ax.axvline(panel['ga_sequence'], color='#cc552b', linestyle='--', linewidth=1.2)
+        ax.set_title(panel['model'], fontsize=11, fontweight='bold', loc='left')
+        median = 'NA' if panel['median'] is None else f"{panel['median']:.1f}"
+        ax.text(.98, .96, f"n = {panel['count']:,}\nmedian = {median}\nGA = {panel['ga_sequence']:g}",
+                transform=ax.transAxes, ha='right', va='top', fontsize=8,
+                bbox=dict(facecolor='white', alpha=.85, edgecolor='none', pad=2))
+        ax.tick_params(labelsize=8); ax.set_xlabel('Sequence bit score', fontsize=8)
+        ax.set_ylabel('Hit rows', fontsize=8); ax.grid(axis='y', alpha=.16)
+        ax.set_axisbelow(True); ax.spines[['top', 'right']].set_visible(False)
+    for ax in list(axes.flat)[len(panels):]:
+        ax.set_visible(False)
+    label = 'FINAL — validated merged results' if snapshot['status'] == 'final' else 'IN PROGRESS — partial output snapshot'
+    fig.suptitle(f"{config['title']}\n{label}\n"
+                 f"{len(panels)} models | {snapshot['total_rows']:,} protein–model hit rows | {snapshot['captured_utc'][:19]} UTC\n"
+                 f"Independent linear axes; {config['bins']} bins per model; dashed orange = sequence GA cutoff. Reported hits only.", fontsize=17, y=.995)
+    fig.tight_layout(rect=(0, 0, 1, .965), h_pad=1.8, w_pad=1.3)
+    output = Path(config['output']); output.parent.mkdir(parents=True, exist_ok=True)
+    temp = output.with_suffix('.partial.png'); fig.savefig(temp, dpi=config['dpi']); plt.close(fig)
+    temp.replace(output)
+    snapshot['output'] = str(output); snapshot['png_sha256'] = sha(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', required=True)
+    parser.add_argument('--wait', action='store_true', help='Wait for configured merged completion receipt')
+    args = parser.parse_args(); config = json.loads(Path(args.config).read_text())
+    if args.wait:
+        if config['input_format'] != 'merged':
+            raise ValueError('Waiting requires merged input')
+        while not Path(config['completion_receipt']).exists():
+            time.sleep(config['poll_seconds'])
+    snapshot = collect(config); plot(config, snapshot)
+    snapshot['configuration'] = config; snapshot['script_sha256'] = sha(__file__)
+    # Update only this record, preserving compact formatting in the large evidence file.
+    path = Path(config['evidence']); text = path.read_text(); key = config['evidence_key']
+    marker = '    ' + json.dumps(key) + ': '
+    encoded = json.dumps(snapshot, indent=2).replace('\n', '\n    ')
+    if marker in text:
+        start = text.index(marker) + len(marker)
+        _, size = json.JSONDecoder().raw_decode(text[start:])
+        text = text[:start] + encoded + text[start + size:]
+    else:
+        start = text.index('  "records": {') + len('  "records": {')
+        text = text[:start] + '\n' + marker + encoded + ',' + text[start:]
+    json.loads(text)
+    temp = path.with_suffix('.partial.json'); temp.write_text(text); temp.replace(path)
+    print(json.dumps({k: snapshot[k] for k in ['status', 'captured_utc', 'total_rows', 'output', 'png_sha256']}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,5 +1,24 @@
 # DeepClust data inspection
 
+## Per-model HMM score distributions
+
+`plot_hmm_model_scores.py --config /absolute/config.json` produces one PNG with
+one histogram per HMM, using full-sequence bit scores and marking each model's
+sequence GA cutoff. It supports raw `hmmscan` tables (`input_format: hmmscan`)
+and the validated normalized merged table (`input_format: merged`). Live reads
+are bounded at each file's initial byte length; incomplete trailing lines are
+excluded. These snapshots are explicitly partial, not a completed search.
+
+Use [the configuration example](../../config/hmm-score-plot.example.json).
+For partial input, set `input` to the raw table glob and provide
+`expected_input_files`. For final input, supply the merged `hits.tsv` and its
+`summary.json`; their checksum and row count must agree. `--wait` waits for that
+completion receipt before plotting. Rebuild the same PNG when the scan finishes.
+Bin counts, model metadata, source fingerprints, configuration and PNG checksum
+are saved under the selected key in the consolidated evidence file. Axis ranges
+are independent and linear. The figure includes reported hits only; a protein
+may contribute a row to several models. No new score or E-value filter is applied.
+
 ## Current launch routes
 
 `launch_nucleotide_jobs.py` uses `retrieve_img_batch.py --config` for IMG and
