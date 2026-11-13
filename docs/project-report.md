@@ -741,6 +741,52 @@ cluster/row-group mappings where present and explicit absence reasons. The full
 670-cluster ranking and the calculation script are retained. Evidence and artifact
 checksums: `DeepClust_accession_cluster_index_20261111.direct_only_lookup`.
 
+## Profile-HMM searches against the existing BLAST database
+
+`search_hmm_shards.py` provides `prepare`, `submit`, `worker` and `merge` modes;
+all paths, worker counts and scheduler resources are external in
+`config/hmm-shard-search.example.json`. It streams `blastdbcmd -entry all
+-outfmt %f` into HMMER `hmmsearch`, retaining no extracted FASTA. This route
+supports one HMM per run. Multiple HMMs cannot reuse a non-rewindable target
+stdin stream; a bounded sequence-batch implementation would be needed to
+avoid reading the entire database separately for each model.
+
+The November 13 farm test uses Pfam **PF03354.22 / TerL_ATPase**, a 178-position
+terminase large-subunit ATPase-domain model downloaded from the official
+InterPro API. Its model date is June 23, 2026; this is not a claimed Pfam release
+date. The user selected all representatives and the curated gathering cutoff:
+**23.7 bits** for both sequence and domain scores (`--cut_ga`). The target is
+**1,697,450,317 records in 53 BLAST volumes**, not the all-member database or
+Parquet. The model covers one terminase domain family; a hit is not proof of a
+complete terminase, and other terminase families may not match this model.
+
+Each task requests eight slots: six HMM search workers plus capacity for its
+master and BLAST producer. All tasks use `-Z 1697450317`, giving sequence and
+independent-domain E-values a common whole-database search space. The output
+keeps conditional domain E-values explicitly **shard-local**; they must not be
+interpreted as whole-database conditional E-values. `domains.tsv` includes
+full target/model lengths, alignment coordinates and span-based coverage for
+both, without a coverage filter. `hits.tsv` contains per-sequence results.
+
+A completion receipt requires successful BLAST and HMMER exits, HMMER's final
+completion marker, a target sequence count matching the volume, and checksums
+of both result tables. The merge waits for all tasks and validates every
+receipt and checksum. Source/model and executable fingerprints are frozen;
+large BLAST sequence/header files are fingerprinted by size and modification
+time, while the volume indexes have SHA-256 checksums. They are not advertised
+as full sequence-file content hashes.
+
+The real streaming smoke test and checksum rejection test passed. The farm run
+started, but one volume encountered HMMER 3.4's hard **100,000-residue** protein
+limit. It failed explicitly; no long sequence has been silently split or omitted.
+The remaining tasks continue. Handling those long records awaits the user's
+choice, so this run is not a completed all-representative result. Launch and
+validation evidence: `Terminase_HMM_representatives_20261113`.
+
+Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
+[HMM download](https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03354/?annotation=hmm),
+[HMMER manual](https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/man/hmmsearch.man.in).
+
 # 3. Retrieval results and how to interpret them
 
 The current cleaned scope is **54,316 unique protein accessions identified by both
@@ -2046,10 +2092,14 @@ page's actual YUI `DataSource` URL and `initialRequest`, then GET the generated
 **`json_proxy.cgi`** table and follow pagination through `totalRecords`. Read
 **GeneID, TaxonID, Assembled, Scaffold, ScaffoldLength and ScaffoldDisp**.
 The same JSON also includes **GeneName** and **GeneNameDisp**, verified live on
-November 13. The current parser discards those annotation fields; preserving
-them during future mapping would need no extra requests. Existing mappings
-would need saved raw responses or an explicit annotation backfill. See
-`IMG_mapping_protein_names_probe_20261113`. This
+November 13. The mapper now stores these annotations in the common mapping
+cache, keyed by taxon and native protein ID, with source and observation history.
+The authorized backfill uses five isolated workers, 50 proteins per batch,
+five-second request spacing per worker and five-second wave pauses. Empty
+taxon responses are skipped and reported; authentication failures pause new
+work after successful in-flight batches have been checkpointed. It changes
+no scaffold mappings or nucleotide records. See
+`IMG_protein_name_cache_backfill_20261113` for the dated progress snapshot. This
 avoids one complete protein-detail page per target. Dynamic table session/cache
 parameters remain private and must not be hardcoded.
 

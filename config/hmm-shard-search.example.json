@@ -1,0 +1,25 @@
+{
+  "database": "/path/to/deepclust_reps",
+  "model": "/path/to/model.hmm",
+  "output": "/path/to/new-run",
+  "python": "/path/to/python",
+  "hmmsearch": "/path/to/hmmsearch",
+  "blastdbcmd": "/path/to/blastdbcmd",
+  "hmm_threads": 6,
+  "metadata_workers": 4,
+  "resource_monitor": [
+    "/usr/bin/time",
+    "-v"
+  ],
+  "scheduler": {
+    "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+    "project": "your-project",
+    "queue": "your-queue",
+    "shell": "/bin/bash",
+    "parallel_environment": "multicore",
+    "worker_resources": "h_rt=04:00:00,h_vmem=8G,m_mem_free=8G",
+    "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+    "max_parallel_jobs": 53,
+    "slots": 8
+  }
+}

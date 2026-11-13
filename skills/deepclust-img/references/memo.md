@@ -417,8 +417,9 @@ and never replace names with empty values. This does not change parent mappings.
 Saved official response JSON can be imported by cache_img_protein_names.py with
 explicit source settings, file hashes, observation dates/bases and cache path.
 The user explicitly requested all cached proteins' names at a non-aggressive rate.
-Use backfill_img_protein_names.py and the external example config: one worker,
-50 proteins/batch, five-second request spacing and five-second batch pauses;
+Use backfill_img_protein_names.py and the external example config: five isolated
+worker processes, 50 proteins/batch, five-second request spacing within each
+worker and five-second pauses between waves;
 60/180/600-second retries for transient errors. Authentication/access failures
 pause, while missing annotations are checkpointed and skipped. Renew browser
 cookies and rerun the same command to resume. A frozen task table and sanitized

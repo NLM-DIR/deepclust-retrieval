@@ -2,6 +2,131 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Terminase_HMM_representatives_20261113": {
+      "checked_at": "2026-11-13T16:46:01.951184+00:00",
+      "status": "submitted; shard 53 failed on HMMER 100000-residue target limit; remaining tasks continue",
+      "model": {
+        "NAME": "TerL_ATPase",
+        "ACC": "PF03354.22",
+        "DESC": "Terminase large subunit, ATPase domain",
+        "LENG": "178",
+        "GA": "23.7 23.7;",
+        "DATE": "Tue Jun 23 15:37:16 2026"
+      },
+      "model_source": {
+        "source_url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03354/?annotation=hmm",
+        "retrieved_at": "2026-11-13T16:39:39.486968+00:00",
+        "sha256": "a13ae5495d88f1f8c54bd33ffcd255e76758bdd85f0ceba48d240ed00266a74c",
+        "bytes": 83986
+      },
+      "database": "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps",
+      "database_sequences": 1697450317,
+      "shards": 53,
+      "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run",
+      "manifest_sha256": "0122be0b83ed64ca739df9495cb09eb115901597f389607b68e9e63572a765a5",
+      "submission": {
+        "array_job_id": "1768994379",
+        "array_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run/logs",
+          "-N",
+          "terminase_hmm",
+          "-t",
+          "1-53",
+          "-tc",
+          "53",
+          "-pe",
+          "multicore",
+          "8",
+          "-l",
+          "h_rt=04:00:00,h_vmem=8G,m_mem_free=8G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run/worker.sh"
+        ],
+        "submitted": "2026-11-13T16:43:21.145498+00:00",
+        "merge_job_id": "1768994384",
+        "merge_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run/logs",
+          "-N",
+          "terminase_merge",
+          "-hold_jid",
+          "1768994379",
+          "-l",
+          "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/run/merge.sh"
+        ]
+      },
+      "validation": [
+        "Real HMMER consensus-to-BLAST streaming smoke test passed including target count and merge",
+        "Corrupt shard checksum rejected",
+        "Two merge fixture tests passed"
+      ],
+      "threshold": "--cut_ga",
+      "global_sequence_Z": 1697450317,
+      "conditional_domain_evalues": "shard-local, explicitly labeled; do not treat as whole-database conditional E-values",
+      "coverage": "model span/model length and aligned target span/full target length; no coverage filter",
+      "full_sequence_retention": "No FASTA retained or sequence normalization performed; BLAST extraction streamed to HMMER"
+    },
+    "IMG_protein_name_cache_backfill_20261113": {
+      "checked_at": "2026-11-13T16:46:01.954081+00:00",
+      "status_snapshot": {
+        "status": "running",
+        "updated": "2026-11-13T11:45:55.654881-05:00",
+        "requested": 102004,
+        "outcomes": {
+          "cached": 24,
+          "found": 1975,
+          "missing": 1,
+          "pending": 100004
+        },
+        "workers": 5
+      },
+      "common_cache_named_identities": 1999,
+      "common_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",
+      "table": "protein_annotations",
+      "key": [
+        "taxon",
+        "native"
+      ],
+      "name_fields": [
+        "GeneName",
+        "GeneNameDisp"
+      ],
+      "workers": 5,
+      "batch_size": 50,
+      "request_interval_seconds_per_worker": 5,
+      "wave_pause_seconds": 5,
+      "missing_taxon_policy": "skip and report; never guess taxon or store its annotation",
+      "job_directory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/protein_names_backfill_20261113",
+      "changes": "Annotations only; no parent mapping or nucleotide changes",
+      "validated": "Four annotation/backfill tests passed; live exact-ID name responses verified"
+    },
     "IMG_mapping_protein_names_probe_20261113": {
       "checked_at": "2026-11-13T16:08:30.664092+00:00",
       "query_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneTable&page=showExpandGeneTable&expand_gene_table=inc_gene_scaf&gene_oid=3300004634+assembled+Ga0066906_100274462&gene_oid=3300004634+assembled+Ga0066906_100928702",
