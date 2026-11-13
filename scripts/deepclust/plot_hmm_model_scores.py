@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import math
+import os
 from pathlib import Path
 import time
 
@@ -51,13 +52,28 @@ def collect(config):
             raise ValueError('Merged row count mismatch')
         sources.append({'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size})
     elif config['input_format'] == 'hmmscan':
-        paths = sorted(Path(p) for p in glob.glob(config['input']))
+        patterns = config['input'] if isinstance(config['input'], list) else [config['input']]
+        candidates = sorted({Path(p) for pattern in patterns for p in glob.glob(pattern)})
+        tables = {}
+        for path in candidates:
+            key = path.parent / path.name.removesuffix('.partial').removesuffix('.hmmscan.tbl')
+            if key not in tables or path.name.endswith('.hmmscan.tbl'):
+                tables[key] = path
+        paths = sorted(tables.values())
         if len(paths) != config['expected_input_files']:
             raise ValueError('Unexpected number of input tables')
         # Freeze each read at its initial byte length; discard only an unfinished last line.
         for path in paths:
-            with path.open('rb') as handle:
-                data = handle.read(path.stat().st_size)
+            try:
+                handle = path.open('rb')
+            except FileNotFoundError:
+                # A worker may finish and rename its table during collection.
+                if path.suffix != '.partial':
+                    raise
+                path = path.with_suffix('.hmmscan.tbl')
+                handle = path.open('rb')
+            with handle:
+                data = handle.read(os.fstat(handle.fileno()).st_size)
             end = data.rfind(b'\n') + 1
             complete = data[:end]
             sources.append({'path': str(path), 'bytes_read': len(data), 'complete_bytes': end,

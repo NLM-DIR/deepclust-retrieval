@@ -10,8 +10,11 @@ are bounded at each file's initial byte length; incomplete trailing lines are
 excluded. These snapshots are explicitly partial, not a completed search.
 
 Use [the configuration example](../../config/hmm-score-plot.example.json).
-For partial input, set `input` to the raw table glob and provide
-`expected_input_files`. For final input, supply the merged `hits.tsv` and its
+For partial input, set `input` to the raw table glob (or a list of globs) and provide
+`expected_input_files`. Include both `shard_*.hits.partial` and
+`shard_*.hits.hmmscan.tbl` while shards are finishing. The completed raw table
+takes precedence for the same shard; normalized `.hits.tbl` files must not be
+included in this raw-input mode. For final input, supply the merged `hits.tsv` and its
 `summary.json`; their checksum and row count must agree. `--wait` waits for that
 completion receipt before plotting. Rebuild the same PNG when the scan finishes.
 Bin counts, model metadata, source fingerprints, configuration and PNG checksum
