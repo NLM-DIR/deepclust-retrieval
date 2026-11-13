@@ -313,8 +313,8 @@ use the pinned executable's documented defaults; overrides belong in
 
 The default read route is native NGS/SRA access (`--sra_run`). It records the run
 accession but does not independently fingerprint the streamed reads or manage
-an SRA Toolkit cache. A live remote SRA run has not yet been validated with this
-installation. Existing local raw reads can instead be supplied with
+an SRA Toolkit cache. Live SRA access was validated for ERR1700690; the requested protein produced
+no assembly under the recorded settings (see the consolidated report). Existing local raw reads can instead be supplied with
 `--reads /path/to/mate1.fastq.gz,/path/to/mate2.fastq.gz` (or one file; use
 `--interleaved` for interleaved mates). Local reads are SHA-256 fingerprinted;
 their association with the supplied run is the caller's assertion. The wrapper

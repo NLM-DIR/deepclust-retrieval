@@ -189,10 +189,36 @@ Do not infer the genetic code from an SRC prefix. It is intrinsic to this
 protein-guided assembly, not an optional translation-validation add-on. Native
 SRA access reads via the bundled NGS interface; remote read bytes are not
 independently hashed. Explicit supplied reads are also supported and fingerprinted.
-No production SRA assembly has yet been tested. A real-binary synthetic assembly
+Live SRA access was later tested as documented below. A real-binary synthetic assembly
 test recovered the target sequence plus flanks; mocked tests cover failures,
 provenance and output overwrite protection. All results are assembly candidates,
 not original SRC mappings. Preserve complete FASTA/GFA outputs, with the configured
 variant cap and extension limitations. Do not change LOGAN candidate caches.
 Numerical validation/provenance is in the canonical project-evidence.json record
 `SAUTE_installation_20261112`.
+
+## Completed SAUTE trial and log interpretation (2026-11-13)
+
+The user selected genetic code 11, then requested a restart with 16 threads and
+a large initial Bloom filter. The original four-thread job was stopped and its
+logs/settings retained. The replacement config uses estimated_kmers=8000, in
+millions, based on the original run's observed distinct-k-mer estimate. This is
+an explicit experiment setting, not a new universal default. Results are under
+`LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/`.
+The completed run validated direct SRA reading but produced no assembly. All
+counts, timings, input/output/source fingerprints and diagnosis are recorded in
+`SAUTE_SRC_ERR1700690_515029_completed_20261113` in project-evidence.json.
+
+For this release, the protein-assembler log's Periodic points fields mean
+periodic-position count, seed-position count, target length / X-masked residues.
+Seed kmers counts local graph candidates, not recovered contigs. In
+`guidedassembler.hpp`, total_length increases immediately after StartNewAssembly
+and never decreases. Length 0/0 thus establishes that no seed started assembly.
+The two preceding rejection branches are CheckSeed (primary graph connectivity)
+and the seed's poorly aligned terminal-span check. Existing stdout/stderr cannot
+count how many were rejected at each branch. The secondary graph is not used by
+CheckSeed, and downstream target-coverage/variant filters cannot cause this
+pre-start zero-length outcome. Do not label seeds exact protein matches or claim
+all failures are due to insufficient coverage. Per-seed diagnostic counters would
+be needed for a branch-specific explanation. No such modified rerun is authorized
+by a request simply to analyze stdout.

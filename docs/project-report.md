@@ -1583,14 +1583,32 @@ An additional raw-read reconstruction route is now implemented in
 `assemble_sra_protein.py`: protein FASTA + SRA run + explicitly supplied genetic
 code → **SAUTE_PROT nucleotide assembly candidates**. Official SAUTE 1.3.0
 binaries were installed; the real executable reconstructed a synthetic target
-with flanking sequence. Three fixture tests passed. **Live SRA access has not yet
-been validated.** Complete emitted nucleotide FASTAs and GFA graphs are retained,
+with flanking sequence. Three fixture tests passed. **Live SRA access was subsequently validated for
+ERR1700690**, but this protein produced no assembly. Complete emitted nucleotide FASTAs and GFA graphs are retained,
 with the configured variant cap; unambiguous end extension does not guarantee a
 full original contig. This method is separate from official identifier mapping
 and LOGAN searches. The wrapper, external settings, provenance and limitations
 are documented in `docs/workflow.md`; see `SAUTE_installation_20261112` in the
 consolidated evidence and the [NCBI SAUTE documentation](https://github.com/ncbi/SKESA#saute---sequence-assembly-using-target-enrichment)
 and [SAUTE paper](https://doi.org/10.1186/s12859-021-04174-9).
+
+The completed **SRC_ERR1700690_515029** trial used genetic code 11 (explicitly
+chosen by the user), 16 threads and an initial estimate of 8 billion distinct
+k-mers. It read all **101,295,036 mates / 50,647,518 pairs** and finished in
+**57m25s**, exit code 0, without repeated Bloom-filter resizing. The automatic
+primary/secondary k-mers were 75/27 nt. No reads were clipped. SAUTE found
+**24 candidate seeds at 24 target positions**, with no periodic positions or
+masked target residues, but reported **Length 0/0 and zero variants**. Both
+nucleotide FASTAs and the graph are empty.
+
+Inspection of the matching release source establishes rejection before any seed
+started an assembly path. The two pre-start rejection checks concern primary-graph
+connectivity and poorly aligned seed ends; the log does not distinguish their
+contributions. Final target-coverage filtering cannot explain this zero-length
+result. Local seed similarity does not prove the exact target exists in the run.
+The next diagnostic would require per-seed rejection counters; no further assembly
+was launched. See `SAUTE_SRC_ERR1700690_515029_completed_20261113` in the consolidated
+evidence for source-code references, fingerprints and individual timings.
 
 ### MERC — Marine Eukaryotic Reference Catalog
 

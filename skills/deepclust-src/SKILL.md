@@ -55,7 +55,8 @@ Reuse the documented cache and original release. Check live receipts before repo
 For explicitly requested raw-read reconstruction, use `assemble_sra_protein.py`
 and NCBI `saute_prot` as described in the memo. Require an explicit genetic code;
 retain complete graph/FASTA outputs as new assembly candidates. The installed
-binary passed a synthetic assembly test; live SRA retrieval is not yet validated.
+binary passed a synthetic assembly test and live retrieval of ERR1700690. That
+protein trial produced no assembly; inspect the memo before interpreting seed counts.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source
 contigs with CDS or sequence-remapped newer assemblies. Record new verified steps and
 failed approaches in this source's memo and synchronize the installed and repository copies.
