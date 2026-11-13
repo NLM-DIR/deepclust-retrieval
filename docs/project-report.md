@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-12"
+date: "Updated 2026-11-13"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -12,19 +12,6 @@ query proteins to original nucleotide records, completed example results, and
 the limits of those results. Its figures distinguish sequence data, identifier
 relationships and reusable caches. Source-specific failures and incomplete
 validation remain explicit.
-
-The IMG scaffold queue is complete: **72,081 of 72,081 requested scaffolds**
-are now cached. The final 21 were recovered from three complete original project
-FASTAs after activating renewed Data Portal credentials. Their 17,193 nt passed
-exact-ID, full-length and nucleotide checksum checks. The three assemblies
-(2,210,567,051 bytes total) remain in the common project cache.
-
-A subsequent deduplicated mapping/cache audit covers **100,163 of 109,599 IMG
-proteins with full original scaffolds**, three with viral regions only and 9,433
-with no recovered nucleotide record. This combines current cache entries with
-previously validated exports; it is not a new consolidated sequence export.
-The new automatic all-input retrieval job is preparing that export and retries
-remaining official mapping/download routes, retaining explicit unresolved reasons.
 
 <p><strong>Contents</strong></p>
 <div class="toc"></div>
@@ -746,10 +733,9 @@ checksums: `DeepClust_accession_cluster_index_20261111.direct_only_lookup`.
 `search_hmm_shards.py` provides `prepare`, `submit`, `worker` and `merge` modes;
 all paths, worker counts and scheduler resources are external in
 `config/hmm-shard-search.example.json`. It streams `blastdbcmd -entry all
--outfmt %f` into HMMER `hmmsearch`, retaining no extracted FASTA. This route
-supports one HMM per run. Multiple HMMs cannot reuse a non-rewindable target
-stdin stream; a bounded sequence-batch implementation would be needed to
-avoid reading the entire database separately for each model.
+-outfmt %f` into HMMER `hmmsearch`, retaining no extracted FASTA. The `hmmsearch` mode supports one HMM per streamed run. For a multi-model
+library, the `hmmscan` mode uses pressed model indexes and streams each protein
+shard once; its statistical search space is the model library.
 
 The November 13 farm test uses Pfam **PF03354.22 / TerL_ATPase**, a 178-position
 terminase large-subunit ATPase-domain model downloaded from the official
@@ -814,20 +800,58 @@ to-HMMER smoke test retained a short X-containing record, excluded a 100,001-res
 record and recovered the model consensus. See evidence records
 `Terminase_HMM_length_filter_20261113` and `DeepClust_length_outliers_20261113`.
 
-The 5,204 representative hits are being prepared for member-level validation.
-The cluster index identifies 4,393 clusters with **1,972,607 member rows**;
-811 additional IDs require exact matching in the sequence Parquet. A shared
-lookup plan covers 4,839 candidate row groups. This is a planned scope, not a
-completed extraction count. The user requested **50 parallel farm jobs** that
-stream sequences directly from Parquet through the length filter into HMMER,
-without an intermediate FASTA. Every member receives its own HMM score.
-The streaming implementation passed an actual HMMER test, including X retention
-and overlength exclusion. Submission is awaiting the explicit E-value search-space
-setting; the model and GA bit-score cutoff are unchanged.
+The terminase project was stopped by the user after the representative scan.
+Its 50-job member-validation plan was prepared and tested but **never submitted**.
+No terminase jobs remain active. The unfinished sequence-extraction files were
+removed when the workflow changed to direct Parquet streaming. Completed
+representative results and validation receipts remain available.
 
 Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
 [HMM download](https://www.ebi.ac.uk/interpro/api/entry/pfam/PF03354/?annotation=hmm),
 [HMMER manual](https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.4/documentation/man/hmmsearch.man.in).
+
+## Recombinase HMM-library scan project
+
+This is a separate project from the stopped terminase work. Its input is the
+user-supplied `bork.68subfam.hmm.gz`, uploaded on November 13, with SHA-256
+`0df151d2e8793ea5e1861221ad8e6180ef618935b2c137e293a25068ddc5e805`.
+Local inspection found **68 distinct protein HMMs**, all with GA score cutoffs;
+42 also contain TC/NC cutoffs. Model lengths range from **52 to 548 positions**.
+Names include `cas1`, `huh_y1`, `huh_y2`, `ser_ce`, `ser_lsr` and `ser_tn`.
+The supplied filenames and model descriptions identify this library; an external
+publication or release provenance has not been established.
+
+HMMER 3.4 `hmmpress` successfully built the `.h3m`, `.h3i`, `.h3f` and `.h3p`
+library indexes: 68 names and 42 model accessions. The source, uncompressed
+models, indexes, inventory and checksums are under
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/model_library/`.
+The library and its validation files occupy about **19 MB**.
+
+The prepared route is **BLAST representative shard → sequence stream → configured
+length filter → hmmscan against all 68 models**. It reads each representative
+shard once and writes no intermediate FASTA. The planned target is all
+**1,697,450,317 representatives in 53 physical shards**. The approved input rule
+allows X and excludes length >100,000; each model's embedded GA values supply
+the sequence/domain cutoffs. Farm array **1769107925** was submitted on
+November 13 at 14:43 EST, with **53 parallel tasks** and eight slots per task.
+Dependent merge job **1769107926** checks every completion receipt and checksum
+before publishing combined results. No intermediate FASTA is written.
+The production scan is running; final hit counts are not yet available.
+
+Unlike `hmmsearch`, `hmmscan` treats the model library as its statistical database.
+Its sequence and independent-domain E-values therefore use **68 models**, while
+conditional domain E-values use the relevant reported models for each protein.
+They must not be described as E-values scaled to 1.697 billion protein targets.
+GA acceptance uses model-specific bit scores. Raw hmmscan tables are retained;
+normalized tables keep protein accession as `target` and HMM name as `model`,
+with model descriptions explicitly labeled.
+
+A synthetic library test generated 68 model-consensus sequences in memory and
+streamed them to `hmmscan`: **120 sequence-hit rows and 116 domain-hit rows** in
+about **3.3 seconds**. Multiple cross-model hits are expected in this diagnostic.
+These are synthetic validation results, not DeepClust scan counts or a runtime
+estimate for the complete database. See `Recombinase_HMM_library_20261113` in the
+consolidated evidence file.
 
 # 3. Retrieval results and how to interpret them
 

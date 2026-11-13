@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from search_hmm_shards import merge, sha
+from search_hmm_shards import merge, sha, normalize_scan, rows, model_records
 
 
 class HmmMergeTests(unittest.TestCase):
@@ -32,6 +32,23 @@ class HmmMergeTests(unittest.TestCase):
             run=Path(tmp);(run/'manifest.json').write_text(json.dumps(dict(volumes=[dict(prefix='missing')])) )
             with self.assertRaises(FileNotFoundError):merge(run)
             self.assertFalse((run/'summary.json').exists())
+
+    def test_scan_orientation_preserves_model_and_protein_coordinates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);raw=root/'raw';out=root/'normalized'
+            raw.write_text('model PFtest 178 protein - 500 1e-9 45 0 1 1 2e-12 2e-9 44 0 1 178 300 477 299 478 0.99 model description\n')
+            normalize_scan(raw,out,22);r=list(rows(out,22))[0]
+            self.assertEqual(r[:6],['protein','-','500','model','PFtest','178'])
+            self.assertEqual(r[15:19],['1','178','300','477'])
+            self.assertEqual(r[-1],'model description')
+            raw.write_text('model PFtest protein - 1e-9 45 0 2e-9 44 0 1 1 0 0 1 1 1 1 model description\n')
+            normalize_scan(raw,out,18);self.assertEqual(list(rows(out,18))[0][:4],['protein','-','model','PFtest'])
+
+    def test_library_models_need_unique_names_but_accessions_are_optional(self):
+        text='HMMER3/f\nNAME a\nLENG 10\nGA 20 20;\n//\nHMMER3/f\nNAME b\nLENG 20\nGA 30 30;\n//'
+        self.assertEqual(len(model_records(text)),2)
+        self.assertEqual(model_records(text)[0]['ACC'],'')
+        with self.assertRaisesRegex(ValueError,'Duplicate'):model_records(text.replace('NAME b','NAME a'))
 
 
 if __name__=='__main__':unittest.main()

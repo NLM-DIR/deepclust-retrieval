@@ -17,7 +17,7 @@ cache contents are external inputs.
 - [Persistent caches, authentication and recovery](docs/cache-and-recovery.md)
 - [Globus: JGI staging, transfers and cache integration](docs/globus-jgi.md)
 - [Script cleanup review](docs/script-review.json)
-- [Full project report (PDF)](reports/project_report.pdf)
+- [Report directory and topic PDFs](reports/project_report.pdf)
 - [Editable report source](docs/project-report.md) · [Supporting evidence and validation](data/project-evidence.json)
 - [Detailed procedures for each database](skills/deepclust-retrieval/references/databases.md)
 
@@ -116,3 +116,20 @@ files. Record exact releases, official identifier relationships, checksums,
 timings, failures and limitations. Credentials belong in private external files.
 Update documentation and meaningful regression tests when behavior changes.
 See [AGENTS.md](AGENTS.md) for the project contract.
+
+### Rebuild the PDF directory
+
+Edit `docs/project-report.md` as the canonical source and maintain statistics in
+`data/project-evidence.json`. The section map is
+`config/project-report-sections.json`. Build the master directory and all topic
+PDFs together; do not overwrite the master with the single-document renderer.
+
+```bash
+.venv/bin/python tools/build_project_report.py \
+  --source docs/project-report.md \
+  --config config/project-report-sections.json \
+  --output-dir reports \
+  --renderer tools/render_project_report.py \
+  --font-dir /usr/share/fonts/dejavu \
+  --pdfinfo /usr/bin/pdfinfo
+```

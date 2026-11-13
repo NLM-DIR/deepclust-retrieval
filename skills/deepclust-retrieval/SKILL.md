@@ -222,3 +222,7 @@ Use explicit job paths/accessions. Generic defaults and pinned source settings a
 For the representative HMM search and requested length count, read
 [the length-filter procedure](references/hmm-length-filter.md). The current
 rule permits X and excludes only length >100,000; X counting/listing is cancelled.
+
+For multiple HMMs, such as the recombinase library, read
+[the library-scan procedure](references/hmm-library-scans.md). It distinguishes
+hmmscan statistics, streaming, model cutoffs and the separate scan projects.

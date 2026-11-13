@@ -2,9 +2,1025 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Report_PDF_directory_20261113": {
+      "status": "complete",
+      "source_sha256": "761264655cebcdb5e995a4665148bc73ef826c8fef2b3b489c7a851962feb5eb",
+      "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
+      "master": {
+        "path": "project_report.pdf",
+        "pages": 1,
+        "sha256": "9d2ccbfa345191308b0d1237de0425844be4dca3b926a3027d9a682e6f6ae67d"
+      },
+      "sections": [
+        {
+          "id": "01-installation-data",
+          "title": "Installation and reference data",
+          "path": "sections/01-installation-data.pdf",
+          "pages": 2,
+          "bytes": 68245,
+          "sha256": "d36b1f39d0d11f1e1086e587954dadec5e3ab2fa895ba8742ec8578882222867"
+        },
+        {
+          "id": "02-workflow",
+          "title": "Query-to-protein and nucleotide workflow",
+          "path": "sections/02-workflow.pdf",
+          "pages": 3,
+          "bytes": 546928,
+          "sha256": "e15e8ae6cdb04c8746c6a137f81db7fb6083968dd4debb6cfca574caaf52d194"
+        },
+        {
+          "id": "03-diamond-comparisons",
+          "title": "DIAMOND searches and representative-versus-full comparisons",
+          "path": "sections/03-diamond-comparisons.pdf",
+          "pages": 10,
+          "bytes": 686134,
+          "sha256": "739a115926e1dba55356ff4c9eded380d70c1bc060ea301991a83a81240c1889"
+        },
+        {
+          "id": "04-hmm-searches",
+          "title": "HMM search methods and completed terminase results",
+          "path": "sections/04-hmm-searches.pdf",
+          "pages": 2,
+          "bytes": 67626,
+          "sha256": "53abee04ca89d0d8b9a3a9a703e2bcc4df32b9be66e09ce209e557f79dc2126d"
+        },
+        {
+          "id": "05-recombinases",
+          "title": "Recombinase HMM-library scan project",
+          "path": "sections/05-recombinases.pdf",
+          "pages": 1,
+          "bytes": 64817,
+          "sha256": "b74377fc76287a524c8e024844afbe53f9551295b980ed40d9ba31096dbbe165"
+        },
+        {
+          "id": "06-retrieval-results",
+          "title": "Retrieval results and counting units",
+          "path": "sections/06-retrieval-results.pdf",
+          "pages": 7,
+          "bytes": 90953,
+          "sha256": "9fe9eae26e8df6098bd38777514e632562d9894b96b1fe0cf01cb61925881863"
+        },
+        {
+          "id": "07-nr-retrieval",
+          "title": "NCBI NR nucleotide retrieval",
+          "path": "sections/07-nr-retrieval.pdf",
+          "pages": 2,
+          "bytes": 66781,
+          "sha256": "9c98121b0a2c15534bf4992008fee29225476dbb64e8aa5a420726f5847453b1"
+        },
+        {
+          "id": "08-img-m",
+          "title": "IMG/M mapping and scaffold retrieval",
+          "path": "sections/08-img-m.pdf",
+          "pages": 3,
+          "bytes": 72451,
+          "sha256": "bcbb2d469a297cf62774b4118fa9fb182d4309761fa04e0497d37f9da0500dd8"
+        },
+        {
+          "id": "09-img-vr",
+          "title": "IMG/VR catalogue and original host scaffolds",
+          "path": "sections/09-img-vr.pdf",
+          "pages": 2,
+          "bytes": 68309,
+          "sha256": "932caed3f78c99614c93716052fc762cea707f82bf7a07026182ec23a8fdd6e6"
+        },
+        {
+          "id": "10-mgnify",
+          "title": "MGnify occurrences and source assemblies",
+          "path": "sections/10-mgnify.pdf",
+          "pages": 3,
+          "bytes": 71434,
+          "sha256": "10760c1a4eca9cff1b01f5147a5b956ab953a6748b7208e9fff8f975a0d4e2cb"
+        },
+        {
+          "id": "11-metaclust",
+          "title": "Metaclust identifiers and original sources",
+          "path": "sections/11-metaclust.pdf",
+          "pages": 1,
+          "bytes": 64347,
+          "sha256": "99a9343096adde26018340216513f34a27e8f748dd4d82aaeac0242abf6af744"
+        },
+        {
+          "id": "12-agnostos",
+          "title": "AGNOSTOS source mapping and assemblies",
+          "path": "sections/12-agnostos.pdf",
+          "pages": 3,
+          "bytes": 59948,
+          "sha256": "758838af70467c4d5830cfea582e926dcad4d9339f445095fa0a7ec49a07e40c"
+        },
+        {
+          "id": "13-src-merc",
+          "title": "SRC and MERC candidate-contig searches",
+          "path": "sections/13-src-merc.pdf",
+          "pages": 3,
+          "bytes": 263558,
+          "sha256": "79de82c932dea63a35282e927885947ba4916fe2d3d801c57a940d1a38733d4a"
+        },
+        {
+          "id": "14-other-providers",
+          "title": "Other source-specific retrieval routes",
+          "path": "sections/14-other-providers.pdf",
+          "pages": 2,
+          "bytes": 66985,
+          "sha256": "38623be54d45c690066e907f21b6611b62b65f3c360ed90aaf30df1979586f3e"
+        },
+        {
+          "id": "15-caches",
+          "title": "Data sources, caches and access-layer review",
+          "path": "sections/15-caches.pdf",
+          "pages": 4,
+          "bytes": 600887,
+          "sha256": "4c343ed3f4b7eabc162a2e1fd8c9b7e216228d0a011db74d527c57ec546ad403"
+        },
+        {
+          "id": "16-validation",
+          "title": "Validation and scientific interpretation",
+          "path": "sections/16-validation.pdf",
+          "pages": 2,
+          "bytes": 48001,
+          "sha256": "8497e289e6b76d07d8b94224b785da1925f3b215d93c28c18f65faeff2bc5600"
+        },
+        {
+          "id": "17-hashes-nr",
+          "title": "Whole-protein hashes and NR classification",
+          "path": "sections/17-hashes-nr.pdf",
+          "pages": 6,
+          "bytes": 82314,
+          "sha256": "904a3628c3be1d9ebc3060a427745d789695de785448c929c14ca62c6c44317a"
+        },
+        {
+          "id": "18-provenance",
+          "title": "Reproducibility, releases and references",
+          "path": "sections/18-provenance.pdf",
+          "pages": 3,
+          "bytes": 80045,
+          "sha256": "d8f0198e222fc766bd5d4706c0adc18fed26cd58d9b9f8b265dafe1ef3474ad5"
+        },
+        {
+          "id": "19-img-interfaces",
+          "title": "IMG interfaces, authentication and recovery",
+          "path": "sections/19-img-interfaces.pdf",
+          "pages": 4,
+          "bytes": 76612,
+          "sha256": "8cd69a8b7d0f88318d6f3b366f5262733b2345bfd45a0d118de4376e162ab31a"
+        }
+      ],
+      "updated": "2026-11-13T19:44:49.032352+00:00"
+    },
+    "Recombinase_HMM_library_20261113": {
+      "updated": "2026-11-13T19:43:57.825812+00:00",
+      "status": "running",
+      "production_settings": "User approved model-specific GA; X allowed; exclude length >100000",
+      "library_manifest": {
+        "status": "complete",
+        "created": "2026-11-13T19:33:16.727667+00:00",
+        "source": "/home/tolstoy/DEEPCLUST.dir/bork.68subfam.hmm.gz",
+        "library": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/model_library/bork.68subfam.hmm",
+        "models": [
+          {
+            "NAME": "cas1",
+            "DESC": "Casposon",
+            "LENG": "296",
+            "ALPH": "amino",
+            "DATE": "Thu Mar  7 08:29:05 2019",
+            "GA": "59.38 59.38"
+          },
+          {
+            "NAME": "huh_y1",
+            "LENG": "333",
+            "ALPH": "amino",
+            "DATE": "Mon Mar 11 16:31:54 2019",
+            "GA": "31.5 31.5"
+          },
+          {
+            "NAME": "huh_y2",
+            "LENG": "386",
+            "ALPH": "amino",
+            "DATE": "Mon Mar 11 15:47:46 2019",
+            "GA": "50.42 50.42"
+          },
+          {
+            "NAME": "ser_ce",
+            "DESC": "c2_n1ser",
+            "LENG": "189",
+            "ALPH": "amino",
+            "DATE": "Fri Nov 16 11:52:32 2018",
+            "GA": "106.90 106.90"
+          },
+          {
+            "NAME": "ser_lsr",
+            "DESC": "c3_n1ser",
+            "LENG": "548",
+            "ALPH": "amino",
+            "DATE": "Fri Nov 16 11:52:35 2018",
+            "GA": "185.10 185.10"
+          },
+          {
+            "NAME": "ser_tn",
+            "DESC": "c1_n1ser",
+            "LENG": "426",
+            "ALPH": "amino",
+            "DATE": "Wed Mar 20 15:27:31 2019",
+            "GA": "77.25 77.25"
+          },
+          {
+            "NAME": "DDE_1",
+            "ACC": "PF03184.18",
+            "DESC": "DDE superfamily endonuclease",
+            "LENG": "176",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:19:55 2017",
+            "GA": "20.10 20.10;",
+            "TC": "20.10 20.10;",
+            "NC": "20.00 20.00;"
+          },
+          {
+            "NAME": "DDE_2",
+            "ACC": "PF02914.14",
+            "DESC": "Bacteriophage Mu transposase",
+            "LENG": "219",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:18:39 2017",
+            "GA": "20.30 20.30;",
+            "TC": "21.60 20.90;",
+            "NC": "20.00 19.20;"
+          },
+          {
+            "NAME": "DDE_3",
+            "ACC": "PF13358.5",
+            "DESC": "DDE superfamily endonuclease",
+            "LENG": "146",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:42:13 2017",
+            "GA": "27.30 27.30;",
+            "TC": "27.30 27.30;",
+            "NC": "27.20 27.20;"
+          },
+          {
+            "NAME": "DDE_5",
+            "ACC": "PF13546.5",
+            "DESC": "DDE superfamily endonuclease",
+            "LENG": "273",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:39:22 2017",
+            "GA": "27.00 27.00;",
+            "TC": "27.00 27.00;",
+            "NC": "26.80 26.90;"
+          },
+          {
+            "NAME": "DDE_Tnp_1",
+            "ACC": "PF01609.20",
+            "DESC": "Transposase DDE domain",
+            "LENG": "214",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:43:39 2017",
+            "GA": "23.00 23.00;",
+            "TC": "23.00 23.00;",
+            "NC": "22.90 22.90;"
+          },
+          {
+            "NAME": "DDE_Tnp_1_2",
+            "ACC": "PF13586.5",
+            "DESC": "Transposase DDE domain",
+            "LENG": "90",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:40:13 2017",
+            "GA": "27.00 27.00;",
+            "TC": "27.00 27.00;",
+            "NC": "26.90 26.80;"
+          },
+          {
+            "NAME": "DDE_Tnp_1_3",
+            "ACC": "PF13612.5",
+            "DESC": "Transposase DDE domain",
+            "LENG": "155",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:39:57 2017",
+            "GA": "27.00 27.00;",
+            "TC": "27.00 27.00;",
+            "NC": "26.90 26.90;"
+          },
+          {
+            "NAME": "DDE_Tnp_1_4",
+            "ACC": "PF13701.5",
+            "DESC": "Transposase DDE domain group 1",
+            "LENG": "435",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:41:56 2017",
+            "GA": "28.10 28.10;",
+            "TC": "28.10 28.10;",
+            "NC": "28.00 28.00;"
+          },
+          {
+            "NAME": "DDE_Tnp_1_5",
+            "ACC": "PF13737.5",
+            "DESC": "Transposase DDE domain",
+            "LENG": "112",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:42:33 2017",
+            "GA": "27.00 27.00;",
+            "TC": "27.10 27.40;",
+            "NC": "26.50 26.80;"
+          },
+          {
+            "NAME": "DDE_Tnp_1_6",
+            "ACC": "PF13751.5",
+            "DESC": "Transposase DDE domain",
+            "LENG": "125",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:44:17 2017",
+            "GA": "25.10 25.10;",
+            "TC": "25.10 25.10;",
+            "NC": "25.00 25.00;"
+          },
+          {
+            "NAME": "DDE_Tnp_1_7",
+            "ACC": "PF13843.5",
+            "DESC": "Transposase IS4",
+            "LENG": "350",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:47:17 2017",
+            "GA": "21.60 21.60;",
+            "TC": "21.60 21.60;",
+            "NC": "21.50 21.50;"
+          },
+          {
+            "NAME": "DDE_Tnp_2",
+            "ACC": "PF04693.11",
+            "DESC": "Archaeal putative transposase ISC1217",
+            "LENG": "327",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:26:12 2017",
+            "GA": "20.20 20.20;",
+            "TC": "20.20 20.20;",
+            "NC": "20.10 20.10;"
+          },
+          {
+            "NAME": "DDE_Tnp_4",
+            "ACC": "PF13359.5",
+            "DESC": "DDE superfamily endonuclease",
+            "LENG": "158",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:41:55 2017",
+            "GA": "24.80 24.80;",
+            "TC": "24.80 24.80;",
+            "NC": "24.70 24.70;"
+          },
+          {
+            "NAME": "DDE_Tnp_IS1",
+            "ACC": "PF03400.12",
+            "DESC": "IS1 transposase",
+            "LENG": "131",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:26:56 2017",
+            "GA": "20.90 20.90;",
+            "TC": "21.00 20.90;",
+            "NC": "20.70 20.80;"
+          },
+          {
+            "NAME": "DDE_Tnp_IS1595",
+            "ACC": "PF12762.6",
+            "DESC": "ISXO2-like transposase domain",
+            "LENG": "153",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:36:13 2017",
+            "GA": "27.00 27.00;",
+            "TC": "27.00 27.00;",
+            "NC": "26.90 26.90;"
+          },
+          {
+            "NAME": "DDE_Tnp_IS240",
+            "ACC": "PF13610.5",
+            "DESC": "DDE domain",
+            "LENG": "140",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:40:15 2017",
+            "GA": "27.00 27.00;",
+            "TC": "27.00 27.00;",
+            "NC": "26.90 26.90;"
+          },
+          {
+            "NAME": "DDE_Tnp_IS66",
+            "ACC": "PF03050.13",
+            "DESC": "Transposase IS66 family",
+            "LENG": "282",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:29:36 2017",
+            "GA": "22.30 22.30;",
+            "TC": "22.30 22.30;",
+            "NC": "22.20 22.20;"
+          },
+          {
+            "NAME": "DDE_Tnp_ISAZ013",
+            "ACC": "PF07592.10",
+            "DESC": "Rhodopirellula transposase DDE domain",
+            "LENG": "308",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:30:11 2017",
+            "GA": "23.90 23.90;",
+            "TC": "23.90 24.00;",
+            "NC": "23.80 23.70;"
+          },
+          {
+            "NAME": "DDE_Tnp_ISL3",
+            "ACC": "PF01610.16",
+            "DESC": "Transposase",
+            "LENG": "240",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:28:39 2017",
+            "GA": "21.10 21.10;",
+            "TC": "21.10 21.10;",
+            "NC": "21.00 21.00;"
+          },
+          {
+            "NAME": "DDE_Tnp_Tn3",
+            "ACC": "PF01526.16",
+            "DESC": "Tn3 transposase DDE domain",
+            "LENG": "389",
+            "ALPH": "amino",
+            "DATE": "Wed Jan 18 16:40:46 2017",
+            "GA": "20.70 20.70;",
+            "TC": "20.70 20.70;",
+            "NC": "20.60 20.60;"
+          },
+          {
+            "NAME": "DEDD_Tnp_IS110",
+            "ACC": "PF01548.16",
+            "DESC": "Transposase",
+            "LENG": "155",
+            "ALPH": "amino",
+            "DATE": "Wed Jan 18 17:20:10 2017",
+            "GA": "29.00 29.00;",
+            "TC": "29.00 29.00;",
+            "NC": "28.90 28.90;"
+          },
+          {
+            "NAME": "Gemini_AL1",
+            "ACC": "PF00799.19",
+            "DESC": "Geminivirus Rep catalytic domain",
+            "LENG": "114",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:19:39 2017",
+            "GA": "21.10 21.10;",
+            "TC": "21.10 21.20;",
+            "NC": "21.00 20.90;"
+          },
+          {
+            "NAME": "MobA_MobL",
+            "ACC": "PF03389.14",
+            "DESC": "MobA/MobL family",
+            "LENG": "225",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:21:45 2017",
+            "GA": "25.80 25.80;",
+            "TC": "25.90 25.90;",
+            "NC": "25.70 25.70;"
+          },
+          {
+            "NAME": "Mob_Pre",
+            "ACC": "PF01076.18",
+            "DESC": "Plasmid recombination enzyme",
+            "LENG": "196",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:19:39 2017",
+            "GA": "25.50 25.50;",
+            "TC": "25.60 25.70;",
+            "NC": "25.30 25.40;"
+          },
+          {
+            "NAME": "OrfB_IS605",
+            "ACC": "PF01385.18",
+            "DESC": "Probable transposase",
+            "LENG": "120",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:29:35 2017",
+            "GA": "26.90 26.90;",
+            "TC": "26.90 26.90;",
+            "NC": "26.80 26.80;"
+          },
+          {
+            "NAME": "PDDEXK_2",
+            "ACC": "PF12784.6",
+            "DESC": "PD-(D/E)XK nuclease family transposase",
+            "LENG": "229",
+            "ALPH": "amino",
+            "DATE": "Fri Jan 20 19:35:29 2017",
+            "GA": "27.40 27.40;",
+            "TC": "27.40 27.50;",
+            "NC": "27.30 27.30;"
+          },
+          {
+            "NAME": "Phage_GPA",
+            "ACC": "PF05840.12",
+            "DESC": "Bacteriophage replication gene A protein (GPA)",
+            "LENG": "318",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:20:44 2017",
+            "GA": "31.40 31.40;",
+            "TC": "31.70 31.70;",
+            "NC": "30.90 30.90;"
+          },
+          {
+            "NAME": "Phage_integrase",
+            "ACC": "PF00589.21",
+            "DESC": "Phage integrase family",
+            "LENG": "172",
+            "ALPH": "amino",
+            "DATE": "Fri Jan 20 23:30:54 2017",
+            "GA": "22.80 22.80;",
+            "TC": "22.80 22.80;",
+            "NC": "22.70 22.70;"
+          },
+          {
+            "NAME": "Relaxase",
+            "ACC": "PF03432.13",
+            "DESC": "Relaxase/Mobilisation nuclease domain",
+            "LENG": "242",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:24:31 2017",
+            "GA": "24.10 24.10;",
+            "TC": "24.10 24.10;",
+            "NC": "24.00 24.00;"
+          },
+          {
+            "NAME": "Rep_1",
+            "ACC": "PF01446.16",
+            "DESC": "Replication protein",
+            "LENG": "237",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:18:18 2017",
+            "GA": "26.00 26.00;",
+            "TC": "27.40 26.70;",
+            "NC": "24.90 24.40;"
+          },
+          {
+            "NAME": "Rep_2",
+            "ACC": "PF01719.16",
+            "DESC": "Plasmid replication protein",
+            "LENG": "182",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:22:55 2017",
+            "GA": "25.00 25.00;",
+            "TC": "26.20 29.00;",
+            "NC": "23.00 24.70;"
+          },
+          {
+            "NAME": "Rep_N",
+            "ACC": "PF08724.9",
+            "DESC": "Rep protein catalytic domain like",
+            "LENG": "186",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:22:02 2017",
+            "GA": "21.30 21.30;",
+            "TC": "22.20 44.70;",
+            "NC": "20.00 19.70;"
+          },
+          {
+            "NAME": "rve",
+            "ACC": "PF00665.25",
+            "DESC": "Integrase core domain",
+            "LENG": "119",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 06:22:29 2017",
+            "GA": "30.20 30.20;",
+            "TC": "30.20 30.20;",
+            "NC": "30.10 30.10;"
+          },
+          {
+            "NAME": "rve_2",
+            "ACC": "PF13333.5",
+            "DESC": "Integrase core domain",
+            "LENG": "52",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:35:46 2017",
+            "GA": "21.90 21.90;",
+            "TC": "21.90 21.90;",
+            "NC": "21.80 21.80;"
+          },
+          {
+            "NAME": "rve_3",
+            "ACC": "PF13683.5",
+            "DESC": "Integrase core domain",
+            "LENG": "67",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:50:10 2017",
+            "GA": "26.50 26.50;",
+            "TC": "26.50 26.50;",
+            "NC": "26.40 26.40;"
+          },
+          {
+            "NAME": "Tn7_Tnp_TnsA_N",
+            "ACC": "PF08722.10",
+            "DESC": "TnsA endonuclease N terminal",
+            "LENG": "88",
+            "ALPH": "amino",
+            "DATE": "Fri Jan 20 19:18:00 2017",
+            "GA": "25.50 25.50;",
+            "TC": "25.70 25.60;",
+            "NC": "25.40 25.40;"
+          },
+          {
+            "NAME": "Transposase_20",
+            "ACC": "PF02371.15",
+            "DESC": "Transposase IS116/IS110/IS902 family",
+            "LENG": "87",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 08:48:59 2017",
+            "GA": "21.30 21.30;",
+            "TC": "21.30 21.30;",
+            "NC": "21.20 21.20;"
+          },
+          {
+            "NAME": "Transposase_21",
+            "ACC": "PF02992.13",
+            "DESC": "Transposase family tnp2",
+            "LENG": "213",
+            "ALPH": "amino",
+            "DATE": "Wed Jan 18 22:20:20 2017",
+            "GA": "28.60 28.60;",
+            "TC": "28.60 28.60;",
+            "NC": "28.50 28.50;"
+          },
+          {
+            "NAME": "Transposase_31",
+            "ACC": "PF04754.11",
+            "DESC": "Putative transposase, YhgA-like",
+            "LENG": "204",
+            "ALPH": "amino",
+            "DATE": "Fri Jan 20 19:11:49 2017",
+            "GA": "20.40 20.40;",
+            "TC": "20.40 20.40;",
+            "NC": "20.30 20.30;"
+          },
+          {
+            "NAME": "Transposase_mut",
+            "ACC": "PF00872.17",
+            "DESC": "Transposase, Mutator family",
+            "LENG": "381",
+            "ALPH": "amino",
+            "DATE": "Sat Jan 21 05:32:14 2017",
+            "GA": "19.70 19.70;",
+            "TC": "19.70 19.70;",
+            "NC": "19.60 19.60;"
+          },
+          {
+            "NAME": "TrwC",
+            "ACC": "PF08751.10",
+            "DESC": "TrwC relaxase",
+            "LENG": "296",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:24:15 2017",
+            "GA": "24.50 24.50;",
+            "TC": "24.90 25.70;",
+            "NC": "24.10 24.30;"
+          },
+          {
+            "NAME": "Viral_Rep",
+            "ACC": "PF02407.15",
+            "DESC": "Putative viral replication protein",
+            "LENG": "82",
+            "ALPH": "amino",
+            "DATE": "Thu Jan 19 11:20:18 2017",
+            "GA": "26.00 26.00;",
+            "TC": "26.20 26.50;",
+            "NC": "24.20 25.60;"
+          },
+          {
+            "NAME": "Arch1",
+            "LENG": "344",
+            "ALPH": "amino",
+            "DATE": "Wed May  3 21:56:32 2017",
+            "GA": "250.00 250.00"
+          },
+          {
+            "NAME": "Arch2",
+            "LENG": "338",
+            "ALPH": "amino",
+            "DATE": "Wed May  3 22:36:12 2017",
+            "GA": "200.00 200.00"
+          },
+          {
+            "NAME": "Int_BPP-1",
+            "LENG": "422",
+            "ALPH": "amino",
+            "DATE": "Wed May  3 18:53:28 2017",
+            "GA": "250.00 250.00"
+          },
+          {
+            "NAME": "Int_Brujita",
+            "LENG": "328",
+            "ALPH": "amino",
+            "DATE": "Wed May  3 15:36:34 2017",
+            "GA": "250.00 250.00"
+          },
+          {
+            "NAME": "TnpR",
+            "LENG": "439",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 13:06:28 2017",
+            "GA": "300.00 300.00"
+          },
+          {
+            "NAME": "Int_CTnDOT",
+            "LENG": "402",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 09:56:43 2017",
+            "GA": "216.00 216.00"
+          },
+          {
+            "NAME": "Candidate",
+            "LENG": "298",
+            "ALPH": "amino",
+            "DATE": "Wed May  3 16:14:56 2017",
+            "GA": "250.00 250.00"
+          },
+          {
+            "NAME": "Cyan",
+            "LENG": "315",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 12:51:49 2017",
+            "GA": "237.00 237.00"
+          },
+          {
+            "NAME": "Int_Des",
+            "LENG": "342",
+            "ALPH": "amino",
+            "DATE": "Thu May  4 13:50:27 2017",
+            "GA": "200.00 200.00"
+          },
+          {
+            "NAME": "IntKX",
+            "LENG": "331",
+            "ALPH": "amino",
+            "DATE": "Thu May  4 13:11:44 2017",
+            "GA": "250.00 250.00"
+          },
+          {
+            "NAME": "Integron",
+            "LENG": "290",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 10:03:19 2017",
+            "GA": "271.00 271.00"
+          },
+          {
+            "NAME": "Myc",
+            "LENG": "362",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 18:50:47 2017",
+            "GA": "200.00 200.00"
+          },
+          {
+            "NAME": "Int_P2",
+            "LENG": "276",
+            "ALPH": "amino",
+            "DATE": "Fri Apr 28 14:43:01 2017",
+            "GA": "200.00 200.00"
+          },
+          {
+            "NAME": "RitA",
+            "LENG": "421",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 14:06:26 2017",
+            "GA": "270.00 270.00"
+          },
+          {
+            "NAME": "RitB",
+            "LENG": "312",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 14:18:55 2017",
+            "GA": "250.00 250.00"
+          },
+          {
+            "NAME": "RitC",
+            "LENG": "336",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 13:56:53 2017",
+            "GA": "300.00 300.00"
+          },
+          {
+            "NAME": "Int_SXT",
+            "LENG": "398",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 09:51:16 2017",
+            "GA": "300.00 300.00"
+          },
+          {
+            "NAME": "Int_Tn916",
+            "LENG": "375",
+            "ALPH": "amino",
+            "DATE": "Wed May  3 22:06:25 2017",
+            "GA": "211.00 211.00"
+          },
+          {
+            "NAME": "TnpA",
+            "LENG": "394",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 10:09:50 2017",
+            "GA": "300.00 300.00"
+          },
+          {
+            "NAME": "Xer",
+            "LENG": "303",
+            "ALPH": "amino",
+            "DATE": "Tue May  2 15:38:26 2017",
+            "GA": "230.00 230.00"
+          }
+        ],
+        "model_count": 68,
+        "all_models_have_GA": true,
+        "command": [
+          "/usr/local/hmmer/3.4/bin/hmmpress",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/model_library/bork.68subfam.hmm"
+        ],
+        "files": {
+          "bork.68subfam.hmm": {
+            "bytes": 8258236,
+            "sha256": "de619e5fb8d735dcb176eeb9b6224d7613b2e901a211052a029b66545cacf75e"
+          },
+          "bork.68subfam.hmm.gz": {
+            "bytes": 1680832,
+            "sha256": "0df151d2e8793ea5e1861221ad8e6180ef618935b2c137e293a25068ddc5e805"
+          },
+          "bork.68subfam.hmm.h3f": {
+            "bytes": 1599383,
+            "sha256": "cb864aafaa5eb79adc65821653f0fd38eecbebe4d63f3066dfc74feba70ff98c"
+          },
+          "bork.68subfam.hmm.h3i": {
+            "bytes": 4194,
+            "sha256": "6af61ac8e2523cd400b9b8a293f0c470d0b6698a75bb4e6864c1e855ce819031"
+          },
+          "bork.68subfam.hmm.h3m": {
+            "bytes": 3426634,
+            "sha256": "4b637c20a88fb681a1e9559885a25dee4f6f7de5485b47496926ee43d8f15e2d"
+          },
+          "bork.68subfam.hmm.h3p": {
+            "bytes": 4018363,
+            "sha256": "131e5d49983f774864f678a5268c9ed3b4c11c9b4b27ee44727d3437d65412b9"
+          },
+          "hmmpress.log": {
+            "bytes": 674,
+            "sha256": "ee52130620e195e9b86a03cb884cfc76f21882a83e5ffd8880addeb58a78a22a"
+          },
+          "hmmstat.txt": {
+            "bytes": 6867,
+            "sha256": "73104eef3e73cb06dd9849bbd4411b1cdc9df8baccf3e8ac414e0b07542969e9"
+          }
+        }
+      },
+      "synthetic_library_test": {
+        "status": "complete",
+        "command": [
+          "/usr/local/hmmer/3.4/bin/hmmscan",
+          "--cpu",
+          "5",
+          "--cut_ga",
+          "--noali",
+          "-Z",
+          "68",
+          "-o",
+          "/dev/null",
+          "--tblout",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/library_smoke_test/hits.tbl",
+          "--domtblout",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/library_smoke_test/domains.tbl",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/model_library/bork.68subfam.hmm",
+          "-"
+        ],
+        "models": 68,
+        "synthetic_queries": 68,
+        "sequence_hit_rows": 120,
+        "domain_hit_rows": 116,
+        "elapsed_seconds": 3.3099084212444723,
+        "retained_fasta": false,
+        "model_sha256": "de619e5fb8d735dcb176eeb9b6224d7613b2e901a211052a029b66545cacf75e"
+      },
+      "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run",
+      "submission": {
+        "array_job_id": "1769107925",
+        "array_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/logs",
+          "-N",
+          "recombinase_hmm",
+          "-t",
+          "1-53",
+          "-tc",
+          "53",
+          "-pe",
+          "multicore",
+          "8",
+          "-l",
+          "h_rt=24:00:00,h_vmem=8G,m_mem_free=8G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/worker.sh"
+        ],
+        "submitted": "2026-11-13T19:43:15.534158+00:00",
+        "merge_job_id": "1769107926",
+        "merge_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/logs",
+          "-N",
+          "recombinase_merge",
+          "-hold_jid",
+          "1769107925",
+          "-l",
+          "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/merge.sh"
+        ]
+      },
+      "manifest_sha256": "20d4e83aadbb992857f45ea1d3de77082f9c003a6cd433604349f097bfe4c7e5",
+      "pipeline_test": {
+        "status": "complete",
+        "summary": {
+          "status": "complete",
+          "finished": "2026-11-13T19:38:19.145418+00:00",
+          "model": {
+            "library": "bork.68subfam.hmm",
+            "count": 68
+          },
+          "shards": 1,
+          "qc": {
+            "input_records": 70,
+            "retained_records": 69,
+            "excluded_records": 1
+          },
+          "cluster_expansion": null,
+          "searched_sequences": 69,
+          "outputs": {
+            "hits": {
+              "path": "hits.tsv",
+              "rows": 120,
+              "sha256": "06b54e42ed326779c480f3a43b9a3c1b2786b17705a7cc1cc98c9ad13ba36bbf"
+            },
+            "domains": {
+              "path": "domains.tsv",
+              "rows": 116,
+              "sha256": "39448bd56369d4c75fc2b5311262ed89765e20f26c5c2d833191f4635e3247e3"
+            },
+            "excluded": {
+              "path": "excluded.tsv.gz",
+              "rows": 1,
+              "sha256": "af28b2c047dc2efc0453e59af564a33a84baa96663e5e8724062005a490d3f4d"
+            }
+          },
+          "threshold": "Pfam model GA sequence and domain bit-score cutoffs",
+          "evalue_policy": "hmmscan compares each protein against the full 68-model library. Sequence/independent-domain E-values use that model count; conditional domain E-values are per protein. These are not hmmsearch E-values scaled to all representative proteins.",
+          "wall_seconds": 3.79723,
+          "summed_worker_seconds": 3.2558690472505987
+        },
+        "sequence_orientation": {
+          "shard": "1",
+          "target": "cas1-consensus",
+          "target_accession": "-",
+          "model": "cas1",
+          "model_accession": "-",
+          "sequence_evalue": "2e-144",
+          "sequence_score": "472.7",
+          "sequence_bias": "0.5",
+          "best_domain_independent_evalue": "2.2e-144",
+          "best_domain_score": "472.6",
+          "best_domain_bias": "0.5",
+          "expected_domains": "1.0",
+          "regions": "1",
+          "clusters": "0",
+          "overlaps": "0",
+          "envelopes": "1",
+          "domains": "1",
+          "reported_domains": "1",
+          "included_domains": "1",
+          "model_description": "Casposon"
+        },
+        "production_fasta_written": false
+      }
+    },
     "Terminase_HMM_member_stream_20261113": {
-      "updated": "2026-11-13T19:20:01.354954+00:00",
-      "status": "ready_awaiting_search_space_setting",
+      "updated": "2026-11-13T19:39:06.597209+00:00",
+      "status": "stopped_by_user_not_submitted",
       "configuration": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/config_members_stream.json",
       "plan": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/terminase_hmm_reps_20261113/member_stream_plan.json",
       "plan_sha256": "44bba52335f4b533f5fae4a7ab5c5ad5a9d353e7b08693c6846a8ec3ad27185e",

@@ -1,5 +1,8 @@
 # Representative HMM length filter and Parquet length count
 
+The terminase project was stopped by the user on November 13. Its member-scan
+plan was never submitted. Do not resume that project without a new instruction.
+
 Latest user instructions on November 13 supersede the earlier X exclusion:
 exclude only proteins longer than 100,000 residues, allow X, and stop X
 counting/listing. Do not trim sequences. Do not apply this search filter to

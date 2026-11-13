@@ -20,7 +20,9 @@
     "worker_resources": "h_rt=04:00:00,h_vmem=8G,m_mem_free=8G",
     "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
     "max_parallel_jobs": 53,
-    "slots": 8
+    "slots": 8,
+    "job_name": "hmm_search",
+    "merge_job_name": "hmm_merge"
   },
   "sequence_filter": "exclude_length_gt",
   "filter_executable": "/path/to/filter_fasta_length",

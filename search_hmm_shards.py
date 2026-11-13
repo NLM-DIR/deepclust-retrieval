@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search one HMM against BLAST volumes via streaming FASTA on SGE."""
+"""Search HMM profiles against streamed BLAST or Parquet proteins on SGE."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime
@@ -43,6 +43,16 @@ def rows(path,fields):
             yield values[:fields]+[' '.join(values[fields:])]
 
 
+def normalize_scan(source,destination,nfields):
+    """Keep proteins as target and HMMs as model in the shared output schema."""
+    width=2 if nfields==18 else 3
+    with destination.open('w') as handle:
+        handle.write('# hmmscan normalized to protein target / HMM model; trailing description belongs to model\n')
+        for fields in rows(source,nfields):
+            fields[:2*width]=fields[width:2*width]+fields[:width]
+            handle.write(' '.join(fields)+'\n')
+
+
 def worker(run,task):
     m=json.loads((run/'manifest.json').read_text());cfg=m['config'];volume=m['volumes'][task-1]
     for name,digest in m['frozen_files'].items():
@@ -59,11 +69,13 @@ def worker(run,task):
     extract=volume['extract_command'] if 'extract_command' in volume else [cfg['blastdbcmd'],'-db',volume['prefix'],'-entry','all','-outfmt','%f']
     filter_command=[str(run/'filter_fasta_length'),str(cfg['length_limit']),str(prefix.with_suffix('.qc.json')),
                     str(prefix.with_suffix('.excluded.tsv.gz'))]
-    search=[cfg['hmmsearch'],'--tformat','fasta','--cpu',str(cfg['hmm_threads']),
-            '-Z',str(m['total_sequences']),'--cut_ga','--noali',
+    engine=cfg.get('engine','hmmsearch')
+    search=[cfg[engine],'--tformat' if engine=='hmmsearch' else '--qformat','fasta','--cpu',str(cfg['hmm_threads']),
+            '-Z',str(m['total_sequences'] if engine=='hmmsearch' else len(m['models'])),'--cut_ga','--noali',
             '--tblout',str(prefix.with_suffix('.hits.partial')),
-            '--domtblout',str(prefix.with_suffix('.domains.partial')),
-            str(run/'model.hmm'),'-']
+            '--domtblout',str(prefix.with_suffix('.domains.partial'))]
+    if engine=='hmmscan':search+=['-o','/dev/null']
+    search+=[str(run/'model.hmm'),'-']
     state=dict(status='running',task=task,started=now(),hostname=socket.getfqdn(),
                volume=volume['prefix'],extract_command=extract,filter_command=filter_command,search_command=search,
                manifest_sha256=sha(run/'manifest.json'),job_id=os.environ.get('JOB_ID'))
@@ -95,13 +107,24 @@ def worker(run,task):
             expected_records=extracted['cluster_members'];state['extraction']=extracted
         if not qc['complete'] or qc['input_records']!=expected_records or qc['input_records']!=qc['retained_records']+qc['excluded_records'] or qc['length_limit']!=cfg['length_limit']:
             raise RuntimeError('Filter counts do not reconcile with input records')
-        log=prefix.with_suffix('.hmm.log').read_text()
-        count=re.search(r'Target sequences:\s+(\d+)',log)
-        if not count or int(count[1])!=qc['retained_records'] or '[ok]' not in log:
-            raise RuntimeError('HMMER target count/completion does not match retained input records')
+        if engine=='hmmsearch':
+            log=prefix.with_suffix('.hmm.log').read_text();count=re.search(r'Target sequences:\s+(\d+)',log)
+            if not count or int(count[1])!=qc['retained_records'] or '[ok]' not in log:
+                raise RuntimeError('HMMER target count/completion does not match retained input records')
+        else:
+            for name in ['hits','domains']:
+                table=prefix.with_suffix('.'+name+'.partial')
+                with table.open('rb') as handle:
+                    handle.seek(max(0,table.stat().st_size-4096));tail=handle.read()
+                if b'# [ok]' not in tail:raise RuntimeError('hmmscan completion marker missing')
         outputs={}
         for name,nfields in [('hits',18),('domains',22)]:
-            partial=prefix.with_suffix('.'+name+'.partial');count=sum(1 for _ in rows(partial,nfields))
+            partial=prefix.with_suffix('.'+name+'.partial')
+            if engine=='hmmscan':
+                raw=prefix.with_suffix('.'+name+'.hmmscan.tbl');partial.replace(raw)
+                normalize_scan(raw,partial,nfields)
+                outputs[name+'_hmmscan']=dict(path=raw.name,sha256=sha(raw))
+            count=sum(1 for _ in rows(partial,nfields))
             final=prefix.with_suffix('.'+name+'.tbl');partial.replace(final)
             outputs[name]=dict(path=final.name,sha256=sha(final),rows=count)
         for name,suffix in [('qc','.qc.json'),('excluded','.excluded.tsv.gz')]:
@@ -139,6 +162,8 @@ def merge(run):
     headers={
         'hits':'target target_accession model model_accession sequence_evalue sequence_score sequence_bias best_domain_independent_evalue best_domain_score best_domain_bias expected_domains regions clusters overlaps envelopes domains reported_domains included_domains description'.split(),
         'domains':'target target_accession target_length model model_accession model_length sequence_evalue sequence_score sequence_bias domain_index domain_count shard_conditional_evalue independent_evalue domain_score domain_bias model_start model_end target_start target_end envelope_start envelope_end accuracy description'.split()}
+    if m.get('config',{}).get('engine')=='hmmscan':
+        headers['hits'][-1]='model_description';headers['domains'][-1]='model_description'
     outputs={}
     for name,nfields in [('hits',18),('domains',22)]:
         partial=run/(name+'.partial.tsv');count=0
@@ -173,16 +198,32 @@ def merge(run):
     else:qc=None
     save(run/'summary.json',dict(status='complete',finished=now(),model=m['model'],shards=len(receipts),qc=qc,cluster_expansion=expansion,
         searched_sequences=sum(r['target_sequences'] for r in receipts),outputs=outputs,
-        threshold='Pfam model GA sequence and domain bit-score cutoffs',
+        threshold='Model-specific GA sequence and domain bit-score cutoffs',
         evalue_policy=m.get('evalue_policy','Sequence and independent-domain E-values use the original unfiltered global sequence count, a conservative search space. Conditional domain E-values remain explicitly shard-local.'),
         wall_seconds=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(m['created'])).total_seconds(),
         summed_worker_seconds=sum(r['elapsed_seconds'] for r in receipts)))
 
 
+def model_records(text):
+    result=[]
+    for block in text.split('//'):
+        if not block.strip():continue
+        if not block.strip().startswith('HMMER3'):raise ValueError('Expected HMMER3 model')
+        values={}
+        for key in ['NAME','ACC','DESC','LENG','GA','DATE']:
+            match=re.search(r'^'+key+r'\s+(.+)$',block,re.M);values[key]=match[1] if match else ''
+        if not values['NAME'] or not values['LENG']:raise ValueError('Missing model name or length')
+        result.append(values)
+    if len({m['NAME'] for m in result})!=len(result):raise ValueError('Duplicate model names')
+    return result
+
+
 def validate_config(cfg):
     model=Path(cfg['model']).read_text()
-    if len(re.findall(r'^HMMER3',model,re.M))!=1 or not re.search(r'^GA\s',model,re.M):
-        raise ValueError('Require one HMMER3 model with curated GA cutoffs')
+    engine=cfg.get('engine','hmmsearch');models=model_records(model)
+    if engine not in ('hmmsearch','hmmscan'):raise ValueError('Unsupported HMMER engine')
+    if engine=='hmmsearch' and len(models)!=1:raise ValueError('hmmsearch stdin requires one model; use a pressed library with hmmscan for multiple models')
+    if not models or any(not m.get('GA') for m in models):raise ValueError('All models require GA cutoffs')
     if cfg['hmm_threads']<1 or cfg['scheduler']['slots']<cfg['hmm_threads']+3:
         raise ValueError('Allocate HMM workers plus master, length filter and sequence producer slots')
     if cfg['sequence_filter']!='exclude_length_gt':raise ValueError('Only explicit length filtering is supported')
@@ -193,7 +234,7 @@ def validate_config(cfg):
 def prepare(config):
     cfg=json.loads(config.read_text());model=validate_config(cfg);run=Path(cfg['output']);run.mkdir()
     volumes=leaf_volumes(cfg['database'])
-    if len(volumes)*12+25>=1000:raise ValueError('This file count requires explicit user approval and a different layout')
+    if len(volumes)*(16 if cfg.get('engine')=='hmmscan' else 13)+35>=1000:raise ValueError('This file count requires explicit user approval and a different layout')
     def describe(prefix):
         info=subprocess.check_output([cfg['blastdbcmd'],'-db',prefix,'-info'],text=True)
         match=re.search(r'([\d,]+) sequences; ([\d,]+) total residues',info)
@@ -209,7 +250,7 @@ def prepare(config):
     total=int(re.search(r'([\d,]+) sequences;',master)[1].replace(',',''))
     if total!=sum(v['sequences'] for v in volumes):raise ValueError('Master and shard sequence counts differ')
     (run/'database_info.txt').write_text(master)
-    freeze_run(config,cfg,run,model,volumes,total,['hmmsearch','blastdbcmd'],[],
+    freeze_run(config,cfg,run,model,volumes,total,[cfg.get('engine','hmmsearch'),'blastdbcmd'],[],
         'BLAST index SHA256 and all core volume sizes/mtimes; no full .psq/.phr content hashing',
         'Sequence and independent-domain E-values use the original unfiltered global sequence count, a conservative search space. Conditional domain E-values remain explicitly shard-local.')
 
@@ -243,33 +284,37 @@ def prepare_parquet(config):
             '--plan-file',str(run/'cluster_plan.json'),'--plan-task',str(i)]
         volumes.append(dict(prefix=str(source),sequences=None,extract_command=extract,
             extraction_receipt=prefix.name+'.json',fingerprints=fingerprints,clusters=len(targets)))
-    freeze_run(config,cfg,run,model,volumes,total,['hmmsearch','python'],extra,
+    freeze_run(config,cfg,run,model,volumes,total,[cfg.get('engine','hmmsearch'),'python'],extra,
         'Sequence/index Parquet sizes and mtimes; frozen hit SHA256 and representative completion receipt',
         'Sequence and independent-domain E-values use explicit -Z '+str(total)+'. Conditional domain E-values remain explicitly shard-local.')
 
 
 def freeze_run(config,cfg,run,model,volumes,total,executable_keys,extra_files,fingerprint_policy,evalue_policy):
     sources=[(Path(__file__),'runner.py'),(Path(__file__).with_name('search_diamond_shards.py'),'search_diamond_shards.py'),(Path(cfg['model']),'model.hmm'),(config,'config.json'),(Path(cfg['filter_executable']),'filter_fasta_length')]+extra_files
+    if cfg.get('engine')=='hmmscan':
+        sources.extend((Path(cfg['model']+suffix),'model.hmm'+suffix) for suffix in ['.h3m','.h3i','.h3f','.h3p'])
+        evalue_policy='hmmscan compares each protein against the full '+str(len(model_records(model)))+'-model library. Sequence/independent-domain E-values use that model count; conditional domain E-values are per protein. These are not hmmsearch E-values scaled to all representative proteins.'
     for source,name in sources:shutil.copy2(source,run/name)
     manifest=dict(created=now(),config=cfg,total_sequences=total,volumes=volumes,
-        model={key:re.search(r'^'+key+r'\s+(.+)$',model,re.M)[1] for key in ['NAME','ACC','DESC','LENG','GA','DATE']},
+        model=model_records(model)[0] if len(model_records(model))==1 else dict(library=Path(cfg['model']).name,count=len(model_records(model))),
+        models=model_records(model),
         executables={key:dict(path=cfg[key],sha256=sha(cfg[key])) for key in executable_keys},
         frozen_files={name:sha(run/name) for _,name in sources},
         input_fingerprint_policy=fingerprint_policy,evalue_policy=evalue_policy)
     save(run/'manifest.json',manifest)
     for mode in ['worker','merge']:
         (run/(mode+'.sh')).write_text('#!/bin/bash\nset -eu\nexec '+shlex.join([cfg['python'],str(run/'runner.py'),mode,'--run',str(run)])+'\n')
-    print(json.dumps(dict(prepared=str(run),shards=len(volumes),sequences=total,estimated_files=len(volumes)*13+35)))
+    print(json.dumps(dict(prepared=str(run),shards=len(volumes),sequences=total,estimated_files=len(volumes)*(16 if cfg.get('engine')=='hmmscan' else 13)+35)))
 
 
 def submit(run):
     if (run/'submission.json').exists():raise ValueError('Submission already recorded')
     m=json.loads((run/'manifest.json').read_text());cfg=m['config'];s=cfg['scheduler'];(run/'logs').mkdir(exist_ok=True)
     base=[s['qsub'],'-clear','-terse','-P',s['project'],'-q',s['queue'],'-S',s['shell'],'-wd',str(run),'-o',str(run/'logs'),'-e',str(run/'logs')]
-    cmd=base+['-N','terminase_hmm','-t','1-'+str(len(m['volumes'])),'-tc',str(min(s['max_parallel_jobs'],len(m['volumes']))),'-pe',s['parallel_environment'],str(s['slots']),'-l',s['worker_resources'],str(run/'worker.sh')]
+    cmd=base+['-N',s['job_name'],'-t','1-'+str(len(m['volumes'])),'-tc',str(min(s['max_parallel_jobs'],len(m['volumes']))),'-pe',s['parallel_environment'],str(s['slots']),'-l',s['worker_resources'],str(run/'worker.sh')]
     array=subprocess.check_output(cmd,text=True).strip().split('.')[0]
     receipt=dict(array_job_id=array,array_command=cmd,submitted=now());save(run/'submission.json',receipt)
-    cmd=base+['-N','terminase_merge','-hold_jid',array,'-l',s['merge_resources'],str(run/'merge.sh')]
+    cmd=base+['-N',s['merge_job_name'],'-hold_jid',array,'-l',s['merge_resources'],str(run/'merge.sh')]
     merge_id=subprocess.check_output(cmd,text=True).strip();receipt.update(merge_job_id=merge_id,merge_command=cmd);save(run/'submission.json',receipt)
     print(json.dumps(receipt,indent=2))
 

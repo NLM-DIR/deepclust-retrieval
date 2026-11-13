@@ -1,0 +1,102 @@
+{
+  "base_url": "https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports",
+  "source_url": "https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/project-report.md",
+  "evidence_url": "https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/project-evidence.json",
+  "sections": [
+    {
+      "id": "01-installation-data",
+      "title": "Installation and reference data",
+      "start": "# 1. Project purpose, installation and reference data"
+    },
+    {
+      "id": "02-workflow",
+      "title": "Query-to-protein and nucleotide workflow",
+      "start": "# 2. From query sequences to linked FASTA records"
+    },
+    {
+      "id": "03-diamond-comparisons",
+      "title": "DIAMOND searches and representative-versus-full comparisons",
+      "start": "## Example search and counting units"
+    },
+    {
+      "id": "04-hmm-searches",
+      "title": "HMM search methods and completed terminase results",
+      "start": "## Profile-HMM searches against the existing BLAST database"
+    },
+    {
+      "id": "05-recombinases",
+      "title": "Recombinase HMM-library scan project",
+      "start": "## Recombinase HMM-library scan project"
+    },
+    {
+      "id": "06-retrieval-results",
+      "title": "Retrieval results and counting units",
+      "start": "# 3. Retrieval results and how to interpret them"
+    },
+    {
+      "id": "07-nr-retrieval",
+      "title": "NCBI NR nucleotide retrieval",
+      "start": "# 4. Provider-specific retrieval routes and unresolved problems"
+    },
+    {
+      "id": "08-img-m",
+      "title": "IMG/M mapping and scaffold retrieval",
+      "start": "## IMG/M: current protein-to-scaffold mapping and direct DNA export"
+    },
+    {
+      "id": "09-img-vr",
+      "title": "IMG/VR catalogue and original host scaffolds",
+      "start": "## IMG/VR: catalogue sequences and original host context"
+    },
+    {
+      "id": "10-mgnify",
+      "title": "MGnify occurrences and source assemblies",
+      "start": "## MGnify: complete occurrence lookup, source assemblies and release misses"
+    },
+    {
+      "id": "11-metaclust",
+      "title": "Metaclust identifiers and original sources",
+      "start": "## Metaclust: accession systems and exact original sources"
+    },
+    {
+      "id": "12-agnostos",
+      "title": "AGNOSTOS source mapping and assemblies",
+      "start": "## AGNOSTOS: source mapping and original-assembly availability"
+    },
+    {
+      "id": "13-src-merc",
+      "title": "SRC and MERC candidate-contig searches",
+      "start": "## SRC and MERC: candidate searches versus original parents"
+    },
+    {
+      "id": "14-other-providers",
+      "title": "Other source-specific retrieval routes",
+      "start": "## Other source-specific routes"
+    },
+    {
+      "id": "15-caches",
+      "title": "Data sources, caches and access-layer review",
+      "start": "# 5. Data sources, cache architecture and reuse"
+    },
+    {
+      "id": "16-validation",
+      "title": "Validation and scientific interpretation",
+      "start": "# 6. Validation and scientific interpretation"
+    },
+    {
+      "id": "17-hashes-nr",
+      "title": "Whole-protein hashes and NR classification",
+      "start": "# 7. Whole-protein hash comparison and NR classification"
+    },
+    {
+      "id": "18-provenance",
+      "title": "Reproducibility, releases and references",
+      "start": "# 8. Reproducibility, source releases and references"
+    },
+    {
+      "id": "19-img-interfaces",
+      "title": "IMG interfaces, authentication and recovery",
+      "start": "# Appendix. Current interfaces and recovery procedures"
+    }
+  ]
+}
