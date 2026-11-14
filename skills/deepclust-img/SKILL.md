@@ -5,6 +5,22 @@ description: "Retrieve source nucleotide records from JGI IMG protein accessions
 
 # JGI IMG retrieval
 
+## Cache misses require source lookup
+
+For a requested protein-to-nucleotide mapping, nucleotide record or scaffold
+length, query compatible permanent caches first. If the requested information
+is missing, continue directly to the source database using its documented
+access method and available credentials; do not stop at "not cached" or ask
+permission merely to perform that lookup. If a taxon/project identifier is
+missing locally, attempt provider-side identifier/project discovery before
+reporting it unresolved. Cache misses are not evidence of source absence.
+Persist verified new relationships and retrieved records in the common provider
+cache with source provenance. Report the actual source result or concrete
+blocker (for example authentication, service failure or unresolved identifiers),
+and distinguish methods attempted from those unavailable. Respect existing
+bulk-download/file-count approvals. Do not substitute protein length times
+three for an observed full nucleotide contig/scaffold length.
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
@@ -20,6 +36,20 @@ and whether a design with fewer files is available. General approval to perform
 a task does not authorize an undisclosed large file count. If file creation
 unexpectedly grows into thousands, stop the affected producer and ask before
 continuing; do not silently allow uncontrolled proliferation.
+
+## Use the existing access scripts
+
+Start with the maintained retrieval entry points; do not replace them with
+ad hoc cache-only SQL checks. `retrieve_nucleotides.py` dispatches protein IDs;
+`retrieve_img_batch.py` combines common caches, online mapping and full-scaffold
+retrieval. `map_img_requested_proteins.py` obtains scaffold IDs and lengths from
+IMG for known-taxon proteins. For missing project metadata,
+`jgi_download_metadata.py` queries the JGI Data Portal and saves its inventory;
+`img_scaffold_web.py` implements the individual IMG detail-page access used by
+the mapping/retrieval scripts. Resolve current paths through
+`scripts/deepclust/layout.json` and pass explicit external configuration.
+The batch mapper requires a verified numeric taxon: do not invent one or
+claim it performed an online lookup when it stopped at local taxon resolution.
 
 ## Complete input reporting and automatic retrieval
 

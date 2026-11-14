@@ -5,6 +5,22 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## Cache misses require source lookup
+
+For a requested protein-to-nucleotide mapping, nucleotide record or scaffold
+length, query compatible permanent caches first. If the requested information
+is missing, continue directly to the source database using its documented
+access method and available credentials; do not stop at "not cached" or ask
+permission merely to perform that lookup. If a taxon/project identifier is
+missing locally, attempt provider-side identifier/project discovery before
+reporting it unresolved. Cache misses are not evidence of source absence.
+Persist verified new relationships and retrieved records in the common provider
+cache with source provenance. Report the actual source result or concrete
+blocker (for example authentication, service failure or unresolved identifiers),
+and distinguish methods attempted from those unavailable. Respect existing
+bulk-download/file-count approvals. Do not substitute protein length times
+three for an observed full nucleotide contig/scaffold length.
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**

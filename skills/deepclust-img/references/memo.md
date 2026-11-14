@@ -1,5 +1,12 @@
 # IMG/M: current batch mapping and full-contig retrieval
 
+## Cache misses require source lookup
+
+Follow the cache-miss rule in the retrieval skill: continue to the documented
+source access scripts when requested mappings, records or lengths are missing
+locally. Report a verified source result or actual remote/discovery blocker,
+not a cache miss as the final outcome. Save verified new data in common caches.
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**

@@ -1,5 +1,12 @@
 # Shared batch retrieval contract
 
+## Cache misses require source lookup
+
+Follow the cache-miss rule in the retrieval skill: continue to the documented
+source access scripts when requested mappings, records or lengths are missing
+locally. Report a verified source result or actual remote/discovery blocker,
+not a cache miss as the final outcome. Save verified new data in common caches.
+
 Select retrieval inputs using the user's stated search rule. For the current
 SRC LOGAN batch, a protein qualifies when its own E-value is strictly < 0.01
 in either the member-refined representative results or the fresh full search.
