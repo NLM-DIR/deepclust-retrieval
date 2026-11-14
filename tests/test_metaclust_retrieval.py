@@ -11,12 +11,11 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from metaclust_genbank import parse_ipg, parse_protein_links, verify_patric_scaffold
-from metaclust_jgi import parse_id, extract_file
-from metaclust_omrgc_contigs import parse_gene, run as run_omrgc
-from metaclust_omrgc_metadata import MD5 as OMRGC_MD5
-from nucleotide_common import direct_accessions, Unresolved, Runner
+from scripts.deepclust.providers.metaclust.metaclust_genbank import parse_ipg, parse_protein_links, verify_patric_scaffold
+from scripts.deepclust.providers.metaclust.metaclust_jgi import parse_id, extract_file
+from scripts.deepclust.providers.metaclust.metaclust_omrgc_contigs import parse_gene, run as run_omrgc
+from scripts.deepclust.providers.metaclust.metaclust_omrgc_metadata import MD5 as OMRGC_MD5
+from scripts.deepclust.common.nucleotide_common import direct_accessions, Unresolved, Runner
 
 
 class MetaclustRetrievalTests(unittest.TestCase):
@@ -33,7 +32,7 @@ class MetaclustRetrievalTests(unittest.TestCase):
                 checksum='0'*32 if bad_checksum else hashlib.md5(data).hexdigest()
                 checks=checksum+'  '+parsed['sample_id']+'.assembly.tsv\n'
                 args=SimpleNamespace(root=run,cache=cache,tara_cache=root/'unused',max_wait_hours=1)
-                with patch('metaclust_omrgc_contigs.Client.text',return_value=checks),patch('metaclust_omrgc_contigs.fetch',return_value=source):
+                with patch('scripts.deepclust.providers.metaclust.metaclust_omrgc_contigs.Client.text',return_value=checks),patch('scripts.deepclust.providers.metaclust.metaclust_omrgc_contigs.fetch',return_value=source):
                     run_omrgc(args)
                 db=sqlite3.connect(out/'state.sqlite');status=db.execute('SELECT status FROM tasks').fetchone()[0];db.close()
                 if bad_checksum:self.assertNotEqual(status,'downloaded')
@@ -54,10 +53,10 @@ class MetaclustRetrievalTests(unittest.TestCase):
     def test_accession_parser_never_sends_uniparc_or_project_id_to_nuccore(self):
         for identifier in ['metaclust_all_UPI0006994416',
                            'metaclust_all_APDOM4702015159_1054818.scaffolds.fasta_scaffold26121_1']:
-            with patch('nucleotide_common.nucleotide_accession',side_effect=AssertionError('Bad nuccore request')):
+            with patch('scripts.deepclust.common.nucleotide_common.nucleotide_accession',side_effect=AssertionError('Bad nuccore request')):
                 with self.assertRaises(Unresolved):
                     direct_accessions(None,identifier,'AA')
-        with patch('nucleotide_common.nucleotide_accession',return_value={'ok':True}) as fetch:
+        with patch('scripts.deepclust.common.nucleotide_common.nucleotide_accession',return_value={'ok':True}) as fetch:
             self.assertEqual(direct_accessions(None,'metaclust_all_ABMH01.1.fsa_nt_gi|175097477|gb|ABMH01190511.1|_1','AA'),[{'ok':True}])
             fetch.assert_called_once_with(None,'ABMH01190511.1')
 

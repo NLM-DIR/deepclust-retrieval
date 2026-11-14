@@ -9,8 +9,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch, MagicMock
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-import merc_logan_tblastn as prototype
+import scripts.deepclust.providers.logan.merc_logan_tblastn as prototype
 from blast_fixture import install_taxonomy_fixture
 
 

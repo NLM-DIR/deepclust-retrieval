@@ -18,7 +18,7 @@ Implemented INSDC, UniParc/GenBank/IPG/PATRIC, original JGI scaffold, and OM-RGC
 Cache: `${METACLUST_CACHE}/`; per-search state remains in that search's `nucleotide_by_db/metaclust/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_metaclust_contigs.py`
+- `scripts/deepclust/providers/metaclust/retrieve_metaclust_contigs.py`
 
 Legacy run source key: `metaclust`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.

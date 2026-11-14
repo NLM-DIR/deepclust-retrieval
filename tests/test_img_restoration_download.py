@@ -9,9 +9,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
 import requests
-from manage_img_restoration import connection, download, download_candidates
+from scripts.deepclust.providers.img.manage_img_restoration import connection, download, download_candidates
 
 
 class RestorationDownloadTests(unittest.TestCase):
@@ -42,7 +41,7 @@ class RestorationDownloadTests(unittest.TestCase):
             db.close()
 
     def test_pair_uses_compatible_queued_versions_instead_of_arbitrary_cache_roles(self):
-        from manage_img_restoration import prepare_cached_plan_pair
+        from scripts.deepclust.providers.img.manage_img_restoration import prepare_cached_plan_pair
         with tempfile.TemporaryDirectory() as temporary:
             db=connection(Path(temporary));cache=Mock()
             for identifier,name,role in [('rna','Ga1_rfam.gff','gff'),('raw','final.contigs.fasta','nucleotide'),('g','42.assembled.gff','gff'),('n','42.assembled.fna','nucleotide')]:
@@ -65,7 +64,7 @@ class RestorationDownloadTests(unittest.TestCase):
             args=SimpleNamespace(root=root,watch=True,max_wait_hours=1,poll_seconds=0,retry_seconds=0,
                                  token_file=root/'token',acquisition_mode='whole_project',
                                  failure_backoff_after=2,failure_backoff_seconds=300)
-            with patch('manage_img_restoration.ProjectCache',return_value=cache),patch('manage_img_restoration.authenticate',return_value={}),patch('manage_img_restoration.time.sleep') as sleep:
+            with patch('scripts.deepclust.providers.img.manage_img_restoration.ProjectCache',return_value=cache),patch('scripts.deepclust.providers.img.manage_img_restoration.authenticate',return_value={}),patch('scripts.deepclust.providers.img.manage_img_restoration.time.sleep') as sleep:
                 download(args,db,{})
             self.assertEqual(cache.fetch.call_count,3)
             self.assertTrue(any(call.args and call.args[0]==300 for call in sleep.call_args_list))

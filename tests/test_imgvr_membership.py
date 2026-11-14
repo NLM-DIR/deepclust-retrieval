@@ -13,9 +13,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 SCRIPTS=Path(__file__).resolve().parents[1]/'scripts/deepclust'
-sys.path.insert(0,str(SCRIPTS))
-from count_imgvr_membership import build_index, count_membership, parse_header
-from img_vr_full_cache import select_files
+from scripts.deepclust.providers.imgvr.count_imgvr_membership import build_index, count_membership, parse_header
+from scripts.deepclust.providers.imgvr.img_vr_full_cache import select_files
 
 
 class MembershipTests(unittest.TestCase):

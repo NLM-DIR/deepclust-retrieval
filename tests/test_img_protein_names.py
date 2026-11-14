@@ -7,17 +7,16 @@ import unittest
 from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from backfill_img_protein_names import run, fetch_names
-from cache_img_protein_names import import_names
-from img_mapping_cache import MappingCache
+from scripts.deepclust.providers.img.backfill_img_protein_names import run, fetch_names
+from scripts.deepclust.providers.img.cache_img_protein_names import import_names
+from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
 
 REPO=Path(__file__).resolve().parents[1]
 
 
 class ProteinNamesTests(unittest.TestCase):
     def setUp(self):
-        self.pool=patch("backfill_img_protein_names.ProcessPoolExecutor",side_effect=lambda max_workers,mp_context:ThreadPoolExecutor(max_workers=max_workers))
+        self.pool=patch("scripts.deepclust.providers.img.backfill_img_protein_names.ProcessPoolExecutor",side_effect=lambda max_workers,mp_context:ThreadPoolExecutor(max_workers=max_workers))
         self.pool.start();self.addCleanup(self.pool.stop)
 
     def test_offline_import_fingerprint_and_idempotence(self):
@@ -52,7 +51,7 @@ class ProteinNamesTests(unittest.TestCase):
                 calls.append([r['native'] for r in rows])
                 return {('1','G2'):dict(gene_name='new')},'https://example.org/table',{}
             cfg['cookie_file']=str(root/'unused.cookies')
-            with patch('backfill_img_protein_names.ImgWeb',return_value=Web()),patch('backfill_img_protein_names.fetch_names',side_effect=fetch),patch('backfill_img_protein_names.time.sleep'):
+            with patch('scripts.deepclust.providers.img.backfill_img_protein_names.ImgWeb',return_value=Web()),patch('scripts.deepclust.providers.img.backfill_img_protein_names.fetch_names',side_effect=fetch),patch('scripts.deepclust.providers.img.backfill_img_protein_names.time.sleep'):
                 run(cfg);run(cfg)
             self.assertEqual(calls,[['G2','G3']])
             status=json.loads((root/'out/status.json').read_text())
@@ -66,18 +65,18 @@ class ProteinNamesTests(unittest.TestCase):
         controls=json.loads((REPO/'scripts/deepclust/source_releases.json').read_text())['img_scaffold_retrieval.py']['queries']['batch_mapping']
         web=type('Web',(),{'base_url':'https://example.org/main.cgi','request':lambda *a: ('page','https://example.org/main.cgi')})()
         records=[dict(GeneID='123',TaxonID='<a href="main.cgi?taxon_oid="></a>',Assembled='assembled',GeneName='hypothetical protein')]
-        with patch('backfill_img_protein_names.table_records',return_value=records):
+        with patch('scripts.deepclust.providers.img.backfill_img_protein_names.table_records',return_value=records):
             names,source,rejected=fetch_names(web,controls,[dict(taxon='1',native='123')])
         self.assertEqual(names,{})
         self.assertEqual(rejected,{('1','123'):'taxon_not_returned'})
         records[0]['GeneID']='999'
-        from nucleotide_common import Unresolved
-        with patch('backfill_img_protein_names.table_records',return_value=records),self.assertRaises(Unresolved):
+        from scripts.deepclust.common.nucleotide_common import Unresolved
+        with patch('scripts.deepclust.providers.img.backfill_img_protein_names.table_records',return_value=records),self.assertRaises(Unresolved):
             fetch_names(web,controls,[dict(taxon='1',native='123')])
 
     def test_parallel_batches_checkpoint_success_even_when_peer_fails(self):
         import threading
-        from nucleotide_common import Unresolved
+        from scripts.deepclust.common.nucleotide_common import Unresolved
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);cache=MappingCache(root/'common.sqlite',1)
             for gene in ['G1','G2']:
@@ -92,11 +91,11 @@ class ProteinNamesTests(unittest.TestCase):
                 barrier.wait(timeout=5)
                 if rows[0]['native']=='G2':raise Unresolved('browser_auth_required','fixture')
                 return {('1','G1'):dict(gene_name='found')},'https://example.org/table',{}
-            with patch('backfill_img_protein_names.ImgWeb',side_effect=lambda *a:Web()),patch('backfill_img_protein_names.fetch_names',side_effect=fetch),self.assertRaises(Unresolved):run(cfg)
+            with patch('scripts.deepclust.providers.img.backfill_img_protein_names.ImgWeb',side_effect=lambda *a:Web()),patch('scripts.deepclust.providers.img.backfill_img_protein_names.fetch_names',side_effect=fetch),self.assertRaises(Unresolved):run(cfg)
             status=json.loads((root/'out/status.json').read_text())
             self.assertEqual(status['outcomes'],dict(found=1,pending=1))
             cfg['workers']=1
-            with patch('backfill_img_protein_names.ImgWeb',side_effect=lambda *a:Web()),patch('backfill_img_protein_names.fetch_names',return_value=({},'https://example.org/table',{})),patch('backfill_img_protein_names.time.sleep'):run(cfg)
+            with patch('scripts.deepclust.providers.img.backfill_img_protein_names.ImgWeb',side_effect=lambda *a:Web()),patch('scripts.deepclust.providers.img.backfill_img_protein_names.fetch_names',return_value=({},'https://example.org/table',{})),patch('scripts.deepclust.providers.img.backfill_img_protein_names.time.sleep'):run(cfg)
             self.assertEqual(json.loads((root/'out/status.json').read_text())['outcomes'],dict(found=1,missing=1))
 
 

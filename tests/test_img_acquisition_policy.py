@@ -7,8 +7,7 @@ import unittest
 from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts/deepclust'
-sys.path.insert(0, str(SCRIPTS))
-from img_project_cache import ProjectCache
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
 
 
 class ImgAcquisitionPolicyTests(unittest.TestCase):
@@ -16,7 +15,7 @@ class ImgAcquisitionPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             cache = ProjectCache(Path(directory) / 'cache')
             project = cache.project('Ga0000001', '3300000001')
-            with patch('img_project_cache.requests.get') as get:
+            with patch('scripts.deepclust.providers.img.img_project_cache.requests.get') as get:
                 for role in ('bundle', 'nucleotide', 'gff'):
                     with self.assertRaisesRegex(ValueError, 'disabled'):
                         cache.fetch(project, role, 'https://files-download.jgi.doe.gov/download_files/fixture/',
@@ -30,7 +29,7 @@ class ImgAcquisitionPolicyTests(unittest.TestCase):
             cache = ProjectCache(root / 'cache'); project = cache.project('Ga0000001')
             source = root / 'fixture.fna'; source.write_text('>contig\nACGT\n')
             cache.fetch(project, 'same_file', source.as_uri(), source.name, 'nucleotide', source.stat().st_size)
-            with patch('img_project_cache.requests.get') as get:
+            with patch('scripts.deepclust.providers.img.img_project_cache.requests.get') as get:
                 _, _, reused = cache.fetch(project, 'same_file', 'https://files-download.jgi.doe.gov/download_files/fixture/',
                                            source.name, 'nucleotide', source.stat().st_size)
             self.assertTrue(reused)
@@ -41,7 +40,7 @@ class ImgAcquisitionPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'uncreated_queue'
             for command in ('restore', 'download'):
-                result = subprocess.run([sys.executable, str(SCRIPTS / 'manage_img_restoration.py'),
+                result = subprocess.run([sys.executable, str(SCRIPTS/'providers/img/manage_img_restoration.py'),
                                          command, '--root', str(root)], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 2)
                 self.assertIn('scaffold_only', result.stderr)

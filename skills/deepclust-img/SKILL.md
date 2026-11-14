@@ -45,7 +45,8 @@ launching a new batch; do not recreate the slower per-protein loop by default.
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
 Use the configured repository checkout (`REPOSITORY`).
-Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
+Use the checkout's themed `scripts/deepclust/` directories for new edits and future jobs;
+see `docs/code-layout.md` and `scripts/deepclust/layout.json` for current paths. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve
 their source files until completion. Commit substantive procedure/code updates

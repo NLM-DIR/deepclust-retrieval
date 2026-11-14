@@ -5,7 +5,7 @@ mapping/name-cache procedure was updated on 2026-11-13. They do not claim comple
 
 | Source | Verified route | Remaining limits |
 |---|---|---|
-| NR | Internal protein-to-nucleotide relationships; public coded_by/IPG/ELink fallback; internal full-record fetch then public nuccore fallback | Explicit reasons for truly missing or failed links; suppressed public WP records can retain internal links |
+| NR | Public IPG first, then internal protein-to-nucleotide relationships; union of both; cached/internal full-record fetch then public nuccore fallback | Explicit reasons for truly missing or failed links; suppressed public WP records can retain internal links |
 | IMG/M | [Expanded Gene List → JSON batch mapping](img-scaffold-retrieval.md), permanent relationships, cached full records and selected-scaffold DNA export | Requires native IDs and known taxa; absent/legacy records are skipped and reported. Mapping is separate from nucleotide download; authentication and file availability can still block retrieval. |
 | MGnify | Full release occurrence Parquet, assembly/analysis mapping, exact source contig | v5 individual-contig endpoint; v4.1 processed assembly download; current-release misses have a completed historical assembly-link investigation; exact legacy gene-to-contig recovery remains unresolved |
 | TOPAZ | Public OSF original MAG GFF/FNA/FAA; exact gene IDs and original parent records | Both example proteins resolved; general source-MAG discovery is not fully automated |

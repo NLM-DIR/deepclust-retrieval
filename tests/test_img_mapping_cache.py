@@ -8,10 +8,9 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs,urlsplit
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_mapping_cache import MappingCache,import_file
-from img_parallel_mapping import ParallelMapper
-from nucleotide_common import Unresolved
+from scripts.deepclust.providers.img.img_mapping_cache import MappingCache,import_file
+from scripts.deepclust.providers.img.img_parallel_mapping import ParallelMapper
+from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
 class MappingTests(unittest.TestCase):
@@ -45,7 +44,7 @@ class MappingTests(unittest.TestCase):
             cfg=dict(mapping_cache=str(path),mapping_cache_timeout_seconds=1)
             mapper=ParallelMapper(cfg,{},1)
             try:
-                with patch('img_parallel_mapping.ImgWeb',side_effect=AssertionError('Unexpected HTTP lookup')):
+                with patch('scripts.deepclust.providers.img.img_parallel_mapping.ImgWeb',side_effect=AssertionError('Unexpected HTTP lookup')):
                     result=mapper.map_rows([dict(protein='SECOND_ALIAS',native='G1',taxon='1')])[0]
             finally:mapper.close()
             self.assertTrue(result['mapping_cache_hit']);self.assertEqual(len(result['links']),2)
@@ -68,7 +67,7 @@ class MappingTests(unittest.TestCase):
             cfg=dict(mapping_cache=str(path),mapping_cache_timeout_seconds=2,base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,retry_delays_seconds=[])
             mapper=ParallelMapper(cfg,dict(metagenome_gene_query=dict(gene_oid='{gene}')),2)
             try:
-                with patch('img_parallel_mapping.ImgWeb',Web),patch('img_parallel_mapping.Page'),patch('img_parallel_mapping.check_gene_identity'),patch('img_parallel_mapping.scaffold_links',return_value=[dict(scaffold='S1',length=10,url='https://example.org/source')]):
+                with patch('scripts.deepclust.providers.img.img_parallel_mapping.ImgWeb',Web),patch('scripts.deepclust.providers.img.img_parallel_mapping.Page'),patch('scripts.deepclust.providers.img.img_parallel_mapping.check_gene_identity'),patch('scripts.deepclust.providers.img.img_parallel_mapping.scaffold_links',return_value=[dict(scaffold='S1',length=10,url='https://example.org/source')]):
                     with self.assertRaises(Unresolved):mapper.map_rows([dict(protein='P1',native='GOOD',taxon='1'),dict(protein='P2',native='BAD',taxon='1')])
             finally:mapper.close()
             c=MappingCache(path,2);self.assertIsNotNone(c.lookup('1','GOOD'));self.assertIsNone(c.lookup('1','BAD'));c.close()

@@ -7,8 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from map_img_requested_proteins import run
+from scripts.deepclust.providers.img.map_img_requested_proteins import run
 
 
 class RequestedMappingTests(unittest.TestCase):
@@ -27,7 +26,7 @@ class RequestedMappingTests(unittest.TestCase):
                     if rows[0]['protein']=='P3' and self.fail: raise RuntimeError('network fixture')
                     return [dict(row=r, links=[], status='unmapped', reason='mapping_unverified', detail='Missing scaffold identifier')
                             if r['protein']=='P2' else dict(row=r, links=[dict(scaffold='S', length=10)]) for r in rows]
-            with patch('map_img_requested_proteins.ParallelMapper', FakeMapper):
+            with patch('scripts.deepclust.providers.img.map_img_requested_proteins.ParallelMapper', FakeMapper):
                 with self.assertRaises(RuntimeError): run(cfg)
                 status=root/'out/status.json';state=json.loads(status.read_text())
                 self.assertEqual((state['mapped_proteins'],state['unmapped_proteins']), (1,1))
@@ -61,7 +60,7 @@ class RequestedMappingTests(unittest.TestCase):
                     if rows[0]['protein'] == 'P3' and self.fail:
                         raise RuntimeError('interrupted')
                     return [dict(row=r, links=[dict(scaffold='S', length=10)]) for r in rows]
-            with patch('map_img_requested_proteins.ParallelMapper', FakeMapper), patch('map_img_requested_proteins.BatchMapper', FakeMapper):
+            with patch('scripts.deepclust.providers.img.map_img_requested_proteins.ParallelMapper', FakeMapper), patch('scripts.deepclust.providers.img.map_img_requested_proteins.BatchMapper', FakeMapper):
                 with self.assertRaises(RuntimeError): run(cfg)
                 self.assertEqual(json.loads((root/'out/status.json').read_text())['processed_proteins'], 2)
                 FakeMapper.fail = False

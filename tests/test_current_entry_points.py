@@ -12,10 +12,8 @@ import unittest
 from unittest.mock import patch
 
 SCRIPTS=Path(__file__).resolve().parents[1]/'scripts/deepclust'
-sys.path.insert(0,str(SCRIPTS))
-import launch_nucleotide_jobs as launcher
-
-spec=importlib.util.spec_from_file_location('representative_entry',SCRIPTS/'LOGAN.search_representatives.py')
+import scripts.deepclust.retrieval.launch_nucleotide_jobs as launcher
+spec=importlib.util.spec_from_file_location('representative_entry',SCRIPTS/'search/LOGAN.search_representatives.py')
 representatives=importlib.util.module_from_spec(spec);spec.loader.exec_module(representatives)
 
 

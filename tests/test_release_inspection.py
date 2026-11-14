@@ -8,8 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from inspect_release_cache import inspect
+from scripts.deepclust.common.inspect_release_cache import inspect
 
 
 POLICY = dict(nucleotide_patterns=['*.fna'], metadata_patterns=['*.tsv'],

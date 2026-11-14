@@ -9,10 +9,9 @@ import tarfile
 import tempfile
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from agnostos_metadata import map_archive
-from agnostos_source_contigs import checked_fasta,extract_records,choose_source,ncbi_contig_aliases,ncbi_isolate_contig_aliases
-from nucleotide_common import direct_accessions,Unresolved
+from scripts.deepclust.providers.agnostos.agnostos_metadata import map_archive
+from scripts.deepclust.providers.agnostos.agnostos_source_contigs import checked_fasta,extract_records,choose_source,ncbi_contig_aliases,ncbi_isolate_contig_aliases
+from scripts.deepclust.common.nucleotide_common import direct_accessions,Unresolved
 
 
 class AgnostosTests(unittest.TestCase):

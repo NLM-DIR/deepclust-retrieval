@@ -8,12 +8,11 @@ import types
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_scaffold_export import fasta_batch, ScaffoldSequences
-from img_missing_fasta import load_report,publish_report,verified_entries
-from download_img_scaffolds import download,read_export_result,fetch_isolated
-from img_scaffold_export_worker import run as export_worker
-from nucleotide_common import Unresolved
+from scripts.deepclust.providers.img.img_scaffold_export import fasta_batch, ScaffoldSequences
+from scripts.deepclust.providers.img.img_missing_fasta import load_report,publish_report,verified_entries
+from scripts.deepclust.providers.img.download_img_scaffolds import download,read_export_result,fetch_isolated
+from scripts.deepclust.providers.img.img_scaffold_export_worker import run as export_worker
+from scripts.deepclust.common.nucleotide_common import Unresolved
 
 MESSAGE='Fasta file not found.'
 ENTRIES=[dict(taxon='1',scaffold='S0',length=4,selection='1 assembled S0',genome_name=''),dict(taxon='1',scaffold='S1',length=7,selection='1 assembled S1',genome_name='')]
@@ -65,7 +64,7 @@ class MissingFastaTests(unittest.TestCase):
                 def __init__(self,*a):self.base_url=cfg['base_url']
                 def request(self,*a):raise AssertionError('Mocked exports must never read the cart')
             result=ScaffoldSequences({('1','S0'):'ACGT'},unavailable={('1','S1'):MISSING})
-            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',return_value=result):
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web),patch('scripts.deepclust.providers.img.download_img_scaffolds.export_existing',return_value=result):
                 state=download(cfg)
             self.assertEqual((state['downloaded_scaffolds'],state['unavailable_scaffolds'],state['processed_scaffolds']),(1,1,2))
             out=Path(cfg['output']);self.assertEqual(verified_entries(out,ENTRIES)[0],[ENTRIES[0]])
@@ -73,7 +72,7 @@ class MissingFastaTests(unittest.TestCase):
             self.assertFalse((out/'cart_cleanup_verified.json').exists())
             receipt=json.loads((out/'download_verified.json').read_text())
             self.assertFalse(receipt['all_snapshot_ids_and_full_lengths_verified']);self.assertTrue(receipt['all_snapshot_ids_accounted_for'])
-            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',side_effect=AssertionError('Already processed records must not be fetched again')):
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web),patch('scripts.deepclust.providers.img.download_img_scaffolds.export_existing',side_effect=AssertionError('Already processed records must not be fetched again')):
                 resumed=download(cfg)
             self.assertEqual((resumed['downloaded_scaffolds'],resumed['unavailable_scaffolds']),(1,1))
             self.assertEqual(len(load_report(cfg['missing_fasta_report'])),1)
@@ -89,9 +88,9 @@ class MissingFastaTests(unittest.TestCase):
                     return '<form method="post"><input name="export_type" value="fna-scaffold"><input type="submit" name="_section_ScaffoldCart_exportFasta" value="Fasta"></form>',url
             def child(command,**kwargs):
                 job=json.loads(Path(command[-1]).read_text())
-                with patch('img_scaffold_export_worker.ImgWeb',Web):export_worker(job)
+                with patch('scripts.deepclust.providers.img.img_scaffold_export_worker.ImgWeb',Web):export_worker(job)
                 return types.SimpleNamespace(returncode=0)
-            with patch('download_img_scaffolds.subprocess.run',side_effect=child):result=fetch_isolated(cfg,ENTRIES)
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.subprocess.run',side_effect=child):result=fetch_isolated(cfg,ENTRIES)
             self.assertEqual(result,{('1','S0'):'ACGT'});self.assertEqual(set(result.unavailable),{('1','S1')})
 
 

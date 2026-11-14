@@ -16,6 +16,22 @@ entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
 
 
 class ProteinIdEntrypointTests(unittest.TestCase):
+    def test_nr_requires_explicit_capability_and_uses_combined_route(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);internal=root/'internal.json'
+            internal.write_text(json.dumps({key:'/fixture/'+key for key in
+                ('cache','public_cache','connection_script','sql_client','fetcher','fetcher_config')}))
+            config=dict(providers={'nr':dict(mapping_mode='public_then_internal',internal_config=str(internal))})
+            plan=entry.make_plan('nr',config,root/'run',root/'cache',root/'sources.json',root/'defaults.json')
+            self.assertTrue(plan['commands'][0][2].endswith('/providers/ncbi/nr_internal_id.py'))
+            self.assertIn('--accessions-only',plan['commands'][0])
+            self.assertIn('--update-run',plan['commands'][0])
+            self.assertFalse((root/'run').exists())
+            config['providers']['nr'].pop('internal_config')
+            self.assertEqual(entry.make_plan('nr',config,root,root,root,root)['blocked_reason'],'NR_internal_configuration_required')
+            config['providers']['nr']['mapping_mode']='public_only'
+            self.assertTrue(entry.make_plan('nr',config,root,root,root,root)['commands'][0][2].endswith('/retrieve_nr_contigs.py'))
+
     def fixture(self,root):
         ids=root/'ids.txt';ids.write_text('GPD_proteome_test_1\nSRC_SRR123456_1\nGPD_proteome_test_1\nnot_a_known_id\n')
         fasta=root/'source.fna';fasta.write_text('>contig1\nACGTACGT\n>contig2\nTTTAAA\n')
@@ -124,7 +140,7 @@ class ProteinIdEntrypointTests(unittest.TestCase):
             cache.close()
 
     def test_accession_only_nr_still_uses_authoritative_mapping(self):
-        import nucleotide_common as common
+        import scripts.deepclust.common.nucleotide_common as common
         class Client:
             def text(self,url):
                 return '<GBSet><GBSeq><GBSeq_accession-version>ABC12345.1</GBSeq_accession-version><GBSeq_sequence>maaa</GBSeq_sequence><GBQualifier><GBQualifier_name>coded_by</GBQualifier_name><GBQualifier_value>AB123456.1:1..12</GBQualifier_value></GBQualifier></GBSeq></GBSet>'
@@ -151,12 +167,12 @@ class ProteinIdEntrypointTests(unittest.TestCase):
             cache.close()
 
     def test_accession_only_mgnify_returns_full_record_without_translation(self):
-        import nucleotide_common as common
+        import scripts.deepclust.common.nucleotide_common as common
         location=dict(assembly_accession='ERZ1',contig_name='C1',start=2,end=3)
         class Client:
             def json(self,url):return dict(sequence='M',study_assembly_contigs=[location])
             def text(self,url):return '>C1\nACGTACGT\n'
-        with patch('nucleotide_common.mgnify_bulk_locations',return_value=None),patch('nucleotide_common.mgnify_pages',return_value=[dict(id='MGYA1',attributes={'pipeline-version':'5.0'})]):
+        with patch('scripts.deepclust.common.nucleotide_common.mgnify_bulk_locations',return_value=None),patch('scripts.deepclust.common.nucleotide_common.mgnify_pages',return_value=[dict(id='MGYA1',attributes={'pipeline-version':'5.0'})]):
             result=common.resolve_mgnify(Client(),'MGYP000001',None,Path('/unused'))
             self.assertEqual(result[0]['sequence'],'ACGTACGT')
             with self.assertRaises(common.Unresolved):common.resolve_mgnify(Client(),'MGYP000001','WRONG',Path('/unused'))

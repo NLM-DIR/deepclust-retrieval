@@ -5,8 +5,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from cache_release_files import acquire, run
+from scripts.deepclust.common.cache_release_files import acquire, run
 
 
 class ReleaseFilesTests(unittest.TestCase):

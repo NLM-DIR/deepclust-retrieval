@@ -63,7 +63,7 @@ class NRCategoryTest(unittest.TestCase):
             labels=['Unclassified','Animals','Plants','Fungi','Protists','Bacteria','Archaea','Viruses']
             anchors={str(t):dict(category=c,name=names[t]) for t,c in [(33208,1),(33090,2),(4751,3),(2759,4),(2,5),(2157,6),(10239,7)]}
             config=dict(output_dir=str(output),db_prefix=str(root/'nr'),blastdbcmd=shutil.which('blastdbcmd'),input_receipt=str(input_receipt),cxx=shutil.which('g++'),decoder_command=[shutil.which('gzip'),'-dc','{input}'],prefix_bits=8,workers=2,progress_every=1,heartbeat_seconds=0.1,metadata_timeout=30,request_timeout=30,download_attempts=1,retry_seconds=0,duckdb_memory_limit='256MB',duckdb_threads=2,duckdb_temp_directory=str(root/'ducktmp'),output_format='parquet',categories=labels,taxonomy=dict(cache_dir=str(cache),url='fixture',md5_url='fixture',max_taxid=1000000,max_lineage_depth=100,eukaryota_taxid=2759,major_eukaryote_taxids=[33208,33090,4751],unresolved_name_tokens=['unclassified','uncultured','unidentified','environmental'],anchors=anchors))
-            cfg=root/'job.json';cfg.write_text(json.dumps(config));command=[sys.executable,str(ROOT/'scripts/deepclust/nr_category_compare.py'),'--config',str(cfg)]
+            cfg=root/'job.json';cfg.write_text(json.dumps(config));command=[sys.executable,str(ROOT/'scripts/deepclust/hashing/nr_category_compare.py'),'--config',str(cfg)]
             run=subprocess.run(command,capture_output=True,timeout=90)
             self.assertEqual(run.returncode,0,run.stderr.decode()+'\n'+run.stdout.decode())
             result=json.loads((output/'summary.json').read_text())

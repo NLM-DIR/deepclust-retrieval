@@ -18,8 +18,7 @@ import subprocess
 import sys
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'scripts' / 'deepclust'))
-from compare_hit_sequence_duplicates import Volume
+from scripts.deepclust.search.compare_hit_sequence_duplicates import Volume
 from search_hmm_shards import now, sha, save, normalize_scan, rows
 
 

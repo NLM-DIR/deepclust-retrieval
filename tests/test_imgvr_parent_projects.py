@@ -1,7 +1,6 @@
 import csv,importlib.util,json,sys,tempfile,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from acquire_imgvr_parent_projects import select_files,target_rows
+from scripts.deepclust.providers.imgvr.acquire_imgvr_parent_projects import select_files,target_rows
 
 def inventory(files):return {'organisms':[{'id':'org','top_hit':{'_id':'top'},'file_total':len(files),'files':files}]}
 def file(name,role=None,status='RESTORED',project='Ga1',taxon='3301'):
@@ -41,7 +40,7 @@ class ParentWorkerContractTests(unittest.TestCase):
     def test_ready_projects_download_when_restoration_auth_fails_and_resume_uses_cache(self):
         import contextlib,io,hashlib
         from unittest.mock import patch
-        import acquire_imgvr_parent_projects as worker
+        import scripts.deepclust.providers.imgvr.acquire_imgvr_parent_projects as worker
         class Response:
             status_code=200;headers={}
             def __init__(self,data=None,content=b''):self.data=data;self.content=content
@@ -64,15 +63,15 @@ class ParentWorkerContractTests(unittest.TestCase):
                         items.append({'_id':fid,'file_name':f'{n}.assembled.{role}','file_size':len(data),'md5sum':hashlib.md5(data).hexdigest(),'file_status':'RESTORED','metadata':{'img':{'analysis_project_id':f'Ga{n}','taxon_oid':f'330{n}'}}})
                     return Response({'organisms':[{'id':f'org{n}','top_hit':{'_id':f'top{n}'},'files':items,'file_total':2}]})
                 fid=url.rstrip('/').split('/')[-1];events.append(('download',fid));return Response(content=payload[fid])
-            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=get),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
+            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=get),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('scripts.deepclust.providers.img.img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
             state=json.loads((work/'status.json').read_text());self.assertEqual(state['stage'],'complete');self.assertEqual(state['parent_extraction']['exact_original_scaffold_proteins'],2);self.assertEqual(events[:2],[('inventory',1),('inventory',2)])
-            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=AssertionError('Unexpected second download')),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
+            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=AssertionError('Unexpected second download')),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('scripts.deepclust.providers.img.img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
             state=json.loads((work/'status.json').read_text());self.assertEqual(state['stage'],'complete');self.assertEqual(state['parent_extraction']['exact_original_scaffold_proteins'],2)
 
 class ParentBundleSourceTests(unittest.TestCase):
     def test_full_bundle_selects_functional_annotation_without_indexing(self):
         import io,tarfile
-        from img_project_cache import ProjectCache
+        from scripts.deepclust.providers.img.img_project_cache import ProjectCache
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);cache=ProjectCache(root/'cache');project=cache.project('Ga1','3301');bundle=root/'3301.tar.gz'
             files={'Ga1_a_rfam.gff':b'contig1\tx\tncRNA\t1\t3\t.\t+\t0\tID=rfam1\n','Ga1_functional_annotation.gff':b'contig1\tx\tCDS\t1\t3\t.\t+\t0\tID=Ga1_gene1\n','Ga1_contigs.fna':b'>contig1\nATGAAATTTCCC\n'}
@@ -80,7 +79,7 @@ class ParentBundleSourceTests(unittest.TestCase):
                 for name,data in files.items():
                     member=tarfile.TarInfo(name);member.size=len(data);archive.addfile(member,io.BytesIO(data))
             version,_,_=cache.fetch(project,'bundle',bundle.as_uri(),bundle.name,'bundle',bundle.stat().st_size,acquisition_mode='whole_project');selected=cache.unpack_bundle(project,version)
-            from retrieve_img_requested_contigs import annotation_matches,full_records
+            from scripts.deepclust.providers.img.retrieve_img_requested_contigs import annotation_matches,full_records
             self.assertEqual(set(annotation_matches(cache.cached(selected['gff']),{'Ga1_gene1'})),{'Ga1_gene1'})
             self.assertEqual(full_records(cache.cached(selected['nucleotide']),{'contig1'})['contig1']['sequence'],'ATGAAATTTCCC')
             self.assertEqual(cache.db.execute('SELECT count(*) FROM genes').fetchone()[0],0)

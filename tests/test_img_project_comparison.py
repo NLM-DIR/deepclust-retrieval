@@ -20,7 +20,7 @@ class ProjectComparisonTests(unittest.TestCase):
                 writer=csv.writer(handle,delimiter='\t');writer.writerow(['img_taxon_id','project_id','name','dataset_type']);writer.writerows([['1','Ga1','one','Metagenome Analysis'],['3','Ga3','three','Genome Analysis (Isolate)']])
             gold=root/'gold.sqlite';c=sqlite3.connect(gold);c.execute('CREATE TABLE analysis_projects(gold_id TEXT,name TEXT,type TEXT,img_taxon_ids TEXT)');c.commit();c.close()
             expected=root/'expected.json';expected.write_text(json.dumps({'reported_final_count':2}))
-            script=Path(__file__).resolve().parents[1]/'scripts/deepclust/compare_img_project_lists.py'
+            script=Path(__file__).resolve().parents[1]/'scripts/deepclust/providers/img/compare_img_project_lists.py'
             command=[sys.executable,str(script),'--deepclust-output',str(deep),'--current-img-output',str(current),'--gold-db',str(gold),'--expected-current-count-file',str(expected),'--output',str(root/'out')]
             result=subprocess.run(command,capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stderr)
             summary=json.loads((root/'out/summary.json').read_text())

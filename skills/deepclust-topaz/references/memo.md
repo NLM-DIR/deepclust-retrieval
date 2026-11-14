@@ -18,7 +18,7 @@ Conditional local-assembly adapter; bulk source discovery and mapping metadata n
 Cache: `Example per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/topaz/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_topaz_contigs.py`
+- `scripts/deepclust/providers/catalogues/retrieve_topaz_contigs.py`
 
 Legacy run source key: `topaz`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.

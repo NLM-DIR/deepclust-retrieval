@@ -10,8 +10,7 @@ import unittest
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-spec=importlib.util.spec_from_file_location('expand_hits',Path(__file__).resolve().parents[1]/'scripts/deepclust/LOGAN.expand_diamond_hit_clusters.py')
+spec=importlib.util.spec_from_file_location('expand_hits',Path(__file__).resolve().parents[1]/'scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py')
 expand_hits=importlib.util.module_from_spec(spec);spec.loader.exec_module(expand_hits)
 
 

@@ -2,8 +2,7 @@ from pathlib import Path
 import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts' / 'deepclust'))
-from summarize_search_context import compare_rows, verify_command
+from scripts.deepclust.search.summarize_search_context import compare_rows, verify_command
 
 
 class ContextComparisonTest(unittest.TestCase):

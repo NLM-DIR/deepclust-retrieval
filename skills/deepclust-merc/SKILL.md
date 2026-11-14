@@ -25,7 +25,8 @@ continuing; do not silently allow uncontrolled proliferation.
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
 Use the configured repository checkout (`REPOSITORY`).
-Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
+Use the checkout's themed `scripts/deepclust/` directories for new edits and future jobs;
+see `docs/code-layout.md` and `scripts/deepclust/layout.json` for current paths. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve
 their source files until completion. Commit substantive procedure/code updates
@@ -40,4 +41,4 @@ Reuse the documented cache and original release. Check live receipts before repo
 Preserve all BLAST rows and official identifier mappings. Do not replace full source records with CDS. The user authorized the documented one-protein same-run LOGAN TBLASTN trial; report similarity/coverage and distinguish candidates from exact matches. Record new verified steps and
 failed approaches in this source's memo and synchronize the installed and repository copies.
 
-Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.

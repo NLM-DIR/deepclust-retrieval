@@ -9,7 +9,7 @@ import pyarrow.parquet as pq
 
 class LookupTest(unittest.TestCase):
     def test_exact_lookup_reads_all_duplicate_boundary_groups(self):
-        path = Path(__file__).resolve().parents[1] / 'scripts/deepclust/compare_direct_only_accessions.py'
+        path = Path(__file__).resolve().parents[1] / 'scripts/deepclust/search/compare_direct_only_accessions.py'
         spec = importlib.util.spec_from_file_location('compare', path)
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         with tempfile.TemporaryDirectory() as td:

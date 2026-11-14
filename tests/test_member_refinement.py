@@ -1,10 +1,7 @@
 from pathlib import Path
 import sys
 import unittest
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-import refine_expanded_hits as m
-
-
+import scripts.deepclust.search.refine_expanded_hits as m
 class RefinementTest(unittest.TestCase):
     def test_both_directions_and_candidate_vs_search_loss(self):
         full={'AAA','BBB','CCC'};candidates={'AAA','BBB','DDD'};filtered={'AAA','DDD'}

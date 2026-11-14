@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-p=Path(__file__).resolve().parents[1]/'scripts/deepclust/audit_report_evidence.py'
+p=Path(__file__).resolve().parents[1]/'scripts/deepclust/audit/audit_report_evidence.py'
 s=importlib.util.spec_from_file_location('report_audit',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 
 class MultiplicityAuditTests(unittest.TestCase):

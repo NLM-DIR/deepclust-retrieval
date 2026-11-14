@@ -9,10 +9,9 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import urlsplit, parse_qs
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_batch_mapping import BatchMapper, ParallelBatchMapper, validated_links
-from img_mapping_cache import MappingCache
-from nucleotide_common import Unresolved
+from scripts.deepclust.providers.img.img_batch_mapping import BatchMapper, ParallelBatchMapper, validated_links
+from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
+from scripts.deepclust.common.nucleotide_common import Unresolved
 
 BASE = 'https://example.org/cgi-bin/mer/main.cgi'
 CONTROLS = dict(query=dict(section='MetaGeneTable', page='showExpandGeneTable',
@@ -49,7 +48,7 @@ class BatchMappingTests(unittest.TestCase):
                     return [dict(row=row, links=[]) for row in rows]
                 def close(self): self.cache.close()
             rows=[dict(protein='P'+str(i), native='G'+str(i), taxon='1') for i in range(150)]
-            with patch('img_batch_mapping.BatchMapper', FakeBatch):
+            with patch('scripts.deepclust.providers.img.img_batch_mapping.BatchMapper', FakeBatch):
                 mapper=ParallelBatchMapper(cfg, {})
                 try:
                     with self.assertRaises(Unresolved): mapper.map_rows(rows)
@@ -98,7 +97,7 @@ class BatchMappingTests(unittest.TestCase):
                 def assert_read_only(self, method):
                     if method != 'get': raise AssertionError('Unexpected mutation')
             rows=[dict(protein='P1', native='G1', taxon='1'), dict(protein='P2', native='G2', taxon='1')]
-            with patch('img_batch_mapping.ImgWeb', FakeWeb):
+            with patch('scripts.deepclust.providers.img.img_batch_mapping.ImgWeb', FakeWeb):
                 mapper=BatchMapper(cfg, dict(batch_mapping=CONTROLS))
                 result=mapper.map_rows(rows)
                 self.assertEqual(len(calls), 3)
@@ -123,7 +122,7 @@ class BatchMappingTests(unittest.TestCase):
             web=types.SimpleNamespace(base_url=BASE, request=lambda *a: ('new YAHOO.util.DataSource("json_proxy.cgi");', BASE), session=types.SimpleNamespace(close=lambda: None))
             rows=[dict(protein='P1', native='G1', taxon='1'), dict(protein='P2', native='G2', taxon='1'), dict(protein='P3', native='G3', taxon='1')]
             missing=record('G2', '-');missing.update(ScaffoldLength='-', ScaffoldDisp='-',GeneName='hypothetical protein')
-            with patch('img_batch_mapping.ImgWeb', return_value=web), patch('img_batch_mapping.table_records', return_value=[record('G1', 'S1'), missing]):
+            with patch('scripts.deepclust.providers.img.img_batch_mapping.ImgWeb', return_value=web), patch('scripts.deepclust.providers.img.img_batch_mapping.table_records', return_value=[record('G1', 'S1'), missing]):
                 mapper=BatchMapper(cfg, dict(batch_mapping=CONTROLS))
                 results=mapper.map_rows(rows)
                 self.assertEqual(results[1]['reason'], 'mapping_unverified')

@@ -11,9 +11,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_project_cache import ProjectCache
-from img_cached_contigs import run
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
+from scripts.deepclust.providers.img.img_cached_contigs import run
 
 
 class ImgCachedContigTests(unittest.TestCase):

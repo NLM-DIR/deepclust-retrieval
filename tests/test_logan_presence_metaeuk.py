@@ -9,11 +9,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-import check_logan_accessions as logan
-import metaeuk_source_contigs as metaeuk
-
-
+import scripts.deepclust.providers.logan.check_logan_accessions as logan
+import scripts.deepclust.providers.metaeuk.metaeuk_source_contigs as metaeuk
 class LoganPresenceTests(unittest.TestCase):
     def test_exact_run_presence_unknown_and_preserved_rows(self):
         with tempfile.TemporaryDirectory() as temp:

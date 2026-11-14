@@ -18,8 +18,8 @@ Shared release cache and exact protein-membership lookup ready; full viral recor
 Cache: `${MGV_CACHE}`.
 
 Scripts:
-- `scripts/deepclust/mgv_cache.py`
-- `scripts/deepclust/retrieve_mgv_contigs.py`
+- `scripts/deepclust/providers/mgv/mgv_cache.py`
+- `scripts/deepclust/providers/mgv/retrieve_mgv_contigs.py`
 
 Legacy run source key: `mgv`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -32,9 +32,9 @@ legacy source classifier; do not assume IMG/VR IDs are automatically routed by i
 4. Export full viral records from the FASTA byte index. Join sample/contig metadata and label prophages explicitly.
 
 ```bash
-python3 scripts/deepclust/mgv_cache.py prepare
-python3 scripts/deepclust/mgv_cache.py extract --accessions proteins.txt --output new_mgv_output
-python3 scripts/deepclust/mgv_cache.py extract --blast hits.tsv --protein-column sseqid --output new_mgv_output
+python3 scripts/deepclust/providers/mgv/mgv_cache.py prepare
+python3 scripts/deepclust/providers/mgv/mgv_cache.py extract --accessions proteins.txt --output new_mgv_output
+python3 scripts/deepclust/providers/mgv/mgv_cache.py extract --blast hits.tsv --protein-column sseqid --output new_mgv_output
 ```
 
 Add `--headerless` for standard outfmt6 and `--require-original-scaffold` to reject prophage records lacking original host flanks. Use a fresh output directory.

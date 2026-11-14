@@ -6,9 +6,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import subprocess
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from download_img_scaffolds import fetch_isolated
-from nucleotide_common import Unresolved
+from scripts.deepclust.providers.img.download_img_scaffolds import fetch_isolated
+from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
 class DeadlineTests(unittest.TestCase):
@@ -20,7 +19,7 @@ class DeadlineTests(unittest.TestCase):
                 request=json.loads(Path(argv[-1]).read_text())
                 Path(request['export_output']).write_text('>1|S\nACGT\n')
                 return SimpleNamespace(returncode=0)
-            with patch('download_img_scaffolds.subprocess.run',side_effect=[subprocess.TimeoutExpired('export',2),recovered]) as run,patch('download_img_scaffolds.time.sleep') as sleep:
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.subprocess.run',side_effect=[subprocess.TimeoutExpired('export',2),recovered]) as run,patch('scripts.deepclust.providers.img.download_img_scaffolds.time.sleep') as sleep:
                 # Mock's callable side effects need explicit dispatch.
                 calls=[0]
                 def dispatch(argv,**kwargs):

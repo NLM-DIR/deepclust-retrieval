@@ -12,7 +12,6 @@ import tempfile
 import unittest
 
 REPO=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(REPO/'scripts/deepclust'))
 from blast_fixture import install_taxonomy_fixture
 spec=importlib.util.spec_from_file_location('logan_batch',REPO/'search_logan_proteins.py')
 batch=importlib.util.module_from_spec(spec);spec.loader.exec_module(batch)

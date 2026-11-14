@@ -1,6 +1,6 @@
 # Persistent accession-to-cluster indexing
 
-Use `scripts/deepclust/build_accession_index.py` with external configuration
+Use `scripts/deepclust/indexing/build_accession_index.py` with external configuration
 based on `config/accession-index.example.json`. Read only `f0` (accession) and
 `f2` (cluster) from the complete sequence Parquet; retain source row groups,
 duplicate rows and multiple memberships. The smaller `SeqIdMapClustId.parquet`

@@ -9,15 +9,14 @@ import unittest
 from unittest.mock import patch
 
 SCRIPTS=Path(__file__).resolve().parents[1]/'scripts/deepclust'
-sys.path.insert(0,str(SCRIPTS))
-from script_config import ArgumentParser,default_value,source_setting
+from scripts.deepclust.common.script_config import ArgumentParser,default_value,source_setting
 
 
 class ConfigurationTests(unittest.TestCase):
     def test_missing_job_arguments_fail_before_work(self):
         with tempfile.TemporaryDirectory() as temp:
             output=Path(temp)/'output'
-            result=subprocess.run([sys.executable,str(SCRIPTS/'merc_logan_tblastn.py'),'--output',str(output)],capture_output=True,text=True)
+            result=subprocess.run([sys.executable,str(SCRIPTS/'providers/logan/merc_logan_tblastn.py'),'--output',str(output)],capture_output=True,text=True)
             self.assertEqual(result.returncode,2)
             self.assertIn('--protein-id',result.stderr)
             self.assertIn('--proteins-tsv',result.stderr)

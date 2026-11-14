@@ -1,7 +1,7 @@
 import hashlib,json
 from pathlib import Path
 import subprocess,sys,tempfile,unittest
-SCRIPT=Path(__file__).resolve().parents[1]/'scripts/deepclust/build_result_manifest.py'
+SCRIPT=Path(__file__).resolve().parents[1]/'scripts/deepclust/audit/build_result_manifest.py'
 class ManifestTests(unittest.TestCase):
     def test_checksums_and_missing_artifacts_are_distinct(self):
         with tempfile.TemporaryDirectory() as folder:

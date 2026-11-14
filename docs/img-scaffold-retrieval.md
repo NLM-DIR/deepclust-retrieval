@@ -88,7 +88,7 @@ repository requirements; it does not require a browser driver or JavaScript engi
 
 ```bash
 nohup /absolute/repository/.venv/bin/python \
-  /absolute/repository/scripts/deepclust/map_img_requested_proteins.py \
+  /absolute/repository/scripts/deepclust/providers/img/map_img_requested_proteins.py \
   --config /absolute/job.json \
   > /absolute/job/worker.log 2>&1 < /dev/null &
 ```
@@ -131,13 +131,12 @@ checkpoints. They must not be converted into apparent biological absence.
 
 ## Authentication
 
-Use the user's legitimate IMG/MER browser cookies. Data Portal bearer tokens
-are a different credential. Keep credentials private and outside Git. Copy as
-cURL can be parsed as inert text into a cookie jar; never execute the copied
-command. The deployed importer and renewal steps are recorded in the IMG skill
-memo and the PDF's final session-renewal appendix. No fixed session lifetime has
-been established. Existing worker sessions load cookies once; after renewal,
-resume with new worker sessions so the replacement jar is actually loaded.
+Use the user's legitimate IMG/MER browser session in a private Netscape-format
+cookie jar (`cookie_file`, mode 0600). Data Portal bearer tokens are a different
+credential. The experimental cURL importer is retired; copied cURL text is not
+accepted as a cookie jar and must not be executed. Keep credentials outside Git.
+No fixed session lifetime is established. After renewal, resume with new worker
+sessions so the replacement jar is actually loaded.
 
 ## Measured behavior and provenance
 

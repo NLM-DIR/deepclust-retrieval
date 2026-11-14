@@ -25,7 +25,8 @@ continuing; do not silently allow uncontrolled proliferation.
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
 Use the configured repository checkout (`REPOSITORY`).
-Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
+Use the checkout's themed `scripts/deepclust/` directories for new edits and future jobs;
+see `docs/code-layout.md` and `scripts/deepclust/layout.json` for current paths. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve
 their source files until completion. Commit substantive procedure/code updates
@@ -34,7 +35,7 @@ to this repository, and keep installed source memos synchronized.
 Read [the SRC procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: LOGAN run presence checks and explicitly authorized same-run TBLASTN candidate searches are implemented. Use scripts/deepclust/merc_logan_tblastn.py for SRC or MERC, with a protein sequence table, explicit protein ID and common BLAST-cache/output paths. Reuse validated run databases and extract full contigs with blastdbcmd. Similarity candidates are not authoritative original protein-to-contig mappings.
+Current implementation boundary: LOGAN run presence checks and explicitly authorized same-run TBLASTN candidate searches are implemented. Use scripts/deepclust/providers/logan/merc_logan_tblastn.py for SRC or MERC, with a protein sequence table, explicit protein ID and common BLAST-cache/output paths. Reuse validated run databases and extract full contigs with blastdbcmd. Similarity candidates are not authoritative original protein-to-contig mappings.
 
 For an authorized batch use repository-root `search_logan_proteins.py` with an
 external configuration. It groups queries by run and supports parallel processes,
@@ -61,4 +62,4 @@ Preserve all BLAST rows and official identifier mappings. Do not replace origina
 contigs with CDS or sequence-remapped newer assemblies. Record new verified steps and
 failed approaches in this source's memo and synchronize the installed and repository copies.
 
-Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.

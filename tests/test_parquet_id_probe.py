@@ -11,8 +11,7 @@ import unittest
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from probe_parquet_ids import SparseReader,run
+from scripts.deepclust.indexing.probe_parquet_ids import SparseReader,run
 
 
 class ParquetIDProbeTests(unittest.TestCase):

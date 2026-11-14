@@ -10,8 +10,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts/deepclust'))
-from hash_all_deepclust import fingerprint
+from scripts.deepclust.hashing.hash_all_deepclust import fingerprint
 
 
 class ReferenceOnlyTest(unittest.TestCase):
@@ -28,7 +27,7 @@ class ReferenceOnlyTest(unittest.TestCase):
                 reference_index=str(index),reference_label='IPG20',cxx=shutil.which('g++'),
                 decoder_command=[shutil.which('gzip'),'-dc','{input}'],pigz=shutil.which('pigz'),
                 compression_threads=2,gzip_level=1,heartbeat_seconds=0.1)
-            cfg=root/'job.json';cfg.write_text(json.dumps(config));command=[sys.executable,str(ROOT/'scripts/deepclust/export_reference_only_hashes.py'),'--config',str(cfg)]
+            cfg=root/'job.json';cfg.write_text(json.dumps(config));command=[sys.executable,str(ROOT/'scripts/deepclust/hashing/export_reference_only_hashes.py'),'--config',str(cfg)]
             result=subprocess.run(command,capture_output=True);self.assertEqual(result.returncode,0,result.stderr.decode())
             expected=[values[i].hex() for i in (0,2,4)]
             with gzip.open(output/'reference_only.sha256.sorted.gz','rt') as handle:self.assertEqual(handle.read().splitlines(),expected)

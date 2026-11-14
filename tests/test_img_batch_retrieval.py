@@ -1,12 +1,11 @@
 import csv,json,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_project_cache import ProjectCache
-from img_mapping_cache import MappingCache
-from img_contig_cache import ContigCache
-from retrieve_img_batch import run,import_exports
-from nucleotide_common import Unresolved
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
+from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
+from scripts.deepclust.providers.img.img_contig_cache import ContigCache
+from scripts.deepclust.providers.img.retrieve_img_batch import run,import_exports
+from scripts.deepclust.common.nucleotide_common import Unresolved
 
 class BatchTests(unittest.TestCase):
  def test_both_caches_failures_duplicates_and_every_input_accounted_for(self):
@@ -23,7 +22,7 @@ class BatchTests(unittest.TestCase):
    m.close();c=ContigCache(p/'dna.sqlite',p/'objects',10);c.put('1','sA',4,'TTTT','fixture');c.close()
    inp=p/'input.tsv';inp.write_text('protein\tnote\nX_JGI_Ga1_A\tfirst\nX_JGI_Ga1_A\tduplicate\nX_JGI_Ga1_B\tproject\nX_JGI_Ga1_C\tfailed\nX_JGI_Ga99_D\tunmapped\n')
    cfg=dict(input=str(inp),output=str(p/'out'),protein_column='protein',mapping_cache=str(p/'map.sqlite'),sequence_database=str(p/'dna.sqlite'),sequence_objects=str(p/'objects'),project_cache=str(p/'projects'),catalogue=str(gold),cache_timeout_seconds=10,metadata_directory=str(p/'metadata'),prior_exports=[],retry_unresolved=False,progress_interval=1,export_batch_size=10,download_workers=3,top_scaffolds=10,mapping=dict(source_settings=str(Path(__file__).resolve().parents[1]/'scripts/deepclust/source_releases.json'),mapping_batch_size=50,mapping_workers=3),download={})
-   with patch('retrieve_img_batch.fetch_isolated',side_effect=Unresolved('provider_unavailable','fixture')):
+   with patch('scripts.deepclust.providers.img.retrieve_img_batch.fetch_isolated',side_effect=Unresolved('provider_unavailable','fixture')):
     run(cfg)
    summary=json.loads((p/'out/completion.json').read_text());self.assertEqual(summary['requested_proteins'],4);self.assertEqual(summary['recovered_proteins'],2);self.assertEqual(summary['unresolved_proteins'],2)
    with (p/'out/protein_to_contig.tsv').open() as f:rows=list(csv.DictReader(f,delimiter='\t'))

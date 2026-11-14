@@ -13,7 +13,7 @@ API coverage are not the current retrieval status. Current production unresolved
 cases are release-membership misses, not ongoing processed-assembly errors.
 
 Cache: `${MGNIFY_CACHE}`.
-Implementations: `scripts/deepclust/mgnify_bulk_mapping.py` and
+Implementations: `scripts/deepclust/providers/mgnify/mgnify_bulk_mapping.py` and
 `retrieve_mgnify_contigs.py` in the canonical repository. Supply explicit run root,
 cache, output and worker settings; use external runtime/release configuration.
 

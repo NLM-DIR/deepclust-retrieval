@@ -16,7 +16,9 @@
   ],
   "providers": {
     "nr": {
-      "enabled": true
+      "enabled": true,
+      "mapping_mode": "public_then_internal",
+      "internal_config": "/ABS/NR_INTERNAL_ROUTE.json"
     },
     "jgi": {
       "enabled": true,

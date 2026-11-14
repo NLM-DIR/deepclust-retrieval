@@ -29,6 +29,14 @@ The workflow supports annotation-guided cluster discovery, representative or all
 
 ## Installation and software
 
+Repository entry points remain at the root. Provider implementations are under
+`scripts/deepclust/providers/`; acquisition, indexing, hashing, search, HMM,
+plotting, retrieval coordination and audit tools have separate directories.
+Shared primitives are in `common/`. The [maintained directory inventory](../docs/code-layout.md)
+and `scripts/deepclust/layout.json` identify current helper paths. Frozen job
+copies and historical receipts retain their original paths and checksums.
+
+
 The upstream package `drostlab/deepclust_dataretrieval` is pinned to commit `b406fec8460d8044697c057bcb8c34f63549d98e` under `${UPSTREAM_RETRIEVAL}/`. Its isolated environment supplies PyArrow and DuckDB **1.5.6**; upstream uses an API removed in DuckDB 2.0.
 
 Installed launchers are `${TOOLS_BIN}/deepclust-find` for annotation searches and `deepclust-extract` for indexed cluster extraction. The annotation table can locate candidate clusters by NR/UniProt names, accessions and keywords, but does not contain all member sequences. The original cluster representative is the retrieval key; an NR-linked alternate is not interchangeable.
@@ -406,7 +414,7 @@ For another query, generate matched representative and full searches, expand
 the representative clusters, then supply their manifests, hit tables, expansion,
 timing receipts and existing accession index through
 `config/representative-evaluation.example.json`. Run
-`python scripts/deepclust/evaluate_representative_search.py --config /path/to/evaluation.json`.
+`python scripts/deepclust/search/evaluate_representative_search.py --config /path/to/evaluation.json`.
 The procedure reuses validated mappings and duplicate receipts when supplied,
 otherwise calculates them, checks representative presence, reruns the four
 diagnostics, and writes per-cluster scores, a confidence table and a completion
@@ -1290,7 +1298,7 @@ A provider summary's retrieved-protein count means **at least one valid nucleoti
 
 | Provider / route | Occurrence selection and completeness boundary |
 |:--|:--|
-| NR | Public route uses coded_by first, consulting IPG/ELink only if needed. Internal WP route retrieves every row returned by its version-specific NucWPLinks query and records partial failures, but global all-occurrence coverage was not independently audited. A coded_by success does not imply an exhaustive IPG census. |
+| NR | Current procedure queries public IPG first and then internal WP relationships, retaining their deduplicated union and all provenance. Earlier production counts used fallback mapping and are not an audited all-occurrence union. Internal mapping is WP-specific; request failures remain incomplete checks. |
 | IMG/M | Returns all complete locally indexed exact gene-to-contig/version relations. Other projects/versions outside the cache are not searched exhaustively. |
 | IMG/VR | Uses all matching entries in the selected release's header index. Legacy/taxon/bin alternatives are labeled; candidate export was explicitly enabled for the recorded batch. |
 | MGnify | Completed-release lookup reads all listed occurrences per protein. Analysis queries follow links.next and select the first successful compatible analysis per location; exact ENA fallback preserves the original versioned parent. Partial outcomes retain failed-occurrence diagnostics. The final audit establishes all 56,306 pinned occurrences recovered for 41,343 mapped proteins; it does not cover other releases or the 7,882 absent accessions. |
@@ -1336,9 +1344,9 @@ Legacy connection information in `${NCBI_INTERFACE_ROOT}/` enabled read-only **I
 
 Full-record retrieval uses **idfetch/seqfetch with ID2_INTERNAL**, explicit version, FASTA format and single-Bioseq output. An older PUBSEQ_OS configuration failed a bounded probe; the minimal ID2 configuration worked. No connection secrets are included in the repository or report.
 
-The required order is **validated cache -> internal mapping -> public mapping if needed -> internal full-record retrieval -> public nuccore retrieval if needed**. The public fallback preserves coded_by, official single-accession IPG and ELink. Final retrieval of the remaining 484 mapped proteins completed on 6 November; overlapping batch counts are not added again to the global total.
+The current mapping order is **public IPG first -> internal ID mapping -> union of both sources**. Both sources are consulted even when the first succeeds; coded_by and direct ELink evidence are retained as well. Exact nucleotide accession/version is the deduplication key, with every source observation preserved. Sequence acquisition then uses validated cache, internal full-record retrieval, and public nuccore retrieval if needed. Mapping-source errors remain incomplete checks even when some records are recovered. This procedure update has fixture validation; the historical production totals above have not been rerun as a union census. Final retrieval of the remaining 484 mapped proteins completed on 6 November; overlapping batch counts are not added again to the global total.
 
-`scripts/deepclust/nr_internal_id.py` accepts explicit inputs, connection-script path, SQL client, sequence-fetch configuration, internal/public cache paths and outputs. The legacy script is parsed for connection information, never executed. Server/database settings and operational defaults are external.
+`scripts/deepclust/providers/ncbi/nr_internal_id.py` accepts explicit inputs, connection-script path, SQL client, sequence-fetch configuration, internal/public cache paths and outputs. The legacy script is parsed for connection information, never executed. Server/database settings and operational defaults are external.
 
 The persistent cache is `${NCBI_ID_CACHE}/nucleotides/`. Versioned FASTAs have length/checksum receipts and per-record locks. Mapping/retrieval provenance, exact versions, full lengths and nucleotide alphabets are validated; corruption is not converted into a network miss. The final table preserves **1,619 original hit rows as 2,923 mapping rows**, reflecting official one-to-many links. Partial successes and explicit unresolved reasons are retained in future runs.
 
@@ -1813,7 +1821,7 @@ stacked by the best HSP's native query coverage: <25%, 25–<50%, 50–<75%,
 coverage is not combined across separate HSPs. Total bar heights are unchanged.
 Proteins without hits are not assigned an E-value. Per-run search-space sizes
 differ. Plot script:
-`scripts/deepclust/plot_src_best_contig_evalues.py`; selected data:
+`scripts/deepclust/plots/plot_src_best_contig_evalues.py`; selected data:
 `data/src-best-contig-evalues.tsv`; external configuration template:
 `config/src-best-contig-evalues.example.json`. Provenance, bin counts and output
 fingerprints are in `SRC_LOGAN_best_contig_evalues_20261113`.
@@ -1899,7 +1907,7 @@ L = ${LOGAN_WORKSPACE}
 
 | Source and configured cache root | Mapping/source data reused before transfer | Retrieved record and remaining boundary |
 |:--|:--|:--|
-| NR: `C/NCBI_ID_cache/nucleotides/`; public request cache `R/cache/`; state `R/nr/` | Internal ID/ID2 where supported; public protein `coded_by`, IPG and ELink fallbacks. Versioned nucleotide FASTA and JSON receipts are reused | Complete versioned nucleotide records. Internal/public mapping and sequence-retrieval fallbacks are separate; do not silently select one of several official occurrences |
+| NR: `C/NCBI_ID_cache/nucleotides/`; public request cache `R/cache/`; state `R/nr/` | Public IPG first, then internal ID mapping; retain both sets of links. Versioned nucleotide FASTA and JSON receipts are reused; internal sequence retrieval precedes public nuccore fallback | Complete versioned nucleotide records. Deduplicate accession/version while retaining all mapping sources and internal states. Old cache mappings without the union-policy marker require remapping, not redownloading verified DNA |
 | IMG/M: `G/IMG_cache/` | Project inventories/aliases in `cache.sqlite`; searchable IMG/GOLD metadata; permanent `protein_contig_mappings.sqlite`; retained source objects and targeted official mappings | Exact full scaffold via the shared sequence cache or direct export (ten scaffolds/request, three requests in parallel). No cart workflow or project-wide gene indexing |
 | IMG/VR: `C/IMG_VR_cache/`, with host-context reuse from `G/IMG_cache/` | Release inventories/objects, corrected protein-header membership Parquet, UViG metadata and BGZF nucleotide indexes under `indexes/IMG_VR_2022-12-19_7/` | Exact catalogue records and original host scaffolds when available. Proviral regions, multi-record bins and ambiguous membership remain explicitly distinguished |
 | MGnify: `C/MGnify_cache/` | Complete pinned `mgy_proteins_metadata.2026_07.parquet`; selected-ID `occurrences.2026_07.sqlite`; historical 2019_05 metadata/header matches; HTTP/assembly files and byte indexes in `cache/` | Official MGYP occurrence to ERZ/MGYA/contig. Pipeline v5 uses contig requests; v4.1 reuses complete processed assemblies. Metadata-release misses are not equivalent to missing sequence files |
@@ -2420,61 +2428,19 @@ the page must identify the exact requested native protein and expose its verifie
 scaffold relationship. An unexpected response is not accepted as a mapping.
 The checkpoint, durable mappings and downloaded cache files are preserved.
 
-## User steps to supply a renewed IMG session
+## Renewing the browser session used by workers
 
-1. Open the [IMG/MER Scaffold Cart](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=ScaffoldCart&page=index)
-   in Chrome. Sign in if required. If Chrome remains authenticated, copying a
-   fresh authenticated request may suffice; logging out first is unnecessary.
-2. Open **View → Developer → Developer Tools** on macOS, or press
-   **Option–Command–I**. Select **Network**, then reload the IMG page.
-3. Select the authenticated **main.cgi document request** in the `mer` namespace.
-   Use **Copy → Copy as cURL (bash)**. Do not copy a public login page, a static
-   image or a different CGI namespace.
-4. Save the clipboard as a private text file. These Mac commands save text;
-   they do not execute the copied request:
+Sign in through the official [IMG/MER interface](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi).
+The maintained `providers/img/img_scaffold_web.py` client accepts a private
+Netscape-format cookie jar through the configured `cookie_file` path. Its mode
+must be 0600. A copied cURL request is not a cookie jar and must not be executed
+as a shell command; the retired experimental cURL importer is not part of the
+maintained interface. Supply the renewed cookie jar outside Git and reports.
 
-```bash
-umask 077
-pbpaste > "$HOME/img-session.curl"
-chmod 600 "$HOME/img-session.curl"
-```
+Verify an authenticated read-only mapping request, including its exact native
+protein ID and scaffold link. Replacing the file does not refresh cookies in
+existing worker sessions. Resume the same input/checkpoint with new sessions;
+previously verified mappings and cached full scaffolds remain reusable.
 
-5. Transfer the file over the established private SSH route to the agreed server
-   input path below. Do not paste the copied request into chat, Git, a report or
-   an email: its Cookie header authorizes access to the user's session.
-
-```text
-${IMG_CACHE}/credentials/img-session.curl
-```
-
-## Operator steps: import, verify and resume
-
-The deployed local importer parses the saved cURL **as text**. It does not run
-the command or make a network request. The current installed command is:
-
-```bash
-${REPOSITORY}/.venv/bin/python \
-  scripts/deepclust/img_chrome_session.py \
-  --input ${IMG_CACHE}/credentials/img-session.curl \
-  --output ${IMG_CACHE}/credentials/img_browser.cookies \
-  --origin https://img.jgi.doe.gov --replace
-```
-
-This importer is presently deployed under LOGAN.dir; its location is stated
-explicitly rather than implying that the helper already lives in the canonical
-repository's scripts directory. The output jar is private and atomically
-replaced. Use the renewed jar with the same verified `mer/main.cgi` base address.
-
-Verify a read-only protein-detail request, including exact native ID and scaffold
-link, before restarting the batch. Replacing the file does **not** automatically
-refresh cookies already loaded into running worker sessions. Resume with new
-HTTP sessions using the latest failed/stopped checkpoint and the same input
-fingerprint; do not silently restart from an older checkpoint.
-
-Reconcile actual cart IDs and full lengths against the saved mappings before any
-upload. IMG warns that cart data are not persistent, so a renewed browser session
-must not be assumed to contain the previous cart. Reuse entries still present;
-restore only saved selections that are missing. Previously completed protein
-lookups and verified cached nucleotide records remain reusable. The raw copied
-request can be removed after successful import and validation; retain the private
-cookie jar and non-secret completion/checkpoint evidence outside Git.
+Current workers use direct selected-scaffold export. Session renewal does not
+require rebuilding or reconciling an IMG cart.

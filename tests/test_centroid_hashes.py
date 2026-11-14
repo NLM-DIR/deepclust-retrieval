@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / 'scripts/deepclust/LOGAN.hash_centroids.py'
+SCRIPT = ROOT / 'scripts/deepclust/hashing/LOGAN.hash_centroids.py'
 
 
 class CentroidHashesTest(unittest.TestCase):

@@ -13,11 +13,8 @@ import unittest
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/deepclust'))
-import mgnify_bulk_mapping as bulk
-import nucleotide_common as common
-
-
+import scripts.deepclust.providers.mgnify.mgnify_bulk_mapping as bulk
+import scripts.deepclust.common.nucleotide_common as common
 def occurrence(number, protein, contig):
     return dict(occurrence_id=number, protein_id=protein, study_accession='ERPfixture',
                 assembly_accession='ERZfixture', contig_id=number, contig_name=contig,

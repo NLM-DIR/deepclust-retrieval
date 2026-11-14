@@ -10,14 +10,14 @@ implementation decision as a user request.
 Recorded2026-11-06. Use this for accession availability, including DeepClust SRC
 runs, without downloading or searching nucleotide assemblies.
 
-Helper: `scripts/deepclust/check_logan_accessions.py`.
+Helper: `scripts/deepclust/providers/logan/check_logan_accessions.py`.
 It accepts accession/protein lists or headered/headerless BLAST TSVs and extracts
 exact SRR/ERR/DRR runs. Use --protein-column member_id for expanded DeepClust hits;
 for headered protein tables choose --protein-column protein_id.
 
 ```bash
-python3 scripts/deepclust/check_logan_accessions.py --accessions runs_or_proteins.txt --verify-http --output new_presence_output
-python3 scripts/deepclust/check_logan_accessions.py --blast hits.tsv --protein-column member_id --verify-http --workers 8 --output new_presence_output
+python3 scripts/deepclust/providers/logan/check_logan_accessions.py --accessions runs_or_proteins.txt --verify-http --output new_presence_output
+python3 scripts/deepclust/providers/logan/check_logan_accessions.py --blast hits.tsv --protein-column member_id --verify-http --workers 8 --output new_presence_output
 ```
 
 The default catalogue is the existing1.6GB

@@ -16,7 +16,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 ROOT=Path(__file__).resolve().parents[1]
-SCRIPT=ROOT/'scripts/deepclust/hash_all_deepclust.py'
+SCRIPT=ROOT/'scripts/deepclust/hashing/hash_all_deepclust.py'
 sys.path.insert(0,str(SCRIPT.parent))
 spec=importlib.util.spec_from_file_location('all_hashes',SCRIPT)
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -41,13 +41,13 @@ class AllHashesTest(unittest.TestCase):
                 import sys,json,threading,signal
                 from pathlib import Path
                 sys.path.insert(0,sys.argv[3])
-                from hash_all_deepclust import sort_final
+                from scripts.deepclust.hashing.hash_all_deepclust import sort_final
                 config=json.loads(Path(sys.argv[2]).read_text());out=Path(config['output_dir'])
                 shards=[json.loads(p.read_text()) for p in sorted((out/'chunks').glob('*.json'))]
                 sort_final(config,out,20,shards,out/'bin/binary_to_hex',threading.Event())
                 signal.pause()
                 '''))
-            child=subprocess.Popen([sys.executable,str(controller),'--config',str(cfg),str(SCRIPT.parent)],
+            child=subprocess.Popen([sys.executable,str(controller),'--config',str(cfg),str(ROOT)],
                                    start_new_session=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             try:
                 result=subprocess.run([sys.executable,str(SCRIPT.with_name('parallel_hash_sort.py')),

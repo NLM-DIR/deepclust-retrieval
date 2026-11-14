@@ -3,8 +3,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'/'deepclust'))
-from report_hmm_progress import comparison, hit_snapshot, choose_tables, task_matches
+from scripts.deepclust.hmm.report_hmm_progress import comparison, hit_snapshot, choose_tables, task_matches
 
 
 class ProgressTests(unittest.TestCase):

@@ -1,8 +1,7 @@
 import csv,hashlib,io,json,sqlite3,sys,tempfile,unittest
 from pathlib import Path
 from contextlib import redirect_stdout
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from retrieve_img_requested_contigs import annotation_matches,full_records,retrieve
+from scripts.deepclust.providers.img.retrieve_img_requested_contigs import annotation_matches,full_records,retrieve
 
 class RequestedContigTests(unittest.TestCase):
     def test_exact_requested_ids_and_full_contig_preserve_duplicate_input_rows(self):
@@ -42,7 +41,7 @@ class RequestedContigTests(unittest.TestCase):
             self.assertEqual(full_records(fasta,{'c'})['c']['sequence'],'ACGTACGT')
 
     def test_official_scaffolds_use_taxon_without_annotation_and_keep_missing_occurrences(self):
-        from img_project_cache import ProjectCache
+        from scripts.deepclust.providers.img.img_project_cache import ProjectCache
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);cache=ProjectCache(root/'cache');key=cache.project('Ga1','3301');versions={}
@@ -55,7 +54,7 @@ class RequestedContigTests(unittest.TestCase):
             sources=root/'pairs.json';sources.write_text(json.dumps([dict(project='Ga1',**pair)]))
             hits=root/'hits.tsv';hits.write_text('protein\tnative\ttaxon\tscaffold\tscore\np1\tGa1_gene1\t3301\tc\t20\np1\tGa1_gene1\t3301\tmissing\t30\n')
             cfg=dict(input=str(hits),source_pairs=str(sources),protein_column='protein',native_column='native',taxon_column='taxon',scaffold_column='scaffold',cache=str(root/'cache'),output=str(root/'out'))
-            with patch('retrieve_img_requested_contigs.annotation_matches',side_effect=AssertionError('No gene annotation scan needed')),redirect_stdout(io.StringIO()):summary=retrieve(cfg)
+            with patch('scripts.deepclust.providers.img.retrieve_img_requested_contigs.annotation_matches',side_effect=AssertionError('No gene annotation scan needed')),redirect_stdout(io.StringIO()):summary=retrieve(cfg)
             rows=list(csv.DictReader((root/'out/protein_to_contig.tsv').open(),delimiter='\t'))
             self.assertEqual([r['score'] for r in rows],['20','30'])
             self.assertEqual([r['img_status'] for r in rows],['found','annotated_scaffold_not_in_source_FASTA'])

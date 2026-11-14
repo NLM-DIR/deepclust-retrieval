@@ -1,8 +1,7 @@
 from pathlib import Path
 import sys
 import unittest
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from novelfams_metadata import select_files
+from scripts.deepclust.providers.novelfams.novelfams_metadata import select_files
 
 
 class NovelFamsTests(unittest.TestCase):

@@ -9,7 +9,7 @@ from unittest.mock import patch
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/deepclust/build_accession_index.py'
+SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/deepclust/indexing/build_accession_index.py'
 
 
 def module(path):
@@ -22,7 +22,7 @@ def module(path):
 class AccessionIndexTest(unittest.TestCase):
     def test_retry_preserves_live_task_and_rebuilds_only_failed_bucket(self):
         m = module(SCRIPT)
-        with patch.dict(sys.modules, {'build_accession_index': m}):
+        with patch.dict(sys.modules, {'scripts.deepclust.indexing.build_accession_index': m}):
             retry = module(SCRIPT.with_name('retry_accession_sort.py'))
         with tempfile.TemporaryDirectory() as td:
             base = Path(td); src = base / 'source.parquet'

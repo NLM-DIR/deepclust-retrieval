@@ -7,8 +7,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from publish_nr_statistics import publish
+from scripts.deepclust.hashing.publish_nr_statistics import publish
 
 
 class StatisticsPublicationTest(unittest.TestCase):

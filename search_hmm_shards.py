@@ -313,7 +313,7 @@ def prepare_parquet(config):
     if not isinstance(total,int) or total<1:raise ValueError('Explicit positive statistical search-space size required')
     run=Path(cfg['output']);run.mkdir()
     scripts=Path(__file__).parent/'scripts/deepclust'
-    extra=[(scripts/name,name) for name in ['LOGAN.expand_diamond_hit_clusters.py','script_config.py','runtime_defaults.json','source_releases.json']]
+    extra=[(scripts/name,'scripts/deepclust/'+name) for name in ['search/LOGAN.expand_diamond_hit_clusters.py','common/script_config.py','runtime_defaults.json','source_releases.json']]
     plan_path=Path(cfg['cluster_plan']);plan=json.loads(plan_path.read_text())
     if plan['status']!='planned' or plan['hits_sha256']!=sha(hits):raise ValueError('Cluster plan/hit mismatch')
     require_file_count_approval(cfg,len(plan['tasks']))
@@ -325,7 +325,7 @@ def prepare_parquet(config):
     volumes=[]
     for i,targets in enumerate(plan['tasks'],1):
         prefix=run/('shard_%03d.extraction'%i)
-        extract=[cfg['python'],'-u',str(run/'LOGAN.expand_diamond_hit_clusters.py'),
+        extract=[cfg['python'],'-u',str(run/'scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py'),
             '--hits',str(run/'representative_hits.tsv'),'--hits-format','hmmer',
             '--sequences',str(source),'--index',str(index),'--output',str(prefix),
             '--threads',str(cfg['parquet_threads']),'--memory-limit',cfg['parquet_memory_limit'],'--stream-fasta',
@@ -342,7 +342,9 @@ def freeze_run(config,cfg,run,model,volumes,total,executable_keys,extra_files,fi
     if cfg.get('engine')=='hmmscan':
         sources.extend((Path(cfg['model']+suffix),'model.hmm'+suffix) for suffix in ['.h3m','.h3i','.h3f','.h3p'])
         evalue_policy='hmmscan compares each protein against the full '+str(len(model_records(model)))+'-model library. Sequence/independent-domain E-values use that model count; conditional domain E-values are per protein. These are not hmmsearch E-values scaled to all representative proteins.'
-    for source,name in sources:shutil.copy2(source,run/name)
+    for source,name in sources:
+        (run/name).parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(source,run/name)
     manifest=dict(created=now(),config=cfg,total_sequences=total,volumes=volumes,
         model=model_records(model)[0] if len(model_records(model))==1 else dict(library=Path(cfg['model']).name,count=len(model_records(model))),
         models=model_records(model),

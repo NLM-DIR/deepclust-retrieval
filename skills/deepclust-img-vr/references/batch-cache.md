@@ -21,7 +21,7 @@ g++ -O3 -std=c++17 src/deepclust/fasta_fai_tee.cpp -o /path/to/bin/fasta_fai_tee
 ```
 
 ```bash
-python scripts/deepclust/imgvr_nucleotide_index.py \
+python scripts/deepclust/providers/imgvr/imgvr_nucleotide_index.py \
   --manifest /cache/IMG_VR_cache/full_cache_ready.json \
   --release IMG_VR_2022-12-19_7 \
   --output /cache/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7 \
@@ -49,7 +49,7 @@ the current stage. Keep the original downloaded release assets.
 ## Retrieve a future BLAST batch
 
 ```bash
-python scripts/deepclust/imgvr_cached_contigs.py \
+python scripts/deepclust/providers/imgvr/imgvr_cached_contigs.py \
   --blast /data/new_blast.full_clusters.tsv --protein-column member_id \
   --id-format deepclust --release IMG_VR_2022-12-19_7 \
   --protein-index /cache/IMG_VR_cache/catalogue/deepclust_membership \

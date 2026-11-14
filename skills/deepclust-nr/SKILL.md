@@ -25,7 +25,8 @@ continuing; do not silently allow uncontrolled proliferation.
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
 Use the configured repository checkout (`REPOSITORY`).
-Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
+Use the checkout's themed `scripts/deepclust/` directories for new edits and future jobs;
+see `docs/code-layout.md` and `scripts/deepclust/layout.json` for current paths. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve
 their source files until completion. Commit substantive procedure/code updates
@@ -34,15 +35,27 @@ to this repository, and keep installed source memos synchronized.
 Read [the NCBI NR procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Prefer the internal ID NucWPLinks + ID2 route for WP accessions when the internal network and tools are available. All 30 public-only suppressed failures were recovered this way. Preserve public coded_by, single-accession official IPG groups and direct ELink as fallback procedures. Use nr_mapping_audit.py for a read-only accession audit with suppression evidence; distinguish newly mapped proteins from downloaded full contigs.
+Query public IPG first, then the internal ID interface for supported protein IDs,
+even when IPG returned links. Retain the union by exact nucleotide accession/version,
+with every source observation and internal relationship state. Internal links can
+recover suppressed but accessible nucleotide records absent from public IPG. The
+internal NucWPLinks adapter currently supports versioned WP accessions; record that
+coverage limit for other accession families.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source
 contigs with CDS or sequence-remapped newer assemblies. Record new verified steps and
 failed approaches in this source's memo and synchronize the installed and repository copies.
 
-Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.
 
 When no nucleotide can be found, report the specific reason for each accession in the output, including the official suppression explanation where available. Keep request errors distinct from missing mappings.
 
-Required fallback order: internal protein-to-nucleotide mapping → public official mapping if needed → internal full nucleotide retrieval → public full nucleotide retrieval if needed. Check validated caches first. Use nr_internal_id.py with explicit --public-cache as well as all internal/job paths. Preserve separate mapping/retrieval evidence and partial successes; report a specific failure reason for each unresolved link. The legacy public-only entrypoint remains available.
+Required mapping order: public IPG (also retaining coded_by and ELink evidence)
+→ internal ID mapping → deduplicate the union without discarding source evidence.
+Reuse verified nucleotide records, then try internal full-record retrieval and
+public nuccore retrieval if needed. A failed mapping source leaves the census
+incomplete even if some full records were retrieved. Use nr_internal_id.py with
+explicit --public-cache and internal/job paths. The portable public-only route
+must be explicitly selected and must not be reported as an internal/public union.
+See the memo for configuration and exact validation boundaries.

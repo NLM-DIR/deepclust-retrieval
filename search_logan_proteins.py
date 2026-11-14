@@ -19,8 +19,7 @@ import time
 from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parent
-sys.path.insert(0, str(REPO / 'scripts/deepclust'))
-from merc_logan_tblastn import FIELDS, prepare_database, fasta_records, sha256, save, stamp
+from scripts.deepclust.providers.logan.merc_logan_tblastn import FIELDS, prepare_database, fasta_records, sha256, save, stamp
 
 
 def connect(path, timeout):
@@ -274,7 +273,7 @@ def main(argv=None):
     Path(cfg['cache']).mkdir(parents=True, exist_ok=True); Path(cfg['mapping_cache']).parent.mkdir(parents=True, exist_ok=True)
     identity = dict(configuration=cfg,input_sha256=sha256(cfg['proteins_tsv']),sources_sha256=sha256(cfg['sources_file']),
                     defaults_sha256=sha256(cfg['defaults_file']),script_sha256=sha256(__file__),
-                    cache_helper_sha256=sha256(REPO/'scripts/deepclust/merc_logan_tblastn.py'),
+                    cache_helper_sha256=sha256(REPO/'scripts/deepclust/providers/logan/merc_logan_tblastn.py'),
                     tblastn_version=subprocess.check_output([cfg['tblastn'],'-version'],text=True).strip(),
                     blastdbcmd_version=subprocess.check_output([cfg['blastdbcmd'],'-version'],text=True).strip(),selection=scope)
     job = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()

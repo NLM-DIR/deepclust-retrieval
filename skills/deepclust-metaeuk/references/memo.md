@@ -18,7 +18,7 @@ Original 2019_11 Tara contig downloader and exact target-ID extractor implemente
 Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/metaeuk/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_metaeuk_contigs.py`
+- `scripts/deepclust/providers/metaeuk/retrieve_metaeuk_contigs.py`
 
 Legacy run source key: `metaeuk`.
 
@@ -55,10 +55,10 @@ identifies these as Tara contigs over5kb classified as eukaryotic and used for t
 MetaEuk manuscript. A ranged probe returned actual FASTA header
 `ERR868459_k119_1314194`, confirming the exact target ID grammar.
 
-New helper `scripts/deepclust/metaeuk_source_contigs.py`:
+New helper `scripts/deepclust/providers/metaeuk/metaeuk_source_contigs.py`:
 
 ```bash
-python3 scripts/deepclust/metaeuk_source_contigs.py --root /path/to/prepared/nucleotide_by_db
+python3 scripts/deepclust/providers/metaeuk/metaeuk_source_contigs.py --root /path/to/prepared/nucleotide_by_db
 ```
 
 Default permanent cache is `${METAEUK_CACHE}/`.

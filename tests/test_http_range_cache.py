@@ -8,8 +8,7 @@ import tempfile
 import threading
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from cache_http_ranges import cache
+from scripts.deepclust.common.cache_http_ranges import cache
 
 
 class RangeObjectTests(unittest.TestCase):

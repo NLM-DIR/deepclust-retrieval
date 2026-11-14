@@ -8,8 +8,7 @@ import types
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from run_img_mapped_downloads import run
+from scripts.deepclust.providers.img.run_img_mapped_downloads import run
 
 
 class DirectBatchTests(unittest.TestCase):
@@ -31,7 +30,7 @@ class DirectBatchTests(unittest.TestCase):
                 (out/'full_scaffolds.fna').write_bytes(data)
                 (out/'download_verified.json').write_text(json.dumps(dict(fasta_sha256=hashlib.sha256(data).hexdigest(),scaffolds=len(batch),unavailable_scaffolds=0)))
                 return types.SimpleNamespace(returncode=0)
-            with patch('run_img_mapped_downloads.subprocess.run',side_effect=child):
+            with patch('scripts.deepclust.providers.img.run_img_mapped_downloads.subprocess.run',side_effect=child):
                 with self.assertRaises(RuntimeError):run(cfg)
                 interrupt[0]=False;run(cfg)
             self.assertEqual(calls,[5000,1])

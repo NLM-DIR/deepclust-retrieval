@@ -18,7 +18,7 @@ Implemented catalogue retrieval; original host scaffold is not guaranteed for pr
 Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/gpd/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_gpd_contigs.py`
+- `scripts/deepclust/providers/catalogues/retrieve_gpd_contigs.py`
 
 Legacy run source key: `gpd`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.

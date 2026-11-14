@@ -38,7 +38,7 @@ Scripts live in `${REPOSITORY}/scripts/deepclust/`:
 - `jgi_download_metadata.py`: cache requested projects' public file inventories.
 - `prepare_nucleotide_jobs.py`: preserve expanded hit rows and split unique
   proteins into source-specific retrieval tasks.
-- `retrieve_jgi_contigs.py`: use cached gene/contig indexes, supplied GFF + full
+- `providers/img/retrieve_img_batch.py`: use cached gene/contig indexes, supplied GFF + full
   FASTA, or an explicit mapping. Other source databases have separate
   `retrieve_<source>_contigs.py` scripts.
 - `nucleotide_common.py`: shared source classification, `jgi_native()`,
@@ -388,7 +388,7 @@ Read the Bearer token from the established secret file; do not put it in command
 arguments. A 404 from single-file GET does not prove the data are unavailable.
 Try the documented grouped POST before treating such files as blocked.
 
-Reusable helper: `scripts/deepclust/img_vr_cache.py`.
+Reusable helper: `scripts/deepclust/providers/imgvr/img_vr_cache.py`.
 Run `python3 .../img_vr_cache.py --watch` under nohup. Its persistent cache is
 `${IMG_VR_CACHE}/`; it pins the inventory selection in
 `metadata_download_plan.json`, reports `status.json`, and publishes

@@ -18,8 +18,8 @@ No original nucleotide contig defined by the protein-level catalogue accession a
 Original identifier-only run state and assets: ` ${SEARCH_OUTPUT}/nucleotide_by_db/src/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_src_contigs.py`: identifier-only retrieval.
-- `scripts/deepclust/merc_logan_tblastn.py`: authorized SRC/MERC same-run alignment candidates.
+- `scripts/deepclust/providers/logan/retrieve_src_contigs.py`: identifier-only retrieval.
+- `scripts/deepclust/providers/logan/merc_logan_tblastn.py`: authorized SRC/MERC same-run alignment candidates.
 
 Legacy run source key: `src`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -51,7 +51,7 @@ On future work append the date, exact source/release, attempted command or API r
 
 The user explicitly requested checking only whether SRC SRA accessions exist in
 LOGAN. This is now implemented in
-`scripts/deepclust/check_logan_accessions.py`. Do not treat
+`scripts/deepclust/providers/logan/check_logan_accessions.py`. Do not treat
 SRC as having no accessible nucleotide data: its SRA source can have LOGAN contigs
 or unitigs. The remaining issue is linking a particular SRC protein to a particular
 LOGAN record, which this presence-only task does not attempt.

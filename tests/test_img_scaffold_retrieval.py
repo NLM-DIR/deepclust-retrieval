@@ -11,13 +11,12 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlencode, urlsplit
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/deepclust'))
-from img_project_cache import ProjectCache
-from img_scaffold_cache import ScaffoldCache
-from img_scaffold_retrieval import run
-from img_scaffold_web import ImgWeb, Page, export_control, selected_fasta
-from nucleotide_common import Unresolved
-from script_config import source_setting
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
+from scripts.deepclust.providers.img.img_scaffold_cache import ScaffoldCache
+from scripts.deepclust.providers.img.img_scaffold_retrieval import run
+from scripts.deepclust.providers.img.img_scaffold_web import ImgWeb, Page, export_control, selected_fasta
+from scripts.deepclust.common.nucleotide_common import Unresolved
+from scripts.deepclust.common.script_config import source_setting
 
 BASE = 'https://img.jgi.doe.gov/cgi-bin/m/main.cgi'
 GENE = 'Ga0000001_gene1'
@@ -86,27 +85,27 @@ class ImgScaffoldTests(unittest.TestCase):
 
     def test_http_to_full_contig_cache_preserves_duplicates_and_sequence_then_offline_reuse(self):
         session = WebFixture()
-        with patch('img_scaffold_web.requests.Session', return_value=session):
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=session):
             status = run(self.args())
         self.assertEqual((status['found_proteins'], status['full_contigs'], status['http_retrieved_scaffolds']), (1, 1, 1))
         self.assertEqual(len(session.calls), 3)
         self.assertEqual(session.calls[-1][0], 'post')
         self.assertEqual([(r['qseqid'], r['bitscore'], r['sequence']) for r in self.rows()], [('q1', '42', 'MTEST'), ('q2', '51', 'MTEST')])
         self.assertEqual(self.rows()[0]['img_contig_length'], '12')
-        with patch('img_scaffold_web.requests.Session') as factory:
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session') as factory:
             status = run(self.args('offline', offline=True))
         factory.return_value.request.assert_not_called()
         self.assertEqual(status['found_proteins'], 1)
         self.assertTrue((self.root / 'offline/full_contigs.fna').read_text().endswith(DNA + '\n'))
 
     def test_all_one_to_many_scaffolds_preserved(self):
-        with patch('img_scaffold_web.requests.Session', return_value=WebFixture(multiple=True)):
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=WebFixture(multiple=True)):
             status = run(self.args())
         self.assertEqual((status['found_proteins'], status['full_contigs'], status['mapping_rows']), (1, 2, 4))
         self.assertEqual({r['img_contig_id'] for r in self.rows()}, {'contig1', 'contig2'})
 
     def test_short_cds_is_rejected_and_not_cached_as_full_scaffold(self):
-        with patch('img_scaffold_web.requests.Session', return_value=WebFixture(short=True)):
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=WebFixture(short=True)):
             status = run(self.args())
         self.assertEqual(status['found_proteins'], 0)
         self.assertEqual(self.rows()[0]['img_status'], 'partial_scaffold_export')
@@ -115,7 +114,7 @@ class ImgScaffoldTests(unittest.TestCase):
     def test_authentication_failure_stops_network_batch_and_prepares_workspace_file(self):
         self.input.write_text('qseqid\tsseqid\nq1\t' + GENE + '\nq2\tGa0000001_gene2\n')
         session = WebFixture(challenge=True)
-        with patch('img_scaffold_web.requests.Session', return_value=session):
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=session):
             status = run(self.args())
         self.assertEqual(len(session.calls), 1)
         self.assertEqual(status['counts'], {'browser_auth_required': 2})
@@ -128,7 +127,7 @@ class ImgScaffoldTests(unittest.TestCase):
         gff.write_text('##gff-version 3\n##sequence-region contig1 1 12\ncontig1\tIMG\tCDS\t4\t9\t.\t+\t0\tID=' + GENE + '\n')
         fasta = self.root / 'export.fna'
         fasta.write_text('>contig1\n' + DNA + '\n')
-        with patch('img_scaffold_web.requests.Session') as factory:
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session') as factory:
             status = run(self.args(mode='ingest', gff=gff, fasta=fasta, source_url=BASE, offline=True))
         factory.return_value.request.assert_not_called()
         self.assertEqual(status['found_proteins'], 1)
@@ -166,7 +165,7 @@ class ImgScaffoldTests(unittest.TestCase):
         gv, _, _ = bulk.fetch(project, 'gff', gff.as_uri(), 'genes.gff', 'gff', gff.stat().st_size)
         nv, _, _ = bulk.fetch(project, 'fna', fasta.as_uri(), 'assembly.fna', 'nucleotide', fasta.stat().st_size)
         bulk.index_project(project, gv, nv); bulk.db.close()
-        with patch('img_scaffold_web.requests.Session') as factory:
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session') as factory:
             status = run(self.args())
         factory.return_value.request.assert_not_called()
         self.assertEqual((status['found_proteins'], status['http_retrieved_scaffolds']), (1, 0))
@@ -186,11 +185,11 @@ class ImgScaffoldTests(unittest.TestCase):
     def test_globally_unique_numeric_gene_resolves_taxon_and_reuses_cache(self):
         self.input.write_text('qseqid\tsseqid\nq1\t1234567890\n')
         session = WebFixture()
-        with patch('img_scaffold_web.requests.Session', return_value=session):
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=session):
             status = run(self.args(taxon_id=None))
         self.assertEqual(status['found_proteins'], 1)
         self.assertIn('section=GeneDetail', session.calls[0][1])
-        with patch('img_scaffold_web.requests.Session') as factory:
+        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session') as factory:
             status = run(self.args('numeric_offline', taxon_id=None, offline=True))
         factory.return_value.request.assert_not_called()
         self.assertEqual(status['found_proteins'], 1)

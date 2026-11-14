@@ -9,8 +9,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/deepclust'))
-from assembly_tblastn import run
+from scripts.deepclust.search.assembly_tblastn import run
 from blast_fixture import install_taxonomy_fixture
 
 

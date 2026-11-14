@@ -10,9 +10,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).parents[1] / 'scripts/deepclust'))
-import acquire_ranked_img_projects as acquisition
-from img_project_cache import ProjectCache
+import scripts.deepclust.providers.img.acquire_ranked_img_projects as acquisition
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
 
 
 class Response:

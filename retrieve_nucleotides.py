@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from scripts.deepclust.paths import script_path
 import re
 import sqlite3
 import subprocess
@@ -18,8 +19,7 @@ import zlib
 
 REPO = Path(__file__).resolve().parent
 SCRIPTS = REPO / 'scripts' / 'deepclust'
-sys.path.insert(0, str(SCRIPTS))
-from nucleotide_common import SOURCES, fasta_records, now, source_of, validate_nucleotide, write_json
+from scripts.deepclust.common.nucleotide_common import SOURCES, fasta_records, now, source_of, validate_nucleotide, write_json
 
 
 def sha(path):
@@ -130,7 +130,7 @@ def prepare(root, grouped, identity):
 
 
 def make_plan(provider, cfg, root, cache, sources, defaults):
-    """Current provider entry points; no NIH-only NR route or shell commands."""
+    """Current provider entry points with explicit NR mapping capabilities."""
     settings=cfg['providers'].get(provider)
     result=dict(provider=provider,commands=[],blocked_reason='',img_output=None)
     if provider=='unknown':
@@ -141,12 +141,32 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
         result['blocked_reason']='provider_disabled';return result
     directory=cache/provider
     def command(script,*args):
-        return [sys.executable,'-u',str(SCRIPTS/script),*map(str,args),
+        return [sys.executable,'-u',str(script_path(script)),*map(str,args),
                 '--sources-file',str(sources),'--defaults-file',str(defaults)]
-    generic=command('retrieve_'+provider+'_contigs.py','--root',root,'--accessions-only','--retry-unresolved','--http-cache',directory)
+    generic = None if provider == 'jgi' else command('retrieve_'+provider+'_contigs.py','--root',root,'--accessions-only','--retry-unresolved','--http-cache',directory)
     for key in ['mapping','fasta','gff']:
-        if settings.get(key):generic.extend(['--'+key,str(Path(settings[key]).resolve())])
-    if provider=='jgi':
+        if generic is not None and settings.get(key):generic.extend(['--'+key,str(Path(settings[key]).resolve())])
+    if provider=='nr':
+        mode=settings.get('mapping_mode')
+        if mode=='public_only':
+            result['commands']=[generic]
+        elif mode=='public_then_internal':
+            if not settings.get('internal_config'):
+                result['blocked_reason']='NR_internal_configuration_required';return result
+            nr=json.loads(Path(settings['internal_config']).read_text())
+            required=('cache','public_cache','connection_script','sql_client','fetcher','fetcher_config')
+            missing=set(required)-set(nr)
+            if missing:raise ValueError('NR internal configuration missing: '+','.join(sorted(missing)))
+            accessions=root/'nr/requested_accessions.txt'
+            args=['--root',root,'--accessions',accessions,'--output',root/'nr/mapping',
+                  '--accessions-only','--update-run']
+            for key in required:args.extend(['--'+key.replace('_','-'),nr[key]])
+            for key in ('server','database','user','batch_size','query_timeout','fetch_timeout','workers'):
+                if key in nr:args.extend(['--'+key.replace('_','-'),nr[key]])
+            result.update(commands=[command('nr_internal_id.py',*args)],nr_accessions_path=str(accessions))
+        else:
+            result['blocked_reason']='NR_mapping_mode_required: public_then_internal or explicit public_only'
+    elif provider=='jgi':
         vr=settings.get('imgvr')
         if vr:
             vr_output=root/'jgi/imgvr'
@@ -167,7 +187,7 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
                     receipt_directory=str(cache/'jgi/imgvr_imports')))
             generated=root/'jgi/img-config.json'
             result.update(img_config=img,img_config_path=str(generated),img_output=img['output'])
-            result['commands'].append([sys.executable,'-u',str(SCRIPTS/'retrieve_img_batch.py'),'--config',str(generated)])
+            result['commands'].append([sys.executable,'-u',str(script_path('retrieve_img_batch.py')),'--config',str(generated)])
     elif provider=='mgnify':
         generic.extend(['--mgnify-cache',str(directory)])
         if settings.get('prepare_metadata'):
@@ -199,6 +219,10 @@ def run_provider(plan, root, cache, interval):
         return dict(status='blocked',reason=plan['blocked_reason'],steps=[])
     if plan.get('img_config'):
         write_json(plan['img_config_path'],plan['img_config'])
+    if plan.get('nr_accessions_path'):
+        with (directory/'proteins.tsv').open() as inp:
+            accessions=list(dict.fromkeys(row['protein_id'].removeprefix('NR_') for row in csv.DictReader(inp,delimiter='\t')))
+        Path(plan['nr_accessions_path']).write_text(''.join(a+'\n' for a in accessions))
     steps=[]
     # Providers can run concurrently, but two runs must not overwrite one
     # provider's cache-local requested-ID manifests at the same time.
@@ -371,7 +395,15 @@ def main(argv=None):
                 for p in proteins:
                     saved=cache.outcome(provider,p)
                     if saved:outcomes[(provider,p)]=saved
-                needed[provider]=[p for p in proteins if not (any(r['sequence_kind'] in cfg['full_record_kinds'] for r in cache.get(provider,p)) and outcomes.get((provider,p),{}).get('status') in ('downloaded','recovered'))]
+                needed[provider]=[]
+                for protein in proteins:
+                    records=cache.get(provider,protein)
+                    complete=(any(r['sequence_kind'] in cfg['full_record_kinds'] for r in records)
+                              and outcomes.get((provider,protein),{}).get('status') in ('downloaded','recovered'))
+                    if provider=='nr' and cfg['providers']['nr'].get('mapping_mode')=='public_then_internal':
+                        complete=complete and any(r['evidence'].get('mapping_policy')=='public_IPG_then_internal_ID_union_v1'
+                                                  and r['evidence'].get('mapping_complete') for r in records)
+                    if not complete:needed[provider].append(protein)
                 if not needed[provider]:
                     runs[provider]=dict(status='cached',reason='',steps=[])
                 else:pending[provider]=plans[provider]

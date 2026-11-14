@@ -18,7 +18,7 @@ Requires explicit GEM genome/contig mapping; no automatic all-release resolver.
 Cache: `Example per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/nov2m07a/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_nov2m07a_contigs.py`
+- `scripts/deepclust/providers/novelfams/retrieve_nov2m07a_contigs.py`
 
 Legacy run source key: `nov2m07a`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
@@ -85,7 +85,7 @@ FESNov_families.trees.tar.gz, FESNov_fams_stats.tab,
 genome2taxonomy.r202.tab, pLDDT_values.tab,
 FESNov_fams_funct_hab_info.json.gz, plasflow.json.gz, seeker.json.gz.
 The HMM and PDB bundles were not requested. The helper is
-`scripts/deepclust/novelfams_metadata.py`; supply --cache, --inventory,
+`scripts/deepclust/providers/novelfams/novelfams_metadata.py`; supply --cache, --inventory,
 --record, --workers and every --files name explicitly. It reuses the shared
 ProjectCache integrity/resume machinery and per-thread SQLite connections.
 

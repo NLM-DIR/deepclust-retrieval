@@ -194,7 +194,7 @@ authorize unspecified bulk file creation for future projects.
 5. Prepare source jobs:
 
 ```bash
-python scripts/deepclust/prepare_nucleotide_jobs.py \
+python scripts/deepclust/retrieval/prepare_nucleotide_jobs.py \
   --input /path/to/expanded_hits.tsv --root /path/to/nucleotide_jobs
 ```
 
@@ -219,7 +219,7 @@ route JSON. Server/database/user and runtime values can use the existing externa
 source/default settings or the supported NR route overrides.
 
 ```bash
-python scripts/deepclust/launch_nucleotide_jobs.py \
+python scripts/deepclust/retrieval/launch_nucleotide_jobs.py \
   --root /path/to/nucleotide_jobs \
   --img-config /path/to/img-job.json \
   --nr-config /path/to/nr-route.json \
@@ -340,3 +340,17 @@ binaries for failure and provenance tests; to repeat the real synthetic test:
 SAUTE_PROT_BINARY=/path/to/saute_prot python -m unittest discover \
   -s tests -p test_saute_protein.py -v
 ```
+
+## NR mapping capabilities
+
+For the combined NR route, set `providers.nr.mapping_mode` to `public_then_internal`
+and `internal_config` to a copy of `config/nr-internal-route.example.json` with
+explicit internal access settings. Public IPG is queried first; internal ID mapping
+runs afterward even when public links exist. The resolver retains the union and
+retrieves each exact full nucleotide record once. A failed mapping source is
+reported as an incomplete census, with successful records preserved.
+
+Without internal access, explicitly select `mapping_mode: public_only`. This
+mode uses official public mappings and must not be described as a combined census.
+The old sample configuration's implicit public-only NR choice is no longer used.
+Root commands remain stable; moved helper paths are indexed in [code layout](code-layout.md).

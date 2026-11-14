@@ -9,10 +9,7 @@ import time
 import unittest
 from unittest.mock import Mock,patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-import jgi_token_refresh as refresh
-
-
+import scripts.deepclust.providers.img.jgi_token_refresh as refresh
 def token(expiry):
     payload=dict(iss=refresh.source_setting(refresh.__file__,'issuer'),
                  azp=refresh.source_setting(refresh.__file__,'client_id'),exp=expiry)

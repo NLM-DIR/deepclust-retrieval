@@ -5,9 +5,8 @@ import unittest
 
 import pyarrow as pa
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from catalogue_deepclust_img import summarize
-from nucleotide_common import jgi_project
+from scripts.deepclust.providers.img.catalogue_deepclust_img import summarize
+from scripts.deepclust.common.nucleotide_common import jgi_project
 
 
 class ImgCatalogueTests(unittest.TestCase):

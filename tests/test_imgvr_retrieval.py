@@ -13,10 +13,9 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts/deepclust'))
-from imgvr_nucleotide_index import run as build_index
-from imgvr_cached_contigs import run as retrieve, original_scaffold_coverage
-from img_project_cache import ProjectCache
+from scripts.deepclust.providers.imgvr.imgvr_nucleotide_index import run as build_index
+from scripts.deepclust.providers.imgvr.imgvr_cached_contigs import run as retrieve, original_scaffold_coverage
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
 import pyarrow as pa
 import pyarrow.parquet as pq
 
@@ -73,7 +72,7 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(''.join(result.stdout.splitlines()[1:]),'GGTACC')
             result=subprocess.run([paths['samtools'],'faidx',str(out/'nucleotides.fa.bgz'),long_name],capture_output=True,text=True,check=True)
             self.assertEqual(''.join(result.stdout.splitlines()[1:]),long_sequence)
-            with patch('imgvr_nucleotide_index.subprocess.Popen',side_effect=AssertionError('must reuse cache')),contextlib.redirect_stdout(io.StringIO()):self.assertEqual(build_index(args),receipt)
+            with patch('scripts.deepclust.providers.imgvr.imgvr_nucleotide_index.subprocess.Popen',side_effect=AssertionError('must reuse cache')),contextlib.redirect_stdout(io.StringIO()):self.assertEqual(build_index(args),receipt)
             proteins=p/'proteins';(proteins/'protein_headers').mkdir(parents=True)
             (proteins/'protein_index_ready.json').write_text(json.dumps({'input':{'release':'fixture'}}))
             membership=[dict(gene=gene,uvig=uvig,taxon=taxon,kind=kind) for gene,uvig,taxon,kind in [

@@ -27,4 +27,4 @@ availability, old catalogue evidence, live404, forbidden access and network erro
 Preserve input rows and report run and protein counts separately. Presence alone
 is not a protein-to-contig mapping. Update the memo after new verified findings.
 
-Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.

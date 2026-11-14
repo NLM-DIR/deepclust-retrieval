@@ -6,9 +6,8 @@ import tempfile
 import unittest
 import zipfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_project_cache import ProjectCache
-from img_vr_cache import import_member, ENDPOINT
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
+from scripts.deepclust.providers.imgvr.img_vr_cache import import_member, ENDPOINT
 
 
 class ImgVrImportTests(unittest.TestCase):

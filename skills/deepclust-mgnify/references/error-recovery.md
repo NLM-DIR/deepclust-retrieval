@@ -8,7 +8,7 @@ shared host pacing and exact occurrence metadata. It does not reset `pending`,
 For a new recovery batch:
 
 ```bash
-python scripts/deepclust/retry_mgnify_errors.py \
+python scripts/deepclust/providers/mgnify/retry_mgnify_errors.py \
   --root /data/run/nucleotide_by_db \
   --mgnify-cache /cache/MGnify_cache \
   --snapshot /data/recovery/errors.json --capture-errors \
@@ -78,7 +78,7 @@ For a reviewed set of historical classifications or incomplete downloaded tasks,
 write exact input protein IDs to a file, then capture only those IDs:
 
 ```bash
-python scripts/deepclust/retry_mgnify_errors.py \
+python scripts/deepclust/providers/mgnify/retry_mgnify_errors.py \
   --root /data/run/nucleotide_by_db --mgnify-cache /cache/MGnify_cache \
   --snapshot /data/recovery/selected.json \
   --capture-status needs_MGnify_processed_assembly_download \
@@ -105,7 +105,7 @@ and does not authorize substituting a similar or newer assembly.
 Audit the saved state against the pinned occurrence cache:
 
 ```bash
-python scripts/deepclust/audit_mgnify_occurrences.py \
+python scripts/deepclust/providers/mgnify/audit_mgnify_occurrences.py \
   --state /data/run/nucleotide_by_db/mgnify/state.sqlite \
   --occurrences /cache/MGnify_cache/occurrences.2026_07.sqlite \
   --output /data/recovery/coverage.json \

@@ -1,8 +1,7 @@
 import sys,tempfile,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_file_selection import select_project_files
-from img_project_cache import ProjectCache
+from scripts.deepclust.providers.img.img_file_selection import select_project_files
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
 
 def entry(name,role,status='RESTORED',size=10):
     return dict(file_id=name,file_name=name,role=role,file_status=status,bytes=size)
@@ -44,7 +43,7 @@ class RepairDriverTests(unittest.TestCase):
     def test_cached_repair_preserves_hits_and_keeps_archived_project_unresolved(self):
         import contextlib,io,json,hashlib,csv
         from unittest.mock import patch
-        import repair_img_project_indexes as driver
+        import scripts.deepclust.providers.img.repair_img_project_indexes as driver
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);cache=ProjectCache(root/'cache');key=cache.project('Ga1','3301');files=[]
             for name,role,content in [('x.assembled.gff','gff','c\tx\tCDS\t1\t3\t.\t+\t0\tID=Ga1_gene1\n'),('x.assembled.fna','nucleotide','>c\nACGTACGT\n')]:
@@ -53,6 +52,6 @@ class RepairDriverTests(unittest.TestCase):
             cache.db.close();plan=root/'plan.json';plan.write_text(json.dumps([dict(project='Ga1',taxon='3301',files=files),dict(project='Ga2',taxon='3302',files=[dict(file_name='3302.tar.gz',file_status='PURGED')])]))
             hits=root/'hits.tsv';hits.write_text('member_id\tmember_sequence\tbitscore\nGa1_gene1\tAAA\t20\nGa1_gene1\tAAA\t30\nGa2_gene1\tBBB\t10\n');token=root/'token';token.write_text('fixture-token')
             cfg=dict(workdir=str(root/'work'),plan=str(plan),input=str(hits),protein_column='member_id',cache=str(root/'cache'),token_file=str(token),download_base_url='https://files-download.jgi.doe.gov/download_files/',download_workers=2);config=root/'config.json';config.write_text(json.dumps(cfg))
-            with patch.object(sys,'argv',['repair','--config',str(config)]),patch('requests.get',side_effect=AssertionError('Unexpected cache redownload')),patch('img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):driver.main()
+            with patch.object(sys,'argv',['repair','--config',str(config)]),patch('requests.get',side_effect=AssertionError('Unexpected cache redownload')),patch('scripts.deepclust.providers.img.img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):driver.main()
             result=json.loads((root/'work/status.json').read_text());self.assertEqual(result['stage'],'finished_with_unresolved');self.assertEqual(result['projects']['Ga1']['state'],'sources_cached');self.assertEqual(result['projects']['Ga2']['state'],'restoration_required');self.assertEqual(result['extraction']['found_proteins'],1)
             rows=list(csv.DictReader(io.StringIO((root/'work/retrieved/protein_to_contig.tsv').read_text()),delimiter='\t'));self.assertEqual([r['bitscore'] for r in rows],['20','30','10']);self.assertEqual([r['member_sequence'] for r in rows],['AAA','AAA','BBB']);self.assertIn('ACGTACGT',(root/'work/retrieved/full_contigs.fna').read_text())

@@ -4,10 +4,9 @@ import json
 import unittest
 from pathlib import Path
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from audit_shared_hit_retrieval import summarize, refresh_img_cache
-from img_mapping_cache import MappingCache
-from img_contig_cache import ContigCache
+from scripts.deepclust.audit.audit_shared_hit_retrieval import summarize, refresh_img_cache
+from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
+from scripts.deepclust.providers.img.img_contig_cache import ContigCache
 
 
 class SharedRetrievalTests(unittest.TestCase):

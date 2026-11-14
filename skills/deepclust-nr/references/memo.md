@@ -18,20 +18,45 @@ coded_by, single-accession IPG group and direct ELink retrieval implemented; a c
 Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/nr/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_nr_contigs.py`
+- `scripts/deepclust/providers/ncbi/retrieve_nr_contigs.py`
 
 Legacy run source key: `nr`. The IMG/VR metadata helper is independent of the
 legacy source classifier; do not assume IMG/VR IDs are automatically routed by it.
 
-## Reusable procedure
+## Current reusable procedure
 
-Fetch the versioned protein record with NCBI EFetch (db=protein, rettype=gb, retmode=xml). If supplied amino-acid sequence differs, reject the accession record. Parse coded_by nucleotide accession(s), then fetch each complete nuccore FASTA, never just the CDS coordinates. Preserve one-to-many mappings.
+The required order is **public IPG first, then internal ID mapping**, including
+when IPG succeeds. `nr_internal_id.py` completes the public phase before issuing
+internal queries. It retains the union by exact nucleotide accession/version,
+fetches each full record once, and keeps all mapping observations, including
+internal states 0 and 2 without inferring undocumented state semantics. The WP-only
+scope of NucWPLinks remains explicit; other accessions retain public results.
+
+Public mapping also keeps coded_by links and consults IPG even when coded_by
+exists. ELink is used when those public sources provide no nucleotide accessions.
+Public and internal mapping errors remain visible; a recovered record does not
+make a failed occurrence census complete. The supplied AA, when present, is checked
+against the exact public protein record. No nucleotide translation is performed.
+
+Sequence acquisition order is validated cache, internal ID2/idfetch, then public
+nuccore EFetch for the same exact accession/version. Preserve full records and
+source evidence. Never replace a complete contig with CDS coordinates.
+
+The root `retrieve_nucleotides.py` accepts NR `mapping_mode: public_then_internal`
+and an explicit `internal_config` pointing to the NR route configuration. It
+prepares its own requested-ID list and output directory, preserving configured
+cache, credential and executable paths. `mapping_mode: public_only` is an explicit
+alternative for environments without internal access. Missing internal configuration
+is reported; it does not silently reduce a requested combined lookup to public-only.
+Older cache records without a completed union-policy marker are remapped while
+reusing verified nucleotide sequences. New markers do not retroactively validate
+old production counts.
 
 ## Verified investigation, failures and limits
 
 Accession family: `NR_<protein accession>`.
 
-Example run: 1103 proteins retrieved, 514 no_coded_by_mapping. Lack of coded_by does not establish impossibility: NCBI IPG can map nonredundant proteins, including many WP accessions, to nucleotide occurrences. IPG batch integration still needs implementation and validation. Do not silently choose a single genome for a protein with several official occurrences. Shared Client HTTP cache is currently in the source run.
+Example run: 1103 proteins retrieved, 514 no_coded_by_mapping. Lack of coded_by does not establish impossibility: NCBI IPG can map nonredundant proteins, including many WP accessions, to nucleotide occurrences. That initial gap was addressed by the completed audit documented below. Do not silently choose a single genome for a protein with several official occurrences. Shared Client HTTP cache is currently in the source run.
 
 ## Evidence and future updates
 
@@ -162,7 +187,7 @@ to connect to its PUBSEQ_OS server as the configured personal user and was stopp
 after a bounded 45-second probe. No automatic public fallback was used for the
 successful 30-protein retrieval. Do not reuse the old retry=100 config blindly.
 
-Reusable script: scripts/deepclust/nr_internal_id.py.
+Reusable script: scripts/deepclust/providers/ncbi/nr_internal_id.py.
 Required parameters: --root, --accessions (versioned WP list), --cache, --output,
 --connection-script, --sql-client, --fetcher, --fetcher-config. --update-run opts
 into publishing recovered tasks/contigs into the supplied NR run. Server/database/
@@ -187,35 +212,18 @@ Three internal-interface tests passed (version-pinned/read-only query, historica
 states, complete-record ID/length validation, cache reuse and checksum rejection).
 
 
-## Ordered internal/public fallback implemented: 2026-11-06
+## Mapping and sequence-retrieval evidence
 
-User-required NR order, with validated cache lookup before transfer:
-1. Find exact nucleotide accessions through internal ID relationships first.
-2. If that mapping is absent, unsupported (e.g. a non-WP accession), or the internal
-   query fails, use public protein coded_by, single-accession IPG groups, then
-   direct ELink. Public mapping validates the exact protein version and supplied AA.
-   Resolve ELink numeric UIDs to nucleotide accessions before fetching sequence.
-3. For every mapped nucleotide accession, try internal ID2/idfetch full-record
-   retrieval first, regardless of which interface supplied the mapping.
-4. If internal sequence retrieval fails, use public nuccore EFetch for the same
-   accession/version. Do not replace it with another assembly or a CDS interval.
-5. Report mapping and retrieval methods separately, preserve every successful
-   one-to-many link and full original BLAST row/AA, and record the reason for each
-   failed stage. Network/schema errors do not establish nucleotide absence.
+The current procedure above replaces the earlier fallback-only mapping order.
+`public_mapping.json` records the completed public phase; `internal_nucleotide_links.tsv`
+retains raw internal links. Per-protein reports preserve mapping attempts, completeness,
+all source observations and sequence retrieval attempts. A shared accession is fetched
+once, without losing either mapping source. An internal-only accession is retained
+even when public IPG has live links for other occurrences.
 
-The preferred CLI nr_internal_id.py implements this complete order and accepts
-versioned NR protein IDs. Internal NucWPLinks currently supports WP IDs; other
-protein families automatically use public mapping and then internal-first sequence
-retrieval. Required --public-cache is the public request-cache parent; pass the
-prepared nucleotide_by_db root to reuse earlier NCBI requests. Other job paths,
-connection script, SQL client, idfetch and config remain explicit. --workers,
---batch-size, --query-timeout and --fetch-timeout have external JSON defaults and
-CLI overrides. Current production run uses 8 workers explicitly.
-
-map_nr_public in nucleotide_common.py separates official accession mapping from
-sequence acquisition. The legacy retrieve_nr_contigs.py remains the public-only
-entrypoint when internal facilities are unavailable. It reuses the shared public
-mapper. The preferred internal/public CLI calls public mapping only when needed.
+The public-only wrapper remains available for explicitly selected portable use.
+`nr_mapping_audit.py` remains a read-only audit; its historical counts do not imply
+that an internal/public union census was performed.
 
 Shared nucleotide cache entries record the actual sequence retrieval method,
 all failed/successful retrieval attempts, checksum and provenance. Verified full
@@ -262,7 +270,7 @@ Plants includes all Archaeplastida represented by Viridiplantae, Rhodophyta and
 Glaucocystophyceae. Protists is the operational remainder of classified Eukaryota;
 broad ambiguous ancestors and generic unresolved eukaryotes are not forced there.
 
-Entry point: scripts/deepclust/nr_category_compare.py --config FILE. All database,
+Entry point: scripts/deepclust/hashing/nr_category_compare.py --config FILE. All database,
 input, cache, output, executable, taxonomy-anchor and resource settings are explicit
 in the configuration; use config/nr-category-scan.example.json as a template.
 The input index is prepared/validated by nr_category_inputs.py, which caches the

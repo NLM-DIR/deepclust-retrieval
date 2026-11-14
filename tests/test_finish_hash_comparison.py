@@ -5,9 +5,8 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from finish_hash_comparison import validate_result,worker_alive
-from hash_all_deepclust import fingerprint
+from scripts.deepclust.hashing.finish_hash_comparison import validate_result,worker_alive
+from scripts.deepclust.hashing.hash_all_deepclust import fingerprint
 
 
 class FinishComparisonTest(unittest.TestCase):

@@ -28,7 +28,7 @@ This does not apply to `hmmsearch` or streamed Parquet inputs.
 ## Accession checkpoints and timeout continuation
 
 For user requests such as **status**, **update**, **progress**, **jobs and hits**,
-run the maintained `scripts/deepclust/report_hmm_progress.py --config CONFIG`
+run the maintained `scripts/deepclust/hmm/report_hmm_progress.py --config CONFIG`
 procedure. Locate the experiment configuration in the corresponding live-progress
 record of `data/project-evidence.json`; the recombinase record is
 `Recombinase_HMM_live_progress`. Do not substitute the completed-shard count for
@@ -162,7 +162,7 @@ Keep procedures general and completed scientific results scoped to their inputs.
 Update the canonical report source and rebuild the topic PDFs/master directory
 with `tools/build_project_report.py` when methods or verified results change.
 
-For score plots, use `scripts/deepclust/plot_hmm_model_scores.py` with explicit
+For score plots, use `scripts/deepclust/plots/plot_hmm_model_scores.py` with explicit
 external configuration. Label live snapshots partial, use full-sequence scores,
 and preserve per-model bins/fingerprints in the consolidated evidence. After the
 validated merge completes, rebuild the same PNG from the merged hits and verify

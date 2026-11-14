@@ -16,6 +16,7 @@ cache contents are external inputs.
 - [Provider capabilities and limitations](docs/providers.md)
 - [Persistent caches, authentication and recovery](docs/cache-and-recovery.md)
 - [Globus: JGI staging, transfers and cache integration](docs/globus-jgi.md)
+- [Code directories and helper inventory](docs/code-layout.md)
 - [Script cleanup review](docs/script-review.json)
 - [Report directory and topic PDFs](reports/project_report.pdf)
 - [Editable report source](docs/project-report.md) · [Supporting evidence and validation](data/project-evidence.json)
@@ -54,7 +55,9 @@ each command's `--help`; dated investigation notes can show earlier interfaces.
 
 For a list of protein IDs, use the single entry point below. Copy and edit
 [`config/protein-id-retrieval.example.json`](config/protein-id-retrieval.example.json)
-with your contact email and provider/cache configuration first:
+with your contact email and provider/cache configuration first. NR explicitly selects
+`public_then_internal` with an internal configuration, or `public_only` when internal
+access is unavailable:
 
 ```bash
 python retrieve_nucleotides.py --input /path/to/proteins.txt \
@@ -74,17 +77,17 @@ files. See [configuration, provider coverage and cache reuse](docs/workflow.md#p
 | Assemble nucleotide candidates from raw reads using protein targets | `assemble_sra_protein.py --protein-fasta FILE --sra-accession RUN --genetic-code CODE --config FILE --output DIR`; [SAUTE procedure](docs/workflow.md#protein-guided-assembly-from-raw-sra-reads) |
 | Download and verify the complete published DeepClust inventory | `download_deepclust.py` |
 | Search existing BLAST volumes as separate SGE jobs and merge | `search_diamond_shards.py` |
-| Expand all members of hit clusters | `scripts/deepclust/LOGAN.expand_diamond_hit_clusters.py` |
-| Split expanded hits by original source | `scripts/deepclust/prepare_nucleotide_jobs.py` |
+| Expand all members of hit clusters | `scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py` |
+| Split expanded hits by original source | `scripts/deepclust/retrieval/prepare_nucleotide_jobs.py` |
 | Retrieve source nucleotide records | Source-specific `retrieve_*` and provider helpers |
-| Launch prepared provider jobs using current IMG/NR routes | `scripts/deepclust/launch_nucleotide_jobs.py` with explicit `--img-config`, `--nr-config` and `--mgnify-cache` where required; [configuration and dry run](docs/workflow.md#retrieve-complete-source-contigs) |
-| Preserve original BLAST rows with nucleotide sequences/reasons | `scripts/deepclust/export_nucleotide_hit_rows.py` |
-| Batch-map IMG proteins without cart changes | `scripts/deepclust/map_img_requested_proteins.py` ([guide](docs/img-scaffold-retrieval.md)) |
-| Acquire IMG projects in ranked batches | `scripts/deepclust/acquire_ranked_img_projects.py` |
-| Extract IMG full contigs from the persistent cache | `scripts/deepclust/img_cached_contigs.py` |
-| Search all cached IMG/GOLD project metadata | `scripts/deepclust/search_img_metadata.py` |
-| Search authorized proteins against a cached source assembly | `scripts/deepclust/assembly_tblastn.py` and `assembly_tblastn_batch.py` |
-| Count sources over the full DeepClust accession column | `scripts/deepclust/count_deepclust_sources.py` |
+| Launch prepared provider jobs using current IMG/NR routes | `scripts/deepclust/retrieval/launch_nucleotide_jobs.py` with explicit `--img-config`, `--nr-config` and `--mgnify-cache` where required; [configuration and dry run](docs/workflow.md#retrieve-complete-source-contigs) |
+| Preserve original BLAST rows with nucleotide sequences/reasons | `scripts/deepclust/retrieval/export_nucleotide_hit_rows.py` |
+| Batch-map IMG proteins without cart changes | `scripts/deepclust/providers/img/map_img_requested_proteins.py` ([guide](docs/img-scaffold-retrieval.md)) |
+| Acquire IMG projects in ranked batches | `scripts/deepclust/providers/img/acquire_ranked_img_projects.py` |
+| Extract IMG full contigs from the persistent cache | `scripts/deepclust/providers/img/img_cached_contigs.py` |
+| Search all cached IMG/GOLD project metadata | `scripts/deepclust/providers/img/search_img_metadata.py` |
+| Search authorized proteins against a cached source assembly | `scripts/deepclust/search/assembly_tblastn.py` and `assembly_tblastn_batch.py` |
+| Count sources over the full DeepClust accession column | `scripts/deepclust/indexing/count_deepclust_sources.py` |
 
 DIAMOND submissions always append `qlen`, `slen`, `qcovhsp` and `scovhsp` to
 the standard twelve BLAST columns. Every hit remains subject to the original

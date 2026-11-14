@@ -2,9 +2,7 @@ import json,sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock,patch
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-import manage_img_restoration as m
-
+import scripts.deepclust.providers.img.manage_img_restoration as m
 class CapacityTests(unittest.TestCase):
     def test_zero_staging_space_blocks_post_without_recording_uncertain_submission(self):
         with tempfile.TemporaryDirectory() as tmp:

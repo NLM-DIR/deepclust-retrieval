@@ -96,13 +96,12 @@ IMG/MER browser cookies and JGI Data Portal bearer tokens are separate. Use
 **tolstoy@nih.gov** for this user's JGI/Globus identity and notifications.
 Private inputs: `IMG_cache/credentials/img-session.curl` and
 `IMG_cache/credentials/img_browser.cookies`. Never expose their contents.
-The deployed importer is
-`scripts/deepclust/img_chrome_session.py`, invoked with
-explicit `--input`, `--output`, `--origin https://img.jgi.doe.gov` and `--replace`
-using the repository Python environment. It parses copied cURL as inert text;
-never execute the copied request. Copy as cURL lacks original expiry attributes;
-no fixed session lifetime is established. Resume with new worker sessions after
-jar renewal; replacing the file does not refresh existing in-memory sessions.
+The maintained IMG client accepts a private Netscape-format cookie jar through
+`cookie_file`; it does not import copied cURL text. The experimental importer
+was retired. Keep the cookie jar at mode 0600, outside Git. A copied request
+must not be executed. No fixed session lifetime is established. Resume with
+new worker sessions after renewal; replacing the file does not refresh existing
+in-memory sessions.
 
 Read retries use externally configured delays (the tested job uses 30/60/120 s).
 Cart mutations require exact membership reconciliation before repeating an
@@ -292,7 +291,7 @@ under `IMG_missing_fasta_diagnosis_20261111`.
 
 ## Recover exact missing scaffolds from original project FASTAs
 
-When explicitly authorized, use `scripts/deepclust/recover_img_project_scaffolds.py
+When explicitly authorized, use `scripts/deepclust/providers/img/recover_img_project_scaffolds.py
 --config /absolute/job.json`. Keep source file IDs, official sizes/MD5s, cache
 paths, credentials, concurrency and retry delays in that external configuration.
 The driver resolves exact canonical/original scaffold IDs and expected lengths
@@ -321,7 +320,7 @@ blindly or interpret RESTORED inventory status as successful transfer access.
 
 ## Automatic all-input workflow (November 11)
 
-Use `scripts/deepclust/retrieve_img_batch.py --config /absolute/job.json` for an
+Use `scripts/deepclust/providers/img/retrieve_img_batch.py --config /absolute/job.json` for an
 explicit IMG protein/hit table. The production configuration is under
 `${IMG_EXPORT_OUTPUT}/`. It preserves input columns,
 duplicates and supported one-to-many mappings. It validates/imports earlier full

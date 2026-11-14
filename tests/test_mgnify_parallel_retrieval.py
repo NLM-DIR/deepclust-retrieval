@@ -11,10 +11,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-import nucleotide_common as common
-
-
+import scripts.deepclust.common.nucleotide_common as common
 class MgnifyParallelTests(unittest.TestCase):
     def test_two_workers_share_one_decompression_and_validated_fasta_index(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -27,7 +24,7 @@ class MgnifyParallelTests(unittest.TestCase):
                 fasta,index=common.make_catalogue_index(client,'fixture',True)
                 try:return common.catalogue_record(fasta,index,identifier)
                 finally:index.close()
-            with patch('nucleotide_common.gzip.open',wraps=opener) as opened:
+            with patch('scripts.deepclust.common.nucleotide_common.gzip.open',wraps=opener) as opened:
                 with ThreadPoolExecutor(max_workers=2) as pool:
                     results=list(pool.map(retrieve,['first','second']))
             self.assertEqual(results,[('first','ACGT'),('second','AAAA')])
@@ -54,7 +51,7 @@ class MgnifyParallelTests(unittest.TestCase):
                 finally:
                     with lock:counters['active']-=1
             runner=common.Runner(args,'mgnify')
-            with patch('nucleotide_common.resolve_mgnify',side_effect=resolve):runner.run()
+            with patch('scripts.deepclust.common.nucleotide_common.resolve_mgnify',side_effect=resolve):runner.run()
             self.assertEqual(counters['peak'],2)
             self.assertEqual(dict(runner.db.execute('select status,count(*) from tasks group by status')),
                              {'downloaded':3,'fixture_missing':1})

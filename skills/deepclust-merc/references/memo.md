@@ -18,7 +18,7 @@ No original nucleotide contig defined by the protein-level catalogue accession a
 Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/merc/`.
 
 Scripts:
-- `scripts/deepclust/retrieve_merc_contigs.py`
+- `scripts/deepclust/providers/logan/retrieve_merc_contigs.py`
 
 Legacy run source key: `merc`.
 
@@ -49,7 +49,7 @@ On future work append the date, exact source/release, attempted command or API r
 
 The user requested SRA run presence only. All14 MERC protein accessions encode an
 unambiguous ERR run; there are10 unique runs. The reusable
-`scripts/deepclust/check_logan_accessions.py` checked the
+`scripts/deepclust/providers/logan/check_logan_accessions.py` checked the
 existing local1.6GB catalogue and live S3 HEAD for both contig/unitig objects.
 All10 runs are present:9 have contigs and unitigs;1 has unitigs only. Available
 runs cover all14 input proteins. No HTTP unknown states or missing runs remained.
@@ -58,7 +58,7 @@ Unitig-only run: ERR1711965.
 Example invocation:
 
 ```bash
-python3 scripts/deepclust/check_logan_accessions.py --blast /path/to/nucleotide_by_db/merc/hits.tsv --protein-column member_id --verify-http --output fresh_presence_output
+python3 scripts/deepclust/providers/logan/check_logan_accessions.py --blast /path/to/nucleotide_by_db/merc/hits.tsv --protein-column member_id --verify-http --output fresh_presence_output
 ```
 
 Example result directory:
@@ -113,7 +113,7 @@ change the identifier-only policy for other sources or authorize searching all
 MERC/SRC proteins automatically.
 
 One driver script:
-`scripts/deepclust/merc_logan_tblastn.py`.
+`scripts/deepclust/providers/logan/merc_logan_tblastn.py`.
 Required arguments: --proteins-tsv,--protein-id,--cache,--output. Runtime controls
 --threads,--evalue,--seg,--max-target-seqs are CLI parameters with externally stored
 generic defaults. The script never silently chooses the historical example protein.

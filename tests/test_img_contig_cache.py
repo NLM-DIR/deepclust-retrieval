@@ -5,9 +5,8 @@ import json,hashlib
 import threading
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_contig_cache import ContigCache
-from download_img_scaffolds import download
+from scripts.deepclust.providers.img.img_contig_cache import ContigCache
+from scripts.deepclust.providers.img.download_img_scaffolds import download
 
 
 class ContigTests(unittest.TestCase):
@@ -26,12 +25,12 @@ class ContigTests(unittest.TestCase):
             def export(web,controls,batch,fields):
                 sessions.add(id(web));barrier.wait(timeout=5)
                 return {(e['taxon'],e['scaffold']):'ACGT' for e in batch}
-            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',side_effect=export):
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web),patch('scripts.deepclust.providers.img.download_img_scaffolds.export_existing',side_effect=export):
                 result=download(cfg)
             self.assertEqual(len(sessions),3);self.assertEqual(result['downloaded_scaffolds'],3)
             self.assertEqual(result['stage'],'paused_after_configured_batch_limit')
             cfg.pop('max_batches_this_run');cfg['download_workers']=1
-            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',return_value={('1','S3'):'ACGT'}) as exported:
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web),patch('scripts.deepclust.providers.img.download_img_scaffolds.export_existing',return_value={('1','S3'):'ACGT'}) as exported:
                 result=download(cfg)
             self.assertEqual(result['downloaded_scaffolds'],4)
             self.assertEqual(result['reused_transfer_scaffolds'],3)
@@ -56,7 +55,7 @@ class ContigTests(unittest.TestCase):
                     self.assertEqual(c.get('1','S1',4),'ACGT');c.close()
                 calls.append(batch)
                 return {(e['taxon'],e['scaffold']):'ACGT' for e in batch}
-            with patch('download_img_scaffolds.ImgWeb',Web),patch('download_img_scaffolds.export_existing',side_effect=export):
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web),patch('scripts.deepclust.providers.img.download_img_scaffolds.export_existing',side_effect=export):
                 result=download(cfg)
                 self.assertEqual(result['newly_downloaded_scaffolds'],2)
                 result=download(cfg)

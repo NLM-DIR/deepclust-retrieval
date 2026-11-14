@@ -2,8 +2,7 @@
 import json
 from pathlib import Path
 import sys,tempfile,unittest
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from recover_img_project_scaffolds import extract,metadata,run
+from scripts.deepclust.providers.img.recover_img_project_scaffolds import extract,metadata,run
 
 
 class ProjectScaffoldRecoveryTests(unittest.TestCase):

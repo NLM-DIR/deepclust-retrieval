@@ -2,6 +2,71 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "NR_mapping_union_procedure_20261114": {
+      "status": "fixture_validated",
+      "mapping_order": [
+        "public_IPG",
+        "internal_ID"
+      ],
+      "policy": "union_by_exact_nucleotide_accession_version",
+      "internal_mapping_scope": "Versioned WP accessions through NucWPLinks; other protein families use public mappings.",
+      "internal_link_states": "Preserve all returned states without reinterpreting them.",
+      "retrieval_order": [
+        "validated_cache",
+        "internal_ID2",
+        "public_nuccore_if_needed"
+      ],
+      "mapping_errors": "Retain successes and mark census incomplete",
+      "provenance": "mapping_records retain all observations; shared exact accessions fetched once",
+      "input_modes": [
+        "public_then_internal",
+        "explicit_public_only"
+      ],
+      "production_retrieval_rerun": false,
+      "prior_production_counts_recomputed": false,
+      "tests": 23
+    },
+    "Code_layout_review_20261114": {
+      "status": "validated",
+      "moved_helpers": 142,
+      "directories": {
+        "acquisition": 5,
+        "search": 13,
+        "hashing": 9,
+        "providers/imgvr": 6,
+        "providers/img": 45,
+        "providers/agnostos": 3,
+        "audit": 5,
+        "providers/mgnify": 8,
+        "hmm": 5,
+        "indexing": 4,
+        "common": 5,
+        "providers/logan": 4,
+        "retrieval": 3,
+        "providers/novelfams": 4,
+        "providers/metaclust": 5,
+        "providers/metaeuk": 2,
+        "providers/mgv": 2,
+        "providers/ncbi": 4,
+        "plots": 8,
+        "providers/catalogues": 2
+      },
+      "removed": [
+        "scripts/deepclust/retrieve_jgi_contigs.py"
+      ],
+      "retained_public_nr_reason": "The portable protein-ID entry point still requires an explicit public-only route.",
+      "path_map": "scripts/deepclust/layout.json",
+      "review": "docs/script-review.json",
+      "tests": {
+        "full_suite": 323,
+        "skipped": 2,
+        "failures": 0,
+        "nr_after_final_IPG_order_change": 23,
+        "protein_id_entrypoint_after_final_change": 10
+      },
+      "frozen_runtime_jobs_modified": false,
+      "production_caches_modified": false
+    },
     "Recombinase_shard12_optimized_comparison": {
       "status": "independent_optimized_suffix_running",
       "configuration_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix.config.json",
@@ -338,6 +403,30 @@
         "prepare_hmm_accession_suffix.py": "071c475aac17b9b269c18aff2fad2f301a38d19309f53b5a37f1ef5de6656494",
         "compare_hmm_run_progress.py": "3a2a5b571ac4f06f874f1a1d746eb5857773677090569dc9564d938418af1168",
         "sample_hmm_input.py": "884cfcbe2d0aff8bf41a9a377af11224149ce379eaddbe301f989bcfec155791"
+      },
+      "latest_live_check": {
+        "timestamp": "2026-11-14T17:24:19.212462+00:00",
+        "original": {
+          "job": "1769107925.12",
+          "scheduler_state": "running",
+          "hit_rows": 5825,
+          "unique_proteins": 5297,
+          "last_hit_position_one_based": 16807474
+        },
+        "optimized": {
+          "job": "1769788113.1",
+          "scheduler_state": "running",
+          "hit_rows": 0,
+          "input_accession": "Environmental_JGI_Aquatic_Ga0307394_100061702",
+          "input_position_one_based": 19074684,
+          "suffix_records_consumed": 2267211,
+          "suffix_records_total": 19435703,
+          "percent_suffix_consumed": 11.66518648695136,
+          "additional_records_since_previous_probe": 192046,
+          "seconds_between_probes": 196.710261,
+          "observed_records_per_second": 976.2886746411261
+        },
+        "limitation": "Observed stdin accession measures input consumption, not exact completed HMM searches. No job was stopped or replaced."
       }
     },
     "Recombinase_HMM_live_progress": {
@@ -10919,12 +11008,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "18d2e59bf999c9329fed2ce0a67c0e59d1263f38b6cec0ae5822d5555ec1a422",
+      "source_sha256": "b33205bd9f5a1e44fdec90d7f04d09f6ce28fa6b10e0a646847d23e61aea0cc4",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "b0576a46b388aa00d7602e2f6dc01112c525b12a102eee7316d7aa2c3316573a"
+        "sha256": "98f837f9a74d5226cc059316a5cde67a4c7800feb1f191d2097de4736e0f74d5"
       },
       "sections": [
         {
@@ -10932,8 +11021,8 @@
           "title": "Installation and reference data",
           "path": "sections/01-installation-data.pdf",
           "pages": 2,
-          "bytes": 68559,
-          "sha256": "d06c9200686be8e982d632275cda62a70eb7edf83dbd06ebd8664779b5ffb1d5"
+          "bytes": 69386,
+          "sha256": "6ebf39f02b01bcbd845394a1fd75ac6505dd570c8c3a2224adb172eed286fcd9"
         },
         {
           "id": "02-workflow",
@@ -10941,15 +11030,15 @@
           "path": "sections/02-workflow.pdf",
           "pages": 3,
           "bytes": 547309,
-          "sha256": "7ff79b62487124dd00b4a4a4533b5259a21bb25bbe8b082f9d3c8d805eb122e8"
+          "sha256": "4c5c11f67c34638aca789c9394d63339249050f6f93e2afe9792fcafc298db44"
         },
         {
           "id": "03-diamond-comparisons",
           "title": "DIAMOND searches and representative-versus-full comparisons",
           "path": "sections/03-diamond-comparisons.pdf",
           "pages": 10,
-          "bytes": 686375,
-          "sha256": "e89ed7c9835615dd7db3bf19679722d899751b71c9b0975cdf2adf18e3fdb72d"
+          "bytes": 686380,
+          "sha256": "6855e26049bb35d9ef7c9b87920e506eb4d0038e0d1f67c487cc16abb2613feb"
         },
         {
           "id": "04-hmm-searches",
@@ -10957,7 +11046,7 @@
           "path": "sections/04-hmm-searches.pdf",
           "pages": 2,
           "bytes": 67983,
-          "sha256": "c7abf5772f77eb766770f7fdd357b167624048e8e6903823be514b3635687a4d"
+          "sha256": "bd4584bc2df0305f7691db07f79d54cbb8d6360ef59460cf018dae9e2e91726a"
         },
         {
           "id": "05-recombinases",
@@ -10965,23 +11054,23 @@
           "path": "sections/05-recombinases.pdf",
           "pages": 2,
           "bytes": 69570,
-          "sha256": "bbaa56b5f6d6f3e7e7e8db87577b2d14c94f7903d41ae4635e18c60708e359fa"
+          "sha256": "921dab001a57c99cb291c35052ed74c08933ed3298eceea616580817fbb1fa6a"
         },
         {
           "id": "06-retrieval-results",
           "title": "Retrieval results and counting units",
           "path": "sections/06-retrieval-results.pdf",
-          "pages": 8,
-          "bytes": 91794,
-          "sha256": "bf8160774c8ccec887a235cd79c8b28fab977aba825e8a7db37c3357a76af741"
+          "pages": 7,
+          "bytes": 91179,
+          "sha256": "25508dbc82fdee9235ae71264e28181130d3fe268bbf9a924ac67ccc55b7c3cc"
         },
         {
           "id": "07-nr-retrieval",
           "title": "NCBI NR nucleotide retrieval",
           "path": "sections/07-nr-retrieval.pdf",
           "pages": 2,
-          "bytes": 67119,
-          "sha256": "08bd62581879456382fdc8f3a1ca6da537117063e792ca46ac2d4879e332cb86"
+          "bytes": 67381,
+          "sha256": "598f47901dbfe7668c43b1f3c13f20f1a1214ac2bbf7f74faf5333d776d92fa4"
         },
         {
           "id": "08-img-m",
@@ -10989,7 +11078,7 @@
           "path": "sections/08-img-m.pdf",
           "pages": 3,
           "bytes": 72765,
-          "sha256": "b5f6757cdede82db9d742fd00a426d03a9eff514b69fee0b6c8a16c1e3af5aa9"
+          "sha256": "29d835a47c0380f6600094abcb51d805a5483ea0eb9d2bf430073e28f25e75de"
         },
         {
           "id": "09-img-vr",
@@ -10997,7 +11086,7 @@
           "path": "sections/09-img-vr.pdf",
           "pages": 2,
           "bytes": 68697,
-          "sha256": "c713dc3a32d4e86f58bdefdd33aa8cb6b885e2fb2ec8aeba18f4bb4054bae88b"
+          "sha256": "4b8bbc5acf22abe00e650c09e031b319dc47ce534dac899fc4fbbc8685935e1e"
         },
         {
           "id": "10-mgnify",
@@ -11005,7 +11094,7 @@
           "path": "sections/10-mgnify.pdf",
           "pages": 3,
           "bytes": 71793,
-          "sha256": "cd39f77915b1c94be488cbd98a98ed0988d7e6817f9cb61769597b0d0f197084"
+          "sha256": "531c003ffd641402a62a9b98d9a1da97bdac8b485c9b7b3fd8b9c6286c1cfbc5"
         },
         {
           "id": "11-metaclust",
@@ -11013,7 +11102,7 @@
           "path": "sections/11-metaclust.pdf",
           "pages": 1,
           "bytes": 64720,
-          "sha256": "702af07578d45935854a7773f7f4e0854347c83041a4b56d0c6ef30fb71ca642"
+          "sha256": "68ee1ea6c305473288f90373e4ecb737e9f461cbff989cd26bc47e4044c68c39"
         },
         {
           "id": "12-agnostos",
@@ -11021,15 +11110,15 @@
           "path": "sections/12-agnostos.pdf",
           "pages": 3,
           "bytes": 60312,
-          "sha256": "3eeb791a947e1fb222b40878f118349b093d01fd5d824dd072441c816e92e8aa"
+          "sha256": "6dffe8910c16c9dfb2794c87fe9f77779e83acb8a660cae30bdabd62f00fcc90"
         },
         {
           "id": "13-src-merc",
           "title": "SRC and MERC candidate-contig searches",
           "path": "sections/13-src-merc.pdf",
           "pages": 3,
-          "bytes": 263906,
-          "sha256": "e3e9b82ec8ea65783c7b469a8ce8be8bf6562abf44d82a2fca33741331d2b216"
+          "bytes": 263909,
+          "sha256": "d4a7f7c70425105bf078a299d7188f34dc9b0bf132090e65d18a7af2c5a5b77d"
         },
         {
           "id": "14-other-providers",
@@ -11037,15 +11126,15 @@
           "path": "sections/14-other-providers.pdf",
           "pages": 2,
           "bytes": 67334,
-          "sha256": "b0f2310a400358b8f35feccde58ec4232342af873052f50911f1d0cb6de4c6c4"
+          "sha256": "bf4efa890482d7e5c5835d995db0a83ea06fa63e7ae1a0b9c4442696fc75615a"
         },
         {
           "id": "15-caches",
           "title": "Data sources, caches and access-layer review",
           "path": "sections/15-caches.pdf",
           "pages": 4,
-          "bytes": 601295,
-          "sha256": "e2dacf3a01550a8f9ae7084b31534a4d60920029dcd30bf5aa4a11910e8c9746"
+          "bytes": 601365,
+          "sha256": "9b667c56d0c12a38939e911a7e1bbef74c242e406b65b9527287a5f4ed62a8ae"
         },
         {
           "id": "16-validation",
@@ -11053,7 +11142,7 @@
           "path": "sections/16-validation.pdf",
           "pages": 2,
           "bytes": 48415,
-          "sha256": "37b801860905ce1247647a730a34d4c1ee46436ccd1bcecd4b46a3ebb7a1144b"
+          "sha256": "b98b7c3d4179b26164961bf386db998d58705ea7cec4d53cc96c6fa8f2606160"
         },
         {
           "id": "17-hashes-nr",
@@ -11061,7 +11150,7 @@
           "path": "sections/17-hashes-nr.pdf",
           "pages": 6,
           "bytes": 82627,
-          "sha256": "4a86bc806cf6c4238b8f297250a1fb60a77cf5546e8445eaff8f6f608f6f55da"
+          "sha256": "44aefaa625fbfc392fd5df60605f84bcaffcc3923c62d11dd277a3aa9ebfe720"
         },
         {
           "id": "18-provenance",
@@ -11069,18 +11158,17 @@
           "path": "sections/18-provenance.pdf",
           "pages": 3,
           "bytes": 80123,
-          "sha256": "ed9397cc701d63e42d2064b0af4bfa155b841bad7e284c86474a84cdaab2e92a"
+          "sha256": "6970a2a01dd1f3f39e306af71fdefa3a93110290d2efae83997be0c77c5de97e"
         },
         {
           "id": "19-img-interfaces",
           "title": "IMG interfaces, authentication and recovery",
           "path": "sections/19-img-interfaces.pdf",
           "pages": 4,
-          "bytes": 76879,
-          "sha256": "473411c515f6609673babcee4ff5786324b8dc33802286fa41588004e76d5283"
+          "bytes": 75129,
+          "sha256": "bebfcadf0058c1e1cfbd10c08c0ec83bf2b6af9f1112759417df5ac29ac753e3"
         }
-      ],
-      "updated": "2026-11-14T16:57:13.636732+00:00"
+      ]
     },
     "Recombinase_HMM_library_20261113": {
       "updated": "2026-11-13T19:43:57.825812+00:00",

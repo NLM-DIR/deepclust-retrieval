@@ -31,7 +31,8 @@ This exception does not authorize unrelated indexing or cache-file proliferation
 
 Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
 Use the configured repository checkout (`REPOSITORY`).
-Use the checkout's `scripts/deepclust/` for new edits and future jobs. Older
+Use the checkout's themed `scripts/deepclust/` directories for new edits and future jobs;
+see `docs/code-layout.md` and `scripts/deepclust/layout.json` for current paths. Older
 absolute `LOGAN.dir` script paths in dated notes describe the earlier deployment.
 Workers already launched from that deployment may still be active; preserve
 their source files until completion. Commit substantive procedure/code updates
@@ -227,7 +228,7 @@ its uniform-run merger rejects foreign or differently configured receipts.
 
 For many HMM profiles, distinguish database versions: PyHMMER `SequenceFile(format="ncbi")` supports direct BLAST access through Easel, whose checked reader supports v4 only. The first physical DeepClust all-member volume checked on November 12 has v5 format. For v5, use a compatible sequence reader or stream `blastdbcmd` output; do not assume native Easel compatibility. A possible approach is PyHMMER `hmmsearch`: read bounded sequence batches once, share each digital sequence block across model-search threads, and preserve the original IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
 
-Use explicit job paths/accessions. Generic defaults and pinned source settings are external JSON files beside the scripts; inspect --help and the memo's explicit-configuration update before reusing older commands.
+Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.
 
 For the representative HMM search and requested length count, read
 [the length-filter procedure](references/hmm-length-filter.md). The current

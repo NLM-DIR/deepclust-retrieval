@@ -7,8 +7,7 @@ import subprocess
 import tempfile
 import unittest
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from probe_mgnify_legacy import normalize_assemblies,main
+from scripts.deepclust.providers.mgnify.probe_mgnify_legacy import normalize_assemblies,main
 from unittest.mock import patch
 
 
@@ -50,7 +49,7 @@ class LegacyProbeTests(unittest.TestCase):
             config=root/'config.json';config.write_text(json.dumps(dict(release='fixture',range_download={},progress_seconds=60,files=[dict(name='headers.gz',url='https://fixture/source',bytes=7,md5='fixture')])) )
             def scan(command,**kwargs):Path(command[4]).write_text(json.dumps(dict(matched_unique_ids=1)))
             args=['probe_mgnify_legacy.py','--config',str(config),'--cache',str(root/'shared'),'--ids',str(ids),'--output',str(out),'--scanner',str(self.scanner)]
-            with patch.object(sys,'argv',args),patch('probe_mgnify_legacy.ProjectCache',side_effect=AssertionError('Unused shared metadata write')),patch('probe_mgnify_legacy.cache_ranges',return_value=source),patch('probe_mgnify_legacy.subprocess.run',side_effect=scan):main()
+            with patch.object(sys,'argv',args),patch('scripts.deepclust.providers.mgnify.probe_mgnify_legacy.ProjectCache',side_effect=AssertionError('Unused shared metadata write')),patch('scripts.deepclust.providers.mgnify.probe_mgnify_legacy.cache_ranges',return_value=source),patch('scripts.deepclust.providers.mgnify.probe_mgnify_legacy.subprocess.run',side_effect=scan):main()
             self.assertTrue((out/'headers.gz.complete.json').exists())
 
 

@@ -9,10 +9,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from index_mgnify_legacy_headers import parse_header,split_headers,ingest,lookup
-from recover_mgnify_legacy_cached import recover,select_contig,translation
-from nucleotide_common import Client,make_catalogue_index
+from scripts.deepclust.providers.mgnify.index_mgnify_legacy_headers import parse_header,split_headers,ingest,lookup
+from scripts.deepclust.providers.mgnify.recover_mgnify_legacy_cached import recover,select_contig,translation
+from scripts.deepclust.common.nucleotide_common import Client,make_catalogue_index
 
 
 HEADER='>ERZ1.8_1 # 4 # 12 # 1 # ID=9_1;partial=00;start_type=ATG'
@@ -54,7 +53,7 @@ class HeaderIndexTests(unittest.TestCase):
             entries={'ERZ1':[dict(fasta=str(fasta),analysis='MGYA1',pipeline='4.1',source_url='fixture')]}
             records,errors=recover(location,'MK',entries,dict(genetic_code=11,require_translation=True,alias_delimiters=['-']),validate_translation=True)
             self.assertEqual(len(records),1);self.assertEqual(records[0]['sequence'],'CCCATGAAATAAGGG');self.assertTrue(records[0]['translation']['matches'])
-            with patch('recover_mgnify_legacy_cached.translation',side_effect=AssertionError('Unrequested translation')):
+            with patch('scripts.deepclust.providers.mgnify.recover_mgnify_legacy_cached.translation',side_effect=AssertionError('Unrequested translation')):
                 unchecked,_=recover(location,'DIFFERENT',entries,dict(alias_delimiters=['-']))
             self.assertEqual(unchecked[0]['translation'],dict(status='not_requested'))
             self.assertEqual(unchecked[0]['sequence'],'CCCATGAAATAAGGG')

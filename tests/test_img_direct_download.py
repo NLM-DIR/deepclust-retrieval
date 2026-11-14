@@ -7,10 +7,9 @@ import types
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_contig_cache import ContigCache
-from download_img_scaffolds import download,export_existing
-from nucleotide_common import Unresolved
+from scripts.deepclust.providers.img.img_contig_cache import ContigCache
+from scripts.deepclust.providers.img.download_img_scaffolds import download,export_existing
+from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
 class QueueTests(unittest.TestCase):
@@ -26,8 +25,8 @@ class QueueTests(unittest.TestCase):
     def test_progress_stream_cannot_extend_total_request_deadline(self):
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
         import threading, time
-        from img_scaffold_web import ImgWeb
-        from img_request_retry import configure
+        from scripts.deepclust.providers.img.img_scaffold_web import ImgWeb
+        from scripts.deepclust.providers.img.img_request_retry import configure
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *args): pass
             def do_GET(self):
@@ -65,12 +64,12 @@ class QueueTests(unittest.TestCase):
                     calls.append(method);self_fields=dict(fields)
                     if method!='post' or self_fields.get('export_type')!='fna-scaffold':raise AssertionError('Unexpected cart read or non-full DNA request')
                     return '>S\nACGT\n',url
-            with patch('download_img_scaffolds.ImgWeb',Web):
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web):
                 self.assertEqual(download(cfg)['stage'],'complete')
             self.assertEqual(calls,['post'])
             self.assertFalse((root/'out/cart_cleanup_verified.json').exists())
             cfg['output']=str(root/'bad');cfg['mapping_manifest']['sha256']='invalid'
-            with patch('download_img_scaffolds.ImgWeb',Web):
+            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web):
                 with self.assertRaisesRegex(ValueError,'fingerprint'):download(cfg)
             self.assertEqual(calls,['post'])
 

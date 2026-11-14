@@ -10,9 +10,8 @@ import threading
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_parallel_mapping import ParallelMapper
-from nucleotide_common import Unresolved
+from scripts.deepclust.providers.img.img_parallel_mapping import ParallelMapper
+from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
 class ParallelMappingTests(unittest.TestCase):
@@ -26,7 +25,7 @@ class ParallelMappingTests(unittest.TestCase):
         cfg=dict(base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0)
         mapper=ParallelMapper(cfg,dict(metagenome_gene_query={}),1)
         try:
-            with patch('img_parallel_mapping.ImgWeb',Web):
+            with patch('scripts.deepclust.providers.img.img_parallel_mapping.ImgWeb',Web):
                 with self.assertRaises(Unresolved):mapper.map_rows([dict(native='G',taxon='1')])
                 with self.assertRaises(RuntimeError):mapper.map_rows([dict(native='G',taxon='1')])
                 self.assertEqual(calls,[1])
@@ -44,7 +43,7 @@ class ParallelMappingTests(unittest.TestCase):
         cfg=dict(base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0)
         mapper=ParallelMapper(cfg,dict(metagenome_gene_query={}),3)
         try:
-            with patch('img_parallel_mapping.ImgWeb',Web),patch('img_parallel_mapping.Page'),patch('img_parallel_mapping.check_gene_identity'),patch('img_parallel_mapping.scaffold_links',return_value=[dict(scaffold='S',length=10)]):
+            with patch('scripts.deepclust.providers.img.img_parallel_mapping.ImgWeb',Web),patch('scripts.deepclust.providers.img.img_parallel_mapping.Page'),patch('scripts.deepclust.providers.img.img_parallel_mapping.check_gene_identity'),patch('scripts.deepclust.providers.img.img_parallel_mapping.scaffold_links',return_value=[dict(scaffold='S',length=10)]):
                 result=mapper.map_rows([dict(native='G'+str(i),taxon='1') for i in range(3)])
                 self.assertEqual(len(result),3)
                 self.assertEqual(len({id(x) for x in sessions}),3)

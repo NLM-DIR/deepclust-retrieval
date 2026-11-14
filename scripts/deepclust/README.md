@@ -1,3 +1,4 @@
+<!-- Helper paths are indexed in ../../docs/code-layout.md. -->
 # DeepClust data inspection
 
 ## HMM worker runtime
@@ -115,9 +116,10 @@ when those inputs are present; `--project-cache` alone no longer selects the
 older IMG path. Use `--dry-run` to inspect all commands before launch. See
 [the workflow](../../docs/workflow.md#retrieve-complete-source-contigs) and
 [`nr-internal-route.example.json`](../../config/nr-internal-route.example.json).
-The legacy `retrieve_nr_contigs.py` remains a public-only standalone wrapper;
-it is not the batch launcher's NR route. The legacy `retrieve_jgi_contigs.py`
-is likewise not selected by the launcher. They remain pending cleanup review.
+The portable NR wrapper remains available for environments without internal access.
+The prepared batch launcher uses `providers/ncbi/nr_internal_id.py`.
+IMG jobs use `providers/img/retrieve_img_batch.py`; the superseded generic JGI
+wrapper has been removed. See [the directory map](../../docs/code-layout.md).
 
 The standalone `LOGAN.search_representatives.py` reports the standard twelve
 fields plus `qlen`, `slen`, `qcovhsp`, and `scovhsp`, retains partial-coverage
@@ -513,7 +515,7 @@ The upstream retrieval tool is installed at `${UPSTREAM_RETRIEVAL}`, with launch
 Generate comparison-ready lists using VAST for outputs and sort scratch:
 
 ```bash
-.venv/bin/python scripts/deepclust/LOGAN.hash_centroids.py \
+.venv/bin/python scripts/deepclust/hashing/LOGAN.hash_centroids.py \
   --input ${CENTROID_SOURCE_ROOT}/downloads/centroids.dedup.faa.zst.{00,01,02,03,04} \
   --output-dir ${CENTROID_HASH_OUTPUT} \
   --scratch-dir ${SORT_SCRATCH} \

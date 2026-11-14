@@ -8,8 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 import zipfile
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/deepclust'))
-from img_project_cache import ProjectCache
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache
 
 
 class GroupedDownloadTests(unittest.TestCase):
@@ -28,7 +27,7 @@ class GroupedDownloadTests(unittest.TestCase):
             project=cache.project('Ga0000001')
             kwargs=dict(expected_size=len(body),expected_md5='0'*32 if bad_hash else hashlib.md5(body).hexdigest(),
                         acquisition_mode='whole_project',jgi_context=metadata)
-            with patch('img_project_cache.requests.get',return_value=Mock(status_code=500)) as get,patch('jgi_zip_transport.requests.post',return_value=response) as post:
+            with patch('scripts.deepclust.providers.img.img_project_cache.requests.get',return_value=Mock(status_code=500)) as get,patch('scripts.deepclust.providers.img.jgi_zip_transport.requests.post',return_value=response) as post:
                 call=lambda:cache.fetch(project,'id','https://files-download.jgi.doe.gov/download_files/id/','source.fna','nucleotide',**kwargs)
                 if member!='nested/source.fna' or bad_hash:
                     with self.assertRaises(ValueError):call()

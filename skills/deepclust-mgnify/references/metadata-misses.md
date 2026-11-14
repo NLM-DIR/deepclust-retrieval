@@ -11,7 +11,7 @@ absence of that API record, whose detail endpoint covers representatives.
 3. Run the column-only membership check:
 
 ```bash
-python scripts/deepclust/probe_parquet_ids.py \
+python scripts/deepclust/indexing/probe_parquet_ids.py \
   --config /config/sequence-membership.json \
   --input /run/missing-and-controls.tsv --output /cache/membership-check
 ```
@@ -35,7 +35,7 @@ completion and `scan.sqlite` preserves the per-group receipts.
 ```bash
 g++ -O3 -std=c++17 src/deepclust/scan_gzip_mgyp_ids.cpp \
   -o /tools/scan_gzip_mgyp_ids -lz
-python scripts/deepclust/probe_mgnify_legacy.py \
+python scripts/deepclust/providers/mgnify/probe_mgnify_legacy.py \
   --config /config/legacy-metadata.json --cache /cache/historical-release \
   --ids /run/numeric-ids.txt --output /run/legacy-investigation \
   --scanner /tools/scan_gzip_mgyp_ids

@@ -5,9 +5,7 @@ import unittest
 
 root=Path(__file__).resolve().parents[1]/'scripts/deepclust'
 sys.path.insert(0,str(root))
-import evaluate_representative_search as m
-
-
+import scripts.deepclust.search.evaluate_representative_search as m
 class EvaluationTest(unittest.TestCase):
     def test_threshold_failure_is_separate_from_seed_miss(self):
         self.assertEqual(m.diagnosis(None,{'evalue':'0.1'},0.01),'exhaustive_representative_fails_original_cutoff')

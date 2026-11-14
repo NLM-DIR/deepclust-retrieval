@@ -8,8 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'/'deepclust'))
-from prepare_hmm_accession_suffix import prepare
+from scripts.deepclust.hmm.prepare_hmm_accession_suffix import prepare
 
 
 class AccessionSuffixTest(unittest.TestCase):
@@ -34,7 +33,7 @@ class AccessionSuffixTest(unittest.TestCase):
             def freeze(config,cfg,run,model,items,total,keys,extra,*rest):
                 captured.append((items,total))
                 for src,name in extra:shutil.copyfile(src,run/name)
-            with patch('prepare_hmm_accession_suffix.validate_config',return_value='model'),patch('prepare_hmm_accession_suffix.freeze_run',side_effect=freeze):
+            with patch('scripts.deepclust.hmm.prepare_hmm_accession_suffix.validate_config',return_value='model'),patch('scripts.deepclust.hmm.prepare_hmm_accession_suffix.freeze_run',side_effect=freeze):
                 prepare(config)
             item=captured[0][0][0]
             self.assertEqual((item['start_oid_zero_based'],item['sequences'],item['letters'],item['source_sequences']),(1,2,8,3))
