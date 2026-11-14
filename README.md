@@ -19,6 +19,7 @@ cache contents are external inputs.
 - [Code directories and helper inventory](docs/code-layout.md)
 - [Script cleanup review](docs/script-review.json)
 - [Report directory and topic PDFs](reports/project_report.pdf)
+- [IMG retrieval tests and validation](reports/img-retrieval-validation.pdf) — test explanations, complete inventory and live checks.
 - [Editable report source](docs/project-report.md) · [Supporting evidence and validation](data/project-evidence.json)
 - [Detailed procedures for each database](skills/deepclust-retrieval/references/databases.md)
 

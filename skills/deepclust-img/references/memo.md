@@ -23,6 +23,34 @@ Carry out explicit instructions as given. Ask the user before an unspecified
 choice, assumption, approach or scope change. Do not describe an assistant's
 implementation decision as a user request.
 
+## Automatic discovery when the taxon is missing
+
+`retrieve_img_batch.py` now resolves a requested protein with no cached taxon
+through IMG Gene ID search before invoking the existing expanded-table mapper.
+It first checks the authenticated IMG/MER page, submits the documented
+`GeneSearch` / `quickSearch` form with `g.gene_oid_list`, and reads all pages of
+the returned JSON table. Search field names and query templates are configured
+under `img_scaffold_retrieval.py.queries.taxon_discovery` in
+`scripts/deepclust/source_releases.json`; batch size comes from the mapping config.
+
+A returned native ID must exactly match the requested ID; the displayed gene
+link must identify the same gene, taxon and assembled data on the IMG origin.
+Numeric isolate genes use the official genome link for their taxon. Conflicting
+or multiple taxa are reported, never resolved by choosing the first result.
+Persist the taxon, genome description, protein name and source evidence in
+`protein_taxa` / `protein_annotations` in the common mapping database before
+scaffold retrieval. Reuse these observations even if a later step fails.
+No-match, invalid response, authentication failure and ambiguous taxon are
+different outcomes. An old missing-taxon failure must not prevent retry after
+successful discovery. The standalone `map_img_requested_proteins.py` still
+expects a known numeric taxon; use the all-input driver for automatic discovery.
+
+The client rejects empty/non-numeric taxa before metagenome detail requests and
+recognizes HTTP-200 pages containing IMG's embedded software error. Neither is
+reported as protein deletion or a missing scaffold. The validation procedures
+and full test inventory are in `docs/img-retrieval-validation.md` and
+`reports/img-retrieval-validation.pdf`.
+
 ## Primary method and canonical procedure
 
 Use the cart-independent **Expanded Gene List → paginated JSON table** route

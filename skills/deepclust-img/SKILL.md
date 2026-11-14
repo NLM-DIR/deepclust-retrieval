@@ -79,6 +79,15 @@ direct downloads. Preserve all original columns/rows and report every unresolved
 protein or occurrence. Full completion of a scaffold queue does not mean every
 input protein has a mapped scaffold. Read the memo for current coverage and limits.
 
+## Automatic discovery when the taxon is missing
+
+Use `retrieve_img_batch.py` (also dispatched by `retrieve_nucleotides.py`).
+Missing cached taxa trigger authenticated IMG Gene ID search, exact returned-ID
+and link checks, then permanent taxon/name/genome caching before the existing
+scaffold mapper runs. No-match, ambiguity and service failures remain distinct.
+The standalone mapper still requires a known taxon. Read the automatic-discovery
+section of the IMG memo for the query, provenance and validation contract.
+
 ## Current primary mapping method
 
 For explicit IMG proteins with known native IDs and taxa, use the verified

@@ -1,0 +1,354 @@
+---
+title: "IMG retrieval: tests and validation"
+author: "DeepClust retrieval project"
+date: "14 November 2026"
+---
+
+# Scope and outcome
+
+This separate document explains the tests performed while adding automatic IMG taxon discovery to the protein-to-nucleotide workflow. It covers the IMG/M and IMG/VR regression suite and one live IMG/M accession. It does not assess the recombinase HMM scan's scientific accuracy.
+
+**All 110 automated tests passed.** A live run starting with an absent test mapping database discovered the correct taxon, mapped the protein to its original scaffold, and exported its full 1,787-nucleotide sequence. Repeating the run used the caches, made zero IMG requests, and produced identical output hashes.
+
+The tested implementation is commit `aaa07af6e801`. The canonical evidence record is `IMG_taxon_discovery_validation_20261114` in `data/project-evidence.json`. It contains every test name, test/source fingerprints, live configuration fingerprint, completion receipts, request-log fingerprints and output checksums. The PDF summarizes those records; it is not a second independent statistics store.
+
+# What changed and why
+
+The existing expanded-table mapper requires an exact native protein ID and a numeric IMG taxon ID. The prior all-input driver could resolve taxa only from saved relationships and local project catalogues. A legacy protein absent from those catalogues could therefore stop before a useful remote search.
+
+The driver now checks the authenticated IMG connection, searches the native protein ID using IMG's Gene ID search, validates the returned identifiers and links, caches the verified taxon and annotations, and then calls the existing scaffold mapper. It does not infer a scaffold by truncating the protein name, compare protein sequences, or choose a taxon from several alternatives.
+
+Debugging also exposed a misleading response: an empty taxon parameter caused IMG to return a database software error inside an HTTP-200 page. The client now prevents that invalid metagenome-detail request and reports embedded server errors separately from missing genes. HTTP 200 alone is not accepted as authentication or a valid mapping.
+
+# Targeted checks for the new behavior
+
+| Check | What is exercised | Required result |
+|---|---|---|
+| Authenticated connection | Read the configured IMG page before discovery; detect sign-in content and require its authenticated logout link | An invalid session stops before the Gene ID search and does not create a negative mapping |
+| Exact Gene ID search | Submit the official form fields and read the complete paginated JSON table | Returned native ID and displayed gene link match the requested protein exactly |
+| Taxon and assembly identity | Compare the composite Gene ID with the taxon and data type in its link | Conflicting taxon, nonmatching identity, or a link outside IMG is rejected |
+| Numeric isolate ID | Resolve its taxon from the official genome link | A unique same-origin numeric taxon is required; a foreign link cannot replace it |
+| Missing versus ambiguous | Exercise zero matches and two verified taxa | Preserve distinct outcomes; do not invent a mapping or choose the first taxon |
+| Durable metadata | Save taxon, native ID, genome description, protein name and source evidence before scaffold retrieval | Information survives a later mapping/download failure and can be reused |
+| Old missing-taxon failure | Start with a saved local-catalogue failure, then discover the taxon | The prior failure does not suppress the newly possible mapping |
+| Taxon-cache reuse | Remove only the parent relationship in a temporary fixture while retaining its taxon observation | Mapping can proceed without another taxon search |
+| Full cache reuse | Repeat a completed request with its mapping and DNA cached | No discovery, mapping or download request; output remains identical |
+| Invalid detail request | Supply an empty, unknown or nonnumeric taxon | Fail before sending the request |
+| Embedded server failure | Supply an HTTP-200 body containing IMG's software-error response | Report a server application failure; do not report protein/scaffold absence or expose backend details |
+
+Fixtures are local synthetic data and mocked HTTP responses unless explicitly described otherwise. They check program behavior, not current availability of all IMG records. The timeout regression includes a deliberately stalled local HTTP process; it is not a stalled JGI download.
+
+# Live provider test
+
+The live test used native protein `SL_5KL_010_BRINEDRAFT_100359702`, whose DeepClust accession is `Environmental_JGI_Aquatic_SL_5KL_010_BRINEDRAFT_100359702`.
+
+IMG's Gene ID search identified taxon **3300000350**, annotated the protein as **Site-specific recombinase XerD**, and described the source as alkaline brine water microbial communities from Lake Bitter, Kulunda Steppe, Russia, sample 5KL_010_BRINE. The normal expanded-table mapper then returned scaffold **SL_5KL_010_BRINEDRAFT_10035970**, length **1,787 nt**.
+
+The original direct export of this scaffold was checked for its requested identity, allowed nucleotide symbols and full expected length, then saved in the common sequence cache. The automated test reused that verified sequence. Thus the live automated run tested discovery and mapping against IMG; it did not claim a fresh sequence download on every run.
+
+The final implementation was exercised with a new, empty test mapping database and an input containing only the DeepClust protein ID. The configured production project catalogue and sequence cache were read without deleting their contents. The driver discovered the taxon, mapped the scaffold and exported the FASTA. A second invocation used the same configuration and completed from cache.
+
+| Observation | Result |
+|---|---|
+| Requested proteins / recovered proteins | 1 / 1 |
+| Unresolved proteins | 0 |
+| Full original scaffolds | 1 |
+| Scaffold length | 1,787 nt |
+| Initial automated run | 9.15 seconds |
+| Cached repeat | 1.90 seconds |
+| Requests during the cached repeat | 0 |
+| Output checksums across both runs | Identical |
+
+The timings describe this one small test; they are not a throughput estimate for a full database. Zero requests was checked by comparing request-log fingerprints before and after the repeat. Fixture tests also fail explicitly if the cached path invokes discovery or mapping.
+
+Validated taxon and protein-name observations were copied into the permanent common mapping cache. The verified protein-to-scaffold relationship and full scaffold sequence are also in the permanent caches. Temporary test caches are validation artifacts, not the sole copy of provider information.
+
+# Sequence integrity and validation limits
+
+FASTA checks apply to the stored file, not a sequence reproduced in prose. The full FASTA output is byte-identical to the shared cached object.
+
+Sequence SHA-256 (letters only):
+
+```text
+7ac3af88b79c1b20651921f7cc6497e9a1593a118c04b2b478a1df6d619f2c9a
+```
+
+FASTA SHA-256 (header, wrapping and newlines included):
+
+```text
+8881599d65aed3692570c6ad28a0e911aecccef5a6266565f67cfa544e3cf5d9
+```
+
+This establishes identifier-based provenance, full-record length and local integrity. It does not establish a translated match to the amino-acid sequence. Translation was neither requested nor performed. One successful live legacy accession does not demonstrate recovery of every legacy accession or all possible taxon ambiguities. Numeric-ID and failure cases have fixture coverage; this update did not test every such case live.
+
+The regression suite includes historical project-file and restoration components to ensure compatibility. Passing their local fixtures does not mean this validation downloaded assemblies, submitted tape-restoration requests, changed browser carts or established current provider staging capacity.
+
+# Reproducing the checks
+
+Use the repository environment, which contains the dependencies required by the IMG/VR fixtures:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_img*.py'
+```
+
+An earlier invocation with the system Python could not import two IMG/VR modules because PyArrow was absent. The complete suite was rerun in the repository environment and passed. That environment error was not a failed biological or mapping assertion.
+
+For an authorized live test, supply the normal driver with explicit protein input, shared cache paths, output directory, source settings and a private browser cookie jar:
+
+```bash
+.venv/bin/python scripts/deepclust/providers/img/retrieve_img_batch.py \
+  --config /absolute/path/validation-config.json
+```
+
+The configuration and receipts for the completed live test are located by the canonical evidence record. To repeat the empty-cache test, use a new small test mapping database; do not remove production cache entries. To check reuse, repeat the same configuration and compare request logs and output checksums. Keep browser credentials out of Git and reports.
+
+# Full automated test inventory
+
+The following inventory lists every executed test, grouped by the component under test. Descriptions are readable forms of the test names. Exact method names, source paths and source checksums are preserved in the evidence record. Parameterized subcases are included within their parent test and are not counted as additional tests.
+
+## Acquisition policy
+
+Source: [test_img_acquisition_policy.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_acquisition_policy.py).
+
+- Full remote project files blocked before network.
+- Existing cached project data reused without network.
+- Old restoration command is blocked before queue or token access.
+
+## Expanded-table mapping
+
+Source: [test_img_batch_mapping.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_batch_mapping.py).
+
+- Three concurrent batches retain successes when another fails.
+- Rejects wrong identity length and link.
+- Paginated batch then reuse without HTTP.
+- Missing inputs skipped and valid returned mapping retained.
+
+## Complete batch retrieval
+
+Source: [test_img_batch_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_batch_retrieval.py).
+
+- Both caches failures duplicates and every input accounted for.
+- Import requires whole record and exact digest and handles new input sets.
+
+## Project-cache contigs
+
+Source: [test_img_cached_contigs.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_cached_contigs.py).
+
+- Full contig dedup and all blast columns preserved.
+- Native numeric gene with project and readonly.
+- Multiple immutable versions are retained and can be pinned.
+- Parallel project metadata writers keep JSON and database consistent.
+
+## Common sequence cache
+
+Source: [test_img_contig_cache.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_contig_cache.py).
+
+- Three exports use independent sessions and limited run resumes.
+- Download publishes shared objects before next export and resumes.
+- Cross job reuse and idempotent publication.
+- Corruption length and conflicting versions are not silently reused.
+
+## Direct scaffold exports
+
+Source: [test_img_direct_download.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_direct_download.py).
+
+- Direct request rejects more than ten before HTTP.
+- Progress stream cannot extend total request deadline.
+- Direct mapped download does not read or mutate cart.
+
+## Export deadlines
+
+Source: [test_img_export_deadline.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_export_deadline.py).
+
+- Timeout is retried and validated before acceptance.
+- Actual stalled HTTP process is terminated by deadline.
+
+## Compatible source-file selection
+
+Source: [test_img_file_selection.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_file_selection.py).
+
+- Archived complete annotation beats ready rna track.
+- Matching annotated fna beats ready raw contigs.
+- No compatible pair rejects raw FASTA and rna tracks.
+- Bad source pairs cannot publish complete index.
+- Legacy false complete index is not reused.
+- Cached repair preserves hits and keeps archived project unresolved.
+
+## Download batching and resume
+
+Source: [test_img_mapped_downloads.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_mapped_downloads.py).
+
+- 5000 batch bound and resume preserve verified results.
+
+## Permanent mapping and annotation cache
+
+Source: [test_img_mapping_cache.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_mapping_cache.py).
+
+- Names persist with history without changing parent mapping.
+- Persists aliases and one to many without an HTTP request.
+- Success is durable when another request in window fails.
+- Import retains versioned rows without asserting complete response.
+
+## Explicit missing-FASTA responses
+
+Source: [test_img_missing_fasta.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_missing_fasta.py).
+
+- Only exact scaffold message is skipped.
+- Common report keeps the latest observation across resume.
+- Sidecar is required to account for missing DNA.
+- Direct resume preserves positive DNA and missing report.
+- Isolated worker preserves partial valid response.
+
+## Parallel mapping
+
+Source: [test_img_parallel_mapping.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_parallel_mapping.py).
+
+- Error stops mapper without retry.
+- Mapping sessions are independent and concurrency is bounded.
+
+## Project-list comparison
+
+Source: [test_img_project_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_project_comparison.py).
+
+- Exact sets and unresolved identifier accounting.
+
+## Source-project scaffold recovery
+
+Source: [test_img_project_scaffold_recovery.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_project_scaffold_recovery.py).
+
+- Exact original or canonical ID preserves complete records and offsets.
+- Duplicate or partial matching source record is rejected.
+- Verified scaffold alias is permanent and conflicts stop before reuse.
+- Resume rejects changed configuration without overwriting request.
+
+## Protein-name retrieval
+
+Source: [test_img_protein_names.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_protein_names.py).
+
+- Offline import fingerprint and idempotence.
+- Backfill reuses names preserves parents and resumes.
+- Numeric gene missing taxon is reported without guessing.
+- Parallel batches checkpoint success even when peer fails.
+
+## Request retries
+
+Source: [test_img_request_retry.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_request_retry.py).
+
+- Delayed recovery and sanitized retry event.
+- Retry limit and no authentication retry.
+- Mutation is not blindly reposted but export is retryable.
+
+## Requested-record extraction
+
+Source: [test_img_requested_contigs.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_requested_contigs.py).
+
+- Exact requested IDS and full contig preserve duplicate input rows.
+- Requested sequence duplicate IDS rejected.
+- Only exact native attribute matches.
+- Gzip sources with checksum names.
+- Official scaffolds use taxon without annotation and keep missing occurrences.
+
+## Mapping checkpoint/replay
+
+Source: [test_img_requested_mapping.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_requested_mapping.py).
+
+- Unmapped report survives replay without duplicate rows.
+- Interrupted window replayed and input changes rejected.
+
+## Restoration-capacity checks
+
+Source: [test_img_restoration_capacity.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_restoration_capacity.py).
+
+- Zero staging space blocks post without recording uncertain submission.
+- Accepted request is polled without requiring new staging space.
+- Locally cached file does not require restoration.
+- Missing capacity is not reported as disk full.
+- Sufficient staging but exhausted personal quota is distinct.
+- Sufficient capacity passes.
+
+## Restoration/download workers
+
+Source: [test_img_restoration_download.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_restoration_download.py).
+
+- New failure is retried during ready queue with fairness.
+- Retry cooldown and deadline respected.
+- Pair uses compatible queued versions instead of arbitrary cache roles.
+- Http500 is retried and bundle prepared after success.
+
+## Full-scaffold retrieval and response validation
+
+Source: [test_img_scaffold_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_scaffold_retrieval.py).
+
+- HTTP to full contig cache preserves duplicates and sequence then offline reuse.
+- All one to many scaffolds preserved.
+- Short CDS is rejected and not cached as full scaffold.
+- Authentication failure stops network batch and prepares workspace file.
+- Official GFF and full FASTA export imports without network.
+- GFF CDS end is not assumed to be full scaffold length.
+- Normalized mapping requires all scaffolds before cache publication.
+- GOLD and cached alias conflict does not select a new assembly.
+- Existing project cache reused without new download.
+- Cache integrity and release isolation.
+- Globally unique numeric gene resolves taxon and reuses cache.
+- Resume rejects changed release or input.
+- Login HTTP 200 foreign redirect and partial window are rejected.
+- Javascript openid redirect requires browser authentication.
+- Cookie file is private and invalid contents are not in error.
+- Metagenome detail without taxon is rejected before request.
+- HTTP 200 embedded server failure is not a missing gene.
+
+## Automatic taxon discovery
+
+Source: [test_img_taxon_discovery.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_taxon_discovery.py).
+
+- Exact search persists taxon name and genome before scaffold mapping.
+- Auth failure prevents search and negative cache.
+- Missing and ambiguous are distinct.
+- Wrong identity or link never enters cache.
+- Numeric gene uses only its official same origin genome link.
+- Batch driver discovers maps exports and reuses without HTTP.
+
+## IMG/VR source cache
+
+Source: [test_img_vr_cache.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_vr_cache.py).
+
+- Verified member and reusable object.
+- Bad checksum and ambiguous members rejected.
+
+## IMG/VR membership
+
+Source: [test_imgvr_membership.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_membership.py).
+
+- Exact IDS collisions legacy and one to many.
+- Stored zip stream checksum and reuse.
+- No fuzzy header parsing.
+- Concatenated gzip cannot silently drop records.
+- Release source must have identical bytes.
+
+## IMG/VR parent-project source selection
+
+Source: [test_imgvr_parent_projects.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_parent_projects.py).
+
+- Pair excludes CDS and wrong project taxon.
+- Ready pair precedes archived bundle.
+- Alternative GOLD fields and exact taxon bundle.
+- Functional GFF precedes feature only GFF.
+- Incomplete or truncated source is rejected.
+- Exact parent selection deduplicates projects and excludes candidates.
+- Ready projects download when restoration auth fails and resume uses cache.
+- Full bundle selects functional annotation without indexing.
+
+## IMG/VR sequence extraction
+
+Source: [test_imgvr_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_retrieval.py).
+
+- Native FAI offsets and invalid wrapping.
+- Full original scaffold coverage requires same source.
+- BGZF catalogue and random access reuse.
+
+# Provider references
+
+- [IMG/MER](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi): authenticated gene search, mapping and scaffold export interface.
+- [IMG Gene Search form](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=GeneSearch&page=searchForm): available search fields and their scope.
+- [IMG geneSearch.js](https://img.jgi.doe.gov/js/geneSearch.js): form construction used to verify the Gene ID query syntax.
+- [JGI Data Portal](https://data.jgi.doe.gov/): separate project/file inventory service. A keyword search miss there is not proof that a protein is absent from IMG.
