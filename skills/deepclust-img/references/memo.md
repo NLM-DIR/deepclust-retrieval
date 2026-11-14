@@ -1,5 +1,14 @@
 # IMG/M: current batch mapping and full-contig retrieval
 
+## Connection and failure diagnosis
+
+Check the intended live access route first, including authentication response
+content. Follow the connection-check rule in the skill; distinguish auth/network,
+request-input, parser and genuine no-match failures. For IMG/MER session renewal,
+provide https://img.jgi.doe.gov/cgi-bin/mer/main.cgi; for the independent Data
+Portal token, provide https://data.jgi.doe.gov/. Do not treat HTTP 200 or a public
+metadata response as proof of a valid authenticated scaffold session.
+
 ## Cache misses require source lookup
 
 Follow the cache-miss rule in the retrieval skill: continue to the documented

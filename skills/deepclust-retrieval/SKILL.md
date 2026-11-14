@@ -5,6 +5,20 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## Check connectivity before interpreting lookup failures
+
+Before a live provider lookup, verify that the configured service and access
+route respond with the expected data/interface using the available credentials.
+Inspect response content and redirects as well as HTTP status: HTTP 200 may
+contain a login page. Distinguish network/service failures, expired sessions,
+missing required request identifiers, parser/schema failures and explicit
+provider no-match results. Do not reject a requested lookup or report source
+absence without checking the reason. When authentication is the blocker,
+provide the provider's official login URL and explain which credential/session
+needs renewal. A successful public metadata request does not validate a separate
+authenticated sequence service. Recheck the intended route after renewal; do
+not repeatedly send data requests with a session already known to be invalid.
+
 ## Cache misses require source lookup
 
 For a requested protein-to-nucleotide mapping, nucleotide record or scaffold

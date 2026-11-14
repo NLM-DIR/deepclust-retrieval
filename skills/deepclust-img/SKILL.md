@@ -5,6 +5,25 @@ description: "Retrieve source nucleotide records from JGI IMG protein accessions
 
 # JGI IMG retrieval
 
+## Check IMG connections first
+
+Before mapping/downloading, check the intended IMG browser route with the saved
+cookie jar and validate its returned content. Use the existing `ImgWeb` client;
+inspect sanitized response diagnostics if it reports a parser/identity error.
+Do not equate HTTP 200 with authentication: IMG can return JavaScript that
+redirects to JGI sign-in. A missing taxon in the request is a separate input
+problem, not evidence that the gene/scaffold is absent. Preserve the actual
+failure reason and do not reject retrieval merely because a parser found no row.
+
+If the IMG/MER browser session is invalid, give this login URL immediately:
+**https://img.jgi.doe.gov/cgi-bin/mer/main.cgi**. Explain that the local private
+browser cookie jar must also be renewed; signing in alone does not update the
+script's saved cookies. Follow the existing authentication procedure in the memo.
+For a separate JGI Data Portal token failure, use **https://data.jgi.doe.gov/**;
+that token does not renew IMG/MER browser access. Public IMG/Data Portal metadata
+reachability does not prove the authenticated scaffold route works. After renewal,
+check the same route again before resuming data requests.
+
 ## Cache misses require source lookup
 
 For a requested protein-to-nucleotide mapping, nucleotide record or scaffold
