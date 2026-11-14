@@ -250,21 +250,21 @@
       },
       "full_build_status": {
         "stage": "scaffolds",
-        "updated": "2026-11-14T17:40:57.565362-05:00",
-        "seconds": 6333.022731502075,
+        "updated": "2026-11-14T17:50:24.642838-05:00",
+        "seconds": 6900.100187044125,
         "source_rows": 8548176522,
         "source_scan_percent": 100.0,
         "source_rows_processed": 8548176522,
         "source_groups_processed": 69564,
-        "sorted_rows_processed": 1312555008,
-        "output_rows": 573580935,
+        "sorted_rows_processed": 1603010560,
+        "output_rows": 701143229,
         "temporary_files": 42,
-        "temporary_bytes": 871030587392,
-        "output_bytes": 4598265028,
+        "temporary_bytes": 888073486336,
+        "output_bytes": 5622974252,
         "peaks": {
-          "temporary_bytes": 871030587392,
+          "temporary_bytes": 888073486336,
           "temporary_files": 42,
-          "combined_bytes": 875628852420
+          "combined_bytes": 893696460588
         }
       },
       "full_benchmark": {
@@ -812,6 +812,14 @@
           "conflicting_descriptions": 318
         },
         "scope": "Only completed scaffold groups in the current partial table; not full-release conflict counts"
+      },
+      "memory_decision": {
+        "time": "2026-11-14T17:50:28.835647-05:00",
+        "active_memory_limit": "16GB",
+        "prepared_memory_limit": "100GB",
+        "action": "Continue current process; no restart or live setting change",
+        "authorization": "User: continue with current limit if you think it is faster than run from scratch",
+        "reason": "Current run is advancing; no measured larger-memory speedup establishes that restarting would recoup completed source-scan and sort work."
       }
     },
     "Checkpoint_plot_validation": {
