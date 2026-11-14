@@ -2,6 +2,344 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Recombinase_shard12_optimized_comparison": {
+      "status": "independent_optimized_suffix_running",
+      "configuration_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix.config.json",
+      "submission": {
+        "array_job_id": "1769788113",
+        "array_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/logs",
+          "-N",
+          "recomb12_opt",
+          "-t",
+          "1-1",
+          "-tc",
+          "1",
+          "-pe",
+          "multicore",
+          "3",
+          "-l",
+          "h_rt=168:00:00,h_vmem=8G,m_mem_free=8G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/worker.sh"
+        ],
+        "submitted": "2026-11-14T16:44:04.723144+00:00",
+        "merge_job_id": "1769788114",
+        "merge_command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-S",
+          "/bin/bash",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/logs",
+          "-N",
+          "recomb12_merge",
+          "-hold_jid",
+          "1769788113",
+          "-l",
+          "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/merge.sh"
+        ]
+      },
+      "manifest_sha256": "601b47e5ad349ab86b1d4e504437611c758c4b14c7e1f3ceec72a8b38f85dfab",
+      "last_hit_measurement": {
+        "status": "complete",
+        "samples": 6,
+        "configuration_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_performance.config.json",
+        "first": [
+          {
+            "label": "original shard 12",
+            "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run",
+            "task": 12,
+            "job_id": "1769107925",
+            "timestamp": "2026-11-14T16:45:16.645210+00:00",
+            "started": "2026-11-13T19:43:27.027518+00:00",
+            "complete": false,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0307388_100132332",
+            "global_record_position": 16807474,
+            "run_start_oid": 0,
+            "run_records_passed_lower_bound": 16807474,
+            "total_run_sequences": 36243176,
+            "hit_rows": 5825,
+            "unique_proteins": 5297,
+            "sources": [
+              {
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/shard_012.hits.partial",
+                "bytes": 1114112,
+                "mtime_ns": 1794674050074850868
+              }
+            ],
+            "hmm_threads": 5,
+            "model_storage": "shared"
+          },
+          {
+            "label": "optimized suffix",
+            "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix",
+            "task": 1,
+            "job_id": "1769788113",
+            "timestamp": "2026-11-14T16:45:16.651845+00:00",
+            "started": "2026-11-14T16:44:11.874782+00:00",
+            "complete": false,
+            "last_hit": null,
+            "global_record_position": 16807473,
+            "run_start_oid": 16807473,
+            "run_records_passed_lower_bound": 0,
+            "total_run_sequences": 19435703,
+            "hit_rows": 0,
+            "unique_proteins": 0,
+            "sources": [
+              {
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/shard_001.hits.partial",
+                "bytes": 0,
+                "mtime_ns": 1794674652162220541
+              }
+            ],
+            "hmm_threads": 0,
+            "model_storage": "node_local"
+          }
+        ],
+        "latest": [
+          {
+            "label": "original shard 12",
+            "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run",
+            "task": 12,
+            "job_id": "1769107925",
+            "timestamp": "2026-11-14T16:50:17.367303+00:00",
+            "started": "2026-11-13T19:43:27.027518+00:00",
+            "complete": false,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0307388_100132332",
+            "global_record_position": 16807474,
+            "run_start_oid": 0,
+            "run_records_passed_lower_bound": 16807474,
+            "total_run_sequences": 36243176,
+            "hit_rows": 5825,
+            "unique_proteins": 5297,
+            "sources": [
+              {
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/shard_012.hits.partial",
+                "bytes": 1114112,
+                "mtime_ns": 1794674050074850868
+              }
+            ],
+            "hmm_threads": 5,
+            "model_storage": "shared"
+          },
+          {
+            "label": "optimized suffix",
+            "run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix",
+            "task": 1,
+            "job_id": "1769788113",
+            "timestamp": "2026-11-14T16:50:17.371819+00:00",
+            "started": "2026-11-14T16:44:11.874782+00:00",
+            "complete": false,
+            "last_hit": null,
+            "global_record_position": 16807473,
+            "run_start_oid": 16807473,
+            "run_records_passed_lower_bound": 0,
+            "total_run_sequences": 19435703,
+            "hit_rows": 0,
+            "unique_proteins": 0,
+            "sources": [
+              {
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/shard_001.hits.partial",
+                "bytes": 0,
+                "mtime_ns": 1794674652162220541
+              }
+            ],
+            "hmm_threads": 0,
+            "model_storage": "node_local"
+          }
+        ],
+        "comparison": [
+          {
+            "label": "original shard 12",
+            "elapsed_seconds": 300.722093,
+            "record_position_gain": 0,
+            "observed_records_per_second": 0.0,
+            "additional_hit_rows": 0
+          },
+          {
+            "label": "optimized suffix",
+            "elapsed_seconds": 300.719974,
+            "record_position_gain": 0,
+            "observed_records_per_second": 0.0,
+            "additional_hit_rows": 0
+          }
+        ],
+        "limitation": "Last-hit positions are lower bounds. Sparse hits and buffered rows can make short-interval rates jump; these are not exact live counters."
+      },
+      "last_hit_measurement_interpretation": "Both hit buffers stayed unchanged; zero observed hit-position gain was not zero processing.",
+      "input_stream_measurement": {
+        "first": {
+          "pid": 1857184,
+          "started": "2026-11-14T16:50:58.502679+00:00",
+          "finished": "2026-11-14T16:51:00.553448+00:00",
+          "sampled_headers": [
+            "Environmental_JGI_Aquatic_Ga0307388_118120691",
+            "Environmental_JGI_Aquatic_Ga0307388_118120711",
+            "Environmental_JGI_Aquatic_Ga0307388_118120811",
+            "Environmental_JGI_Aquatic_Ga0307388_118120821",
+            "Environmental_JGI_Aquatic_Ga0307388_118120871"
+          ],
+          "header_count": 115,
+          "stdin_bytes_observed": 16384,
+          "tracer_returncode": -2,
+          "stderr": "",
+          "hmmer_still_present": true,
+          "tracer_detached": true
+        },
+        "last": {
+          "pid": 1857184,
+          "started": "2026-11-14T16:52:53.891703+00:00",
+          "finished": "2026-11-14T16:52:55.965465+00:00",
+          "sampled_headers": [
+            "Environmental_JGI_Aquatic_Ga0307388_123164561",
+            "Environmental_JGI_Aquatic_Ga0307388_123164621",
+            "Environmental_JGI_Aquatic_Ga0307388_123164662",
+            "Environmental_JGI_Aquatic_Ga0307388_123164671",
+            "Environmental_JGI_Aquatic_Ga0307388_123164761"
+          ],
+          "header_count": 93,
+          "stdin_bytes_observed": 12288,
+          "tracer_returncode": -2,
+          "stderr": "",
+          "hmmer_still_present": true,
+          "tracer_detached": true
+        },
+        "first_oid": 17183399,
+        "last_oid": 17296071,
+        "records_advanced": 112672,
+        "elapsed_seconds": 115.412017,
+        "records_per_second": 976.2588240702872,
+        "limitation": "Approximate input consumption, with small read-ahead and brief tracing overhead; not an exact completed-query count."
+      },
+      "original_live_comparison_limitation": "Original worker node rejected diagnostic qrsh sessions; no live old/new throughput ratio claimed.",
+      "boundary_benchmark": {
+        "status": "complete",
+        "host": "sge942.be-md.ncbi.nlm.nih.gov",
+        "sample_records": 5000,
+        "consensus_controls": 68,
+        "sample_bytes": 1826111,
+        "sample_sha256": "3c4589444feae565f968b8ddc21bfcc9313858fd0480aa20ad7f4f0427de533a",
+        "sources": [
+          {
+            "volume": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/suffix",
+            "sampled_records": 5000
+          }
+        ],
+        "configuration": {
+          "sample_volumes": [
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_optimized_suffix/suffix"
+          ],
+          "records_per_volume": 5000,
+          "length_limit": 100000,
+          "hmmemit": "/usr/local/hmmer/3.4/bin/hmmemit",
+          "hmmscan": "/usr/local/hmmer/3.4/bin/hmmscan",
+          "blastdbcmd": "/usr/bin/blastdbcmd",
+          "time": "/usr/bin/time",
+          "model": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/model.hmm",
+          "model_count": 68,
+          "scratch_env": "TMPDIR",
+          "repeats": 2,
+          "cases": [
+            {
+              "name": "shared_cpu5",
+              "placement": "shared",
+              "cpu": 5
+            },
+            {
+              "name": "local_cpu0",
+              "placement": "local",
+              "cpu": 0
+            }
+          ],
+          "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/shard12_boundary_benchmark"
+        },
+        "cases": [
+          {
+            "name": "shared_cpu5.1",
+            "cpu": 5,
+            "placement": "shared",
+            "seconds": 25.789020471995173,
+            "proteins_per_second": 196.51773922563075,
+            "identical_to_baseline": true,
+            "hits": 121,
+            "domains": 117,
+            "hits_sha256": "805c7fd5873e77dd67bc350f55a6d8324770116756611aa48f95025e4a71f934",
+            "domains_sha256": "f5cf367bf5b00f45a0ecb62db2dde7acaa60ffe5ec82518b2e88eb882ee1cf08"
+          },
+          {
+            "name": "local_cpu0.1",
+            "cpu": 0,
+            "placement": "local",
+            "seconds": 9.757311784000194,
+            "proteins_per_second": 519.4053559209192,
+            "identical_to_baseline": true,
+            "hits": 121,
+            "domains": 117,
+            "hits_sha256": "805c7fd5873e77dd67bc350f55a6d8324770116756611aa48f95025e4a71f934",
+            "domains_sha256": "f5cf367bf5b00f45a0ecb62db2dde7acaa60ffe5ec82518b2e88eb882ee1cf08"
+          },
+          {
+            "name": "shared_cpu5.2",
+            "cpu": 5,
+            "placement": "shared",
+            "seconds": 25.481404440994083,
+            "proteins_per_second": 198.8901362064126,
+            "identical_to_baseline": true,
+            "hits": 121,
+            "domains": 117,
+            "hits_sha256": "805c7fd5873e77dd67bc350f55a6d8324770116756611aa48f95025e4a71f934",
+            "domains_sha256": "f5cf367bf5b00f45a0ecb62db2dde7acaa60ffe5ec82518b2e88eb882ee1cf08"
+          },
+          {
+            "name": "local_cpu0.2",
+            "cpu": 0,
+            "placement": "local",
+            "seconds": 9.385814544999448,
+            "proteins_per_second": 539.9637906440541,
+            "identical_to_baseline": true,
+            "hits": 121,
+            "domains": 117,
+            "hits_sha256": "805c7fd5873e77dd67bc350f55a6d8324770116756611aa48f95025e4a71f934",
+            "domains_sha256": "f5cf367bf5b00f45a0ecb62db2dde7acaa60ffe5ec82518b2e88eb882ee1cf08"
+          }
+        ],
+        "temporary_model_files_removed": true
+      },
+      "mean_seconds": {
+        "shared_cpu5": 25.635212456494628,
+        "local_cpu0": 9.571563164499821
+      },
+      "controlled_speedup": 2.6782681173304717,
+      "script_sha256": {
+        "prepare_hmm_accession_suffix.py": "071c475aac17b9b269c18aff2fad2f301a38d19309f53b5a37f1ef5de6656494",
+        "compare_hmm_run_progress.py": "3a2a5b571ac4f06f874f1a1d746eb5857773677090569dc9564d938418af1168",
+        "sample_hmm_input.py": "884cfcbe2d0aff8bf41a9a377af11224149ce379eaddbe301f989bcfec155791"
+      }
+    },
     "Recombinase_HMM_live_progress": {
       "snapshot": {
         "captured": "2026-11-14T16:22:40.439515+00:00",
@@ -10581,12 +10919,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "0106d22a9a0edb5e60fea5530d4db9bb07774193479d570d41d2e20852ce73a4",
+      "source_sha256": "18d2e59bf999c9329fed2ce0a67c0e59d1263f38b6cec0ae5822d5555ec1a422",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "82614fa160bbbd2a66002c10fa9baf2c128a2891c1aa816a7cd2a031b3b69a73"
+        "sha256": "b0576a46b388aa00d7602e2f6dc01112c525b12a102eee7316d7aa2c3316573a"
       },
       "sections": [
         {
@@ -10595,7 +10933,7 @@
           "path": "sections/01-installation-data.pdf",
           "pages": 2,
           "bytes": 68559,
-          "sha256": "666aae26fd22fa6a069e49562147870e0e9c346aa6eba64e1f17613dd5aaf352"
+          "sha256": "d06c9200686be8e982d632275cda62a70eb7edf83dbd06ebd8664779b5ffb1d5"
         },
         {
           "id": "02-workflow",
@@ -10603,7 +10941,7 @@
           "path": "sections/02-workflow.pdf",
           "pages": 3,
           "bytes": 547309,
-          "sha256": "5d9e302d5f168fb12a338289fa2891967ede2691633c6a87c13c75a08983682b"
+          "sha256": "7ff79b62487124dd00b4a4a4533b5259a21bb25bbe8b082f9d3c8d805eb122e8"
         },
         {
           "id": "03-diamond-comparisons",
@@ -10611,7 +10949,7 @@
           "path": "sections/03-diamond-comparisons.pdf",
           "pages": 10,
           "bytes": 686375,
-          "sha256": "55eb123c2eda267034889c631a9a7f5d4b13a9f1be7f1762125a7e7c3064856f"
+          "sha256": "e89ed7c9835615dd7db3bf19679722d899751b71c9b0975cdf2adf18e3fdb72d"
         },
         {
           "id": "04-hmm-searches",
@@ -10619,15 +10957,15 @@
           "path": "sections/04-hmm-searches.pdf",
           "pages": 2,
           "bytes": 67983,
-          "sha256": "1db308e0d640653a414863ae776c56b22f02d1b369baea9d9468524f61f145c0"
+          "sha256": "c7abf5772f77eb766770f7fdd357b167624048e8e6903823be514b3635687a4d"
         },
         {
           "id": "05-recombinases",
           "title": "Recombinase HMM-library scan project",
           "path": "sections/05-recombinases.pdf",
           "pages": 2,
-          "bytes": 69232,
-          "sha256": "21182b231ddf2de7ac3741d265ba4648939d3c3ac98301e219197e66369297ca"
+          "bytes": 69570,
+          "sha256": "bbaa56b5f6d6f3e7e7e8db87577b2d14c94f7903d41ae4635e18c60708e359fa"
         },
         {
           "id": "06-retrieval-results",
@@ -10635,7 +10973,7 @@
           "path": "sections/06-retrieval-results.pdf",
           "pages": 8,
           "bytes": 91794,
-          "sha256": "711073c576effb8fecacc8c3204190eb317e06ffaa44361981ce0d5894e33784"
+          "sha256": "bf8160774c8ccec887a235cd79c8b28fab977aba825e8a7db37c3357a76af741"
         },
         {
           "id": "07-nr-retrieval",
@@ -10643,7 +10981,7 @@
           "path": "sections/07-nr-retrieval.pdf",
           "pages": 2,
           "bytes": 67119,
-          "sha256": "f111e8b3f7aca10589777a52808599b5dcdc36313ef878df4c5173a82ff36d73"
+          "sha256": "08bd62581879456382fdc8f3a1ca6da537117063e792ca46ac2d4879e332cb86"
         },
         {
           "id": "08-img-m",
@@ -10651,7 +10989,7 @@
           "path": "sections/08-img-m.pdf",
           "pages": 3,
           "bytes": 72765,
-          "sha256": "6e5ced53f892e4b0259c97e0e815dbc10b8c95716e8d56a6f39ddfd49b1de047"
+          "sha256": "b5f6757cdede82db9d742fd00a426d03a9eff514b69fee0b6c8a16c1e3af5aa9"
         },
         {
           "id": "09-img-vr",
@@ -10659,7 +10997,7 @@
           "path": "sections/09-img-vr.pdf",
           "pages": 2,
           "bytes": 68697,
-          "sha256": "8f2279251f970ee00b83c7562b20974012a0b48d98e8ffbc767826f29c669a79"
+          "sha256": "c713dc3a32d4e86f58bdefdd33aa8cb6b885e2fb2ec8aeba18f4bb4054bae88b"
         },
         {
           "id": "10-mgnify",
@@ -10667,7 +11005,7 @@
           "path": "sections/10-mgnify.pdf",
           "pages": 3,
           "bytes": 71793,
-          "sha256": "80e433b48658c8225f9ae91f655bc82e80674ad2ddb0c2aab881565a1e607879"
+          "sha256": "cd39f77915b1c94be488cbd98a98ed0988d7e6817f9cb61769597b0d0f197084"
         },
         {
           "id": "11-metaclust",
@@ -10675,7 +11013,7 @@
           "path": "sections/11-metaclust.pdf",
           "pages": 1,
           "bytes": 64720,
-          "sha256": "3cff838627003f21ddec6d3a066a26bbd51bdc4fc7ff7d96baf489849dfa3286"
+          "sha256": "702af07578d45935854a7773f7f4e0854347c83041a4b56d0c6ef30fb71ca642"
         },
         {
           "id": "12-agnostos",
@@ -10683,7 +11021,7 @@
           "path": "sections/12-agnostos.pdf",
           "pages": 3,
           "bytes": 60312,
-          "sha256": "7eed68d05f210f5abfad3cd8da99b06ba13aa38668f5ccd442824f4a296ea1fe"
+          "sha256": "3eeb791a947e1fb222b40878f118349b093d01fd5d824dd072441c816e92e8aa"
         },
         {
           "id": "13-src-merc",
@@ -10691,7 +11029,7 @@
           "path": "sections/13-src-merc.pdf",
           "pages": 3,
           "bytes": 263906,
-          "sha256": "2f96e6f31440af84d11ece00b07c5b063994c4fae976b715f508f4c58234a954"
+          "sha256": "e3e9b82ec8ea65783c7b469a8ce8be8bf6562abf44d82a2fca33741331d2b216"
         },
         {
           "id": "14-other-providers",
@@ -10699,7 +11037,7 @@
           "path": "sections/14-other-providers.pdf",
           "pages": 2,
           "bytes": 67334,
-          "sha256": "d2b9c6d82e62ef2718988b4acb33060990ba5bc425844a57e6b61b4a1313485a"
+          "sha256": "b0f2310a400358b8f35feccde58ec4232342af873052f50911f1d0cb6de4c6c4"
         },
         {
           "id": "15-caches",
@@ -10707,7 +11045,7 @@
           "path": "sections/15-caches.pdf",
           "pages": 4,
           "bytes": 601295,
-          "sha256": "992a239eec18cc5678e7560de6bd6e682d698c173c5806e88d2f192ecf70ae5b"
+          "sha256": "e2dacf3a01550a8f9ae7084b31534a4d60920029dcd30bf5aa4a11910e8c9746"
         },
         {
           "id": "16-validation",
@@ -10715,7 +11053,7 @@
           "path": "sections/16-validation.pdf",
           "pages": 2,
           "bytes": 48415,
-          "sha256": "dd77208b0c60d2b2cbe4ab4f29e8ff63218aa4822a0bb452a5caf567e3e6dc4f"
+          "sha256": "37b801860905ce1247647a730a34d4c1ee46436ccd1bcecd4b46a3ebb7a1144b"
         },
         {
           "id": "17-hashes-nr",
@@ -10723,7 +11061,7 @@
           "path": "sections/17-hashes-nr.pdf",
           "pages": 6,
           "bytes": 82627,
-          "sha256": "5395916584f338a9935e7a5b13e618ef8290e24f6e3039f6b075a92584cec546"
+          "sha256": "4a86bc806cf6c4238b8f297250a1fb60a77cf5546e8445eaff8f6f608f6f55da"
         },
         {
           "id": "18-provenance",
@@ -10731,7 +11069,7 @@
           "path": "sections/18-provenance.pdf",
           "pages": 3,
           "bytes": 80123,
-          "sha256": "dab3d17ecdc971c4914330284bbe76fbe91bacb06aae85676744bde56d7578d3"
+          "sha256": "ed9397cc701d63e42d2064b0af4bfa155b841bad7e284c86474a84cdaab2e92a"
         },
         {
           "id": "19-img-interfaces",
@@ -10739,10 +11077,10 @@
           "path": "sections/19-img-interfaces.pdf",
           "pages": 4,
           "bytes": 76879,
-          "sha256": "5611c042fc3a6adfb4c9901db17c64cd0e6421418385276e3b66127148954a66"
+          "sha256": "473411c515f6609673babcee4ff5786324b8dc33802286fa41588004e76d5283"
         }
       ],
-      "updated": "2026-11-14T16:15:56.230316+00:00"
+      "updated": "2026-11-14T16:57:13.636732+00:00"
     },
     "Recombinase_HMM_library_20261113": {
       "updated": "2026-11-13T19:43:57.825812+00:00",

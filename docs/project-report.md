@@ -875,6 +875,15 @@ Every case produced identical normalized sequence-hit and domain records:
 130 hit rows and 125 domain rows. The sample is not random and includes synthetic
 positive controls, so this is not a whole-database runtime estimate.
 
+A second controlled benchmark used 5,000 proteins beginning at an exact accession
+checkpoint, plus the same 68 model-consensus controls. Two repeats averaged
+25.64 seconds with five threads and shared models, versus 9.57 seconds in serial
+mode with local models: **2.68 times faster**. All cases had identical normalized
+outputs (121 sequence-hit rows and 117 domain rows). This different speedup
+reinforces that throughput depends on the input region. The independent suffix
+experiment preserves the original job and writes to separate outputs; its
+results are not substituted into the original scan.
+
 The optimized runner supports serial HMMER with three allocated slots for
 search, filtering and extraction. It verifies and stages only the small model
 library in job scratch, then cleans it up; proteins remain streamed without

@@ -30,6 +30,30 @@ Benchmark configuration and results are retained with the experiment; consolidat
 statistics are in `Recombinase_HMM_optimization`. Small-sample speedup does not
 guarantee whole-database timing.
 
+`prepare_hmm_accession_suffix.py --config CONFIG` prepares an independent
+physical-volume suffix experiment. Supply the normal hmmscan configuration plus
+`source_run`, `source_task`, and `start_accession`; `database` must be that exact
+physical volume and `output` must be new. It verifies the accession, source
+fingerprints and model/HMMER identity, then freezes a small BLAST alias and streams
+from that accession inclusively. Submit with the canonical shard runner. This
+does not stop or modify the original job and does not add the new results to it.
+
+`compare_hmm_run_progress.py --config CONFIG` samples configured `runs` (each
+with `label`, `run`, `task`) into one `history` JSONL and one `output` JSON. Set
+`samples` and `interval_seconds` explicitly. Optional `evidence`/`evidence_key`
+publish the comparison in the consolidated evidence. Zero last-hit advancement
+means the hit-based rate is unavailable, not that the process did no work.
+For a controlled speed comparison, use `benchmark_hmmscan.py` on the suffix alias
+so both configurations receive the same input, and verify exact result agreement.
+
+`sample_hmm_input.py --table TABLE --strace STRACE --seconds SECONDS --scratch DIR`
+is an optional brief node-side diagnostic when hits are too sparse. It finds the
+unique HMMER process writing that table, observes stdin-read headers, signals
+only its own tracer to detach, and checks that HMMER remains present and detached.
+Resolve sampled accessions to source OIDs to estimate input throughput between
+probes. Small stdin read-ahead and tracing overhead remain; this is not an exact
+completed-query counter. Do not infer a stalled scan from an empty hit buffer.
+
 The repository-root `resume_hmmscan.py inspect --run RUN --task TASK` locates a
 safe common accession boundary in the raw hit/domain tables. Use `resume
 --config CONFIG --task TASK` only for a stopped shard. Original partial tables

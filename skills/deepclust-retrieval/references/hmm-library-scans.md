@@ -109,6 +109,25 @@ identical normalized sequence-hit and domain records. This is a sample result,
 not a whole-database runtime guarantee. Evidence is retained in
 `Recombinase_HMM_optimization` in the consolidated evidence file.
 
+For an independent same-accession experiment, use
+`prepare_hmm_accession_suffix.py` with explicit `source_run`, `source_task`,
+`start_accession` and a new output directory. It includes the checkpoint query,
+preserves source fingerprints and model identity, and leaves the original scan
+untouched. Never merge such differently configured experiment outputs into the
+original run. `compare_hmm_run_progress.py` measures both runs over one interval;
+unchanged buffered hit tables make that speed estimate unavailable. A controlled
+benchmark on the same suffix input avoids unequal-input comparisons. The
+checkpoint-region benchmark measured 2.68 times faster execution, with exact
+normalized hit/domain agreement; it is not a full-run timing guarantee.
+
+If needed, `sample_hmm_input.py` briefly observes stdin headers on the worker
+node, detaches its tracer, and verifies HMMER remains alive. Trace overhead and
+small read-ahead buffers mean the resulting accession/OID rate is approximate.
+Do not signal the HMMER process or describe a zero hit-file growth rate as zero
+protein processing. If the source node refuses diagnostics, report the limitation
+and use a controlled same-input benchmark instead of inventing a live speed ratio.
+See `Recombinase_shard12_optimized_comparison` in the consolidated evidence.
+
 The runner now supports `hmm_threads: 0` and `model_storage` with
 `mode: node_local` and an explicit `scratch_env`. Serial mode requires three
 slots for search, filter and producer. Model text and four pressed indexes are
