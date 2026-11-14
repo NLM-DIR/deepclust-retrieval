@@ -7,8 +7,10 @@ The user-approved default for long HMM workers is seven days
 configuration. All three HMM example configurations use this value. It applies
 to new submissions and retries, subject to queue acceptance; it does not change
 the limit of an existing job. Preserve original run manifests and receipts.
-Completed shards can be reused, but an interrupted shard currently restarts
-from its beginning. Merge jobs retain their separate short resource request.
+Completed shards can be reused. The original worker restarts interrupted shards
+from the beginning; `resume_hmmscan.py` adds accession-based continuation for
+stopped physical-BLAST hmmscan shards. Merge jobs retain their separate short
+resource request.
 
 For small pressed libraries, the measured optimized configuration uses
 `hmm_threads: 0`, three worker slots, and
@@ -27,6 +29,18 @@ integration fixture for the complete extraction/filter/search/merge path.
 Benchmark configuration and results are retained with the experiment; consolidated
 statistics are in `Recombinase_HMM_optimization`. Small-sample speedup does not
 guarantee whole-database timing.
+
+The repository-root `resume_hmmscan.py inspect --run RUN --task TASK` locates a
+safe common accession boundary in the raw hit/domain tables. Use `resume
+--config CONFIG --task TASK` only for a stopped shard. Original partial tables
+are preserved; repaired prefixes and new suffix outputs are separate. A verified
+BLAST alias starts at the accession without dumping earlier sequences. The same
+HMMER parameters are retained and the checkpoint protein is searched again.
+`recover-timeouts --config CONFIG`, scheduled after the source array, submits
+only accounting-confirmed runtime-limit exits and creates a new dependent merge;
+the old merge remains user-held because the farm rejects `qalter -hold_jid`.
+See `config/hmm-checkpoint-resume.example.json` and the HMM-library memo for
+limits, file-count protection and the opt-in farm integration fixture.
 
 ## Per-model HMM score distributions
 

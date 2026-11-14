@@ -883,6 +883,36 @@ through external configuration. Changing configuration does not extend a running
 job. A fresh run must use uniform settings and retain its own provenance.
 See `Recombinase_HMM_optimization` in the consolidated evidence.
 
+### Continuing an interrupted shard by accession
+
+`resume_hmmscan.py` resumes stopped physical-BLAST hmmscan shards from an exact
+protein accession. It finds the latest query present in complete rows of both
+hit and domain tables, verifies it in the original database, and retains only
+queries before that boundary. Original partial files remain unchanged. Repaired
+prefix copies and newly generated suffix tables are stored separately.
+
+A small BLAST alias streams directly from the checkpoint accession to the end
+of the shard; it does not dump earlier sequences. The boundary query is searched
+again to recover potentially buffered model/domain rows. The original HMMER
+binary, library, threads, GA thresholds, length filter and statistical database
+size remain fixed. Completed prefix and suffix ranges are disjoint, and their
+combined counts, exclusions and output checksums are validated before publication.
+This procedure applies to hmmscan's independent protein queries, not to hmmsearch.
+
+The timeout controller waits for the original array to end, checks scheduler
+accounting, and submits only runtime-limit failures with a seven-day limit.
+It refuses active tasks and preserves completed shards. Other failures require
+review. The merge waits for continuation jobs and validates all shard receipts.
+Original jobs are never cancelled by this procedure.
+
+Farm fixtures on BLAST v4 and v5 deliberately truncated hit and domain tables
+at different positions, including partial final lines. Resumed normalized hit
+and domain checksums exactly matched uninterrupted scans. Length exclusions on
+both sides of the boundary retained their original record IDs, and the original
+torn tables remained unchanged. See `Recombinase_HMM_checkpoint_resume` in the
+consolidated evidence. BLAST's range handling is documented in the
+[NCBI alias-reader source](https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/doxyhtml/seqdbalias_8cpp_source.html).
+
 # 3. Retrieval results and how to interpret them
 
 The current cleaned scope is **54,316 unique protein accessions identified by both

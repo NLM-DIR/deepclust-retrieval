@@ -21,8 +21,53 @@ Set it explicitly in the external scheduler configuration for new HMM runs and
 retries, unless the user requests another limit. Verify that the selected queue
 accepts it. Preserve the actual original limits in frozen run manifests and
 submission receipts. A configuration edit does not extend a running job.
-The current runner checkpoints completed shards, not individual proteins:
-an interrupted shard must restart from its beginning.
+The original runner checkpoints completed shards. For a stopped physical-BLAST
+`hmmscan` shard, `resume_hmmscan.py` can now continue from an accession checkpoint.
+This does not apply to `hmmsearch` or streamed Parquet inputs.
+
+## Accession checkpoints and timeout continuation
+
+Never cancel a running shard to install checkpoint support. The user requested
+waiting for actual timeouts and preserving every original partial file.
+`resume_hmmscan.py inspect --run RUN --task TASK` finds the last accession present
+in complete rows of both raw hit and domain tables. An explicit `--accession`
+can select an earlier common boundary. It verifies the exact accession in the
+original fingerprinted BLAST volume. The numeric OID is internal seek metadata,
+not the public checkpoint identity.
+
+`resume --config CONFIG --task TASK` refuses live jobs and completed shards.
+It writes repaired prefix copies containing only complete queries before the
+boundary; the original torn files remain byte-for-byte intact at their original
+paths. A tiny BLAST alias with FIRST_OID/LAST_OID streams from the checkpoint
+accession through the volume end. The boundary protein is searched again because
+its model/domain rows may be only partially flushed. New rows go into separate
+suffix files. No preceding protein FASTA is read or dumped. Index offsets supply
+prefix length exclusions, preserving global within-volume OIDs.
+
+The continuation keeps the original HMMER binary, model, threads, GA thresholds,
+length rule and `-Z` value. It validates suffix counts and completion markers,
+then publishes the disjoint prefix-plus-suffix result with new checksums and a
+continuation receipt. The original merger validates these receipts normally.
+This is continuation of the same search, not selective addition of diagnostic hits.
+
+The timeout controller is submitted dependent on the original array. It checks
+SGE accounting for configured abnormal exit statuses at the original runtime
+limit, excluding user deletions, successful jobs and early failures. Ambiguous
+failures remain unresolved; the merge is held. Retries request seven days from
+external configuration. Submit retries held and create a new merge job with
+those dependencies, then release the new jobs. Keep the old merge user-held.
+The farm rejects `qalter -hold_jid`; do not rely on modifying its dependencies.
+No qdel is used. A conservative file-count guard stops before
+creating thousands of files without explicit permission.
+
+Real farm fixtures on BLAST v4 and v5 tested differently truncated hit/domain
+buffers, incomplete final lines, X, and length exclusions before/after the
+checkpoint. Resumed normalized hit and domain checksums exactly matched the
+uninterrupted baseline; original partial files were unchanged. See
+`Recombinase_HMM_checkpoint_resume` in the consolidated evidence and
+`tests/run_hmm_checkpoint_smoke.py`. The scope is the supported deterministic
+hmmscan command, not arbitrary HMMER configurations. New continuations use a
+fresh attempt directory; an existing attempt is never overwritten automatically.
 
 ## Performance of small model libraries
 

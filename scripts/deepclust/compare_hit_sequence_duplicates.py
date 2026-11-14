@@ -34,9 +34,10 @@ class Volume:
     Binary search is only an optimization for ordered titles. Failure is an
     unresolved lookup, never proof of absence. No sequence normalization occurs.
     """
-    def __init__(self, prefix):
+    def __init__(self, prefix, map_sequences=True):
         self.files = [open(str(prefix) + ext, 'rb') for ext in ('.pin', '.phr', '.psq')]
-        self.pin, self.phr, self.psq = [mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) for f in self.files]
+        self.pin, self.phr = [mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) for f in self.files[:2]]
+        self.psq = mmap.mmap(self.files[2].fileno(), 0, access=mmap.ACCESS_READ) if map_sequences else None
         version, kind = struct.unpack_from('>II', self.pin)
         if version not in (4, 5) or kind != 1:
             raise ValueError('Unsupported protein BLAST format')
@@ -50,7 +51,7 @@ class Volume:
             raise ValueError('Unexpected offset table size')
         if self.u32(self.headers + 4 * self.count) != len(self.phr):
             raise ValueError('Header terminal offset mismatch')
-        if self.u32(self.sequences + 4 * self.count) != len(self.psq):
+        if self.u32(self.sequences + 4 * self.count) != self.files[2].seek(0, 2):
             raise ValueError('Sequence terminal offset mismatch')
 
     def u32(self, at):
@@ -83,6 +84,8 @@ class Volume:
         return None
 
     def sequence(self, oid):
+        if self.psq is None:
+            raise ValueError('Sequence mapping was not requested')
         begin, end = (self.u32(self.sequences + 4 * (oid + n)) for n in (0, 1))
         encoded = self.psq[begin:end]
         if not encoded or encoded[-1] != 0 or 0 in encoded[:-1]:
@@ -93,7 +96,7 @@ class Volume:
 
     def close(self):
         for m in (self.pin, self.phr, self.psq):
-            m.close()
+            if m is not None:m.close()
         for f in self.files:
             f.close()
 

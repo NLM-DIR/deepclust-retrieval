@@ -2,6 +2,1420 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Recombinase_HMM_checkpoint_resume": {
+      "status": "validated_waiting_for_original_timeouts",
+      "controller": {
+        "status": "waiting_for_original_array",
+        "controller_job_id": "1769772893",
+        "source_job_id": "1769107925",
+        "merge_job_id": "1769107926",
+        "command": [
+          "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+          "-clear",
+          "-terse",
+          "-h",
+          "-hold_jid",
+          "1769107925",
+          "-P",
+          "unified",
+          "-q",
+          "unified",
+          "-wd",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113",
+          "-o",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_controller_logs",
+          "-e",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_controller_logs",
+          "-N",
+          "recomb_checkpoint",
+          "-l",
+          "h_rt=02:00:00,h_vmem=4G,m_mem_free=4G",
+          "-b",
+          "y",
+          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_tool/resume_hmmscan.py",
+          "recover-timeouts",
+          "--config",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_continuation.config.json"
+        ],
+        "created": "2026-11-14T16:12:38.451812+00:00",
+        "config_sha256": "ca0b287289be8ea73eb9e2300834b55c894ff34d114813a61beb9270cf3e8952",
+        "source_sha256": {
+          "resume_hmmscan.py": "a22996602708d8d9f309d3819f607661e10d296643dd01a8cf6f751a325030ca",
+          "search_hmm_shards.py": "b91c86bab46dc9bdfff8ef7733e5d7ae8d73d0f063723699ab80f138a718d91d",
+          "search_diamond_shards.py": "41ca74fad21f6574a7121dd074a266fd2a8aa0960aeb72aa3f986cfefc26af7d",
+          "scripts/deepclust/compare_hit_sequence_duplicates.py": "22b36967e14b05953c86a196eb63d711bdbbcc42f7b42979cb2a2588a5ff29ca"
+        },
+        "original_merge_user_held": true,
+        "merge_strategy": "Create new merge after continuation IDs are known; farm rejected qalter -hold_jid",
+        "updated": "2026-11-14T16:15:56.051075+00:00"
+      },
+      "tests": {
+        "unit_tests_passed": 14,
+        "farm": [
+          {
+            "status": "complete",
+            "database_version": 4,
+            "checkpoint": {
+              "task": 1,
+              "accession": "fixture_0035",
+              "start_oid_zero_based": 35,
+              "prefix_input_records": 35,
+              "prefix_excluded": [
+                {
+                  "oid": 2,
+                  "accession": "fixture_0002",
+                  "original_length": 100001,
+                  "reason": "length_exceeds_limit"
+                }
+              ],
+              "suffix_input_records": 36,
+              "total_records": 71,
+              "volume": "/export/TMP/1769772517.1.unified/hmm-checkpoint-test-d2lub51r/proteins",
+              "manifest_sha256": "66f146738151e1cdf46316235f2af8aebd16683b48824f2d7b14725603a6a3f1",
+              "captured": "2026-11-14T16:10:28.235031+00:00",
+              "tables": {
+                "hits": {
+                  "path": "/export/home/TMP/1769772517.1.unified/hmm-checkpoint-test-d2lub51r/run/shard_001.hits.partial",
+                  "bytes": 9940,
+                  "sha256": "f5e60ad66d6434012a81a2826664fb43557eba6e0fbb193480bb722971d70a29",
+                  "prefix_bytes": 9161
+                },
+                "domains": {
+                  "path": "/export/home/TMP/1769772517.1.unified/hmm-checkpoint-test-d2lub51r/run/shard_001.domains.partial",
+                  "bytes": 10892,
+                  "sha256": "49b2784320d986dc78209f8356dd59560a7c5b5c26e815e1142515e34c8ec4b3",
+                  "prefix_bytes": 10573
+                }
+              }
+            },
+            "qc": {
+              "complete": true,
+              "input_records": 71,
+              "length_limit": 100000,
+              "excluded_records": 2,
+              "retained_records": 69
+            },
+            "normalized_outputs": {
+              "hits": {
+                "path": "shard_001.hits.tbl",
+                "sha256": "1aa98f28f1db8f5d3aa4278a4e302f2e929ac128b1e9b6a73159b5ec8b064b48",
+                "rows": 120
+              },
+              "hits_hmmscan": {
+                "path": "shard_001.hits.hmmscan.tbl",
+                "sha256": "59b3b5e8d3160012ee4fce0236daf6633827b9b7b6567735e8cd419d7238504c"
+              },
+              "domains": {
+                "path": "shard_001.domains.tbl",
+                "sha256": "6895bb0788f48ca075bd9dc4c1c7bb1a00da96493850e376847045a854b358ce",
+                "rows": 116
+              },
+              "domains_hmmscan": {
+                "path": "shard_001.domains.hmmscan.tbl",
+                "sha256": "4d20b304e55d30113d0463f768cb73214c6d8bcaeee151f6715c177b6ce77d77"
+              },
+              "excluded": {
+                "path": "shard_001.excluded.tsv.gz",
+                "sha256": "c7b854faff4f85a8100b7b1285069c390d2786bd287cf7fcc198feb3943ff2c8"
+              },
+              "qc": {
+                "path": "shard_001.qc.json",
+                "sha256": "b1de6cf5a4f5ec286deead416beb0a3319716dddca4cb1cc83b9dcdfe24dfca2"
+              }
+            },
+            "merged_summary": {
+              "status": "complete",
+              "finished": "2026-11-14T16:10:29.727744+00:00",
+              "model": {
+                "library": "model.hmm",
+                "count": 68
+              },
+              "shards": 1,
+              "qc": {
+                "input_records": 71,
+                "retained_records": 69,
+                "excluded_records": 2
+              },
+              "cluster_expansion": null,
+              "searched_sequences": 69,
+              "outputs": {
+                "hits": {
+                  "path": "hits.tsv",
+                  "rows": 120,
+                  "sha256": "1a4025189dd80e3b9ef27d2cb82a38b575a0e5b52682adbeda54ed3f73276aa1"
+                },
+                "domains": {
+                  "path": "domains.tsv",
+                  "rows": 116,
+                  "sha256": "ebfdcc8fea14c0ea40807522660bfd4c89522b0ffe31abf3e31900391b0c8f0e"
+                },
+                "excluded": {
+                  "path": "excluded.tsv.gz",
+                  "rows": 2,
+                  "sha256": "e0370e3a276a57034e6c8b35765deab90d07a3c0306bfeb0f301ccb459a7a849"
+                }
+              },
+              "threshold": "Model-specific GA sequence and domain bit-score cutoffs",
+              "evalue_policy": "hmmscan compares each protein against the full 68-model library. Sequence/independent-domain E-values use that model count; conditional domain E-values are per protein. These are not hmmsearch E-values scaled to all representative proteins.",
+              "wall_seconds": 3.361311,
+              "summed_worker_seconds": 1.3797117790090851
+            },
+            "validations": [
+              "Exact normalized hit and domain checksums match uninterrupted hmmscan",
+              "Original torn tables remain byte-for-byte unchanged",
+              "Different buffer flush positions and incomplete final rows recovered",
+              "Overlength exclusions before and after checkpoint retain original OIDs",
+              "Existing full-run merger accepts validated continuation",
+              "Completed shard cannot be resumed"
+            ],
+            "protein_fasta_written": false
+          },
+          {
+            "status": "complete",
+            "database_version": 5,
+            "checkpoint": {
+              "task": 1,
+              "accession": "fixture_0035",
+              "start_oid_zero_based": 35,
+              "prefix_input_records": 35,
+              "prefix_excluded": [
+                {
+                  "oid": 2,
+                  "accession": "fixture_0002",
+                  "original_length": 100001,
+                  "reason": "length_exceeds_limit"
+                }
+              ],
+              "suffix_input_records": 36,
+              "total_records": 71,
+              "volume": "/export/TMP/1769772518.1.unified/hmm-checkpoint-test-cv27n1e0/proteins",
+              "manifest_sha256": "03477d7e52b5c62e6511731bc6270652b53c1e29946b5ab43a307399173a6f1d",
+              "captured": "2026-11-14T16:10:27.922233+00:00",
+              "tables": {
+                "hits": {
+                  "path": "/export/home/TMP/1769772518.1.unified/hmm-checkpoint-test-cv27n1e0/run/shard_001.hits.partial",
+                  "bytes": 9940,
+                  "sha256": "f5e60ad66d6434012a81a2826664fb43557eba6e0fbb193480bb722971d70a29",
+                  "prefix_bytes": 9161
+                },
+                "domains": {
+                  "path": "/export/home/TMP/1769772518.1.unified/hmm-checkpoint-test-cv27n1e0/run/shard_001.domains.partial",
+                  "bytes": 10892,
+                  "sha256": "49b2784320d986dc78209f8356dd59560a7c5b5c26e815e1142515e34c8ec4b3",
+                  "prefix_bytes": 10573
+                }
+              }
+            },
+            "qc": {
+              "complete": true,
+              "input_records": 71,
+              "length_limit": 100000,
+              "excluded_records": 2,
+              "retained_records": 69
+            },
+            "normalized_outputs": {
+              "hits": {
+                "path": "shard_001.hits.tbl",
+                "sha256": "1aa98f28f1db8f5d3aa4278a4e302f2e929ac128b1e9b6a73159b5ec8b064b48",
+                "rows": 120
+              },
+              "hits_hmmscan": {
+                "path": "shard_001.hits.hmmscan.tbl",
+                "sha256": "87e6bfd9fe979cbb0fdbd8deaf8f1962687bffc0896e0f97ef1faebcb7b7c672"
+              },
+              "domains": {
+                "path": "shard_001.domains.tbl",
+                "sha256": "6895bb0788f48ca075bd9dc4c1c7bb1a00da96493850e376847045a854b358ce",
+                "rows": 116
+              },
+              "domains_hmmscan": {
+                "path": "shard_001.domains.hmmscan.tbl",
+                "sha256": "746d627650b7d51be9ff56ea9d9ad8abbc13a61f14431904ac0cf47240edbeb1"
+              },
+              "excluded": {
+                "path": "shard_001.excluded.tsv.gz",
+                "sha256": "c7b854faff4f85a8100b7b1285069c390d2786bd287cf7fcc198feb3943ff2c8"
+              },
+              "qc": {
+                "path": "shard_001.qc.json",
+                "sha256": "b1de6cf5a4f5ec286deead416beb0a3319716dddca4cb1cc83b9dcdfe24dfca2"
+              }
+            },
+            "merged_summary": {
+              "status": "complete",
+              "finished": "2026-11-14T16:10:29.638801+00:00",
+              "model": {
+                "library": "model.hmm",
+                "count": 68
+              },
+              "shards": 1,
+              "qc": {
+                "input_records": 71,
+                "retained_records": 69,
+                "excluded_records": 2
+              },
+              "cluster_expansion": null,
+              "searched_sequences": 69,
+              "outputs": {
+                "hits": {
+                  "path": "hits.tsv",
+                  "rows": 120,
+                  "sha256": "1a4025189dd80e3b9ef27d2cb82a38b575a0e5b52682adbeda54ed3f73276aa1"
+                },
+                "domains": {
+                  "path": "domains.tsv",
+                  "rows": 116,
+                  "sha256": "ebfdcc8fea14c0ea40807522660bfd4c89522b0ffe31abf3e31900391b0c8f0e"
+                },
+                "excluded": {
+                  "path": "excluded.tsv.gz",
+                  "rows": 2,
+                  "sha256": "e0370e3a276a57034e6c8b35765deab90d07a3c0306bfeb0f301ccb459a7a849"
+                }
+              },
+              "threshold": "Model-specific GA sequence and domain bit-score cutoffs",
+              "evalue_policy": "hmmscan compares each protein against the full 68-model library. Sequence/independent-domain E-values use that model count; conditional domain E-values are per protein. These are not hmmsearch E-values scaled to all representative proteins.",
+              "wall_seconds": 3.687692,
+              "summed_worker_seconds": 1.5956396569963545
+            },
+            "validations": [
+              "Exact normalized hit and domain checksums match uninterrupted hmmscan",
+              "Original torn tables remain byte-for-byte unchanged",
+              "Different buffer flush positions and incomplete final rows recovered",
+              "Overlength exclusions before and after checkpoint retain original OIDs",
+              "Existing full-run merger accepts validated continuation",
+              "Completed shard cannot be resumed"
+            ],
+            "protein_fasta_written": false
+          }
+        ]
+      },
+      "method": "Latest common complete-row accession; original tables unchanged; repaired prefixes and suffixes separate; identical hmmscan settings; no source-job cancellation",
+      "last_hit_progress": {
+        "captured": "2026-11-14T11:15:09.101508-05:00",
+        "total_sequences": 1697450317,
+        "records_passed_lower_bound": 1327070329,
+        "unresolved_shards": [],
+        "shards": [
+          {
+            "shard": 1,
+            "complete": false,
+            "total": 33773682,
+            "last_hit": "Engineered_Metagenomes_JGI_Ga0073914_100049993",
+            "last_hit_position_1based": 18660614,
+            "records_passed_lower_bound": 18660614,
+            "percent_lower_bound": 55.25,
+            "last_three_ids": [
+              "Engineered_Metagenomes_JGI_Ga0073914_100049993",
+              "Engineered_Metagenomes_JGI_Ga0073914_100037441",
+              "Engineered_Metagenomes_JGI_Ga0073914_100020342"
+            ],
+            "last_three_oids": [
+              18660613,
+              18660039,
+              18659345
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 2,
+            "complete": false,
+            "total": 35157712,
+            "last_hit": "Engineered_Metagenomes_JGI_Ga0496013_0017808_796_2127",
+            "last_hit_position_1based": 27801371,
+            "records_passed_lower_bound": 27801371,
+            "percent_lower_bound": 79.08,
+            "last_three_ids": [
+              "Engineered_Metagenomes_JGI_Ga0496013_0017808_796_2127",
+              "Engineered_Metagenomes_JGI_Ga0496013_0013609_1420_4227",
+              "Engineered_Metagenomes_JGI_Ga0496013_0012134_2157_3227"
+            ],
+            "last_three_oids": [
+              27801370,
+              27800966,
+              27800789
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 3,
+            "complete": false,
+            "total": 36047608,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0055584_1046358801",
+            "last_hit_position_1based": 20382886,
+            "records_passed_lower_bound": 20382886,
+            "percent_lower_bound": 56.54,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0055584_1046358801",
+              "Environmental_JGI_Aquatic_Ga0055584_1045466681",
+              "Environmental_JGI_Aquatic_Ga0055584_1045176191"
+            ],
+            "last_three_oids": [
+              20382885,
+              20370227,
+              20366437
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 4,
+            "complete": false,
+            "total": 36138949,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0070729_102786291",
+            "last_hit_position_1based": 29536473,
+            "records_passed_lower_bound": 29536473,
+            "percent_lower_bound": 81.73,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0070729_102786291",
+              "Environmental_JGI_Aquatic_Ga0070729_102573861",
+              "Environmental_JGI_Aquatic_Ga0070729_102536911"
+            ],
+            "last_three_oids": [
+              29536472,
+              29534331,
+              29533971
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 5,
+            "complete": false,
+            "total": 35993236,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0075024_1089725641",
+            "last_hit_position_1based": 27842637,
+            "records_passed_lower_bound": 27842637,
+            "percent_lower_bound": 77.36,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0075024_1089725641",
+              "Environmental_JGI_Aquatic_Ga0075024_1089397901",
+              "Environmental_JGI_Aquatic_Ga0075024_1088406091"
+            ],
+            "last_three_oids": [
+              27842636,
+              27836782,
+              27823065
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 6,
+            "complete": false,
+            "total": 36192557,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0100403_10201332",
+            "last_hit_position_1based": 19943958,
+            "records_passed_lower_bound": 19943958,
+            "percent_lower_bound": 55.11,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0100403_10201332",
+              "Environmental_JGI_Aquatic_Ga0100403_10169425",
+              "Environmental_JGI_Aquatic_Ga0100403_10166962"
+            ],
+            "last_three_oids": [
+              19943957,
+              19942864,
+              19942793
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 7,
+            "complete": false,
+            "total": 36121681,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0115011_115418381",
+            "last_hit_position_1based": 19529889,
+            "records_passed_lower_bound": 19529889,
+            "percent_lower_bound": 54.07,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0115011_115418381",
+              "Environmental_JGI_Aquatic_Ga0115011_115049381",
+              "Environmental_JGI_Aquatic_Ga0115011_114410391"
+            ],
+            "last_three_oids": [
+              19529888,
+              19518631,
+              19499393
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 8,
+            "complete": false,
+            "total": 36190526,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0164310_102624721",
+            "last_hit_position_1based": 28561952,
+            "records_passed_lower_bound": 28561952,
+            "percent_lower_bound": 78.92,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0164310_102624721",
+              "Environmental_JGI_Aquatic_Ga0164310_102591684",
+              "Environmental_JGI_Aquatic_Ga0164310_102507002"
+            ],
+            "last_three_oids": [
+              28561951,
+              28561479,
+              28560261
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 9,
+            "complete": false,
+            "total": 36192500,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0193975_12056442",
+            "last_hit_position_1based": 21363589,
+            "records_passed_lower_bound": 21363589,
+            "percent_lower_bound": 59.03,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0193975_12056442",
+              "Environmental_JGI_Aquatic_Ga0193975_11379911",
+              "Environmental_JGI_Aquatic_Ga0193975_10533371"
+            ],
+            "last_three_oids": [
+              21363588,
+              21358778,
+              21353642
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 10,
+            "complete": false,
+            "total": 36234664,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0209404_123557011",
+            "last_hit_position_1based": 29059375,
+            "records_passed_lower_bound": 29059375,
+            "percent_lower_bound": 80.2,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0209404_123557011",
+              "Environmental_JGI_Aquatic_Ga0209404_122404521",
+              "Environmental_JGI_Aquatic_Ga0209404_122328931"
+            ],
+            "last_three_oids": [
+              29059374,
+              29029846,
+              29027912
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 11,
+            "complete": false,
+            "total": 36205541,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0209992_100191672",
+            "last_hit_position_1based": 20805827,
+            "records_passed_lower_bound": 20805827,
+            "percent_lower_bound": 57.47,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0209992_100191672",
+              "Environmental_JGI_Aquatic_Ga0209992_100189842",
+              "Environmental_JGI_Aquatic_Ga0209992_100187212"
+            ],
+            "last_three_oids": [
+              20805826,
+              20805782,
+              20805720
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 12,
+            "complete": false,
+            "total": 36243176,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0307383_104032911",
+            "last_hit_position_1based": 15049934,
+            "records_passed_lower_bound": 15049934,
+            "percent_lower_bound": 41.52,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0307383_104032911",
+              "Environmental_JGI_Aquatic_Ga0307383_101819251",
+              "Environmental_JGI_Aquatic_Ga0307383_101408001"
+            ],
+            "last_three_oids": [
+              15049933,
+              15013079,
+              15005913
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 13,
+            "complete": false,
+            "total": 35413543,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0335066_1272287_25_336",
+            "last_hit_position_1based": 30973909,
+            "records_passed_lower_bound": 30973909,
+            "percent_lower_bound": 87.46,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0335066_1272287_25_336",
+              "Environmental_JGI_Aquatic_Ga0335066_1259476_3_332",
+              "Environmental_JGI_Aquatic_Ga0335066_0754226_62_484"
+            ],
+            "last_three_oids": [
+              30973908,
+              30973444,
+              30957268
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 14,
+            "complete": false,
+            "total": 34545780,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0400264_0115442_352_1401",
+            "last_hit_position_1based": 18402460,
+            "records_passed_lower_bound": 18402460,
+            "percent_lower_bound": 53.27,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0400264_0115442_352_1401",
+              "Environmental_JGI_Aquatic_Ga0400264_0114888_543_1406",
+              "Environmental_JGI_Aquatic_Ga0400264_0111518_2_829"
+            ],
+            "last_three_oids": [
+              18402459,
+              18402121,
+              18400098
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 15,
+            "complete": false,
+            "total": 34388991,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0498931_1394791_44_358",
+            "last_hit_position_1based": 21560197,
+            "records_passed_lower_bound": 21560197,
+            "percent_lower_bound": 62.7,
+            "last_three_ids": [
+              "Environmental_JGI_Aquatic_Ga0498931_1394791_44_358",
+              "Environmental_JGI_Aquatic_Ga0498931_1368813_185_532",
+              "Environmental_JGI_Aquatic_Ga0498931_1319414_3_464"
+            ],
+            "last_three_oids": [
+              21560196,
+              21557464,
+              21552141
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 16,
+            "complete": false,
+            "total": 34771494,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0066677_103806752",
+            "last_hit_position_1based": 34483126,
+            "records_passed_lower_bound": 34483126,
+            "percent_lower_bound": 99.17,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0066677_103806752",
+              "Environmental_JGI_NON_Aquatic_Ga0066677_103600671",
+              "Environmental_JGI_NON_Aquatic_Ga0066677_103555801"
+            ],
+            "last_three_oids": [
+              34483125,
+              34482365,
+              34482202
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 17,
+            "complete": false,
+            "total": 34797423,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0070741_104433912",
+            "last_hit_position_1based": 29610219,
+            "records_passed_lower_bound": 29610219,
+            "percent_lower_bound": 85.09,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0070741_104433912",
+              "Environmental_JGI_NON_Aquatic_Ga0070741_104415081",
+              "Environmental_JGI_NON_Aquatic_Ga0070741_104365341"
+            ],
+            "last_three_oids": [
+              29610218,
+              29609893,
+              29609029
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 18,
+            "complete": false,
+            "total": 34861592,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0126306_127414701",
+            "last_hit_position_1based": 32345746,
+            "records_passed_lower_bound": 32345746,
+            "percent_lower_bound": 92.78,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0126306_127414701",
+              "Environmental_JGI_NON_Aquatic_Ga0126306_127137911",
+              "Environmental_JGI_NON_Aquatic_Ga0126306_126861591"
+            ],
+            "last_three_oids": [
+              32345745,
+              32343383,
+              32340984
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 19,
+            "complete": false,
+            "total": 34887360,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0137411_13506961",
+            "last_hit_position_1based": 28781060,
+            "records_passed_lower_bound": 28781060,
+            "percent_lower_bound": 82.5,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0137411_13506961",
+              "Environmental_JGI_NON_Aquatic_Ga0137411_13489912",
+              "Environmental_JGI_NON_Aquatic_Ga0137411_13475135"
+            ],
+            "last_three_oids": [
+              28781059,
+              28776405,
+              28772587
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 20,
+            "complete": false,
+            "total": 34946938,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0187893_111263401",
+            "last_hit_position_1based": 34206627,
+            "records_passed_lower_bound": 34206627,
+            "percent_lower_bound": 97.88,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0187893_111263401",
+              "Environmental_JGI_NON_Aquatic_Ga0187893_111231991",
+              "Environmental_JGI_NON_Aquatic_Ga0187893_111202161"
+            ],
+            "last_three_oids": [
+              34206626,
+              34206145,
+              34205681
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 21,
+            "complete": false,
+            "total": 34986695,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0209166_108633511",
+            "last_hit_position_1based": 20833103,
+            "records_passed_lower_bound": 20833103,
+            "percent_lower_bound": 59.55,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0209166_108633511",
+              "Environmental_JGI_NON_Aquatic_Ga0209166_108631011",
+              "Environmental_JGI_NON_Aquatic_Ga0209166_108566721"
+            ],
+            "last_three_oids": [
+              20833102,
+              20833073,
+              20832530
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 22,
+            "complete": false,
+            "total": 34955995,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0247827_103387862",
+            "last_hit_position_1based": 22336233,
+            "records_passed_lower_bound": 22336233,
+            "percent_lower_bound": 63.9,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0247827_103387862",
+              "Environmental_JGI_NON_Aquatic_Ga0247827_103292491",
+              "Environmental_JGI_NON_Aquatic_Ga0247827_103037011"
+            ],
+            "last_three_oids": [
+              22336232,
+              22335916,
+              22335131
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 23,
+            "complete": false,
+            "total": 34802622,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0307470_127904101",
+            "last_hit_position_1based": 26234024,
+            "records_passed_lower_bound": 26234024,
+            "percent_lower_bound": 75.38,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0307470_127904101",
+              "Environmental_JGI_NON_Aquatic_Ga0307470_127474741",
+              "Environmental_JGI_NON_Aquatic_Ga0307470_127219741"
+            ],
+            "last_three_oids": [
+              26234023,
+              26232162,
+              26231007
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 24,
+            "complete": false,
+            "total": 34377177,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0311367_115198541",
+            "last_hit_position_1based": 25681315,
+            "records_passed_lower_bound": 25681315,
+            "percent_lower_bound": 74.7,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0311367_115198541",
+              "Environmental_JGI_NON_Aquatic_Ga0311367_114874761",
+              "Environmental_JGI_NON_Aquatic_Ga0311367_114841191"
+            ],
+            "last_three_oids": [
+              25681314,
+              25679892,
+              25679755
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 25,
+            "complete": false,
+            "total": 33798976,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0373484_001807_3770_4897",
+            "last_hit_position_1based": 24667319,
+            "records_passed_lower_bound": 24667319,
+            "percent_lower_bound": 72.98,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0373484_001807_3770_4897",
+              "Environmental_JGI_NON_Aquatic_Ga0373484_001557_8905_9927",
+              "Environmental_JGI_NON_Aquatic_Ga0373484_001550_477_1901"
+            ],
+            "last_three_oids": [
+              24667318,
+              24666090,
+              24666052
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 26,
+            "complete": false,
+            "total": 33302977,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0455852_0042829_402_1547",
+            "last_hit_position_1based": 27922212,
+            "records_passed_lower_bound": 27922212,
+            "percent_lower_bound": 83.84,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0455852_0042829_402_1547",
+              "Environmental_JGI_NON_Aquatic_Ga0455852_0033383_2_667",
+              "Environmental_JGI_NON_Aquatic_Ga0455852_0030996_972_1514"
+            ],
+            "last_three_oids": [
+              27922211,
+              27921941,
+              27921869
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 27,
+            "complete": false,
+            "total": 33429211,
+            "last_hit": "Environmental_JGI_NON_Aquatic_Ga0498758_109259_69_641",
+            "last_hit_position_1based": 24601454,
+            "records_passed_lower_bound": 24601454,
+            "percent_lower_bound": 73.59,
+            "last_three_ids": [
+              "Environmental_JGI_NON_Aquatic_Ga0498758_109259_69_641",
+              "Environmental_JGI_NON_Aquatic_Ga0498758_007771_183_1529",
+              "Environmental_JGI_NON_Aquatic_Ga0498758_006893_338_1933"
+            ],
+            "last_three_oids": [
+              24601453,
+              24597266,
+              24597217
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 28,
+            "complete": false,
+            "total": 38608410,
+            "last_hit": "HostAssociated_JGI_Ga0063356_1200217911",
+            "last_hit_position_1based": 32105717,
+            "records_passed_lower_bound": 32105717,
+            "percent_lower_bound": 83.16,
+            "last_three_ids": [
+              "HostAssociated_JGI_Ga0063356_1200217911",
+              "HostAssociated_JGI_Ga0063356_1198643221",
+              "HostAssociated_JGI_Ga0063356_1194485901"
+            ],
+            "last_three_oids": [
+              32105716,
+              32088385,
+              32043394
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 29,
+            "complete": false,
+            "total": 38525500,
+            "last_hit": "HostAssociated_JGI_Ga0123355_116075701",
+            "last_hit_position_1based": 33184208,
+            "records_passed_lower_bound": 33184208,
+            "percent_lower_bound": 86.14,
+            "last_three_ids": [
+              "HostAssociated_JGI_Ga0123355_116075701",
+              "HostAssociated_JGI_Ga0123355_116045692",
+              "HostAssociated_JGI_Ga0123355_116018951"
+            ],
+            "last_three_oids": [
+              33184207,
+              33183712,
+              33183275
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 30,
+            "complete": false,
+            "total": 38580655,
+            "last_hit": "HostAssociated_JGI_Ga0209786_10062295",
+            "last_hit_position_1based": 27333133,
+            "records_passed_lower_bound": 27333133,
+            "percent_lower_bound": 70.85,
+            "last_three_ids": [
+              "HostAssociated_JGI_Ga0209786_10062295",
+              "HostAssociated_JGI_Ga0209786_10059211",
+              "HostAssociated_JGI_Ga0209786_10048703"
+            ],
+            "last_three_oids": [
+              27333132,
+              27332921,
+              27332131
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 31,
+            "complete": false,
+            "total": 38395560,
+            "last_hit": "HostAssociated_JGI_Ga0307516_105571911",
+            "last_hit_position_1based": 27854632,
+            "records_passed_lower_bound": 27854632,
+            "percent_lower_bound": 72.55,
+            "last_three_ids": [
+              "HostAssociated_JGI_Ga0307516_105571911",
+              "HostAssociated_JGI_Ga0307516_105562251",
+              "HostAssociated_JGI_Ga0307516_105106481"
+            ],
+            "last_three_oids": [
+              27854631,
+              27854465,
+              27847357
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 32,
+            "complete": false,
+            "total": 36675864,
+            "last_hit": "HostAssociated_JGI_JGI24695J34938_107749961",
+            "last_hit_position_1based": 27090995,
+            "records_passed_lower_bound": 27090995,
+            "percent_lower_bound": 73.87,
+            "last_three_ids": [
+              "HostAssociated_JGI_JGI24695J34938_107749961",
+              "HostAssociated_JGI_JGI24695J34938_107369421",
+              "HostAssociated_JGI_JGI24695J34938_107210271"
+            ],
+            "last_three_oids": [
+              27090994,
+              27080473,
+              27076030
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 33,
+            "complete": false,
+            "total": 29175864,
+            "last_hit": "MERC_ERR1719239_541032",
+            "last_hit_position_1based": 26037351,
+            "records_passed_lower_bound": 26037351,
+            "percent_lower_bound": 89.24,
+            "last_three_ids": [
+              "MERC_ERR1719239_541032",
+              "MERC_ERR1719239_498407",
+              "MERC_ERR1719239_30192"
+            ],
+            "last_three_oids": [
+              26037350,
+              26034528,
+              26021740
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 34,
+            "complete": false,
+            "total": 27281430,
+            "last_hit": "Mgnify_MGYP000038013342",
+            "last_hit_position_1based": 25418074,
+            "records_passed_lower_bound": 25418074,
+            "percent_lower_bound": 93.17,
+            "last_three_ids": [
+              "Mgnify_MGYP000038013342",
+              "Mgnify_MGYP000038010195",
+              "Mgnify_MGYP000037962713"
+            ],
+            "last_three_oids": [
+              25418073,
+              25417725,
+              25410078
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 35,
+            "complete": false,
+            "total": 31497615,
+            "last_hit": "Mgnify_MGYP000597443675",
+            "last_hit_position_1based": 28800112,
+            "records_passed_lower_bound": 28800112,
+            "percent_lower_bound": 91.44,
+            "last_three_ids": [
+              "Mgnify_MGYP000597443675",
+              "Mgnify_MGYP000597441465",
+              "Mgnify_MGYP000597411938"
+            ],
+            "last_three_oids": [
+              28800111,
+              28799802,
+              28799186
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 36,
+            "complete": false,
+            "total": 32681477,
+            "last_hit": "Mgnify_MGYP001150916728",
+            "last_hit_position_1based": 27059185,
+            "records_passed_lower_bound": 27059185,
+            "percent_lower_bound": 82.8,
+            "last_three_ids": [
+              "Mgnify_MGYP001150916728",
+              "Mgnify_MGYP001150914372",
+              "Mgnify_MGYP001150913537"
+            ],
+            "last_three_oids": [
+              27059184,
+              27059053,
+              27059003
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 37,
+            "complete": false,
+            "total": 35426989,
+            "last_hit": "Mgnify_MGYP001618882286",
+            "last_hit_position_1based": 25957761,
+            "records_passed_lower_bound": 25957761,
+            "percent_lower_bound": 73.27,
+            "last_three_ids": [
+              "Mgnify_MGYP001618882286",
+              "Mgnify_MGYP001618873628",
+              "Mgnify_MGYP001618856105"
+            ],
+            "last_three_oids": [
+              25957760,
+              25957410,
+              25953145
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 38,
+            "complete": true,
+            "total": 24188603,
+            "last_hit": "Mgnify_MGYP003414244255",
+            "last_hit_position_1based": 24188108,
+            "records_passed_lower_bound": 24188603,
+            "percent_lower_bound": 100.0,
+            "last_three_ids": [
+              "Mgnify_MGYP003414244255",
+              "Mgnify_MGYP003414241460",
+              "Mgnify_MGYP003414240878"
+            ],
+            "last_three_oids": [
+              24188107,
+              24187963,
+              24187921
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 39,
+            "complete": false,
+            "total": 28816170,
+            "last_hit": "Mgnify_MGYP004387382153",
+            "last_hit_position_1based": 22499841,
+            "records_passed_lower_bound": 22499841,
+            "percent_lower_bound": 78.08,
+            "last_three_ids": [
+              "Mgnify_MGYP004387382153",
+              "Mgnify_MGYP004387271281",
+              "Mgnify_MGYP004387219917"
+            ],
+            "last_three_oids": [
+              22499840,
+              22496659,
+              22495624
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 40,
+            "complete": true,
+            "total": 15534832,
+            "last_hit": "NR_XP_013077237.1",
+            "last_hit_position_1based": 15534632,
+            "records_passed_lower_bound": 15534832,
+            "percent_lower_bound": 100.0,
+            "last_three_ids": [
+              "NR_XP_013077237.1",
+              "NR_XP_013077025.1",
+              "NR_XP_013076450.1"
+            ],
+            "last_three_oids": [
+              15534631,
+              15534599,
+              15534479
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 41,
+            "complete": true,
+            "total": 24363604,
+            "last_hit": "SRC_ERR1700732_5342245",
+            "last_hit_position_1based": 24361484,
+            "records_passed_lower_bound": 24363604,
+            "percent_lower_bound": 100.0,
+            "last_three_ids": [
+              "SRC_ERR1700732_5342245",
+              "SRC_ERR1700732_5323429",
+              "SRC_ERR1700732_5288068"
+            ],
+            "last_three_oids": [
+              24361483,
+              24360868,
+              24359740
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 42,
+            "complete": false,
+            "total": 28152029,
+            "last_hit": "SRC_SRR3954470_8556511",
+            "last_hit_position_1based": 28118208,
+            "records_passed_lower_bound": 28118208,
+            "percent_lower_bound": 99.88,
+            "last_three_ids": [
+              "SRC_SRR3954470_8556511",
+              "SRC_SRR3954470_854960",
+              "SRC_SRR3954470_8544343"
+            ],
+            "last_three_oids": [
+              28118207,
+              28117955,
+              28117759
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 43,
+            "complete": false,
+            "total": 27937401,
+            "last_hit": "SRC_SRR4051794_18904991",
+            "last_hit_position_1based": 24825730,
+            "records_passed_lower_bound": 24825730,
+            "percent_lower_bound": 88.86,
+            "last_three_ids": [
+              "SRC_SRR4051794_18904991",
+              "SRC_SRR4051794_18897958",
+              "SRC_SRR4051794_18894050"
+            ],
+            "last_three_oids": [
+              24825729,
+              24824775,
+              24824243
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 44,
+            "complete": false,
+            "total": 27840274,
+            "last_hit": "SRC_SRR5215467_89462",
+            "last_hit_position_1based": 23810765,
+            "records_passed_lower_bound": 23810765,
+            "percent_lower_bound": 85.53,
+            "last_three_ids": [
+              "SRC_SRR5215467_89462",
+              "SRC_SRR5215467_8942842",
+              "SRC_SRR5215467_8925019"
+            ],
+            "last_three_oids": [
+              23810764,
+              23810582,
+              23809745
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 45,
+            "complete": true,
+            "total": 26692520,
+            "last_hit": "SRC_SRR5262249_21420719",
+            "last_hit_position_1based": 26692420,
+            "records_passed_lower_bound": 26692520,
+            "percent_lower_bound": 100.0,
+            "last_three_ids": [
+              "SRC_SRR5262249_21420719",
+              "SRC_SRR5262249_21410084",
+              "SRC_SRR5262249_2140945"
+            ],
+            "last_three_oids": [
+              26692419,
+              26691004,
+              26690929
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 46,
+            "complete": false,
+            "total": 27336920,
+            "last_hit": "SRC_SRR5438132_4474865",
+            "last_hit_position_1based": 26012235,
+            "records_passed_lower_bound": 26012235,
+            "percent_lower_bound": 95.15,
+            "last_three_ids": [
+              "SRC_SRR5438132_4474865",
+              "SRC_SRR5438132_4458736",
+              "SRC_SRR5438132_4456884"
+            ],
+            "last_three_oids": [
+              26012234,
+              26011553,
+              26011484
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 47,
+            "complete": false,
+            "total": 25977767,
+            "last_hit": "SRC_SRR5580700_7908579",
+            "last_hit_position_1based": 21119321,
+            "records_passed_lower_bound": 21119321,
+            "percent_lower_bound": 81.3,
+            "last_three_ids": [
+              "SRC_SRR5580700_7908579",
+              "SRC_SRR5580700_7900546",
+              "SRC_SRR5580700_7891057"
+            ],
+            "last_three_oids": [
+              21119320,
+              21118881,
+              21118347
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 48,
+            "complete": false,
+            "total": 28721868,
+            "last_hit": "SRC_SRR5690606_22841513",
+            "last_hit_position_1based": 24939532,
+            "records_passed_lower_bound": 24939532,
+            "percent_lower_bound": 86.83,
+            "last_three_ids": [
+              "SRC_SRR5690606_22841513",
+              "SRC_SRR5690606_22834519",
+              "SRC_SRR5690606_22832698"
+            ],
+            "last_three_oids": [
+              24939531,
+              24938484,
+              24938256
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 49,
+            "complete": false,
+            "total": 26954414,
+            "last_hit": "SRC_SRR6185437_15966871",
+            "last_hit_position_1based": 21673695,
+            "records_passed_lower_bound": 21673695,
+            "percent_lower_bound": 80.41,
+            "last_three_ids": [
+              "SRC_SRR6185437_15966871",
+              "SRC_SRR6185437_15947808",
+              "SRC_SRR6185437_15935641"
+            ],
+            "last_three_oids": [
+              21673694,
+              21671808,
+              21670643
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 50,
+            "complete": true,
+            "total": 25094830,
+            "last_hit": "TOPAZ_NAO-all-MIX-0-8-5-00_k119_7431492_gene5847",
+            "last_hit_position_1based": 25094509,
+            "records_passed_lower_bound": 25094830,
+            "percent_lower_bound": 100.0,
+            "last_three_ids": [
+              "TOPAZ_NAO-all-MIX-0-8-5-00_k119_7431492_gene5847",
+              "TOPAZ_NAO-all-MIX-0-8-5-00_k119_7260192_gene4713",
+              "TOPAZ_NAO-all-MIX-0-8-5-00_k119_7139303_gene14660"
+            ],
+            "last_three_oids": [
+              25094508,
+              25093502,
+              25092848
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 51,
+            "complete": false,
+            "total": 29398175,
+            "last_hit": "metaclust_all_Deesub1362B_J571_1020462.scaffolds.fasta_scaffold02730_1",
+            "last_hit_position_1based": 24393050,
+            "records_passed_lower_bound": 24393050,
+            "percent_lower_bound": 82.97,
+            "last_three_ids": [
+              "metaclust_all_Deesub1362B_J571_1020462.scaffolds.fasta_scaffold02730_1",
+              "metaclust_all_Deesub1362A_J573_1020465.scaffolds.fasta_scaffold51842_1",
+              "metaclust_all_Deesub1362A_J573_1020465.scaffolds.fasta_scaffold29733_1"
+            ],
+            "last_three_oids": [
+              24393049,
+              24390058,
+              24388883
+            ],
+            "verified": true,
+            "projected_before_timeout": false
+          },
+          {
+            "shard": 52,
+            "complete": false,
+            "total": 30152494,
+            "last_hit": "metaclust_all_TergutMp193P3_1026864.scaffolds.fasta_scaffold61320_4",
+            "last_hit_position_1based": 27104440,
+            "records_passed_lower_bound": 27104440,
+            "percent_lower_bound": 89.89,
+            "last_three_ids": [
+              "metaclust_all_TergutMp193P3_1026864.scaffolds.fasta_scaffold61320_4",
+              "metaclust_all_TergutMp193P3_1026864.scaffolds.fasta_scaffold584438_1",
+              "metaclust_all_TergutMp193P3_1026864.scaffolds.fasta_scaffold573336_1"
+            ],
+            "last_three_oids": [
+              27104439,
+              27102720,
+              27102070
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          },
+          {
+            "shard": 53,
+            "complete": true,
+            "total": 4680446,
+            "last_hit": "metaclust_all_tagenome__1003787_1003787.scaffolds.fasta_scaffold9978372_1",
+            "last_hit_position_1based": 4679468,
+            "records_passed_lower_bound": 4680446,
+            "percent_lower_bound": 100.0,
+            "last_three_ids": [
+              "metaclust_all_tagenome__1003787_1003787.scaffolds.fasta_scaffold9978372_1",
+              "metaclust_all_tagenome__1003787_1003787.scaffolds.fasta_scaffold9974475_1",
+              "metaclust_all_tagenome__1003787_1003787.scaffolds.fasta_scaffold9920291_1"
+            ],
+            "last_three_oids": [
+              4679467,
+              4679293,
+              4676481
+            ],
+            "verified": true,
+            "projected_before_timeout": true
+          }
+        ],
+        "percent_lower_bound": 78.18021627551411
+      },
+      "source_documentation": "https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/doxyhtml/seqdbalias_8cpp_source.html"
+    },
     "Recombinase_HMM_optimization": {
       "status": "validated_optimization_pending_production_file_count_approval",
       "benchmark": {
@@ -7403,12 +8817,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "95554f3b46efe3a7d7fe577c2de1919c812340768eae8f9b153d7ccaf3dc3966",
+      "source_sha256": "0106d22a9a0edb5e60fea5530d4db9bb07774193479d570d41d2e20852ce73a4",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "658d8df3347bb6f8422a3e9ccc5c428e39568a50cfdefbbd4fb533123b5def20"
+        "sha256": "82614fa160bbbd2a66002c10fa9baf2c128a2891c1aa816a7cd2a031b3b69a73"
       },
       "sections": [
         {
@@ -7417,7 +8831,7 @@
           "path": "sections/01-installation-data.pdf",
           "pages": 2,
           "bytes": 68559,
-          "sha256": "8f9073ce155e7f1360d6ae7101db4cbc203fefa934449e74c55e704d2bac7cb2"
+          "sha256": "666aae26fd22fa6a069e49562147870e0e9c346aa6eba64e1f17613dd5aaf352"
         },
         {
           "id": "02-workflow",
@@ -7425,7 +8839,7 @@
           "path": "sections/02-workflow.pdf",
           "pages": 3,
           "bytes": 547309,
-          "sha256": "7847026c8c7c92d0d1823df873cf4107cb23442232e84178bf9de87798237e26"
+          "sha256": "5d9e302d5f168fb12a338289fa2891967ede2691633c6a87c13c75a08983682b"
         },
         {
           "id": "03-diamond-comparisons",
@@ -7433,7 +8847,7 @@
           "path": "sections/03-diamond-comparisons.pdf",
           "pages": 10,
           "bytes": 686375,
-          "sha256": "415829aa487cc350cbdcd7505e11ff9a270bbfc70523aa4c7110362f0445eef2"
+          "sha256": "55eb123c2eda267034889c631a9a7f5d4b13a9f1be7f1762125a7e7c3064856f"
         },
         {
           "id": "04-hmm-searches",
@@ -7441,15 +8855,15 @@
           "path": "sections/04-hmm-searches.pdf",
           "pages": 2,
           "bytes": 67983,
-          "sha256": "9307dfa72d9ac34b722af0f4d54930888647866601982fc71d1a5be9fdb35505"
+          "sha256": "1db308e0d640653a414863ae776c56b22f02d1b369baea9d9468524f61f145c0"
         },
         {
           "id": "05-recombinases",
           "title": "Recombinase HMM-library scan project",
           "path": "sections/05-recombinases.pdf",
           "pages": 2,
-          "bytes": 67626,
-          "sha256": "9dfbf9c608b793011ee458b3b40ab80c7fdc0ac8164375eed86097916fcb4357"
+          "bytes": 69232,
+          "sha256": "21182b231ddf2de7ac3741d265ba4648939d3c3ac98301e219197e66369297ca"
         },
         {
           "id": "06-retrieval-results",
@@ -7457,7 +8871,7 @@
           "path": "sections/06-retrieval-results.pdf",
           "pages": 8,
           "bytes": 91794,
-          "sha256": "3e55b85cc591dea90eeb4150446938313e3046d677c6aa300eefe9eb4a412334"
+          "sha256": "711073c576effb8fecacc8c3204190eb317e06ffaa44361981ce0d5894e33784"
         },
         {
           "id": "07-nr-retrieval",
@@ -7465,7 +8879,7 @@
           "path": "sections/07-nr-retrieval.pdf",
           "pages": 2,
           "bytes": 67119,
-          "sha256": "51d0fc6e2432a6436fb094931a79799711d767033a7662a3237e954f967eff14"
+          "sha256": "f111e8b3f7aca10589777a52808599b5dcdc36313ef878df4c5173a82ff36d73"
         },
         {
           "id": "08-img-m",
@@ -7473,7 +8887,7 @@
           "path": "sections/08-img-m.pdf",
           "pages": 3,
           "bytes": 72765,
-          "sha256": "d7807522de11c4eb42c312bdc00ceaac86c04d6a81bae645dba95da2db645e8c"
+          "sha256": "6e5ced53f892e4b0259c97e0e815dbc10b8c95716e8d56a6f39ddfd49b1de047"
         },
         {
           "id": "09-img-vr",
@@ -7481,7 +8895,7 @@
           "path": "sections/09-img-vr.pdf",
           "pages": 2,
           "bytes": 68697,
-          "sha256": "e11d5e56374a5e66f152178f53d22a1d1706966a5952cad7935d64c20b5081f2"
+          "sha256": "8f2279251f970ee00b83c7562b20974012a0b48d98e8ffbc767826f29c669a79"
         },
         {
           "id": "10-mgnify",
@@ -7489,7 +8903,7 @@
           "path": "sections/10-mgnify.pdf",
           "pages": 3,
           "bytes": 71793,
-          "sha256": "51518983cbb3c52c7499c84d822b5524f8a7c418f0c8f14adbea16173e42ea57"
+          "sha256": "80e433b48658c8225f9ae91f655bc82e80674ad2ddb0c2aab881565a1e607879"
         },
         {
           "id": "11-metaclust",
@@ -7497,7 +8911,7 @@
           "path": "sections/11-metaclust.pdf",
           "pages": 1,
           "bytes": 64720,
-          "sha256": "c9bc857fd194706cadacc37d308a71870b1900f38628f6823fb2e1d7322f38e2"
+          "sha256": "3cff838627003f21ddec6d3a066a26bbd51bdc4fc7ff7d96baf489849dfa3286"
         },
         {
           "id": "12-agnostos",
@@ -7505,7 +8919,7 @@
           "path": "sections/12-agnostos.pdf",
           "pages": 3,
           "bytes": 60312,
-          "sha256": "8867dd8c3aeb2ed25d1c2de4bfbc4dcdb5b34568613f1b7a4a07737220e829f0"
+          "sha256": "7eed68d05f210f5abfad3cd8da99b06ba13aa38668f5ccd442824f4a296ea1fe"
         },
         {
           "id": "13-src-merc",
@@ -7513,7 +8927,7 @@
           "path": "sections/13-src-merc.pdf",
           "pages": 3,
           "bytes": 263906,
-          "sha256": "ece2939c89bb968a00aada3f977043baeee0344a4a26a97a6e8fe1b9ab1de1d5"
+          "sha256": "2f96e6f31440af84d11ece00b07c5b063994c4fae976b715f508f4c58234a954"
         },
         {
           "id": "14-other-providers",
@@ -7521,7 +8935,7 @@
           "path": "sections/14-other-providers.pdf",
           "pages": 2,
           "bytes": 67334,
-          "sha256": "5bc7f0502df624f32579ccd4669651d15b2099385cdce902194d3465a1b75228"
+          "sha256": "d2b9c6d82e62ef2718988b4acb33060990ba5bc425844a57e6b61b4a1313485a"
         },
         {
           "id": "15-caches",
@@ -7529,7 +8943,7 @@
           "path": "sections/15-caches.pdf",
           "pages": 4,
           "bytes": 601295,
-          "sha256": "d85a3bc0f23b76c81fa5e8c9166257da2d56d31c85cfb01cf242211775fc2431"
+          "sha256": "992a239eec18cc5678e7560de6bd6e682d698c173c5806e88d2f192ecf70ae5b"
         },
         {
           "id": "16-validation",
@@ -7537,7 +8951,7 @@
           "path": "sections/16-validation.pdf",
           "pages": 2,
           "bytes": 48415,
-          "sha256": "c3d1c491d517fccd9d0610195b93187821de1af50c894ae31195335bf2976252"
+          "sha256": "dd77208b0c60d2b2cbe4ab4f29e8ff63218aa4822a0bb452a5caf567e3e6dc4f"
         },
         {
           "id": "17-hashes-nr",
@@ -7545,7 +8959,7 @@
           "path": "sections/17-hashes-nr.pdf",
           "pages": 6,
           "bytes": 82627,
-          "sha256": "35eeedf98be25f321a33bb83fef57af1aaa0795f9e05d3c6d84930baa2dc3ac8"
+          "sha256": "5395916584f338a9935e7a5b13e618ef8290e24f6e3039f6b075a92584cec546"
         },
         {
           "id": "18-provenance",
@@ -7553,7 +8967,7 @@
           "path": "sections/18-provenance.pdf",
           "pages": 3,
           "bytes": 80123,
-          "sha256": "2a6f87b4659090bc62a19aa8cde927380f9e1822b5d1e72f191b8f8efcef9cef"
+          "sha256": "dab3d17ecdc971c4914330284bbe76fbe91bacb06aae85676744bde56d7578d3"
         },
         {
           "id": "19-img-interfaces",
@@ -7561,10 +8975,10 @@
           "path": "sections/19-img-interfaces.pdf",
           "pages": 4,
           "bytes": 76879,
-          "sha256": "b3e1b05459cc8adb3612bf00c4f74081d5db85f4816e45972c4bef8eeffc3c26"
+          "sha256": "5611c042fc3a6adfb4c9901db17c64cd0e6421418385276e3b66127148954a66"
         }
       ],
-      "updated": "2026-11-14T14:40:36.702413+00:00"
+      "updated": "2026-11-14T16:15:56.230316+00:00"
     },
     "Recombinase_HMM_library_20261113": {
       "updated": "2026-11-13T19:43:57.825812+00:00",

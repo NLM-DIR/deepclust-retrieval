@@ -1,0 +1,29 @@
+{
+  "run": "/absolute/original/run",
+  "checkpoint_root": "/absolute/checkpoint/attempt",
+  "source_job_id": "SOURCE_ARRAY_ID",
+  "merge_job_id": "MERGE_JOB_ID",
+  "python": "/absolute/python",
+  "qstat": "/absolute/qstat",
+  "qacct": "/absolute/qacct",
+  "qsub": "/absolute/qsub",
+  "qhold": "/absolute/qhold",
+  "qrls": "/absolute/qrls",
+  "source_runtime_seconds": 86400,
+  "timeout_tolerance_seconds": 120,
+  "timeout_exit_statuses": [137, 143],
+  "accounting_attempts": 3,
+  "accounting_timeout_seconds": 1800,
+  "accounting_retry_seconds": 60,
+  "file_count_explicitly_approved": false,
+  "scheduler": {
+    "project": "PROJECT",
+    "queue": "QUEUE",
+    "parallel_environment": "PE",
+    "slots": 8,
+    "worker_resources": "h_rt=168:00:00,h_vmem=8G,m_mem_free=8G",
+    "job_name": "hmm_continue",
+    "merge_job_name": "hmm_continue_merge",
+    "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G"
+  }
+}
