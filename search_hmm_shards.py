@@ -270,7 +270,7 @@ def estimated_file_count(cfg, tasks):
     per_task=16 if cfg.get('engine')=='hmmscan' else 13
     if cfg.get('model_storage',{}).get('mode')=='node_local':
         per_task += 5 if cfg.get('engine')=='hmmscan' else 1
-    return tasks*per_task+35
+    return tasks*per_task+35+(4 if 'representative_hits' in cfg else 0)
 
 
 def require_file_count_approval(cfg,tasks):
@@ -303,6 +303,16 @@ def prepare(config):
         'Sequence and independent-domain E-values use the original unfiltered global sequence count, a conservative search space. Conditional domain E-values remain explicitly shard-local.')
 
 
+def parquet_dependency_files():
+    """Freeze a closed package, not a namespace that could import another checkout."""
+    scripts=Path(__file__).parent/'scripts/deepclust'
+    names=['search/LOGAN.expand_diamond_hit_clusters.py','common/script_config.py',
+           'runtime_defaults.json','source_releases.json','__init__.py',
+           'common/__init__.py','search/__init__.py']
+    return [(scripts/name,'scripts/deepclust/'+name) for name in names]+[
+        (scripts.parent/'__init__.py','scripts/__init__.py')]
+
+
 def prepare_parquet(config):
     cfg=json.loads(config.read_text());model=validate_config(cfg)
     source=Path(cfg['sequences']);index=Path(cfg['cluster_index']);hits=Path(cfg['representative_hits'])
@@ -312,8 +322,7 @@ def prepare_parquet(config):
     total=cfg['search_space_sequences']
     if not isinstance(total,int) or total<1:raise ValueError('Explicit positive statistical search-space size required')
     run=Path(cfg['output']);run.mkdir()
-    scripts=Path(__file__).parent/'scripts/deepclust'
-    extra=[(scripts/name,'scripts/deepclust/'+name) for name in ['search/LOGAN.expand_diamond_hit_clusters.py','common/script_config.py','runtime_defaults.json','source_releases.json']]
+    extra=parquet_dependency_files()
     plan_path=Path(cfg['cluster_plan']);plan=json.loads(plan_path.read_text())
     if plan['status']!='planned' or plan['hits_sha256']!=sha(hits):raise ValueError('Cluster plan/hit mismatch')
     require_file_count_approval(cfg,len(plan['tasks']))

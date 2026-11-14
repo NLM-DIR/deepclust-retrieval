@@ -62,10 +62,23 @@
         "skipped": 2,
         "failures": 0,
         "nr_after_final_IPG_order_change": 23,
-        "protein_id_entrypoint_after_final_change": 10
+        "protein_id_entrypoint_after_final_change": 10,
+        "frozen_package_isolation_after_review": 3,
+        "hmm_regressions_after_review": 16
       },
       "frozen_runtime_jobs_modified": false,
-      "production_caches_modified": false
+      "production_caches_modified": false,
+      "frozen_run_integrity_checks": {
+        "original_scan": {
+          "files": 9,
+          "changed": 0
+        },
+        "optimized_suffix": {
+          "files": 11,
+          "changed": 0
+        }
+      },
+      "future_parquet_freeze": "Includes package initializers and all extractor dependencies; verifies isolation from another scripts package on PYTHONPATH. File-count guard includes four additional initializer files."
     },
     "Recombinase_shard12_optimized_comparison": {
       "status": "independent_optimized_suffix_running",

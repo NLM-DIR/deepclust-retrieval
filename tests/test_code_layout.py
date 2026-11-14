@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +10,7 @@ import tempfile
 import unittest
 
 from scripts.deepclust.paths import LOCATIONS, ROOT, script_path
-from search_hmm_shards import freeze_run
+from search_hmm_shards import freeze_run, parquet_dependency_files
 
 
 class LayoutTests(unittest.TestCase):
@@ -32,15 +33,15 @@ class LayoutTests(unittest.TestCase):
             config=root/'config.json';config.write_text('{}')
             binary=root/'filter';binary.write_text('fixture')
             cfg=dict(model=str(model),filter_executable=str(binary),python=sys.executable)
-            names=['search/LOGAN.expand_diamond_hit_clusters.py','common/script_config.py',
-                   'runtime_defaults.json','source_releases.json']
-            extra=[(ROOT/name,'scripts/deepclust/'+name) for name in names]
+            extra=parquet_dependency_files()
             with contextlib.redirect_stdout(io.StringIO()):
                 freeze_run(config,cfg,run,model.read_text(),[],1,[],extra,'fixture','fixture')
             manifest=json.loads((run/'manifest.json').read_text())
-            self.assertTrue(all('scripts/deepclust/'+name in manifest['frozen_files'] for name in names))
+            self.assertTrue(all(name in manifest['frozen_files'] for _,name in extra))
+            foreign=root/'foreign';(foreign/'scripts').mkdir(parents=True)
+            (foreign/'scripts/__init__.py').write_text("raise RuntimeError('Imported non-frozen package')\n")
             result=subprocess.run([sys.executable,str(run/'scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py'),'--help'],
-                                  cwd=root,capture_output=True,text=True,timeout=30)
+                                  cwd=root,env=dict(os.environ,PYTHONPATH=str(foreign)),capture_output=True,text=True,timeout=30)
             self.assertEqual(result.returncode,0,result.stderr)
 
 
