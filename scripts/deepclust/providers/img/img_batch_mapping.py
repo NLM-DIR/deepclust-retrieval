@@ -19,6 +19,88 @@ from scripts.deepclust.providers.img.img_scaffold_web import ImgWeb, Page, safe_
 from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
+def discover_taxa(cfg, settings, rows, cache):
+    """Resolve missing taxa through IMG Gene ID search, preserving exact evidence.
+
+    The source-controlled query mirrors IMG's search form and geneSearch.js.
+    This performs identifier lookup, never a protein-sequence search.
+    """
+    if not rows:
+        return {}
+    controls = settings['taxon_discovery']
+    size = cfg['mapping_batch_size']
+    if size < 1:
+        raise ValueError('Taxon discovery requires a positive configured batch size')
+    wanted = {}
+    for row in rows:
+        if not re.fullmatch(r'[A-Za-z0-9_.:-]+', row['native']):
+            raise Unresolved('invalid_gene_id', 'Gene ID contains unsupported search delimiters')
+        wanted.setdefault(row['native'], []).append(row)
+    web = configure(ImgWeb(cfg['base_url'], Path(cfg['cookie_file']), tuple(cfg['timeout']),
+                          cfg['max_hops'], settings, cfg['request_interval']), cfg)
+    result = {row['protein']: set() for row in rows}
+    try:
+        # Authentication failures must precede interpretation of search results.
+        body, _ = web.request('get', web.base_url)
+        if not any(re.search(controls['authenticated_link_pattern'], link['href'], re.I)
+                   for link in Page(body).links):
+            raise Unresolved('browser_auth_required',
+                'IMG authenticated connection check failed; sign in at ' + web.base_url)
+        natives = list(wanted)
+        for start in range(0, len(natives), size):
+            group = natives[start:start+size]
+            fields = [(k, v.format(genes=','.join(group))) for k,v in controls['query'].items()]
+            body, url = web.request(controls['method'], web.base_url, fields)
+            if not re.search(r'new\s+YAHOO\.util\.DataSource\(', body) and re.search(controls['no_results_pattern'], body, re.I):
+                records = []
+            else:
+                records = table_records(web, body, url)
+            validated = []
+            for record in records:
+                identity = str(record.get(controls['identity_column'], '')).split()
+                links = Page(str(record.get(controls['identity_display_column'], ''))).links
+                if len(links) != 1:
+                    raise Unresolved('taxon_search_invalid', 'Expected one official gene detail link')
+                target = urljoin(url, links[0]['href']); parts = urlsplit(target); origin = urlsplit(web.base_url)
+                query = parse_qs(parts.query)
+                if (parts.scheme,parts.netloc) != (origin.scheme,origin.netloc):
+                    raise Unresolved('taxon_search_invalid', 'Gene link leaves the IMG origin')
+                if len(identity) == 3 and identity[0].isdigit() and identity[1] == 'assembled':
+                    taxon,native = identity[0],identity[2]
+                    if query.get('taxon_oid') != [taxon] or query.get('data_type') != ['assembled']:
+                        raise Unresolved('taxon_search_invalid', 'Gene link disagrees with taxon/assembly identity')
+                elif len(identity) == 1 and identity[0].isdigit():
+                    native = identity[0]
+                    genome_links = Page(str(record.get(controls['genome_display_column'], ''))).links
+                    for link in genome_links:
+                        genome_url = urlsplit(urljoin(url, link['href']))
+                        if (genome_url.scheme,genome_url.netloc) != (origin.scheme,origin.netloc):
+                            raise Unresolved('taxon_search_invalid', 'Genome link leaves the IMG origin')
+                    taxa = {v for link in genome_links for v in parse_qs(urlsplit(link['href']).query).get('taxon_oid', [])}
+                    if len(taxa) != 1 or not next(iter(taxa)).isdigit():
+                        raise Unresolved('taxon_search_invalid', 'Numeric gene lacks a unique official genome link')
+                    taxon = next(iter(taxa))
+                else:
+                    raise Unresolved('taxon_search_invalid', 'Unrecognized gene search identity')
+                if native not in group or query.get('gene_oid') != [native] or links[0]['text'].strip() != native:
+                    raise Unresolved('taxon_search_invalid', 'Search result does not exactly match a requested protein')
+                evidence = dict(method='official_IMG_Gene_ID_search',gene_id=record[controls['identity_column']],
+                    native=native,taxon=taxon,gene_url=safe_url(target),
+                    genome=record.get(controls['genome_column'], ''),
+                    product_name=record.get(controls['product_column'], ''))
+                validated.append((native,taxon,evidence))
+            # Do not publish any observations from a malformed/incomplete table.
+            for native,taxon,evidence in validated:
+                for row in wanted[native]:
+                    cache.store_taxon(row['protein'],native,taxon,url,evidence)
+                    result[row['protein']].add(taxon)
+                if evidence['product_name']:
+                    cache.store_annotation(taxon,native,dict(gene_name=evidence['product_name']),url,evidence)
+        return result
+    finally:
+        web.session.close()
+
+
 def validated_links(records, requested, controls, base_url, unmapped=None, annotations=None):
     """Validate every returned identity/link; missing inputs retain empty lists."""
     wanted = {(str(r['taxon']), r['native']) for r in requested}

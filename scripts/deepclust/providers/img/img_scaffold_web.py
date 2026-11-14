@@ -249,6 +249,14 @@ class ImgWeb:
             self.session.cookies.update(cookies)
 
     def request(self, method, url, fields=(), files=None):
+        query = parse_qs(urlsplit(url).query, keep_blank_values=True)
+        for name, value in fields:
+            query.setdefault(name, []).append(str(value))
+        if query.get('section') == ['MetaGeneDetail'] and query.get('page') == ['metaGeneDetail']:
+            taxa = query.get('taxon_oid', [])
+            if len(taxa) != 1 or not taxa[0].isdigit():
+                raise Unresolved('taxon_required',
+                    'IMG metagenome detail lookup requires a verified numeric taxon; resolve the project first')
         # Reads and the explicit full-FASTA export are safe to repeat. Cart
         # mutations reconcile membership in the caller before a retry.
         delays = iter(getattr(self,'retry_delays',()))
@@ -335,6 +343,9 @@ class ImgWeb:
                     raise Unresolved('browser_auth_required', 'IMG redirected to JGI browser sign-in; renew the saved browser session')
                 if 'jgi_sso' in text and ('IMG/M (no login)' in text or 'JGI ORCID Sign In' in text):
                     raise Unresolved('browser_auth_required', 'IMG returned the sign-in page rather than data')
+                if re.search(r'Status:\s*5\d\d\b', text, re.I) and re.search(r'Software error\s*:', text, re.I):
+                    raise Unresolved('server_application_error',
+                        'IMG returned an embedded server error despite HTTP 200; this is not a gene/scaffold absence result')
                 return text, response.url
             finally:
                 response.close()

@@ -45,7 +45,23 @@ class MappingCache:
           evidence_json TEXT NOT NULL,observed_at TEXT NOT NULL);
         CREATE INDEX IF NOT EXISTS annotation_identity ON
           protein_annotations(taxon,native,observed_at);
+        CREATE TABLE IF NOT EXISTS protein_taxa(
+          protein TEXT,native TEXT,taxon TEXT,source TEXT,evidence_json TEXT,verified_at TEXT,
+          PRIMARY KEY(protein,native,taxon,source));
         ''')
+
+    def store_taxon(self, protein, native, taxon, source, evidence):
+        if not protein or not native or not str(taxon).isdigit():
+            raise ValueError('Taxon observation requires exact protein/native identifiers and numeric taxon')
+        with self.db:
+            self.db.execute('INSERT INTO protein_taxa VALUES (?,?,?,?,?,?) '
+                'ON CONFLICT(protein,native,taxon,source) DO UPDATE SET '
+                'evidence_json=excluded.evidence_json,verified_at=excluded.verified_at',
+                (protein,native,str(taxon),safe_url(source),json.dumps(evidence,sort_keys=True),now()))
+
+    def taxa(self, protein, native):
+        return {row[0] for row in self.db.execute(
+            'SELECT taxon FROM protein_taxa WHERE protein=? AND native=?', (protein,native))}
 
     def store_annotation(self, taxon, native, annotation, source, evidence, observed_at=None):
         """Keep versioned official names independently of scaffold availability."""

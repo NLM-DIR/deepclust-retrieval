@@ -24,7 +24,7 @@ import threading
 
 AUTH_BLOCKED = threading.Event()
 
-from scripts.deepclust.providers.img.img_batch_mapping import BatchMapper
+from scripts.deepclust.providers.img.img_batch_mapping import BatchMapper, discover_taxa
 from scripts.deepclust.providers.img.img_contig_cache import ContigCache
 from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
 from scripts.deepclust.providers.img.img_project_cache import ProjectCache
@@ -95,7 +95,7 @@ def resolve_taxa(proteins,mappings,project_cache,catalogue):
     gold=sqlite3.connect(Path(catalogue).resolve().as_uri()+'?mode=ro',uri=True)
     try:
         for protein in proteins:
-            project=jgi_project(protein) or '';values=set(known[protein]);key=aliases.get(project,'')
+            project=jgi_project(protein) or '';values=set(known[protein]) | mappings.taxa(protein,jgi_native(protein));key=aliases.get(project,'')
             if key.startswith('IMG_') and key[4:].isdigit():values.add(key[4:])
             if project.startswith('Ga'):
                 row=gold.execute('select img_taxon_ids from analysis_projects where gold_id=?',(project,)).fetchone()
@@ -195,13 +195,33 @@ def run(cfg):
         try:
             import_exports(cfg['prior_exports'],proteins,mappings,sequences,report,cfg['progress_interval'])
             existing=links();taxa=resolve_taxa(proteins,mappings,projects,cfg['catalogue'])
+            settings=json.loads(Path(cfg['mapping']['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
+            unknown=[taxa[p] for p in sorted(proteins-set(existing))
+                     if not taxa[p]['taxon'] and taxa[p]['reason']!='taxon_ambiguous']
+            if unknown:
+                report('discovering_taxa',taxon_discovery_pending=len(unknown))
+                try:
+                    discovered=discover_taxa(cfg['mapping'],settings,unknown,mappings)
+                    for row in unknown:
+                        values=discovered[row['protein']]
+                        row.update(taxon=next(iter(values)) if len(values)==1 else '',
+                                   reason='' if len(values)==1 else 'taxon_ambiguous' if values else 'protein_not_returned_by_gene_search')
+                except Unresolved as error:
+                    if error.reason=='browser_auth_required':AUTH_BLOCKED.set()
+                    # Successful earlier search batches have already been cached.
+                    for row in unknown:
+                        values=mappings.taxa(row['protein'],row['native'])
+                        row.update(taxon=next(iter(values)) if len(values)==1 else '',
+                                   reason='taxon_ambiguous' if len(values)>1 else error.reason)
             pending=[]
             for p in sorted(proteins-set(existing)):
                 row=taxa[p]
                 if not row['taxon']:failure(p,row['reason']);continue
-                if work.execute('select 1 from failures where key=?',(p,)).fetchone() and not cfg['retry_unresolved']:continue
+                old=work.execute('select reason from failures where key=?',(p,)).fetchone()
+                if old and not cfg['retry_unresolved'] and old[0] not in (
+                        'taxon_not_in_official_catalogues','taxon_required','protein_not_returned_by_gene_search',
+                        'browser_auth_required','network_error','service_unavailable','server_application_error'):continue
                 pending.append({k:row[k] for k in ['protein','native','taxon']})
-            settings=json.loads(Path(cfg['mapping']['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
             size=cfg['mapping']['mapping_batch_size'];report('mapping',mapping_pending=len(pending))
             with ThreadPoolExecutor(max_workers=cfg['mapping']['mapping_workers']) as pool:
                 batches=[pending[i:i+size] for i in range(0,len(pending),size)]

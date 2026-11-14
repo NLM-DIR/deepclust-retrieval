@@ -76,6 +76,26 @@
   "img_scaffold_retrieval.py": {
     "base_url": "https://img.jgi.doe.gov/cgi-bin/m/main.cgi",
     "queries": {
+      "taxon_discovery": {
+        "method": "post",
+        "authenticated_link_pattern": "logout",
+        "no_results_pattern": "No results returned\\.",
+        "query": {
+          "section": "GeneSearch",
+          "page": "quickSearch",
+          "searchTerm": "{genes}",
+          "geneSearchFilter1": "empty",
+          "geneSearchFilter2": "g.gene_oid_list",
+          "constructedQuickQuery": "(g.gene_oid_list [ {genes} ])",
+          "constructedQuickQueryDisplay": "(IMG Gene ID [ {genes} ])",
+          "quickGene": "Search"
+        },
+        "identity_column": "GeneID",
+        "identity_display_column": "GeneIDDisp",
+        "genome_column": "Genome",
+        "genome_display_column": "GenomeDisp",
+        "product_column": "GeneProductName"
+      },
       "numeric_gene_query": {
         "section": "GeneDetail",
         "page": "geneDetail",

@@ -237,6 +237,29 @@ class ImgScaffoldTests(unittest.TestCase):
             ImgWeb(BASE, cookies, 1, 3, settings, 0)
         self.assertNotIn('secret-token-should-not-be-logged', str(error.exception))
 
+    def test_metagenome_detail_without_taxon_is_rejected_before_request(self):
+        session = WebFixture()
+        web = ImgWeb(BASE, None, 1, 3, source_setting('img_scaffold_retrieval.py', 'queries'), 0, session)
+        for taxon in ('', 'None', 'unknown'):
+            query = urlencode(dict(section='MetaGeneDetail', page='metaGeneDetail',
+                                  gene_oid='SL_5KL_010_BRINEDRAFT_100359702', taxon_oid=taxon))
+            with self.assertRaises(Unresolved) as error:
+                web.request('get', BASE + '?' + query)
+            self.assertEqual(error.exception.reason, 'taxon_required')
+        self.assertEqual(session.calls, [])
+
+    def test_http_200_embedded_server_failure_is_not_a_missing_gene(self):
+        session = WebFixture()
+        web = ImgWeb(BASE, None, 1, 3, source_setting('img_scaffold_retrieval.py', 'queries'), 0, session)
+        text = ('<html>Status: 500\nContent-type: text/html\n<h1>Software error:</h1>'
+                '<pre>DBD::Pg::st execute failed: private-backend-detail</pre></html>')
+        response = SimpleNamespace(status_code=200, text=text, headers={}, url=BASE, close=lambda: None)
+        with patch.object(session, 'request', return_value=response):
+            with self.assertRaises(Unresolved) as error:
+                web.request('get', BASE)
+        self.assertEqual(error.exception.reason, 'server_application_error')
+        self.assertNotIn('private-backend-detail', error.exception.detail)
+
 
 if __name__ == '__main__':
     unittest.main()
