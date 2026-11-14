@@ -2,6 +2,80 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Recombinase_HMM_performance_diagnosis": {
+      "checked_utc": "2026-11-14T14:29:52.674051+00:00",
+      "status": "diagnosed_no_production_changes",
+      "scope": "Recombinase 68-model hmmscan --cpu 5 representative scan",
+      "active_tasks": 47,
+      "mean_cpu_cores_per_task": 0.6199508983023974,
+      "min_cpu_cores": 0.4714923006239533,
+      "max_cpu_cores": 0.751411424761058,
+      "node_probes": [
+        {
+          "host": "sge1236",
+          "hmmscan_lifetime_cpu_percent": 70.4,
+          "sampled_iowait_percent": 0,
+          "sampled_idle_percent": [
+            94,
+            86
+          ]
+        },
+        {
+          "host": "sge1634",
+          "hmmscan_lifetime_cpu_percent": 58.8,
+          "sampled_iowait_percent": 0,
+          "sampled_idle_percent": [
+            95,
+            95
+          ]
+        },
+        {
+          "host": "sge1696",
+          "hmmscan_lifetime_cpu_percent": 63.8,
+          "sampled_iowait_percent": 0,
+          "sampled_idle_percent": [
+            97,
+            97
+          ]
+        }
+      ],
+      "completed_shard_040": {
+        "wall_seconds": 45768.47700939397,
+        "proteins": 15534832,
+        "hmmscan_cpu_percent": 50,
+        "voluntary_context_switches": 448422047,
+        "major_page_faults": 0,
+        "filesystem_inputs": 0
+      },
+      "five_second_strace_sample": {
+        "host": "sge1696",
+        "pid": 306342,
+        "reads": 129095,
+        "seeks": 89077,
+        "futex": 8740,
+        "thread_clones": 3228,
+        "opens": 3230,
+        "closes": 3230,
+        "physical_read_bytes_before": 0,
+        "physical_read_bytes_after": 0,
+        "logical_read_bytes_before": 41802296414152,
+        "logical_read_bytes_after": 41803401662112,
+        "limitation": "Trace samples main thread and adds overhead; Linux read_bytes is not an exhaustive measure of NFS network traffic."
+      },
+      "installed_source": {
+        "archive": "/usr/local/hmmer/3.4/src/hmmer.tar.gz",
+        "members": [
+          "hmmer-3.4/src/hmmscan.c",
+          "hmmer-3.4/easel/esl_threads.c"
+        ],
+        "hmmscan_source_sha256": "c60310614e0a748d3e07ee99be19fba94ec0d2b9a4248ec50a65a57f07e1237e",
+        "profile_block_size": 1000,
+        "library_models": 68,
+        "behavior": "Every query protein reopens the model library, creates five worker threads, submits one nonempty model block, joins threads, and destroys per-query pipelines."
+      },
+      "interpretation": "Strong evidence for per-query model-loading and thread-management overhead; no sampled physical-disk saturation or active swapping. NFS metadata latency is not excluded. Current five-thread mode cannot distribute the 68 models among multiple 1000-model work blocks.",
+      "next_step": "Benchmark serial hmmscan --cpu 0 and model-local storage on identical bounded inputs, validating hits before proposing a production change. No speedup measured yet."
+    },
     "Recombinase_model_score_distributions": {
       "status": "partial",
       "captured_utc": "2026-11-14T13:59:09.153463+00:00",

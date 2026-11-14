@@ -24,6 +24,24 @@ submission receipts. A configuration edit does not extend a running job.
 The current runner checkpoints completed shards, not individual proteins:
 an interrupted shard must restart from its beginning.
 
+## Performance of small model libraries
+
+Do not assume that multiple hmmscan worker threads accelerate a small library.
+The installed HMMER 3.4 source assigns models in blocks of 1,000, opens the
+library for each query protein, and creates/joins worker threads per query.
+A 68-model library supplies only one nonempty block. The recombinase diagnosis
+found substantial thread/read/seek overhead and less than one CPU core used per
+task despite five requested HMMER threads. Live node probes did not show disk
+saturation or active swapping; Linux physical-read counters alone do not exclude
+NFS metadata latency. Detailed measurements are in
+`Recombinase_HMM_performance_diagnosis` in the consolidated evidence.
+
+Benchmark `--cpu 0` and local model-library storage on identical bounded inputs
+before choosing future settings. Verify hit/score agreement. Do not promise a
+speedup without measurement or modify active production settings without user
+authorization. The present runner rejects zero threads and would need a tested
+change before using serial mode through its production configuration.
+
 hmmscan E-values use the number of HMMs, not the number of protein representatives.
 Record that difference from hmmsearch explicitly. GA cutoffs are per-model
 sequence/domain bit-score thresholds. Retain raw scan tables and normalize
