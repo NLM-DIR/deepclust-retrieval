@@ -16,6 +16,14 @@ Choose concurrency from the number of database volumes, available farm capacity
 and the user's resource limits. Estimate all output/log/receipt files across
 the run before submission; request permission when the count reaches thousands.
 
+The user-approved default worker runtime is seven days (`h_rt=168:00:00`).
+Set it explicitly in the external scheduler configuration for new HMM runs and
+retries, unless the user requests another limit. Verify that the selected queue
+accepts it. Preserve the actual original limits in frozen run manifests and
+submission receipts. A configuration edit does not extend a running job.
+The current runner checkpoints completed shards, not individual proteins:
+an interrupted shard must restart from its beginning.
+
 hmmscan E-values use the number of HMMs, not the number of protein representatives.
 Record that difference from hmmsearch explicitly. GA cutoffs are per-model
 sequence/domain bit-score thresholds. Retain raw scan tables and normalize

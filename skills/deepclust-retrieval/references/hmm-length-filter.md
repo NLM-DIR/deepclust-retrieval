@@ -21,6 +21,11 @@ Runtime paths, workers and resources are external JSON. No extracted FASTA is
 retained. Sequence and independent-domain E-values use the original global
 representative count; conditional domain E-values are labeled shard-local.
 
+Use the user-approved seven-day worker limit (`h_rt=168:00:00`) in external
+configuration for new HMM searches and retries unless another limit is requested.
+This also applies to streamed cluster-member HMM searches. Completed shards are
+reusable; an interrupted shard currently has no within-shard resume checkpoint.
+
 `count_parquet_lengths.py` reads only the sequence column in nonoverlapping
 rowgroup partitions. It counts original stored lengths, one count per row,
 without deduplication. Optional `resume_from_run` imports only length checkpoints

@@ -1,5 +1,15 @@
 # DeepClust data inspection
 
+## HMM worker runtime
+
+The user-approved default for long HMM workers is seven days
+(`h_rt=168:00:00`), supplied through `scheduler.worker_resources` in external
+configuration. All three HMM example configurations use this value. It applies
+to new submissions and retries, subject to queue acceptance; it does not change
+the limit of an existing job. Preserve original run manifests and receipts.
+Completed shards can be reused, but an interrupted shard currently restarts
+from its beginning. Merge jobs retain their separate short resource request.
+
 ## Per-model HMM score distributions
 
 `plot_hmm_model_scores.py --config /absolute/config.json` produces one PNG with

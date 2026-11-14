@@ -3,6 +3,9 @@
 - Git identity email: `tolstoy@nih.gov`.
 - Pass inputs, accessions/run IDs, cache/output paths, executables and credentials
   explicitly. Store configurable runtime defaults and source releases outside code.
+- Default long HMM farm workers to seven days (`h_rt=168:00:00`) in external
+  configuration, unless the user specifies another limit. Preserve actual limits
+  in existing run provenance; changing a template does not extend running jobs.
 - Retrieve full original nucleotide contigs, not only CDS regions. Preserve every
   original BLAST field, protein sequence, duplicate and one-to-many relationship.
 - Do not translate nucleotide sequences or validate translations unless the user

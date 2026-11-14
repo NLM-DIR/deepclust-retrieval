@@ -16,7 +16,7 @@
     "queue": "your-queue",
     "shell": "/bin/bash",
     "parallel_environment": "multicore",
-    "worker_resources": "h_rt=04:00:00,h_vmem=8G,m_mem_free=8G",
+    "worker_resources": "h_rt=168:00:00,h_vmem=8G,m_mem_free=8G",
     "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
     "max_parallel_jobs": 53,
     "slots": 8,
