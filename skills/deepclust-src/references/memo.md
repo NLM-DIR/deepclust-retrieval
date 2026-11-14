@@ -1,5 +1,13 @@
 # SRC: procedure and investigation memo
 
+## Batch-first requirement
+
+Implement and validate for thousands of proteins/scaffolds, not just individual
+examples. Group requests by provider and assembly, deduplicate scaffold retrieval,
+reuse persistent caches, bound concurrency and preserve per-item progress/errors.
+Follow the shared batch-first contract and measure end-to-end batch performance.
+
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**

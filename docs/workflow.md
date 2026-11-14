@@ -438,3 +438,12 @@ Without internal access, explicitly select `mapping_mode: public_only`. This
 mode uses official public mappings and must not be described as a combined census.
 The old sample configuration's implicit public-only NR choice is no longer used.
 Root commands remain stable; moved helper paths are indexed in [code layout](code-layout.md).
+
+
+### MGnify scaffold mapping and routing index
+
+The normalized index contains two tables: unique numeric protein-to-scaffold
+links and one selected scaffold description with length, assembly and pipeline.
+Batch lookup joins them without rereading the original metadata. See the
+[database structure](mgnify-database-structure.md) for fields, sequence locations,
+conflict handling, batch routing, and build/restart guarantees.

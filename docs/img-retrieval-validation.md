@@ -424,6 +424,38 @@ source occurrences does not independently prove that no occurrence is missing
 elsewhere in the full release. Production timings belong in the consolidated
 evidence after that benchmark finishes.
 
+# Normalized scaffold-index tests
+
+Source: [test_mgnify_scaffold_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_scaffold_index.py).
+All nine tests passed, together with 12 metadata-mapping, four earlier
+MGnify index and three code-layout tests (28 checks). These validate two-table mapping and request
+planning, not a completed production build or live sequence downloads.
+
+| Test | Setup and required result |
+|---|---|
+| Thousands of IDs and source-independent lookup | Request more than 3,000 IDs, including one with 4,500 scaffold links spanning index blocks. Make the source Parquet unavailable, compare the joined rows with the fixture, collapse identical links, and return no rows for an absent ID |
+| Grouped scaffold requests | Repeated occurrences and several proteins refer to one scaffold. Group by assembly/pipeline, request that scaffold once with all associated proteins, and report absent IDs or incomplete routes separately |
+| Invalid scaffold attributes | Supply blank/null names and assembly IDs, zero/null lengths, and NaN/null pipeline versions. Log all four reasons for each affected scaffold, retain its original fields, and complete both tables |
+| Conflict frequency and ties | Competing descriptions have 2,500 and 3,000 occurrences across batch boundaries. Select the latter; for an equal-count example use the fixed lexical tie-break. Continue and log both alternatives, exact counts and chosen descriptions |
+| Readiness, scope and integrity | Reject an unfinished index and a pilot presented as full release; allow explicit pilot inspection; reuse an identical completed build without rewriting it; reject altered index data |
+| Metadata-adapter integration | Remove the source metadata and prohibit HTTP. Resolve one protein to two scaffolds using the shared batch adapter and the two index tables |
+| Stage restart | Remove only the unfinished-stage outputs in a fixture. Rebuild that stage while preserving the completed scaffold table's modification time |
+| Duplicate reduction across boundaries | Supply 5,000 identical source relationships spanning stream batches. Retain one protein-scaffold link and one scaffold description for them |
+| Batch benchmark integration | Make the original metadata unavailable. Complete repeated lookups at two batch sizes and an absent-ID control using only the normalized index; report zero source metadata blocks read |
+
+The two tables retain numeric protein-to-scaffold links and one selected scaffold
+description containing its name, full length, assembly accession and pipeline
+version. The scaffold table is completed before protein links are built.
+Conflicts and invalid description fields do not abort construction: the most frequent complete
+combination is chosen and all alternatives are logged. The tests establish this
+selection policy, not that every chosen description is biologically correct.
+
+Grouping requests is tested. Network acquisition throughput, remote availability
+and completeness of downloaded sequences are not established by these fixtures.
+The index contains no nucleotide sequences. See the
+[database structure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md)
+for schema, cache roles, conflict policy and sequence routing.
+
 # HMM plots after checkpoint restarts
 
 Source: [test_hmm_score_plot.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_score_plot.py).

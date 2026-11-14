@@ -1,5 +1,13 @@
 # IMG/M: current batch mapping and full-contig retrieval
 
+## Batch-first requirement
+
+Implement and validate for thousands of proteins/scaffolds, not just individual
+examples. Group requests by provider and assembly, deduplicate scaffold retrieval,
+reuse persistent caches, bound concurrency and preserve per-item progress/errors.
+Follow the shared batch-first contract and measure end-to-end batch performance.
+
+
 ## Connection and failure diagnosis
 
 Check the intended live access route first, including authentication response

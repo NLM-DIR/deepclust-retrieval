@@ -18,7 +18,47 @@ from scripts.deepclust.providers.mgnify.mgnify_global_index import GlobalIndex, 
 from scripts.deepclust.common.nucleotide_common import now, write_json
 
 
+def benchmark_normalized(cfg):
+    from scripts.deepclust.providers.mgnify.mgnify_scaffold_index import ScaffoldIndex
+    root=Path(cfg['index']);output=Path(cfg['output']);started=time.monotonic()
+    report=dict(status='waiting_for_index',configuration=cfg,started=now(),
+                code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    write_json(output,report)
+    while not (root/'complete.json').exists():
+        if time.monotonic()-started>cfg['wait_timeout_seconds']:raise TimeoutError('Index completion did not arrive')
+        # The builder uses flock, not a process-ID guess.
+        with (root/'build.lock').open('r') as lock:
+            try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError:pass
+            else:
+                if not (root/'complete.json').exists():raise RuntimeError('Index builder stopped without completion')
+        time.sleep(cfg['poll_seconds'])
+    ids=json.loads(Path(cfg['sample_ids_file']).read_text())['sample_ids']
+    if len(set(ids))<max(cfg['batch_sizes']):raise ValueError('Insufficient unique benchmark IDs')
+    ids=list(dict.fromkeys(ids))[:max(cfg['batch_sizes'])]
+    before=time.monotonic();index=ScaffoldIndex(root)
+    report.update(status='benchmarking',index_open_seconds=time.monotonic()-before,
+        source=index.receipt['source'],tables=index.receipt['tables'],index_counts=index.receipt['counts'],
+        input_ids_sha256=hashlib.sha256(json.dumps(ids).encode()).hexdigest(),
+        cache_note='First pass and repeat; OS/NFS caches are not flushed.',measurements=[])
+    write_json(output,report)
+    for size in cfg['batch_sizes']:
+        for repeat in range(cfg['repeats']):
+            before=time.monotonic();result,stats=index.lookup(ids[:size]);seconds=time.monotonic()-before
+            if not all(result[p] for p in ids[:size]):raise ValueError('Previously verified protein absent from index')
+            report['measurements'].append(dict(batch_size=size,repeat=repeat+1,seconds=seconds,
+                distinct_links=sum(map(len,result.values())),**stats))
+            write_json(output,report)
+    negative=index.links.ends[-1]+1
+    if index.lookup([negative])[0][negative]:raise ValueError('Negative control returned records')
+    report.update(status='complete',finished=now(),negative_control=negative,
+        peak_process_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+        validation_scope='Completed index and source identities; known-present IDs and negative control. No independent rescan of original metadata. Correctness is separately covered by fixtures.')
+    write_json(output,report);return report
+
+
 def benchmark(cfg):
+    if cfg.get('index_kind')=='normalized':return benchmark_normalized(cfg)
     output = Path(cfg['output'])
     index_path = Path(cfg['index'])
     receipt = Path(str(index_path) + '.complete.json')
@@ -126,7 +166,7 @@ def main():
         report.update(status='failed', error=str(exc), finished=now())
         write_json(path, report)
         raise
-    print(json.dumps({k:report[k] for k in ('status','measurements','validated_returned_rows','peak_process_rss_bytes')}, indent=2))
+    print(json.dumps({k:report[k] for k in ('status','measurements','validated_returned_rows','peak_process_rss_bytes') if k in report}, indent=2))
 
 
 if __name__ == '__main__':

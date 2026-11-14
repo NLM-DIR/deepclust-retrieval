@@ -1,5 +1,13 @@
 # MGnify: current retrieval procedure
 
+## Batch-first requirement
+
+Implement and validate for thousands of proteins/scaffolds, not just individual
+examples. Group requests by provider and assembly, deduplicate scaffold retrieval,
+reuse persistent caches, bound concurrency and preserve per-item progress/errors.
+Follow the shared batch-first contract and measure end-to-end batch performance.
+
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
@@ -124,7 +132,8 @@ Use `mgnify_global_index.py` and `config/mgnify-global-index.example.json` to in
 all source protein IDs, not only previously requested/cached IDs. The single
 packed integer column encodes numeric protein ID and metadata row-group number.
 Distinct protein/block pairs retain all occurrences through the original Parquet.
-Do not copy contig names, lengths or assembly fields into this index. Source block
+This block-locator format does not copy scaffold fields. Its scattered-batch
+lookups can require decoding most of the source and do not establish fast retrieval. Source block
 offsets already exist in the Parquet footer; sampled blocks lack page indexes.
 `GlobalIndex.lookup` groups reads by source block and returns its full metadata
 rows. A completed, matching source/index receipt is mandatory. The root entry
@@ -150,3 +159,32 @@ without copying source metadata or creating files per protein.
 When provider tests are added or changed, update the shared validation description
 and rebuild its PDF in the same change. Follow the test documentation and PDF
 updates section in the shared batch contract; describe actual checks and their limits.
+
+
+## Scaffold identities and sequence routing
+
+The user authorized a normalized two-table index: `(protein_id, contig_id)` links
+and scaffold rows with `contig_id`, `contig_name`, `contig_length`,
+`assembly_accession` and `pipeline_version`. Use `mgnify_scaffold_index.py` and
+explicit configuration. `ScaffoldIndex.lookup` batches both key lookups without
+rereading source metadata. `scaffold_plan` groups by assembly/pipeline and
+consolidates scaffold downloads while preserving all associated proteins.
+
+Build the unique scaffold table before the protein-link table. First check
+scaffold attributes and all alternative descriptions per numeric ID. Log missing
+or blank names/assemblies, missing or nonpositive lengths, and missing or
+nonfinite pipeline versions without rejecting the selected scaffold. Use one
+`scaffold_attribute_problems.jsonl` with typed invalid-attribute and conflict
+events. Footer checks alone do not establish absence of conflicting descriptions.
+
+For conflicting descriptions of one scaffold ID, the user requires continuing:
+select the most frequent complete description, break ties by fixed lexical order,
+and log every conflict, alternative count and choice to one JSONL file. Do not
+stop merely because a description conflicts. Keep selected missing-route fields
+visible; do not invent them. Reuse validated completed build stages on restart.
+
+The metadata-only root entry point accepts `providers.mgnify.scaffold_index`.
+The index contains no nucleotide sequences. Existing sequence routes remain
+separate; mapping throughput does not prove download throughput. See the repository
+`docs/mgnify-database-structure.md` for the complete schema, batch data flow,
+sequence locations, cache roles, conflict policy and validation limits.

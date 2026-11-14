@@ -1601,14 +1601,29 @@ Cache: `${IMG_VR_CACHE}/`. `imgvr_cached_contigs.py` connects protein-membership
 
 ## MGnify: complete occurrence lookup, source assemblies and release misses
 
-For repeated protein-ID lookups, the all-protein metadata index stores only
-protein/block references in one packed integer column. It does not duplicate
-scaffold names, lengths or assembly metadata. The resolver reads those fields
-from the referenced blocks of the original Parquet, preserving all occurrences.
-A completion receipt and source fingerprint are required before using the index.
-The builder and external configuration are documented in `docs/workflow.md`;
-ongoing build state and measured storage belong in the consolidated evidence.
+The batch mapping index uses two normalized tables: unique numeric
+`protein_id -> contig_id` links and one scaffold row per `contig_id`, containing
+`contig_name`, `contig_length`, `assembly_accession` and `pipeline_version`.
+Protein and scaffold key ranges support batched joins without rereading the
+original occurrence metadata. Shared scaffold descriptions and downloads are
+not repeated for each protein. Sequence bytes remain in the separate retrieval
+or processed-assembly cache.
 
+Build the unique scaffold table first, then the protein links. Check selected
+scaffold names, lengths, assembly accessions and pipeline versions; preserve and
+log missing or invalid attributes. For conflicting descriptions of one scaffold ID, construction continues with
+the most frequent description. Ties use a fixed lexical order. One JSONL file
+records every conflict, all alternatives and counts, and the selected description.
+This is an explicit data-selection policy, not verification that alternatives
+are interchangeable. Missing routing information remains an unresolved outcome.
+
+The earlier compact protein/block-locator index remains a distinct format;
+scattered lookups can require reading much of the source Parquet. The normalized
+index is designed to remove that lookup cost. Full-release completion and
+performance must be established from receipts, not pilot timing. See
+[database structure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md)
+and the separate validation PDF. Current build state and storage measurements
+remain in the consolidated evidence.
 
 The original acquisition queue finished with **41,316 retrieved proteins and 53,328 full contigs**, **27** cases then labeled as requiring an unresolved processed-assembly route, and **7,882** proteins absent from the selected occurrence table. The November 9 targeted recovery increased coverage to **41,343 proteins, 53,374 full contigs and 56,306 official occurrence links**. All occurrence-mapped inputs now have their listed occurrences recovered; the 7,882 occurrence-release misses remain unresolved. This is not complete nucleotide coverage of all 49,225 inputs.
 

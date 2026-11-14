@@ -1,0 +1,35 @@
+{
+  "metadata_file": "/ABS/MGnify_cache/metadata.parquet",
+  "index": "/ABS/MGnify_cache/scaffold_index",
+  "temporary_directory": "/ABS/MGnify_cache/scaffold_index_scratch",
+  "memory_limit": "16GB",
+  "threads": 4,
+  "max_temp_directory_size": "1TB",
+  "minimum_free_bytes": 1500000000000,
+  "max_files": 64,
+  "progress_seconds": 5,
+  "row_group_size": 32768,
+  "compression": "ZSTD",
+  "maximum_output_bytes": 500000000000,
+  "maximum_working_bytes": 1500000000000,
+  "source_row_groups": null,
+  "stream_batch_size": 262144,
+  "conflict_policy": "most_frequent_then_lexical_first",
+  "column_encoding": {
+    "links": {
+      "protein_id": "DELTA_BINARY_PACKED",
+      "contig_id": "DELTA_BINARY_PACKED"
+    },
+    "scaffolds": {
+      "contig_id": "DELTA_BINARY_PACKED",
+      "contig_name": "DELTA_BYTE_ARRAY",
+      "contig_length": "DELTA_BINARY_PACKED",
+      "assembly_accession": "DELTA_BYTE_ARRAY",
+      "pipeline_version": "BYTE_STREAM_SPLIT"
+    }
+  },
+  "build_order": [
+    "scaffolds",
+    "links"
+  ]
+}

@@ -772,3 +772,7 @@ For live HMM plots after checkpoint restarts, use
 shard and verifies disjoint repaired-prefix/suffix records. Original-file glob
 mode cannot include live continuation results. See the HMM library skill for
 configuration and validation scope.
+
+`providers/mgnify/mgnify_scaffold_index.py` builds the normalized protein-link
+and scaffold-routing tables. See `docs/mgnify-database-structure.md` for the
+batch join, grouped sequence requests, conflict log, storage and restart policy.

@@ -5,6 +5,15 @@ description: "Retrieve source nucleotide records from Metaclust protein accessio
 
 # Metaclust retrieval
 
+## First requirement: efficient batch processing
+
+Design and validate this workflow for thousands of protein IDs and scaffold
+sequences. Batch input/output, grouped provider requests, indexed lookups, shared
+cache reuse, bounded concurrency and resumable per-item errors are required;
+a successful one-protein example is not sufficient. Follow the
+[batch-first contract](../deepclust-retrieval/references/batch-protocol.md#first-requirement-efficient-batch-processing).
+
+
 
 ## Review storage before large operations
 

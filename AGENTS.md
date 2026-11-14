@@ -1,5 +1,10 @@
 # Project contract
 
+**First requirement: efficient batch processing for thousands of protein IDs and
+scaffolds.** Use batched/grouped requests, indexed lookups, permanent shared
+caches, bounded concurrency and resumable per-item outcomes. Validate realistic
+batch behavior and end-to-end performance; a single-ID test is insufficient.
+
 - Git identity email: `tolstoy@nih.gov`.
 - Pass inputs, accessions/run IDs, cache/output paths, executables and credentials
   explicitly. Store configurable runtime defaults and source releases outside code.

@@ -5,6 +5,15 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## First requirement: efficient batch processing
+
+Design and validate this workflow for thousands of protein IDs and scaffold
+sequences. Batch input/output, grouped provider requests, indexed lookups, shared
+cache reuse, bounded concurrency and resumable per-item errors are required;
+a successful one-protein example is not sufficient. Follow the
+[batch-first contract](references/batch-protocol.md#first-requirement-efficient-batch-processing).
+
+
 ## Check connectivity before interpreting lookup failures
 
 Before a live provider lookup, verify that the configured service and access

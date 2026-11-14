@@ -1,5 +1,26 @@
 # Shared batch retrieval contract
 
+## First requirement: efficient batch processing
+
+The user's first implementation requirement is efficient batch processing of
+thousands of protein IDs and scaffold sequences. Accept a list or stream; keep
+all requested ID relationships and per-item outcomes. Group source lookups by
+provider and assembly/pipeline, deduplicate sequence downloads, reuse persistent
+mapping/sequence caches, use bounded concurrency and retry failed items without
+repeating completed work. Avoid repeated full metadata scans and repeated assembly
+acquisition. Single-protein success does not demonstrate batch readiness.
+
+Benchmark end-to-end mapping and retrieval separately using realistic batches,
+including one-to-many mappings. Report index opening, lookup, source-data reads,
+network acquisition, cache reuse, memory and storage separately. Keep limits and
+paths in explicit external configuration. Any new index must contain the data
+needed to avoid inefficient downstream rereads; a covering index with the fields
+authorized by the user is permitted after storage review. Preserve source/release
+identity and all distinct protein-to-scaffold relationships. A mapping benchmark
+is not a nucleotide-download benchmark. Test failure isolation and resume, document
+the tests, and update the validation PDF as required below.
+
+
 
 ## Storage review before large operations
 

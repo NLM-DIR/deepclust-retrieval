@@ -262,10 +262,15 @@ def img(proteins, settings, client, cfg, sources):
 
 def mgnify(proteins, settings, client, cfg, sources):
     release = sources['mgnify_bulk_mapping.py']['RELEASE']
-    if settings.get('global_index'):
-        from scripts.deepclust.providers.mgnify.mgnify_global_index import GlobalIndex
+    if settings.get('scaffold_index') or settings.get('global_index'):
+        index_path = settings.get('scaffold_index') or settings['global_index']
         if not hasattr(client, '_mgnify_index'):
-            client._mgnify_index = GlobalIndex(settings['global_index'], settings['metadata_parquet'])
+            if settings.get('scaffold_index'):
+                from scripts.deepclust.providers.mgnify.mgnify_scaffold_index import ScaffoldIndex
+                client._mgnify_index = ScaffoldIndex(index_path)
+            else:
+                from scripts.deepclust.providers.mgnify.mgnify_global_index import GlobalIndex
+                client._mgnify_index = GlobalIndex(index_path, settings['metadata_parquet'])
         identifiers = {}
         for p in proteins:
             match = re.fullmatch(r'(?:Mgnify_)?MGYP(\d+)', p)
@@ -278,7 +283,7 @@ def mgnify(proteins, settings, client, cfg, sources):
             for location in found[number]:
                 try:
                     evidence = dict(method='MGnify_all_protein_metadata_index', release=release,
-                        location=location, source=settings['global_index'],
+                        location=location, source=index_path,
                         source_identity=client._mgnify_index.receipt['source'])
                     records.append(record(location['contig_name'], location['contig_length'],
                         'processed_assembly_contig', evidence, assembly=location['assembly_accession']))
@@ -340,7 +345,7 @@ def scope_for(provider, cfg, sources):
 
 def prepare_mgnify(proteins, settings, sources, output):
     """Reuse the existing resumable local metadata scan; never acquire a release."""
-    if settings.get('global_index') or not settings.get('prepare_metadata') or not settings.get('metadata_parquet'):
+    if settings.get('scaffold_index') or settings.get('global_index') or not settings.get('prepare_metadata') or not settings.get('metadata_parquet'):
         return
     from scripts.deepclust.providers.mgnify.mgnify_bulk_mapping import build_mapping
     root = Path(settings['cache'])
