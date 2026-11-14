@@ -27,6 +27,27 @@ This does not apply to `hmmsearch` or streamed Parquet inputs.
 
 ## Accession checkpoints and timeout continuation
 
+For user requests such as **status**, **update**, **progress**, **jobs and hits**,
+run the maintained `scripts/deepclust/report_hmm_progress.py --config CONFIG`
+procedure. Locate the experiment configuration in the corresponding live-progress
+record of `data/project-evidence.json`; the recombinase record is
+`Recombinase_HMM_live_progress`. Do not substitute the completed-shard count for
+overall progress. The command resolves each last-hit accession to its original
+BLAST position, checks live scheduler state, and compares with the last requested
+snapshot. Report before/after values and differences for input positions, hit
+rows, unique protein IDs, completed/running shards, and newly finished shards.
+Use last-hit positions as lower bounds; their interval change is not an exact
+throughput measurement because sparse hits and buffering can cause jumps.
+Unchanged last-hit accessions do not establish a stalled worker.
+
+The procedure maintains one latest JSON and one append-only JSONL history file,
+not per-shard snapshot files. Continuations use repaired prefixes plus separate
+suffix tables until completion, preventing duplicate checkpoint rows. Rewinds
+are reported explicitly. It changes no scheduler or scan state. The consolidated
+repository evidence remains the only repository statistics file. Use
+`config/hmm-progress.example.json` for a new experiment; bootstrap only from
+documented prior counts and timestamps, never guessed values.
+
 Never cancel a running shard to install checkpoint support. The user requested
 waiting for actual timeouts and preserving every original partial file.
 `resume_hmmscan.py inspect --run RUN --task TASK` finds the last accession present

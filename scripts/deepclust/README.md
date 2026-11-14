@@ -44,6 +44,15 @@ limits, file-count protection and the opt-in farm integration fixture.
 
 ## Per-model HMM score distributions
 
+For requested status updates, run `report_hmm_progress.py --config CONFIG`
+using `config/hmm-progress.example.json`. It reports all shard positions and
+current hit/job counts, plus changes since the last invocation. One latest JSON
+and one JSONL history are maintained outside the repository. Optional publication
+updates the existing consolidated evidence file. It handles accession-checkpoint
+continuations without counting their boundary twice. Position changes are
+lower-bound observations, not exact processed-sequence counters; no new hit is
+not evidence of a stopped process. This command never changes farm jobs.
+
 `plot_hmm_model_scores.py --config /absolute/config.json` produces one PNG with
 one histogram per HMM, using full-sequence bit scores and marking each model's
 sequence GA cutoff. It supports raw `hmmscan` tables (`input_format: hmmscan`)

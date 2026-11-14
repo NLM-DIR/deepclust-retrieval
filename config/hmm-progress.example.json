@@ -1,0 +1,12 @@
+{
+  "run": "/absolute/hmm/run",
+  "checkpoint_root": "/absolute/checkpoint/attempt",
+  "source_job_id": "SOURCE_ARRAY_ID",
+  "auxiliary_job_ids": [],
+  "qstat": "/absolute/qstat",
+  "user": "ACCOUNT",
+  "snapshot": "/absolute/status/latest.json",
+  "history": "/absolute/status/history.jsonl",
+  "evidence": "/absolute/repository/data/project-evidence.json",
+  "evidence_key": "HMM_live_progress"
+}
