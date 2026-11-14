@@ -172,7 +172,16 @@ Update the canonical report source and rebuild the topic PDFs/master directory
 with `tools/build_project_report.py` when methods or verified results change.
 
 For score plots, use `scripts/deepclust/plots/plot_hmm_model_scores.py` with explicit
-external configuration. Label live snapshots partial, use full-sequence scores,
+external configuration. For live runs with restarted shards, set
+`input_format: hmmscan_run`, `run`, `checkpoint_root` and `expected_shards`.
+The plotter uses the progress reporter's table selection: a completed shard's
+published table, otherwise its repaired checkpoint prefix plus live suffix,
+otherwise its original partial table. It verifies checkpoint/run identity and
+prefix checksums and rejects proteins present in both prefix and suffix. This
+avoids counting the original stopped table again. Torn final lines are excluded.
+Do not use original-file globs after continuations begin. Independent optimized
+experiments remain outside the main-run plot unless explicitly reconciled.
+ Label live snapshots partial, use full-sequence scores,
 and preserve per-model bins/fingerprints in the consolidated evidence. After the
 validated merge completes, rebuild the same PNG from the merged hits and verify
 the completion receipt's checksum and row count. Do not leave an interim plot

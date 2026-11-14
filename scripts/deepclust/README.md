@@ -765,3 +765,10 @@ The root `retrieve_nucleotides.py --mapping-only` uses it through MGnify provide
 settings `global_index`, `metadata_parquet` and `mapping_batch_size`. Both index
 and source identities must match a completed receipt. See the workflow guide for
 storage planning, failure reporting and occurrence scope.
+
+For live HMM plots after checkpoint restarts, use
+`plot_hmm_model_scores.py` with `input_format: hmmscan_run`, explicit `run`,
+`checkpoint_root` and `expected_shards`. It selects one coherent result per
+shard and verifies disjoint repaired-prefix/suffix records. Original-file glob
+mode cannot include live continuation results. See the HMM library skill for
+configuration and validation scope.

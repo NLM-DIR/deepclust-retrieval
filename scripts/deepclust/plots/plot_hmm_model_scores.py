@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Plot per-model sequence bit scores from live hmmscan or validated merged hits."""
 
+if __package__ in (None, ''):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
 import argparse
 import collections
 import csv
@@ -40,6 +45,35 @@ def source_label(protein):
     return protein.split('_', 1)[0]
 
 
+def run_tables(config):
+    """Choose one coherent result per shard, never original plus resumed copies."""
+    from scripts.deepclust.hmm.report_hmm_progress import choose_tables
+    run = Path(config['run'])
+    checkpoint_root = Path(config['checkpoint_root']) if config.get('checkpoint_root') else None
+    manifest = run / 'manifest.json'
+    count = len(json.loads(manifest.read_text())['volumes'])
+    if count != config['expected_shards']:
+        raise ValueError('Unexpected shard count')
+    if sha(run / 'model.hmm') != sha(config['model_library']):
+        raise ValueError('Plot model library differs from run')
+    manifest_sha = sha(manifest)
+    selected = []
+    for task in range(1, count+1):
+        base = f'shard_{task:03d}'
+        paths, kind = choose_tables(run, base, checkpoint_root)
+        checkpoint = None
+        if kind == 'continuation':
+            checkpoint = json.loads((checkpoint_root/base/'checkpoint.json').read_text())
+            if checkpoint['manifest_sha256'] != manifest_sha or checkpoint['task'] != task:
+                raise ValueError('Checkpoint belongs to a different run/shard')
+        for i, path in enumerate(paths):
+            info = dict(shard=task, attempt=kind)
+            if checkpoint and i == 0:
+                info['expected_prefix_sha256'] = checkpoint['tables']['hits']['repaired_prefix_sha256']
+            selected.append((path, info))
+    return selected
+
+
 def collect(config):
     models = {}
     for block in Path(config['model_library']).read_text().split('//'):
@@ -73,19 +107,24 @@ def collect(config):
         if sum(map(len, scores.values())) != receipt['outputs']['hits']['rows']:
             raise ValueError('Merged row count mismatch')
         sources.append({'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size})
-    elif config['input_format'] == 'hmmscan':
-        patterns = config['input'] if isinstance(config['input'], list) else [config['input']]
-        candidates = sorted({Path(p) for pattern in patterns for p in glob.glob(pattern)})
-        tables = {}
-        for path in candidates:
-            key = path.parent / path.name.removesuffix('.partial').removesuffix('.hmmscan.tbl')
-            if key not in tables or path.name.endswith('.hmmscan.tbl'):
-                tables[key] = path
-        paths = sorted(tables.values())
-        if len(paths) != config['expected_input_files']:
-            raise ValueError('Unexpected number of input tables')
+    elif config['input_format'] in ('hmmscan', 'hmmscan_run'):
+        if config['input_format'] == 'hmmscan_run':
+            selected = run_tables(config)
+        else:
+            patterns = config['input'] if isinstance(config['input'], list) else [config['input']]
+            candidates = sorted({Path(p) for pattern in patterns for p in glob.glob(pattern)})
+            tables = {}
+            for path in candidates:
+                key = path.parent / path.name.removesuffix('.partial').removesuffix('.hmmscan.tbl')
+                if key not in tables or path.name.endswith('.hmmscan.tbl'):
+                    tables[key] = path
+            paths = sorted(tables.values())
+            if len(paths) != config['expected_input_files']:
+                raise ValueError('Unexpected number of input tables')
+            selected = [(p, {}) for p in paths]
+        prefix_proteins = {}
         # Freeze each read at its initial byte length; discard only an unfinished last line.
-        for path in paths:
+        for path, info in selected:
             try:
                 handle = path.open('rb')
             except FileNotFoundError:
@@ -98,14 +137,22 @@ def collect(config):
                 data = handle.read(os.fstat(handle.fileno()).st_size)
             end = data.rfind(b'\n') + 1
             complete = data[:end]
+            if 'expected_prefix_sha256' in info:
+                if hashlib.sha256(data).hexdigest() != info['expected_prefix_sha256'] or end != len(data):
+                    raise ValueError('Repaired prefix checksum/completeness mismatch')
+                prefix_proteins[info['shard']] = set()
             sources.append({'path': str(path), 'bytes_read': len(data), 'complete_bytes': end,
-                            'complete_prefix_sha256': hashlib.sha256(complete).hexdigest()})
+                            'complete_prefix_sha256': hashlib.sha256(complete).hexdigest(), **info})
             for line in complete.decode().splitlines():
                 if not line.strip() or line.startswith('#'):
                     continue
                 row = line.split(maxsplit=18)
                 if len(row) < 18:
                     raise ValueError('Malformed complete HMMER row')
+                if 'expected_prefix_sha256' in info:
+                    prefix_proteins[info['shard']].add(row[2])
+                elif info.get('attempt') == 'continuation' and row[2] in prefix_proteins.get(info['shard'], set()):
+                    raise ValueError('Protein occurs in both checkpoint prefix and suffix')
                 add(row[2], row[0], row[5])
     else:
         raise ValueError('Unsupported input format')
