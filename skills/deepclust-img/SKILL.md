@@ -179,3 +179,8 @@ taxon discovery and expanded-table mapper, persists common mappings and exports
 metadata without calling scaffold export/download code. Supply the same common
 IMG mapping/project/catalogue paths and browser settings. No sequence cache or
 FASTA output is needed for this mode.
+
+## Keep test descriptions and PDF current
+
+When adding or changing tests, update the validation document and rebuild its PDF
+in the same change; follow the [test documentation rule](../deepclust-retrieval/references/batch-protocol.md#test-documentation-and-pdf-updates).

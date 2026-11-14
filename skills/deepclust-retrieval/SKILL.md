@@ -287,3 +287,8 @@ MGnify; other providers are explicitly reported as unsupported in this mode.
 Do not substitute the full-sequence path or a CDS span for a missing full length.
 Read the mapping-only section of the repository's `docs/workflow.md` for cache,
 resume, occurrence scope and the optional existing-local-MGnify-metadata scan.
+
+## Keep test descriptions and PDF current
+
+When adding or changing tests, update the validation document and rebuild its PDF
+in the same change; follow the [test documentation rule](references/batch-protocol.md#test-documentation-and-pdf-updates).

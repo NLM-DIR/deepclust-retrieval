@@ -220,3 +220,10 @@ pre-start zero-length outcome. Do not label seeds exact protein matches or claim
 all failures are due to insufficient coverage. Per-seed diagnostic counters would
 be needed for a branch-specific explanation. No such modified rerun is authorized
 by a request simply to analyze stdout.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

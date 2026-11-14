@@ -497,3 +497,10 @@ Storage review before large operations. Reuse permanent sources and existing
 indexes, estimate retained and peak temporary bytes, prefer streaming, and avoid
 copying metadata fields or full sequence files merely for lookup convenience.
 Capture planned versus actual storage in the run receipt and consolidated evidence.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

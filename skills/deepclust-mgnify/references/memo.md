@@ -143,3 +143,10 @@ size and process peak RSS. First-pass timings are not controlled cold-cache
 measurements; OS/NFS caches are not flushed. This validation does not independently
 rescan the entire release for omitted occurrences. It writes one small report,
 without copying source metadata or creating files per protein.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

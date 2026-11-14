@@ -71,3 +71,10 @@ Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
 --inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
 need an explicit --token-file for restoration/download. Check --help for each tool.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

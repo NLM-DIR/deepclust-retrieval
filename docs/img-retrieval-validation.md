@@ -1,16 +1,16 @@
 ---
-title: "Protein mapping and IMG retrieval: tests and validation"
+title: "DeepClust: tests and validation"
 author: "DeepClust retrieval project"
 date: "14 November 2026"
 ---
 
 # Scope and outcome
 
-This separate document explains the tests performed while adding automatic IMG taxon discovery to the protein-to-nucleotide workflow. It covers the IMG/M and IMG/VR regression suite and one live IMG/M accession. It does not assess the recombinase HMM scan's scientific accuracy.
+This document describes IMG retrieval, metadata-only batch mapping, the compact MGnify index, and checkpoint-aware HMM reporting tests. Each section distinguishes synthetic fixtures from live validation and explains what passing establishes. The opening sections describe IMG taxon discovery; later sections cover the subsequent additions. HMM reporting tests verify file selection and counting, not the scientific accuracy of model assignments.
 
-**All 110 automated tests passed.** A live run starting with an absent test mapping database discovered the correct taxon, mapped the protein to its original scaffold, and exported its full 1,787-nucleotide sequence. Repeating the run used the caches, made zero IMG requests, and produced identical output hashes.
+**All 110 IMG regression tests passed.** A live run starting with an absent test mapping database discovered the correct taxon, mapped the protein to its original scaffold, and exported its full 1,787-nucleotide sequence. Repeating the run used the caches, made zero IMG requests, and produced identical output hashes.
 
-The tested implementation is commit `aaa07af6e801`. The canonical evidence record is `IMG_taxon_discovery_validation_20261114` in `data/project-evidence.json`. It contains every test name, test/source fingerprints, live configuration fingerprint, completion receipts, request-log fingerprints and output checksums. The PDF summarizes those records; it is not a second independent statistics store.
+The IMG taxon-discovery implementation tested in the opening sections is commit `aaa07af6e801`. The canonical evidence record is `IMG_taxon_discovery_validation_20261114` in `data/project-evidence.json`. It contains every test name, test/source fingerprints, live configuration fingerprint, completion receipts, request-log fingerprints and output checksums. The PDF summarizes those records; it is not a second independent statistics store.
 
 # What changed and why
 
@@ -371,7 +371,7 @@ experiment as metadata-only. Canonical evidence is
 | MGnify occurrences | A completed release index returns every saved occurrence without HTTP |
 | Global MGnify index | Cover every source row, collapse only duplicate protein/block references, preserve all occurrences, reject changed sources/incomplete indexes, and use a single packed index column |
 
-The metadata-only suite has 12 tests; the global-index suite has three tests.
+The metadata-only suite has 12 tests; the global-index suite now has four tests, including the benchmark validation below.
 Regression checks also passed for IMG (110), NR (23), prior MGnify tests (27),
 and the existing ID-list entry point (11). These are fixture checks; they do not
 establish provider availability for every accession.
@@ -402,6 +402,61 @@ These timings include reading the original pilot metadata blocks, and are **not*
 a benchmark of the final all-release index. The test checks exact returned
 relationships and source positions, not nucleotide sequence identity. Final
 index size and full-release performance must be measured after completion.
+
+# MGnify index and benchmark tests
+
+Source: [test_mgnify_global_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_global_index.py).
+All four tests passed. The fixture contains 6,001 metadata rows, repeated protein
+IDs, and multiple source blocks; it is independent of the production release.
+
+| Test | Setup and required result |
+|---|---|
+| Complete lookup and conservation | Build the single-column index; compare protein/block-pair counts with the fixture; recover every known occurrence for selected IDs; verify source row positions and lengths; return no records for an absent ID; reuse a completed index without rewriting it |
+| Source identity and readiness | Reject lookup before a completion receipt exists; rewrite the source and reject the now-incompatible index |
+| Batch adapter integration | Resolve selected IDs through the metadata-only adapter, with HTTP configured to fail if called; return a typed pinned-release absence for the negative control |
+| Benchmark validation | Run two passes for batches of one and 50 IDs; require four measurements, direct source-row agreement for returned metadata, recovery of sampled source occurrences, and an empty result for an ID above the source maximum |
+
+The production benchmark waits for validated index completion and records opening
+time, repeated end-to-end lookup times, returned occurrence counts, index size and
+process peak memory. It does not flush OS or network filesystem caches, so a first
+pass is not a controlled cold-cache measurement. Checking returned rows and sampled
+source occurrences does not independently prove that no occurrence is missing
+elsewhere in the full release. Production timings belong in the consolidated
+evidence after that benchmark finishes.
+
+# HMM plots after checkpoint restarts
+
+Source: [test_hmm_score_plot.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_score_plot.py).
+All four tests passed. Each fixture includes an original stopped table, a repaired
+prefix, a new suffix, and a separate completed shard. No production search is
+launched by these tests.
+
+| Test | Setup and required result |
+|---|---|
+| Continuation replaces the stopped table | The original contains a boundary protein also present in the resumed suffix. Select the repaired prefix and suffix, count the boundary once, include new hits, and ignore an unfinished final line. The fixture yields four hits from four proteins across three source files |
+| Completed shard takes precedence | Publish a completed shard table while old continuation files remain. Select only that published table for the shard; do not count either continuation part again |
+| Prefix/suffix overlap is rejected | Insert the same protein into both parts. Abort plotting rather than silently double-count or deduplicate unexplained overlap |
+| Modified prefix is rejected | Change the saved prefix after recording its checksum. Reject the snapshot rather than plot altered checkpoint data |
+
+The plotter also checks checkpoint manifest/shard identity and model-library
+identity. These checks are implemented safeguards; the four fixtures above do not
+separately exercise every identity-failure branch.
+
+The existing [progress tests](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_progress.py)
+were rerun: all three passed. They cover before/after deltas and checkpoint rewinds,
+repaired-prefix/suffix selection with separate hit-row and unique-protein counts,
+and scheduler array-range matching. Thus seven reporting tests passed in this
+update. They do not validate HMM biological classifications or establish that a
+live search is complete.
+
+Both live PNGs now use the same shard-selection procedure as the progress report.
+A completed shard contributes its published table; a restarted shard contributes
+its verified prefix plus suffix; otherwise the original partial table is used.
+Inputs are read to captured byte lengths and incomplete trailing lines are ignored.
+Separate optimized experiments are not automatically added to the main run.
+Plots remain labeled partial until a validated merged result is supplied. The
+snapshot counts, selected files and hashes are in the existing consolidated plot
+evidence record, rather than a separate statistics document.
 
 # Provider references
 

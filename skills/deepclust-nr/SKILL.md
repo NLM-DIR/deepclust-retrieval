@@ -68,3 +68,8 @@ incomplete even if some full records were retrieved. Use nr_internal_id.py with
 explicit --public-cache and internal/job paths. The portable public-only route
 must be explicitly selected and must not be reported as an internal/public union.
 See the memo for configuration and exact validation boundaries.
+
+## Keep test descriptions and PDF current
+
+When adding or changing tests, update the validation document and rebuild its PDF
+in the same change; follow the [test documentation rule](../deepclust-retrieval/references/batch-protocol.md#test-documentation-and-pdf-updates).

@@ -216,3 +216,10 @@ checks the returned UniParc ID. No nucleotide translation is introduced.
 OM-RGC and JGI-specific acquisition remain separate procedures unless verified
 mapping/full-contig assets are supplied to the generic adapter. Do not describe
 all historical Metaclust source routes as automatically acquired by this driver.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

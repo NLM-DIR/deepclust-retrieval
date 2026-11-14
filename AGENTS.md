@@ -76,3 +76,11 @@ compressed sources; index requested keys plus minimum source locations rather
 than duplicate metadata. Benchmark bounded pilots, enforce resource/file limits
 and monitor actual growth. Do not delete existing reusable data without explicit
 authorization.
+
+## Test documentation
+
+Whenever tests are added or materially changed, update their descriptions in
+`docs/img-retrieval-validation.md`, rebuild and visually review
+`reports/img-retrieval-validation.pdf`, and commit/push both with the tests.
+Describe fixtures, required behavior, actual results and validation limits.
+Keep numerical evidence in `data/project-evidence.json`.

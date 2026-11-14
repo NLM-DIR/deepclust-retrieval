@@ -196,3 +196,10 @@ run is rejected. Cached database reuse and input cleanup are unchanged. Evidence
 the configured AGNOSTOS LOGAN trial output, summarized in the single project evidence
 file and PDF. The default original-parent policy for other sources is unchanged;
 this similarity exploration was explicitly requested for these HMP examples.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

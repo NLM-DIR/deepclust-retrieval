@@ -198,3 +198,10 @@ in `data/project-evidence.json`. Their full input/config/output fingerprints and
 completion receipts remain in the VAST output/cache directories. Keep original
 inputs and successful results when resuming. No new translation audit, source
 reassembly, external email or speculative parent replacement was performed.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

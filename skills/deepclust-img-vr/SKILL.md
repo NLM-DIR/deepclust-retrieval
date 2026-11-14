@@ -65,3 +65,8 @@ For failed tape-restoration submissions or missing web requests, read the
 [JGI restoration diagnostics](../deepclust-img/references/restoration-diagnostics.md). Distinguish
 provider staging capacity from personal quota and local storage. Never describe a
 local queue as accepted by JGI without a provider request ID.
+
+## Keep test descriptions and PDF current
+
+When adding or changing tests, update the validation document and rebuild its PDF
+in the same change; follow the [test documentation rule](../deepclust-retrieval/references/batch-protocol.md#test-documentation-and-pdf-updates).

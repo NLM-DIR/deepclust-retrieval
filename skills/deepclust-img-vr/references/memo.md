@@ -75,3 +75,10 @@ exports enter the combined sequence cache. Whole original viral records can be
 imported into IMG/M caches; proviral regions retain their context type and stay
 in the incomplete-context list unless a full parent is recovered. Index/release
 acquisition remains a separate setup operation. No translation is performed.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

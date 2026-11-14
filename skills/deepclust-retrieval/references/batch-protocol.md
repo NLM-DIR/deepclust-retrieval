@@ -200,3 +200,18 @@ incomplete results. Source metadata remains authoritative; no translation or
 nucleotide download is part of this mode. See `docs/workflow.md` for the four
 implemented adapter families and their limits. A larger-batch fixture exercises
 thousands of IDs without creating files per protein; live validation is narrower.
+
+
+## Test documentation and PDF updates
+
+User requirement: whenever project tests are added or materially changed, update
+`docs/img-retrieval-validation.md` and rebuild `reports/img-retrieval-validation.pdf`
+in the same change. Describe the fixture/input, behavior checked, expected result,
+observed outcome, and limits of the validation. Distinguish automated fixtures,
+live provider checks and performance measurements. Record executed checks and
+fingerprints in `data/project-evidence.json`; do not claim an unrun check passed.
+Review the rendered PDF for readable tables, clipping and obsolete statements,
+and commit/push the test code, documentation and PDF together. Update the relevant
+provider memo and synchronize installed skills. If the change also affects the
+main report, rebuild its affected topic PDFs and master directory. Keep transient
+job IDs and machine-specific run paths out of reusable test descriptions.

@@ -51,3 +51,8 @@ Preserve all BLAST rows and official identifier mappings. Do not replace full so
 failed approaches in this source's memo and synchronize the installed and repository copies.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.
+
+## Keep test descriptions and PDF current
+
+When adding or changing tests, update the validation document and rebuild its PDF
+in the same change; follow the [test documentation rule](../deepclust-retrieval/references/batch-protocol.md#test-documentation-and-pdf-updates).

@@ -153,3 +153,10 @@ NOVH3AHU contains the documented UHGG and GMGB native identifiers. The UHGG
 original embedded GFF resolves a full 153,351-nt contig; the current GMGB and
 GEM parent-contig relationships remain unresolved. Do not sequence-remap to
 newer genomes or treat a downloaded genome as a completed gene mapping.
+
+
+## Test documentation maintenance
+
+When provider tests are added or changed, update the shared validation description
+and rebuild its PDF in the same change. Follow the test documentation and PDF
+updates section in the shared batch contract; describe actual checks and their limits.

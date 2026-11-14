@@ -2,6 +2,50 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Checkpoint_plot_validation": {
+      "status": "passed",
+      "test_counts": {
+        "checkpoint_plot": 4,
+        "progress": 3,
+        "mgnify_global_index": 4
+      },
+      "commands": [
+        "/opt/python-3.11/bin/python3 -m unittest discover -s tests -p test_hmm_score_plot.py",
+        "/opt/python-3.11/bin/python3 -m unittest discover -s tests -p test_hmm_progress.py",
+        ".venv/bin/python -m unittest tests.test_mgnify_global_index"
+      ],
+      "artifacts": {
+        "tests/test_hmm_score_plot.py": {
+          "bytes": 2924,
+          "sha256": "703c3ab32bcca7f3d64dd685816ea25ca95f376ff92aa41bb45fa52d1d9c8bd5"
+        },
+        "tests/test_hmm_progress.py": {
+          "bytes": 2859,
+          "sha256": "da99e400768590e1493f4592e413fe1ed9216e0b08f168af73f2d0359e6bdb69"
+        },
+        "tests/test_mgnify_global_index.py": {
+          "bytes": 5039,
+          "sha256": "47d90f24990b4a35703d6671a2c11223d5522b9993932131bd84ed4ac944818d"
+        },
+        "scripts/deepclust/plots/plot_hmm_model_scores.py": {
+          "bytes": 15244,
+          "sha256": "f931408a0f091f0270d49dc4321bf0d1c135907acdc8e33479e1cf9824049ad5"
+        },
+        "docs/img-retrieval-validation.md": {
+          "bytes": 29746,
+          "sha256": "ee14bb4948140087e99827eb1125a2e655a24cb8bb6d2e55ee969f76ecf0665a"
+        },
+        "reports/img-retrieval-validation.pdf": {
+          "bytes": 103409,
+          "sha256": "b2e11047998b60143e10a9c06ca36109b8e031781773830793ec87a12a4246d0"
+        }
+      },
+      "test_logs": {
+        "/tmp/deepclust-checkpoint-plot-tests.log": "cb9b5f93df5ccf7d1adefb40bad74abb6ec2dee6f402f60537392a69e14b7d71",
+        "/tmp/mgnify-global-index-tests.log": "90d82618fccb717dfdfa48fce61763ce92a929038ca4b695754565f04050d5d9"
+      },
+      "limits": "Synthetic fixtures; no model biology validation or full-release lookup performance claim. See validation document for actual checks."
+    },
     "MGnify_global_index_benchmark": {
       "status": "waiting_for_index",
       "launch": {

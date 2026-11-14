@@ -63,3 +63,8 @@ Use explicit job paths/accessions. Generic defaults and pinned source settings r
 For request errors, use [targeted recovery](references/error-recovery.md). Preserve classified misses and active workers; avoid broad --retry-unresolved.
 
 For pinned-release misses, use [the exact-ID and historical-metadata investigation procedure](references/metadata-misses.md).
+
+## Keep test descriptions and PDF current
+
+When adding or changing tests, update the validation document and rebuild its PDF
+in the same change; follow the [test documentation rule](../deepclust-retrieval/references/batch-protocol.md#test-documentation-and-pdf-updates).
