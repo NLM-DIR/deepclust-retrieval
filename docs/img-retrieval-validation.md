@@ -482,9 +482,15 @@ and scheduler array-range matching. Thus eight reporting tests passed in this
 update. They do not validate HMM biological classifications or establish that a
 live search is complete.
 
-Per-model histograms use common bin edges for all databases and stack the
-source counts without changing total bar heights. Colors come from external
-configuration and remain consistent across models, with a shared legend.
+Each model panel shows a gray histogram of total hit counts above separate
+colored database score profiles, using the same bin edges. Each database row's
+color intensity is scaled to its own peak; numbers at right give its total hit
+count. Intensities therefore compare score distributions within a database,
+not absolute abundance between databases. Empty rows mean no hits. Colors come
+from external configuration and remain consistent across models. The underlying
+database bin counts still sum exactly to the total histogram. Rendering checks
+test header, legend, model-title and statistics placement; the PNG is also
+visually reviewed for clipping and overlap.
 
 Both live PNGs now use the same shard-selection procedure as the progress report.
 A completed shard contributes its published table; a restarted shard contributes

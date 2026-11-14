@@ -24,6 +24,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+from matplotlib.colors import to_rgb
 import numpy as np
 
 
@@ -209,43 +210,57 @@ def plot(config, snapshot):
         raise ValueError('Configure colors for sources: '+str(sorted(set(database_order)-set(colors))))
     snapshot['histogram_database_order'] = database_order
     snapshot['histogram_database_colors'] = {s: colors[s] for s in database_order}
+    if config['database_row_normalization'] != 'within_source_peak':
+        raise ValueError('Unsupported database-row normalization')
     cols = config['columns']; rows = math.ceil(len(panels) / cols)
-    fig = plt.figure(figsize=(cols * 4, rows * 3 + 2.3))
-    grid = fig.add_gridspec(rows+2, cols, height_ratios=[1.65,.65]+[3]*rows)
+    fig = plt.figure(figsize=(cols * 4.8, rows * 3.6 + 2.3))
+    grid = fig.add_gridspec(rows+2, cols, height_ratios=[1.65,.65]+[3.6]*rows)
     header = fig.add_subplot(grid[0,:]); header.axis('off')
     legend_ax = fig.add_subplot(grid[1,:]); legend_ax.axis('off')
-    axes = np.asarray([[fig.add_subplot(grid[r+2,c]) for c in range(cols)] for r in range(rows)])
     panel_text = []
-    for ax, panel in zip(axes.flat, panels):
+    for position, panel in enumerate(panels):
+        nested = grid[position//cols+2,position%cols].subgridspec(2,1,height_ratios=[1.1,1.2],hspace=.12)
+        ax = fig.add_subplot(nested[0]); profile = fig.add_subplot(nested[1],sharex=ax)
         edges = np.asarray(panel['edges'])
-        bottom = np.zeros(len(panel['counts']), dtype=np.int64)
-        for source in database_order:
-            counts = np.asarray(panel['database_counts'].get(source, np.zeros(len(bottom))), dtype=np.int64)
-            if counts.any():
-                nonzero = counts > 0
-                ax.bar(edges[:-1][nonzero], counts[nonzero], bottom=bottom[nonzero], width=np.diff(edges)[nonzero], align='edge',
-                       color=colors[source], linewidth=0)
-            bottom += counts
+        ax.stairs(panel['counts'],edges,fill=True,color='#8a929a',linewidth=.7)
+        pixels = np.ones((len(database_order),len(panel['counts']),4))
+        totals = []
+        for row,source in enumerate(database_order):
+            counts = np.asarray(panel['database_counts'].get(source, np.zeros(len(panel['counts']))), dtype=np.int64)
+            pixels[row,:,:3] = to_rgb(colors[source])
+            pixels[row,:,3] = counts/counts.max() if counts.any() else 0
+            totals.append(int(counts.sum()))
+        profile.imshow(pixels,aspect='auto',interpolation='nearest',
+                       extent=(edges[0],edges[-1],len(database_order)-.5,-.5))
+        profile.set_yticks(range(len(database_order)),[config['database_labels'].get(s,s) for s in database_order],fontsize=6.5)
+        profile.tick_params(axis='y',length=0,pad=3)
+        for row,(source,count) in enumerate(zip(database_order,totals)):
+            profile.get_yticklabels()[row].set_color(colors[source] if count else '#aaaaaa')
+            profile.text(1.015,row,f'{count:,}' if count else '—',transform=profile.get_yaxis_transform(),
+                         ha='left',va='center',fontsize=6.5,color='#333333' if count else '#aaaaaa')
+        profile.axvline(panel['ga_sequence'],color='#cc552b',linestyle='--',linewidth=.8)
+        profile.set_xlabel('Sequence bit score',fontsize=8);profile.tick_params(axis='x',labelsize=7)
+        profile.spines[['top','right','left']].set_visible(False)
+        low=min(edges[0],panel['ga_sequence']);high=max(edges[-1],panel['ga_sequence']);pad=.02*(high-low)
+        profile.set_xlim(low-pad,high+pad)
         ax.axvline(panel['ga_sequence'], color='#cc552b', linestyle='--', linewidth=1.2)
         title = ax.set_title(panel['model'], fontsize=11, fontweight='bold', loc='left', pad=25)
         median = 'NA' if panel['median'] is None else f"{panel['median']:.1f}"
         stats = ax.text(0, 1.015, f"n = {panel['count']:,}  |  median = {median}  |  GA = {panel['ga_sequence']:g}",
                         transform=ax.transAxes, ha='left', va='bottom', fontsize=8)
         panel_text.append((ax,title,stats))
-        ax.tick_params(labelsize=8); ax.set_xlabel('Sequence bit score', fontsize=8)
+        ax.tick_params(axis='y',labelsize=7);ax.tick_params(axis='x',bottom=False,labelbottom=False)
         ax.set_ylabel('Hit rows', fontsize=8); ax.grid(axis='y', alpha=.16)
         ax.set_axisbelow(True); ax.spines[['top', 'right']].set_visible(False)
-    for ax in list(axes.flat)[len(panels):]:
-        ax.set_visible(False)
     label = 'FINAL — validated merged results' if snapshot['status'] == 'final' else 'IN PROGRESS — partial output snapshot'
     heading = header.text(.5,.5,f"{config['title']}\n{label}\n"
                  f"{len(panels)} models | {snapshot['total_rows']:,} protein–model hit rows | {snapshot['captured_utc'][:19]} UTC\n"
-                 f"{order_label}; independent linear axes.\n"
-                 f"{config['bins']} bins per model; stacked by source database; dashed orange = sequence GA cutoff.",
+                 f"Gray histogram = total hit counts. Colored rows = database score profiles; numbers at right = database hits.\n"
+                 f"Each row is scaled to its own peak; blank = no hits. {config['bins']} shared bins per model; dashed orange = GA cutoff. {order_label}.",
                  fontsize=16, ha='center', va='center')
     legend = legend_ax.legend(handles=[Patch(facecolor=colors[s], label=config['database_labels'].get(s,s)) for s in database_order],
                              loc='center', ncol=6, frameon=False, fontsize=12)
-    fig.tight_layout(h_pad=1.8, w_pad=1.3)
+    fig.tight_layout(h_pad=2.2, w_pad=3.5)
     fig.canvas.draw(); renderer = fig.canvas.get_renderer()
     if heading.get_window_extent(renderer).overlaps(legend.get_window_extent(renderer)):
         raise ValueError('Title and database legend overlap')
@@ -253,6 +268,8 @@ def plot(config, snapshot):
         if title.get_window_extent(renderer).overlaps(stats.get_window_extent(renderer)) or stats.get_window_extent(renderer).overlaps(ax.get_window_extent(renderer)):
             raise ValueError('Model statistics overlap title or plotting area')
     snapshot['layout_validation'] = dict(title_legend_overlap=False, panel_text_plot_overlap=False, checked_models=len(panel_text))
+    snapshot['presentation'] = 'Total-count histogram above separate database score-profile rows'
+    snapshot['database_row_normalization'] = config['database_row_normalization']
     output = Path(config['output']); output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix('.partial.png'); fig.savefig(temp, dpi=config['dpi']); plt.close(fig)
     temp.replace(output)

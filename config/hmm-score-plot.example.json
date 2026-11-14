@@ -30,5 +30,6 @@
     "MetaEuk": "#44AA99",
     "MGV": "#997700",
     "NovelFams": "#000000"
-  }
+  },
+  "database_row_normalization": "within_source_peak"
 }

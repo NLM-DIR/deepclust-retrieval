@@ -191,7 +191,11 @@ Report unique protein IDs separately from protein–model rows, use the establis
 DeepClust source-label classification, and retain counts in the consolidated
 evidence. IMG/VR membership must not be inferred from IMG prefixes alone.
 
-Per-model score histograms stack source-database counts on common bin edges.
+Per-model panels show a gray total-count histogram above separate source-database
+score-profile rows on common bin edges. Set `database_row_normalization` to
+`within_source_peak`: each row is scaled to its own largest bin, with its total
+hit count printed at right. Explain that row intensity does not compare absolute
+abundance between databases; empty rows mean no hits.
 Use the explicit `database_colors` mapping in the plot configuration; preserve
 the same color across all panels, the shared legend and decreasing-hit order.
 The per-source bin counts must sum exactly to each original histogram. Update
