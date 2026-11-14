@@ -11,6 +11,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import time
 
 import matplotlib
@@ -27,6 +28,17 @@ def sha(path):
     return digest.hexdigest()
 
 
+def source_label(protein):
+    """Apply the accession-label rules used by count_deepclust_sources.py."""
+    if '_JGI_' in protein:
+        return 'IMG'
+    if protein.startswith('MGV-GENOME-'):
+        return 'MGV'
+    if re.match(r'^NOV[^_]*_', protein):
+        return 'NovelFams'
+    return protein.split('_', 1)[0]
+
+
 def collect(config):
     models = {}
     for block in Path(config['model_library']).read_text().split('//'):
@@ -38,6 +50,15 @@ def collect(config):
             models[name] = {'accession': fields.get('ACC', ['-'])[0],
                             'ga_sequence': float(fields['GA'][0].rstrip(';'))}
     scores = collections.defaultdict(list)
+    database_hits = collections.Counter()
+    database_proteins = collections.defaultdict(set)
+
+    def add(protein, model, score):
+        scores[model].append(float(score))
+        source = source_label(protein)
+        database_hits[source] += 1
+        database_proteins[source].add(protein)
+
     sources = []
     receipt = None
     if config['input_format'] == 'merged':
@@ -47,7 +68,7 @@ def collect(config):
             raise ValueError('Merged hits are not validated by completion receipt')
         with path.open() as handle:
             for row in csv.DictReader(handle, delimiter='\t'):
-                scores[row['model']].append(float(row['sequence_score']))
+                add(row['target'], row['model'], row['sequence_score'])
         if sum(map(len, scores.values())) != receipt['outputs']['hits']['rows']:
             raise ValueError('Merged row count mismatch')
         sources.append({'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size})
@@ -84,7 +105,7 @@ def collect(config):
                 row = line.split(maxsplit=18)
                 if len(row) < 18:
                     raise ValueError('Malformed complete HMMER row')
-                scores[row[0]].append(float(row[5]))
+                add(row[2], row[0], row[5])
     else:
         raise ValueError('Unsupported input format')
     if set(scores) - set(models):
@@ -104,6 +125,11 @@ def collect(config):
                 metric='Full-sequence bit score; one reported protein-model row',
                 selection='Model-specific sequence/domain GA thresholds; reported hits only',
                 total_rows=sum(p['count'] for p in panels), panels=panels, sources=sources,
+                unique_protein_ids=sum(len(ids) for ids in database_proteins.values()),
+                database_distribution=[dict(source=k, hit_rows=database_hits[k],
+                                            unique_protein_ids=len(database_proteins[k]))
+                                       for k in sorted(database_hits)],
+                database_classification='DeepClust retained accession labels: _JGI_ => IMG; MGV-GENOME- => MGV; NOV-prefix => NovelFams; otherwise first underscore-delimited prefix. No sequence deduplication or IMG/VR membership inference.',
                 model_library_sha256=sha(config['model_library']),
                 completion_receipt_sha256=sha(config['completion_receipt']) if receipt else None)
 
@@ -147,6 +173,38 @@ def plot(config, snapshot):
     snapshot['output'] = str(output); snapshot['png_sha256'] = sha(output)
 
 
+def plot_databases(config, snapshot):
+    rows = sorted(snapshot['database_distribution'],
+                  key=lambda r: (-r['unique_protein_ids'], r['source']))
+    labels = [config['database_labels'].get(r['source'], r['source']) for r in rows]
+    fig, axes = plt.subplots(1, 2, figsize=(16, max(7, len(rows) * .52)), sharey=True)
+    for ax, key, total, color, title in [
+            (axes[0], 'unique_protein_ids', snapshot['unique_protein_ids'], '#287f8e', 'Unique protein IDs with a hit'),
+            (axes[1], 'hit_rows', snapshot['total_rows'], '#b96b35', 'Protein–model hit rows')]:
+        values = [r[key] for r in rows]
+        bars = ax.barh(range(len(rows)), values, color=color, height=.65)
+        ax.set_yticks(range(len(rows)), labels)
+        ax.set_xlim(0, max(values, default=1) * 1.4)
+        ax.bar_label(bars, labels=[f'{v:,} ({100*v/total:.2f}%)' if total else '0' for v in values],
+                     padding=5, fontsize=9)
+        ax.set_title(title, fontsize=13, pad=12)
+        ax.set_xlabel('Count (linear scale)'); ax.grid(axis='x', alpha=.15)
+        ax.set_axisbelow(True); ax.spines[['top', 'right']].set_visible(False)
+        ax.ticklabel_format(axis='x', style='plain'); ax.tick_params(axis='y', length=0)
+    axes[0].invert_yaxis()
+    state = 'FINAL — validated merged results' if snapshot['status'] == 'final' else 'IN PROGRESS — partial output snapshot'
+    fig.suptitle(f"{config['database_title']}\n{state}\n"
+                 f"{snapshot['unique_protein_ids']:,} unique protein IDs | {snapshot['total_rows']:,} hit rows | {snapshot['captured_utc'][:19]} UTC", fontsize=15)
+    fig.text(.5, .025, 'Representative proteins with reported HMM hits only. One protein can match several models.\n'
+             'Sources are retained accession labels, not all biological origins; IMG/VR membership is not separated from IMG.\n'
+             'Sorted by unique protein count. Counts are not deduplicated by amino-acid sequence.', ha='center', fontsize=10)
+    fig.tight_layout(rect=(0, .11, 1, .86), w_pad=3)
+    output = Path(config['database_output']); output.parent.mkdir(parents=True, exist_ok=True)
+    temp = output.with_suffix('.partial.png'); fig.savefig(temp, dpi=config['dpi']); plt.close(fig)
+    temp.replace(output)
+    snapshot['database_output'] = str(output); snapshot['database_png_sha256'] = sha(output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True)
@@ -158,6 +216,8 @@ def main():
         while not Path(config['completion_receipt']).exists():
             time.sleep(config['poll_seconds'])
     snapshot = collect(config); plot(config, snapshot)
+    if 'database_output' in config:
+        plot_databases(config, snapshot)
     snapshot['configuration'] = config; snapshot['script_sha256'] = sha(__file__)
     # Update only this record, preserving compact formatting in the large evidence file.
     path = Path(config['evidence']); text = path.read_text(); key = config['evidence_key']

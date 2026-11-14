@@ -23,6 +23,15 @@ are independent and linear. Set `panel_order: hits_desc` for decreasing hit coun
 (ties by model name), or `model` for alphabetical order. The figure includes reported hits only; a protein
 may contribute a row to several models. No new score or E-value filter is applied.
 
+An optional `database_output` creates a second PNG comparing unique protein IDs
+and protein–model hit rows by retained source label, sorted by unique-ID count.
+Supply `database_title` and `database_labels` (display aliases) explicitly. Source
+classification matches `count_deepclust_sources.py`: IMG/JGI and NovelFams labels
+are grouped; MGV-GENOME is recognized; other prefixes remain visible. IMG/VR
+membership cannot be inferred separately from these labels. These are counts of
+representatives with reported hits, not cluster-expanded counts or unique amino-acid
+sequences. Both charts and their statistics use the same bounded input snapshot.
+
 ## Current launch routes
 
 `launch_nucleotide_jobs.py` uses `retrieve_img_batch.py --config` for IMG and

@@ -44,3 +44,7 @@ and preserve per-model bins/fingerprints in the consolidated evidence. After the
 validated merge completes, rebuild the same PNG from the merged hits and verify
 the completion receipt's checksum and row count. Do not leave an interim plot
 labelled as the final distribution.
+When a source-database chart is configured, rebuild it from the same snapshot.
+Report unique protein IDs separately from protein–model rows, use the established
+DeepClust source-label classification, and retain counts in the consolidated
+evidence. IMG/VR membership must not be inferred from IMG prefixes alone.

@@ -10,6 +10,9 @@
   "dpi": 160,
   "title": "HMM library: score distributions",
   "output": "/path/to/repository/figures/model_score_distributions.png",
+  "database_output": "/path/to/repository/figures/database_distribution.png",
+  "database_title": "HMM hits by source database",
+  "database_labels": {"Mgnify": "MGnify", "metaclust": "Metaclust"},
   "evidence": "/path/to/repository/data/project-evidence.json",
   "evidence_key": "Model_score_distributions"
 }
