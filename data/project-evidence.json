@@ -101,21 +101,21 @@
       },
       "full_build_status": {
         "stage": "scaffolds",
-        "updated": "2026-11-14T15:59:38.050592-05:00",
-        "seconds": 253.50806106394157,
+        "updated": "2026-11-14T16:01:07.700446-05:00",
+        "seconds": 343.15781891392544,
         "source_rows": 8548176522,
-        "source_scan_percent": 6.474498023942421,
-        "source_rows_processed": 553451520,
-        "source_groups_processed": 4504,
+        "source_scan_percent": 8.859309796082847,
+        "source_rows_processed": 757309440,
+        "source_groups_processed": 6163,
         "sorted_rows_processed": 0,
         "output_rows": 0,
-        "temporary_files": 19,
-        "temporary_bytes": 39985283072,
-        "output_bytes": 2067,
+        "temporary_files": 22,
+        "temporary_bytes": 59783872512,
+        "output_bytes": 2065,
         "peaks": {
-          "temporary_bytes": 39985283072,
-          "temporary_files": 19,
-          "combined_bytes": 39985285139
+          "temporary_bytes": 59783872512,
+          "temporary_files": 22,
+          "combined_bytes": 59783874577
         }
       },
       "full_benchmark": {
@@ -616,7 +616,47 @@
         }
       ],
       "pdf_review": "Visually checked validation pages 10\u201311 and MGnify topic page 1; readable tables and no clipping.",
-      "implementation_limit": "Mapping-only adapter and grouped sequence request plan implemented; grouped planner not integrated into full sequence acquisition."
+      "implementation_limit": "Mapping-only adapter and grouped sequence request plan implemented; grouped planner not integrated into full sequence acquisition.",
+      "retired_index_and_pilots_cleanup": {
+        "time": "2026-11-14T16:01:10.551333-05:00",
+        "reason": "User requested removing obsolete completed protein/block index and pilot data",
+        "removed": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/protein_locations.parquet",
+            "bytes": 23983377893,
+            "mtime_ns": 1794687453213739974
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/metadata.parquet",
+            "bytes": 160676004,
+            "mtime_ns": 1794685262277970197
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_locations.parquet",
+            "bytes": 13519970,
+            "mtime_ns": 1794685722319825823
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/links.parquet",
+            "bytes": 27835574,
+            "mtime_ns": 1794689087316490412
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/scaffolds.parquet",
+            "bytes": 105407983,
+            "mtime_ns": 1794689097962752000
+          }
+        ],
+        "preserved": [
+          "Original release metadata",
+          "Current normalized scaffold-first build and its scratch",
+          "Original sequence caches",
+          "Small configurations, measurements and completion/cleanup receipts",
+          "Benchmark sample IDs for comparable new-index measurements"
+        ],
+        "total_bytes": 24290817424
+      },
+      "pilot_artifact_retention": "All pilot Parquet data deleted at user request; receipts and measurements retained"
     },
     "Checkpoint_plot_validation": {
       "status": "passed",
@@ -663,7 +703,7 @@
       "limits": "Synthetic fixtures; no model biology validation or full-release lookup performance claim. See validation document for actual checks."
     },
     "MGnify_global_index_benchmark": {
-      "status": "benchmarking",
+      "status": "stopped",
       "configuration": {
         "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/protein_locations.parquet",
         "metadata_file": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/mgy_proteins_metadata.2026_07.parquet",
@@ -851,7 +891,9 @@
           "metadata_row_groups_read": 1025,
           "metadata_row_groups_total": 69564
         }
-      ]
+      ],
+      "finished": "2026-11-14T16:01:10.607920-05:00",
+      "stop_reason": "User retired the obsolete protein/block index; incomplete benchmark stopped before deleting index data"
     },
     "Centroid_compressed_only_retention_20261114": {
       "removed": "/netmnt/vast01/cbb01/tolstoy/deepclust/centroids.dedup.faa",
@@ -1028,7 +1070,7 @@
         },
         "code_sha256": "9d3b0d7fb06382ec98d17aa81ae1740e605a5e6f829d2da0bb19dded4f0fff85"
       },
-      "storage_scope": "Completed block-locator index retained; batch benchmark in progress; normalized scaffold index is its user-approved replacement under construction.",
+      "storage_scope": "Completed protein/block index and pilot data deleted at user request. Retain receipts and partial benchmark measurements; new normalized build is independent.",
       "raw_key_payload_upper_bound_bytes": 68385412176,
       "superseded_build_cleanup": {
         "reason": "User requested protein-ID index without duplicated metadata fields",
@@ -1150,6 +1192,45 @@
           }
         ],
         "scope": "Index lookup and source-footer estimates only; no source metadata payload read. Concurrent main benchmark may affect timings."
+      },
+      "artifact_retirement": {
+        "time": "2026-11-14T16:01:10.551333-05:00",
+        "reason": "User requested removing obsolete completed protein/block index and pilot data",
+        "removed": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/protein_locations.parquet",
+            "bytes": 23983377893,
+            "mtime_ns": 1794687453213739974
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/metadata.parquet",
+            "bytes": 160676004,
+            "mtime_ns": 1794685262277970197
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_locations.parquet",
+            "bytes": 13519970,
+            "mtime_ns": 1794685722319825823
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/links.parquet",
+            "bytes": 27835574,
+            "mtime_ns": 1794689087316490412
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/scaffolds.parquet",
+            "bytes": 105407983,
+            "mtime_ns": 1794689097962752000
+          }
+        ],
+        "preserved": [
+          "Original release metadata",
+          "Current normalized scaffold-first build and its scratch",
+          "Original sequence caches",
+          "Small configurations, measurements and completion/cleanup receipts",
+          "Benchmark sample IDs for comparable new-index measurements"
+        ],
+        "total_bytes": 24290817424
       }
     },
     "Arch1_metadata_mapping_validation_20261114": {
