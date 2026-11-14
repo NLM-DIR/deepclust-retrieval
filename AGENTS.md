@@ -65,3 +65,14 @@ and the consolidated evidence file. Use explicit configurable path roles in
 examples. Preserve scientific identifiers, release provenance, checksums and
 completed results with their input/snapshot scope. Rebuild topic PDFs and their
 master directory from the canonical source after documentation changes.
+
+## Storage planning
+
+Before a large download, extraction, cache/index build, sort or export, inspect
+existing copies and consumers and estimate additional retained and peak temporary
+space. Follow the shared storage review in
+`skills/deepclust-retrieval/references/batch-protocol.md`. Prefer streaming and
+compressed sources; index requested keys plus minimum source locations rather
+than duplicate metadata. Benchmark bounded pilots, enforce resource/file limits
+and monitor actual growth. Do not delete existing reusable data without explicit
+authorization.

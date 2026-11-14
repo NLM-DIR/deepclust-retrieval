@@ -129,6 +129,90 @@ provider process/validation failure. Exit code 0 can still mean
 Independent jobs cannot write the same provider cache concurrently; an occupied
 provider lock is reported as `provider_cache_in_use` and can be retried later.
 
+## Scaffold accessions and lengths without sequence retrieval
+
+Use the same ID-list entry point with `--mapping-only` when only parent
+accessions and full nucleotide lengths are required:
+
+```bash
+python retrieve_nucleotides.py --mapping-only \
+  --input /path/to/proteins.txt --output /path/to/results \
+  --cache /path/to/common-metadata-cache --config /path/to/providers.json
+```
+
+This mode exports `protein_to_nucleotide.tsv`, `unresolved.tsv`, `report.json`
+and a live `status.json`. It does not export FASTA, retrieve nucleotide sequences,
+translate CDSs, or launch assemblies/searches. Full lengths come from provider
+metadata; CDS coordinates and protein lengths are never substituted. Protein
+sequences may occur incidentally in provider metadata responses but are not used
+for validation or retained in the mapping report.
+
+| Adapter | Mapping and full-length source | Limits |
+|---|---|---|
+| IMG/M | Permanent mapping cache; automatic exact Gene ID search if the taxon is absent; expanded-table metadata and paginated JSON | Browser authentication required for uncached lookups; taxon ambiguity remains unresolved |
+| AGNOSTOS, GTDB-derived IDs | Exact versioned nucleotide accession encoded in the protein ID, checked against NCBI nuccore ESummary | Other AGNOSTOS source namespaces need another metadata adapter; no newer accession version is substituted |
+| NR | Public IPG/coded-by/ELink first; configured internal ID links second; public ESummary and internal full-record lengths | Internal mapping supports versioned WP accessions; public-only operation must be explicitly configured |
+| MGnify | Completed selected-ID index of the pinned occurrence metadata; protein API fallback | The live protein API can omit full contig lengths; API-only parents remain explicitly incomplete |
+
+Other providers return `metadata_only_adapter_unavailable` in this mode. Their
+sequence-retrieval adapters are not silently run. MGnify can index additional
+IDs from an **already local** metadata Parquet file when `prepare_metadata` is
+true and `metadata_parquet` and `cache` are supplied in its provider settings.
+This reuses the resumable bulk index builder once for the whole request, not
+once per protein. It can require a full metadata-column scan. A protein API 404
+is not evidence of absence from every historical release.
+
+For repeated MGnify batches, configure `global_index` to a completed all-protein
+index and `metadata_parquet` to the original release. Build it once with:
+
+```bash
+python scripts/deepclust/providers/mgnify/mgnify_global_index.py \
+  --config /path/to/mgnify-global-index.json
+```
+
+Use `config/mgnify-global-index.example.json` and review storage before setting
+resource limits. The index has one 64-bit column: a reversible encoding of the
+numeric protein ID and source row-group number. Repeated protein/block pairs are
+collapsed; every occurrence remains in the original metadata. It does not copy
+contig names, lengths, assembly IDs or sequences. A lookup binary-searches the
+index's sorted range statistics, reads the matching index blocks, and decodes
+only the referenced original metadata blocks. This format has no page-offset
+indexes in the sampled source blocks, so retrieving a row can require decoding
+its column chunks. Index lookup speed and metadata decoding time are reported
+separately; large scattered batches still incur source I/O.
+
+The builder scans every source protein-ID column once, writes one index Parquet,
+and publishes a completion receipt only after source-coverage, pair-count and
+sorted-range checks. Source size, mtime and Parquet-footer checksums bind the
+index to its release file. Incomplete or mismatched indexes are rejected, never
+used to infer absence. The byte index is reusable across input lists. The
+lookup adapter keeps its index reader open across batches and can use a separate
+provider `mapping_batch_size`; successful mappings are committed to the common
+metadata cache once per batch.
+
+Set `mapping_only.batch_size` and `mapping_only.cache_timeout_seconds` in the
+external configuration. Provider concurrency uses `max_parallel_providers`.
+Each completed batch persists in `CACHE/protein_metadata.sqlite`; verified IMG
+relationships also remain in IMG's common mapping cache, and MGnify occurrences
+remain in its release index. The metadata cache contains no DNA blobs. Its keys
+include provider/source configuration fingerprints. It can be reused from other
+job output directories with compatible configuration.
+
+Every input row survives export, including duplicate inputs and all returned
+parents. Separate taxon/assembly context prevents collisions between identical
+short contig names. Parents with missing lengths are retained and reported.
+Known positives survive partial failures. Conflicting lengths are flagged;
+unresolved/incomplete lookups are retried on resume. No adapter guarantees a
+global census of all historical occurrences. `complete` means the configured
+metadata lookup finished for every input with a length.
+
+HTTP calls retain the existing externally configured retry and pacing policy.
+Authentication failures stop further live IMG batches until the next invocation;
+successful providers remain exported. Resume the identical command after repair.
+A changed input/configuration requires another output directory. Exit code 1
+means the metadata report still has unresolved or incomplete lookups. The design
+uses consolidated SQLite/log/report files, not a file per protein or request.
+
 ## Authorized SRC/MERC searches against LOGAN
 
 `search_logan_proteins.py` runs the same-run LOGAN approach in batches. It requires

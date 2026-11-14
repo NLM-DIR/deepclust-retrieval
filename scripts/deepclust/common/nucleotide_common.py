@@ -102,25 +102,29 @@ def validate_nucleotide(sequence):
 
 
 class Client:
-    def __init__(self, root):
+    def __init__(self, root, runtime=None, contact_email=None):
+        self.runtime = runtime
         self.root = Path(root)
         self.cache = self.root / 'cache'
         self.cache.mkdir(parents=True, exist_ok=True)
         self.rate_cache=Path(os.environ.get('DEEPCLUST_HTTP_RATE_CACHE',str(self.cache)))
         self.rate_cache.mkdir(parents=True,exist_ok=True)
         self.session = requests.Session()
-        self.session.headers['User-Agent'] = f'DeepClust-contig-retrieval/1.0 ({CONTACT_EMAIL})'
+        self.session.headers['User-Agent'] = f'DeepClust-contig-retrieval/1.0 ({contact_email or CONTACT_EMAIL})'
+
+    def option(self, name):
+        return self.runtime[name] if self.runtime is not None else default_value(__file__, name)
 
     def request(self, url, stream=False):
         # Share a host rate limit across all source processes, including NCBI callers.
         host = urllib.parse.urlparse(url).netloc
-        pacing=default_value(__file__,'http_pacing_seconds')
+        pacing=self.option('http_pacing_seconds')
         delay = pacing['ncbi'] if 'ncbi.nlm.nih.gov' in host else pacing['default']
         lock_path = self.rate_cache / ('rate_' + re.sub(r'\W', '_', host))
-        attempts=default_value(__file__,'http_attempts')
-        timeout=tuple(default_value(__file__,'http_timeout_seconds'))
-        transient=default_value(__file__,'http_transient_statuses')
-        backoff=default_value(__file__,'http_backoff_base_seconds')
+        attempts=self.option('http_attempts')
+        timeout=tuple(self.option('http_timeout_seconds'))
+        transient=self.option('http_transient_statuses')
+        backoff=self.option('http_backoff_base_seconds')
         if attempts<1:raise ValueError('HTTP attempts must be positive')
         for attempt in range(attempts):
             with lock_path.open('a+') as lock:

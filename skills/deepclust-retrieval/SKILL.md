@@ -35,6 +35,15 @@ and distinguish methods attempted from those unavailable. Respect existing
 bulk-download/file-count approvals. Do not substitute protein length times
 three for an observed full nucleotide contig/scaffold length.
 
+
+## Review storage before large operations
+
+Before large downloads, extraction, indexing, sorting or exports, apply the
+[shared storage review](references/batch-protocol.md#storage-review-before-large-operations):
+check existing copies, estimate retained and peak temporary space, minimize
+duplication, and monitor actual growth. Prefer compressed sources and streaming.
+Do not duplicate metadata into an index when a key and source locator suffice.
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
@@ -267,3 +276,14 @@ rule permits X and excludes only length >100,000; X counting/listing is cancelle
 For multiple HMMs, such as the recombinase library, read
 [the library-scan procedure](references/hmm-library-scans.md). It distinguishes
 hmmscan statistics, streaming, model cutoffs and the separate scan projects.
+
+## Mapping-only requests
+
+When only scaffold/nucleotide accessions and full lengths are requested, use
+`retrieve_nucleotides.py --mapping-only` with explicit input, output, common
+metadata-cache and provider-config paths. This mode does not download nucleotide
+sequences. Its adapters currently cover IMG/M, NR, GTDB-derived AGNOSTOS IDs and
+MGnify; other providers are explicitly reported as unsupported in this mode.
+Do not substitute the full-sequence path or a CDS span for a missing full length.
+Read the mapping-only section of the repository's `docs/workflow.md` for cache,
+resume, occurrence scope and the optional existing-local-MGnify-metadata scan.

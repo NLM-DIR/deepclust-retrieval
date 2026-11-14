@@ -16,6 +16,17 @@ entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
 
 
 class ProteinIdEntrypointTests(unittest.TestCase):
+    def test_provider_cache_override_reuses_existing_metadata_location(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            shared=root/'existing_mgnify'
+            cfg=dict(providers={'mgnify':dict(cache=str(shared),prepare_metadata=True)})
+            plan=entry.make_plan('mgnify',cfg,root/'run',root/'new_cache',root/'sources.json',root/'defaults.json')
+            for command in plan['commands']:
+                self.assertIn(str(shared),command)
+                self.assertNotIn(str(root/'new_cache/mgnify'),command)
+            self.assertFalse(shared.exists())
+
     def test_nr_requires_explicit_capability_and_uses_combined_route(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);internal=root/'internal.json'

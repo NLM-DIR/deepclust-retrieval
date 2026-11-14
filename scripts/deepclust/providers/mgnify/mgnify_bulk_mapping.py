@@ -223,10 +223,11 @@ def download(root, url, workers=4, chunk_bytes=256 * 2**20):
         db.close()
 
 
-def build_mapping(root, parquet_path, proteins_path):
+def build_mapping(root, parquet_path, proteins_path, release=None):
     import pyarrow as pa
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
+    release = RELEASE if release is None else release
     requested = {}
     with proteins_path.open() as handle:
         for row in csv.DictReader(handle, delimiter='\t'):
@@ -238,7 +239,7 @@ def build_mapping(root, parquet_path, proteins_path):
     source_stat = parquet_path.stat()
     key = hashlib.sha256(json.dumps([request_hash, str(parquet_path.resolve()),
                                    source_stat.st_size, source_stat.st_mtime_ns]).encode()).hexdigest()
-    db = sqlite3.connect(root / ('occurrences.' + RELEASE + '.sqlite'))
+    db = sqlite3.connect(root / ('occurrences.' + release + '.sqlite'))
     db.execute('PRAGMA journal_mode=WAL')
     db.execute('CREATE TABLE IF NOT EXISTS occurrences(occurrence_id INTEGER PRIMARY KEY,protein_id INTEGER,payload TEXT)')
     db.execute('CREATE INDEX IF NOT EXISTS occurrence_protein ON occurrences(protein_id)')
@@ -278,7 +279,7 @@ def build_mapping(root, parquet_path, proteins_path):
         count = db.execute('SELECT COUNT(*) FROM occurrences WHERE protein_id=?', (protein,)).fetchone()[0]
         found += bool(count)
         db.execute('INSERT OR REPLACE INTO searched VALUES (?,?,?)', (protein, key, count))
-    receipt = dict(release=RELEASE, requested=len(requested), found=found, not_found=len(requested)-found,
+    receipt = dict(release=release, requested=len(requested), found=found, not_found=len(requested)-found,
                    parquet=str(parquet_path), request_sha256=request_hash, completed=now())
     db.execute('INSERT OR REPLACE INTO builds VALUES (?,?,?,?)',
                (key, parquet.metadata.num_row_groups, 'complete', json.dumps(receipt)))

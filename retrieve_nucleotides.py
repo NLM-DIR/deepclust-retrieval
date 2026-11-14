@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One entry point: protein IDs -> official nucleotide mappings and full FASTA."""
+"""Protein IDs -> official nucleotide mappings; --mapping-only reports IDs/lengths."""
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -139,7 +139,7 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
         result['blocked_reason']='provider_not_configured';return result
     if not settings.get('enabled',True):
         result['blocked_reason']='provider_disabled';return result
-    directory=cache/provider
+    directory=Path(settings.get('cache') or cache/provider).resolve()
     def command(script,*args):
         return [sys.executable,'-u',str(script_path(script)),*map(str,args),
                 '--sources-file',str(sources),'--defaults-file',str(defaults)]
@@ -362,12 +362,16 @@ def main(argv=None):
     for name in ['input','output','cache','config']:parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--provider',choices=SOURCES,help='Explicit provider for otherwise ambiguous native IDs')
     parser.add_argument('--plan',action='store_true',help='Inspect provider commands and blocked configurations without downloads or output creation')
+    parser.add_argument('--mapping-only',action='store_true',help='Resolve nucleotide identifiers and full lengths using metadata only; do not retrieve sequences')
     args=parser.parse_args(argv);cfg=json.loads(args.config.read_text())
     if cfg['max_parallel_providers']<1 or cfg['progress_seconds']<=0:parser.error('Invalid concurrency/progress settings')
     if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',cfg['contact_email']):parser.error('Configure your contact_email')
     rows=read_ids(args.input,args.provider);grouped=defaultdict(list);seen=set()
     for protein,provider in rows:
         if (protein,provider) not in seen:grouped[provider].append(protein);seen.add((protein,provider))
+    if args.mapping_only:
+        from scripts.deepclust.retrieval.metadata_mapping import run as metadata_run
+        return metadata_run(args,cfg,rows)
     output=args.output.resolve();root=output/'work';cache_root=args.cache.resolve()
     defaults=Path(cfg['defaults_file']).resolve() if cfg.get('defaults_file') else SCRIPTS/'runtime_defaults.json'
     sources=root/'source_settings.json'
@@ -387,7 +391,9 @@ def main(argv=None):
         source_data.setdefault('nucleotide_common.py',{})['CONTACT_EMAIL']=cfg['contact_email']
         identity=dict(input_sha256=sha(args.input),config=cfg,provider=args.provider,
                       defaults_sha256=sha(defaults),source_overrides=source_data)
-        for provider in grouped:(cache_root/provider).mkdir(exist_ok=True)
+        for provider in grouped:
+            settings=cfg['providers'].get(provider,{})
+            Path(settings.get('cache') or cache_root/provider).mkdir(parents=True,exist_ok=True)
         cache=Cache(cache_root/'protein_nucleotide.sqlite');outcomes={};runs={};started=now()
         try:
             pending={};needed={}

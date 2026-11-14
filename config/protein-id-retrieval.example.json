@@ -27,7 +27,11 @@
     },
     "mgnify": {
       "enabled": true,
-      "prepare_metadata": true
+      "prepare_metadata": true,
+      "cache": null,
+      "metadata_parquet": null,
+      "global_index": null,
+      "mapping_batch_size": 1000
     },
     "agnostos": {
       "enabled": true,
@@ -62,5 +66,9 @@
     "nov2m07a": {
       "enabled": true
     }
+  },
+  "mapping_only": {
+    "batch_size": 50,
+    "cache_timeout_seconds": 60
   }
 }

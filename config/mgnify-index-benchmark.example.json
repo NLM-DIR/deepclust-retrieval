@@ -1,0 +1,15 @@
+{
+  "index": "/PATH/TO/protein_locations.parquet",
+  "metadata_file": "/PATH/TO/metadata.parquet",
+  "output": "/PATH/TO/benchmark.json",
+  "sample_groups": 100,
+  "ids_per_group": 10,
+  "batch_sizes": [
+    1,
+    50,
+    1000
+  ],
+  "repeats": 2,
+  "poll_seconds": 30,
+  "wait_timeout_seconds": 86400
+}

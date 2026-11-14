@@ -107,3 +107,39 @@ and exports complete records with unresolved occurrences preserved. Missing
 supplied AA no longer causes a false sequence-mismatch error; callers providing
 AA still retain that check. This does not integrate historical recovery outputs
 or establish all-release completeness. No translation is performed.
+
+
+## Storage planning requirement
+
+Before large transfers, extraction or indexes, apply the shared batch contract's
+Storage review before large operations. Reuse permanent sources and existing
+indexes, estimate retained and peak temporary bytes, prefer streaming, and avoid
+copying metadata fields or full sequence files merely for lookup convenience.
+Capture planned versus actual storage in the run receipt and consolidated evidence.
+
+
+## Global protein-ID lookup without duplicated metadata
+
+Use `mgnify_global_index.py` and `config/mgnify-global-index.example.json` to index
+all source protein IDs, not only previously requested/cached IDs. The single
+packed integer column encodes numeric protein ID and metadata row-group number.
+Distinct protein/block pairs retain all occurrences through the original Parquet.
+Do not copy contig names, lengths or assembly fields into this index. Source block
+offsets already exist in the Parquet footer; sampled blocks lack page indexes.
+`GlobalIndex.lookup` groups reads by source block and returns its full metadata
+rows. A completed, matching source/index receipt is mandatory. The root entry
+point's mapping-only MGnify settings accept `global_index`, `metadata_parquet` and
+a bounded `mapping_batch_size`; the reader is reused throughout the provider run.
+Measure complete metadata retrieval time as well as index search speed.
+
+
+Use `benchmark_mgnify_index.py --config CONFIG` with
+`config/mgnify-index-benchmark.example.json` after publication, or while the
+builder holds its lock. The benchmark waits for a completed matching receipt,
+then measures opening and repeated end-to-end metadata lookups for configured
+batch sizes. It samples IDs across source blocks, verifies every returned row
+and sampled source occurrence, and checks a known out-of-range ID. Report index
+size and process peak RSS. First-pass timings are not controlled cold-cache
+measurements; OS/NFS caches are not flushed. This validation does not independently
+rescan the entire release for omitted occurrences. It writes one small report,
+without copying source metadata or creating files per protein.

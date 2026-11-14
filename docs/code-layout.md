@@ -2,6 +2,69 @@
 
 The root commands are stable user entry points. Maintained helpers are grouped below `scripts/deepclust/`; imports use their explicit package names. Each helper can still be run by its file path from any working directory.
 
+## Repository at a glance
+
+```text
+deepclust-retrieval/
+├── retrieve_nucleotides.py     Protein IDs → nucleotide records or parent metadata
+├── search_diamond_shards.py   Farm DIAMOND search and validated shard merging
+├── search_hmm_shards.py       Farm HMM search and validated shard merging
+├── scripts/deepclust/
+│   ├── acquisition/           Download and verify published DeepClust assets
+│   ├── indexing/              DeepClust accession and cluster indexes
+│   ├── hashing/               Sequence hashes and NR comparisons
+│   ├── search/                DIAMOND, TBLASTN, cluster expansion and evaluation
+│   ├── hmm/                   HMM scans, checkpoints and progress reporting
+│   ├── retrieval/             Batch dispatch and consolidated outputs
+│   ├── providers/             Database-specific access and cache implementations
+│   ├── common/                Shared HTTP, configuration and persistence code
+│   ├── audit/                 Completeness and provenance checks
+│   ├── plots/                 Reproducible scientific figures
+│   └── layout.json            Registry of maintained helper paths
+├── src/deepclust/             Compiled streaming utilities
+├── config/                    External configuration examples
+├── tests/                     Fixtures and regression checks
+├── tools/                     Documentation and report builders
+├── docs/                      Human-readable procedures and report sources
+├── reports/                   Master PDF, topic PDFs and validation PDF
+├── figures/                   Figures and editable diagram sources
+├── alignments/                Retained example alignments
+├── data/project-evidence.json Consolidated statistics and result provenance
+└── skills/                    Reusable procedures and provider investigation memos
+```
+
+Large databases, source metadata, indexes, sequence caches, credentials and job
+outputs live outside the repository. Their paths are supplied through explicit
+configuration. The repository stores the code and evidence needed to reproduce
+and interpret results; it does not contain copies of the multi-terabyte data.
+
+## Where to start
+
+| Task | Entry point or guide |
+|---|---|
+| Retrieve nucleotide records from a list of protein IDs | Root [`retrieve_nucleotides.py`](../retrieve_nucleotides.py); see [workflow](workflow.md) |
+| Retrieve only parent accessions and full scaffold lengths | Same command with `--mapping-only`; implementation in `retrieval/metadata_mapping.py` |
+| Search DeepClust with DIAMOND | Root [`search_diamond_shards.py`](../search_diamond_shards.py) |
+| Search with an HMM library | Root [`search_hmm_shards.py`](../search_hmm_shards.py) |
+| Look up MGnify proteins in local release metadata | `providers/mgnify/mgnify_global_index.py`; benchmark with `benchmark_mgnify_index.py` |
+| Run or resume HMM searches | `hmm/`; see [HMM library procedure](../skills/deepclust-retrieval/references/hmm-library-scans.md) |
+| Understand provider access and limitations | The matching directory under `providers/` and memo under `skills/deepclust-*/references/` |
+| Read project results | [Report source](project-report.md), [master PDF](../reports/project_report.pdf), and [consolidated evidence](../data/project-evidence.json) |
+| Review validation performed | [Validation description](img-retrieval-validation.md) and [validation PDF](../reports/img-retrieval-validation.pdf) |
+
+The root retrieval command separates provider routing from database-specific
+access. `retrieval/` coordinates batches and exports results; `providers/` resolves
+identifiers and uses persistent caches; `common/` supplies shared operations.
+Provider-specific indexes belong with their provider, while general DeepClust
+accession/cluster indexing belongs in `indexing/`.
+
+Runtime settings and source releases remain in external JSON configuration.
+Experiment inputs, paths and credentials must not become hardcoded script defaults.
+Reusable methods belong in `docs/` and `skills/`; run-specific paths, counts and
+completion receipts belong in the evidence record and external run directories.
+
+## Script directory responsibilities
+
 | Directory | Responsibility |
 |---|---|
 | `common/` | HTTP/cache primitives, shared retrieval records and external configuration |
@@ -217,6 +280,8 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [audit_mgnify_occurrences.py](../scripts/deepclust/providers/mgnify/audit_mgnify_occurrences.py) | Compare every requested MGnify occurrence with persisted full-contig links. |
 | [index_mgnify_cached_assemblies.py](../scripts/deepclust/providers/mgnify/index_mgnify_cached_assemblies.py) | Inventory all reusable MGnify assembly FASTA indexes from cached receipts. |
 | [index_mgnify_legacy_headers.py](../scripts/deepclust/providers/mgnify/index_mgnify_legacy_headers.py) | Index original MGYP gene headers from checksum-verified historical exports. |
+| [mgnify_global_index.py](../scripts/deepclust/providers/mgnify/mgnify_global_index.py) | Index all protein IDs to original metadata blocks without copying scaffold fields. |
+| [benchmark_mgnify_index.py](../scripts/deepclust/providers/mgnify/benchmark_mgnify_index.py) | Benchmark completed index lookups and verify returned source metadata. |
 | [mgnify_bulk_mapping.py](../scripts/deepclust/providers/mgnify/mgnify_bulk_mapping.py) | Resume a release metadata download, then index requested MGYP occurrences. |
 | [probe_mgnify_legacy.py](../scripts/deepclust/providers/mgnify/probe_mgnify_legacy.py) | Cache checksum-pinned MGnify legacy TSVs and scan exact protein IDs. |
 | [recover_mgnify_legacy_cached.py](../scripts/deepclust/providers/mgnify/recover_mgnify_legacy_cached.py) | Recover full cached MGnify parents from exact historical contig identifiers. |
@@ -254,6 +319,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 |---|---|
 | [export_nucleotide_hit_rows.py](../scripts/deepclust/retrieval/export_nucleotide_hit_rows.py) | Attach nucleotide retrieval records to every original BLAST row without dropping failures. |
 | [launch_nucleotide_jobs.py](../scripts/deepclust/retrieval/launch_nucleotide_jobs.py) | Launch resumable, independent retrieval workers for every prepared source. |
+| [metadata_mapping.py](../scripts/deepclust/retrieval/metadata_mapping.py) | Batch protein-to-parent accession and length retrieval without downloading DNA. |
 | [prepare_nucleotide_jobs.py](../scripts/deepclust/retrieval/prepare_nucleotide_jobs.py) | Split expanded DIAMOND rows by protein source and prepare ranked retrieval tasks. |
 
 ### search

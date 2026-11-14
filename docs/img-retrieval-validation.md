@@ -1,5 +1,5 @@
 ---
-title: "IMG retrieval: tests and validation"
+title: "Protein mapping and IMG retrieval: tests and validation"
 author: "DeepClust retrieval project"
 date: "14 November 2026"
 ---
@@ -345,6 +345,63 @@ Source: [test_imgvr_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retri
 - Native FAI offsets and invalid wrapping.
 - Full original scaffold coverage requires same source.
 - BGZF catalogue and random access reuse.
+
+# Metadata-only batch validation
+
+The metadata-only entry point resolves protein accessions to full parent IDs and
+lengths. It does not fetch nucleotide sequences or translate CDSs. This review
+extends the earlier IMG validation; it does not reclassify the earlier full-FASTA
+experiment as metadata-only. Canonical evidence is
+`Arch1_metadata_mapping_validation_20261114` in `data/project-evidence.json`.
+
+## What the added tests check
+
+| Check | Required behavior |
+|---|---|
+| Thousands of inputs | Process 5,001 unique synthetic proteins in bounded batches; retain repeated input rows and two parents per protein, with fewer than 20 fixture files |
+| Restart | A failed middle batch does not stop a later batch; repeating the command retries only incomplete proteins |
+| Provider isolation | A missing provider configuration file does not prevent another provider from completing |
+| Durable metadata | Positive mappings survive transient failures and are reusable in a different output directory |
+| Length validity | Reject zero, negative, fractional, boolean and nonnumeric lengths; never substitute CDS span |
+| Exact versions | Do not substitute a newer NCBI nucleotide accession version |
+| NR order | Complete public IPG mapping before internal ID queries; preserve the union |
+| Authentication | Stop further live IMG batches after a confirmed browser authentication failure |
+| No nucleotide acquisition | The metadata client rejects file downloads and nucleotide efetch |
+| Input provenance | Reject reuse of an output directory for a different input/configuration |
+| MGnify occurrences | A completed release index returns every saved occurrence without HTTP |
+| Global MGnify index | Cover every source row, collapse only duplicate protein/block references, preserve all occurrences, reject changed sources/incomplete indexes, and use a single packed index column |
+
+The metadata-only suite has 12 tests; the global-index suite has three tests.
+Regression checks also passed for IMG (110), NR (23), prior MGnify tests (27),
+and the existing ID-list entry point (11). These are fixture checks; they do not
+establish provider availability for every accession.
+
+## Live Arch1 lookup
+
+A fixed snapshot of the still-running Arch1 scan contained 10 unique proteins:
+five IMG, three AGNOSTOS/GTDB, one MGnify and one NR. All ten received an official
+parent accession and full scaffold length. No nucleotide sequences were downloaded
+and no translation was performed. The MGnify release returned a full contig
+length of 2,145 nt for MGYP001320896385. The initial selected-ID metadata scan
+was slow because it examined the release's protein-ID column; it motivated the
+separate all-protein index, not a repeated per-protein scan.
+
+A second output directory reused the common metadata cache and completed in
+2.13 seconds with identical mapping-table checksums. This measures cache reuse,
+not uncached provider or global-index speed. The full input list, provider/source
+configuration, source and output fingerprints, and validation receipts are linked
+from the consolidated evidence. The HMM scan may subsequently add more Arch1 hits.
+
+## Global-index pilot and limits
+
+The compact pilot covered 4,915,200 metadata rows and produced 4,908,662 unique
+protein/block references in a 13,519,970-byte index. It contained no duplicated
+scaffold metadata. A 4,000-protein lookup recovered 4,229 occurrences in 1.96
+seconds; a repeated lookup took 1.89 seconds. One protein took 0.067 seconds.
+These timings include reading the original pilot metadata blocks, and are **not**
+a benchmark of the final all-release index. The test checks exact returned
+relationships and source positions, not nucleotide sequence identity. Final
+index size and full-release performance must be measured after completion.
 
 # Provider references
 

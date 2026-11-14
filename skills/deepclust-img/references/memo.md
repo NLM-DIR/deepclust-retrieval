@@ -477,3 +477,23 @@ worker retains five-second request pacing; waves retain a five-second pause.
 Only the coordinator writes SQLite. A numeric gene with an empty returned taxon
 is reported as taxon_not_returned; no taxon or name is guessed. Successful
 batches are checkpointed even when another batch fails authentication.
+
+
+## Metadata-only batch entry point
+
+`retrieve_nucleotides.py --mapping-only` uses exact protein-ID taxon discovery
+and the expanded table to return scaffold IDs and full lengths. It reuses the
+permanent IMG mapping cache; it does not read/download sequence objects, invoke
+FASTA export or use a browser cart. Taxon lookup queries the provider/protein
+index for requested IDs instead of scanning all cached relationships per batch.
+Authentication and missing-parent failures remain distinct. General command,
+configuration and supported-provider limits are in `docs/workflow.md`.
+
+
+## Storage planning requirement
+
+Before large transfers, extraction or indexes, apply the shared batch contract's
+Storage review before large operations. Reuse permanent sources and existing
+indexes, estimate retained and peak temporary bytes, prefer streaming, and avoid
+copying metadata fields or full sequence files merely for lookup convenience.
+Capture planned versus actual storage in the run receipt and consolidated evidence.

@@ -6,6 +6,17 @@ based on `config/accession-index.example.json`. Read only `f0` (accession) and
 duplicate rows and multiple memberships. The smaller `SeqIdMapClustId.parquet`
 cannot prove absence from the complete sequence population.
 
+## Storage design comes before the build
+
+Apply the shared batch contract's storage review before indexing. Determine
+whether the original file already exposes usable block/page offsets. A protein
+lookup index should store the protein key and minimum source locator, not a
+second copy of scaffold names, lengths, assemblies or sequences. Deduplicate
+repeated key/block pairs when the same source block can supply all occurrences.
+Pilot the design, estimate final and peak spill storage at full population size,
+and set explicit resource ceilings before launching. Measure lookup time as well
+as size; distinguish index-search time from decoding the original source blocks.
+
 ## File count requires permission
 
 Estimate files across every worker and stage, including fragments, spills, logs

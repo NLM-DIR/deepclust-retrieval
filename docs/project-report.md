@@ -125,6 +125,15 @@ python retrieve_nucleotides.py --input proteins.txt --output results \
   --cache /path/to/shared-cache --config /path/to/retrieval.json
 ```
 
+For scaffold accessions and full lengths **without nucleotide retrieval**, add
+`--mapping-only`. This uses metadata adapters for IMG/M, NR, GTDB-derived
+AGNOSTOS IDs and MGnify, preserves every input and returned parent, and reports
+missing lengths explicitly. It uses the permanent `protein_metadata.sqlite`
+cache and existing provider indexes, creates no FASTA, and never substitutes a
+CDS span for full scaffold length. An already cached MGnify release can be scanned
+once to index a new request. Other providers are explicitly unsupported in this
+metadata-only mode; their sequence-download routes are not invoked.
+
 The configuration template is `config/protein-id-retrieval.example.json`.
 Independent providers can run in parallel. The common SQLite cache retains
 verified nucleotide bytes, identifiers, evidence and outcomes across jobs.
@@ -1591,6 +1600,15 @@ Cache: `${IMG_VR_CACHE}/`. `imgvr_cached_contigs.py` connects protein-membership
 ### Source-project access limitations
 
 ## MGnify: complete occurrence lookup, source assemblies and release misses
+
+For repeated protein-ID lookups, the all-protein metadata index stores only
+protein/block references in one packed integer column. It does not duplicate
+scaffold names, lengths or assembly metadata. The resolver reads those fields
+from the referenced blocks of the original Parquet, preserving all occurrences.
+A completion receipt and source fingerprint are required before using the index.
+The builder and external configuration are documented in `docs/workflow.md`;
+ongoing build state and measured storage belong in the consolidated evidence.
+
 
 The original acquisition queue finished with **41,316 retrieved proteins and 53,328 full contigs**, **27** cases then labeled as requiring an unresolved processed-assembly route, and **7,882** proteins absent from the selected occurrence table. The November 9 targeted recovery increased coverage to **41,343 proteins, 53,374 full contigs and 56,306 official occurrence links**. All occurrence-mapped inputs now have their listed occurrences recovered; the 7,882 occurrence-release misses remain unresolved. This is not complete nucleotide coverage of all 49,225 inputs.
 

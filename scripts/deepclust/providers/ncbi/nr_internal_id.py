@@ -138,7 +138,7 @@ def cached_record(args,row,public_client=None):
         retrieval_attempts=metadata.get('attempts',[]),nucleotide_cache_receipt=str(receipt))
 
 
-def internal_links(args,accessions):
+def internal_links(args,accessions,retain_query_files=True):
     links={a:[] for a in accessions};errors={};all_rows=[]
     supported=[a for a in accessions if re.fullmatch(r'WP_\d+\.\d+',a)]
     try:
@@ -149,12 +149,13 @@ def internal_links(args,accessions):
         return links,{a:error_text(error) for a in supported},all_rows
     for offset in range(0,len(supported),args.batch_size):
         batch=supported[offset:offset+args.batch_size];sql=make_query(batch);stem=args.output/('query_'+str(offset))
-        stem.with_suffix('.sql').write_text(sql)
+        if retain_query_files:stem.with_suffix('.sql').write_text(sql)
         try:
             process=subprocess.run([str(args.sql_client),'-S',args.server,'-D',args.database,'-U',args.user,'-P',password],
                 input=sql,text=True,capture_output=True,timeout=args.query_timeout)
-            stem.with_suffix('.stdout').write_text(process.stdout);stem.with_suffix('.stderr').write_text(process.stderr)
-            if process.returncode or process.stderr.strip():raise RuntimeError('Internal ID query failed; see saved query stderr')
+            if retain_query_files:
+                stem.with_suffix('.stdout').write_text(process.stdout);stem.with_suffix('.stderr').write_text(process.stderr)
+            if process.returncode or process.stderr.strip():raise RuntimeError('Internal ID query failed')
             rows=parse_rows(process.stdout)
             if any(row['protein_accession'] not in batch for row in rows):raise ValueError('Database returned an unrequested protein version')
             for row in rows:links[row['protein_accession']].append(row)

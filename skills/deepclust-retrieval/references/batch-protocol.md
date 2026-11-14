@@ -1,5 +1,32 @@
 # Shared batch retrieval contract
 
+
+## Storage review before large operations
+
+The user requires a storage-consumption review before every large download,
+extraction, cache build, index, sort or derived-data export. Inspect existing
+copies and consumers first. Record expected additional retained bytes, temporary
+and spill bytes, peak simultaneous disk use, free space, file counts and retention
+in the run plan/receipt. Distinguish estimates, configured ceilings and actual
+allocation. Do not launch a large operation with an unexamined storage plan.
+
+Reuse existing source files and compatible global indexes. Prefer streaming
+decompression and retain compressed sources; do not materialize a whole FASTA
+merely to feed another tool when it can be streamed. Index only the requested
+lookup keys plus the minimum locator needed to reach existing records. Do not
+duplicate sequences or metadata fields for convenience. Check the source format's
+existing offsets and indexes before designing another index. Benchmark a bounded
+pilot and extrapolate storage before full-scale execution; disclose uncertainty.
+An unspecified tradeoff that materially increases retained storage needs the
+user's decision under the existing decision rule.
+
+Bound temporary disk and file growth, monitor actual usage, and stop a producer
+whose growth materially exceeds the plan. Remove only owned temporary data after
+validated publication and within the user's authorized cleanup scope. Existing
+user data and reusable caches require explicit deletion authorization. Record
+what was retained and reclaimed. The separate requirement to ask before creating
+thousands of files still applies across all workers and stages.
+
 ## Connection and failure diagnosis
 
 Check the intended live access route first, including authentication response
@@ -161,3 +188,15 @@ Independent providers may run concurrently. NR uses public interfaces for extern
 users; configured IMG/VR indexes augment IMG/M. Viral regions and original reads
 are retained as typed records and do not count as full original scaffolds. No
 translation is performed. See docs/workflow.md for capabilities and limitations.
+
+
+## Metadata-only parent mapping
+
+The root entry point's `--mapping-only` mode uses one permanent
+`protein_metadata.sqlite` database plus consolidated report/log files. It preserves
+duplicate inputs, multiple parents, taxon/assembly context and typed incomplete
+results. Repeating a compatible request skips complete positives and retries
+incomplete results. Source metadata remains authoritative; no translation or
+nucleotide download is part of this mode. See `docs/workflow.md` for the four
+implemented adapter families and their limits. A larger-batch fixture exercises
+thousands of IDs without creating files per protein; live validation is narrower.

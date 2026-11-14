@@ -40,6 +40,15 @@ and distinguish methods attempted from those unavailable. Respect existing
 bulk-download/file-count approvals. Do not substitute protein length times
 three for an observed full nucleotide contig/scaffold length.
 
+
+## Review storage before large operations
+
+Before large downloads, extraction, indexing, sorting or exports, apply the
+[shared storage review](../deepclust-retrieval/references/batch-protocol.md#storage-review-before-large-operations):
+check existing copies, estimate retained and peak temporary space, minimize
+duplication, and monitor actual growth. Prefer compressed sources and streaming.
+Do not duplicate metadata into an index when a key and source locator suffice.
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
@@ -161,3 +170,12 @@ worker retains five-second request pacing; waves retain a five-second pause.
 Only the coordinator writes SQLite. A numeric gene with an empty returned taxon
 is reported as taxon_not_returned; no taxon or name is guessed. Successful
 batches are checkpointed even when another batch fails authentication.
+
+## Scaffold identifiers and lengths only
+
+For a protein list requiring only parent identifiers and full scaffold lengths,
+use `retrieve_nucleotides.py --mapping-only`. Its IMG adapter calls the existing
+taxon discovery and expanded-table mapper, persists common mappings and exports
+metadata without calling scaffold export/download code. Supply the same common
+IMG mapping/project/catalogue paths and browser settings. No sequence cache or
+FASTA output is needed for this mode.

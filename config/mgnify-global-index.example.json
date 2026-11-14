@@ -1,0 +1,13 @@
+{
+  "metadata_file": "/ABS/MGnify_cache/mgy_proteins_metadata.RELEASE.parquet",
+  "index": "/ABS/MGnify_cache/global_index_RELEASE/protein_locations.parquet",
+  "temporary_directory": "/ABS/MGnify_cache/global_index_RELEASE/scratch",
+  "memory_limit": "16GB",
+  "threads": 4,
+  "max_temp_directory_size": "200GB",
+  "minimum_free_bytes": 300000000000,
+  "max_files": 32,
+  "progress_seconds": 5,
+  "row_group_size": 32768,
+  "compression": "ZSTD"
+}

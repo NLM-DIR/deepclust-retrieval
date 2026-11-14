@@ -753,3 +753,15 @@ from the selected source BLAST volume, verifies exact titles/lengths and shared
 Parquet sequences, and saves all added sequences with source OIDs. It distinguishes
 extra accession aliases from genuinely new sequences and derives replay scope
 from the source-selection manifest. It performs no new DIAMOND search.
+
+
+### All-protein MGnify metadata index
+
+`providers/mgnify/mgnify_global_index.py --config /absolute/index.json` builds a
+compact index over every protein ID in the local release. Use
+`config/mgnify-global-index.example.json`. Its one integer column contains unique
+protein-ID/source-block references; full metadata stays in the original Parquet.
+The root `retrieve_nucleotides.py --mapping-only` uses it through MGnify provider
+settings `global_index`, `metadata_parquet` and `mapping_batch_size`. Both index
+and source identities must match a completed receipt. See the workflow guide for
+storage planning, failure reporting and occurrence scope.

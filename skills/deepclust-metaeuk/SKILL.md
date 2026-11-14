@@ -5,6 +5,15 @@ description: "Retrieve source nucleotide records from MetaEuk protein accessions
 
 # MetaEuk retrieval
 
+
+## Review storage before large operations
+
+Before large downloads, extraction, indexing, sorting or exports, apply the
+[shared storage review](../deepclust-retrieval/references/batch-protocol.md#storage-review-before-large-operations):
+check existing copies, estimate retained and peak temporary space, minimize
+duplication, and monitor actual growth. Prefer compressed sources and streaming.
+Do not duplicate metadata into an index when a key and source locator suffice.
+
 ## User decision rule
 
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**

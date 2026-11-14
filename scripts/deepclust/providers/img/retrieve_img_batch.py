@@ -89,8 +89,12 @@ def import_exports(specs, wanted, mappings, sequences, report, progress_interval
 
 def resolve_taxa(proteins,mappings,project_cache,catalogue):
     result={};known=defaultdict(set)
-    for p,t in mappings.db.execute('select distinct protein,taxon from relationships where quality="verified"'):
-        known[p].add(t)
+    # Use the existing provider/protein index. A small batch must not repeatedly
+    # scan every relationship accumulated by previous projects.
+    for protein in proteins:
+        for (taxon,) in mappings.db.execute('select distinct taxon from relationships '
+                'where provider="IMG" and protein=? and quality="verified"', (protein,)):
+            known[protein].add(taxon)
     aliases=dict(project_cache.db.execute('select alias,project_key from aliases'))
     gold=sqlite3.connect(Path(catalogue).resolve().as_uri()+'?mode=ro',uri=True)
     try:

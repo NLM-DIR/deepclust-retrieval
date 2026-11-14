@@ -205,5 +205,9 @@
   },
   "manage_img_restoration.py": {
     "capacity_url": "https://files.jgi.doe.gov/whoami/"
+  },
+  "metadata_mapping.py": {
+    "ncbi_summary_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+    "mgnify_protein_url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/{accession}"
   }
 }
