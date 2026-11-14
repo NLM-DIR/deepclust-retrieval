@@ -108,6 +108,7 @@ def verify_inputs(run, manifest, task):
 
 
 def resume(cfg, task):
+    if task in cfg.get('excluded_tasks',[]):raise ValueError('Shard explicitly excluded from continuation')
     run=Path(cfg['run']);base=f'shard_{task:03d}';prefix=run/base
     receipt=run/(base+'.complete.json')
     if receipt.exists():raise ValueError('Refusing to modify a completed shard')
@@ -264,10 +265,14 @@ def recover_timeouts(cfg, config_path):
     receipt_path=root/'submission.json'
     if receipt_path.exists():raise ValueError('Continuation submission already recorded')
     run=Path(cfg['run']);manifest=json.loads((run/'manifest.json').read_text())
-    pending=[i for i in range(1,len(manifest['volumes'])+1) if not (run/f'shard_{i:03d}.complete.json').exists()]
+    excluded=cfg.get('excluded_tasks',[])
+    if not isinstance(excluded,list) or any(type(i) is not int or not 1<=i<=len(manifest['volumes']) for i in excluded):
+        raise ValueError('excluded_tasks must be a list of valid one-based shard numbers')
+    incomplete=[i for i in range(1,len(manifest['volumes'])+1) if not (run/f'shard_{i:03d}.complete.json').exists()]
+    pending=[i for i in incomplete if i not in excluded]
     # qacct may lag the disappearance of a finished task from qstat.
     accounting={}
-    for attempt in range(cfg['accounting_attempts']):
+    for attempt in range(cfg['accounting_attempts'] if pending else 0):
         result=subprocess.run([cfg['qacct'],'-j',str(cfg['source_job_id'])],text=True,
                               stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=cfg['accounting_timeout_seconds'])
         if result.returncode==0:accounting=parse_accounting(result.stdout)
@@ -276,13 +281,15 @@ def recover_timeouts(cfg, config_path):
     selected=[i for i in pending if i in accounting and timeout_record(accounting[i],cfg)]
     unresolved=[dict(task=i,reason='Missing accounting or not a verified wallclock-limit exit',accounting=accounting.get(i))
                 for i in pending if i not in selected]
+    unresolved.extend(dict(task=i,reason='Excluded from automatic retries by configuration; result remains required for merge')
+                      for i in incomplete if i in excluded)
     # Includes per-task scheduler logs, repaired copies, suffix tables, final tables,
     # manifests and temporary publication files. Shared files included separately.
     estimate=24*len(selected)+50
     if estimate>=1000 and not cfg.get('file_count_explicitly_approved',False):
         raise ValueError(f'Estimated {estimate} new files; explicit file-count permission required')
     receipt=dict(status='preparing',created=now(),source_job_id=cfg['source_job_id'],
-                 selected_tasks=selected,unresolved=unresolved,estimated_new_files=estimate,
+                 selected_tasks=selected,excluded_tasks=sorted(set(excluded)),unresolved=unresolved,estimated_new_files=estimate,
                  accounting={str(i):accounting[i] for i in selected},jobs=[])
     save(receipt_path,receipt)
     scheduler=cfg['scheduler'];(root/'logs').mkdir(exist_ok=True)

@@ -4,10 +4,14 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from resume_hmmscan import table_snapshot, ensure_stopped, parse_accounting, timeout_record, recover_timeouts
+from resume_hmmscan import table_snapshot, ensure_stopped, parse_accounting, timeout_record, recover_timeouts, resume
 
 
 class CheckpointTests(unittest.TestCase):
+    def test_worker_refuses_excluded_task_before_reading_or_writing_files(self):
+        with self.assertRaisesRegex(ValueError,'explicitly excluded'):
+            resume({'excluded_tasks':[12]},12)
+
     def test_partial_line_is_not_a_checkpoint_and_group_start_is_retained(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'hits'
@@ -87,6 +91,20 @@ class CheckpointTests(unittest.TestCase):
             self.assertEqual(result['continuation_merge_job']['job_id'],'790')
             self.assertIn('456,789',result['continuation_merge_job']['command'])
             self.assertEqual([c for c in calls if c[0]=='qrls'],[['qrls','789'],['qrls','790']])
+            # An explicitly excluded timeout must never be checkpointed or submitted.
+            cfg['excluded_tasks']=[2]
+            cfg['checkpoint_root']=str(root/'excluded_attempt')
+            calls.clear()
+            with patch('resume_hmmscan.ensure_stopped'),patch('resume_hmmscan.checkpoint',side_effect=AssertionError('Excluded task checkpointed')), \
+                 patch('resume_hmmscan.subprocess.run',side_effect=execute), \
+                 patch('resume_hmmscan.subprocess.check_output',side_effect=AssertionError('Excluded task or incomplete merge submitted')):
+                result=recover_timeouts(cfg,root/'config.json')
+            self.assertEqual(result['selected_tasks'],[])
+            self.assertEqual(result['excluded_tasks'],[2])
+            self.assertEqual([row['task'] for row in result['unresolved']],[2])
+            self.assertNotIn('qacct',[c[0] for c in calls])
+            self.assertNotIn('qrls',[c[0] for c in calls])
+            self.assertIn(['qhold','124'],calls)
 
 
 if __name__=='__main__':unittest.main()

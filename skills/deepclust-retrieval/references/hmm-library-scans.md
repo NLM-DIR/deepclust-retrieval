@@ -81,6 +81,15 @@ The farm rejects `qalter -hold_jid`; do not rely on modifying its dependencies.
 No qdel is used. A conservative file-count guard stops before
 creating thousands of files without explicit permission.
 
+Honor the explicit `excluded_tasks` list in continuation configuration. The
+controller must not submit these shards after timeout, and the resume worker
+also rejects them. An excluded incomplete shard still blocks the final merge;
+a separate experiment is not automatically substituted into the original run.
+When updating a waiting controller, verify it is not running, hold it during the
+change, preserve its earlier source/configuration and checksums, validate the
+new configuration, then release only that controller back to its dependencies.
+Never stop or replace the active scan workers to apply a retry exclusion.
+
 Real farm fixtures on BLAST v4 and v5 tested differently truncated hit/domain
 buffers, incomplete final lines, X, and length exclusions before/after the
 checkpoint. Resumed normalized hit and domain checksums exactly matched the
