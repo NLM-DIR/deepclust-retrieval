@@ -210,35 +210,49 @@ def plot(config, snapshot):
     snapshot['histogram_database_order'] = database_order
     snapshot['histogram_database_colors'] = {s: colors[s] for s in database_order}
     cols = config['columns']; rows = math.ceil(len(panels) / cols)
-    fig, axes = plt.subplots(rows, cols, figsize=(cols * 4, rows * 2.8), squeeze=False)
+    fig = plt.figure(figsize=(cols * 4, rows * 3 + 2.3))
+    grid = fig.add_gridspec(rows+2, cols, height_ratios=[1.65,.65]+[3]*rows)
+    header = fig.add_subplot(grid[0,:]); header.axis('off')
+    legend_ax = fig.add_subplot(grid[1,:]); legend_ax.axis('off')
+    axes = np.asarray([[fig.add_subplot(grid[r+2,c]) for c in range(cols)] for r in range(rows)])
+    panel_text = []
     for ax, panel in zip(axes.flat, panels):
         edges = np.asarray(panel['edges'])
         bottom = np.zeros(len(panel['counts']), dtype=np.int64)
         for source in database_order:
             counts = np.asarray(panel['database_counts'].get(source, np.zeros(len(bottom))), dtype=np.int64)
             if counts.any():
-                ax.bar(edges[:-1], counts, bottom=bottom, width=np.diff(edges), align='edge',
+                nonzero = counts > 0
+                ax.bar(edges[:-1][nonzero], counts[nonzero], bottom=bottom[nonzero], width=np.diff(edges)[nonzero], align='edge',
                        color=colors[source], linewidth=0)
             bottom += counts
         ax.axvline(panel['ga_sequence'], color='#cc552b', linestyle='--', linewidth=1.2)
-        ax.set_title(panel['model'], fontsize=11, fontweight='bold', loc='left')
+        title = ax.set_title(panel['model'], fontsize=11, fontweight='bold', loc='left', pad=25)
         median = 'NA' if panel['median'] is None else f"{panel['median']:.1f}"
-        ax.text(.98, .96, f"n = {panel['count']:,}\nmedian = {median}\nGA = {panel['ga_sequence']:g}",
-                transform=ax.transAxes, ha='right', va='top', fontsize=8,
-                bbox=dict(facecolor='white', alpha=.85, edgecolor='none', pad=2))
+        stats = ax.text(0, 1.015, f"n = {panel['count']:,}  |  median = {median}  |  GA = {panel['ga_sequence']:g}",
+                        transform=ax.transAxes, ha='left', va='bottom', fontsize=8)
+        panel_text.append((ax,title,stats))
         ax.tick_params(labelsize=8); ax.set_xlabel('Sequence bit score', fontsize=8)
         ax.set_ylabel('Hit rows', fontsize=8); ax.grid(axis='y', alpha=.16)
         ax.set_axisbelow(True); ax.spines[['top', 'right']].set_visible(False)
     for ax in list(axes.flat)[len(panels):]:
         ax.set_visible(False)
     label = 'FINAL — validated merged results' if snapshot['status'] == 'final' else 'IN PROGRESS — partial output snapshot'
-    fig.suptitle(f"{config['title']}\n{label}\n"
+    heading = header.text(.5,.5,f"{config['title']}\n{label}\n"
                  f"{len(panels)} models | {snapshot['total_rows']:,} protein–model hit rows | {snapshot['captured_utc'][:19]} UTC\n"
                  f"{order_label}; independent linear axes.\n"
-                 f"{config['bins']} bins per model; stacked by source database; dashed orange = sequence GA cutoff.", fontsize=17, y=.995)
-    fig.legend(handles=[Patch(facecolor=colors[s], label=config['database_labels'].get(s,s)) for s in database_order],
-               loc='upper center', bbox_to_anchor=(.5,.965), ncol=6, frameon=False, fontsize=12)
-    fig.tight_layout(rect=(0, 0, 1, .945), h_pad=1.8, w_pad=1.3)
+                 f"{config['bins']} bins per model; stacked by source database; dashed orange = sequence GA cutoff.",
+                 fontsize=16, ha='center', va='center')
+    legend = legend_ax.legend(handles=[Patch(facecolor=colors[s], label=config['database_labels'].get(s,s)) for s in database_order],
+                             loc='center', ncol=6, frameon=False, fontsize=12)
+    fig.tight_layout(h_pad=1.8, w_pad=1.3)
+    fig.canvas.draw(); renderer = fig.canvas.get_renderer()
+    if heading.get_window_extent(renderer).overlaps(legend.get_window_extent(renderer)):
+        raise ValueError('Title and database legend overlap')
+    for ax,title,stats in panel_text:
+        if title.get_window_extent(renderer).overlaps(stats.get_window_extent(renderer)) or stats.get_window_extent(renderer).overlaps(ax.get_window_extent(renderer)):
+            raise ValueError('Model statistics overlap title or plotting area')
+    snapshot['layout_validation'] = dict(title_legend_overlap=False, panel_text_plot_overlap=False, checked_models=len(panel_text))
     output = Path(config['output']); output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix('.partial.png'); fig.savefig(temp, dpi=config['dpi']); plt.close(fig)
     temp.replace(output)
