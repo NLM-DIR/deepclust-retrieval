@@ -36,11 +36,24 @@ saturation or active swapping; Linux physical-read counters alone do not exclude
 NFS metadata latency. Detailed measurements are in
 `Recombinase_HMM_performance_diagnosis` in the consolidated evidence.
 
-Benchmark `--cpu 0` and local model-library storage on identical bounded inputs
-before choosing future settings. Verify hit/score agreement. Do not promise a
-speedup without measurement or modify active production settings without user
-authorization. The present runner rejects zero threads and would need a tested
-change before using serial mode through its production configuration.
+The farm benchmark compared shared/local model files and `--cpu 5`/`--cpu 0`
+on the same bounded protein sample plus model-consensus controls. Serial mode
+with local models was 3.37 times faster in this test; both repeats produced
+identical normalized sequence-hit and domain records. This is a sample result,
+not a whole-database runtime guarantee. Evidence is retained in
+`Recombinase_HMM_optimization` in the consolidated evidence file.
+
+The runner now supports `hmm_threads: 0` and `model_storage` with
+`mode: node_local` and an explicit `scratch_env`. Serial mode requires three
+slots for search, filter and producer. Model text and four pressed indexes are
+verified against frozen fingerprints, copied to private job scratch, verified
+again and removed on normal or handled-exception exit. Protein FASTA remains a
+stream. Preserve existing frozen runs; a new configuration requires a new run.
+
+Count temporary model copies in file-count permission estimates. The conservative
+53-shard estimate is 1,148 files including 265 temporary model files. Do not set
+`file_count_explicitly_approved` without the user's specific authorization.
+Do not infer a live runtime extension from editing the seven-day configuration.
 
 hmmscan E-values use the number of HMMs, not the number of protein representatives.
 Record that difference from hmmsearch explicitly. GA cutoffs are per-model

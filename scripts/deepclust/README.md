@@ -10,6 +10,24 @@ the limit of an existing job. Preserve original run manifests and receipts.
 Completed shards can be reused, but an interrupted shard currently restarts
 from its beginning. Merge jobs retain their separate short resource request.
 
+For small pressed libraries, the measured optimized configuration uses
+`hmm_threads: 0`, three worker slots, and
+`model_storage: {"mode": "node_local", "scratch_env": "TMPDIR"}`. The scratch
+variable must exist on the worker. Only the model text and four pressed indexes
+are copied, with SHA-256 verification before and after transfer. Temporary models
+are cleaned up on normal or handled-exception exit; protein FASTA is still streamed.
+The estimate includes temporary copies and refuses thousands of files unless
+`file_count_explicitly_approved` records actual user approval.
+
+`benchmark_hmmscan.py --config /absolute/config.json` compares explicit thread
+counts and model placements on identical in-memory samples and consensus
+controls. It requires exact agreement of normalized sequence/domain records.
+`tests/run_hmm_serial_smoke.py --config /absolute/config.json` is an opt-in farm
+integration fixture for the complete extraction/filter/search/merge path.
+Benchmark configuration and results are retained with the experiment; consolidated
+statistics are in `Recombinase_HMM_optimization`. Small-sample speedup does not
+guarantee whole-database timing.
+
 ## Per-model HMM score distributions
 
 `plot_hmm_model_scores.py --config /absolute/config.json` produces one PNG with

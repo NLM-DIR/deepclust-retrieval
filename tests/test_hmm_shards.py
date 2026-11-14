@@ -3,12 +3,55 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from search_hmm_shards import merge, sha, normalize_scan, rows, model_records
+from search_hmm_shards import (merge, sha, normalize_scan, rows, model_records,
+                               validate_config, model_location, estimated_file_count,
+                               require_file_count_approval)
 
 
 class HmmMergeTests(unittest.TestCase):
+    def test_serial_configuration_requires_producer_filter_and_search_slots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model=Path(tmp)/'model.hmm';model.write_text('HMMER3/f\nNAME a\nLENG 10\nGA 20 20;\n//')
+            cfg=dict(model=str(model),engine='hmmscan',hmm_threads=0,scheduler=dict(slots=3),
+                     sequence_filter='exclude_length_gt',length_limit=100000,
+                     model_storage=dict(mode='node_local',scratch_env='TMPDIR'))
+            validate_config(cfg)
+            cfg['scheduler']['slots']=2
+            with self.assertRaisesRegex(ValueError,'Allocate'):validate_config(cfg)
+
+    def test_staging_verifies_every_model_file_and_cleans_up_on_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);run=root/'run';run.mkdir();scratch=root/'scratch';scratch.mkdir()
+            names=['model.hmm'+suffix for suffix in ['', '.h3m','.h3i','.h3f','.h3p']]
+            for name in names:(run/name).write_text(name)
+            m=dict(config=dict(engine='hmmscan',model_storage=dict(mode='node_local',scratch_env='HMM_TEST_SCRATCH')),
+                   frozen_files={name:sha(run/name) for name in names})
+            with patch.dict('os.environ',{'HMM_TEST_SCRATCH':str(scratch)}):
+                with model_location(run,m) as (model,receipt):
+                    self.assertEqual(model.read_bytes(),(run/'model.hmm').read_bytes())
+                    self.assertEqual(receipt['verified_sha256'],m['frozen_files'])
+                    staged=model.parent
+                self.assertFalse(staged.exists())
+                with self.assertRaisesRegex(RuntimeError,'worker failure'):
+                    with model_location(run,m) as (model,_):
+                        staged=model.parent
+                        raise RuntimeError('worker failure')
+                self.assertFalse(staged.exists())
+                (run/'model.hmm.h3f').write_text('corrupted')
+                with self.assertRaisesRegex(ValueError,'Frozen model changed'):
+                    with model_location(run,m):pass
+                self.assertEqual(list(scratch.iterdir()),[])
+
+    def test_file_count_includes_temporary_model_copies(self):
+        cfg=dict(engine='hmmscan',model_storage=dict(mode='node_local'))
+        self.assertEqual(estimated_file_count(cfg,53),1148)
+        with self.assertRaisesRegex(ValueError,'explicit user permission'):require_file_count_approval(cfg,53)
+        cfg['file_count_explicitly_approved']=True
+        require_file_count_approval(cfg,53)
+
     def test_validates_receipts_and_labels_local_domain_statistics(self):
         with tempfile.TemporaryDirectory() as tmp:
             run=Path(tmp)

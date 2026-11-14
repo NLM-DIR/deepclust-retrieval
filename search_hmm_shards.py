@@ -2,6 +2,7 @@
 """Search HMM profiles against streamed BLAST or Parquet proteins on SGE."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import datetime
 import hashlib
 import gzip
@@ -13,6 +14,7 @@ import shlex
 import shutil
 import socket
 import subprocess
+import tempfile
 import time
 
 from search_diamond_shards import leaf_volumes
@@ -53,7 +55,37 @@ def normalize_scan(source,destination,nfields):
             handle.write(' '.join(fields)+'\n')
 
 
+@contextmanager
+def model_location(run, manifest):
+    """Stage only the small verified model library; never copy protein inputs."""
+    cfg=manifest['config'];setting=cfg.get('model_storage', {'mode':'shared'})
+    if setting['mode']=='shared':
+        yield run/'model.hmm', dict(mode='shared')
+        return
+    if setting['mode']!='node_local':raise ValueError('Unsupported model storage mode')
+    root=Path(os.environ[setting['scratch_env']])
+    if not root.is_dir():raise ValueError('Configured node scratch is not a directory')
+    names=['model.hmm']
+    if cfg.get('engine')=='hmmscan':names += ['model.hmm'+s for s in ['.h3m','.h3i','.h3f','.h3p']]
+    with tempfile.TemporaryDirectory(prefix='deepclust-hmm-',dir=root) as scratch:
+        local=Path(scratch);checksums={}
+        for name in names:
+            expected=manifest['frozen_files'][name]
+            if sha(run/name)!=expected:raise ValueError('Frozen model changed: '+name)
+            shutil.copyfile(run/name,local/name)
+            if sha(local/name)!=expected:raise ValueError('Staged model checksum mismatch: '+name)
+            checksums[name]=expected
+        yield local/'model.hmm',dict(mode='node_local',scratch_env=setting['scratch_env'],
+                                    directory=str(local),verified_sha256=checksums,cleanup='on worker exit')
+
+
 def worker(run,task):
+    manifest=json.loads((run/'manifest.json').read_text())
+    with model_location(run,manifest) as (model,placement):
+        return run_worker(run,task,model,placement)
+
+
+def run_worker(run,task,model,placement):
     m=json.loads((run/'manifest.json').read_text());cfg=m['config'];volume=m['volumes'][task-1]
     for name,digest in m['frozen_files'].items():
         if sha(run/name)!=digest:raise ValueError('Frozen run input changed: '+name)
@@ -75,10 +107,10 @@ def worker(run,task):
             '--tblout',str(prefix.with_suffix('.hits.partial')),
             '--domtblout',str(prefix.with_suffix('.domains.partial'))]
     if engine=='hmmscan':search+=['-o','/dev/null']
-    search+=[str(run/'model.hmm'),'-']
+    search+=[str(model),'-']
     state=dict(status='running',task=task,started=now(),hostname=socket.getfqdn(),
                volume=volume['prefix'],extract_command=extract,filter_command=filter_command,search_command=search,
-               manifest_sha256=sha(run/'manifest.json'),job_id=os.environ.get('JOB_ID'))
+               manifest_sha256=sha(run/'manifest.json'),job_id=os.environ.get('JOB_ID'),model_storage=placement)
     save(prefix.with_suffix('.status.json'),state);started=time.monotonic()
     try:
         with prefix.with_suffix('.extract.log').open('wb') as elog,prefix.with_suffix('.hmm.log').open('wb') as hlog:
@@ -224,17 +256,33 @@ def validate_config(cfg):
     if engine not in ('hmmsearch','hmmscan'):raise ValueError('Unsupported HMMER engine')
     if engine=='hmmsearch' and len(models)!=1:raise ValueError('hmmsearch stdin requires one model; use a pressed library with hmmscan for multiple models')
     if not models or any(not m.get('GA') for m in models):raise ValueError('All models require GA cutoffs')
-    if cfg['hmm_threads']<1 or cfg['scheduler']['slots']<cfg['hmm_threads']+3:
+    if cfg['hmm_threads']<0 or cfg['scheduler']['slots']<cfg['hmm_threads']+3:
         raise ValueError('Allocate HMM workers plus master, length filter and sequence producer slots')
+    storage=cfg.get('model_storage',{'mode':'shared'})
+    if storage['mode'] not in ('shared','node_local'):raise ValueError('Unsupported model storage mode')
+    if storage['mode']=='node_local' and not storage.get('scratch_env'):raise ValueError('Explicit scratch environment variable required')
     if cfg['sequence_filter']!='exclude_length_gt':raise ValueError('Only explicit length filtering is supported')
     if not isinstance(cfg['length_limit'],int) or cfg['length_limit']<1:raise ValueError('Invalid length_limit')
     return model
 
 
+def estimated_file_count(cfg, tasks):
+    per_task=16 if cfg.get('engine')=='hmmscan' else 13
+    if cfg.get('model_storage',{}).get('mode')=='node_local':
+        per_task += 5 if cfg.get('engine')=='hmmscan' else 1
+    return tasks*per_task+35
+
+
+def require_file_count_approval(cfg,tasks):
+    count=estimated_file_count(cfg,tasks)
+    if count>=1000 and not cfg.get('file_count_explicitly_approved',False):
+        raise ValueError(f'Estimated {count} files including node-local temporary models; explicit user permission required')
+
+
 def prepare(config):
     cfg=json.loads(config.read_text());model=validate_config(cfg);run=Path(cfg['output']);run.mkdir()
     volumes=leaf_volumes(cfg['database'])
-    if len(volumes)*(16 if cfg.get('engine')=='hmmscan' else 13)+35>=1000:raise ValueError('This file count requires explicit user approval and a different layout')
+    require_file_count_approval(cfg,len(volumes))
     def describe(prefix):
         info=subprocess.check_output([cfg['blastdbcmd'],'-db',prefix,'-info'],text=True)
         match=re.search(r'([\d,]+) sequences; ([\d,]+) total residues',info)
@@ -268,7 +316,7 @@ def prepare_parquet(config):
     extra=[(scripts/name,name) for name in ['LOGAN.expand_diamond_hit_clusters.py','script_config.py','runtime_defaults.json','source_releases.json']]
     plan_path=Path(cfg['cluster_plan']);plan=json.loads(plan_path.read_text())
     if plan['status']!='planned' or plan['hits_sha256']!=sha(hits):raise ValueError('Cluster plan/hit mismatch')
-    if len(plan['tasks'])*13+35>=1000:raise ValueError('This file count requires explicit user approval')
+    require_file_count_approval(cfg,len(plan['tasks']))
     if sorted(k for task in plan['tasks'] for k in task)!=sorted(plan['targets']):raise ValueError('Plan tasks do not partition targets')
     extra.extend([(hits,'representative_hits.tsv'),(search_receipt,'representative_search_receipt.json'),(plan_path,'cluster_plan.json')])
     fingerprints=[]
@@ -304,7 +352,7 @@ def freeze_run(config,cfg,run,model,volumes,total,executable_keys,extra_files,fi
     save(run/'manifest.json',manifest)
     for mode in ['worker','merge']:
         (run/(mode+'.sh')).write_text('#!/bin/bash\nset -eu\nexec '+shlex.join([cfg['python'],str(run/'runner.py'),mode,'--run',str(run)])+'\n')
-    print(json.dumps(dict(prepared=str(run),shards=len(volumes),sequences=total,estimated_files=len(volumes)*(16 if cfg.get('engine')=='hmmscan' else 13)+35)))
+    print(json.dumps(dict(prepared=str(run),shards=len(volumes),sequences=total,estimated_files=estimated_file_count(cfg,len(volumes)))))
 
 
 def submit(run):

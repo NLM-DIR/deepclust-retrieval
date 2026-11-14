@@ -2,6 +2,240 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Recombinase_HMM_optimization": {
+      "status": "validated_optimization_pending_production_file_count_approval",
+      "benchmark": {
+        "status": "complete",
+        "host": "sge1606.be-md.ncbi.nlm.nih.gov",
+        "sample_records": 5000,
+        "consensus_controls": 68,
+        "sample_bytes": 1204273,
+        "sample_sha256": "3f0580ccdc5ccf56a7860923afcba87a96a3e44eb0b41440ac70737e9af6694c",
+        "sources": [
+          {
+            "volume": "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps.00",
+            "sampled_records": 2500
+          },
+          {
+            "volume": "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps.25",
+            "sampled_records": 2500
+          }
+        ],
+        "configuration": {
+          "sample_volumes": [
+            "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps.00",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps.25"
+          ],
+          "records_per_volume": 2500,
+          "length_limit": 100000,
+          "hmmemit": "/usr/local/hmmer/3.4/bin/hmmemit",
+          "hmmscan": "/usr/local/hmmer/3.4/bin/hmmscan",
+          "blastdbcmd": "/usr/bin/blastdbcmd",
+          "time": "/usr/bin/time",
+          "model": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/model.hmm",
+          "model_count": 68,
+          "scratch_env": "TMPDIR",
+          "repeats": 2,
+          "cases": [
+            {
+              "name": "shared_cpu5",
+              "placement": "shared",
+              "cpu": 5
+            },
+            {
+              "name": "shared_cpu0",
+              "placement": "shared",
+              "cpu": 0
+            },
+            {
+              "name": "local_cpu5",
+              "placement": "local",
+              "cpu": 5
+            },
+            {
+              "name": "local_cpu0",
+              "placement": "local",
+              "cpu": 0
+            }
+          ],
+          "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/performance_benchmark"
+        },
+        "cases": [
+          {
+            "name": "shared_cpu5.1",
+            "cpu": 5,
+            "placement": "shared",
+            "seconds": 13.497961408982519,
+            "proteins_per_second": 375.4641050186576,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          },
+          {
+            "name": "shared_cpu0.1",
+            "cpu": 0,
+            "placement": "shared",
+            "seconds": 9.914029149978887,
+            "proteins_per_second": 511.1947850194482,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          },
+          {
+            "name": "local_cpu5.1",
+            "cpu": 5,
+            "placement": "local",
+            "seconds": 7.392671079025604,
+            "proteins_per_second": 685.5438238526353,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          },
+          {
+            "name": "local_cpu0.1",
+            "cpu": 0,
+            "placement": "local",
+            "seconds": 3.9192338280263357,
+            "proteins_per_second": 1293.1098838142466,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          },
+          {
+            "name": "shared_cpu5.2",
+            "cpu": 5,
+            "placement": "shared",
+            "seconds": 13.059535354026593,
+            "proteins_per_second": 388.06893680466237,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          },
+          {
+            "name": "shared_cpu0.2",
+            "cpu": 0,
+            "placement": "shared",
+            "seconds": 9.899558431003243,
+            "proteins_per_second": 511.94202603301346,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          },
+          {
+            "name": "local_cpu5.2",
+            "cpu": 5,
+            "placement": "local",
+            "seconds": 7.314286164008081,
+            "proteins_per_second": 692.8905823972901,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          },
+          {
+            "name": "local_cpu0.2",
+            "cpu": 0,
+            "placement": "local",
+            "seconds": 3.960065024031792,
+            "proteins_per_second": 1279.7769655913896,
+            "identical_to_baseline": true,
+            "hits": 130,
+            "domains": 125,
+            "hits_sha256": "045fe30360fac60f305730fb71ce16c76f8b68846e96b4db266d8e89fdd91122",
+            "domains_sha256": "9c43ebce502f3857df3387732fa7d55531f5d47897606a00174d74a0bf0a41c3"
+          }
+        ],
+        "temporary_model_files_removed": true
+      },
+      "pipeline_fixture": {
+        "status": "complete",
+        "finished": "2026-11-14T14:35:35.678447+00:00",
+        "model": {
+          "library": "model.hmm",
+          "count": 68
+        },
+        "shards": 1,
+        "qc": {
+          "input_records": 70,
+          "retained_records": 69,
+          "excluded_records": 1
+        },
+        "cluster_expansion": null,
+        "searched_sequences": 69,
+        "outputs": {
+          "hits": {
+            "path": "hits.tsv",
+            "rows": 120,
+            "sha256": "06b54e42ed326779c480f3a43b9a3c1b2786b17705a7cc1cc98c9ad13ba36bbf"
+          },
+          "domains": {
+            "path": "domains.tsv",
+            "rows": 116,
+            "sha256": "39448bd56369d4c75fc2b5311262ed89765e20f26c5c2d833191f4635e3247e3"
+          },
+          "excluded": {
+            "path": "excluded.tsv.gz",
+            "rows": 1,
+            "sha256": "93c3f7a8a583ba52cfe081be038fd907558671d7d4fc12c5ee1d25c20e2038fd"
+          }
+        },
+        "threshold": "Model-specific GA sequence and domain bit-score cutoffs",
+        "evalue_policy": "hmmscan compares each protein against the full 68-model library. Sequence/independent-domain E-values use that model count; conditional domain E-values are per protein. These are not hmmsearch E-values scaled to all representative proteins.",
+        "wall_seconds": 1.588196,
+        "summed_worker_seconds": 1.2271308060153387,
+        "validation": "Normalized hits/domain files exactly match the earlier threaded fixture; X retained, overlength excluded, staged models removed.",
+        "source_fasta_written": false
+      },
+      "mean_seconds": {
+        "shared_cpu5": 13.278748381504556,
+        "shared_cpu0": 9.906793790491065,
+        "local_cpu5": 7.353478621516842,
+        "local_cpu0": 3.9396494260290638
+      },
+      "speedup": 3.370540610484918,
+      "unit_tests": {
+        "passed": 7,
+        "suite": "tests.test_hmm_shards"
+      },
+      "source_code_sha256": {
+        "search_hmm_shards.py": "b91c86bab46dc9bdfff8ef7733e5d7ae8d73d0f063723699ab80f138a718d91d",
+        "scripts/deepclust/benchmark_hmmscan.py": "ce09d5f4e00cab81451d793d10bd5a0e8c4c9d2004a0219c5b5b8676cbf28cba",
+        "tests/run_hmm_serial_smoke.py": "e3e19ec71c0a7a79a3543189b28a73f1afd9823b94a79035080a05d671134e1f"
+      },
+      "proposed_run": {
+        "config": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/optimized.config.json",
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run_optimized",
+        "shards": 53,
+        "slots_per_job": 3,
+        "max_parallel_jobs": 53,
+        "walltime_hours": 168,
+        "estimated_files": 1148,
+        "temporary_model_files": 265,
+        "temporary_model_bytes": 917260930,
+        "estimated_retained_results_bytes_range": [
+          2000000000,
+          5000000000
+        ],
+        "estimated_size_basis": "Provisional allowance based on partial table sizes; actual total depends on final hit count.",
+        "temporary_retention": "Node-local model copies removed after each worker; no FASTA materialization",
+        "result_retention": "Keep raw/normalized hits, merged outputs, receipts, configuration and logs",
+        "file_count_explicitly_approved": false,
+        "alternative": "Shared-storage serial mode avoids 265 temporary model files but measured only 1.34x speedup; node-local serial measured 3.37x."
+      }
+    },
     "Recombinase_HMM_performance_diagnosis": {
       "checked_utc": "2026-11-14T14:29:52.674051+00:00",
       "status": "diagnosed_no_production_changes",
@@ -7159,12 +7393,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "33ad39cd6f2872a42b9dbc5dfa163cf5fe17fcdf89f22163dd817f270679cdcb",
+      "source_sha256": "95554f3b46efe3a7d7fe577c2de1919c812340768eae8f9b153d7ccaf3dc3966",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "8e7794d1c6c507e658ffb3ced2d1580c6e5de820e1b68da111b7d597e9158cf8"
+        "sha256": "658d8df3347bb6f8422a3e9ccc5c428e39568a50cfdefbbd4fb533123b5def20"
       },
       "sections": [
         {
@@ -7172,48 +7406,48 @@
           "title": "Installation and reference data",
           "path": "sections/01-installation-data.pdf",
           "pages": 2,
-          "bytes": 68563,
-          "sha256": "959133cd822cdc6f147d40251018dc33f2795e90b55c12354107b6882ba7cb66"
+          "bytes": 68559,
+          "sha256": "8f9073ce155e7f1360d6ae7101db4cbc203fefa934449e74c55e704d2bac7cb2"
         },
         {
           "id": "02-workflow",
           "title": "Query-to-protein and nucleotide workflow",
           "path": "sections/02-workflow.pdf",
           "pages": 3,
-          "bytes": 547308,
-          "sha256": "6eff5ad943859e71769ae9d0f54330f348cdd0e39bb92272266208e5c2276316"
+          "bytes": 547309,
+          "sha256": "7847026c8c7c92d0d1823df873cf4107cb23442232e84178bf9de87798237e26"
         },
         {
           "id": "03-diamond-comparisons",
           "title": "DIAMOND searches and representative-versus-full comparisons",
           "path": "sections/03-diamond-comparisons.pdf",
           "pages": 10,
-          "bytes": 686376,
-          "sha256": "3efd7060b6164f87399cedee47eee1c038ae4def97f11616b7a31efa3e39e343"
+          "bytes": 686375,
+          "sha256": "415829aa487cc350cbdcd7505e11ff9a270bbfc70523aa4c7110362f0445eef2"
         },
         {
           "id": "04-hmm-searches",
           "title": "HMM search methods and completed terminase results",
           "path": "sections/04-hmm-searches.pdf",
           "pages": 2,
-          "bytes": 67984,
-          "sha256": "1a11f30786848fda3619a9337a9d14a620cef1570a68f562da775cea8fc31ca6"
+          "bytes": 67983,
+          "sha256": "9307dfa72d9ac34b722af0f4d54930888647866601982fc71d1a5be9fdb35505"
         },
         {
           "id": "05-recombinases",
           "title": "Recombinase HMM-library scan project",
           "path": "sections/05-recombinases.pdf",
-          "pages": 1,
-          "bytes": 65040,
-          "sha256": "edc0ba85c57b8f8f80277ab53740d76f7d13d96a1c5bb349e3e951ccbba55384"
+          "pages": 2,
+          "bytes": 67626,
+          "sha256": "9dfbf9c608b793011ee458b3b40ab80c7fdc0ac8164375eed86097916fcb4357"
         },
         {
           "id": "06-retrieval-results",
           "title": "Retrieval results and counting units",
           "path": "sections/06-retrieval-results.pdf",
           "pages": 8,
-          "bytes": 91793,
-          "sha256": "4ebe8ae744eb9279134e37a99db894327f0639d46a01bedf2cccb48cd51737d0"
+          "bytes": 91794,
+          "sha256": "3e55b85cc591dea90eeb4150446938313e3046d677c6aa300eefe9eb4a412334"
         },
         {
           "id": "07-nr-retrieval",
@@ -7221,15 +7455,15 @@
           "path": "sections/07-nr-retrieval.pdf",
           "pages": 2,
           "bytes": 67119,
-          "sha256": "72dc28a5708a6d4240fb7a591bc8e8a9276cd206573277f6508a62f785afcfa1"
+          "sha256": "51d0fc6e2432a6436fb094931a79799711d767033a7662a3237e954f967eff14"
         },
         {
           "id": "08-img-m",
           "title": "IMG/M mapping and scaffold retrieval",
           "path": "sections/08-img-m.pdf",
           "pages": 3,
-          "bytes": 72758,
-          "sha256": "faf3f7dcab16dcc5739b1e0b8ef7535e57d76891f3dd0d2044b974e82061e2d2"
+          "bytes": 72765,
+          "sha256": "d7807522de11c4eb42c312bdc00ceaac86c04d6a81bae645dba95da2db645e8c"
         },
         {
           "id": "09-img-vr",
@@ -7237,15 +7471,15 @@
           "path": "sections/09-img-vr.pdf",
           "pages": 2,
           "bytes": 68697,
-          "sha256": "7a526ad9f222baba8de924ed94db83c165182a0609963d27c054dd062be07ab6"
+          "sha256": "e11d5e56374a5e66f152178f53d22a1d1706966a5952cad7935d64c20b5081f2"
         },
         {
           "id": "10-mgnify",
           "title": "MGnify occurrences and source assemblies",
           "path": "sections/10-mgnify.pdf",
           "pages": 3,
-          "bytes": 71792,
-          "sha256": "d717d07debd9ee864fdf2cadea2a567d965655ce91bb613b72fbe28adc185b84"
+          "bytes": 71793,
+          "sha256": "51518983cbb3c52c7499c84d822b5524f8a7c418f0c8f14adbea16173e42ea57"
         },
         {
           "id": "11-metaclust",
@@ -7253,31 +7487,31 @@
           "path": "sections/11-metaclust.pdf",
           "pages": 1,
           "bytes": 64720,
-          "sha256": "1ecb9bd5e8798c3289a6e1dcfdef7d9b10c1f431cd449174290c3644ab8b4804"
+          "sha256": "c9bc857fd194706cadacc37d308a71870b1900f38628f6823fb2e1d7322f38e2"
         },
         {
           "id": "12-agnostos",
           "title": "AGNOSTOS source mapping and assemblies",
           "path": "sections/12-agnostos.pdf",
           "pages": 3,
-          "bytes": 60311,
-          "sha256": "c991439ed5e8516efea60e2d46e81f6c606da53bc7052d2558e3bf533eb8eaf3"
+          "bytes": 60312,
+          "sha256": "8867dd8c3aeb2ed25d1c2de4bfbc4dcdb5b34568613f1b7a4a07737220e829f0"
         },
         {
           "id": "13-src-merc",
           "title": "SRC and MERC candidate-contig searches",
           "path": "sections/13-src-merc.pdf",
           "pages": 3,
-          "bytes": 263907,
-          "sha256": "9734747e232aa10e23f3bd876444b9a096076fa38b7a7619f467544bde4b7ed7"
+          "bytes": 263906,
+          "sha256": "ece2939c89bb968a00aada3f977043baeee0344a4a26a97a6e8fe1b9ab1de1d5"
         },
         {
           "id": "14-other-providers",
           "title": "Other source-specific retrieval routes",
           "path": "sections/14-other-providers.pdf",
           "pages": 2,
-          "bytes": 67335,
-          "sha256": "e09e77949052bc81b55ec83b5b9164017720a0e616c8b4025bb4d32643dc74dc"
+          "bytes": 67334,
+          "sha256": "5bc7f0502df624f32579ccd4669651d15b2099385cdce902194d3465a1b75228"
         },
         {
           "id": "15-caches",
@@ -7285,42 +7519,42 @@
           "path": "sections/15-caches.pdf",
           "pages": 4,
           "bytes": 601295,
-          "sha256": "f5fedfaca5df1938139dd16695bdd9a254245c97e876fe2e72bddb2da2d919de"
+          "sha256": "d85a3bc0f23b76c81fa5e8c9166257da2d56d31c85cfb01cf242211775fc2431"
         },
         {
           "id": "16-validation",
           "title": "Validation and scientific interpretation",
           "path": "sections/16-validation.pdf",
           "pages": 2,
-          "bytes": 48417,
-          "sha256": "653d58efc66d842ba66be5a2218705ff93c929b7616fdf9b49a4195e3db56772"
+          "bytes": 48415,
+          "sha256": "c3d1c491d517fccd9d0610195b93187821de1af50c894ae31195335bf2976252"
         },
         {
           "id": "17-hashes-nr",
           "title": "Whole-protein hashes and NR classification",
           "path": "sections/17-hashes-nr.pdf",
           "pages": 6,
-          "bytes": 82628,
-          "sha256": "d4f4388aa42a80234c5ad136513f39edd5e1c212f68b904a01877e65674cbe31"
+          "bytes": 82627,
+          "sha256": "35eeedf98be25f321a33bb83fef57af1aaa0795f9e05d3c6d84930baa2dc3ac8"
         },
         {
           "id": "18-provenance",
           "title": "Reproducibility, releases and references",
           "path": "sections/18-provenance.pdf",
           "pages": 3,
-          "bytes": 80122,
-          "sha256": "62876299ac6f8ec640a9eff6b2e75671ac75f301576417b33bff7d08c83d139a"
+          "bytes": 80123,
+          "sha256": "2a6f87b4659090bc62a19aa8cde927380f9e1822b5d1e72f191b8f8efcef9cef"
         },
         {
           "id": "19-img-interfaces",
           "title": "IMG interfaces, authentication and recovery",
           "path": "sections/19-img-interfaces.pdf",
           "pages": 4,
-          "bytes": 76880,
-          "sha256": "dc6979a54a6af185ea9de1bc4e083864dc4aa9d7a7973dabefcb83f697886cee"
+          "bytes": 76879,
+          "sha256": "b3e1b05459cc8adb3612bf00c4f74081d5db85f4816e45972c4bef8eeffc3c26"
         }
       ],
-      "updated": "2026-11-13T20:02:01.715289+00:00"
+      "updated": "2026-11-14T14:40:36.702413+00:00"
     },
     "Recombinase_HMM_library_20261113": {
       "updated": "2026-11-13T19:43:57.825812+00:00",

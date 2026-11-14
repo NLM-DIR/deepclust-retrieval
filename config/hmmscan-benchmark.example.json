@@ -1,0 +1,39 @@
+{
+  "sample_volumes": [
+    "/path/to/representative-volume-1",
+    "/path/to/representative-volume-2"
+  ],
+  "records_per_volume": 2500,
+  "length_limit": 100000,
+  "hmmemit": "/path/to/hmmemit",
+  "hmmscan": "/path/to/hmmscan",
+  "blastdbcmd": "/path/to/blastdbcmd",
+  "time": "/path/to/time",
+  "model": "/path/to/pressed-model-library.hmm",
+  "model_count": 68,
+  "scratch_env": "TMPDIR",
+  "repeats": 2,
+  "cases": [
+    {
+      "name": "shared_cpu5",
+      "placement": "shared",
+      "cpu": 5
+    },
+    {
+      "name": "shared_cpu0",
+      "placement": "shared",
+      "cpu": 0
+    },
+    {
+      "name": "local_cpu5",
+      "placement": "local",
+      "cpu": 5
+    },
+    {
+      "name": "local_cpu0",
+      "placement": "local",
+      "cpu": 0
+    }
+  ],
+  "output": "/path/to/new-benchmark-output"
+}

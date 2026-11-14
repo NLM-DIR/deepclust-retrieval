@@ -4,7 +4,7 @@
   "output": "/path/to/new-run",
   "python": "/path/to/python",
   "blastdbcmd": "/path/to/blastdbcmd",
-  "hmm_threads": 5,
+  "hmm_threads": 0,
   "metadata_workers": 4,
   "resource_monitor": [
     "/usr/bin/time",
@@ -19,7 +19,7 @@
     "worker_resources": "h_rt=168:00:00,h_vmem=8G,m_mem_free=8G",
     "merge_resources": "h_rt=00:30:00,h_vmem=4G,m_mem_free=2G",
     "max_parallel_jobs": 53,
-    "slots": 8,
+    "slots": 3,
     "job_name": "hmm_search",
     "merge_job_name": "hmm_merge"
   },
@@ -27,5 +27,10 @@
   "filter_executable": "/path/to/filter_fasta_length",
   "length_limit": 100000,
   "engine": "hmmscan",
-  "hmmscan": "/path/to/hmmscan"
+  "hmmscan": "/path/to/hmmscan",
+  "model_storage": {
+    "mode": "node_local",
+    "scratch_env": "TMPDIR"
+  },
+  "file_count_explicitly_approved": false
 }

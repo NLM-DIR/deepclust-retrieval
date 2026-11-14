@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-13"
+date: "Updated 2026-11-14"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -849,6 +849,39 @@ about **3.3 seconds**. Multiple cross-model hits are expected in this diagnostic
 These are synthetic validation results, not DeepClust scan counts or a runtime
 estimate for the complete database. See `Recombinase_HMM_library_20261113` in the
 consolidated evidence file.
+
+### Farm execution optimization
+
+The installed HMMER 3.4 `hmmscan` distributes profiles in blocks of 1,000.
+The 68-model library forms one nonempty block. Threaded mode recreates and joins
+worker threads for each protein and reopens the model library. Measurements found
+less than one CPU core used per task despite five HMMER threads, with substantial
+read/seek and thread-management overhead. Node probes did not show physical-disk
+saturation; network-filesystem metadata latency remained possible.
+
+A controlled farm benchmark used 5,000 representative proteins from two volume
+prefixes plus 68 model-consensus controls, held in memory. The same inputs,
+GA cutoffs and HMMER binary were used in two repeats of each configuration:
+
+| HMMER worker threads | Model location | Mean seconds for 5,068 inputs |
+|---:|---|---:|
+| 5 | Shared filesystem | 13.28 |
+| 0 (serial) | Shared filesystem | 9.91 |
+| 5 | Node-local scratch | 7.35 |
+| 0 (serial) | Node-local scratch | 3.94 |
+
+Serial execution with node-local models was **3.37 times faster** in this test.
+Every case produced identical normalized sequence-hit and domain records:
+130 hit rows and 125 domain rows. The sample is not random and includes synthetic
+positive controls, so this is not a whole-database runtime estimate.
+
+The optimized runner supports serial HMMER with three allocated slots for
+search, filtering and extraction. It verifies and stages only the small model
+library in job scratch, then cleans it up; proteins remain streamed without
+intermediate FASTA. New long HMM workers use the user-approved seven-day limit
+through external configuration. Changing configuration does not extend a running
+job. A fresh run must use uniform settings and retain its own provenance.
+See `Recombinase_HMM_optimization` in the consolidated evidence.
 
 # 3. Retrieval results and how to interpret them
 
