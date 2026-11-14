@@ -673,13 +673,6 @@ misses 2,958. At 0.01, 543 selected clusters mix reference hits and other member
 A representative cutoff selects whole clusters and cannot separate their members.
 Keep this distinct from the per-member 0.01 filter.
 
-The graph below counts **representatives only**. Blue points are actual seeded
-reruns on the 117 missed representatives, using each displayed cutoff. Orange
-shows the count admitted by the previously measured exhaustive alignment scores.
-The left panel enlarges modest changes; the right shows the full tested range.
-
-![Representative-only recovery at different E-value cutoffs](../figures/representative_cutoff_recovery.png)
-
 Seeded reruns recover 7 representatives at 0.02, 24 at 0.1, 38 at 1, 53 at 10,
 59 at 100, 70 at 1,000, 76 at 5,000, and 77 at 117,000. These are representative
 counts, not cluster-member counts. The 117,000 run was checked to recover the

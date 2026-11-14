@@ -418,6 +418,33 @@
         "sample_hmm_input.py": "884cfcbe2d0aff8bf41a9a377af11224149ce379eaddbe301f989bcfec155791"
       },
       "latest_live_check": {
+        "timestamp": "2026-11-14T18:04:14.613825+00:00",
+        "original": {
+          "job": "1769107925.12",
+          "scheduler_state": "running",
+          "hit_rows": 5825,
+          "unique_proteins": 5297,
+          "last_hit_position_one_based": 16807474,
+          "cpu_time": "11:58:42"
+        },
+        "optimized": {
+          "job": "1769788113.1",
+          "scheduler_state": "running",
+          "hit_rows": 81,
+          "unique_proteins": 80,
+          "input_accession": "Environmental_JGI_Aquatic_Ga0307402_101498801",
+          "input_position_one_based": 21417344,
+          "suffix_records_consumed": 4609871,
+          "suffix_records_total": 19435703,
+          "percent_suffix_consumed": 23.71857092074313,
+          "additional_records_since_previous_probe": 1192600,
+          "seconds_between_probes": 1146.24274,
+          "observed_records_per_second": 1040.4427948655973
+        },
+        "original_shard_12_excluded_from_retries": true,
+        "limitation": "Input consumption is not an exact completed-search counter; scan jobs unchanged."
+      },
+      "previous_live_check": {
         "timestamp": "2026-11-14T17:45:08.371085+00:00",
         "original": {
           "job": "1769107925.12",
@@ -442,30 +469,6 @@
           "observed_records_per_second": 920.6677029038929
         },
         "limitation": "Observed stdin accession measures input consumption, not exact completed HMM searches. Neither job stopped or replaced."
-      },
-      "previous_live_check": {
-        "timestamp": "2026-11-14T17:24:19.212462+00:00",
-        "original": {
-          "job": "1769107925.12",
-          "scheduler_state": "running",
-          "hit_rows": 5825,
-          "unique_proteins": 5297,
-          "last_hit_position_one_based": 16807474
-        },
-        "optimized": {
-          "job": "1769788113.1",
-          "scheduler_state": "running",
-          "hit_rows": 0,
-          "input_accession": "Environmental_JGI_Aquatic_Ga0307394_100061702",
-          "input_position_one_based": 19074684,
-          "suffix_records_consumed": 2267211,
-          "suffix_records_total": 19435703,
-          "percent_suffix_consumed": 11.66518648695136,
-          "additional_records_since_previous_probe": 192046,
-          "seconds_between_probes": 196.710261,
-          "observed_records_per_second": 976.2886746411261
-        },
-        "limitation": "Observed stdin accession measures input consumption, not exact completed HMM searches. No job was stopped or replaced."
       }
     },
     "Recombinase_HMM_live_progress": {
@@ -11072,12 +11075,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "b33205bd9f5a1e44fdec90d7f04d09f6ce28fa6b10e0a646847d23e61aea0cc4",
+      "source_sha256": "70adf79dc1c621ab9fb3705e303981d14f6d3b8537f0bcf65b237fe56d3b306b",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "98f837f9a74d5226cc059316a5cde67a4c7800feb1f191d2097de4736e0f74d5"
+        "sha256": "46954eb6bfe9215da8b89b6082e20d1e42769eaf37c6fcba72934ac23856a047"
       },
       "sections": [
         {
@@ -11086,7 +11089,7 @@
           "path": "sections/01-installation-data.pdf",
           "pages": 2,
           "bytes": 69386,
-          "sha256": "6ebf39f02b01bcbd845394a1fd75ac6505dd570c8c3a2224adb172eed286fcd9"
+          "sha256": "b003a7d85397069546fdf61d28620e61116114fa760a1e1fb3d1681b9969251d"
         },
         {
           "id": "02-workflow",
@@ -11094,15 +11097,15 @@
           "path": "sections/02-workflow.pdf",
           "pages": 3,
           "bytes": 547309,
-          "sha256": "4c5c11f67c34638aca789c9394d63339249050f6f93e2afe9792fcafc298db44"
+          "sha256": "fc70b1c5862282859619c07073bcee6cb7db8a46298d1ea5aa51ed4e17c94e36"
         },
         {
           "id": "03-diamond-comparisons",
           "title": "DIAMOND searches and representative-versus-full comparisons",
           "path": "sections/03-diamond-comparisons.pdf",
           "pages": 10,
-          "bytes": 686380,
-          "sha256": "6855e26049bb35d9ef7c9b87920e506eb4d0038e0d1f67c487cc16abb2613feb"
+          "bytes": 488103,
+          "sha256": "b946c2beac3119f41d590de5d77ea607fd744a10f6023b5ba291212bc77f8b34"
         },
         {
           "id": "04-hmm-searches",
@@ -11110,7 +11113,7 @@
           "path": "sections/04-hmm-searches.pdf",
           "pages": 2,
           "bytes": 67983,
-          "sha256": "bd4584bc2df0305f7691db07f79d54cbb8d6360ef59460cf018dae9e2e91726a"
+          "sha256": "34b3a99de841aca640d347c9486978000b00c42e50028e5efbb1a0a346d6ecb1"
         },
         {
           "id": "05-recombinases",
@@ -11118,7 +11121,7 @@
           "path": "sections/05-recombinases.pdf",
           "pages": 2,
           "bytes": 69570,
-          "sha256": "921dab001a57c99cb291c35052ed74c08933ed3298eceea616580817fbb1fa6a"
+          "sha256": "ae4231d0a3f82d65722688554a6734f4d4de96febd68051ee397858666b74220"
         },
         {
           "id": "06-retrieval-results",
@@ -11126,7 +11129,7 @@
           "path": "sections/06-retrieval-results.pdf",
           "pages": 7,
           "bytes": 91179,
-          "sha256": "25508dbc82fdee9235ae71264e28181130d3fe268bbf9a924ac67ccc55b7c3cc"
+          "sha256": "fd7f55d39ed49fab3c3f264f5b16e0d876216bd1f8158c4ce4311d6498619c4a"
         },
         {
           "id": "07-nr-retrieval",
@@ -11134,7 +11137,7 @@
           "path": "sections/07-nr-retrieval.pdf",
           "pages": 2,
           "bytes": 67381,
-          "sha256": "598f47901dbfe7668c43b1f3c13f20f1a1214ac2bbf7f74faf5333d776d92fa4"
+          "sha256": "3998ab670715a974b2a7aab23d65f3bc08db71fc3642f9d889c78163f221b7d6"
         },
         {
           "id": "08-img-m",
@@ -11142,7 +11145,7 @@
           "path": "sections/08-img-m.pdf",
           "pages": 3,
           "bytes": 72765,
-          "sha256": "29d835a47c0380f6600094abcb51d805a5483ea0eb9d2bf430073e28f25e75de"
+          "sha256": "b97474a6d4ea594877476c05864cc661bc661d72bbfa61bc701c8734076d3b8d"
         },
         {
           "id": "09-img-vr",
@@ -11150,7 +11153,7 @@
           "path": "sections/09-img-vr.pdf",
           "pages": 2,
           "bytes": 68697,
-          "sha256": "4b8bbc5acf22abe00e650c09e031b319dc47ce534dac899fc4fbbc8685935e1e"
+          "sha256": "008237411234de80bfc4cccf68c096b6f26acf9bef9a8650dfc7659094712795"
         },
         {
           "id": "10-mgnify",
@@ -11158,7 +11161,7 @@
           "path": "sections/10-mgnify.pdf",
           "pages": 3,
           "bytes": 71793,
-          "sha256": "531c003ffd641402a62a9b98d9a1da97bdac8b485c9b7b3fd8b9c6286c1cfbc5"
+          "sha256": "ec712865f499a00e38b5c7dcdb8e0d543780cc5e349c64bbacd5b2e8136fcec9"
         },
         {
           "id": "11-metaclust",
@@ -11166,7 +11169,7 @@
           "path": "sections/11-metaclust.pdf",
           "pages": 1,
           "bytes": 64720,
-          "sha256": "68ee1ea6c305473288f90373e4ecb737e9f461cbff989cd26bc47e4044c68c39"
+          "sha256": "78ccc82e9fce19439fce0c8af28d43e81eddf2f0775f79ef2863cfc5ca284605"
         },
         {
           "id": "12-agnostos",
@@ -11174,7 +11177,7 @@
           "path": "sections/12-agnostos.pdf",
           "pages": 3,
           "bytes": 60312,
-          "sha256": "6dffe8910c16c9dfb2794c87fe9f77779e83acb8a660cae30bdabd62f00fcc90"
+          "sha256": "f5badc35516dfcbcafad67a3a93d00f96d03ac12c7f97fddc52e541b41e8eeee"
         },
         {
           "id": "13-src-merc",
@@ -11182,7 +11185,7 @@
           "path": "sections/13-src-merc.pdf",
           "pages": 3,
           "bytes": 263909,
-          "sha256": "d4a7f7c70425105bf078a299d7188f34dc9b0bf132090e65d18a7af2c5a5b77d"
+          "sha256": "af20f7a433a28162c8df20ab607f100f124d837c5be1dd1f119f5c8abac655b1"
         },
         {
           "id": "14-other-providers",
@@ -11190,7 +11193,7 @@
           "path": "sections/14-other-providers.pdf",
           "pages": 2,
           "bytes": 67334,
-          "sha256": "bf4efa890482d7e5c5835d995db0a83ea06fa63e7ae1a0b9c4442696fc75615a"
+          "sha256": "faff738991abd1acef7df8401d6b2982f710ed4db79d916723fe77a1a3ce7d98"
         },
         {
           "id": "15-caches",
@@ -11198,7 +11201,7 @@
           "path": "sections/15-caches.pdf",
           "pages": 4,
           "bytes": 601365,
-          "sha256": "9b667c56d0c12a38939e911a7e1bbef74c242e406b65b9527287a5f4ed62a8ae"
+          "sha256": "bcc88d0c38010f092ee0e5200cc46e6750a59599bcf1aa4a90b994e824cea72e"
         },
         {
           "id": "16-validation",
@@ -11206,7 +11209,7 @@
           "path": "sections/16-validation.pdf",
           "pages": 2,
           "bytes": 48415,
-          "sha256": "b98b7c3d4179b26164961bf386db998d58705ea7cec4d53cc96c6fa8f2606160"
+          "sha256": "3f4563736f2e7c4d235d3489848b2e15e87012d9042444dbaeed7361d514b743"
         },
         {
           "id": "17-hashes-nr",
@@ -11214,7 +11217,7 @@
           "path": "sections/17-hashes-nr.pdf",
           "pages": 6,
           "bytes": 82627,
-          "sha256": "44aefaa625fbfc392fd5df60605f84bcaffcc3923c62d11dd277a3aa9ebfe720"
+          "sha256": "6003a0d2001aeb2ccd65b399c01ccbb3881c30b9ec57014ad295f3a3b2589be4"
         },
         {
           "id": "18-provenance",
@@ -11222,7 +11225,7 @@
           "path": "sections/18-provenance.pdf",
           "pages": 3,
           "bytes": 80123,
-          "sha256": "6970a2a01dd1f3f39e306af71fdefa3a93110290d2efae83997be0c77c5de97e"
+          "sha256": "8fc3a0503dcb965f0abe92b12dd815b11cdafe3703604366f012b387774fba03"
         },
         {
           "id": "19-img-interfaces",
@@ -11230,7 +11233,7 @@
           "path": "sections/19-img-interfaces.pdf",
           "pages": 4,
           "bytes": 75129,
-          "sha256": "bebfcadf0058c1e1cfbd10c08c0ec83bf2b6af9f1112759417df5ac29ac753e3"
+          "sha256": "761c4244a3ee7b37d723039c252b595af82d2db7aa2bd9612006a062a2f1f945"
         }
       ]
     },
@@ -35746,8 +35749,7 @@
             1000,
             117000
           ],
-          "dpi": 180,
-          "png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/representative_cutoff_recovery.png"
+          "dpi": 180
         },
         "script_sha256": "5be7437df0aba8cbc0a34bfec8e70d6726f6285c97adf0b735a6141d5e9ddaaa",
         "config_sha256": "5ddb1c90983fa6c83f3b081d0d73a6f1850dfe1b5461b44ebe3bdc33bb3f8e36",
@@ -35756,11 +35758,12 @@
           "cluster_diagnostics": "dc62166e4001850de3e80c08dd59d0f9c0035013528adcf6ad7a63bedefb9ec5"
         },
         "output_sha256": {
-          "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/representative_cutoff_recovery.png": "60c4dbe1f5eed4fa167a19f8b21dc7cfb76192344009180b59864e264cb81de7",
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/cutoff_recovery/representative_recovery.tsv": "9bd067e60f977bca227a0eb459018051a26e0abf24c66ea1b3e2f873dbcf6b5e",
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/cutoff_recovery/all_probe_alignments.tsv": "ee444b8227ee8967e367db882964047a6f36edb58ee4fcf2f4c5cdb1709b1a1a",
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_shards_20261111_175916/comparison_to_representatives/representative_reliability/cutoff_recovery/probes.log": "1a8f7972c8d221869c3b26e5ea75856b2d086639373dc7317c6a545dece38e1f"
-        }
+        },
+        "config_snapshot_note": "Figure destination removed from the published configuration; config_sha256 identifies the original execution configuration.",
+        "figure_publication": "Removed from the repository and report at user request; numerical results retained."
       },
       "seeded_117000_direct_check": {
         "evalue": 117000,
@@ -40277,7 +40280,6 @@
       "publication_checksums": {
         "docs/project-report.md": "678cd627c82e247f6bcb6653299e42bd9f845e3d14e7abc28eee395512437803",
         "reports/project_report.pdf": "c90e949a7aec97a587720738dea41b3d9aebebd73623c5d15145e4ac96d02e4d",
-        "figures/representative_cutoff_recovery.png": "60c4dbe1f5eed4fa167a19f8b21dc7cfb76192344009180b59864e264cb81de7",
         "alignments/XPO98011.1_vs_MGYP003333031768.local_alignment.txt": "ab295efd099f2451773e3f144f85af1b1416c43dff7047efd3b50b399b4c9ef4",
         "alignments/MGYP003333031768.faa": "f7f5f5de756b1606178b4d1d055ff6c6adeea088c69cc00ac95b31c72174f66a",
         "alignments/Ga0133913_102602585.representative.faa": "fb500c629be3f6cdd761a9dc4d6e0cd098851cef461b032d13f92b4d9a1f6830"
