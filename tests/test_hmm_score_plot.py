@@ -44,6 +44,19 @@ class CheckpointPlotTests(unittest.TestCase):
             self.assertEqual(result['total_rows'],2)
             self.assertEqual(len(result['sources']),2)
 
+    def test_database_stacks_use_shared_edges_and_conserve_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg,_,_=self.setup_run(Path(tmp))
+            with Path(cfg['model_library']).open('a') as handle:
+                handle.write('NAME Empty\nGA 10 10;\n//\n')
+            result=collect(cfg)
+            panel=next(p for p in result['panels'] if p['model']=='Model')
+            self.assertEqual(panel['counts'],[3,0,0,1])
+            self.assertEqual(panel['database_counts'],{'Mgnify':[0,0,0,1],'NR':[3,0,0,0]})
+            empty=next(p for p in result['panels'] if p['model']=='Empty')
+            self.assertEqual(empty['count'],0)
+            self.assertEqual(empty['database_counts'],{})
+
     def test_overlap_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg,cp,_=self.setup_run(Path(tmp))

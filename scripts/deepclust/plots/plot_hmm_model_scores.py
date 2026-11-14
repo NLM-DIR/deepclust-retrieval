@@ -23,6 +23,7 @@ import time
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 
 
@@ -85,12 +86,14 @@ def collect(config):
             models[name] = {'accession': fields.get('ACC', ['-'])[0],
                             'ga_sequence': float(fields['GA'][0].rstrip(';'))}
     scores = collections.defaultdict(list)
+    database_scores = collections.defaultdict(lambda: collections.defaultdict(list))
     database_hits = collections.Counter()
     database_proteins = collections.defaultdict(set)
 
     def add(protein, model, score):
         scores[model].append(float(score))
         source = source_label(protein)
+        database_scores[model][source].append(float(score))
         database_hits[source] += 1
         database_proteins[source].add(protein)
 
@@ -165,9 +168,16 @@ def collect(config):
             raise ValueError('Non-finite score')
         counts, edges = np.histogram(values, bins=config['bins'])
         assert int(counts.sum()) == len(values)
+        by_database = {source: np.histogram(local, bins=edges)[0].tolist()
+                       for source, local in sorted(database_scores[name].items())}
+        stacked = np.zeros(len(counts), dtype=np.int64)
+        for local in by_database.values():
+            stacked += np.asarray(local, dtype=np.int64)
+        if not np.array_equal(stacked, counts):
+            raise ValueError('Database stacks do not conserve histogram counts')
         panels.append(dict(model=name, **models[name], count=len(values),
                            median=float(np.median(values)) if len(values) else None,
-                           counts=counts.tolist(), edges=edges.tolist()))
+                           counts=counts.tolist(), edges=edges.tolist(), database_counts=by_database))
     return dict(status='final' if receipt else 'partial',
                 captured_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 metric='Full-sequence bit score; one reported protein-model row',
@@ -192,12 +202,24 @@ def plot(config, snapshot):
     else:
         raise ValueError('Unknown panel_order')
     snapshot['panels'] = panels
+    database_order = [r['source'] for r in sorted(snapshot['database_distribution'],
+                      key=lambda r: (-r['hit_rows'], r['source']))]
+    colors = config['database_colors']
+    if set(database_order) - set(colors):
+        raise ValueError('Configure colors for sources: '+str(sorted(set(database_order)-set(colors))))
+    snapshot['histogram_database_order'] = database_order
+    snapshot['histogram_database_colors'] = {s: colors[s] for s in database_order}
     cols = config['columns']; rows = math.ceil(len(panels) / cols)
     fig, axes = plt.subplots(rows, cols, figsize=(cols * 4, rows * 2.8), squeeze=False)
     for ax, panel in zip(axes.flat, panels):
         edges = np.asarray(panel['edges'])
-        ax.bar(edges[:-1], panel['counts'], width=np.diff(edges), align='edge',
-               color='#337eac', linewidth=0)
+        bottom = np.zeros(len(panel['counts']), dtype=np.int64)
+        for source in database_order:
+            counts = np.asarray(panel['database_counts'].get(source, np.zeros(len(bottom))), dtype=np.int64)
+            if counts.any():
+                ax.bar(edges[:-1], counts, bottom=bottom, width=np.diff(edges), align='edge',
+                       color=colors[source], linewidth=0)
+            bottom += counts
         ax.axvline(panel['ga_sequence'], color='#cc552b', linestyle='--', linewidth=1.2)
         ax.set_title(panel['model'], fontsize=11, fontweight='bold', loc='left')
         median = 'NA' if panel['median'] is None else f"{panel['median']:.1f}"
@@ -213,8 +235,10 @@ def plot(config, snapshot):
     fig.suptitle(f"{config['title']}\n{label}\n"
                  f"{len(panels)} models | {snapshot['total_rows']:,} protein–model hit rows | {snapshot['captured_utc'][:19]} UTC\n"
                  f"{order_label}; independent linear axes.\n"
-                 f"{config['bins']} bins per model; dashed orange = sequence GA cutoff. Reported hits only.", fontsize=17, y=.995)
-    fig.tight_layout(rect=(0, 0, 1, .965), h_pad=1.8, w_pad=1.3)
+                 f"{config['bins']} bins per model; stacked by source database; dashed orange = sequence GA cutoff.", fontsize=17, y=.995)
+    fig.legend(handles=[Patch(facecolor=colors[s], label=config['database_labels'].get(s,s)) for s in database_order],
+               loc='upper center', bbox_to_anchor=(.5,.965), ncol=6, frameon=False, fontsize=12)
+    fig.tight_layout(rect=(0, 0, 1, .945), h_pad=1.8, w_pad=1.3)
     output = Path(config['output']); output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix('.partial.png'); fig.savefig(temp, dpi=config['dpi']); plt.close(fig)
     temp.replace(output)

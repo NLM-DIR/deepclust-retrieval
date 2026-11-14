@@ -190,3 +190,9 @@ When a source-database chart is configured, rebuild it from the same snapshot.
 Report unique protein IDs separately from protein–model rows, use the established
 DeepClust source-label classification, and retain counts in the consolidated
 evidence. IMG/VR membership must not be inferred from IMG prefixes alone.
+
+Per-model score histograms stack source-database counts on common bin edges.
+Use the explicit `database_colors` mapping in the plot configuration; preserve
+the same color across all panels, the shared legend and decreasing-hit order.
+The per-source bin counts must sum exactly to each original histogram. Update
+both live and final configurations, including any waiting plot-only process.

@@ -12,7 +12,23 @@
   "output": "/path/to/repository/figures/model_score_distributions.png",
   "database_output": "/path/to/repository/figures/database_distribution.png",
   "database_title": "HMM hits by source database",
-  "database_labels": {"Mgnify": "MGnify", "metaclust": "Metaclust"},
+  "database_labels": {
+    "Mgnify": "MGnify",
+    "metaclust": "Metaclust"
+  },
   "evidence": "/path/to/repository/data/project-evidence.json",
-  "evidence_key": "Model_score_distributions"
+  "evidence_key": "Model_score_distributions",
+  "database_colors": {
+    "IMG": "#4477AA",
+    "SRC": "#EE6677",
+    "Mgnify": "#228833",
+    "NR": "#CCBB44",
+    "metaclust": "#66CCEE",
+    "AGNOSTOS": "#AA3377",
+    "MERC": "#BBBBBB",
+    "TOPAZ": "#EE8866",
+    "MetaEuk": "#44AA99",
+    "MGV": "#997700",
+    "NovelFams": "#000000"
+  }
 }

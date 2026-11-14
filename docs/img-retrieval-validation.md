@@ -459,7 +459,7 @@ for schema, cache roles, conflict policy and sequence routing.
 # HMM plots after checkpoint restarts
 
 Source: [test_hmm_score_plot.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_score_plot.py).
-All four tests passed. Each fixture includes an original stopped table, a repaired
+All five plot tests passed. Each fixture includes an original stopped table, a repaired
 prefix, a new suffix, and a separate completed shard. No production search is
 launched by these tests.
 
@@ -469,17 +469,22 @@ launched by these tests.
 | Completed shard takes precedence | Publish a completed shard table while old continuation files remain. Select only that published table for the shard; do not count either continuation part again |
 | Prefix/suffix overlap is rejected | Insert the same protein into both parts. Abort plotting rather than silently double-count or deduplicate unexplained overlap |
 | Modified prefix is rejected | Change the saved prefix after recording its checksum. Reject the snapshot rather than plot altered checkpoint data |
+| Database-colored histogram conservation | Place three NR scores and one MGnify score in known bins; require source counts `[3,0,0,0]` and `[0,0,0,1]` to sum to the original histogram. An empty model retains zero counts |
 
 The plotter also checks checkpoint manifest/shard identity and model-library
-identity. These checks are implemented safeguards; the four fixtures above do not
+identity. These checks are implemented safeguards; the fixtures above do not
 separately exercise every identity-failure branch.
 
 The existing [progress tests](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_progress.py)
 were rerun: all three passed. They cover before/after deltas and checkpoint rewinds,
 repaired-prefix/suffix selection with separate hit-row and unique-protein counts,
-and scheduler array-range matching. Thus seven reporting tests passed in this
+and scheduler array-range matching. Thus eight reporting tests passed in this
 update. They do not validate HMM biological classifications or establish that a
 live search is complete.
+
+Per-model histograms use common bin edges for all databases and stack the
+source counts without changing total bar heights. Colors come from external
+configuration and remain consistent across models, with a shared legend.
 
 Both live PNGs now use the same shard-selection procedure as the progress report.
 A completed shard contributes its published table; a restarted shard contributes

@@ -890,9 +890,14 @@ checkpoint, plus the same 68 model-consensus controls. Two repeats averaged
 25.64 seconds with five threads and shared models, versus 9.57 seconds in serial
 mode with local models: **2.68 times faster**. All cases had identical normalized
 outputs (121 sequence-hit rows and 117 domain rows). This different speedup
-reinforces that throughput depends on the input region. The independent suffix
-experiment preserves the original job and writes to separate outputs; its
-results are not substituted into the original scan.
+reinforces that throughput depends on the input region. The optimized suffix was initially kept separate. After explicit approval, its
+completed results were joined to the original shard prefix at the exact accession
+boundary. All 61 hit rows and 51 domain rows in the fully written overlap matched
+exactly. The joined shard contains 10,333 hit rows and 9,901 domain rows across
+36,243,176 input proteins. Completion receipts preserve both source fingerprints
+and the execution-setting differences. The original partial tables and one-time
+merge script were removed after validation; the joined result is included in
+subsequent status reports and plots.
 
 The optimized runner supports serial HMMER with three allocated slots for
 search, filtering and extraction. It verifies and stages only the small model

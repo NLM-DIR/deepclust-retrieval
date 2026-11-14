@@ -32,6 +32,8 @@ batch behavior and end-to-end performance; a single-ID test is insufficient.
 
 ## User decision rule
 
+Ask before turning a one-time task into reusable tooling. Use a one-time procedure unless reusable code is explicitly requested; remove disposable code after the requested result is verified when instructed.
+
 The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
 Carry out explicit instructions as given. Ask the user before an unspecified
 choice, assumption, approach or scope change. Do not describe an assistant's

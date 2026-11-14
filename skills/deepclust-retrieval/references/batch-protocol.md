@@ -1,5 +1,9 @@
 # Shared batch retrieval contract
 
+## One-time work and reusable tooling
+
+Ask before turning a one-time task into reusable tooling. Use a one-time procedure unless reusable code is explicitly requested; remove disposable code after the requested result is verified when instructed.
+
 ## First requirement: efficient batch processing
 
 The user's first implementation requirement is efficient batch processing of
