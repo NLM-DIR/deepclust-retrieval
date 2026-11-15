@@ -2,6 +2,232 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "rve_MGnify_representative_scaffold_lengths": {
+      "started": "2026-11-15T11:01:46.218802-05:00",
+      "config": {
+        "hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/hits.tsv",
+        "hits_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/summary.json",
+        "model": "rve",
+        "protein_pattern": "Mgnify_MGYP(\\d+)",
+        "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+        "move_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/vast_move.json",
+        "sqlite_cache_kib": 65536,
+        "progress_seconds": 30,
+        "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/receipt.json",
+        "selected_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/selected_proteins.tsv.gz",
+        "unresolved_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/unresolved_proteins.tsv.gz",
+        "length_counts": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/length_counts.tsv.gz",
+        "histogram_bins": 60,
+        "percentiles": [
+          25,
+          50,
+          75,
+          90,
+          95,
+          99
+        ],
+        "figure_inches": [
+          11,
+          7
+        ],
+        "dpi": 180,
+        "color": "#277da8",
+        "title": "rve: MGnify representative scaffold lengths",
+        "metadata_release": "2026_07",
+        "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/rve_MGnify_scaffold_lengths.png"
+      },
+      "counting_unit": "One count per selected protein–contig link; shared contigs counted once for each linked protein",
+      "stage": "complete",
+      "updated": "2026-11-15T11:02:38.089791-05:00",
+      "hits_sha256": "3e0d89ddfda1b559dea803417c0a2a7ade47b53ff50ded6037a793152d6c733c",
+      "selected_hit_rows": 22070,
+      "selected_proteins": 22070,
+      "model_accessions": [
+        "PF00665.25"
+      ],
+      "input_threshold": "Model-specific GA sequence and domain bit-score cutoffs",
+      "sqlite_bytes": 479208833024,
+      "sqlite_mtime_ns": 1794756956203359395,
+      "sqlite_validation": "Copy size verified; full integrity check pending; no database checksum requested",
+      "query": "SELECT q.protein_id, l.contig_id, s.contig_length FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id LEFT JOIN scaffolds AS s ON s.contig_id=l.contig_id",
+      "query_plan": [
+        [
+          4,
+          0,
+          0,
+          "SCAN TABLE requested AS q"
+        ],
+        [
+          6,
+          0,
+          0,
+          "SEARCH TABLE links AS l USING PRIMARY KEY (protein_id=?)"
+        ],
+        [
+          10,
+          0,
+          0,
+          "SEARCH TABLE scaffolds AS s USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "requested_table_rows": 22070,
+      "proteins_with_links": 18194,
+      "links_read": 19936,
+      "elapsed_seconds": 42.73172629997134,
+      "lookup_seconds": 42.73172543710098,
+      "proteins_with_valid_lengths": 18194,
+      "proteins_without_links": 3876,
+      "proteins_without_valid_lengths": 3876,
+      "total_links": 19936,
+      "invalid_length_links": 0,
+      "plotted_links": 19936,
+      "stats": {
+        "minimum_bp": 215,
+        "maximum_bp": 5297318,
+        "mean_bp": 24992.41798756019,
+        "percentiles_bp": {
+          "25": 833.0,
+          "50": 1442.0,
+          "75": 3521.0,
+          "90": 11939.5,
+          "95": 39781.5,
+          "99": 417668.700000002
+        }
+      },
+      "histogram_counts": [
+        1,
+        3,
+        0,
+        4,
+        3,
+        1639,
+        1656,
+        1609,
+        1634,
+        1518,
+        1517,
+        1335,
+        1167,
+        976,
+        822,
+        707,
+        572,
+        457,
+        496,
+        478,
+        445,
+        360,
+        305,
+        280,
+        218,
+        141,
+        148,
+        121,
+        110,
+        115,
+        105,
+        95,
+        103,
+        106,
+        89,
+        65,
+        60,
+        52,
+        42,
+        38,
+        41,
+        35,
+        20,
+        26,
+        24,
+        25,
+        18,
+        13,
+        11,
+        9,
+        14,
+        12,
+        18,
+        10,
+        22,
+        9,
+        6,
+        7,
+        7,
+        17
+      ],
+      "histogram_edges_bp": [
+        215.0,
+        254.46736124989164,
+        301.17971135573407,
+        356.46700656138415,
+        421.90334201080566,
+        499.35176811162904,
+        591.0173337992279,
+        699.5098669062135,
+        827.9182790692419,
+        979.8985107223308,
+        1159.7776200753958,
+        1372.6769796151873,
+        1624.658087679758,
+        1922.8951465356417,
+        2275.879320461153,
+        2693.6604893067256,
+        3188.1333805440663,
+        3773.3762263243957,
+        4466.051587515547,
+        5285.880756655672,
+        6256.205246640694,
+        7404.651351397137,
+        8763.916699374293,
+        10372.7011939704,
+        12276.808845875557,
+        14530.45186781062,
+        17197.7941607922,
+        20354.778136816698,
+        24091.286889780116,
+        28513.70327421603,
+        33747.93875187049,
+        39943.018240983416,
+        47275.32303320617,
+        55953.61257905212,
+        66224.96811809372,
+        78381.82737613701,
+        92770.31061558194,
+        109800.07509153473,
+        129955.9784817803,
+        153811.88336235483,
+        182046.99575857943,
+        215465.20294956217,
+        255017.9610964995,
+        301831.3843328083,
+        357238.30657475203,
+        422816.228890497,
+        500432.2328343946,
+        592296.1384826042,
+        701023.420642644,
+        829709.674536308,
+        982018.7510826088,
+        1162287.0710972343,
+        1375647.0883580372,
+        1628173.4166770538,
+        1927055.7813908397,
+        2280803.7194040623,
+        2699488.855840421,
+        3195031.655205589,
+        3781540.8112094905,
+        4475714.938080235,
+        5297318.0
+      ],
+      "png_sha256": "f60c772ba4071738cfafc99aabdc6beea2ed4249d995f0718e4fb69d2a66cefe",
+      "script": "scripts/deepclust/plots/plot_phage_integrase_scaffold_lengths.py",
+      "script_sha256": "708d8d863f7e57803d94ec28a7b78f3a4f2393825d5d8866dae7b5704acdd564",
+      "validation": {
+        "saved_output_counts_reconciled": true,
+        "png_visually_reviewed": true,
+        "database_lookup_executions": 1
+      }
+    },
     "Phage_integrase_MGnify_representative_scaffold_lengths": {
       "started": "2026-11-15T10:47:20.742037-05:00",
       "config": {
@@ -6486,19 +6712,54 @@
         "seconds": 166.88330686232075
       },
       "latest_job_status": {
-        "captured": "2026-11-15T10:09:37.101462-05:00",
+        "captured": "2026-11-15T11:01:59.139996-05:00",
         "states": {
-          "running": 47,
-          "complete": 3
+          "complete": 16,
+          "running": 34
         },
-        "streamed_lower_bound": 170776319,
+        "streamed_lower_bound": 194434135,
         "planned_estimate": 258936554,
-        "percent_of_estimate": 65.95295888582807,
+        "percent_of_estimate": 75.08948891009031,
         "completed": [
+          {
+            "task": 7,
+            "proteins": 5182674,
+            "hit_rows": 2804641
+          },
+          {
+            "task": 10,
+            "proteins": 5181178,
+            "hit_rows": 2659192
+          },
+          {
+            "task": 11,
+            "proteins": 5181030,
+            "hit_rows": 2893062
+          },
+          {
+            "task": 13,
+            "proteins": 5181505,
+            "hit_rows": 2974790
+          },
+          {
+            "task": 15,
+            "proteins": 5169116,
+            "hit_rows": 2675694
+          },
+          {
+            "task": 25,
+            "proteins": 5182979,
+            "hit_rows": 2709455
+          },
           {
             "task": 26,
             "proteins": 5179352,
             "hit_rows": 1469884
+          },
+          {
+            "task": 30,
+            "proteins": 5194527,
+            "hit_rows": 3797479
           },
           {
             "task": 34,
@@ -6506,237 +6767,490 @@
             "hit_rows": 3676151
           },
           {
+            "task": 36,
+            "proteins": 5179466,
+            "hit_rows": 3593529
+          },
+          {
+            "task": 38,
+            "proteins": 5182860,
+            "hit_rows": 3553236
+          },
+          {
+            "task": 39,
+            "proteins": 5177252,
+            "hit_rows": 3592300
+          },
+          {
+            "task": 41,
+            "proteins": 5181125,
+            "hit_rows": 3709516
+          },
+          {
             "task": 44,
             "proteins": 5179032,
             "hit_rows": 3677949
+          },
+          {
+            "task": 46,
+            "proteins": 5180401,
+            "hit_rows": 3409814
+          },
+          {
+            "task": 49,
+            "proteins": 5174089,
+            "hit_rows": 3488367
           }
         ],
         "errors": [],
-        "scheduler_states": {
-          "r": 47,
-          "hqw": 2
-        },
-        "running_slots": 141,
-        "held": [
+        "scheduler_jobs": [
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "1",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "2",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "3",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "4",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "5",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "6",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "8",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "9",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "12",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "14",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "16",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "17",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "18",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "19",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "20",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "21",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "22",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "23",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "24",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "27",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "28",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "29",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "31",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "32",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "33",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "35",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "37",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "40",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "42",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "43",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "45",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "47",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "48",
+            "slots": "3"
+          },
+          {
+            "job": "1770155105",
+            "state": "r",
+            "task": "50",
+            "slots": "3"
+          },
           {
             "job": "1769107926",
             "state": "hqw",
-            "slots": "1",
-            "tasks": null
+            "task": null,
+            "slots": "1"
           },
           {
             "job": "1770155106",
             "state": "hqw",
-            "slots": "1",
-            "tasks": null
+            "task": null,
+            "slots": "1"
           }
-        ]
+        ],
+        "comparison": {
+          "previous_captured": "2026-11-15T10:09:37.101462-05:00",
+          "additional_streamed": 23657816,
+          "additional_completed": 13
+        }
       },
       "latest_hit_row_count": {
-        "captured": "2026-11-15T10:16:05.083927-05:00",
-        "finished": "2026-11-15T10:20:20.381304-05:00",
-        "hit_rows": 106874237,
-        "complete_shards": 5,
+        "captured": "2026-11-15T11:02:48.423182-05:00",
+        "finished": "2026-11-15T11:03:10.999704-05:00",
+        "hit_rows": 118659450,
+        "complete_shards": 16,
         "source_files": [
           {
             "task": 1,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_001.hits.partial",
-            "bytes": 157327360,
-            "mtime_ns": 1794755760093652140,
+            "bytes": 171483136,
+            "mtime_ns": 1794758565117843898,
             "complete": false,
-            "hit_rows": 874014
+            "hit_rows": 952872,
+            "complete_line_bytes": 171482982
           },
           {
             "task": 2,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_002.hits.partial",
-            "bytes": 245227520,
-            "mtime_ns": 1794755760086766809,
+            "bytes": 281747456,
+            "mtime_ns": 1794758566343914789,
             "complete": false,
-            "hit_rows": 1308712
+            "hit_rows": 1505416,
+            "complete_line_bytes": 281747368
           },
           {
             "task": 3,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_003.hits.partial",
-            "bytes": 416382976,
-            "mtime_ns": 1794755759982593256,
+            "bytes": 491036672,
+            "mtime_ns": 1794758565094037554,
             "complete": false,
-            "hit_rows": 2194709
+            "hit_rows": 2587769,
+            "complete_line_bytes": 491036572
           },
           {
             "task": 4,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_004.hits.partial",
-            "bytes": 246243328,
-            "mtime_ns": 1794755760092776230,
+            "bytes": 274489344,
+            "mtime_ns": 1794758565014867479,
             "complete": false,
-            "hit_rows": 1295917
+            "hit_rows": 1445639,
+            "complete_line_bytes": 274489303
           },
           {
             "task": 5,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_005.hits.partial",
-            "bytes": 302006272,
-            "mtime_ns": 1794755760157433342,
+            "bytes": 333324288,
+            "mtime_ns": 1794758567551476418,
             "complete": false,
-            "hit_rows": 1585215
+            "hit_rows": 1749815,
+            "complete_line_bytes": 333324249
           },
           {
             "task": 6,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_006.hits.partial",
-            "bytes": 200736768,
-            "mtime_ns": 1794755764006123731,
+            "bytes": 238264320,
+            "mtime_ns": 1794758565102781906,
             "complete": false,
-            "hit_rows": 1063649
+            "hit_rows": 1262696,
+            "complete_line_bytes": 238264158
           },
           {
             "task": 7,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_007.hits.partial",
-            "bytes": 456204288,
-            "mtime_ns": 1794755765048881201,
-            "complete": false,
-            "hit_rows": 2398578
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_007.hits.hmmscan.tbl",
+            "bytes": 533565188,
+            "mtime_ns": 1794757859793896709,
+            "complete": true,
+            "hit_rows": 2804641
           },
           {
             "task": 8,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_008.hits.partial",
-            "bytes": 458866688,
-            "mtime_ns": 1794755765070019472,
+            "bytes": 532316160,
+            "mtime_ns": 1794758565078282339,
             "complete": false,
-            "hit_rows": 2409083
+            "hit_rows": 2795803,
+            "complete_line_bytes": 532315983
           },
           {
             "task": 9,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_009.hits.partial",
-            "bytes": 319209472,
-            "mtime_ns": 1794755765084750070,
+            "bytes": 374333440,
+            "mtime_ns": 1794758565084691689,
             "complete": false,
-            "hit_rows": 1673304
+            "hit_rows": 1962581,
+            "complete_line_bytes": 374333239
           },
           {
             "task": 10,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_010.hits.partial",
-            "bytes": 493879296,
-            "mtime_ns": 1794755760072511021,
-            "complete": false,
-            "hit_rows": 2586591
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_010.hits.hmmscan.tbl",
+            "bytes": 507778569,
+            "mtime_ns": 1794756184861805250,
+            "complete": true,
+            "hit_rows": 2659192
           },
           {
             "task": 11,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_011.hits.partial",
-            "bytes": 529612800,
-            "mtime_ns": 1794755764919340691,
-            "complete": false,
-            "hit_rows": 2796961
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_011.hits.hmmscan.tbl",
+            "bytes": 547838207,
+            "mtime_ns": 1794756554198584459,
+            "complete": true,
+            "hit_rows": 2893062
           },
           {
             "task": 12,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_012.hits.partial",
-            "bytes": 247848960,
-            "mtime_ns": 1794755765082537944,
+            "bytes": 284778496,
+            "mtime_ns": 1794758564908530433,
             "complete": false,
-            "hit_rows": 1304166
+            "hit_rows": 1497926,
+            "complete_line_bytes": 284778387
           },
           {
             "task": 13,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_013.hits.partial",
-            "bytes": 543481856,
-            "mtime_ns": 1794755764758280953,
-            "complete": false,
-            "hit_rows": 2855465
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_013.hits.hmmscan.tbl",
+            "bytes": 566280557,
+            "mtime_ns": 1794756508580448581,
+            "complete": true,
+            "hit_rows": 2974790
           },
           {
             "task": 14,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_014.hits.partial",
-            "bytes": 321282048,
-            "mtime_ns": 1794755765117157009,
+            "bytes": 355500032,
+            "mtime_ns": 1794758565102844258,
             "complete": false,
-            "hit_rows": 1694233
+            "hit_rows": 1877392,
+            "complete_line_bytes": 355499867
           },
           {
             "task": 15,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_015.hits.partial",
-            "bytes": 422592512,
-            "mtime_ns": 1794755765100327740,
-            "complete": false,
-            "hit_rows": 2268967
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_015.hits.hmmscan.tbl",
+            "bytes": 498515414,
+            "mtime_ns": 1794758361334153454,
+            "complete": true,
+            "hit_rows": 2675694
           },
           {
             "task": 16,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_016.hits.partial",
-            "bytes": 298745856,
-            "mtime_ns": 1794755765061307641,
+            "bytes": 342130688,
+            "mtime_ns": 1794758563708645290,
             "complete": false,
-            "hit_rows": 1665890
+            "hit_rows": 1907815,
+            "complete_line_bytes": 342130602
           },
           {
             "task": 17,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_017.hits.partial",
-            "bytes": 189333504,
-            "mtime_ns": 1794755762443942226,
+            "bytes": 213393408,
+            "mtime_ns": 1794758565113808876,
             "complete": false,
-            "hit_rows": 1055496
+            "hit_rows": 1189765,
+            "complete_line_bytes": 213393364
           },
           {
             "task": 18,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_018.hits.partial",
-            "bytes": 324304896,
-            "mtime_ns": 1794755765065000958,
+            "bytes": 369655808,
+            "mtime_ns": 1794758565079207909,
             "complete": false,
-            "hit_rows": 1823861
+            "hit_rows": 2078994,
+            "complete_line_bytes": 369655805
           },
           {
             "task": 19,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_019.hits.partial",
-            "bytes": 166207488,
-            "mtime_ns": 1794755765095665808,
+            "bytes": 193773568,
+            "mtime_ns": 1794758567602318499,
             "complete": false,
-            "hit_rows": 929470
+            "hit_rows": 1084735,
+            "complete_line_bytes": 193773529
           },
           {
             "task": 20,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_020.hits.partial",
-            "bytes": 289898496,
-            "mtime_ns": 1794755765052207095,
+            "bytes": 337084416,
+            "mtime_ns": 1794758567672803489,
             "complete": false,
-            "hit_rows": 1610012
+            "hit_rows": 1873034,
+            "complete_line_bytes": 337084318
           },
           {
             "task": 21,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_021.hits.partial",
-            "bytes": 369524736,
-            "mtime_ns": 1794755765077445628,
+            "bytes": 448331776,
+            "mtime_ns": 1794758566281170664,
             "complete": false,
-            "hit_rows": 2015747
+            "hit_rows": 2446349,
+            "complete_line_bytes": 448331717
           },
           {
             "task": 22,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_022.hits.partial",
-            "bytes": 310247424,
-            "mtime_ns": 1794755765045257976,
+            "bytes": 392757248,
+            "mtime_ns": 1794758565077957306,
             "complete": false,
-            "hit_rows": 1765234
+            "hit_rows": 2219381,
+            "complete_line_bytes": 392757206
           },
           {
             "task": 23,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_023.hits.partial",
-            "bytes": 238125056,
-            "mtime_ns": 1794755765105053813,
+            "bytes": 284639232,
+            "mtime_ns": 1794758565090724851,
             "complete": false,
-            "hit_rows": 1339188
+            "hit_rows": 1584747,
+            "complete_line_bytes": 284639125
           },
           {
             "task": 24,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_024.hits.partial",
-            "bytes": 286416896,
-            "mtime_ns": 1794755764933973205,
+            "bytes": 324788224,
+            "mtime_ns": 1794758565098603259,
             "complete": false,
-            "hit_rows": 1647572
+            "hit_rows": 1871663,
+            "complete_line_bytes": 324788056
           },
           {
             "task": 25,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_025.hits.partial",
-            "bytes": 437960704,
-            "mtime_ns": 1794755764937671482,
-            "complete": false,
-            "hit_rows": 2403453
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_025.hits.hmmscan.tbl",
+            "bytes": 493017007,
+            "mtime_ns": 1794757802562191398,
+            "complete": true,
+            "hit_rows": 2709455
           },
           {
             "task": 26,
@@ -6749,58 +7263,64 @@
           {
             "task": 27,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_027.hits.partial",
-            "bytes": 195190784,
-            "mtime_ns": 1794755765094816506,
+            "bytes": 233316352,
+            "mtime_ns": 1794758565268605630,
             "complete": false,
-            "hit_rows": 1056920
+            "hit_rows": 1265131,
+            "complete_line_bytes": 233316298
           },
           {
             "task": 28,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_028.hits.partial",
-            "bytes": 223305728,
-            "mtime_ns": 1794755761974389800,
+            "bytes": 286482432,
+            "mtime_ns": 1794758565097226602,
             "complete": false,
-            "hit_rows": 1221899
+            "hit_rows": 1562529,
+            "complete_line_bytes": 286482380
           },
           {
             "task": 29,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_029.hits.partial",
-            "bytes": 543539200,
-            "mtime_ns": 1794755765071549181,
+            "bytes": 608616448,
+            "mtime_ns": 1794758567131678920,
             "complete": false,
-            "hit_rows": 2863313
+            "hit_rows": 3205797,
+            "complete_line_bytes": 608616421
           },
           {
             "task": 30,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_030.hits.partial",
-            "bytes": 648511488,
-            "mtime_ns": 1794755765058901975,
-            "complete": false,
-            "hit_rows": 3414243
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_030.hits.hmmscan.tbl",
+            "bytes": 720916836,
+            "mtime_ns": 1794756968525489781,
+            "complete": true,
+            "hit_rows": 3797479
           },
           {
             "task": 31,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_031.hits.partial",
-            "bytes": 386850816,
-            "mtime_ns": 1794755765106486452,
+            "bytes": 447782912,
+            "mtime_ns": 1794758565097916413,
             "complete": false,
-            "hit_rows": 2049585
+            "hit_rows": 2373311,
+            "complete_line_bytes": 447782733
           },
           {
             "task": 32,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_032.hits.partial",
-            "bytes": 597458944,
-            "mtime_ns": 1794755765092633241,
+            "bytes": 672940032,
+            "mtime_ns": 1794758565314905991,
             "complete": false,
-            "hit_rows": 3144064
+            "hit_rows": 3541652,
+            "complete_line_bytes": 672939926
           },
           {
             "task": 33,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_033.hits.partial",
-            "bytes": 468590592,
-            "mtime_ns": 1794755765067550395,
+            "bytes": 543064064,
+            "mtime_ns": 1794758565057088858,
             "complete": false,
-            "hit_rows": 2482899
+            "hit_rows": 2873822,
+            "complete_line_bytes": 543063991
           },
           {
             "task": 34,
@@ -6813,26 +7333,28 @@
           {
             "task": 35,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_035.hits.partial",
-            "bytes": 488865792,
-            "mtime_ns": 1794755765118764070,
+            "bytes": 561586176,
+            "mtime_ns": 1794758567473920654,
             "complete": false,
-            "hit_rows": 2582034
+            "hit_rows": 2967349,
+            "complete_line_bytes": 561586167
           },
           {
             "task": 36,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_036.hits.partial",
-            "bytes": 626778112,
-            "mtime_ns": 1794755765066218884,
-            "complete": false,
-            "hit_rows": 3310304
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_036.hits.hmmscan.tbl",
+            "bytes": 680184595,
+            "mtime_ns": 1794756835410696711,
+            "complete": true,
+            "hit_rows": 3593529
           },
           {
             "task": 37,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_037.hits.partial",
-            "bytes": 327426048,
-            "mtime_ns": 1794755764666037217,
+            "bytes": 383885312,
+            "mtime_ns": 1794758565103656788,
             "complete": false,
-            "hit_rows": 1727319
+            "hit_rows": 2027399,
+            "complete_line_bytes": 383885161
           },
           {
             "task": 38,
@@ -6853,34 +7375,37 @@
           {
             "task": 40,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_040.hits.partial",
-            "bytes": 344408064,
-            "mtime_ns": 1794755765110274175,
+            "bytes": 382066688,
+            "mtime_ns": 1794758567374819510,
             "complete": false,
-            "hit_rows": 1816635
+            "hit_rows": 2016410,
+            "complete_line_bytes": 382066561
           },
           {
             "task": 41,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_041.hits.partial",
-            "bytes": 681738240,
-            "mtime_ns": 1794755765081285908,
-            "complete": false,
-            "hit_rows": 3598556
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_041.hits.hmmscan.tbl",
+            "bytes": 702541033,
+            "mtime_ns": 1794757218993651085,
+            "complete": true,
+            "hit_rows": 3709516
           },
           {
             "task": 42,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_042.hits.partial",
-            "bytes": 328491008,
-            "mtime_ns": 1794755765088712096,
+            "bytes": 354656256,
+            "mtime_ns": 1794758568044372752,
             "complete": false,
-            "hit_rows": 1730793
+            "hit_rows": 1870102,
+            "complete_line_bytes": 354656199
           },
           {
             "task": 43,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_043.hits.partial",
-            "bytes": 332562432,
-            "mtime_ns": 1794755765145212502,
+            "bytes": 372703232,
+            "mtime_ns": 1794758564635031195,
             "complete": false,
-            "hit_rows": 1753691
+            "hit_rows": 1970908,
+            "complete_line_bytes": 372703193
           },
           {
             "task": 44,
@@ -6893,59 +7418,61 @@
           {
             "task": 45,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_045.hits.partial",
-            "bytes": 389259264,
-            "mtime_ns": 1794755765133802808,
+            "bytes": 448217088,
+            "mtime_ns": 1794758567874666944,
             "complete": false,
-            "hit_rows": 2053054
+            "hit_rows": 2362655,
+            "complete_line_bytes": 448216970
           },
           {
             "task": 46,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_046.hits.partial",
-            "bytes": 577552384,
-            "mtime_ns": 1794755765129591977,
-            "complete": false,
-            "hit_rows": 3044621
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_046.hits.hmmscan.tbl",
+            "bytes": 646897199,
+            "mtime_ns": 1794758030581877920,
+            "complete": true,
+            "hit_rows": 3409814
           },
           {
             "task": 47,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_047.hits.partial",
-            "bytes": 506331136,
-            "mtime_ns": 1794755765070277006,
+            "bytes": 558129152,
+            "mtime_ns": 1794758568558703090,
             "complete": false,
-            "hit_rows": 2672574
+            "hit_rows": 2946450,
+            "complete_line_bytes": 558129143
           },
           {
             "task": 48,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_048.hits.partial",
-            "bytes": 283484160,
-            "mtime_ns": 1794755765125540666,
+            "bytes": 330293248,
+            "mtime_ns": 1794758567973830004,
             "complete": false,
-            "hit_rows": 1498631
+            "hit_rows": 1745463,
+            "complete_line_bytes": 330293119
           },
           {
             "task": 49,
-            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_049.hits.partial",
-            "bytes": 599326720,
-            "mtime_ns": 1794755765061686574,
-            "complete": false,
-            "hit_rows": 3159385
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_049.hits.hmmscan.tbl",
+            "bytes": 661921171,
+            "mtime_ns": 1794757775375941768,
+            "complete": true,
+            "hit_rows": 3488367
           },
           {
             "task": 50,
             "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_050.hits.partial",
-            "bytes": 219037696,
-            "mtime_ns": 1794755764369488452,
+            "bytes": 254861312,
+            "mtime_ns": 1794758565108341164,
             "complete": false,
-            "hit_rows": 1158710
+            "hit_rows": 1351021,
+            "complete_line_bytes": 254861242
           }
         ],
-        "scope": "Complete non-comment native hmmscan rows up to captured byte lengths; hit rows, not distinct proteins",
-        "seconds": 255.29742492223158,
-        "previous_snapshot": {
-          "captured": "2026-11-15T09:32:27.322311-05:00",
-          "hit_rows": 91504941
-        },
-        "additional_hit_rows": 15369296
+        "method": "Completed receipts plus appended complete lines since prior snapshot; partial final lines excluded",
+        "bytes_read": 1659694223,
+        "previous_captured": "2026-11-15T10:16:05.083927-05:00",
+        "previous_hit_rows": 106874237,
+        "additional_hit_rows": 11785213
       }
     },
     "MGnify_SQLite_two_table_index": {
