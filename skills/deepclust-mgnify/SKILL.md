@@ -24,8 +24,6 @@ cache reuse, bounded concurrency and resumable per-item errors are required;
 a successful one-protein example is not sufficient. Follow the
 [batch-first contract](../deepclust-retrieval/references/batch-protocol.md#first-requirement-efficient-batch-processing).
 
-
-
 ## Review storage before large operations
 
 Before large downloads, extraction, indexing, sorting or exports, apply the
@@ -34,12 +32,7 @@ check existing copies, estimate retained and peak temporary space, minimize
 duplication, and monitor actual growth. Prefer compressed sources and streaming.
 Do not duplicate metadata into an index when a key and source locator suffice.
 
-## User decision rule
-
-The user explicitly instructed: **“Never decide anything without asking. Never guess.”**
-Carry out explicit instructions as given. Ask the user before an unspecified
-choice, assumption, approach or scope change. Do not describe an assistant's
-implementation decision as a user request.
+## File-count approval
 
 Before starting any operation that will create thousands of files, ask for the
 user's explicit permission. This includes temporary fragments, cache objects,
@@ -64,14 +57,11 @@ to this repository, and keep installed source memos synchronized.
 Read [the MGnify procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: the complete 2026_07 occurrence scan mapped
-41,343 of 49,225 requested proteins. The original acquisition worker finished;
-check live receipts for subsequent recovery counts. Pipeline 4.1 uses reusable
-processed-assembly indexes, 5.0 supports individual full-contig retrieval, and
-missing official routes can use an explicit exact versioned ENA contig accession.
-Always audit occurrence coverage: a protein with one retrieved occurrence can
-still have other unresolved occurrences. Read the targeted recovery procedure
-before retrying old classifications.
+Current mapping uses the two-table SQLite database on VAST. Its copy is complete;
+integrity validation and the standard publication receipt remain pending. The
+original occurrence Parquet was retired. Read the memo before choosing the current
+mapping route or a selected-occurrence/historical recovery path. Do not revive
+obsolete block-index builds or describe mappings as downloaded DNA.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source

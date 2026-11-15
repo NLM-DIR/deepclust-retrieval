@@ -403,26 +403,14 @@ a benchmark of the final all-release index. The test checks exact returned
 relationships and source positions, not nucleotide sequence identity. Final
 index size and full-release performance must be measured after completion.
 
-# MGnify index and benchmark tests
+# Earlier MGnify block-index fixtures
 
-Source: [test_mgnify_global_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_global_index.py).
-All four tests passed. The fixture contains 6,001 metadata rows, repeated protein
-IDs, and multiple source blocks; it is independent of the production release.
-
-| Test | Setup and required result |
-|---|---|
-| Complete lookup and conservation | Build the single-column index; compare protein/block-pair counts with the fixture; recover every known occurrence for selected IDs; verify source row positions and lengths; return no records for an absent ID; reuse a completed index without rewriting it |
-| Source identity and readiness | Reject lookup before a completion receipt exists; rewrite the source and reject the now-incompatible index |
-| Batch adapter integration | Resolve selected IDs through the metadata-only adapter, with HTTP configured to fail if called; return a typed pinned-release absence for the negative control |
-| Benchmark validation | Run two passes for batches of one and 50 IDs; require four measurements, direct source-row agreement for returned metadata, recovery of sampled source occurrences, and an empty result for an ID above the source maximum |
-
-The production benchmark waits for validated index completion and records opening
-time, repeated end-to-end lookup times, returned occurrence counts, index size and
-process peak memory. It does not flush OS or network filesystem caches, so a first
-pass is not a controlled cold-cache measurement. Checking returned rows and sampled
-source occurrences does not independently prove that no occurrence is missing
-elsewhere in the full release. Production timings belong in the consolidated
-evidence after that benchmark finishes.
+[test_mgnify_global_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_global_index.py)
+contains four previously passing synthetic checks: occurrence conservation,
+source/readiness rejection, metadata-adapter integration and benchmark output
+validation. This source-dependent block index is superseded for local production
+lookup by the two-table SQLite format. These fixtures are retained as code
+coverage, not instructions to recreate the index or repeat production benchmarks.
 
 # First-occurrence scaffold extraction tests
 
@@ -466,46 +454,35 @@ NaN pipeline values, one-to-many mappings and protein IDs above 32 bits.
 | Large IDs and changed database | Preserve large numeric protein IDs and refuse a database whose size or modification time changed after publication |
 
 The native loader checks all link targets against its scaffold bitmap, reconciles
-counts and runs SQLite `quick_check`. The publication copy receives a full SHA-256
-check. Production sample comparisons and lookup benchmarks are recorded in the
-completion receipt. Fixture results establish behavior, not full-release speed
+counts and runs SQLite `quick_check`. The standard builder fixture includes a copy SHA-256 check. That fixture behavior
+does not override the current user waiver or prove the production copy passed
+that check. Sample comparisons are recorded only if actually completed. Fixture results establish behavior, not full-release speed
 or biological correctness. The first-assembly limitation remains unchanged.
 
-# Normalized scaffold-index lookup tests
+# Earlier normalized-Parquet fixtures
 
-The fixtures below also exercise the shared sorted-key reader and the preceding
-builder. Their frequency-selection checks apply to that builder, not the new
-first-row extraction policy. Neither suite establishes production completion.
+[test_mgnify_scaffold_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_scaffold_index.py)
+contains nine previously passing checks covering thousands-of-ID lookup,
+grouped routing, invalid attributes, frequency/tie selection, readiness,
+metadata-adapter integration, stage restart, duplicate collapse and benchmark
+output. This earlier builder's frequency-selection policy is **not** the current
+first-row policy. Its fixtures do not establish the SQLite database's integrity,
+production completion or download performance.
 
-Source: [test_mgnify_scaffold_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_scaffold_index.py).
-All nine tests passed, together with 12 metadata-mapping, four earlier
-MGnify index and three code-layout tests (28 checks). These validate two-table mapping and request
-planning, not a completed production build or live sequence downloads.
+# Current MGnify validation boundary
 
-| Test | Setup and required result |
-|---|---|
-| Thousands of IDs and source-independent lookup | Request more than 3,000 IDs, including one with 4,500 scaffold links spanning index blocks. Make the source Parquet unavailable, compare the joined rows with the fixture, collapse identical links, and return no rows for an absent ID |
-| Grouped scaffold requests | Repeated occurrences and several proteins refer to one scaffold. Group by assembly/pipeline, request that scaffold once with all associated proteins, and report absent IDs or incomplete routes separately |
-| Invalid scaffold attributes | Supply blank/null names and assembly IDs, zero/null lengths, and NaN/null pipeline versions. Log all four reasons for each affected scaffold, retain its original fields, and complete both tables |
-| Conflict frequency and ties | Competing descriptions have 2,500 and 3,000 occurrences across batch boundaries. Select the latter; for an equal-count example use the fixed lexical tie-break. Continue and log both alternatives, exact counts and chosen descriptions |
-| Readiness, scope and integrity | Reject an unfinished index and a pilot presented as full release; allow explicit pilot inspection; reuse an identical completed build without rewriting it; reject altered index data |
-| Metadata-adapter integration | Remove the source metadata and prohibit HTTP. Resolve one protein to two scaffolds using the shared batch adapter and the two index tables |
-| Stage restart | Remove only the unfinished-stage outputs in a fixture. Rebuild that stage while preserving the completed scaffold table's modification time |
-| Duplicate reduction across boundaries | Supply 5,000 identical source relationships spanning stream batches. Retain one protein-scaffold link and one scaffold description for them |
-| Batch benchmark integration | Make the original metadata unavailable. Complete repeated lookups at two batch sizes and an absent-ID control using only the normalized index; report zero source metadata blocks read |
+The VAST SQLite copy's byte count was checked. No full database checksum or
+completed whole-database integrity result is claimed. The earlier synthetic
+fixtures do not establish full-release integrity or benchmark equivalence.
 
-The two tables retain numeric protein-to-scaffold links and one selected scaffold
-description containing its name, full length, assembly accession and pipeline
-version. The scaffold table is completed before protein links are built.
-Conflicts and invalid description fields do not abort construction: the most frequent complete
-combination is chosen and all alternatives are logged. The tests establish this
-selection policy, not that every chosen description is biologically correct.
-
-Grouping requests is tested. Network acquisition throughput, remote availability
-and completeness of downloaded sequences are not established by these fixtures.
-The index contains no nucleotide sequences. See the
-[database structure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md)
-for schema, cache roles, conflict policy and sequence routing.
+Completed model-specific live analyses loaded each requested MGnify protein list
+into an in-memory table and executed one indexed query. Saved selected/missing-ID
+lists and length-count files reconcile with every histogram bin; figures were
+visually checked. No repeated database lookup was used to verify those counts.
+These checks establish the plotted batch outputs, not complete source-assembly
+coverage or a passed whole-database integrity test. Exact input fingerprints,
+counts and timings are in the `Phage_integrase_MGnify_representative_scaffold_lengths`
+and `rve_MGnify_representative_scaffold_lengths` evidence records.
 
 # HMM plots after checkpoint restarts
 

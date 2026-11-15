@@ -152,43 +152,20 @@ for validation or retained in the mapping report.
 | IMG/M | Permanent mapping cache; automatic exact Gene ID search if the taxon is absent; expanded-table metadata and paginated JSON | Browser authentication required for uncached lookups; taxon ambiguity remains unresolved |
 | AGNOSTOS, GTDB-derived IDs | Exact versioned nucleotide accession encoded in the protein ID, checked against NCBI nuccore ESummary | Other AGNOSTOS source namespaces need another metadata adapter; no newer accession version is substituted |
 | NR | Public IPG/coded-by/ELink first; configured internal ID links second; public ESummary and internal full-record lengths | Internal mapping supports versioned WP accessions; public-only operation must be explicitly configured |
-| MGnify | Completed selected-ID index of the pinned occurrence metadata; protein API fallback | The live protein API can omit full contig lengths; API-only parents remain explicitly incomplete |
+| MGnify | Two-table SQLite after publication; existing selected-occurrence cache and protein API fallback | Current SQLite integrity/publication pending. API-only parents may lack full lengths; historical recovery remains separate |
 
-Other providers return `metadata_only_adapter_unavailable` in this mode. Their
-sequence-retrieval adapters are not silently run. MGnify can index additional
-IDs from an **already local** metadata Parquet file when `prepare_metadata` is
-true and `metadata_parquet` and `cache` are supplied in its provider settings.
-This reuses the resumable bulk index builder once for the whole request, not
-once per protein. It can require a full metadata-column scan. A protein API 404
-is not evidence of absence from every historical release.
+Other providers return `metadata_only_adapter_unavailable` in this mode; their
+sequence-retrieval adapters are not silently run. For MGnify use the two-table
+SQLite route once its publication receipt is complete, with `sqlite_index` and
+`sqlite_cache_kib` configured explicitly. The current copy is on VAST and has
+supported direct batch analyses, but full integrity/publication checks are pending.
+See [database structure](mgnify-database-structure.md) for the exact state and SQL.
 
-For repeated MGnify batches, configure `global_index` to a completed all-protein
-index and `metadata_parquet` to the original release. Build it once with:
-
-```bash
-python scripts/deepclust/providers/mgnify/mgnify_global_index.py \
-  --config /path/to/mgnify-global-index.json
-```
-
-Use `config/mgnify-global-index.example.json` and review storage before setting
-resource limits. The index has one 64-bit column: a reversible encoding of the
-numeric protein ID and source row-group number. Repeated protein/block pairs are
-collapsed; every occurrence remains in the original metadata. It does not copy
-contig names, lengths, assembly IDs or sequences. A lookup binary-searches the
-index's sorted range statistics, reads the matching index blocks, and decodes
-only the referenced original metadata blocks. This format has no page-offset
-indexes in the sampled source blocks, so retrieving a row can require decoding
-its column chunks. Index lookup speed and metadata decoding time are reported
-separately; large scattered batches still incur source I/O.
-
-The builder scans every source protein-ID column once, writes one index Parquet,
-and publishes a completion receipt only after source-coverage, pair-count and
-sorted-range checks. Source size, mtime and Parquet-footer checksums bind the
-index to its release file. Incomplete or mismatched indexes are rejected, never
-used to infer absence. The byte index is reusable across input lists. The
-lookup adapter keeps its index reader open across batches and can use a separate
-provider `mapping_batch_size`; successful mappings are committed to the common
-metadata cache once per batch.
+The original occurrence Parquet and older protein/block index are not the
+current local lookup route. `prepare_metadata` remains an optional selected-ID
+builder when its source file actually exists; it does not authorize redownloading
+the retired release. Reuse the existing selected-occurrence cache for older
+retrieval tasks. A protein API 404 does not prove historical source absence.
 
 Set `mapping_only.batch_size` and `mapping_only.cache_timeout_seconds` in the
 external configuration. Provider concurrency uses `max_parallel_providers`.

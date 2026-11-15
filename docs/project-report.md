@@ -1076,12 +1076,12 @@ Evidence: `Shared_search_first_three_gap_analysis_20261112` and the follow-up en
 
 The 3,678 release-metadata misses partition into four disjoint groups:
 
-| Finding | Proteins | Next operation |
+| Finding | Proteins | Result limitation |
 |:--|--:|:--|
-| Historical header maps to a validated full contig already cached | 198 | Merge checked records through the normal retrieval/export workflow |
-| Historical header exists; assembly is cached, but its contig identifiers do not match | 419 | Resolve the original processed-FASTA namespace or an official identifier crosswalk |
-| Historical header exists; no indexed assembly in the saved cache inventory | 446 | Locate and acquire the exact original processed assembly |
-| No match in the four completed 2019_05 header scans | 2,615 | Investigate additional historical release membership; do not classify as deleted |
+| Historical header maps to a validated full contig already cached | 198 | Candidate records are not merged production recoveries |
+| Historical header exists; assembly is cached, but its contig identifiers do not match | 419 | No verified original-contig crosswalk |
+| Historical header exists; no indexed assembly in the saved cache inventory | 446 | No cached parent established by this inventory |
+| No match in the four completed 2019_05 header scans | 2,615 | Historical lookup miss; deletion is not established |
 
 The matching historical headers cover **1,063 proteins and 804 assemblies**;
 none of these selected headers failed parsing. This is an exact MGYP lookup,
@@ -1200,13 +1200,8 @@ responds, but this does not resolve the original AGNOSTOS RAY-Meta contig IDs to
 the newer assembly products. The 22 GOS records are original Sanger reads;
 they cannot be promoted to assembled contigs by changing a status label.
 
-The most direct next work is therefore to integrate the **198 locally validated
-MGnify recoveries**, then test the **14 IMG identifiers against their exact
-annotations**. AGNOSTOS needs source-version and identifier reconciliation;
-repeating downloads alone does not resolve its main gap. Reproduction uses
-`analyze_shared_retrieval_gaps.py --config /absolute/config.json`. The configuration,
-source receipts, per-protein diagnostics, full-record checksums and live probes
-are retained under the artifact directory recorded in the consolidated evidence.
+The 198 validated MGnify candidates and 14 unresolved IMG identifiers are separate
+findings; neither changes the completed production retrieval totals above.
 
 ## Earlier expanded-input audits
 
@@ -1650,87 +1645,117 @@ Cache: `${IMG_VR_CACHE}/`. `imgvr_cached_contigs.py` connects protein-membership
 
 ## MGnify: complete occurrence lookup, source assemblies and release misses
 
-The requested lookup format is one SQLite database with two tables:
-`links`, keyed by `(protein_id, contig_id)` without a separate rowid, and
-`scaffolds`, keyed by `contig_id` with name, full nucleotide length, assembly
-accession and pipeline version. Identical protein–contig pairs collapse; all
-distinct linked contigs remain. The first source description and assembly per
-scaffold are retained. Alternative assemblies and attribute conflicts are not
-resolved by that selection rule. Nucleotide sequences remain in the separate
-retrieval or processed-assembly cache.
+### Result sets and counting units
 
-Conversion streams the existing sorted compressed tables into SQLite without
-another external sort or original-metadata scan. The loader verifies every link
-target, counts, source identity and SQLite integrity. A closed database is copied
-to the persistent cache and verified by SHA-256. Sample mappings and batch lookup
-benchmarks must pass before publication and deletion of the two derived Parquet
-tables. The user authorized removing the original local occurrence Parquet after
-recording its 19 column names, source identity and pinned 2026_07 download
-URL. Additional occurrence fields can be reacquired from that release when
-needed. SQLite's uncompressed indexed
-pages can require more retained space than compressed Parquet; storage and
-performance are measured rather than inferred from the format.
+The results below describe different input sets: the original sequence-search
+retrieval, the cleaned shared-search subset, and two representative HMM selections.
+Their protein counts must not be combined. A scaffold mapping establishes a
+parent relationship and metadata length; it does not establish that nucleotide
+FASTA has been downloaded. Several proteins can share a scaffold, and a protein
+can have multiple scaffold links.
 
-Batch queries join a temporary in-memory protein list to both indexed tables,
-without decoding unrelated Parquet blocks. Production readers open the published
-database read-only and immutable. See [database structure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md)
-and the validation PDF for schema, selection limits and checks. Build state,
-full-release counts, pilot timings and final benchmarks are recorded separately
-in the consolidated evidence; a pilot does not establish full-release speed.
+### Global metadata and representative HMM results
 
-All 19 original column names and the reacquisition URL are listed in the database-structure document.
+The normalized `2026_07` SQLite database contains **3,710,587,142 scaffold rows**
+and **8,548,176,522 distinct protein–scaffold links**, occupying **479.21 GB**.
+It retains one first-observed name, length, assembly and pipeline description
+per scaffold ID. Alternative descriptions and assembly associations are not
+merged by that selection. The original metadata had 19 fields; their names and
+pinned reacquisition URL are preserved in the
+[database-structure document](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md).
+These are metadata tables, not a nucleotide sequence database.
 
-The separate shared-cache `erz_to_sra.tsv.gz` table maps ERZ accessions present
-in the pinned MGnify occurrence metadata to SRA run accessions. It preserves all
-supported run relationships and explicit unresolved rows, with provenance for
-each mapping. Its membership is checked against a complete scan of the source
-assembly column, not inferred from the live catalogue or a hit list. See the
-database-structure document for the fields and evidence rules. Larger ERZ numbers
-do not establish replacement: the inspected examples with shared contig IDs
-were public assemblies from different samples.
+Completed MGnify representative-hit analyses used model-specific GA thresholds
+from the 68-model recombinase library:
 
-The original acquisition queue finished with **41,316 retrieved proteins and 53,328 full contigs**, **27** cases then labeled as requiring an unresolved processed-assembly route, and **7,882** proteins absent from the selected occurrence table. The November 9 targeted recovery increased coverage to **41,343 proteins, 53,374 full contigs and 56,306 official occurrence links**. All occurrence-mapped inputs now have their listed occurrences recovered; the 7,882 occurrence-release misses remain unresolved. This is not complete nucleotide coverage of all 49,225 inputs.
+| Model | Selected proteins | Proteins with scaffold lengths | No link in selected metadata | Protein–scaffold links | Median scaffold length |
+|:--|--:|--:|--:|--:|--:|
+| Phage_integrase / PF00589.21 | 72,487 | 58,347 | 14,140 | 66,322 | 1,270.5 bp |
+| rve / PF00665.25 | 22,070 | 18,194 | 3,876 | 19,936 | 1,442 bp |
 
-### Complete metadata scan and what a miss establishes
+Every returned link in these two batches had a positive scaffold length. All
+missing lengths arose from absent protein links, not invalid length fields.
+Each histogram counts a scaffold once per matching protein linked to it; both
+axes are logarithmic. The [Phage_integrase PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/Phage_integrase_MGnify_scaffold_lengths.png)
+and [rve PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/rve_MGnify_scaffold_lengths.png)
+account for every valid returned link. Single batch lookups took **110.1 seconds**
+and **42.7 seconds**, respectively. Cache conditions were not controlled, so these
+are observed batch measurements, not cold-cache guarantees. Output reconciliation
+does not constitute a whole-database integrity audit.
 
-The **2026_07 occurrence Parquet, 546,647,111,537 bytes**, was fully downloaded and scanned, then retired locally at the user’s request. Its schema, source fingerprints and pinned download URL remain documented for reacquisition. The completed scan covered all **69,564 row groups**, finding 41,343 requested proteins and not finding 7,882. The official occurrence relation is MGYP protein -> study/assembly -> exact contig name, complete contig length, gene coordinates, strand and pipeline version. Several occurrences may belong to one protein, and several requested proteins may share a contig.
+The longest Phage_integrase scaffold is **ERZ1948697.18-contig-114**, **6,218,175 bp**,
+linked to eight selected proteins. MGnify identifies it as **MGYC000051276681**
+in analysis **MGYA00585614**. Its direct FASTA endpoint returned HTTP 200 and the
+exact requested header; the length reported here comes from the metadata.
 
-A subsequent exact-ID check found **all 7,882 accessions absent from the 2026_07 all-protein sequence Parquet as well as its occurrence metadata**. Ten known-present controls were all recovered. The check read every candidate ID-column chunk selected from the complete footer: **10,817 row groups, 5,327,013,301 compressed column bytes, about 344 seconds for the ID scan after footer acquisition** including controls. It did not download the 1.1 TB sequence file or infer absence from representative-API 404s. Source validators, footer and range hashes, completion receipts and per-accession results are retained.
+### Live accession checks and release differences
 
-The input proteins contain only standard amino acids, with lengths 21–878 aa and a median of 200 aa. This excludes an obvious malformed-sequence explanation for the set, though the membership test itself uses IDs rather than sequences. Absence under the original accessions in the current release does not prove that no identical sequence has another ID, that original DNA is unavailable, or that every accession was formally suppressed.
+Three locally mapped Phage_integrase proteins—**MGYP000000509257**,
+**MGYP000000532736** and **MGYP000000599094**—returned HTTP 200 from the live
+protein API. Their live contig names matched the local mappings; corresponding
+metadata lengths were **866**, **1,614** and **2,209 bp**.
+Three missing examples—**MGYP000000054844**, **MGYP000000172846** and
+**MGYP000000233424**—returned API 404 and had no local scaffold link.
 
-Historical evidence identifies at least one real source gap: **MGYP000025871056** appears in the official 2022 FASTA with a 452-aa sequence exactly equal to the supplied DeepClust sequence, but its header lacks the FL field. The [2022 release README](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt) explicitly acknowledges a subset without FL, biome or ERZ metadata. This explains that example's historical metadata status; it is not a demonstrated cause for all 7,882. A prefix of one 2022 occurrence file was also examined, but no whole-release absence claim is made from that prefix. The complete **2019_05 MGYP-to-assembly table** was cached and checked against the publisher's MD5, then all **1,106,951,200 rows** were scanned.
+The older DeepClust inventory and the `2026_07` occurrence release are different
+snapshots. MGnify's detailed API covers its own representatives, not every
+DeepClust representative. Consequently, API 404 does not establish obsolete
+protein sequence, formal suppression or loss of original DNA. The causes of the
+HMM-set mapping gaps have not been established. See the
+[official API coverage documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-api.html).
 
-It recovered **2,176 input proteins linked by 2,444 distinct protein/assembly relationships to 1,467 assemblies**; **5,706 inputs were not found in that historical table**. A separate known source row served as a positive control and is excluded from these input counts. The gzip scan took about 195 seconds after archive acquisition. Comma-separated assembly lists were expanded explicitly for this release, preserving every original parent; newer releases use a different delimiter.
+### Original sequence-search retrieval results
 
-For the example above, the 2019 table identifies **ERZ650754**. Thus an original assembly relationship survives even though the protein lacks metadata in the checked 2022 record and is absent under its original accession from the current catalogue. Cached listings identify **942 indexed processed assemblies** that are parents of **1,271** of the 2,176 recovered IDs. These are positive cache observations, not an exhaustive negative cache census. All four original 2019_05 header archives are now checksum-verified and fully scanned across 1,106,951,200 rows. Their exact matches cover the same 2,176 missing inputs, plus one excluded positive control. Header indexing, exact source-contig resolution and a completed production export remain separate steps. The earlier five-protein method preview is not added to production totals. Ordinary recovery performs no translation unless explicitly requested. Archive and scan receipts are fingerprinted in the consolidated evidence.
+For the original **49,225-protein** input, completed retrieval recovered
+**41,343 proteins**, **53,374 distinct full contigs** and **56,306 official
+occurrence links**. The occurrence audit found **zero missing or extra keys**
+for the mapped proteins. The other **7,882 proteins** lacked entries in the
+selected occurrence release. Full parent contigs were retained, not CDS windows.
 
-No official retirement/alias history was established for all 7,882. The next unresolved steps are to integrate the recovered historical headers with exact source contigs and, for the 5,706 without a 2019 assembly/header link, inspect later historical inventories or obtain a provider crosswalk. Full per-accession findings, controls, input/output fingerprints and validation scope are consolidated under `mgnify_metadata_miss_investigation_20261109` in the evidence file.
+The recorded metadata inventory contains **17,558 occurrence links across 5,579
+pipeline-4.1 assemblies** and **38,748 across 8,167 pipeline-5.0 assemblies**.
+These are mapping counts, not downloaded-file counts or speed measurements.
+The completed repair added 47 links and 46 distinct contigs, including the 27
+previously unresolved proteins; these recoveries are already included above.
+Their earlier failure labels are not additional unresolved cases.
 
-The [MGnify Proteins API documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-api.html) states that detailed API records are restricted to cluster representatives. Therefore a non-representative's portal/API 404 cannot decide whether its protein sequence exists or whether an occurrence can be recovered. A redirect to a different representative also does not authorize substituting that representative's nucleotide location for the input protein.
+The audit checked exact occurrence identifiers, available coordinates, full
+record lengths and saved sequence hashes. **1,141 historical links lack a saved
+pipeline-version field**. These identifier/integrity checks do not establish
+amino-acid translation agreement, and the assembly molecule types were not
+exhaustively classified as genomic versus transcript-derived.
 
-### Pipeline-specific acquisition and caching
+### Historical membership and remaining mapping gaps
 
-Pipeline version comes from Parquet `pipeline_version` and the analysis API's `pipeline-version`, not from accession shape or collection date. Float values such as 4.099999904632568 represent 4.1. MGYA00241967 is a 4.1 example; ERZ773202 has separate 5.0 and 4.1 analyses, and the resolver selects the occurrence-compatible analysis.
+For that original retrieval input, an independent exact-ID scan also found all
+**7,882 missing accessions absent from the 2026_07 sequence Parquet**; all ten
+known-present controls were recovered. This result applies to that input only,
+not automatically to the new HMM selections. Complete candidate ID-column
+coverage establishes accession absence in the pinned release, not absence of an
+identical sequence under a different ID.
 
-- **5.0:** use the analysis-specific single full-contig endpoint, validating the exact ID, full length and coordinate bounds.
-- **4.1:** obtain the complete processed-contig FASTA for the analysis, build its local byte-offset index, and extract the required full contig. This is a metagenome assembly, not necessarily an organism's complete genome. Cache it once for later proteins and searches.
+The verified complete `2019_05` assembly table and four original-header archives
+restore relationships for **2,176** of those proteins: **2,444 protein/assembly
+pairs across 1,467 assemblies**. **5,706** had no match in that historical table.
+An assembly/header match alone is not a recovered full nucleotide record.
+For **MGYP000025871056**, the 2022 protein sequence matched the supplied DeepClust
+sequence, but its header lacked the FL metadata field; the 2019 table retained
+its **ERZ650754** assembly relationship. The
+[2022 release README](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt)
+documents such incomplete metadata. This explains that example, not every miss.
 
-Mapped occurrences comprise **17,558 links across 5,579 distinct 4.1 assemblies** and **38,748 across 8,167 distinct 5.0 assemblies**. These are mapping-inventory counts, not downloaded-file counts or per-version performance measurements. An uncached 4.1 assembly usually costs more to acquire than one 5.0 contig; a cached 4.1 extraction can be faster than a fresh remote 5.0 request.
+The separate cleaned shared-search subset has **3,678** metadata misses:
+**198** proteins with validated cached full-contig candidates, **419** with
+incompatible cached contig identifiers, **446** without indexed source assemblies
+in the inspected inventory, and **2,615** without matching historical headers.
+The candidate records are not merged production recoveries. Detailed identifiers
+and validation limits appear in the shared-search results section; they are not
+added to the original retrieval totals.
 
-Four retrieval workers use separate HTTP sessions, pacing and shared download/build locks. Task updates and publication remain coordinated so one assembly is not downloaded or indexed repeatedly. Initial metadata acquisition was large, and serial first-time 4.1 transfers previously blocked later proteins; those bottlenecks do not imply missing source DNA.
-
-### Recovered request errors and remaining outcomes
-
-All eight previously reported request errors were retried successfully, recovering **10 full contigs**: eight records through 5.0 and two through 4.1. These are included in the totals above. The old worker exhausted transient retries without preserving the exact HTTP status in its final exception; a specific original status cannot now be asserted. The canonical client preserves typed HTTP failures and attempts alternative official occurrences. Selective recovery preserves successful rows and does not reset unrelated tasks.
-
-Keep four outcomes separate: a missing occurrence entry; a mapped protein whose processed assembly remains unresolved; a transport failure; and a record that fails identity/version/length validation. The November 9 audit found that the old processed-assembly label concealed 23 read timeouts, three truncated response bodies and one assembly with no compatible analysis. It also found 20 missing additional occurrences on 18 proteins marked downloaded. These were transport and completeness defects, not evidence of biological sequence absence. The corrected resolver preserves partial outcomes; streamed-body retries and selected-state recovery are covered by regression fixtures.
-
-The targeted repair recovered all 27 previously unresolved proteins and 20 additional occurrences on 18 previously completed proteins: **47 links and 46 new distinct contigs**. Twenty-three of the 27 initially failed records were already present in indexed assembly caches. Two exact-version ENA parent records provided fallback routes, including a missing-analysis case and a repeatedly truncated MGnify assembly download. ENA returned original full contigs of 11,426 and 2,010 nt. These are authoritative accession relationships, not amino-acid translation validation.
-
-The final occurrence audit compares assembly, exact contig name, coordinates and normalized strand for every requested protein. Expected and stored distinct keys both equal **56,306**, with **zero missing or extra keys**. Exported full-contig lengths and sequence SHA256 values are checked against saved state. **1,141 historical links lack a saved pipeline-version field**; the audit reports this provenance gap rather than filling it by assumption. The new bulk resolver records the pinned version and selects a compatible analysis, or documents an exact ENA fallback. None of these checks establishes amino-acid translation agreement for every recovered protein.
-
-Cache: `${MGNIFY_CACHE}/`. The requested occurrence subset is `occurrences.2026_07.sqlite`; processed assemblies and byte-offset indexes are reusable. The complete Parquet is metadata, not nucleotide sequence. Detailed recovery evidence, configuration and output fingerprints are in the consolidated evidence file (`mgnify_complete_occurrence_recovery_20261109`, alongside historical `mgnify_error_recovery` and `mgnify_recovered_links`). Final audit code is pinned at commit `f8f8103`; the manifest distinguishes that audit from earlier working-tree recovery stages.
+The separate [SRC–MGnify run comparison](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
+reports the pinned assembly-to-SRA inventory. Full input fingerprints, completed
+checks and result-specific limitations are consolidated in
+[`data/project-evidence.json`](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/project-evidence.json).
 
 ## Metaclust: accession systems and exact original sources
 
@@ -2000,7 +2025,7 @@ L = ${LOGAN_WORKSPACE}
 | NR: `C/NCBI_ID_cache/nucleotides/`; public request cache `R/cache/`; state `R/nr/` | Public IPG first, then internal ID mapping; retain both sets of links. Versioned nucleotide FASTA and JSON receipts are reused; internal sequence retrieval precedes public nuccore fallback | Complete versioned nucleotide records. Deduplicate accession/version while retaining all mapping sources and internal states. Old cache mappings without the union-policy marker require remapping, not redownloading verified DNA |
 | IMG/M: `G/IMG_cache/` | Project inventories/aliases in `cache.sqlite`; searchable IMG/GOLD metadata; permanent `protein_contig_mappings.sqlite`; retained source objects and targeted official mappings | Exact full scaffold via the shared sequence cache or direct export (ten scaffolds/request, three requests in parallel). No cart workflow or project-wide gene indexing |
 | IMG/VR: `C/IMG_VR_cache/`, with host-context reuse from `G/IMG_cache/` | Release inventories/objects, corrected protein-header membership Parquet, UViG metadata and BGZF nucleotide indexes under `indexes/IMG_VR_2022-12-19_7/` | Exact catalogue records and original host scaffolds when available. Proviral regions, multi-record bins and ambiguous membership remain explicitly distinguished |
-| MGnify: `C/MGnify_cache/` | Two-table global SQLite mapping, usable after its validated completion receipt; selected-ID occurrence SQLite; ERZ-to-SRA correspondence; historical metadata/header matches; assembly files and byte indexes. Original 2026_07 Parquet retired locally with schema, provenance and reacquisition URL preserved | Official MGYP occurrence to ERZ/MGYA/contig. Pipeline v5 uses contig requests; v4.1 reuses complete processed assemblies. Additional original occurrence fields require reacquiring the pinned release |
+| MGnify: `C/MGnify_cache/` | Two-table global SQLite mapping; selected-ID occurrence SQLite; ERZ-to-SRA correspondence; historical metadata/header matches; assembly files and byte indexes. Original 2026_07 Parquet retired locally with schema, provenance and reacquisition URL preserved | Official MGYP occurrence to ERZ/MGYA/contig. Pipeline v5 uses contig requests; v4.1 reuses complete processed assemblies. Additional original occurrence fields require reacquiring the pinned release |
 | Metaclust: `C/Metaclust_cache/`; also shares IMG and AGNOSTOS/Tara assets | INSDC/UniParc/GenBank/IPG/PATRIC relationships; OM-RGC metadata and SQLite lookup; original source FASTAs, URL responses and JGI inventories/queues | Full exact source records. Source/version, assembly-to-contig and historical JGI mapping gaps remain reportable; a protein/genome identifier alone is insufficient |
 | AGNOSTOS: `C/AGNOSTOS_cache/` | Original-data maps, contextual SQLite/catalogues, retained full-release metadata, exact source assets; GTDB/NCBI assembly reports; Tara/GOS/HMP/OSD/Malaspina source records where available | Exact original contigs/records where relationships survive. GOS supplies original reads. HMP similarity searches use separate BLAST stores and retain candidate labels |
 | MGV: `C/MGV_cache/` | `catalogue.sqlite`, release metadata/membership, `cache.sqlite`, checksum-addressed `objects/` and readiness receipt | Full viral catalogue records; original host flanks are not guaranteed |

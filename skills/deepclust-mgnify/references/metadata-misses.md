@@ -61,14 +61,12 @@ an independent positive control.
    explicitly; current-release absence is not proof that original DNA is gone.
 
 
-## Current header acquisition state (2026-11-09)
+## Existing historical assets
 
-All four 2019_05 header archives have completed checksum verification and whole-file
-exact-ID scans. Together they cover 1,106,951,200 rows and match 2,176 requested
-missing proteins plus one separate positive control. The remaining 5,706 targets
-have no match in those header files. Source receipts are fingerprinted under
-`documentation_refresh_20261109.mgnify_historical_headers` in the consolidated
-evidence. This establishes metadata recovery, not a production contig export.
-Historical statements about pending header downloads are superseded. The earlier
-five-protein method preview remains outside production counts; routine recovery
-now skips translation unless expressly requested.
+The four 2019_05 header archives and the assembly table have completed
+whole-file verification and exact-ID scans for the earlier retrieval input.
+Reuse those archives and receipts; their selected-ID match files are not global
+indexes and do not establish absence for new HMM protein lists. Keep inputs and
+releases separate. Current recovery counts and remaining integration work are
+maintained in the canonical report's MGnify section and consolidated evidence,
+not duplicated as live status in this procedure.

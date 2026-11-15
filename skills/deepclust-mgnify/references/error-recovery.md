@@ -32,13 +32,9 @@ task unchanged and retain diagnostics in the audit. `recovered_contigs.fna`
 provides the recovered records immediately; the main worker's aggregate export
 is refreshed when that worker normally exports its results.
 
-The historical client discarded HTTP status after three retryable responses,
-raising a generic `RuntimeError('HTTP retry limit: URL')`. This also bypassed
-MGnify's exception handlers for trying other official occurrences. The client
-now raises a catchable HTTP error containing the final status and URL. MGnify
-tries its remaining official occurrences; if none succeed and a temporary HTTP
-or connection failure remains, that failure is retained as a request error,
-rather than classified as unavailable assembly data.
+The client retains the final HTTP status and URL after retry exhaustion, and the
+resolver tries remaining official occurrences. Transport failures remain request
+errors; do not classify them as unavailable source data.
 
 The main worker takes its pending-task list at startup. It does not periodically
 requeue failures from the same run. Use the targeted command above; avoid
@@ -47,32 +43,14 @@ classifications. Running Python workers retain their already loaded code; update
 code takes effect in new workers. Preserve an active worker's deployment files
 and use the canonical checkout for future launches.
 
-## Validated recovery on 2026-11-07
+## Partial results and exact ENA fallback
 
-All eight historical failures recovered, producing ten full contigs. Six failed
-URLs were individual-contig endpoints; two were assembly-analysis listings. All
-eight URLs returned HTTP200 when rechecked. The historical exact status codes
-were not logged, so the distinction between rate limiting and a specific 5xx
-response cannot be reconstructed. No evidence of permanent source absence was
-found. The main four-worker download was not interrupted.
-
-Validation checks the recovered FASTA lengths/SHA256, occurrence-coordinate
-bounds, and the selected analysis pipeline version against the pinned occurrence
-metadata. Details: `data/project-evidence.json (records.mgnify_error_recovery and tables.mgnify_recovered_links)`.
-
-## Body failures, hidden partial results and exact ENA fallback (2026-11-09)
-
-A completed worker is not proof of complete occurrence recovery. Audit every
-requested official occurrence, not only protein statuses. The old run mislabeled
-23 read timeouts and three interrupted response bodies as processed-assembly
-problems. Another protein had no compatible analysis. Eighteen proteins marked
-`downloaded` still lacked twenty additional official occurrences.
-
-The shared downloader now retries truncated streamed bodies, restarts their
-partial files and publishes only a completed transfer. Typed transport errors
-remain retryable. The resolver returns successful records together with failed
-occurrence diagnostics; a task with both is `partially_downloaded`. Source ID,
-full length, coordinates and pinned pipeline checks remain mandatory.
+Audit every requested official occurrence, not only protein task statuses.
+A task can contain both successful records and failed occurrences. Streamed-body
+failures are retried without publishing truncated input; the resolver retains
+partial results and typed diagnostics. See consolidated evidence records
+`mgnify_error_recovery` and `mgnify_complete_occurrence_recovery_20261109`
+for the historical repair outcomes.
 
 For a reviewed set of historical classifications or incomplete downloaded tasks,
 write exact input protein IDs to a file, then capture only those IDs:
