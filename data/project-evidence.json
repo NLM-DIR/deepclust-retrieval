@@ -243,6 +243,43 @@
           "bytes": 41855,
           "sha256": "96ef609a9026ea7eeb1ff9438e0b8ea44bf981174f93c671699f6c1fe54f2c10"
         }
+      },
+      "missing_examples_web_check": {
+        "checked_date": "2026-11-15",
+        "method": "Direct HTTPS requests to the official MGnify protein-detail API",
+        "examples": [
+          {
+            "protein": "MGYP000000054844",
+            "browser_url": "https://www.ebi.ac.uk/metagenomics/proteins/MGYP000000054844/",
+            "api_url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000054844",
+            "http_status": 404,
+            "response": {
+              "detail": "Not Found"
+            },
+            "local_result": "No protein-contig link in the selected 2026_07 metadata index"
+          },
+          {
+            "protein": "MGYP000000172846",
+            "browser_url": "https://www.ebi.ac.uk/metagenomics/proteins/MGYP000000172846/",
+            "api_url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000172846",
+            "http_status": 404,
+            "response": {
+              "detail": "Not Found"
+            },
+            "local_result": "No protein-contig link in the selected 2026_07 metadata index"
+          },
+          {
+            "protein": "MGYP000000233424",
+            "browser_url": "https://www.ebi.ac.uk/metagenomics/proteins/MGYP000000233424/",
+            "api_url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000233424",
+            "http_status": 404,
+            "response": {
+              "detail": "Not Found"
+            },
+            "local_result": "No protein-contig link in the selected 2026_07 metadata index"
+          }
+        ],
+        "interpretation": "No local current-release scaffold mapping and no live protein-detail API record. Detail endpoint covers MGnify representatives; this does not establish absence from historical sequence/occurrence releases, suppression, or loss of the original nucleotide sequence."
       }
     },
     "MGnify_original_occurrence_Parquet_retirement": {
