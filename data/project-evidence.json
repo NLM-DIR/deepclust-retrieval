@@ -6020,6 +6020,468 @@
           }
         ],
         "seconds": 166.88330686232075
+      },
+      "latest_job_status": {
+        "captured": "2026-11-15T10:09:37.101462-05:00",
+        "states": {
+          "running": 47,
+          "complete": 3
+        },
+        "streamed_lower_bound": 170776319,
+        "planned_estimate": 258936554,
+        "percent_of_estimate": 65.95295888582807,
+        "completed": [
+          {
+            "task": 26,
+            "proteins": 5179352,
+            "hit_rows": 1469884
+          },
+          {
+            "task": 34,
+            "proteins": 5180987,
+            "hit_rows": 3676151
+          },
+          {
+            "task": 44,
+            "proteins": 5179032,
+            "hit_rows": 3677949
+          }
+        ],
+        "errors": [],
+        "scheduler_states": {
+          "r": 47,
+          "hqw": 2
+        },
+        "running_slots": 141,
+        "held": [
+          {
+            "job": "1769107926",
+            "state": "hqw",
+            "slots": "1",
+            "tasks": null
+          },
+          {
+            "job": "1770155106",
+            "state": "hqw",
+            "slots": "1",
+            "tasks": null
+          }
+        ]
+      },
+      "latest_hit_row_count": {
+        "captured": "2026-11-15T10:16:05.083927-05:00",
+        "finished": "2026-11-15T10:20:20.381304-05:00",
+        "hit_rows": 106874237,
+        "complete_shards": 5,
+        "source_files": [
+          {
+            "task": 1,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_001.hits.partial",
+            "bytes": 157327360,
+            "mtime_ns": 1794755760093652140,
+            "complete": false,
+            "hit_rows": 874014
+          },
+          {
+            "task": 2,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_002.hits.partial",
+            "bytes": 245227520,
+            "mtime_ns": 1794755760086766809,
+            "complete": false,
+            "hit_rows": 1308712
+          },
+          {
+            "task": 3,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_003.hits.partial",
+            "bytes": 416382976,
+            "mtime_ns": 1794755759982593256,
+            "complete": false,
+            "hit_rows": 2194709
+          },
+          {
+            "task": 4,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_004.hits.partial",
+            "bytes": 246243328,
+            "mtime_ns": 1794755760092776230,
+            "complete": false,
+            "hit_rows": 1295917
+          },
+          {
+            "task": 5,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_005.hits.partial",
+            "bytes": 302006272,
+            "mtime_ns": 1794755760157433342,
+            "complete": false,
+            "hit_rows": 1585215
+          },
+          {
+            "task": 6,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_006.hits.partial",
+            "bytes": 200736768,
+            "mtime_ns": 1794755764006123731,
+            "complete": false,
+            "hit_rows": 1063649
+          },
+          {
+            "task": 7,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_007.hits.partial",
+            "bytes": 456204288,
+            "mtime_ns": 1794755765048881201,
+            "complete": false,
+            "hit_rows": 2398578
+          },
+          {
+            "task": 8,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_008.hits.partial",
+            "bytes": 458866688,
+            "mtime_ns": 1794755765070019472,
+            "complete": false,
+            "hit_rows": 2409083
+          },
+          {
+            "task": 9,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_009.hits.partial",
+            "bytes": 319209472,
+            "mtime_ns": 1794755765084750070,
+            "complete": false,
+            "hit_rows": 1673304
+          },
+          {
+            "task": 10,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_010.hits.partial",
+            "bytes": 493879296,
+            "mtime_ns": 1794755760072511021,
+            "complete": false,
+            "hit_rows": 2586591
+          },
+          {
+            "task": 11,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_011.hits.partial",
+            "bytes": 529612800,
+            "mtime_ns": 1794755764919340691,
+            "complete": false,
+            "hit_rows": 2796961
+          },
+          {
+            "task": 12,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_012.hits.partial",
+            "bytes": 247848960,
+            "mtime_ns": 1794755765082537944,
+            "complete": false,
+            "hit_rows": 1304166
+          },
+          {
+            "task": 13,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_013.hits.partial",
+            "bytes": 543481856,
+            "mtime_ns": 1794755764758280953,
+            "complete": false,
+            "hit_rows": 2855465
+          },
+          {
+            "task": 14,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_014.hits.partial",
+            "bytes": 321282048,
+            "mtime_ns": 1794755765117157009,
+            "complete": false,
+            "hit_rows": 1694233
+          },
+          {
+            "task": 15,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_015.hits.partial",
+            "bytes": 422592512,
+            "mtime_ns": 1794755765100327740,
+            "complete": false,
+            "hit_rows": 2268967
+          },
+          {
+            "task": 16,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_016.hits.partial",
+            "bytes": 298745856,
+            "mtime_ns": 1794755765061307641,
+            "complete": false,
+            "hit_rows": 1665890
+          },
+          {
+            "task": 17,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_017.hits.partial",
+            "bytes": 189333504,
+            "mtime_ns": 1794755762443942226,
+            "complete": false,
+            "hit_rows": 1055496
+          },
+          {
+            "task": 18,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_018.hits.partial",
+            "bytes": 324304896,
+            "mtime_ns": 1794755765065000958,
+            "complete": false,
+            "hit_rows": 1823861
+          },
+          {
+            "task": 19,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_019.hits.partial",
+            "bytes": 166207488,
+            "mtime_ns": 1794755765095665808,
+            "complete": false,
+            "hit_rows": 929470
+          },
+          {
+            "task": 20,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_020.hits.partial",
+            "bytes": 289898496,
+            "mtime_ns": 1794755765052207095,
+            "complete": false,
+            "hit_rows": 1610012
+          },
+          {
+            "task": 21,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_021.hits.partial",
+            "bytes": 369524736,
+            "mtime_ns": 1794755765077445628,
+            "complete": false,
+            "hit_rows": 2015747
+          },
+          {
+            "task": 22,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_022.hits.partial",
+            "bytes": 310247424,
+            "mtime_ns": 1794755765045257976,
+            "complete": false,
+            "hit_rows": 1765234
+          },
+          {
+            "task": 23,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_023.hits.partial",
+            "bytes": 238125056,
+            "mtime_ns": 1794755765105053813,
+            "complete": false,
+            "hit_rows": 1339188
+          },
+          {
+            "task": 24,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_024.hits.partial",
+            "bytes": 286416896,
+            "mtime_ns": 1794755764933973205,
+            "complete": false,
+            "hit_rows": 1647572
+          },
+          {
+            "task": 25,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_025.hits.partial",
+            "bytes": 437960704,
+            "mtime_ns": 1794755764937671482,
+            "complete": false,
+            "hit_rows": 2403453
+          },
+          {
+            "task": 26,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_026.hits.hmmscan.tbl",
+            "bytes": 268299528,
+            "mtime_ns": 1794748932185503887,
+            "complete": true,
+            "hit_rows": 1469884
+          },
+          {
+            "task": 27,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_027.hits.partial",
+            "bytes": 195190784,
+            "mtime_ns": 1794755765094816506,
+            "complete": false,
+            "hit_rows": 1056920
+          },
+          {
+            "task": 28,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_028.hits.partial",
+            "bytes": 223305728,
+            "mtime_ns": 1794755761974389800,
+            "complete": false,
+            "hit_rows": 1221899
+          },
+          {
+            "task": 29,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_029.hits.partial",
+            "bytes": 543539200,
+            "mtime_ns": 1794755765071549181,
+            "complete": false,
+            "hit_rows": 2863313
+          },
+          {
+            "task": 30,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_030.hits.partial",
+            "bytes": 648511488,
+            "mtime_ns": 1794755765058901975,
+            "complete": false,
+            "hit_rows": 3414243
+          },
+          {
+            "task": 31,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_031.hits.partial",
+            "bytes": 386850816,
+            "mtime_ns": 1794755765106486452,
+            "complete": false,
+            "hit_rows": 2049585
+          },
+          {
+            "task": 32,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_032.hits.partial",
+            "bytes": 597458944,
+            "mtime_ns": 1794755765092633241,
+            "complete": false,
+            "hit_rows": 3144064
+          },
+          {
+            "task": 33,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_033.hits.partial",
+            "bytes": 468590592,
+            "mtime_ns": 1794755765067550395,
+            "complete": false,
+            "hit_rows": 2482899
+          },
+          {
+            "task": 34,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_034.hits.hmmscan.tbl",
+            "bytes": 696719702,
+            "mtime_ns": 1794753484135389865,
+            "complete": true,
+            "hit_rows": 3676151
+          },
+          {
+            "task": 35,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_035.hits.partial",
+            "bytes": 488865792,
+            "mtime_ns": 1794755765118764070,
+            "complete": false,
+            "hit_rows": 2582034
+          },
+          {
+            "task": 36,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_036.hits.partial",
+            "bytes": 626778112,
+            "mtime_ns": 1794755765066218884,
+            "complete": false,
+            "hit_rows": 3310304
+          },
+          {
+            "task": 37,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_037.hits.partial",
+            "bytes": 327426048,
+            "mtime_ns": 1794755764666037217,
+            "complete": false,
+            "hit_rows": 1727319
+          },
+          {
+            "task": 38,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_038.hits.hmmscan.tbl",
+            "bytes": 675744338,
+            "mtime_ns": 1794755488849796798,
+            "complete": true,
+            "hit_rows": 3553236
+          },
+          {
+            "task": 39,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_039.hits.hmmscan.tbl",
+            "bytes": 682107698,
+            "mtime_ns": 1794755417832358459,
+            "complete": true,
+            "hit_rows": 3592300
+          },
+          {
+            "task": 40,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_040.hits.partial",
+            "bytes": 344408064,
+            "mtime_ns": 1794755765110274175,
+            "complete": false,
+            "hit_rows": 1816635
+          },
+          {
+            "task": 41,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_041.hits.partial",
+            "bytes": 681738240,
+            "mtime_ns": 1794755765081285908,
+            "complete": false,
+            "hit_rows": 3598556
+          },
+          {
+            "task": 42,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_042.hits.partial",
+            "bytes": 328491008,
+            "mtime_ns": 1794755765088712096,
+            "complete": false,
+            "hit_rows": 1730793
+          },
+          {
+            "task": 43,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_043.hits.partial",
+            "bytes": 332562432,
+            "mtime_ns": 1794755765145212502,
+            "complete": false,
+            "hit_rows": 1753691
+          },
+          {
+            "task": 44,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_044.hits.hmmscan.tbl",
+            "bytes": 697081043,
+            "mtime_ns": 1794755274135275334,
+            "complete": true,
+            "hit_rows": 3677949
+          },
+          {
+            "task": 45,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_045.hits.partial",
+            "bytes": 389259264,
+            "mtime_ns": 1794755765133802808,
+            "complete": false,
+            "hit_rows": 2053054
+          },
+          {
+            "task": 46,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_046.hits.partial",
+            "bytes": 577552384,
+            "mtime_ns": 1794755765129591977,
+            "complete": false,
+            "hit_rows": 3044621
+          },
+          {
+            "task": 47,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_047.hits.partial",
+            "bytes": 506331136,
+            "mtime_ns": 1794755765070277006,
+            "complete": false,
+            "hit_rows": 2672574
+          },
+          {
+            "task": 48,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_048.hits.partial",
+            "bytes": 283484160,
+            "mtime_ns": 1794755765125540666,
+            "complete": false,
+            "hit_rows": 1498631
+          },
+          {
+            "task": 49,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_049.hits.partial",
+            "bytes": 599326720,
+            "mtime_ns": 1794755765061686574,
+            "complete": false,
+            "hit_rows": 3159385
+          },
+          {
+            "task": 50,
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_050.hits.partial",
+            "bytes": 219037696,
+            "mtime_ns": 1794755764369488452,
+            "complete": false,
+            "hit_rows": 1158710
+          }
+        ],
+        "scope": "Complete non-comment native hmmscan rows up to captured byte lengths; hit rows, not distinct proteins",
+        "seconds": 255.29742492223158,
+        "previous_snapshot": {
+          "captured": "2026-11-15T09:32:27.322311-05:00",
+          "hit_rows": 91504941
+        },
+        "additional_hit_rows": 15369296
       }
     },
     "MGnify_SQLite_two_table_index": {
@@ -6254,23 +6716,56 @@
       "estimated_final_bytes": 470000000000,
       "estimate_basis": "Pilot per-table bytes scaled to full scaffold/source-link row counts before duplicate savings; not measured final size",
       "latest_status": {
-        "captured": "2026-11-15T09:35:36.368139-05:00",
-        "load": {
-          "state": "validating",
-          "stage": "quick_check",
-          "scaffolds": 3710587142,
-          "source_links": 8548176522,
-          "unique_links": 8548176522,
-          "duplicate_links_removed": 0,
-          "database_bytes": 479208833024,
-          "peak_rss_bytes": 5412356096,
-          "seconds": 13883.653174
+        "captured": "2026-11-15T10:20:16.035869-05:00",
+        "move": {
+          "stage": "copying_to_VAST",
+          "requested": "2026-11-15T10:04:29.766062-05:00",
+          "source": "/tmp/tolstoy_mgnify_sqlite_build/mgnify.sqlite",
+          "destination": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+          "source_bytes": 479208833024,
+          "source_mtime_ns": 1794729083471006087,
+          "reason": "User explicitly requested moving SQLite to VAST; no table rebuild",
+          "prior_native_status": {
+            "state": "validating",
+            "stage": "quick_check",
+            "scaffolds": 3710587142,
+            "source_links": 8548176522,
+            "unique_links": 8548176522,
+            "duplicate_links_removed": 0,
+            "database_bytes": 479208833024,
+            "peak_rss_bytes": 5412356096,
+            "seconds": 13883.653174
+          },
+          "integrity_validation": "Interrupted while running; has not passed; must be rerun on VAST",
+          "bytes_done": 160977387520,
+          "updated": "2026-11-15T10:19:53.494748-05:00",
+          "elapsed_seconds": 751.3465969599783
         },
-        "full_database_benchmark_completed": false,
-        "derived_parquet_retirement_completed": false,
-        "derived_parquet_bytes": 96950690819,
-        "validation_process_alive": true,
-        "read_counters_advancing": true
+        "queued_validation_and_comparison": {
+          "pid": 1811460,
+          "command": [
+            "nohup",
+            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+            "-u",
+            "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/finish_vast_sqlite.py",
+            "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/config.json",
+            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval"
+          ],
+          "started": "2026-11-15T10:15:09.920288-05:00"
+        },
+        "comparison_query": "SELECT q.protein_id, s.contig_name, s.contig_length FROM requested q CROSS JOIN links l ON l.protein_id=q.protein_id JOIN scaffolds s ON s.contig_id=l.contig_id",
+        "comparison_scope": "Same 1000 IDs; SQLite and Parquet on VAST; 3 output columns; no ORDER BY; all output multiplicities must match",
+        "original_local_validation_interrupted": true,
+        "original_parquet_redownload_requested": false,
+        "temporary_pilot_removed": {
+          "path": "/tmp/tolstoy_mgnify_sqlite_pilot",
+          "files": 20,
+          "bytes": 54147727
+        },
+        "one_time_worker_hashes": {
+          "move_existing_sqlite.py": "36dd21e89e4e132afccf23ce739bc1da2f1f846d5fb5d67dc3f50181c1482522",
+          "finish_vast_sqlite.py": "24edb632abb549c9eaf12a3b6f9819f31b1c14bbe4dbb6e226b04dc677408aa3"
+        }
       }
     },
     "Recombinase_shard12_join": {
