@@ -29,7 +29,8 @@
     "TOPAZ": "#EE8866",
     "MetaEuk": "#44AA99",
     "MGV": "#997700",
-    "NovelFams": "#000000"
+    "NovelFams": "#000000",
+    "GPD": "#8C564B"
   },
   "database_row_normalization": "within_source_peak"
 }
