@@ -2,6 +2,249 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Phage_integrase_MGnify_representative_scaffold_lengths": {
+      "started": "2026-11-15T10:47:20.742037-05:00",
+      "config": {
+        "hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/hits.tsv",
+        "hits_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/summary.json",
+        "model": "Phage_integrase",
+        "protein_pattern": "Mgnify_MGYP(\\d+)",
+        "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+        "move_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/vast_move.json",
+        "sqlite_cache_kib": 65536,
+        "progress_seconds": 30,
+        "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/receipt.json",
+        "selected_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/selected_proteins.tsv.gz",
+        "unresolved_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/unresolved_proteins.tsv.gz",
+        "length_counts": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/length_counts.tsv.gz",
+        "histogram_bins": 60,
+        "percentiles": [
+          25,
+          50,
+          75,
+          90,
+          95,
+          99
+        ],
+        "figure_inches": [
+          11,
+          7
+        ],
+        "dpi": 180,
+        "color": "#277da8",
+        "title": "Phage_integrase: MGnify representative scaffold lengths",
+        "metadata_release": "2026_07",
+        "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/Phage_integrase_MGnify_scaffold_lengths.png"
+      },
+      "counting_unit": "One count per selected protein–contig link; shared contigs counted once for each linked protein",
+      "stage": "complete",
+      "updated": "2026-11-15T10:49:21.643594-05:00",
+      "hits_sha256": "3e0d89ddfda1b559dea803417c0a2a7ade47b53ff50ded6037a793152d6c733c",
+      "selected_hit_rows": 72487,
+      "selected_proteins": 72487,
+      "model_accessions": [
+        "PF00589.21"
+      ],
+      "input_threshold": "Model-specific GA sequence and domain bit-score cutoffs",
+      "sqlite_bytes": 479208833024,
+      "sqlite_mtime_ns": 1794756956203359395,
+      "sqlite_validation": "Copy size verified; full integrity check pending; no database checksum requested",
+      "query": "SELECT q.protein_id, l.contig_id, s.contig_length FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id LEFT JOIN scaffolds AS s ON s.contig_id=l.contig_id",
+      "query_plan": [
+        [
+          4,
+          0,
+          0,
+          "SCAN TABLE requested AS q"
+        ],
+        [
+          6,
+          0,
+          0,
+          "SEARCH TABLE links AS l USING PRIMARY KEY (protein_id=?)"
+        ],
+        [
+          10,
+          0,
+          0,
+          "SEARCH TABLE scaffolds AS s USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "requested_table_rows": 72487,
+      "proteins_with_links": 58347,
+      "links_read": 66322,
+      "elapsed_seconds": 110.13496132427827,
+      "lookup_seconds": 110.13496132427827,
+      "proteins_with_valid_lengths": 58347,
+      "proteins_without_links": 14140,
+      "proteins_without_valid_lengths": 14140,
+      "total_links": 66322,
+      "invalid_length_links": 0,
+      "plotted_links": 66322,
+      "stats": {
+        "minimum_bp": 208,
+        "maximum_bp": 6218175,
+        "mean_bp": 24697.88301016254,
+        "percentiles_bp": {
+          "25": 734.0,
+          "50": 1270.5,
+          "75": 3523.0,
+          "90": 18769.800000000003,
+          "95": 54215.84999999999,
+          "99": 487622.0
+        }
+      },
+      "histogram_counts": [
+        8,
+        13,
+        4,
+        14,
+        9,
+        7232,
+        7120,
+        6255,
+        5449,
+        4711,
+        4284,
+        3677,
+        3198,
+        2683,
+        2282,
+        1936,
+        1741,
+        1463,
+        1356,
+        1120,
+        997,
+        933,
+        858,
+        765,
+        769,
+        668,
+        606,
+        571,
+        554,
+        521,
+        533,
+        516,
+        412,
+        355,
+        287,
+        302,
+        269,
+        247,
+        191,
+        173,
+        142,
+        135,
+        97,
+        96,
+        88,
+        118,
+        71,
+        52,
+        70,
+        62,
+        47,
+        49,
+        32,
+        36,
+        40,
+        49,
+        12,
+        12,
+        19,
+        13
+      ],
+      "histogram_edges_bp": [
+        208.0,
+        246.97708571205655,
+        293.2580810904833,
+        348.21166456364193,
+        413.4629909849639,
+        490.94175270796495,
+        582.9392468181843,
+        692.1761361843096,
+        821.8829082415017,
+        975.8954109328639,
+        1158.7682911152335,
+        1375.9096901691364,
+        1633.7411801968844,
+        1939.887670638473,
+        2303.402901456923,
+        2735.0371914544526,
+        3247.5553599014847,
+        3856.1142234472964,
+        4578.710832114536,
+        5436.714700162853,
+        6455.499771606341,
+        7665.1948096451,
+        9101.574401448697,
+        10807.116928179108,
+        12832.260787841884,
+        15236.896021530212,
+        18092.13545526518,
+        21482.417735813317,
+        25508.004454039303,
+        30287.94520379221,
+        35963.59826268776,
+        42702.811012681785,
+        50704.88372896573,
+        60206.46353244529,
+        71488.54280900257,
+        84884.76906138974,
+        100791.31194289906,
+        119678.5792728461,
+        142105.1285142636,
+        168734.18512110642,
+        200353.2562558152,
+        237897.41991818295,
+        282476.97822024097,
+        335410.2926037657,
+        398262.7720437803,
+        472893.1672450859,
+        561508.5399006507,
+        666729.532630264,
+        791667.8698422321,
+        940018.3814687788,
+        1116168.271014053,
+        1325326.8593236348,
+        1573679.6410176174,
+        1868571.2095332984,
+        2218722.4604614717,
+        2634488.4965800894,
+        3128164.861669656,
+        3714351.159432841,
+        4410382.810903455,
+        5236843.718805214,
+        6218175.0
+      ],
+      "png_sha256": "cb32d80bec77a8c2440e0b09a2322a59cf462a94bd2043e38f8cba5295adca5e",
+      "script": "scripts/deepclust/plots/plot_phage_integrase_scaffold_lengths.py",
+      "script_sha256": "708d8d863f7e57803d94ec28a7b78f3a4f2393825d5d8866dae7b5704acdd564",
+      "validation": {
+        "saved_output_counts_reconciled": true,
+        "positive_lengths_only": true,
+        "histogram_accounts_for_every_valid_link": true,
+        "png_visually_reviewed": true,
+        "database_lookup_executions": 1,
+        "full_database_integrity_check": "pending"
+      },
+      "artifacts": {
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/selected_proteins.tsv.gz": {
+          "bytes": 472831,
+          "sha256": "f65ac71ddc4f3c16a2769cc69e4099beb697d06e5ef410a9d5dbbbef3ce8d0b3"
+        },
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/unresolved_proteins.tsv.gz": {
+          "bytes": 72521,
+          "sha256": "26c1e1d6d789722cd2ab203cc38af409a01ce22293708205504e7c4837eda73f"
+        },
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/length_counts.tsv.gz": {
+          "bytes": 41855,
+          "sha256": "96ef609a9026ea7eeb1ff9438e0b8ea44bf981174f93c671699f6c1fe54f2c10"
+        }
+      }
+    },
     "MGnify_original_occurrence_Parquet_retirement": {
       "status": "retired",
       "source": {
@@ -6716,9 +6959,8 @@
       "estimated_final_bytes": 470000000000,
       "estimate_basis": "Pilot per-table bytes scaled to full scaffold/source-link row counts before duplicate savings; not measured final size",
       "latest_status": {
-        "captured": "2026-11-15T10:29:25.895025-05:00",
         "move": {
-          "stage": "copying_to_VAST",
+          "stage": "moved_to_VAST",
           "requested": "2026-11-15T10:04:29.766062-05:00",
           "source": "/tmp/tolstoy_mgnify_sqlite_build/mgnify.sqlite",
           "destination": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
@@ -6737,42 +6979,86 @@
             "seconds": 13883.653174
           },
           "integrity_validation": "Interrupted while running; has not passed; must be rerun on VAST",
-          "bytes_done": 276488519680,
-          "updated": "2026-11-15T10:29:17.471987-05:00",
+          "bytes_done": 479208833024,
+          "updated": "2026-11-15T10:36:40.539520-05:00",
           "elapsed_seconds": 1232.0057021388784,
           "resumed_from_bytes": 268083134464,
           "checksum_status": "skipped_at_user_request",
           "copy_checksum_verified": false,
           "sha256": null,
-          "seconds_since_resume": 30.014418764971197
+          "seconds_since_resume": 473.08198854885995,
+          "copy_size_verified": true,
+          "destination_bytes": 479208833024,
+          "local_copy_removed": true
         },
-        "queued_validation_and_comparison": {
-          "pid": 1818070,
-          "command": [
-            "nohup",
-            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
-            "-u",
-            "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/finish_vast_sqlite.py",
-            "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/config.json",
-            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval"
+        "state": {
+          "stage": "copied_benchmark_stopped",
+          "updated": "2026-11-15T10:45:17.569161-05:00",
+          "detail": "SQLite on VAST; 1000-protein SQLite lookup complete. Parquet comparison stopped per user instruction. Integrity check pending; derived inputs retained."
+        },
+        "same_vast_comparison": {
+          "stage": "stopped_at_user_request",
+          "query": "SELECT q.protein_id, s.contig_name, s.contig_length FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id JOIN scaffolds AS s ON s.contig_id=l.contig_id",
+          "columns": [
+            "protein_id",
+            "contig_name",
+            "contig_length"
           ],
-          "started": "2026-11-15T10:28:47.281147-05:00",
-          "checksum_policy": "Skipped at user request"
+          "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+          "parquet": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test",
+          "measurements": [
+            {
+              "backend": "sqlite",
+              "repeat": 1,
+              "seconds": 102.54775299597532,
+              "returned_rows": 119039
+            },
+            {
+              "backend": "sqlite",
+              "repeat": 2,
+              "seconds": 1.580339056905359,
+              "returned_rows": 119039
+            }
+          ],
+          "cache_conditions": "Both databases on VAST. No cache flushing; first passes are not controlled cold-cache measurements. Repeat each lookup on the same reader. Integrity checking starts after timings.",
+          "updated": "2026-11-15T10:45:16.275702-05:00",
+          "requested_proteins": 1000,
+          "sample_ids_sha256": "64a244ce3eabba49f95e0ac62c5b22be294fe383f2371cff0fab5bd1ecb13bb1",
+          "database_sha256": null,
+          "query_plan": [
+            [
+              4,
+              0,
+              0,
+              "SCAN TABLE requested AS q"
+            ],
+            [
+              6,
+              0,
+              0,
+              "SEARCH TABLE links AS l USING PRIMARY KEY (protein_id=?)"
+            ],
+            [
+              10,
+              0,
+              0,
+              "SEARCH TABLE scaffolds AS s USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ],
+          "repeat": 1,
+          "returned_rows_so_far": 101328,
+          "parquet_open_seconds": 2.3485140157863498,
+          "table": "contig_id",
+          "blocks_done": 33510,
+          "blocks_total": 38470,
+          "stopped": "2026-11-15T10:45:17.569161-05:00",
+          "reason": "First Parquet pass exceeded SQLite first-pass duration; user requested stopping it and running Phage_integrase PNG.",
+          "exact_output_multiset_match": null,
+          "integrity_check": "pending",
+          "parquet_pass_complete": false
         },
-        "comparison_query": "SELECT q.protein_id, s.contig_name, s.contig_length FROM requested q CROSS JOIN links l ON l.protein_id=q.protein_id JOIN scaffolds s ON s.contig_id=l.contig_id",
-        "comparison_scope": "Same 1000 IDs; SQLite and Parquet on VAST; 3 output columns; no ORDER BY; all output multiplicities must match",
-        "original_local_validation_interrupted": true,
-        "original_parquet_redownload_requested": false,
-        "temporary_pilot_removed": {
-          "path": "/tmp/tolstoy_mgnify_sqlite_pilot",
-          "files": 20,
-          "bytes": 54147727
-        },
-        "one_time_worker_hashes": {
-          "move_existing_sqlite.py": "bc8dce53f970b50d095afe62b81845cd814ed1adb363bc19a72ae1429a690298",
-          "finish_vast_sqlite.py": "018c3c30d28be5f578b8790456751bd842e5d94225fcfea4a7a4156c7508312f"
-        },
-        "checksum_policy": "User explicitly requested no checksum verification for this move. Copy resumes from existing partial length; verify final byte count and unchanged source size/mtime. No full-database checksum reread and no claim of checksum verification."
+        "next_action": "User requested one Phage_integrase/MGnify representative scaffold-length lookup and PNG. No repeated lookup timings.",
+        "validation_limit": "Full integrity check pending; source derived Parquets retained. No completion receipt published."
       }
     },
     "Recombinase_shard12_join": {
