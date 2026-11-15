@@ -280,6 +280,190 @@
           }
         ],
         "interpretation": "No local current-release scaffold mapping and no live protein-detail API record. Detail endpoint covers MGnify representatives; this does not establish absence from historical sequence/occurrence releases, suppression, or loss of the original nucleotide sequence."
+      },
+      "present_examples_web_check": {
+        "selected": [
+          {
+            "protein_accession": "Mgnify_MGYP000000509257",
+            "protein_id": "509257"
+          },
+          {
+            "protein_accession": "Mgnify_MGYP000000532736",
+            "protein_id": "532736"
+          },
+          {
+            "protein_accession": "Mgnify_MGYP000000599094",
+            "protein_id": "599094"
+          }
+        ],
+        "local_scaffold_rows": [
+          [
+            509257,
+            "ENA-ORQC01045365-ORQC01045365.1-human-gut-metagenome-genome-assembly--contig:-NODE-45365-length-866-cov-0.887793",
+            866
+          ],
+          [
+            532736,
+            "ENA-ORSC01027639-ORSC01027639.1-human-gut-metagenome-genome-assembly--contig:-NODE-27639-length-1614-cov-1.726748",
+            1614
+          ],
+          [
+            599094,
+            "ENA-ORMS01021260-ORMS01021260.1-human-gut-metagenome-genome-assembly--contig:-NODE-21260-length-2209-cov-2.024141",
+            2209
+          ]
+        ],
+        "web_checks": [
+          {
+            "accession": "MGYP000000509257",
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000509257",
+            "checked": "2026-11-15T10:56:40.763859-05:00",
+            "status": 200,
+            "body": {
+              "mgyp": "MGYP000000509257",
+              "full_length": false,
+              "cluster_size": 1,
+              "biomes": [
+                {
+                  "count": 1,
+                  "id": 361,
+                  "name": "root:Host-associated:Human:Digestive system:Large intestine:Fecal"
+                }
+              ],
+              "pfam_annotations": [
+                {
+                  "accession": "PF00589",
+                  "name": "Phage integrase family",
+                  "clan": "CL0382",
+                  "evalue": 8.90017130545241e-20,
+                  "bit_score": 79.1012954711914,
+                  "hmm_start": 18,
+                  "hmm_end": 167,
+                  "env_start": 8,
+                  "env_end": 179
+                }
+              ],
+              "study_assembly_contigs": [
+                {
+                  "study_accession": "ERP108254",
+                  "assembly_accession": "ERZ509096",
+                  "contig_accession": "MGYC000715328223",
+                  "contig_name": "ENA-ORQC01045365-ORQC01045365.1-human-gut-metagenome-genome-assembly--contig:-NODE-45365-length-866-cov-0.887793",
+                  "start": 1,
+                  "end": 627,
+                  "strand": "-"
+                }
+              ]
+            }
+          },
+          {
+            "accession": "MGYP000000532736",
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000532736",
+            "checked": "2026-11-15T10:56:40.767416-05:00",
+            "status": 200,
+            "body": {
+              "mgyp": "MGYP000000532736",
+              "full_length": true,
+              "cluster_size": 5,
+              "biomes": [
+                {
+                  "count": 1,
+                  "id": 361,
+                  "name": "root:Host-associated:Human:Digestive system:Large intestine:Fecal"
+                }
+              ],
+              "pfam_annotations": [
+                {
+                  "accession": "PF00589",
+                  "name": "Phage integrase family",
+                  "clan": "CL0382",
+                  "evalue": 1.7068746295069301e-12,
+                  "bit_score": 55.39377975463867,
+                  "hmm_start": 64,
+                  "hmm_end": 169,
+                  "env_start": 238,
+                  "env_end": 408
+                },
+                {
+                  "accession": "PF18019",
+                  "name": "Cas3, HD domain",
+                  "clan": "CL0237",
+                  "evalue": 8.677598444460495e-33,
+                  "bit_score": 122.08838653564453,
+                  "hmm_start": 2,
+                  "hmm_end": 209,
+                  "env_start": 13,
+                  "env_end": 228
+                }
+              ],
+              "study_assembly_contigs": [
+                {
+                  "study_accession": "ERP108254",
+                  "assembly_accession": "ERZ509140",
+                  "contig_accession": "MGYC001453196108",
+                  "contig_name": "ENA-ORSC01027639-ORSC01027639.1-human-gut-metagenome-genome-assembly--contig:-NODE-27639-length-1614-cov-1.726748",
+                  "start": 189,
+                  "end": 1451,
+                  "strand": "-"
+                }
+              ]
+            }
+          },
+          {
+            "accession": "MGYP000000599094",
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000599094",
+            "checked": "2026-11-15T10:56:40.768083-05:00",
+            "status": 200,
+            "body": {
+              "mgyp": "MGYP000000599094",
+              "full_length": true,
+              "cluster_size": 1,
+              "biomes": [
+                {
+                  "count": 1,
+                  "id": 361,
+                  "name": "root:Host-associated:Human:Digestive system:Large intestine:Fecal"
+                }
+              ],
+              "pfam_annotations": [
+                {
+                  "accession": "PF02545",
+                  "name": "Maf-like protein",
+                  "clan": "CL0269",
+                  "evalue": 2.586635118467278e-35,
+                  "bit_score": 129.7548370361328,
+                  "hmm_start": 2,
+                  "hmm_end": 138,
+                  "env_start": 1,
+                  "env_end": 147
+                },
+                {
+                  "accession": "PF00589",
+                  "name": "Phage integrase family",
+                  "clan": "CL0382",
+                  "evalue": 2.747045122423992e-17,
+                  "bit_score": 70.99739837646484,
+                  "hmm_start": 22,
+                  "hmm_end": 166,
+                  "env_start": 130,
+                  "env_end": 318
+                }
+              ],
+              "study_assembly_contigs": [
+                {
+                  "study_accession": "ERP108254",
+                  "assembly_accession": "ERZ508997",
+                  "contig_accession": "MGYC000726106204",
+                  "contig_name": "ENA-ORMS01021260-ORMS01021260.1-human-gut-metagenome-genome-assembly--contig:-NODE-21260-length-2209-cov-2.024141",
+                  "start": 179,
+                  "end": 1255,
+                  "strand": "+"
+                }
+              ]
+            }
+          }
+        ],
+        "validation": "All three exact protein IDs returned HTTP 200 and the live contig names matched local 2026_07 SQLite links. No amino-acid translation or sequence comparison performed."
       }
     },
     "MGnify_original_occurrence_Parquet_retirement": {
