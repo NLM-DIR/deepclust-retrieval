@@ -168,6 +168,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [plot_hmm_model_scores.py](../scripts/deepclust/plots/plot_hmm_model_scores.py) | Plot per-model sequence bit scores from live hmmscan or validated merged hits. |
 | [plot_img_scaffold_lengths.py](../scripts/deepclust/plots/plot_img_scaffold_lengths.py) | Plot saved official full-scaffold lengths using an explicit configuration. |
 | [plot_phage_integrase_scaffold_lengths.py](../scripts/deepclust/plots/plot_phage_integrase_scaffold_lengths.py) | One-time MGnify representative-hit analysis: load the model's complete protein list into an in-memory request table, query SQLite once, and save a log-log scaffold-length histogram counting each protein–scaffold link. |
+| [fit_mgnify_scaffold_length_tail.py](../scripts/deepclust/plots/fit_mgnify_scaffold_length_tail.py) | Fit and draw the declining tails of saved MGnify length histograms without repeating database queries. |
 | [plot_query_coverage_distribution.py](../scripts/deepclust/plots/plot_query_coverage_distribution.py) | Plot all HSP query-coverage percentages from a verified DIAMOND result. |
 | [plot_query_hit_pileups.py](../scripts/deepclust/plots/plot_query_hit_pileups.py) | Compare hit coverage cutoffs and query-span significance using saved hits. |
 | [plot_representative_cutoff_recovery.py](../scripts/deepclust/plots/plot_representative_cutoff_recovery.py) | Measure representative-only recovery across configured E-value cutoffs and plot it. |

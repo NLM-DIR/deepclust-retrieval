@@ -1683,6 +1683,14 @@ and **42.7 seconds**, respectively. Cache conditions were not controlled, so the
 are observed batch measurements, not cold-cache guarantees. Output reconciliation
 does not constitute a whole-database integrity audit.
 
+For the declining portions of the saved histograms, unweighted log–log regression
+from each peak onward gave slopes **−0.6441** (Phage_integrase, **R² = 0.9853**,
+55 bins) and **−0.6502** (rve, **R² = 0.9708**, 54 bins). The fitted relationship
+is log10(count per logarithmic bin) against log10(scaffold length), using geometric
+bin centers and excluding empty bins. These are descriptive histogram fits, not
+probability-density exponents or formal power-law tests. Both PNGs show the fitted
+line, equation, R² and fitted length range.
+
 The longest Phage_integrase scaffold is **ERZ1948697.18-contig-114**, **6,218,175 bp**,
 linked to eight selected proteins. MGnify identifies it as **MGYC000051276681**
 in analysis **MGYA00585614**. Its direct FASTA endpoint returned HTTP 200 and the

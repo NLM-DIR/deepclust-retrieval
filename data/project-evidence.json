@@ -2,6 +2,69 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "MGnify_scaffold_length_tail_regressions": {
+      "config": {
+        "receipts": [
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/receipt.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/receipt.json"
+        ],
+        "line_color": "#ce561c",
+        "line_width": 2.4,
+        "output_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/mgnify_scaffold_tail_regressions.json"
+      },
+      "regressions": [
+        {
+          "model": "Phage_integrase",
+          "slope": -0.6441056480498667,
+          "intercept": 5.589128997296502,
+          "r_squared": 0.9853220711190194,
+          "fitted_bins": 55,
+          "excluded_zero_bins": 0,
+          "peak_bin_1_based": 6,
+          "peak_bin_interval_bp": [
+            490.94175270796495,
+            582.9392468181843
+          ],
+          "geometric_center_range_bp": [
+            534.9665555482701,
+            5706453.424955084
+          ],
+          "method": "Unweighted ordinary least squares: log10(link count per bin) = intercept + slope * log10(scaffold length in bp); geometric bin centers; all nonempty bins from first maximum-count bin onward",
+          "scope": "Descriptive regression of logarithmic-bin counts, not a fitted probability density or a power-law goodness-of-fit test",
+          "source_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/receipt.json",
+          "source_receipt_sha256": "9a15a7886c3d32eda5d7f450f8ae5bf601b4827df79652e40c5a0efa693c2268",
+          "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/Phage_integrase_MGnify_scaffold_lengths.png",
+          "png_sha256": "ea6bf1643f2fb0d4c4cce5f840c3155e6ffc093e39626a88328b52bf8a3d3193"
+        },
+        {
+          "model": "rve",
+          "slope": -0.6501553796397942,
+          "intercept": 5.062881963664406,
+          "r_squared": 0.9708104225339751,
+          "fitted_bins": 54,
+          "excluded_zero_bins": 0,
+          "peak_bin_1_based": 7,
+          "peak_bin_interval_bp": [
+            591.0173337992279,
+            699.5098669062135
+          ],
+          "geometric_center_range_bp": [
+            642.9793593150273,
+            4869218.1409710245
+          ],
+          "method": "Unweighted ordinary least squares: log10(link count per bin) = intercept + slope * log10(scaffold length in bp); geometric bin centers; all nonempty bins from first maximum-count bin onward",
+          "scope": "Descriptive regression of logarithmic-bin counts, not a fitted probability density or a power-law goodness-of-fit test",
+          "source_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/receipt.json",
+          "source_receipt_sha256": "d667fa2e76b7d20dabfbb48e17fe3bdfafed710ce526553431ada292c9dfab70",
+          "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/rve_MGnify_scaffold_lengths.png",
+          "png_sha256": "4cc6b3d44415f20623d074fb1fd0fdab53047e9e6e9b02aed1ae5098abfaa348"
+        }
+      ],
+      "database_queries": 0,
+      "script": "scripts/deepclust/plots/fit_mgnify_scaffold_length_tail.py",
+      "script_sha256": "9a91a60b56efe0c8c107b242cfe476b8f5829da0298efe430db0ae43e4583fe6",
+      "pngs_visually_reviewed": true
+    },
     "MGnify_documentation_review_20261115": {
       "completed": "2026-11-15T11:27:05.771574-05:00",
       "scope": "Documentation and skill cleanup; no data, scripts or running jobs removed",
@@ -254,13 +317,37 @@
         4475714.938080235,
         5297318.0
       ],
-      "png_sha256": "f60c772ba4071738cfafc99aabdc6beea2ed4249d995f0718e4fb69d2a66cefe",
+      "png_sha256": "4cc6b3d44415f20623d074fb1fd0fdab53047e9e6e9b02aed1ae5098abfaa348",
       "script": "scripts/deepclust/plots/plot_phage_integrase_scaffold_lengths.py",
       "script_sha256": "708d8d863f7e57803d94ec28a7b78f3a4f2393825d5d8866dae7b5704acdd564",
       "validation": {
         "saved_output_counts_reconciled": true,
         "png_visually_reviewed": true,
         "database_lookup_executions": 1
+      },
+      "original_histogram_png_sha256": "f60c772ba4071738cfafc99aabdc6beea2ed4249d995f0718e4fb69d2a66cefe",
+      "tail_regression": {
+        "model": "rve",
+        "slope": -0.6501553796397942,
+        "intercept": 5.062881963664406,
+        "r_squared": 0.9708104225339751,
+        "fitted_bins": 54,
+        "excluded_zero_bins": 0,
+        "peak_bin_1_based": 7,
+        "peak_bin_interval_bp": [
+          591.0173337992279,
+          699.5098669062135
+        ],
+        "geometric_center_range_bp": [
+          642.9793593150273,
+          4869218.1409710245
+        ],
+        "method": "Unweighted ordinary least squares: log10(link count per bin) = intercept + slope * log10(scaffold length in bp); geometric bin centers; all nonempty bins from first maximum-count bin onward",
+        "scope": "Descriptive regression of logarithmic-bin counts, not a fitted probability density or a power-law goodness-of-fit test",
+        "source_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/receipt.json",
+        "source_receipt_sha256": "d667fa2e76b7d20dabfbb48e17fe3bdfafed710ce526553431ada292c9dfab70",
+        "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/rve_MGnify_scaffold_lengths.png",
+        "png_sha256": "4cc6b3d44415f20623d074fb1fd0fdab53047e9e6e9b02aed1ae5098abfaa348"
       }
     },
     "Phage_integrase_MGnify_representative_scaffold_lengths": {
@@ -480,7 +567,7 @@
         5236843.718805214,
         6218175.0
       ],
-      "png_sha256": "cb32d80bec77a8c2440e0b09a2322a59cf462a94bd2043e38f8cba5295adca5e",
+      "png_sha256": "ea6bf1643f2fb0d4c4cce5f840c3155e6ffc093e39626a88328b52bf8a3d3193",
       "script": "scripts/deepclust/plots/plot_phage_integrase_scaffold_lengths.py",
       "script_sha256": "708d8d863f7e57803d94ec28a7b78f3a4f2393825d5d8866dae7b5704acdd564",
       "validation": {
@@ -794,6 +881,30 @@
           "header": "ERZ1948697.18-contig-114",
           "scope": "Response prefix and exact header checked; full sequence length not independently counted in this request"
         }
+      },
+      "original_histogram_png_sha256": "cb32d80bec77a8c2440e0b09a2322a59cf462a94bd2043e38f8cba5295adca5e",
+      "tail_regression": {
+        "model": "Phage_integrase",
+        "slope": -0.6441056480498667,
+        "intercept": 5.589128997296502,
+        "r_squared": 0.9853220711190194,
+        "fitted_bins": 55,
+        "excluded_zero_bins": 0,
+        "peak_bin_1_based": 6,
+        "peak_bin_interval_bp": [
+          490.94175270796495,
+          582.9392468181843
+        ],
+        "geometric_center_range_bp": [
+          534.9665555482701,
+          5706453.424955084
+        ],
+        "method": "Unweighted ordinary least squares: log10(link count per bin) = intercept + slope * log10(scaffold length in bp); geometric bin centers; all nonempty bins from first maximum-count bin onward",
+        "scope": "Descriptive regression of logarithmic-bin counts, not a fitted probability density or a power-law goodness-of-fit test",
+        "source_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/receipt.json",
+        "source_receipt_sha256": "9a15a7886c3d32eda5d7f450f8ae5bf601b4827df79652e40c5a0efa693c2268",
+        "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/Phage_integrase_MGnify_scaffold_lengths.png",
+        "png_sha256": "ea6bf1643f2fb0d4c4cce5f840c3155e6ffc093e39626a88328b52bf8a3d3193"
       }
     },
     "MGnify_original_occurrence_Parquet_retirement": {
@@ -44202,7 +44313,7 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "13b364f3a092fb503010f654822d111e16e0f1cd871ed3d968578148a3623a7a",
+      "source_sha256": "c15bcf6f973a76a905e9fc80d8cede05832876d27c7749b87790f68cd3734a7f",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
@@ -44287,8 +44398,8 @@
           "title": "MGnify occurrences and source assemblies",
           "path": "sections/10-mgnify.pdf",
           "pages": 2,
-          "bytes": 71444,
-          "sha256": "7896768f4d4f4db8c3b462d193cd92545f2b8ce06bdec19a05e82dd9325cb374"
+          "bytes": 72114,
+          "sha256": "9c23db207eda71dc9a50b80b6b0b07b1d396ecb7a2d64d8216e337e22bf08ea2"
         },
         {
           "id": "11-metaclust",
