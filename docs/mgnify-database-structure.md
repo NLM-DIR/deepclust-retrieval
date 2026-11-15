@@ -1,5 +1,33 @@
 # MGnify local database structure
 
+## Original occurrence Parquet columns
+
+Release: `2026_07`. The original local Parquet was removed at the user’s request.
+
+```text
+occurrence_id
+study_id
+assembly_id
+contig_id
+protein_id
+study_accession
+assembly_accession
+contig_name
+contig_length
+kmer_coverage
+start_position
+end_position
+strand
+biome
+pipeline_version
+truncation
+gene_caller_id
+cluster_rep
+is_cluster_rep
+```
+
+[Download the same release again](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/mgy_proteins_metadata.parquet).
+
 ## Two-table SQLite index
 
 `mgnify.sqlite` holds metadata for batch protein-to-scaffold lookup. It contains
@@ -50,7 +78,8 @@ pair counts and SQLite `quick_check`. Copy the closed database to the persistent
 cache, verify its SHA-256, compare sampled mappings against the input tables,
 and benchmark batches. Only then publish `complete.json`. With the explicitly
 authorized retirement option, delete the two derived Parquet tables and the
-local SQLite copy. Preserve the original release metadata. A failed validation
+local SQLite copy. The original release metadata has a separate, user-authorized
+retirement policy documented above. A failed validation
 leaves the source tables available and does not publish a completion receipt.
 An interrupted partial load is retained for diagnosis; this importer does not
 resume inside a partially loaded SQLite database.

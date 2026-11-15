@@ -37,6 +37,10 @@ extract the entire source record, never only gene coordinates.
 
 The Parquet source is
 https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/mgy_proteins_metadata.parquet
+The user authorized removing the local original. Its 19 column names and pinned
+reacquisition URL are documented in `docs/mgnify-database-structure.md`. Keep
+source identities and the download journal as provenance; reacquire the pinned
+release if required.
 The downloader journals fsynced range hashes, ETag/Last-Modified and exact
 Content-Range. Sparse apparent file size is not download progress. Resume only
 committed ranges from the same source. A partial scan cannot establish absence.
@@ -174,9 +178,15 @@ assembly; do not silently merge or select other assemblies.
 intermediates through the native importer. Build on configured local scratch;
 use the shared cache only for the closed, checksum-verified immutable database.
 Validate all link targets, input/output counts, SQLite quick_check, source
-identity, sample mappings and batch timings before publication. Delete only the
-explicitly authorized two derived Parquet inputs after validation. Retain the
-original metadata. Failed validation must never publish a completion receipt or
+identity, sample mappings and batch timings before publication. Delete the
+explicitly authorized two derived Parquet inputs after validation. The user also
+authorized removing the local original occurrence Parquet after its column names
+and pinned reacquisition URL were documented in `docs/mgnify-database-structure.md`.
+Keep its source identity, download provenance and retirement receipt; reacquire
+the pinned release if occurrence coordinates, environment annotations or other
+fields absent from SQLite are requested. Do not treat the old download-completion
+receipt as proof that a retired data file still exists.
+Failed validation must never publish a completion receipt or
 retire the source tables. A partially loaded database is not resumable by this
 importer. Monitor real size; SQLite can be larger than compressed Parquet.
 

@@ -2,6 +2,131 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "MGnify_original_occurrence_Parquet_retirement": {
+      "status": "retired",
+      "source": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/mgy_proteins_metadata.2026_07.parquet",
+        "bytes": 546647111537,
+        "mtime_ns": 1794011203761725180,
+        "footer_sha256": "453906324fe437e1ba4067d8dcbd98132bbf37ac96516a56d2e0ca9149b6c5d6"
+      },
+      "allocated_bytes_before": 546647111680,
+      "rows": 8548176522,
+      "row_groups": 69564,
+      "schema": [
+        {
+          "name": "occurrence_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "study_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "assembly_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "contig_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "protein_id",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "study_accession",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "assembly_accession",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "contig_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "contig_length",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "kmer_coverage",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "start_position",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "end_position",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "strand",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "biome",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "pipeline_version",
+          "type": "float",
+          "nullable": true
+        },
+        {
+          "name": "truncation",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "gene_caller_id",
+          "type": "int32",
+          "nullable": true
+        },
+        {
+          "name": "cluster_rep",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "is_cluster_rep",
+          "type": "bool",
+          "nullable": true
+        }
+      ],
+      "release": "2026_07",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/mgy_proteins_metadata.parquet",
+      "authorization": "User explicitly requested deleting the original Parquet after documenting its full schema; reacquire if needed",
+      "schema_document": "docs/mgnify-database-structure.md",
+      "retained": [
+        "Two derived Parquets required by pending SQLite validation",
+        "SQLite build",
+        "Selected-ID occurrence caches",
+        "Assembly and sequence caches",
+        "ERZ-to-SRA mapping",
+        "Original download journal and completion provenance"
+      ],
+      "download_receipt_sha256": "4273a23c5b326f4fd3406021d3b561e319beb75331dbcedd2145a2ffbe8a8c4f",
+      "dependency_check": "Active conversion reads only derived scaffolds.parquet and links.parquet; no open original-file handle reported by lsof",
+      "retired": "2026-11-15T09:40:52.857346-05:00",
+      "local_file_exists": false
+    },
     "SRC_MGnify_full_SRA_run_comparison": {
       "status": "complete",
       "configuration": {
@@ -42437,12 +42562,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "909526cc774e513f99a610787b9fbb1376861ffda3a379baa19fa3c406a7690b",
+      "source_sha256": "6159a47ddfb9516b5171926050aab8eeed373dfae103b8cc79b0e2927bde496c",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "ec890a483d66d6ca8e44c31f1064531524ec9431ec715caa2e9093c1f6e65c27"
+        "sha256": "eeb32f7fdc6df0bee72d625651b6d46774c2be200c47dd811256e29ecb9b13af"
       },
       "sections": [
         {
@@ -42450,24 +42575,24 @@
           "title": "Installation and reference data",
           "path": "sections/01-installation-data.pdf",
           "pages": 2,
-          "bytes": 69386,
-          "sha256": "b003a7d85397069546fdf61d28620e61116114fa760a1e1fb3d1681b9969251d"
+          "bytes": 69388,
+          "sha256": "e8513ae92697daae208b061031ec2297d2e0a3e2186d66254a84a37db32b2068"
         },
         {
           "id": "02-workflow",
           "title": "Query-to-protein and nucleotide workflow",
           "path": "sections/02-workflow.pdf",
           "pages": 3,
-          "bytes": 547309,
-          "sha256": "fc70b1c5862282859619c07073bcee6cb7db8a46298d1ea5aa51ed4e17c94e36"
+          "bytes": 568412,
+          "sha256": "95e146a4dc8a3136a696f71ea9605495e3d7563d6087c3023a4941120d18bf49"
         },
         {
           "id": "03-diamond-comparisons",
           "title": "DIAMOND searches and representative-versus-full comparisons",
           "path": "sections/03-diamond-comparisons.pdf",
           "pages": 10,
-          "bytes": 488103,
-          "sha256": "b946c2beac3119f41d590de5d77ea607fd744a10f6023b5ba291212bc77f8b34"
+          "bytes": 488101,
+          "sha256": "a0fa77af4689e192b2e8e64358d46901fb105fc6e58b04b539933a0683970430"
         },
         {
           "id": "04-hmm-searches",
@@ -42475,23 +42600,23 @@
           "path": "sections/04-hmm-searches.pdf",
           "pages": 2,
           "bytes": 67983,
-          "sha256": "34b3a99de841aca640d347c9486978000b00c42e50028e5efbb1a0a346d6ecb1"
+          "sha256": "5042144940568c4e852628786510ed8a089ef20e47a47868324a4709fa56ae17"
         },
         {
           "id": "05-recombinases",
           "title": "Recombinase HMM-library scan project",
           "path": "sections/05-recombinases.pdf",
           "pages": 3,
-          "bytes": 72185,
-          "sha256": "25d86c95a2fe28457b630643de9f0b6fa7730fa95f941e71adfe6b3a8f38b20c"
+          "bytes": 72183,
+          "sha256": "c5a03e688cb3c56c6265835a39d5070ca85ea4c207caa4a44e9cdff54064609c"
         },
         {
           "id": "06-retrieval-results",
           "title": "Retrieval results and counting units",
           "path": "sections/06-retrieval-results.pdf",
           "pages": 7,
-          "bytes": 91179,
-          "sha256": "fd7f55d39ed49fab3c3f264f5b16e0d876216bd1f8158c4ce4311d6498619c4a"
+          "bytes": 91185,
+          "sha256": "04a3ee8b6c99d7a13e9af306191696b4f6775b234de750b5d56f922dca520f05"
         },
         {
           "id": "07-nr-retrieval",
@@ -42499,15 +42624,15 @@
           "path": "sections/07-nr-retrieval.pdf",
           "pages": 2,
           "bytes": 67381,
-          "sha256": "3998ab670715a974b2a7aab23d65f3bc08db71fc3642f9d889c78163f221b7d6"
+          "sha256": "bc400e08ec27c79cc17c4acfb72651c2332bf3ce2a01f5dbf23a051adf631384"
         },
         {
           "id": "08-img-m",
           "title": "IMG/M mapping and scaffold retrieval",
           "path": "sections/08-img-m.pdf",
           "pages": 3,
-          "bytes": 72765,
-          "sha256": "b97474a6d4ea594877476c05864cc661bc661d72bbfa61bc701c8734076d3b8d"
+          "bytes": 72762,
+          "sha256": "d361b1f90a64e2024a5988d325ed42289de9fce8c3853e7dc8535526b2dbac5c"
         },
         {
           "id": "09-img-vr",
@@ -42515,15 +42640,15 @@
           "path": "sections/09-img-vr.pdf",
           "pages": 2,
           "bytes": 68697,
-          "sha256": "008237411234de80bfc4cccf68c096b6f26acf9bef9a8650dfc7659094712795"
+          "sha256": "61df8a9559377371964ec494f3eb6272fc4a0de206d703a59b930bee1ceddf7d"
         },
         {
           "id": "10-mgnify",
           "title": "MGnify occurrences and source assemblies",
           "path": "sections/10-mgnify.pdf",
           "pages": 3,
-          "bytes": 73674,
-          "sha256": "34339a28d6c2eb9b8533a0e45789170ecd4bcd804e1c3b4cd9e823b2fc0d3060"
+          "bytes": 73972,
+          "sha256": "e9c6ddab918ec47a2c93d7f3d4d16b7be912c8604e4a70c4159054c0b6c9b9e9"
         },
         {
           "id": "11-metaclust",
@@ -42531,15 +42656,15 @@
           "path": "sections/11-metaclust.pdf",
           "pages": 1,
           "bytes": 64720,
-          "sha256": "78ccc82e9fce19439fce0c8af28d43e81eddf2f0775f79ef2863cfc5ca284605"
+          "sha256": "bb5a2f6c740dd715961e59a279f9f88b81c9dfaa01a94df7423eb98763b4c1f8"
         },
         {
           "id": "12-agnostos",
           "title": "AGNOSTOS source mapping and assemblies",
           "path": "sections/12-agnostos.pdf",
           "pages": 3,
-          "bytes": 60312,
-          "sha256": "f5badc35516dfcbcafad67a3a93d00f96d03ac12c7f97fddc52e541b41e8eeee"
+          "bytes": 60310,
+          "sha256": "8aad5d294b71424760bde1677da63e0d56da9adf3aa913d01298e1a5e83d9b20"
         },
         {
           "id": "13-src-merc",
@@ -42547,23 +42672,23 @@
           "path": "sections/13-src-merc.pdf",
           "pages": 3,
           "bytes": 263909,
-          "sha256": "af20f7a433a28162c8df20ab607f100f124d837c5be1dd1f119f5c8abac655b1"
+          "sha256": "007a9d84ba2361d5ad4bf539769e49c5eb953b3ad85d329b0b96a141077f2212"
         },
         {
           "id": "14-other-providers",
           "title": "Other source-specific retrieval routes",
           "path": "sections/14-other-providers.pdf",
           "pages": 2,
-          "bytes": 67334,
-          "sha256": "faff738991abd1acef7df8401d6b2982f710ed4db79d916723fe77a1a3ce7d98"
+          "bytes": 67335,
+          "sha256": "1f279d58dda6be14b5a43a1cd6a73bff81b3da2e16216c091d8c0f4c55e93b52"
         },
         {
           "id": "15-caches",
           "title": "Data sources, caches and access-layer review",
           "path": "sections/15-caches.pdf",
           "pages": 4,
-          "bytes": 601365,
-          "sha256": "bcc88d0c38010f092ee0e5200cc46e6750a59599bcf1aa4a90b994e824cea72e"
+          "bytes": 601466,
+          "sha256": "c4cac4094fab8fe2675d08fe9358ab05c97af7405d66e4def981147e80e96409"
         },
         {
           "id": "16-validation",
@@ -42571,15 +42696,15 @@
           "path": "sections/16-validation.pdf",
           "pages": 2,
           "bytes": 48415,
-          "sha256": "3f4563736f2e7c4d235d3489848b2e15e87012d9042444dbaeed7361d514b743"
+          "sha256": "3375832de7c9d148cf36a11af5e7128e11f3ccca5dbf6d90274df4fc29a8d364"
         },
         {
           "id": "17-hashes-nr",
           "title": "Whole-protein hashes and NR classification",
           "path": "sections/17-hashes-nr.pdf",
           "pages": 6,
-          "bytes": 82627,
-          "sha256": "6003a0d2001aeb2ccd65b399c01ccbb3881c30b9ec57014ad295f3a3b2589be4"
+          "bytes": 82630,
+          "sha256": "46d4a18102dd4be75707309819709fb5f72b9447331cc752aeb949fbc78f2e4b"
         },
         {
           "id": "18-provenance",
@@ -42587,15 +42712,15 @@
           "path": "sections/18-provenance.pdf",
           "pages": 3,
           "bytes": 80123,
-          "sha256": "8fc3a0503dcb965f0abe92b12dd815b11cdafe3703604366f012b387774fba03"
+          "sha256": "b041a6b750a7461aa8202e7bad2b1119fa954894330d4ceac0e527c481712e63"
         },
         {
           "id": "19-img-interfaces",
           "title": "IMG interfaces, authentication and recovery",
           "path": "sections/19-img-interfaces.pdf",
           "pages": 4,
-          "bytes": 75129,
-          "sha256": "761c4244a3ee7b37d723039c252b595af82d2db7aa2bd9612006a062a2f1f945"
+          "bytes": 75133,
+          "sha256": "c99772071b75c31fcd37fda2614513fb6f6700b240de59c9cb190a6ad68e9d4a"
         }
       ]
     },

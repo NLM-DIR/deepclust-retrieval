@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-14"
+date: "Updated 2026-11-15"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -1664,7 +1664,10 @@ another external sort or original-metadata scan. The loader verifies every link
 target, counts, source identity and SQLite integrity. A closed database is copied
 to the persistent cache and verified by SHA-256. Sample mappings and batch lookup
 benchmarks must pass before publication and deletion of the two derived Parquet
-tables. The original release remains available. SQLite's uncompressed indexed
+tables. The user authorized removing the original local occurrence Parquet after
+recording its 19 column names, source identity and pinned 2026_07 download
+URL. Additional occurrence fields can be reacquired from that release when
+needed. SQLite's uncompressed indexed
 pages can require more retained space than compressed Parquet; storage and
 performance are measured rather than inferred from the format.
 
@@ -1674,6 +1677,8 @@ database read-only and immutable. See [database structure](https://github.com/to
 and the validation PDF for schema, selection limits and checks. Build state,
 full-release counts, pilot timings and final benchmarks are recorded separately
 in the consolidated evidence; a pilot does not establish full-release speed.
+
+All 19 original column names and the reacquisition URL are listed in the database-structure document.
 
 The separate shared-cache `erz_to_sra.tsv.gz` table maps ERZ accessions present
 in the pinned MGnify occurrence metadata to SRA run accessions. It preserves all
@@ -1688,7 +1693,7 @@ The original acquisition queue finished with **41,316 retrieved proteins and 53,
 
 ### Complete metadata scan and what a miss establishes
 
-The **2026_07 occurrence Parquet, 546,647,111,537 bytes**, is cached. The completed scan covered all **69,564 row groups**, finding 41,343 requested proteins and not finding 7,882. The official occurrence relation is MGYP protein -> study/assembly -> exact contig name, complete contig length, gene coordinates, strand and pipeline version. Several occurrences may belong to one protein, and several requested proteins may share a contig.
+The **2026_07 occurrence Parquet, 546,647,111,537 bytes**, was fully downloaded and scanned, then retired locally at the user’s request. Its schema, source fingerprints and pinned download URL remain documented for reacquisition. The completed scan covered all **69,564 row groups**, finding 41,343 requested proteins and not finding 7,882. The official occurrence relation is MGYP protein -> study/assembly -> exact contig name, complete contig length, gene coordinates, strand and pipeline version. Several occurrences may belong to one protein, and several requested proteins may share a contig.
 
 A subsequent exact-ID check found **all 7,882 accessions absent from the 2026_07 all-protein sequence Parquet as well as its occurrence metadata**. Ten known-present controls were all recovered. The check read every candidate ID-column chunk selected from the complete footer: **10,817 row groups, 5,327,013,301 compressed column bytes, about 344 seconds for the ID scan after footer acquisition** including controls. It did not download the 1.1 TB sequence file or infer absence from representative-API 404s. Source validators, footer and range hashes, completion receipts and per-accession results are retained.
 
@@ -1995,7 +2000,7 @@ L = ${LOGAN_WORKSPACE}
 | NR: `C/NCBI_ID_cache/nucleotides/`; public request cache `R/cache/`; state `R/nr/` | Public IPG first, then internal ID mapping; retain both sets of links. Versioned nucleotide FASTA and JSON receipts are reused; internal sequence retrieval precedes public nuccore fallback | Complete versioned nucleotide records. Deduplicate accession/version while retaining all mapping sources and internal states. Old cache mappings without the union-policy marker require remapping, not redownloading verified DNA |
 | IMG/M: `G/IMG_cache/` | Project inventories/aliases in `cache.sqlite`; searchable IMG/GOLD metadata; permanent `protein_contig_mappings.sqlite`; retained source objects and targeted official mappings | Exact full scaffold via the shared sequence cache or direct export (ten scaffolds/request, three requests in parallel). No cart workflow or project-wide gene indexing |
 | IMG/VR: `C/IMG_VR_cache/`, with host-context reuse from `G/IMG_cache/` | Release inventories/objects, corrected protein-header membership Parquet, UViG metadata and BGZF nucleotide indexes under `indexes/IMG_VR_2022-12-19_7/` | Exact catalogue records and original host scaffolds when available. Proviral regions, multi-record bins and ambiguous membership remain explicitly distinguished |
-| MGnify: `C/MGnify_cache/` | Complete pinned `mgy_proteins_metadata.2026_07.parquet`; selected-ID `occurrences.2026_07.sqlite`; historical 2019_05 metadata/header matches; HTTP/assembly files and byte indexes in `cache/` | Official MGYP occurrence to ERZ/MGYA/contig. Pipeline v5 uses contig requests; v4.1 reuses complete processed assemblies. Metadata-release misses are not equivalent to missing sequence files |
+| MGnify: `C/MGnify_cache/` | Two-table global SQLite mapping, usable after its validated completion receipt; selected-ID occurrence SQLite; ERZ-to-SRA correspondence; historical metadata/header matches; assembly files and byte indexes. Original 2026_07 Parquet retired locally with schema, provenance and reacquisition URL preserved | Official MGYP occurrence to ERZ/MGYA/contig. Pipeline v5 uses contig requests; v4.1 reuses complete processed assemblies. Additional original occurrence fields require reacquiring the pinned release |
 | Metaclust: `C/Metaclust_cache/`; also shares IMG and AGNOSTOS/Tara assets | INSDC/UniParc/GenBank/IPG/PATRIC relationships; OM-RGC metadata and SQLite lookup; original source FASTAs, URL responses and JGI inventories/queues | Full exact source records. Source/version, assembly-to-contig and historical JGI mapping gaps remain reportable; a protein/genome identifier alone is insufficient |
 | AGNOSTOS: `C/AGNOSTOS_cache/` | Original-data maps, contextual SQLite/catalogues, retained full-release metadata, exact source assets; GTDB/NCBI assembly reports; Tara/GOS/HMP/OSD/Malaspina source records where available | Exact original contigs/records where relationships survive. GOS supplies original reads. HMP similarity searches use separate BLAST stores and retain candidate labels |
 | MGV: `C/MGV_cache/` | `catalogue.sqlite`, release metadata/membership, `cache.sqlite`, checksum-addressed `objects/` and readiness receipt | Full viral catalogue records; original host flanks are not guaranteed |
