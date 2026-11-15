@@ -580,3 +580,19 @@ intersection. Measurements and fingerprints are consolidated under
 [separate comparison PDF](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
 explains the scope: the tests do not resolve missing MGnify provenance or establish
 protein-sequence or biological-sample overlap.
+
+# Parquet suffix speed experiment
+
+The [one-time probe](../scripts/deepclust/hmm/shard19_suffix_experiment.py) streamed
+10,000 proteins from a verified last-hit accession and filtered Parquet row,
+using the original host, model fingerprints, HMMER settings and length rule.
+No FASTA was written. It completed in 76.54 seconds (130.66 proteins/s); all
+5,050 sequence-hit and 5,026 domain rows matched the original exactly.
+
+A subsequent simultaneous 45-second observation in the same Parquet region
+measured 20.09 proteins/s for the original and 19.49 for the independent process.
+These buffered last-hit changes cover nearby, different proteins. No useful
+restart advantage was demonstrated; only the duplicate experiment was stopped.
+The full-cluster follow-up evidence entry preserves input IDs, checksums, cursor
+and receipts. Output agreement validates the sample, not a production
+prefix/suffix merge. Independent results were not merged into production.

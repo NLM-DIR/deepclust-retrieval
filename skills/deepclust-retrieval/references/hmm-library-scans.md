@@ -125,7 +125,12 @@ preserves source fingerprints and model identity, and leaves the original scan
 untouched. Never merge such differently configured experiment outputs into the
 original run. `compare_hmm_run_progress.py` measures both runs over one interval;
 unchanged buffered hit tables make that speed estimate unavailable. A controlled
-benchmark on the same suffix input avoids unequal-input comparisons. The
+benchmark on the same suffix input avoids unequal-input comparisons. Do not
+compare a fresh short suffix sample against the original job's long-term average
+and call the difference a restart speedup. Protein composition can change sharply
+within one shard. Check concurrent progress in the corresponding source region;
+label last-hit movement as buffered and approximate. Honor a requested stop when
+no useful speed benefit is observed, and leave the original job untouched. The
 checkpoint-region benchmark measured 2.68 times faster execution, with exact
 normalized hit/domain agreement; it is not a full-run timing guarantee.
 

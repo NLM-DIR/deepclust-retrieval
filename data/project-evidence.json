@@ -7688,6 +7688,241 @@
         "previous_captured": "2026-11-15T10:16:05.083927-05:00",
         "previous_hit_rows": 106874237,
         "additional_hit_rows": 11785213
+      },
+      "shard19_suffix_experiment": {
+        "root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115",
+        "checkpoint": {
+          "captured": "2026-11-15T13:47:47.037659-05:00",
+          "start_accession": "HostAssociated_JGI_Ga0209737_122231351",
+          "task": 19,
+          "source_run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run",
+          "plan": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/cluster_plan.json",
+          "source_host": "sge1241.be-md.ncbi.nlm.nih.gov",
+          "source_search_command": [
+            "/usr/local/hmmer/3.4/bin/hmmscan",
+            "--qformat",
+            "fasta",
+            "--cpu",
+            "0",
+            "-Z",
+            "68",
+            "--cut_ga",
+            "--noali",
+            "--tblout",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_019.hits.partial",
+            "--domtblout",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/shard_019.domains.partial",
+            "-o",
+            "/dev/null",
+            "/export/home/TMP/1770155105.19.unified/deepclust-hmm-rla05zkv/model.hmm",
+            "-"
+          ],
+          "hit_snapshot_bytes": 274161664,
+          "domain_snapshot_bytes": 325836800,
+          "last_progress": {
+            "timestamp": "2026-11-15T13:47:04.655191-05:00",
+            "candidate_position": 1049,
+            "candidate_count": 2087,
+            "members": 2703283
+          },
+          "scope": "Independent suffix speed test; original remains active; boundary protein is replayed; no results merged into production",
+          "first_phase_proteins": 10000
+        },
+        "probe": {
+          "stage": "complete_probe_awaiting_speed_decision",
+          "started": "2026-11-15T13:49:29.121364-05:00",
+          "host": "sge1241.be-md.ncbi.nlm.nih.gov",
+          "start_accession": "HostAssociated_JGI_Ga0209737_122231351",
+          "requested_proteins": 10000,
+          "command": [
+            "/usr/local/hmmer/3.4/bin/hmmscan",
+            "--qformat",
+            "fasta",
+            "--cpu",
+            "0",
+            "-Z",
+            "68",
+            "--cut_ga",
+            "--noali",
+            "--tblout",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/probe_10000/hits.tbl",
+            "--domtblout",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/probe_10000/domains.tbl",
+            "-o",
+            "/dev/null",
+            "/export/home/TMP/1770155105.19.unified/deepclust-hmm-rla05zkv/model.hmm",
+            "-"
+          ],
+          "configuration": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/suffix_config.json",
+          "preparation_seconds": 1.1625387250678614,
+          "proteins_sent": 6972,
+          "elapsed_seconds": 60.62903995299712,
+          "last_accession": "Environmental_JGI_Aquatic_Ga0123338_102234711",
+          "hits_rows": 5050,
+          "hits_sha256": "97c19f9ee3f842429855ffd9b17fb008c465bbb748e291e9d37b30429a240ded",
+          "domains_rows": 5026,
+          "domains_sha256": "8d92941944b6fad0fd3e76e39155036ecc24e923afccae728a86fc62bacdda25",
+          "completed": "2026-11-15T13:50:45.694512-05:00",
+          "proteins": 10000,
+          "excluded_length": 0,
+          "scan_seconds": 76.53744463704061,
+          "proteins_per_second": 130.65500223351407,
+          "input_stream_sha256": "7c381836b11fbed9da2afae21c94fc4464d1c9a993c11564bbb2dca1514f8b1e",
+          "input_residues": 2464696,
+          "mean_protein_length": 246.4696,
+          "median_protein_length": 232.0,
+          "continuation_cursor": {
+            "candidate_index_relative": 3,
+            "parquet_row_group": 53109,
+            "next_filtered_row": 415
+          },
+          "original_untouched": true
+        },
+        "same_input_comparison": {
+          "hits": {
+            "probe_rows": 5050,
+            "original_matching_rows": 5050,
+            "identical_rows": 5050,
+            "probe_only_rows": 0,
+            "original_only_rows": 0
+          },
+          "domains": {
+            "probe_rows": 5026,
+            "original_matching_rows": 5026,
+            "identical_rows": 5026,
+            "probe_only_rows": 0,
+            "original_only_rows": 0
+          }
+        },
+        "continuation": {
+          "command": [
+            "qsub",
+            "-terse",
+            "-P",
+            "unified",
+            "-q",
+            "unified@sge1241.be-md.ncbi.nlm.nih.gov",
+            "-pe",
+            "multicore",
+            "3",
+            "-l",
+            "h_rt=168:00:00,h_vmem=8G,m_mem_free=4G",
+            "-N",
+            "shard19_suffix",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/remaining_suffix/scheduler.out",
+            "-e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/remaining_suffix/scheduler.err",
+            "-b",
+            "y",
+            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+            "-u",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/run_suffix_probe.py",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/continuation_config.json",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/remaining_suffix"
+          ],
+          "job_id": "1770331575",
+          "submitted": "2026-11-15T13:55:02.440250-05:00",
+          "script_sha256": "0a3f4d0666eb04d9523fb85cf7c29eea7dd1444799256bdb079cc0419a9c98f0",
+          "start_accession": "Environmental_JGI_Aquatic_Ga0209100_13724781",
+          "checkpoint": {
+            "candidate_index": 1054,
+            "parquet_row_group": 53109,
+            "filtered_row_index": 415,
+            "cluster_id": "Mgnify_MGYP000830095304"
+          },
+          "original_untouched": true
+        },
+        "code": "scripts/deepclust/hmm/shard19_suffix_experiment.py",
+        "code_sha256": "0a3f4d0666eb04d9523fb85cf7c29eea7dd1444799256bdb079cc0419a9c98f0",
+        "comparison_limit": "130.655 proteins/s measured for the 10000-protein suffix sample. Original recent 30/60/120-minute rates were 61.89/72.21/75.998 proteins/s on different input. This is not a controlled same-input speedup measurement. All 5050 sequence-hit and 5026 domain rows matched exactly. Original kept running; independent results are not merged into production.",
+        "stop": {
+          "stopped": "2026-11-15T13:57:43.388507-05:00",
+          "stopped_job": "1770331575",
+          "reason": "No useful restart speed benefit: same-region 45-second last-hit progress was original 20.085/s versus independent test 19.485/s. Bounded first 10000 complete; separate continuation stopped. Original unchanged.",
+          "comparison": {
+            "before": {
+              "time": 1794768996.761129,
+              "datetime": "2026-11-15T13:56:36.761136-05:00",
+              "original": {
+                "last_hit": "Mgnify_MGYP001074750057",
+                "position": [
+                  9967,
+                  53109,
+                  9967
+                ],
+                "bytes": 276561920
+              },
+              "test": {
+                "last_hit": "Mgnify_MGYP000122377392",
+                "position": [
+                  2403,
+                  53109,
+                  2403
+                ],
+                "bytes": 303104
+              }
+            },
+            "after": {
+              "time": 1794769041.7693977,
+              "datetime": "2026-11-15T13:57:21.769407-05:00",
+              "original": {
+                "last_hit": "Mgnify_MGYP001482753990",
+                "position": [
+                  10871,
+                  53109,
+                  10871
+                ],
+                "bytes": 276709376
+              },
+              "test": {
+                "last_hit": "Mgnify_MGYP000227156870",
+                "position": [
+                  3280,
+                  53109,
+                  3280
+                ],
+                "bytes": 450560
+              }
+            },
+            "scope": "Same candidate-region last-hit movement; not identical input interval; buffered lower bounds",
+            "original_proteins_per_second": 20.085198196602637,
+            "test_proteins_per_second": 19.48530842745632
+          },
+          "last_status": {
+            "stage": "running",
+            "started": "2026-11-15T13:55:10.779455-05:00",
+            "host": "sge1241.be-md.ncbi.nlm.nih.gov",
+            "start_accession": "Environmental_JGI_Aquatic_Ga0209100_13724781",
+            "requested_proteins": null,
+            "command": [
+              "/usr/local/hmmer/3.4/bin/hmmscan",
+              "--qformat",
+              "fasta",
+              "--cpu",
+              "0",
+              "-Z",
+              "68",
+              "--cut_ga",
+              "--noali",
+              "--tblout",
+              "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/remaining_suffix/hits.tbl",
+              "--domtblout",
+              "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/remaining_suffix/domains.tbl",
+              "-o",
+              "/dev/null",
+              "/export/home/TMP/1770155105.19.unified/deepclust-hmm-rla05zkv/model.hmm",
+              "-"
+            ],
+            "configuration": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/shard19_speed_test_20261115/continuation_config.json",
+            "preparation_seconds": 0.8532478880370036,
+            "proteins_sent": 3500,
+            "elapsed_seconds": 151.98300035402644,
+            "last_accession": "Mgnify_MGYP000304825628"
+          },
+          "partial_outputs_not_production_results": true
+        },
+        "conclusion": "No useful speed improvement demonstrated. Stopped only independent continuation; original left running."
       }
     },
     "MGnify_SQLite_two_table_index": {
