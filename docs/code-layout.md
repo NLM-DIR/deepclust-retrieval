@@ -46,7 +46,7 @@ and interpret results; it does not contain copies of the multi-terabyte data.
 | Retrieve only parent accessions and full scaffold lengths | Same command with `--mapping-only`; implementation in `retrieval/metadata_mapping.py` |
 | Search DeepClust with DIAMOND | Root [`search_diamond_shards.py`](../search_diamond_shards.py) |
 | Search with an HMM library | Root [`search_hmm_shards.py`](../search_hmm_shards.py) |
-| Look up MGnify proteins in local release metadata | `providers/mgnify/mgnify_global_index.py`; benchmark with `benchmark_mgnify_index.py` |
+| Look up MGnify proteins in local release metadata | Build with `providers/mgnify/mgnify_first_scaffolds.py`; read with `mgnify_scaffold_index.py`; benchmark with `benchmark_mgnify_index.py` |
 | Run or resume HMM searches | `hmm/`; see [HMM library procedure](../skills/deepclust-retrieval/references/hmm-library-scans.md) |
 | Understand provider access and limitations | The matching directory under `providers/` and memo under `skills/deepclust-*/references/` |
 | Read project results | [Report source](project-report.md), [master PDF](../reports/project_report.pdf), and [consolidated evidence](../data/project-evidence.json) |
@@ -281,6 +281,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [index_mgnify_cached_assemblies.py](../scripts/deepclust/providers/mgnify/index_mgnify_cached_assemblies.py) | Inventory all reusable MGnify assembly FASTA indexes from cached receipts. |
 | [index_mgnify_legacy_headers.py](../scripts/deepclust/providers/mgnify/index_mgnify_legacy_headers.py) | Index original MGYP gene headers from checksum-verified historical exports. |
 | [mgnify_scaffold_index.py](../scripts/deepclust/providers/mgnify/mgnify_scaffold_index.py) | Build and batch-query normalized protein links and scaffold routing tables. |
+| [mgnify_first_scaffolds.py](../scripts/deepclust/providers/mgnify/mgnify_first_scaffolds.py) | One source scan: bitmap-select first scaffold rows, retain all protein links, then sort both compressed tables in parallel. |
 | [mgnify_global_index.py](../scripts/deepclust/providers/mgnify/mgnify_global_index.py) | Index all protein IDs to original metadata blocks without copying scaffold fields. |
 | [benchmark_mgnify_index.py](../scripts/deepclust/providers/mgnify/benchmark_mgnify_index.py) | Benchmark completed index lookups and verify returned source metadata. |
 | [mgnify_bulk_mapping.py](../scripts/deepclust/providers/mgnify/mgnify_bulk_mapping.py) | Resume a release metadata download, then index requested MGYP occurrences. |

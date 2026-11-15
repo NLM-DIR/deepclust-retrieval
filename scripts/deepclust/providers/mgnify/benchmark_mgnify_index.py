@@ -27,7 +27,7 @@ def benchmark_normalized(cfg):
     while not (root/'complete.json').exists():
         if time.monotonic()-started>cfg['wait_timeout_seconds']:raise TimeoutError('Index completion did not arrive')
         # The builder uses flock, not a process-ID guess.
-        with (root/'build.lock').open('r') as lock:
+        with Path(cfg.get('builder_lock_file',root/'build.lock')).open('r') as lock:
             try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
             except BlockingIOError:pass
             else:

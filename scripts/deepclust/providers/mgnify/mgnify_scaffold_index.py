@@ -245,7 +245,7 @@ class ScaffoldIndex:
         self.path=Path(index).resolve();receipt=self.path/'complete.json'
         if not receipt.exists():raise Unresolved('MGnify_scaffold_index_not_ready')
         self.receipt=json.loads(receipt.read_text())
-        if self.receipt['schema']!=SCHEMA or self.receipt['status']!='complete':raise ValueError('Invalid index receipt')
+        if self.receipt['schema'] not in (SCHEMA,'mgnify_first_scaffold_routes_v1') or self.receipt['status']!='complete':raise ValueError('Invalid index receipt')
         if self.receipt['scope']!='full_release' and not allow_pilot:raise ValueError('Pilot index is not full release')
         for name in TABLES:
             path=self.path/(name+'.parquet')
@@ -259,7 +259,10 @@ class ScaffoldIndex:
         ids={r['contig_id'] for rows in links.values() for r in rows}
         scaffolds,b=self.scaffolds.lookup(ids);result={p:[] for p in links}
         for protein,rows in links.items():
+            seen=set()
             for row in rows:
+                if row['contig_id'] in seen:continue
+                seen.add(row['contig_id'])
                 matches=scaffolds[row['contig_id']]
                 if len(matches)!=1:raise ValueError('Missing or ambiguous scaffold foreign key')
                 result[protein].append(dict(protein_id=protein,**matches[0]))

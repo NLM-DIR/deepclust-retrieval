@@ -773,6 +773,14 @@ shard and verifies disjoint repaired-prefix/suffix records. Original-file glob
 mode cannot include live continuation results. See the HMM library skill for
 configuration and validation scope.
 
-`providers/mgnify/mgnify_scaffold_index.py` builds the normalized protein-link
-and scaffold-routing tables. See `docs/mgnify-database-structure.md` for the
-batch join, grouped sequence requests, conflict log, storage and restart policy.
+`providers/mgnify/mgnify_first_scaffolds.py --config CONFIG` builds the current
+first-assembly index. Compile `src/deepclust/mgnify_first_scaffolds.cpp` with C++20
+against the deployment's Arrow, Arrow Compute and Parquet shared libraries;
+the checked deployment uses Arrow 26. Supply the binary, its SHA-256, source
+identity and footer-derived bounds in `config/mgnify-first-scaffolds.example.json`.
+The native reader writes the first row per scaffold ID and every numeric
+protein–contig pair during one source scan. Two parallel sorts then publish
+the indexed tables and delete validated unsorted intermediates. Use
+`mgnify_scaffold_index.ScaffoldIndex` for batch lookup. See
+`docs/mgnify-database-structure.md` for selection scope, storage and restart.
+For a waiting benchmark, set `builder_lock_file` to this builder's `pipeline.lock`.

@@ -163,28 +163,49 @@ updates section in the shared batch contract; describe actual checks and their l
 
 ## Scaffold identities and sequence routing
 
-The user authorized a normalized two-table index: `(protein_id, contig_id)` links
-and scaffold rows with `contig_id`, `contig_name`, `contig_length`,
-`assembly_accession` and `pipeline_version`. Use `mgnify_scaffold_index.py` and
-explicit configuration. `ScaffoldIndex.lookup` batches both key lookups without
-rereading source metadata. `scaffold_plan` groups by assembly/pipeline and
-consolidates scaffold downloads while preserving all associated proteins.
+The current first test retains the first source row per `contig_id`, including
+only its first assembly, and skips subsequent scaffold descriptions. Use
+`mgnify_first_scaffolds.py` with the compiled C++ extractor and explicit config.
+Read the original Parquet once in source order with Arrow prebuffering disabled; a presence bitvector selects
+unique scaffold rows. Write all numeric `(protein_id, contig_id)` pairs in the
+same scan, including duplicate pairs. No separate count, tree, assembly union
+or decompressed source file is needed. Do not silently reinstate frequency
+selection or merge additional assemblies in this first test.
 
-Build the unique scaffold table before the protein-link table. First check
-scaffold attributes and all alternative descriptions per numeric ID. Log missing
-or blank names/assemblies, missing or nonpositive lengths, and missing or
-nonfinite pipeline versions without rejecting the selected scaffold. Use one
-`scaffold_attribute_problems.jsonl` with typed invalid-attribute and conflict
-events. Footer checks alone do not establish absence of conflicting descriptions.
+After extraction, sort the deduplicated scaffold table by `contig_id` and the
+compact link table by `protein_id, contig_id`. The user authorized parallel
+sorts. Keep their combined memory allowance explicit; do not impose an
+artificial disk quota. Monitor actual temporary bytes and limit file counts.
+Validate each sorted output before deleting its owned unsorted intermediate.
+Record source identity, binary/code fingerprints, input/output counts, bitmap
+popcount, sorted ranges and first-assembly-only scope. Full extraction and
+completed sorts may be reused on a matching restart.
 
-For conflicting descriptions of one scaffold ID, the user requires continuing:
-select the most frequent complete description, break ties by fixed lexical order,
-and log every conflict, alternative count and choice to one JSONL file. Do not
-stop merely because a description conflicts. Keep selected missing-route fields
-visible; do not invent them. Reuse validated completed build stages on restart.
+`ScaffoldIndex.lookup` accepts the completed first-scaffold receipt, batches both
+key lookups without rereading source metadata, and returns each linked scaffold
+once per protein. `scaffold_plan` groups selected routes by assembly/pipeline.
+The metadata-only entry point accepts `providers.mgnify.scaffold_index`. The
+index contains no sequences. Missing non-key fields stay unchanged; incomplete
+routes remain explicit. The first selected scaffold description is shared
+across proteins and does not preserve every original assembly occurrence.
+See `docs/mgnify-database-structure.md` for schema, cache roles and limits.
 
-The metadata-only root entry point accepts `providers.mgnify.scaffold_index`.
-The index contains no nucleotide sequences. Existing sequence routes remain
-separate; mapping throughput does not prove download throughput. See the repository
-`docs/mgnify-database-structure.md` for the complete schema, batch data flow,
-sequence locations, cache roles, conflict policy and validation limits.
+## Assembly-to-SRA correspondence
+
+Restrict ERZ-to-run exports to the ERZ values observed in the specified local
+MGnify occurrence release. Do not substitute the live catalogue's membership.
+Project only `assembly_accession` to establish the distinct input set, without
+an occurrence-wide external sort. Preserve one-to-many explicit run relations
+from MGnify assembly metadata or ENA analysis `run_accession`. Missing explicit
+links can be supplemented by an exact `Genome assembly: RUN` title and matching
+`webin-genome-RUN` alias only when the named public run has the same sample;
+label that evidence separately. A coassembly's explicit run links need not all
+share the assembly's sample. Never infer all source runs from sample membership.
+Keep unresolved ERZs visible, save shared compressed response archives rather
+than per-assembly files, and verify output membership against the complete input
+set. The correspondence table and its receipts belong in the common MGnify cache.
+
+An ERZ with a larger number is not necessarily a replacement for a smaller one.
+The inspected duplicate-contig examples were public assemblies from different
+samples. Status and replacement claims require provider evidence; do not discard
+an assembly association based on accession order alone.

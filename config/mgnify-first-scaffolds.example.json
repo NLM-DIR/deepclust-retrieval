@@ -1,0 +1,24 @@
+{
+  "input": "/ABS/MGnify_cache/metadata.parquet",
+  "index": "/ABS/MGnify_cache/first_scaffold_index",
+  "binary": "/ABS/bin/mgnify_first_scaffolds",
+  "binary_sha256": "REPLACE_WITH_COMPILED_BINARY_SHA256",
+  "source_identity": {
+    "path": "/ABS/MGnify_cache/metadata.parquet",
+    "bytes": 0,
+    "mtime_ns": 0,
+    "footer_sha256": "REPLACE_WITH_SOURCE_FOOTER_SHA256"
+  },
+  "minimum_id": 0,
+  "maximum_id": 0,
+  "expected_rows": 0,
+  "source_group_limit": 0,
+  "threads": 4,
+  "batch_rows": 262144,
+  "output_group_rows": 65536,
+  "zstd_level": 3,
+  "progress_seconds": 10,
+  "sort_memory_per_table": "40GB",
+  "sort_threads_per_table": 4,
+  "max_sort_files_per_table": 64
+}

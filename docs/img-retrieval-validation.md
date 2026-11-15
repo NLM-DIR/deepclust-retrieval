@@ -424,7 +424,37 @@ source occurrences does not independently prove that no occurrence is missing
 elsewhere in the full release. Production timings belong in the consolidated
 evidence after that benchmark finishes.
 
-# Normalized scaffold-index tests
+# First-occurrence scaffold extraction tests
+
+Source: [test_mgnify_first_scaffolds.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_first_scaffolds.py).
+Six native integration tests passed. They exercise the C++ extractor with a
+supplied binary, synthetic Parquet inputs and independently computed expected rows.
+
+| Check | Required behavior |
+|---|---|
+| First source occurrence | Keep the first complete scaffold row when later rows change its name, length, assembly or pipeline; preserve first-seen order across source row groups and decoding batches, with one and four decoding threads |
+| Bitmap boundaries | Retain IDs at zero, both sides of a 64-bit word boundary, above the unsigned 32-bit boundary and at the configured maximum |
+| Invalid keys | Reject null, negative and out-of-range IDs without publishing a completed output |
+| Scope and overwrite protection | A bounded pilot reads only the requested source groups; an existing output is not overwritten |
+| Same-scan protein links | Write every input protein–contig pair, including repeated identical pairs, while retaining only the first row for each scaffold |
+| Sorted-table lookup and restart | Sort both extracted tables concurrently, verify exact sorted rows and remove validated intermediates; reuse completed stages; remove the fixture source and resolve 3,500 proteins using only the final tables, plus an absent-ID control |
+
+The extractor reads the five scaffold fields plus `protein_id` in one source
+scan. One presence bit per scaffold ID selects its first row. All numeric
+protein–contig pairs are written alongside it. No decompressed source file is
+created. Final bitmap popcount must equal the number of scaffold rows written.
+Two independent sorts then order the deduplicated scaffold table and compact
+link table; source/output counts, schemas and ordered footer ranges are checked.
+The first-assembly rule does not establish that later assemblies or descriptions
+are interchangeable. Missing non-key attributes remain unchanged. The retained
+link table includes repeated pairs; batch mapping returns each scaffold once
+per protein. Synthetic fixtures do not establish production lookup throughput.
+
+# Normalized scaffold-index lookup tests
+
+The fixtures below also exercise the shared sorted-key reader and the preceding
+builder. Their frequency-selection checks apply to that builder, not the new
+first-row extraction policy. Neither suite establishes production completion.
 
 Source: [test_mgnify_scaffold_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_scaffold_index.py).
 All nine tests passed, together with 12 metadata-mapping, four earlier

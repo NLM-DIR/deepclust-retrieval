@@ -1,5 +1,31 @@
 # MGnify local database structure
 
+## Current first-occurrence scaffold extraction
+
+For the requested first test, `src/deepclust/mgnify_first_scaffolds.cpp` reads the
+original Parquet once in source order. A bitvector indexed by
+`contig_id - minimum_id` records whether each ID has appeared. On its first
+appearance, the five scaffold fields below are written unchanged; all later
+rows for that ID are skipped. Only the first assembly is retained. No separate
+unique-count pass, tree, occurrence sort or assembly union is performed.
+
+During the same scan, write every original `(protein_id, contig_id)` pair to a
+second compressed Parquet, including repeated identical pairs. After extraction,
+sort only the already deduplicated scaffold table by `contig_id` and the compact
+link table by `protein_id, contig_id`. The sorts run in parallel with explicit
+per-table memory settings. Publish the validated sorted tables as `scaffolds.parquet`
+and `links.parquet`; remove each owned unsorted intermediate after validation.
+
+Arrow source-wide prebuffering is disabled. Decoded batches and the bitvector remain in RAM; no decompressed source file is
+written. Source ID bounds come from Parquet footer statistics. Runtime settings
+and paths are explicit. Bitmap popcount, input/output row conservation, source
+identity, schemas and ordered key ranges are checked. A completed receipt is
+required before the two-table reader can use the result. This first-assembly
+selection is shared across proteins linked to that scaffold; it is not an audit
+of all assembly occurrences or conflicting descriptions.
+
+## Two-table lookup design
+
 The normalized index supports batched protein-to-scaffold mapping and provides
 the information needed to locate full scaffold sequences. It contains two
 protein/scaffold lookup tables. It does not contain nucleotide sequences.
@@ -13,9 +39,9 @@ protein/scaffold lookup tables. It does not contain nucleotide sequences.
 | `protein_id` | Numeric portion of the MGYP protein accession |
 | `contig_id` | MGnify's numeric scaffold identifier, copied from source metadata |
 
-The unique key is `(protein_id, contig_id)`. Rows are sorted by that pair.
-Repeated occurrences of the same protein on the same scaffold produce one link.
-A protein occurring on several scaffolds retains every distinct link.
+Rows are sorted by `(protein_id, contig_id)`. All source pairs are retained,
+including repeated identical pairs. Batch lookup returns each linked scaffold
+once per protein. A protein occurring on several scaffolds retains all those links.
 
 ### `scaffolds.parquet`: scaffold descriptions and download routing
 
@@ -57,6 +83,33 @@ references and may require substantial original-metadata reads.
 
 ## Where nucleotide sequences are stored
 
+### Separate assembly-to-SRA correspondence
+
+The shared cache also holds an `erz_to_sra.tsv.gz` correspondence table. Its
+scope is the ERZ accessions actually observed in the pinned occurrence metadata,
+not all ENA assemblies, the entire live MGnify catalogue, or only a search's hits.
+Establish that scope with a complete projection of `assembly_accession`; record
+the source identity, rows checked and fingerprint of the distinct accession list.
+
+The export has `assembly_accession`, `run_accession`, `sample_accessions`,
+`pipeline_versions`, `mapping_status` and `source_url`. Preserve every explicit
+ERZ-to-run relationship, including multiple runs for a coassembly. Keep ERZs
+without a supported relationship as rows with blank runs and a reason. Sample
+and pipeline lists are assembly-level annotations, not additional inferred
+run relationships. This table contains no sequences.
+
+MGnify's assembly records provide explicit run relationships. Its older API can
+be collected in pages and reused, but its catalogue is not proof of coverage of
+the pinned release; compare the accession sets and check missing release members.
+ENA's analysis search can provide additional explicit `run_accession` links.
+If this field is blank, an exact `Genome assembly: RUN` title agreeing with a
+`webin-genome-RUN` alias can support a separately labelled mapping only after
+the named public run's sample matches the assembly's sample. Do not link every
+run from the same sample or treat a larger ERZ number as a replacement assembly.
+Retain source responses and export checksums in the shared cache.
+
+### Scaffold sequence access
+
 The original metadata Parquet and these two tables contain identifiers and
 annotations, not nucleotide sequences. The existing acquisition layer finds the
 MGnify analysis through `assembly_accession` and selects its `pipeline_version`.
@@ -75,34 +128,14 @@ sequence acquisition routes remain separate; the planner's existence does not
 establish integrated batch-download performance. Report mapping benchmarks and
 sequence-retrieval benchmarks separately.
 
-## Scaffold-first construction and attribute checks
+## First-row selection and missing attributes
 
-Build the unique scaffold table first, checking all descriptions associated with
-each `contig_id`. Publish its completion receipt before starting the protein-link
-table. This exposes scaffold attribute problems independently of protein lookup
-and allows a restart to reuse a completed scaffold table.
-
-Check selected descriptions for missing or blank scaffold names and assembly
-accessions, missing or nonpositive lengths, and missing or nonfinite pipeline
-versions. Preserve these records and report the problems; do not invent fields.
-The attribute log contains `invalid_attributes` entries with explicit reasons.
-A preliminary footer audit can count null occurrence rows and check length
-bounds, but cannot establish that repeated scaffold IDs have consistent attributes.
-The full sorted scaffold stage checks those relationships.
-
-## Conflicting scaffold descriptions
-
-The build continues when one `contig_id` has several descriptions. Count complete
-`(contig_name, contig_length, assembly_accession, pipeline_version)` combinations
-across all source occurrences and select the most frequent combination. For equal
-counts, choose the first combination in a fixed ascending field order, with nulls
-last. This is an explicit selection rule, not evidence that the alternatives are
-biologically interchangeable.
-
-`scaffold_attribute_problems.jsonl` contains a `conflicting_descriptions` entry per affected ID with all alternative
-combinations, their counts, the selected description, and the policy. Counts are
-combined across streaming batch boundaries. No file is created per conflict.
-Incomplete selected routes remain visible as unresolved retrieval tasks.
+Select the first source row for each scaffold ID, even when a later row has a
+different assembly or other attributes. Missing non-key fields remain unchanged.
+This explicitly requested first test does not count alternatives, choose the
+most frequent description, merge assemblies or establish attribute agreement.
+Null, negative or out-of-range numeric IDs fail the extraction rather than
+being silently omitted. The retrieval planner reports incomplete selected routes.
 
 ## Storage, integrity and restart
 
@@ -110,24 +143,26 @@ Incomplete selected routes remain visible as unresolved retrieval tasks.
 ${MGNIFY_SCAFFOLD_INDEX}/
     links.parquet
     scaffolds.parquet
-    scaffold_attribute_problems.jsonl
+    extraction.complete.json
     complete.json
     links.complete.json
     scaffolds.complete.json
     request.json
     status.json
-    build.lock
+    pipeline.lock
 ```
 
-Build scratch is an explicitly configured separate directory. Each table is
-externally sorted and reduced as a stream; the build does not create a temporary
-file per protein or scaffold. Retained bytes, temporary bytes, file counts and
-free space are monitored against configured bounds.
+Each sort has its own scratch directory. There is no artificial disk-size
+quota; temporary bytes and file counts are reported. A configured file-count
+guard interrupts unexpected proliferation. No file is created per protein or
+scaffold. Both compressed unsorted intermediates are deleted only after their
+sorted replacements pass validation. Completed extraction and sorting stages
+can be reused on a compatible restart.
 
 The original release Parquet remains the authoritative source and is retained.
 Its path, size, modification time and Parquet-footer checksum are recorded; the
 footer checksum is not a full-file checksum. Completion receipts identify both
-output files, source scope, row counts, conflict policy and software fingerprint.
+output files, source scope, row counts, first-row selection policy and software fingerprint.
 A pilot receipt cannot be used as a full-release index. A partial build is not
 published as ready. A compatible restart reuses a validated completed table and
 rebuilds only the unfinished stage.
@@ -138,5 +173,6 @@ full-release results distinguished. Tests and their limits are described in the
 [validation document](img-retrieval-validation.md) and
 [validation PDF](../reports/img-retrieval-validation.pdf).
 
-Implementation: [`mgnify_scaffold_index.py`](../scripts/deepclust/providers/mgnify/mgnify_scaffold_index.py).
-Configuration: [`mgnify-scaffold-index.example.json`](../config/mgnify-scaffold-index.example.json).
+Builder: [`mgnify_first_scaffolds.py`](../scripts/deepclust/providers/mgnify/mgnify_first_scaffolds.py).
+Reader: [`mgnify_scaffold_index.py`](../scripts/deepclust/providers/mgnify/mgnify_scaffold_index.py).
+Configuration: [`mgnify-first-scaffolds.example.json`](../config/mgnify-first-scaffolds.example.json).
