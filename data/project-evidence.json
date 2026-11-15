@@ -6716,7 +6716,7 @@
       "estimated_final_bytes": 470000000000,
       "estimate_basis": "Pilot per-table bytes scaled to full scaffold/source-link row counts before duplicate savings; not measured final size",
       "latest_status": {
-        "captured": "2026-11-15T10:20:16.035869-05:00",
+        "captured": "2026-11-15T10:29:25.895025-05:00",
         "move": {
           "stage": "copying_to_VAST",
           "requested": "2026-11-15T10:04:29.766062-05:00",
@@ -6737,12 +6737,17 @@
             "seconds": 13883.653174
           },
           "integrity_validation": "Interrupted while running; has not passed; must be rerun on VAST",
-          "bytes_done": 160977387520,
-          "updated": "2026-11-15T10:19:53.494748-05:00",
-          "elapsed_seconds": 751.3465969599783
+          "bytes_done": 276488519680,
+          "updated": "2026-11-15T10:29:17.471987-05:00",
+          "elapsed_seconds": 1232.0057021388784,
+          "resumed_from_bytes": 268083134464,
+          "checksum_status": "skipped_at_user_request",
+          "copy_checksum_verified": false,
+          "sha256": null,
+          "seconds_since_resume": 30.014418764971197
         },
         "queued_validation_and_comparison": {
-          "pid": 1811460,
+          "pid": 1818070,
           "command": [
             "nohup",
             "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
@@ -6751,7 +6756,8 @@
             "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/config.json",
             "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval"
           ],
-          "started": "2026-11-15T10:15:09.920288-05:00"
+          "started": "2026-11-15T10:28:47.281147-05:00",
+          "checksum_policy": "Skipped at user request"
         },
         "comparison_query": "SELECT q.protein_id, s.contig_name, s.contig_length FROM requested q CROSS JOIN links l ON l.protein_id=q.protein_id JOIN scaffolds s ON s.contig_id=l.contig_id",
         "comparison_scope": "Same 1000 IDs; SQLite and Parquet on VAST; 3 output columns; no ORDER BY; all output multiplicities must match",
@@ -6763,9 +6769,10 @@
           "bytes": 54147727
         },
         "one_time_worker_hashes": {
-          "move_existing_sqlite.py": "36dd21e89e4e132afccf23ce739bc1da2f1f846d5fb5d67dc3f50181c1482522",
-          "finish_vast_sqlite.py": "24edb632abb549c9eaf12a3b6f9819f31b1c14bbe4dbb6e226b04dc677408aa3"
-        }
+          "move_existing_sqlite.py": "bc8dce53f970b50d095afe62b81845cd814ed1adb363bc19a72ae1429a690298",
+          "finish_vast_sqlite.py": "018c3c30d28be5f578b8790456751bd842e5d94225fcfea4a7a4156c7508312f"
+        },
+        "checksum_policy": "User explicitly requested no checksum verification for this move. Copy resumes from existing partial length; verify final byte count and unchanged source size/mtime. No full-database checksum reread and no claim of checksum verification."
       }
     },
     "Recombinase_shard12_join": {
