@@ -32,7 +32,9 @@
       "metadata_parquet": null,
       "global_index": null,
       "mapping_batch_size": 1000,
-      "scaffold_index": null
+      "scaffold_index": null,
+      "sqlite_index": null,
+      "sqlite_cache_kib": 65536
     },
     "agnostos": {
       "enabled": true,

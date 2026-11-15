@@ -163,32 +163,29 @@ updates section in the shared batch contract; describe actual checks and their l
 
 ## Scaffold identities and sequence routing
 
-The current first test retains the first source row per `contig_id`, including
-only its first assembly, and skips subsequent scaffold descriptions. Use
-`mgnify_first_scaffolds.py` with the compiled C++ extractor and explicit config.
-Read the original Parquet once in source order with Arrow prebuffering disabled; a presence bitvector selects
-unique scaffold rows. Write all numeric `(protein_id, contig_id)` pairs in the
-same scan, including duplicate pairs. No separate count, tree, assembly union
-or decompressed source file is needed. Do not silently reinstate frequency
-selection or merge additional assemblies in this first test.
+Use the requested two-table SQLite format for the normalized mapping index:
+`scaffolds(contig_id PRIMARY KEY, contig_name, contig_length, assembly_accession,
+pipeline_version)` and `links(protein_id, contig_id, PRIMARY KEY(protein_id,
+contig_id)) WITHOUT ROWID`. Collapse identical pairs while retaining every
+distinct contig per protein. Preserve the first source scaffold description and
+assembly; do not silently merge or select other assemblies.
 
-After extraction, sort the deduplicated scaffold table by `contig_id` and the
-compact link table by `protein_id, contig_id`. The user authorized parallel
-sorts. Keep their combined memory allowance explicit; do not impose an
-artificial disk quota. Monitor actual temporary bytes and limit file counts.
-Validate each sorted output before deleting its owned unsorted intermediate.
-Record source identity, binary/code fingerprints, input/output counts, bitmap
-popcount, sorted ranges and first-assembly-only scope. Full extraction and
-completed sorts may be reused on a matching restart.
+`mgnify_sqlite_index.py --config CONFIG` streams the existing sorted Parquet
+intermediates through the native importer. Build on configured local scratch;
+use the shared cache only for the closed, checksum-verified immutable database.
+Validate all link targets, input/output counts, SQLite quick_check, source
+identity, sample mappings and batch timings before publication. Delete only the
+explicitly authorized two derived Parquet inputs after validation. Retain the
+original metadata. Failed validation must never publish a completion receipt or
+retire the source tables. A partially loaded database is not resumable by this
+importer. Monitor real size; SQLite can be larger than compressed Parquet.
 
-`ScaffoldIndex.lookup` accepts the completed first-scaffold receipt, batches both
-key lookups without rereading source metadata, and returns each linked scaffold
-once per protein. `scaffold_plan` groups selected routes by assembly/pipeline.
-The metadata-only entry point accepts `providers.mgnify.scaffold_index`. The
-index contains no sequences. Missing non-key fields stay unchanged; incomplete
-routes remain explicit. The first selected scaffold description is shared
-across proteins and does not preserve every original assembly occurrence.
-See `docs/mgnify-database-structure.md` for schema, cache roles and limits.
+Use `SQLiteIndex.lookup` and `scaffold_plan` for batches. Main metadata settings
+accept `sqlite_index` and `sqlite_cache_kib`. Readers must use read-only immutable
+mode after completion; do not mutate a database used by immutable readers. The
+index contains no nucleotide sequences and does not audit all source assembly
+occurrences. Record full-release benchmarks separately from pilot measurements.
+See `docs/mgnify-database-structure.md` for schema, cache roles and checks.
 
 ## Assembly-to-SRA correspondence
 

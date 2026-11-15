@@ -1,0 +1,24 @@
+{
+  "source_index": "/ABS/MGnify_cache/sorted_scaffold_index",
+  "index": "/ABS/MGnify_cache/sqlite_index",
+  "scratch": "/ABS/local_scratch/sqlite_build",
+  "binary": "/ABS/bin/mgnify_sqlite",
+  "binary_sha256": "REPLACE_WITH_COMPILED_BINARY_SHA256",
+  "minimum_id": 9379,
+  "maximum_id": 4530943981,
+  "batch_rows": 262144,
+  "page_size": 8192,
+  "build_cache_kib": 4194304,
+  "progress_seconds": 30,
+  "copy_buffer_bytes": 16777216,
+  "sample_ids_file": "/ABS/benchmark_sample_ids.json",
+  "validation_proteins": 1000,
+  "lookup_cache_kib": 65536,
+  "benchmark_sizes": [
+    1,
+    50,
+    1000
+  ],
+  "benchmark_repeats": 2,
+  "delete_source_parquet": false
+}

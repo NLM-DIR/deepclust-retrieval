@@ -446,9 +446,30 @@ created. Final bitmap popcount must equal the number of scaffold rows written.
 Two independent sorts then order the deduplicated scaffold table and compact
 link table; source/output counts, schemas and ordered footer ranges are checked.
 The first-assembly rule does not establish that later assemblies or descriptions
-are interchangeable. Missing non-key attributes remain unchanged. The retained
-link table includes repeated pairs; batch mapping returns each scaffold once
-per protein. Synthetic fixtures do not establish production lookup throughput.
+are interchangeable. Missing non-key attributes remain unchanged. The intermediate
+Parquet link table includes repeated pairs; the SQLite migration collapses them
+in persistent storage. Synthetic fixtures do not establish production lookup throughput.
+
+# SQLite migration and batch lookup tests
+
+Source: [test_mgnify_sqlite_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_sqlite_index.py).
+Five native integration tests exercise the same importer and reader used for
+production. Fixtures include repeated pairs across batches, null attributes,
+NaN pipeline values, one-to-many mappings and protein IDs above 32 bits.
+
+| Check | Required behavior |
+|---|---|
+| Deduplication and batch lookup | Collapse repeated pairs, retain every distinct contig, and retrieve all expected links for 3,000 proteins from exactly two persistent tables; exercise the main provider adapter and report invalid metadata |
+| Publication and retirement | Compare mappings and verify the copied database before publishing completion; delete only the two validated derived source tables and local build copy |
+| Injected validation failure | Preserve both source Parquets and expose no completed receipt when the benchmark/validation stage fails |
+| Unsorted input and missing scaffold | Reject reversed keys or a link without a scaffold; preserve source tables |
+| Large IDs and changed database | Preserve large numeric protein IDs and refuse a database whose size or modification time changed after publication |
+
+The native loader checks all link targets against its scaffold bitmap, reconciles
+counts and runs SQLite `quick_check`. The publication copy receives a full SHA-256
+check. Production sample comparisons and lookup benchmarks are recorded in the
+completion receipt. Fixture results establish behavior, not full-release speed
+or biological correctness. The first-assembly limitation remains unchanged.
 
 # Normalized scaffold-index lookup tests
 

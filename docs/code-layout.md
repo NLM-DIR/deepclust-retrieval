@@ -280,6 +280,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [audit_mgnify_occurrences.py](../scripts/deepclust/providers/mgnify/audit_mgnify_occurrences.py) | Compare every requested MGnify occurrence with persisted full-contig links. |
 | [index_mgnify_cached_assemblies.py](../scripts/deepclust/providers/mgnify/index_mgnify_cached_assemblies.py) | Inventory all reusable MGnify assembly FASTA indexes from cached receipts. |
 | [index_mgnify_legacy_headers.py](../scripts/deepclust/providers/mgnify/index_mgnify_legacy_headers.py) | Index original MGYP gene headers from checksum-verified historical exports. |
+| [mgnify_sqlite_index.py](../scripts/deepclust/providers/mgnify/mgnify_sqlite_index.py) | Convert sorted metadata into a validated two-table SQLite index; deduplicate links and perform batch lookup. |
 | [mgnify_scaffold_index.py](../scripts/deepclust/providers/mgnify/mgnify_scaffold_index.py) | Build and batch-query normalized protein links and scaffold routing tables. |
 | [mgnify_first_scaffolds.py](../scripts/deepclust/providers/mgnify/mgnify_first_scaffolds.py) | One source scan: bitmap-select first scaffold rows, retain all protein links, then sort both compressed tables in parallel. |
 | [mgnify_global_index.py](../scripts/deepclust/providers/mgnify/mgnify_global_index.py) | Index all protein IDs to original metadata blocks without copying scaffold fields. |

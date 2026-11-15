@@ -262,10 +262,13 @@ def img(proteins, settings, client, cfg, sources):
 
 def mgnify(proteins, settings, client, cfg, sources):
     release = sources['mgnify_bulk_mapping.py']['RELEASE']
-    if settings.get('scaffold_index') or settings.get('global_index'):
-        index_path = settings.get('scaffold_index') or settings['global_index']
+    if settings.get('sqlite_index') or settings.get('scaffold_index') or settings.get('global_index'):
+        index_path = settings.get('sqlite_index') or settings.get('scaffold_index') or settings['global_index']
         if not hasattr(client, '_mgnify_index'):
-            if settings.get('scaffold_index'):
+            if settings.get('sqlite_index'):
+                from scripts.deepclust.providers.mgnify.mgnify_sqlite_index import SQLiteIndex
+                client._mgnify_index = SQLiteIndex(index_path, cache_kib=settings['sqlite_cache_kib'])
+            elif settings.get('scaffold_index'):
                 from scripts.deepclust.providers.mgnify.mgnify_scaffold_index import ScaffoldIndex
                 client._mgnify_index = ScaffoldIndex(index_path)
             else:
@@ -345,7 +348,7 @@ def scope_for(provider, cfg, sources):
 
 def prepare_mgnify(proteins, settings, sources, output):
     """Reuse the existing resumable local metadata scan; never acquire a release."""
-    if settings.get('scaffold_index') or settings.get('global_index') or not settings.get('prepare_metadata') or not settings.get('metadata_parquet'):
+    if settings.get('sqlite_index') or settings.get('scaffold_index') or settings.get('global_index') or not settings.get('prepare_metadata') or not settings.get('metadata_parquet'):
         return
     from scripts.deepclust.providers.mgnify.mgnify_bulk_mapping import build_mapping
     root = Path(settings['cache'])

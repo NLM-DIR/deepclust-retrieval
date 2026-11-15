@@ -773,8 +773,8 @@ shard and verifies disjoint repaired-prefix/suffix records. Original-file glob
 mode cannot include live continuation results. See the HMM library skill for
 configuration and validation scope.
 
-`providers/mgnify/mgnify_first_scaffolds.py --config CONFIG` builds the current
-first-assembly index. Compile `src/deepclust/mgnify_first_scaffolds.cpp` with C++20
+`providers/mgnify/mgnify_first_scaffolds.py --config CONFIG` builds the compressed
+first-assembly intermediates for SQLite conversion. Compile `src/deepclust/mgnify_first_scaffolds.cpp` with C++20
 against the deployment's Arrow, Arrow Compute and Parquet shared libraries;
 the checked deployment uses Arrow 26. Supply the binary, its SHA-256, source
 identity and footer-derived bounds in `config/mgnify-first-scaffolds.example.json`.
@@ -784,3 +784,14 @@ the indexed tables and delete validated unsorted intermediates. Use
 `mgnify_scaffold_index.ScaffoldIndex` for batch lookup. See
 `docs/mgnify-database-structure.md` for selection scope, storage and restart.
 For a waiting benchmark, set `builder_lock_file` to this builder's `pipeline.lock`.
+
+### Two-table MGnify SQLite index
+
+`providers/mgnify/mgnify_sqlite_index.py --config CONFIG` converts the existing
+sorted scaffold/link tables into one SQLite file, collapsing identical links.
+Compile `src/deepclust/mgnify_sqlite.cpp` with C++20, Arrow/Parquet and SQLite3.
+Pass binary, source, scratch, cache paths and runtime settings explicitly using
+`config/mgnify-sqlite-index.example.json`. The configured deletion option removes
+only the two input index Parquets after validation; original metadata stays.
+Use provider `sqlite_index` and `sqlite_cache_kib` for batch metadata lookups.
+See `docs/mgnify-database-structure.md` for schema, storage and validation limits.

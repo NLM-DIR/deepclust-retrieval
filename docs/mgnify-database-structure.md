@@ -1,85 +1,90 @@
 # MGnify local database structure
 
-## Current first-occurrence scaffold extraction
+## Two-table SQLite index
 
-For the requested first test, `src/deepclust/mgnify_first_scaffolds.cpp` reads the
-original Parquet once in source order. A bitvector indexed by
-`contig_id - minimum_id` records whether each ID has appeared. On its first
-appearance, the five scaffold fields below are written unchanged; all later
-rows for that ID are skipped. Only the first assembly is retained. No separate
-unique-count pass, tree, occurrence sort or assembly union is performed.
+`mgnify.sqlite` holds metadata for batch protein-to-scaffold lookup. It contains
+exactly two persistent tables; nucleotide sequences remain in the existing
+assembly/retrieval cache.
 
-During the same scan, write every original `(protein_id, contig_id)` pair to a
-second compressed Parquet, including repeated identical pairs. After extraction,
-sort only the already deduplicated scaffold table by `contig_id` and the compact
-link table by `protein_id, contig_id`. The sorts run in parallel with explicit
-per-table memory settings. Publish the validated sorted tables as `scaffolds.parquet`
-and `links.parquet`; remove each owned unsorted intermediate after validation.
+```sql
+CREATE TABLE scaffolds (
+    contig_id INTEGER PRIMARY KEY,
+    contig_name TEXT,
+    contig_length INTEGER,
+    assembly_accession TEXT,
+    pipeline_version REAL
+);
+CREATE TABLE links (
+    protein_id INTEGER NOT NULL,
+    contig_id INTEGER NOT NULL,
+    PRIMARY KEY (protein_id, contig_id)
+) WITHOUT ROWID;
+```
 
-Arrow source-wide prebuffering is disabled. Decoded batches and the bitvector remain in RAM; no decompressed source file is
-written. Source ID bounds come from Parquet footer statistics. Runtime settings
-and paths are explicit. Bitmap popcount, input/output row conservation, source
-identity, schemas and ordered key ranges are checked. A completed receipt is
-required before the two-table reader can use the result. This first-assembly
-selection is shared across proteins linked to that scaffold; it is not an audit
-of all assembly occurrences or conflicting descriptions.
+`protein_id` is the numeric portion of an MGYP accession. `contig_id` is the
+source numeric join key. The exact `contig_name`, full nucleotide length,
+assembly accession and pipeline version supply the sequence retrieval route.
+Each scaffold description occurs once. Identical protein–contig pairs collapse;
+a protein linked to different contigs retains every distinct link. The composite
+primary key is the link table's storage index, avoiding a separate duplicate
+heap and secondary index. The scaffold integer key uses SQLite's rowid index.
 
-## Two-table lookup design
+The first source description and assembly per scaffold are retained, as requested.
+Alternative descriptions/assemblies are not audited or merged. Missing fields
+remain unchanged; the request planner reports incomplete routes.
 
-The normalized index supports batched protein-to-scaffold mapping and provides
-the information needed to locate full scaffold sequences. It contains two
-protein/scaffold lookup tables. It does not contain nucleotide sequences.
+## Construction and storage
 
-## The two tables
+The original release was read once using a presence bitvector to select the
+first scaffold row, while extracting numeric protein–contig pairs. Arrow
+prebuffering is disabled. These compressed intermediate tables were sorted by
+contig ID and protein/contig IDs, respectively. The SQLite conversion streams
+those existing sorted tables; it does not rescan the original occurrence data
+or create another external sort. Adjacent identical pairs are removed across
+batch boundaries before insertion.
 
-### `links.parquet`: protein-to-scaffold links
+Build on explicitly configured local scratch storage with bounded SQLite cache
+memory and transactional batches. Each link target is checked against the
+scaffold presence bitvector. Validate source identity, row conservation, unique
+pair counts and SQLite `quick_check`. Copy the closed database to the persistent
+cache, verify its SHA-256, compare sampled mappings against the input tables,
+and benchmark batches. Only then publish `complete.json`. With the explicitly
+authorized retirement option, delete the two derived Parquet tables and the
+local SQLite copy. Preserve the original release metadata. A failed validation
+leaves the source tables available and does not publish a completion receipt.
+An interrupted partial load is retained for diagnosis; this importer does not
+resume inside a partially loaded SQLite database.
 
-| Field | Meaning |
-|---|---|
-| `protein_id` | Numeric portion of the MGYP protein accession |
-| `contig_id` | MGnify's numeric scaffold identifier, copied from source metadata |
-
-Rows are sorted by `(protein_id, contig_id)`. All source pairs are retained,
-including repeated identical pairs. Batch lookup returns each linked scaffold
-once per protein. A protein occurring on several scaffolds retains all those links.
-
-### `scaffolds.parquet`: scaffold descriptions and download routing
-
-| Field | Meaning |
-|---|---|
-| `contig_id` | Join key; one selected description per numeric scaffold ID |
-| `contig_name` | Exact source scaffold name used by the sequence retrieval route |
-| `contig_length` | Full scaffold length in nucleotides, not CDS length |
-| `assembly_accession` | MGnify/ENA assembly accession used to find the analysis |
-| `pipeline_version` | Processing version used to select the appropriate analysis |
-
-Rows are sorted by `contig_id`. The numeric ID is a join key, not a nucleotide
-sequence or a substitute for the exact scaffold name. The structure avoids
-repeating scaffold descriptions for every associated protein.
+The final SQLite can be larger than compressed Parquet because its B-tree pages
+are not compressed. Estimate storage from a representative pilot and monitor
+actual growth. Use a single build file and small shared receipts, not files per
+protein. During publication both the local build and persistent copy coexist;
+there is no occurrence-wide sort scratch.
 
 ## Batch lookup
 
+A batch of numeric protein IDs is inserted into a temporary in-memory table.
+Indexed joins find matching `links` and then `scaffolds`; source metadata blocks
+are not decoded. Open the validated immutable database read-only. Do not modify
+or replace that file while readers use it. WAL is not used on the shared cache.
+
 ```mermaid
 flowchart LR
-    P[Batch of protein accessions] --> L[links.parquet: protein ID lookup]
-    L --> I[Unique contig IDs]
-    I --> S[scaffolds.parquet: scaffold ID lookup]
-    S --> M[Protein, scaffold name, length, assembly, pipeline]
-    M --> G[Group by assembly and pipeline; deduplicate scaffolds]
-    G --> C[Reuse cached full scaffold sequence]
-    C -->|Cache miss| A[MGnify analysis and official sequence route]
+    P[Batch of MGYP IDs] --> L[SQLite links: protein key]
+    L --> S[SQLite scaffolds: contig key]
+    S --> M[Name, length, assembly, pipeline]
+    M --> G[Group scaffold requests by assembly and pipeline]
+    G --> C[Shared sequence or assembly cache]
+    C -->|Cache miss| A[Official full-contig retrieval route]
 ```
 
-`ScaffoldIndex.lookup` locates matching Parquet blocks from their key ranges,
-reads each required block once per batch, and joins in memory. A batch does not
-scan the full original metadata. The index reader is reused between batches.
-`ScaffoldIndex.scaffold_plan` emits grouped, deduplicated scaffold requests while
-retaining all associated protein IDs and reporting absent IDs or incomplete routes.
-
-The metadata-only entry point accepts `providers.mgnify.scaffold_index`, pointing
-to the directory containing both tables and their completion receipt. This is
-separate from the older `global_index` option, which stores protein-to-source-block
-references and may require substantial original-metadata reads.
+`SQLiteIndex.lookup` returns all distinct linked scaffolds, while
+`scaffold_plan` groups routes and preserves associated protein IDs. The main
+metadata entry point accepts `providers.mgnify.sqlite_index` and explicit
+`sqlite_cache_kib`. A completed full-release receipt is required; pilot indexes
+are rejected unless explicitly enabled for testing. Lookup timings must identify
+batch size, returned-link count and cache conditions. Pilot speed is not a
+full-release benchmark.
 
 ## Where nucleotide sequences are stored
 
@@ -137,42 +142,30 @@ most frequent description, merge assemblies or establish attribute agreement.
 Null, negative or out-of-range numeric IDs fail the extraction rather than
 being silently omitted. The retrieval planner reports incomplete selected routes.
 
-## Storage, integrity and restart
+## Files and reproducibility
 
 ```text
-${MGNIFY_SCAFFOLD_INDEX}/
-    links.parquet
-    scaffolds.parquet
-    extraction.complete.json
+${MGNIFY_SQLITE_INDEX}/
+    mgnify.sqlite
     complete.json
-    links.complete.json
-    scaffolds.complete.json
     request.json
     status.json
-    pipeline.lock
+    load.status.json
+    parquet_retirement.json
 ```
 
-Each sort has its own scratch directory. There is no artificial disk-size
-quota; temporary bytes and file counts are reported. A configured file-count
-guard interrupts unexpected proliferation. No file is created per protein or
-scaffold. Both compressed unsorted intermediates are deleted only after their
-sorted replacements pass validation. Completed extraction and sorting stages
-can be reused on a compatible restart.
+Receipts retain source path/size/mtime/footer fingerprint, configuration, binary
+and code fingerprints, counts, validation and timings. A footer fingerprint is
+not a full-source checksum. The final database has a full SHA-256 checksum.
+Current build state and measured statistics remain in
+[`data/project-evidence.json`](../data/project-evidence.json).
 
-The original release Parquet remains the authoritative source and is retained.
-Its path, size, modification time and Parquet-footer checksum are recorded; the
-footer checksum is not a full-file checksum. Completion receipts identify both
-output files, source scope, row counts, first-row selection policy and software fingerprint.
-A pilot receipt cannot be used as a full-release index. A partial build is not
-published as ready. A compatible restart reuses a validated completed table and
-rebuilds only the unfinished stage.
-
-Index sizes and performance measurements belong in
-[`data/project-evidence.json`](../data/project-evidence.json), with pilot and
-full-release results distinguished. Tests and their limits are described in the
-[validation document](img-retrieval-validation.md) and
+Builder/reader: [`mgnify_sqlite_index.py`](../scripts/deepclust/providers/mgnify/mgnify_sqlite_index.py).
+Native importer: [`mgnify_sqlite.cpp`](../src/deepclust/mgnify_sqlite.cpp).
+Configuration: [`mgnify-sqlite-index.example.json`](../config/mgnify-sqlite-index.example.json).
+Tests: [validation document](img-retrieval-validation.md) and
 [validation PDF](../reports/img-retrieval-validation.pdf).
 
-Builder: [`mgnify_first_scaffolds.py`](../scripts/deepclust/providers/mgnify/mgnify_first_scaffolds.py).
-Reader: [`mgnify_scaffold_index.py`](../scripts/deepclust/providers/mgnify/mgnify_scaffold_index.py).
-Configuration: [`mgnify-first-scaffolds.example.json`](../config/mgnify-first-scaffolds.example.json).
+SQLite documents [WITHOUT ROWID tables](https://www.sqlite.org/withoutrowid.html),
+[network filesystem considerations](https://www.sqlite.org/useovernet.html) and
+[WAL restrictions](https://www.sqlite.org/wal.html).

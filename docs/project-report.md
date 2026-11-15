@@ -1606,36 +1606,30 @@ Cache: `${IMG_VR_CACHE}/`. `imgvr_cached_contigs.py` connects protein-membership
 
 ## MGnify: complete occurrence lookup, source assemblies and release misses
 
-The batch mapping index uses two normalized tables: numeric
-`protein_id -> contig_id` links and one scaffold row per `contig_id`, containing
-`contig_name`, `contig_length`, `assembly_accession` and `pipeline_version`.
-Protein and scaffold key ranges support batched joins without rereading the
-original occurrence metadata. Shared scaffold descriptions and downloads are
-not repeated for each protein. Sequence bytes remain in the separate retrieval
-or processed-assembly cache.
+The requested lookup format is one SQLite database with two tables:
+`links`, keyed by `(protein_id, contig_id)` without a separate rowid, and
+`scaffolds`, keyed by `contig_id` with name, full nucleotide length, assembly
+accession and pipeline version. Identical protein–contig pairs collapse; all
+distinct linked contigs remain. The first source description and assembly per
+scaffold are retained. Alternative assemblies and attribute conflicts are not
+resolved by that selection rule. Nucleotide sequences remain in the separate
+retrieval or processed-assembly cache.
 
-The current first test reads the original Parquet in source order and uses a bitvector keyed by
-numeric scaffold ID. It writes the first row for each ID to one compressed
-Parquet and skips later occurrences. This requires no occurrence sort, tree,
-separate counting pass or decompressed metadata file. Only the first assembly
-and its associated scaffold fields are retained; alternative assemblies and
-attribute conflicts are not audited in this test. This is the requested
-selection rule, not verification that alternatives are interchangeable.
-The same scan also writes all numeric protein-to-contig pairs. After extraction,
-the deduplicated scaffold table is sorted by `contig_id`, and the compact link
-table by `protein_id, contig_id`. The two sorts run in parallel within their
-combined memory allowance. Validated sorted outputs replace their unsorted
-intermediates and support batched indexed lookups. Missing routing fields remain
-unchanged. This first-assembly selection is per scaffold, not a claim that all
-assembly occurrences have been retained.
+Conversion streams the existing sorted compressed tables into SQLite without
+another external sort or original-metadata scan. The loader verifies every link
+target, counts, source identity and SQLite integrity. A closed database is copied
+to the persistent cache and verified by SHA-256. Sample mappings and batch lookup
+benchmarks must pass before publication and deletion of the two derived Parquet
+tables. The original release remains available. SQLite's uncompressed indexed
+pages can require more retained space than compressed Parquet; storage and
+performance are measured rather than inferred from the format.
 
-The earlier compact protein/block-locator index remains a distinct format;
-scattered lookups can require reading much of the source Parquet. The normalized
-index is designed to remove that lookup cost. Full-release completion and
-performance must be established from receipts, not pilot timing. See
-[database structure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md)
-and the separate validation PDF. Current build state and storage measurements
-remain in the consolidated evidence.
+Batch queries join a temporary in-memory protein list to both indexed tables,
+without decoding unrelated Parquet blocks. Production readers open the published
+database read-only and immutable. See [database structure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md)
+and the validation PDF for schema, selection limits and checks. Build state,
+full-release counts, pilot timings and final benchmarks are recorded separately
+in the consolidated evidence; a pilot does not establish full-release speed.
 
 The separate shared-cache `erz_to_sra.tsv.gz` table maps ERZ accessions present
 in the pinned MGnify occurrence metadata to SRA run accessions. It preserves all
