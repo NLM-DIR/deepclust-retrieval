@@ -558,3 +558,26 @@ evidence record, rather than a separate statistics document.
 - [IMG Gene Search form](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=GeneSearch&page=searchForm): available search fields and their scope.
 - [IMG geneSearch.js](https://img.jgi.doe.gov/js/geneSearch.js): form construction used to verify the Gene ID query syntax.
 - [JGI Data Portal](https://data.jgi.doe.gov/): separate project/file inventory service. A keyword search miss there is not proof that a protein is absent from IMG.
+
+# HMM full-cluster planning and streaming checks
+
+Sources: [test_hmm_cluster_members.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_cluster_members.py)
+and [test_hit_expansion_columns.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hit_expansion_columns.py).
+
+| Check | Required behavior |
+|---|---|
+| Model overlap | Count one cluster once when its representative matches multiple models |
+| Unindexed IDs | Count actual Parquet cluster rows; preserve an unindexed nonsingleton and explicitly report an absent representative |
+| Continuation snapshot | Read the repaired prefix and continuation suffix, exclude a torn trailing line, and avoid the superseded original table |
+| Invalid index | Reject repeated cluster-index keys rather than doubling their counts |
+| Independent size audit | Count dictionary-coded cluster IDs directly; detect an intentionally incorrect NMEMBER and preserve expected/observed discrepancies |
+| Balanced streaming plan | Partition whole clusters by member weight while retaining locality; complete streams cover every selected cluster once without a FASTA file |
+| Completion and submission permission | Never prepare or submit while a representative shard is incomplete; a plan exceeding the file threshold remains unsubmitted without explicit file-count approval |
+
+The real bounded pilot reads one indexed DeepClust cluster directly from the
+sequence Parquet and streams every member through the production length filter
+and the same 68-model library. It verifies extraction/filter counts, completion
+receipts and unchanged representative model scores/E-values. Its measurements
+are in the consolidated evidence. It does not independently validate every
+cluster size, prove all expanded members are recombinases, or predict farm-wide
+throughput. The separate direct row-count audit addresses index-size validation.

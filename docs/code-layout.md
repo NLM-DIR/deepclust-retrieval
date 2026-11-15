@@ -143,6 +143,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 
 | Helper | Purpose |
 |---|---|
+| [plan_hmm_cluster_members.py](../scripts/deepclust/hmm/plan_hmm_cluster_members.py) | Count and independently audit cluster sizes, test streaming one cluster, and prepare the post-representative member scan. |
 | [benchmark_hmmscan.py](../scripts/deepclust/hmm/benchmark_hmmscan.py) | Bounded farm benchmark of hmmscan threading and model placement, without FASTA files. |
 | [compare_hmm_run_progress.py](../scripts/deepclust/hmm/compare_hmm_run_progress.py) | Compare independent HMM runs by verified last-hit positions over one interval. |
 | [prepare_hmm_accession_suffix.py](../scripts/deepclust/hmm/prepare_hmm_accession_suffix.py) | Prepare an independent optimized hmmscan suffix run from an exact accession. |

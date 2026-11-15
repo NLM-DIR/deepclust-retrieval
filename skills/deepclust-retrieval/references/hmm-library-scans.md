@@ -200,3 +200,34 @@ Use the explicit `database_colors` mapping in the plot configuration; preserve
 the same color across all panels, the shared legend and decreasing-hit order.
 The per-source bin counts must sum exactly to each original histogram. Update
 both live and final configurations, including any waiting plot-only process.
+
+## Representative-to-member follow-up
+
+Use `scripts/deepclust/hmm/plan_hmm_cluster_members.py --mode census|audit|pilot|followup
+--config CONFIG` for the requested member-scan procedure. Count distinct hit
+representative IDs once across models, join the cluster-ID index and sum
+NMEMBER. Label that as an index-reported member-row total, not an independent
+count of sequences or proven recombinases. `audit` independently reads the f2
+cluster column and reconciles every requested index size; preserve discrepancies.
+Unindexed representatives require exact f2 checks, not an assumed singleton.
+Count dictionary indices where available to avoid expanding repeated strings.
+Parallel metadata readers must be separate per thread with prebuffering disabled;
+sharing a prebuffered Parquet reader caused a ReadRangeCache error in a live test.
+
+`pilot` reuses the existing frozen Parquet streaming runner for a bounded real
+cluster. Preserve the full model library and GA thresholds, -Z model count, X
+policy and length limit. Verify the original representative's scores and E-values.
+No protein FASTA is written. `followup` waits for all source shards and a valid
+merged receipt, builds the final cluster plan, freezes inputs and submits only
+when the control file authorizes submission and its file count. Do not infer
+approval from elapsed time. Keep all machine paths/settings external.
+
+Use member-weighted contiguous cluster partitions (`--plan-balance members`) to
+balance work while preserving locality. An unindexed cluster's weight of one
+is only a scheduling estimate; extraction establishes its actual size. Each
+worker retains only its assigned hit rows, and the merge checks full disjoint
+cluster coverage. Results include all matching models for every member, not
+only the model that selected its representative. Preserve raw/normalized/merged
+results under the current runner policy unless the user authorizes changed
+retention. Distinguish real pilot measurements, provisional index totals, direct
+row-count validation and final complete-run counts.

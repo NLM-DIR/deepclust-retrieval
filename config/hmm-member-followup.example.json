@@ -1,0 +1,44 @@
+{
+  "output": "/ABS/output",
+  "representative_run": "/ABS/representative_run",
+  "control": "/ABS/control",
+  "python": "/ABS/python",
+  "extractor": "/ABS/extractor",
+  "qstat": "/ABS/qstat",
+  "user": "YOUR_SGE_USER",
+  "source_merge_job_id": "EXPLICIT_HELD_MERGE_JOB",
+  "source_finalize_command": [
+    "/ABS/python",
+    "/ABS/representative_run/runner.py",
+    "merge",
+    "--run",
+    "/ABS/representative_run"
+  ],
+  "sequences": "/ABS/sequences",
+  "cluster_index": "/ABS/cluster_index",
+  "parquet_threads": 2,
+  "parquet_memory_limit": "8GB",
+  "poll_seconds": 60,
+  "wait_timeout_seconds": 604800,
+  "scan_overrides": {
+    "hmm_threads": 0,
+    "model_storage": {
+      "mode": "node_local",
+      "scratch_env": "TMPDIR"
+    },
+    "scheduler": {
+      "qsub": "/ABS/qsub",
+      "project": "YOUR_PROJECT",
+      "queue": "YOUR_QUEUE",
+      "shell": "/bin/bash",
+      "parallel_environment": "multicore",
+      "worker_resources": "h_rt=168:00:00,h_vmem=8G,m_mem_free=4G",
+      "merge_resources": "h_rt=04:00:00,h_vmem=8G,m_mem_free=4G",
+      "max_parallel_jobs": 50,
+      "slots": 3,
+      "job_name": "recomb_members",
+      "merge_job_name": "recomb_members_merge"
+    }
+  },
+  "required_audit_receipt": "/ABS/required_audit_receipt"
+}

@@ -860,6 +860,50 @@ These are synthetic validation results, not DeepClust scan counts or a runtime
 estimate for the complete database. See `Recombinase_HMM_library_20261113` in the
 consolidated evidence file.
 
+### Full-cluster member scan after representative completion
+
+A representative hit selects a candidate cluster; it does not establish that
+all members match a recombinase model. The library also contains transposase
+and other related families. Deduplicate representative IDs across models before
+expansion, then test every selected cluster member against the same complete
+68-model library, with the original model-specific GA thresholds, `-Z 68`,
+X allowed and length above 100,000 excluded.
+
+`plan_hmm_cluster_members.py` supplies four stages. A live census joins unique
+hit representatives to the cluster index and sums `NMEMBER`. That is a real
+index total, not an extrapolation, but it is not independent sequence-row
+validation. Representative IDs absent from that index are checked in Parquet's
+cluster-ID column rather than assumed to be singletons. The separate direct
+audit counts actual matching Parquet rows and compares each cluster with its
+index size, retaining all discrepancies. Counts describe member records before
+length filtering, not globally unique accessions or sequence hashes.
+
+A bounded pilot uses the existing streaming extraction and HMM runner:
+**cluster-ID index → matching Parquet rows → FASTA pipe → length filter → all
+models**. No intermediate sequence file is created. Verify extracted counts,
+producer/filter/search exits, HMM completion, model checksums and reproduction
+of the selected representative's original scores and E-values. A successful
+pilot establishes this route, not a runtime guarantee for every cluster.
+
+The follow-up controller waits for every representative shard and its validated
+merge before freezing the final selected cluster set. Partition whole clusters
+by indexed member counts while preserving source order to reduce repeated
+Parquet reads. Unknown index sizes receive a scheduling weight only; streaming
+must establish their actual membership. Workers retain only their assigned hit
+rows in memory and stream members directly from Parquet. The final merge checks
+that all selected clusters appear exactly once and observed indexed sizes agree.
+
+Use explicit seven-day farm resources and approved concurrency/file counts.
+The tested small-library configuration uses serial hmmscan with node-local
+model copies. Local pilot and farm-wide timing must be distinguished. The
+current runner retains raw HMMER tables, normalized worker tables and merged
+hit/domain tables; these repeated result forms contribute to peak and retained
+storage. They contain scores, E-values, coordinates and coverage, not protein
+FASTA. Retention changes require an explicit choice. File-count permission is
+checked before production preparation/submission; a prepared plan is not a
+submitted run. Live counts, storage estimates and approval state are recorded
+in the consolidated evidence.
+
 ### Farm execution optimization
 
 The installed HMMER 3.4 `hmmscan` distributes profiles in blocks of 1,000.

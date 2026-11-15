@@ -39,7 +39,7 @@ def fingerprint(path):
     return dict(path=str(path.resolve()), bytes=stat.st_size, mtime_ns=stat.st_mtime_ns)
 
 
-def expand(hits, sequences, index, output, index_database=None,threads=None,memory_limit=None,hits_manifest=None,hits_format=None,fasta_output=None,stream_fasta=False,plan_tasks=None,plan_file=None,plan_task=None):
+def expand(hits, sequences, index, output, index_database=None,threads=None,memory_limit=None,hits_manifest=None,hits_format=None,fasta_output=None,stream_fasta=False,plan_tasks=None,plan_file=None,plan_task=None,plan_balance='clusters'):
     started = time.monotonic()
     hits_format=hits_format or default_value(__file__,'hits_format')
     if stream_fasta and fasta_output:raise ValueError('Choose stdout streaming or a FASTA output, not both')
@@ -56,6 +56,13 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
         columns=json.loads(Path(hits_manifest).read_text())['columns']
         if not isinstance(columns,list) or columns[:len(COLUMNS)]!=COLUMNS or len(set(columns))!=len(columns):
             raise ValueError('Hit manifest must preserve the standard BLAST column prefix without duplicates')
+    plan=None;selected_targets=None
+    if plan_file:
+        plan=json.loads(plan_file.read_text())
+        if plan['status']!='planned' or plan['sequences']!=fingerprint(sequences) or plan['index']!=fingerprint(index) or plan['hits_sha256']!=hashlib.sha256(hits.read_bytes()).hexdigest():
+            raise ValueError('Cluster plan does not match source inputs')
+        if not plan_task or not 1<=plan_task<=len(plan['tasks']):raise ValueError('Invalid cluster plan task')
+        selected_targets=set(plan['tasks'][plan_task-1])
     rows = []
     by_cluster = collections.defaultdict(list)
     with hits.open(newline='') as handle:
@@ -68,6 +75,7 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
         for number, row in enumerate(reader, 1):
             if len(row) != len(columns):
                 raise ValueError('Expected %s declared hit columns at row %s' % (len(columns),number))
+            if selected_targets is not None and row[target_column] not in selected_targets:continue
             rows.append(row)
             by_cluster[row[target_column]].append(row)
     if not rows:
@@ -75,17 +83,14 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
     targets = sorted(by_cluster)
     report('INPUT %s hit rows; %s distinct representative IDs' % (len(rows), len(targets)))
     if plan_file:
-        plan=json.loads(plan_file.read_text())
-        if plan['status']!='planned' or plan['sequences']!=fingerprint(sequences) or plan['index']!=fingerprint(index) or plan['hits_sha256']!=hashlib.sha256(hits.read_bytes()).hexdigest():
-            raise ValueError('Cluster plan does not match source inputs')
-        if not plan_task or not 1<=plan_task<=len(plan['tasks']):raise ValueError('Invalid cluster plan task')
         targets=plan['tasks'][plan_task-1];selected_targets=set(targets)
         by_cluster={k:by_cluster[k] for k in targets};rows=[r for k in targets for r in by_cluster[k]]
         expected={k:v for k,v in plan['expected'].items() if k in selected_targets}
         indexed_groups={k:set(v) for k,v in plan['indexed_groups'].items() if k in selected_targets}
         candidates=[(g,[k for k in ks if k in selected_targets]) for g,ks in plan['candidates']]
         candidates=[(g,ks) for g,ks in candidates if ks]
-        parquet=pq.ParquetFile(sequences)
+        del plan
+        parquet=pq.ParquetFile(sequences,pre_buffer=False)
     else:
         # This input searches representatives: the target ID is the cluster key.
         # Confirm every key in f2 below, including keys absent from the cluster index.
@@ -110,7 +115,7 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
         con.close()
         report('INDEX %s clusters found; checking %s other IDs in sequence Parquet' %
                (len(expected), len(targets) - len(expected)))
-        parquet = pq.ParquetFile(sequences)
+        parquet = pq.ParquetFile(sequences,pre_buffer=False)
         candidates = []
         located = set()
         # Sorted cluster statistics allow pruning without scanning the 1.7 TB sequence file.
@@ -133,10 +138,21 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
 
     if plan_tasks is not None:
         if plan_file or not 1<=plan_tasks<=len(targets):raise ValueError('Invalid plan task count')
-        tasks=[targets[i*len(targets)//plan_tasks:(i+1)*len(targets)//plan_tasks] for i in range(plan_tasks)]
+        if plan_balance=='clusters':
+            tasks=[targets[i*len(targets)//plan_tasks:(i+1)*len(targets)//plan_tasks] for i in range(plan_tasks)]
+        elif plan_balance=='members':
+            prefix=[0]
+            for key in targets:prefix.append(prefix[-1]+expected.get(key,1))
+            boundaries=[0]
+            for i in range(1,plan_tasks):
+                boundary=bisect.bisect_left(prefix,prefix[-1]*i/plan_tasks)
+                boundaries.append(min(len(targets)-(plan_tasks-i),max(boundaries[-1]+1,boundary)))
+            boundaries.append(len(targets));tasks=[targets[a:b] for a,b in zip(boundaries,boundaries[1:])]
+        else:raise ValueError('Unsupported cluster-plan balance')
         result=dict(status='planned',sequences=fingerprint(sequences),index=fingerprint(index),
             hits_sha256=hashlib.sha256(hits.read_bytes()).hexdigest(),hits_format=hits_format,
-            targets=targets,tasks=tasks,expected=expected,indexed_groups={k:sorted(v) for k,v in indexed_groups.items()},candidates=candidates)
+            targets=targets,tasks=tasks,expected=expected,indexed_groups={k:sorted(v) for k,v in indexed_groups.items()},candidates=candidates,
+            balance=plan_balance,task_estimated_member_rows=[sum(expected.get(k,1) for k in task) for task in tasks],unindexed_weight_policy='One estimated member for scheduling only; actual membership is checked during streaming')
         receipt.parent.mkdir(parents=True,exist_ok=True);receipt.write_text(json.dumps(result)+'\n')
         report('PLANNED %s clusters across %s tasks; %s candidate row groups'%(len(targets),plan_tasks,len(candidates)))
         return result
@@ -228,6 +244,7 @@ if __name__ == '__main__':
     parser.add_argument('--hits', required=True, type=Path)
     parser.add_argument('--hits-format',choices=['diamond','hmmer'],default=default_value(__file__,'hits_format'),help='hmmer reads the labeled hits.tsv from search_hmm_shards.py')
     parser.add_argument('--prepare-plan-tasks',type=int,help='Write shared metadata-only extraction plan with this task count')
+    parser.add_argument('--plan-balance',choices=['clusters','members'],default='clusters',help='Balance by cluster count or indexed member count while retaining source locality')
     parser.add_argument('--plan-file',type=Path,help='Reuse validated shared extraction plan')
     parser.add_argument('--plan-task',type=int,help='One-based task in shared extraction plan')
     parser.add_argument('--stream-fasta',action='store_true',help='Stream full member FASTA to stdout; write only completion JSON at --output.json')
@@ -240,4 +257,4 @@ if __name__ == '__main__':
     parser.add_argument('--threads',type=int,default=default_value(__file__,'threads'))
     parser.add_argument('--memory-limit',default=default_value(__file__,'memory_limit'))
     args = parser.parse_args()
-    expand(args.hits, args.sequences, args.index, args.output, args.index_database,args.threads,args.memory_limit,args.hits_manifest,args.hits_format,args.fasta_output,args.stream_fasta,args.prepare_plan_tasks,args.plan_file,args.plan_task)
+    expand(args.hits, args.sequences, args.index, args.output, args.index_database,args.threads,args.memory_limit,args.hits_manifest,args.hits_format,args.fasta_output,args.stream_fasta,args.prepare_plan_tasks,args.plan_file,args.plan_task,args.plan_balance)

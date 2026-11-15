@@ -795,3 +795,22 @@ Pass binary, source, scratch, cache paths and runtime settings explicitly using
 only the two input index Parquets after validation; original metadata stays.
 Use provider `sqlite_index` and `sqlite_cache_kib` for batch metadata lookups.
 See `docs/mgnify-database-structure.md` for schema, storage and validation limits.
+
+### HMM full-cluster follow-up
+
+`hmm/plan_hmm_cluster_members.py --mode census|audit|pilot|followup --config CONFIG`
+counts representative-selected cluster members, independently audits NMEMBER
+against Parquet f2 rows, runs a bounded real-cluster streaming pilot, and waits
+for completed representatives before preparing/submitting the full scan.
+Use `config/hmm-member-followup.example.json` for the controller. Its separate
+control JSON requires `tasks`, `submit` and `file_count_explicitly_approved`;
+only set approval after the disclosed file count is authorized. The configured
+audit receipt must verify the same source and report zero count discrepancies.
+Both representative completion and validated merged hits are prerequisites.
+
+The existing extractor streams original f0/f1 sequence records selected by f2
+cluster ID; no intermediate FASTA is written. `--plan-balance members` balances
+whole, contiguous clusters by indexed sizes. The census output separates
+index-reported sizes, actual unindexed counts, absent IDs and pilot provenance.
+The direct audit writes every expected/observed count discrepancy. Record counts
+are not claims of unique sequence hashes or confirmed family membership.

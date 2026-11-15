@@ -88,3 +88,16 @@ class ExpansionSchemaTests(unittest.TestCase):
             self.assertEqual(combined.count('>'),3);self.assertIn('XXX',combined)
             self.assertEqual([r['cluster_members'] for r in results],[2,1])
             self.assertFalse(any(root.glob('*.faa')))
+
+    def test_member_weighted_plan_preserves_locality_and_whole_clusters(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);hits=root/'hits.tsv';keys=['A','B','C','D','E'];sizes=[80,5,5,5,5]
+            hits.write_text('target\tmodel_accession\tsequence_evalue\tsequence_score\n'+''.join(k+'\tPFtest\t1e-9\t50\n' for k in keys))
+            clusters=[k for k,n in zip(keys,sizes) for _ in range(n)]
+            seq=root/'seq.parquet';index=root/'index.parquet'
+            pq.write_table(pa.table({'f0':[str(i) for i in range(100)],'f1':['AAA']*100,'f2':clusters}),seq,row_group_size=10)
+            groups=[','.join(map(str,sorted({i//10 for i,v in enumerate(clusters) if v==k}))) for k in keys]
+            pq.write_table(pa.table({'CLUSTER':keys,'NMEMBER':sizes,'RowGroup':groups}),index)
+            plan=expand_hits.expand(hits,seq,index,root/'plan',threads=1,memory_limit='128MB',hits_format='hmmer',plan_tasks=2,plan_balance='members')
+            self.assertEqual(plan['tasks'],[['A'],['B','C','D','E']])
+            self.assertEqual(plan['task_estimated_member_rows'],[80,20])
