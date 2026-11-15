@@ -206,3 +206,16 @@ An ERZ with a larger number is not necessarily a replacement for a smaller one.
 The inspected duplicate-contig examples were public assemblies from different
 samples. Status and replacement claims require provider evidence; do not discard
 an assembly association based on accession order alone.
+
+## Full SRC–MGnify SRA-run comparison
+
+For a full database comparison, use all SRC accession rows from the completed
+DeepClust accession/cluster index and the release-restricted MGnify ERZ-to-SRA
+mapping. Do not use a search-hit subset or infer runs for unresolved assemblies.
+The one-time analysis is `scripts/deepclust/audit/compare_src_mgnify_runs.py`;
+all input paths, validation totals and resources come from its external config.
+Completed results, checksums and exact settings are consolidated in
+`SRC_MGnify_full_SRA_run_comparison` in `data/project-evidence.json`. The separate
+`reports/src-mgnify-sra-comparison.pdf` explains the comparison, and
+`data/src-mgnify-sra-runs.tsv.gz` contains every run and assembly association.
+“Only” refers to these pinned resolved lists, not global biological absence.

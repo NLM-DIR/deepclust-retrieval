@@ -2,6 +2,4902 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "SRC_MGnify_full_SRA_run_comparison": {
+      "status": "complete",
+      "configuration": {
+        "accession_index": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered",
+        "expected_buckets": 256,
+        "expected_src_rows": 2012529592,
+        "mgnify_mapping": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/erz_sra_mapping/erz_to_sra.tsv.gz",
+        "mgnify_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/erz_sra_mapping/complete.json",
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261115/src_mgnify_sra",
+        "workers": 4,
+        "threads_per_worker": 1,
+        "memory_per_worker": "512MB",
+        "example_runs": 5
+      },
+      "completed": "2026-11-15T00:28:08-0500",
+      "scope": "All SRC identifier rows in the complete DeepClust sequence accession index versus all resolved SRA runs for ERZs in the pinned local MGnify occurrence release",
+      "counts": {
+        "SRC": 632,
+        "MGnify": 50201,
+        "shared": 0,
+        "SRC_only": 632,
+        "MGnify_only": 50201
+      },
+      "union_runs": 50833,
+      "shared_fraction_of_src": 0.0,
+      "shared_fraction_of_mgnify": 0.0,
+      "jaccard": 0.0,
+      "src_protein_rows": 2012529592,
+      "src_rows_on_shared_runs": 0,
+      "src_rows_on_src_only_runs": 2012529592,
+      "mgnify_mapping_coverage": {
+        "release_erz": 51274,
+        "mapped_assemblies": 50513,
+        "unmapped_assemblies": 761,
+        "pairs": 51084,
+        "unique_runs": 50201
+      },
+      "mgnify_assemblies_with_SRC_run": 0,
+      "prefix_counts": {
+        "SRC": {
+          "SRR": 501,
+          "ERR": 131
+        },
+        "MGnify": {
+          "ERR": 22959,
+          "SRR": 26502,
+          "DRR": 740
+        },
+        "shared": {},
+        "SRC_only": {
+          "SRR": 501,
+          "ERR": 131
+        },
+        "MGnify_only": {
+          "ERR": 22959,
+          "SRR": 26502,
+          "DRR": 740
+        }
+      },
+      "pipeline_run_counts": {
+        "4.0": {
+          "mgnify_runs": 37,
+          "shared_runs": 0
+        },
+        "4.1": {
+          "mgnify_runs": 17087,
+          "shared_runs": 0
+        },
+        "5.0": {
+          "mgnify_runs": 36968,
+          "shared_runs": 0
+        }
+      },
+      "mapping_methods": {
+        "mgnify_v1_run_relationship": 49864,
+        "ena_title_alias_and_sample_verified": 338,
+        "mgnify_v2_run_relationship": 431,
+        "ena_dated_title_alias_and_sample_verified": 31,
+        "ena_run_relationship": 420
+      },
+      "examples": {
+        "SRC": [
+          "ERR1017187",
+          "ERR1019366",
+          "ERR1022692",
+          "ERR1035437",
+          "ERR1035438"
+        ],
+        "MGnify": [
+          "DRR000713",
+          "DRR000714",
+          "DRR014734",
+          "DRR014782",
+          "DRR014783"
+        ],
+        "shared": [],
+        "SRC_only": [
+          "ERR1017187",
+          "ERR1019366",
+          "ERR1022692",
+          "ERR1035437",
+          "ERR1035438"
+        ],
+        "MGnify_only": [
+          "DRR000713",
+          "DRR000714",
+          "DRR014734",
+          "DRR014782",
+          "DRR014783"
+        ]
+      },
+      "src_runs": [
+        {
+          "run_accession": "ERR1017187",
+          "protein_rows": 4120518,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1019366",
+          "protein_rows": 4429814,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1022692",
+          "protein_rows": 1944544,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1035437",
+          "protein_rows": 5159105,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1035438",
+          "protein_rows": 4789557,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1035441",
+          "protein_rows": 4299391,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1039457",
+          "protein_rows": 2656016,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1039458",
+          "protein_rows": 4272021,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1041384",
+          "protein_rows": 4170905,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1041385",
+          "protein_rows": 4425844,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1043165",
+          "protein_rows": 5064493,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1043166",
+          "protein_rows": 4829596,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1044071",
+          "protein_rows": 5068974,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1044072",
+          "protein_rows": 5446919,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1051325",
+          "protein_rows": 6090393,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1051326",
+          "protein_rows": 4791502,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700674",
+          "protein_rows": 2093462,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700675",
+          "protein_rows": 1776052,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700676",
+          "protein_rows": 2081129,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700677",
+          "protein_rows": 2198203,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700678",
+          "protein_rows": 1918568,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700679",
+          "protein_rows": 1550197,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700680",
+          "protein_rows": 1846839,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700681",
+          "protein_rows": 1626910,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700682",
+          "protein_rows": 2440930,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700683",
+          "protein_rows": 2152337,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700684",
+          "protein_rows": 1500617,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700685",
+          "protein_rows": 1714785,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700686",
+          "protein_rows": 1988967,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700687",
+          "protein_rows": 2428177,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700688",
+          "protein_rows": 1799238,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700689",
+          "protein_rows": 2116224,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700690",
+          "protein_rows": 2057069,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700691",
+          "protein_rows": 2458620,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700692",
+          "protein_rows": 1727138,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700693",
+          "protein_rows": 2574855,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700694",
+          "protein_rows": 2337556,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700704",
+          "protein_rows": 2651928,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700709",
+          "protein_rows": 1598274,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700710",
+          "protein_rows": 1700463,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700712",
+          "protein_rows": 3398865,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700716",
+          "protein_rows": 1733957,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700719",
+          "protein_rows": 1655280,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700720",
+          "protein_rows": 1427026,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700721",
+          "protein_rows": 1542289,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700722",
+          "protein_rows": 9383729,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700723",
+          "protein_rows": 1300355,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700724",
+          "protein_rows": 1311929,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700725",
+          "protein_rows": 3684,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700726",
+          "protein_rows": 1544010,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700727",
+          "protein_rows": 1223349,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700728",
+          "protein_rows": 1826581,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700729",
+          "protein_rows": 1408123,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700730",
+          "protein_rows": 7563622,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700731",
+          "protein_rows": 1671625,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700732",
+          "protein_rows": 1646473,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700733",
+          "protein_rows": 6649746,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700734",
+          "protein_rows": 1323444,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700735",
+          "protein_rows": 1956625,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700736",
+          "protein_rows": 2217526,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700737",
+          "protein_rows": 1859292,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700738",
+          "protein_rows": 1844432,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700739",
+          "protein_rows": 2237760,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700740",
+          "protein_rows": 1473185,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700741",
+          "protein_rows": 2315687,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700742",
+          "protein_rows": 2226504,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700743",
+          "protein_rows": 1724311,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700744",
+          "protein_rows": 2892798,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700745",
+          "protein_rows": 1795997,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700746",
+          "protein_rows": 1573297,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700747",
+          "protein_rows": 1443226,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700748",
+          "protein_rows": 1636187,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700749",
+          "protein_rows": 2231863,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700750",
+          "protein_rows": 1493786,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700751",
+          "protein_rows": 2514747,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700752",
+          "protein_rows": 2454096,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700753",
+          "protein_rows": 2085846,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700754",
+          "protein_rows": 2559699,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700755",
+          "protein_rows": 1582294,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700756",
+          "protein_rows": 2247114,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700757",
+          "protein_rows": 2074287,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700758",
+          "protein_rows": 2206373,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700759",
+          "protein_rows": 2612877,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700760",
+          "protein_rows": 2258490,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR1700761",
+          "protein_rows": 4710619,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671910",
+          "protein_rows": 929587,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671911",
+          "protein_rows": 700581,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671912",
+          "protein_rows": 735453,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671913",
+          "protein_rows": 592648,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671914",
+          "protein_rows": 863107,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671915",
+          "protein_rows": 699125,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671916",
+          "protein_rows": 1045352,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671917",
+          "protein_rows": 824419,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671918",
+          "protein_rows": 830126,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671919",
+          "protein_rows": 818148,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671920",
+          "protein_rows": 603865,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671921",
+          "protein_rows": 804906,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671922",
+          "protein_rows": 884256,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671923",
+          "protein_rows": 878446,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671924",
+          "protein_rows": 672238,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671925",
+          "protein_rows": 678159,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671926",
+          "protein_rows": 632258,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671927",
+          "protein_rows": 630126,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671928",
+          "protein_rows": 713416,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671929",
+          "protein_rows": 772063,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671930",
+          "protein_rows": 757331,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671931",
+          "protein_rows": 799862,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671932",
+          "protein_rows": 896880,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671933",
+          "protein_rows": 934418,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671934",
+          "protein_rows": 852184,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671935",
+          "protein_rows": 942165,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671936",
+          "protein_rows": 932933,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671937",
+          "protein_rows": 958781,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671938",
+          "protein_rows": 731485,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR671939",
+          "protein_rows": 740253,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687883",
+          "protein_rows": 650579,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687884",
+          "protein_rows": 756198,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687885",
+          "protein_rows": 941565,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687886",
+          "protein_rows": 943193,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687887",
+          "protein_rows": 803804,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687888",
+          "protein_rows": 746587,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687889",
+          "protein_rows": 811302,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687890",
+          "protein_rows": 797958,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687891",
+          "protein_rows": 774837,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687892",
+          "protein_rows": 723466,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687893",
+          "protein_rows": 960492,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687894",
+          "protein_rows": 954569,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687895",
+          "protein_rows": 812632,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687896",
+          "protein_rows": 715121,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687897",
+          "protein_rows": 941540,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "ERR687898",
+          "protein_rows": 835139,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546421",
+          "protein_rows": 4189301,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546422",
+          "protein_rows": 3651841,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546423",
+          "protein_rows": 6350831,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546425",
+          "protein_rows": 3943882,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546426",
+          "protein_rows": 3806426,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546427",
+          "protein_rows": 3722681,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546428",
+          "protein_rows": 4396970,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546429",
+          "protein_rows": 3018422,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR2546430",
+          "protein_rows": 6570431,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3546814",
+          "protein_rows": 17321367,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3569623",
+          "protein_rows": 1689781,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3569832",
+          "protein_rows": 1549351,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3569833",
+          "protein_rows": 2400152,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3712207",
+          "protein_rows": 7831127,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954447",
+          "protein_rows": 9407474,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954449",
+          "protein_rows": 3632794,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954451",
+          "protein_rows": 8339061,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954452",
+          "protein_rows": 8421732,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954453",
+          "protein_rows": 7959005,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954454",
+          "protein_rows": 8292698,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954462",
+          "protein_rows": 4969583,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954463",
+          "protein_rows": 5269731,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954464",
+          "protein_rows": 5011870,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954465",
+          "protein_rows": 5178859,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954466",
+          "protein_rows": 5108084,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954467",
+          "protein_rows": 4977947,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954468",
+          "protein_rows": 8429902,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954469",
+          "protein_rows": 8899291,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954470",
+          "protein_rows": 8406359,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3954471",
+          "protein_rows": 8366149,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3970040",
+          "protein_rows": 1589776,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3970282",
+          "protein_rows": 1541990,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3972149",
+          "protein_rows": 6189673,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3974377",
+          "protein_rows": 1608834,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3974390",
+          "protein_rows": 2288957,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3977135",
+          "protein_rows": 1974725,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3978361",
+          "protein_rows": 1498077,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3979409",
+          "protein_rows": 1157816,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3979411",
+          "protein_rows": 1436804,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3979490",
+          "protein_rows": 1347666,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3981081",
+          "protein_rows": 2071212,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3981189",
+          "protein_rows": 1419922,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3982074",
+          "protein_rows": 1570280,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3982075",
+          "protein_rows": 215987,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3982750",
+          "protein_rows": 1927871,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3982751",
+          "protein_rows": 2757176,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3984885",
+          "protein_rows": 2026834,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3984893",
+          "protein_rows": 2634079,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3984957",
+          "protein_rows": 2830623,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989304",
+          "protein_rows": 5223673,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989337",
+          "protein_rows": 1673747,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989338",
+          "protein_rows": 5900687,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989339",
+          "protein_rows": 1307030,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989344",
+          "protein_rows": 5427279,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989440",
+          "protein_rows": 1114037,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989441",
+          "protein_rows": 1220058,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989442",
+          "protein_rows": 5214214,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989449",
+          "protein_rows": 960889,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989454",
+          "protein_rows": 1161507,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3989475",
+          "protein_rows": 946321,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3990167",
+          "protein_rows": 5632789,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3990170",
+          "protein_rows": 4166098,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR3990172",
+          "protein_rows": 7192090,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4026207",
+          "protein_rows": 1296870,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4026208",
+          "protein_rows": 1314748,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4026209",
+          "protein_rows": 1350636,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4028118",
+          "protein_rows": 1429045,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4028119",
+          "protein_rows": 1472585,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4029077",
+          "protein_rows": 9800197,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4029078",
+          "protein_rows": 6653704,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4029079",
+          "protein_rows": 9072801,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4029434",
+          "protein_rows": 8225533,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4029450",
+          "protein_rows": 7376067,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4029453",
+          "protein_rows": 10499872,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030042",
+          "protein_rows": 4238099,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030043",
+          "protein_rows": 925887,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030065",
+          "protein_rows": 1370466,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030066",
+          "protein_rows": 922247,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030067",
+          "protein_rows": 1918391,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030081",
+          "protein_rows": 1546940,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030088",
+          "protein_rows": 1422384,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4030095",
+          "protein_rows": 8988181,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4051794",
+          "protein_rows": 26105886,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4051795",
+          "protein_rows": 3711762,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4051812",
+          "protein_rows": 33059145,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4249919",
+          "protein_rows": 1667077,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR4249920",
+          "protein_rows": 1660093,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5204862",
+          "protein_rows": 2284838,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5204863",
+          "protein_rows": 2719449,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5205085",
+          "protein_rows": 5085027,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5205807",
+          "protein_rows": 2919046,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5205809",
+          "protein_rows": 2096067,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5205814",
+          "protein_rows": 3116511,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5205823",
+          "protein_rows": 4638566,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5206468",
+          "protein_rows": 3924957,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207237",
+          "protein_rows": 3158024,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207244",
+          "protein_rows": 4042683,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207245",
+          "protein_rows": 3191145,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207247",
+          "protein_rows": 3183409,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207248",
+          "protein_rows": 3465954,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207249",
+          "protein_rows": 3219774,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207253",
+          "protein_rows": 3167956,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207302",
+          "protein_rows": 3034708,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207342",
+          "protein_rows": 473396,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5207344",
+          "protein_rows": 433479,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5208282",
+          "protein_rows": 3278437,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5208283",
+          "protein_rows": 2867760,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5208337",
+          "protein_rows": 2306831,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5210317",
+          "protein_rows": 1539316,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213075",
+          "protein_rows": 945908,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213076",
+          "protein_rows": 676553,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213078",
+          "protein_rows": 1066081,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213079",
+          "protein_rows": 721649,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213080",
+          "protein_rows": 1034934,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213082",
+          "protein_rows": 934980,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213083",
+          "protein_rows": 765413,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213592",
+          "protein_rows": 1116299,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213593",
+          "protein_rows": 1236201,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213594",
+          "protein_rows": 1095106,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213595",
+          "protein_rows": 949242,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5213596",
+          "protein_rows": 925593,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215203",
+          "protein_rows": 2805897,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215204",
+          "protein_rows": 2958126,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215207",
+          "protein_rows": 5451582,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215208",
+          "protein_rows": 3263239,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215210",
+          "protein_rows": 4984580,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215211",
+          "protein_rows": 3916427,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215212",
+          "protein_rows": 5331780,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215213",
+          "protein_rows": 5004754,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215216",
+          "protein_rows": 3133966,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215217",
+          "protein_rows": 3697921,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215218",
+          "protein_rows": 4598833,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215467",
+          "protein_rows": 6208412,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215468",
+          "protein_rows": 4490352,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215469",
+          "protein_rows": 9128761,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215470",
+          "protein_rows": 8332080,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215471",
+          "protein_rows": 9035097,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215472",
+          "protein_rows": 8238541,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215475",
+          "protein_rows": 6312237,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215510",
+          "protein_rows": 6372836,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215813",
+          "protein_rows": 5559996,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5215831",
+          "protein_rows": 8701283,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5216110",
+          "protein_rows": 893911,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5216117",
+          "protein_rows": 1022653,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5216683",
+          "protein_rows": 2285352,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5216684",
+          "protein_rows": 2434224,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5229473",
+          "protein_rows": 2094125,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5246127",
+          "protein_rows": 623168,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5246500",
+          "protein_rows": 289481,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5256712",
+          "protein_rows": 838487,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5256714",
+          "protein_rows": 1461649,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5256884",
+          "protein_rows": 850870,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5256885",
+          "protein_rows": 7091457,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5256886",
+          "protein_rows": 1610884,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5258705",
+          "protein_rows": 6125519,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5258706",
+          "protein_rows": 7772859,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5258707",
+          "protein_rows": 6103383,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5258708",
+          "protein_rows": 20558503,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5260221",
+          "protein_rows": 6676214,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5260363",
+          "protein_rows": 249755,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5260364",
+          "protein_rows": 240554,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5260370",
+          "protein_rows": 21802165,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5262244",
+          "protein_rows": 1062571,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5262245",
+          "protein_rows": 48340335,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5262247",
+          "protein_rows": 1282100,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5262249",
+          "protein_rows": 38790316,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5262250",
+          "protein_rows": 1104417,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5262252",
+          "protein_rows": 3864896,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271154",
+          "protein_rows": 3273875,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271155",
+          "protein_rows": 2529952,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271156",
+          "protein_rows": 2919041,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271157",
+          "protein_rows": 2952217,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271163",
+          "protein_rows": 2033589,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271165",
+          "protein_rows": 3567886,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271166",
+          "protein_rows": 3186626,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271167",
+          "protein_rows": 2063200,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271168",
+          "protein_rows": 2164372,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271169",
+          "protein_rows": 3137654,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5271170",
+          "protein_rows": 3698077,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5277367",
+          "protein_rows": 3090417,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5428012",
+          "protein_rows": 18093,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5436189",
+          "protein_rows": 1659026,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5436190",
+          "protein_rows": 9923387,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5436305",
+          "protein_rows": 5838798,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5436309",
+          "protein_rows": 4927483,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5436853",
+          "protein_rows": 2337681,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437016",
+          "protein_rows": 4506599,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437588",
+          "protein_rows": 4282295,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437660",
+          "protein_rows": 3762810,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437667",
+          "protein_rows": 3113922,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437762",
+          "protein_rows": 4876480,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437763",
+          "protein_rows": 6099526,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437764",
+          "protein_rows": 5137016,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437773",
+          "protein_rows": 3643950,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437867",
+          "protein_rows": 4573348,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437868",
+          "protein_rows": 6840877,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437870",
+          "protein_rows": 4426056,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437879",
+          "protein_rows": 4696689,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5437899",
+          "protein_rows": 3727865,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438034",
+          "protein_rows": 3496853,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438045",
+          "protein_rows": 3943269,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438046",
+          "protein_rows": 3333746,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438067",
+          "protein_rows": 4632291,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438093",
+          "protein_rows": 3951195,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438094",
+          "protein_rows": 2507256,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438105",
+          "protein_rows": 6078700,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438128",
+          "protein_rows": 3945235,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438132",
+          "protein_rows": 4202297,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438270",
+          "protein_rows": 5005773,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438309",
+          "protein_rows": 3545753,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438445",
+          "protein_rows": 3791077,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438477",
+          "protein_rows": 3998897,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438552",
+          "protein_rows": 6168894,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438874",
+          "protein_rows": 4319892,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5438876",
+          "protein_rows": 3423167,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5439155",
+          "protein_rows": 7792436,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5450432",
+          "protein_rows": 2552267,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5450631",
+          "protein_rows": 2299863,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5450755",
+          "protein_rows": 2404363,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5450756",
+          "protein_rows": 1299974,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5450759",
+          "protein_rows": 2676681,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5450830",
+          "protein_rows": 838363,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5467141",
+          "protein_rows": 1183907,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5471030",
+          "protein_rows": 1474129,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5471032",
+          "protein_rows": 1448557,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5476649",
+          "protein_rows": 1242403,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5476651",
+          "protein_rows": 1184701,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5487761",
+          "protein_rows": 1644196,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5499425",
+          "protein_rows": 362632,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5499426",
+          "protein_rows": 507641,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5499427",
+          "protein_rows": 899925,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5499433",
+          "protein_rows": 403387,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512132",
+          "protein_rows": 2308188,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512133",
+          "protein_rows": 2463662,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512134",
+          "protein_rows": 2701492,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512135",
+          "protein_rows": 2453063,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512136",
+          "protein_rows": 2146162,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512137",
+          "protein_rows": 2082957,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512138",
+          "protein_rows": 2441644,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512139",
+          "protein_rows": 2831590,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512140",
+          "protein_rows": 2579070,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512141",
+          "protein_rows": 2081833,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512142",
+          "protein_rows": 2165546,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512143",
+          "protein_rows": 2695749,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512144",
+          "protein_rows": 1938312,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512145",
+          "protein_rows": 2294980,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512146",
+          "protein_rows": 2238448,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5512147",
+          "protein_rows": 1991425,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574337",
+          "protein_rows": 1234612,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574338",
+          "protein_rows": 999545,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574339",
+          "protein_rows": 678403,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574340",
+          "protein_rows": 1104486,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574341",
+          "protein_rows": 1710116,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574342",
+          "protein_rows": 805329,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574343",
+          "protein_rows": 1211715,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5574344",
+          "protein_rows": 1946299,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579859",
+          "protein_rows": 4946552,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579862",
+          "protein_rows": 5933354,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579863",
+          "protein_rows": 5976186,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579864",
+          "protein_rows": 5127267,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579871",
+          "protein_rows": 4419659,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579872",
+          "protein_rows": 4546204,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579875",
+          "protein_rows": 2663166,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579883",
+          "protein_rows": 1959122,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579884",
+          "protein_rows": 2626058,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5579885",
+          "protein_rows": 1786810,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5580658",
+          "protein_rows": 5340071,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5580692",
+          "protein_rows": 5099051,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5580693",
+          "protein_rows": 3871992,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5580698",
+          "protein_rows": 4831822,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5580700",
+          "protein_rows": 4709677,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5580704",
+          "protein_rows": 8706053,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5580765",
+          "protein_rows": 4366242,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5581483",
+          "protein_rows": 8566206,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5659263",
+          "protein_rows": 343237,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5660397",
+          "protein_rows": 96239,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5660398",
+          "protein_rows": 93251,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5664279",
+          "protein_rows": 3179499,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5664280",
+          "protein_rows": 1563984,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5665213",
+          "protein_rows": 2771011,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5665254",
+          "protein_rows": 20946,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5665647",
+          "protein_rows": 1919271,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5665648",
+          "protein_rows": 515839,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5665809",
+          "protein_rows": 100306,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5665811",
+          "protein_rows": 1044609,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5674476",
+          "protein_rows": 612521,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5674536",
+          "protein_rows": 164045,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5678809",
+          "protein_rows": 660057,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5678810",
+          "protein_rows": 497980,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5678815",
+          "protein_rows": 2739153,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5678816",
+          "protein_rows": 1961729,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5680860",
+          "protein_rows": 1094800,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5687767",
+          "protein_rows": 10686126,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5687768",
+          "protein_rows": 12688411,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5688500",
+          "protein_rows": 14100011,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5688572",
+          "protein_rows": 24181151,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5689334",
+          "protein_rows": 16530245,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5690242",
+          "protein_rows": 13853039,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5690348",
+          "protein_rows": 11452238,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5690349",
+          "protein_rows": 16163896,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5690554",
+          "protein_rows": 4590806,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5690606",
+          "protein_rows": 30284967,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5690625",
+          "protein_rows": 3739272,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5699024",
+          "protein_rows": 6039982,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5712664",
+          "protein_rows": 1250615,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5712671",
+          "protein_rows": 2393781,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5712672",
+          "protein_rows": 1311051,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5712675",
+          "protein_rows": 966305,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5712691",
+          "protein_rows": 5082996,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5712692",
+          "protein_rows": 4189329,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5713101",
+          "protein_rows": 2826608,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5713226",
+          "protein_rows": 3054468,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5829696",
+          "protein_rows": 4457871,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881227",
+          "protein_rows": 1001775,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881275",
+          "protein_rows": 778441,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881296",
+          "protein_rows": 957260,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881392",
+          "protein_rows": 956316,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881394",
+          "protein_rows": 1277535,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881396",
+          "protein_rows": 875000,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881397",
+          "protein_rows": 968791,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881398",
+          "protein_rows": 901361,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881409",
+          "protein_rows": 1028447,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5881628",
+          "protein_rows": 977704,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5882672",
+          "protein_rows": 4921548,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5882724",
+          "protein_rows": 5369012,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5882757",
+          "protein_rows": 4728996,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5882762",
+          "protein_rows": 3809405,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918911",
+          "protein_rows": 2182090,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918912",
+          "protein_rows": 1616311,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918992",
+          "protein_rows": 2382714,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918993",
+          "protein_rows": 2046319,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918994",
+          "protein_rows": 2708920,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918995",
+          "protein_rows": 2426285,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918996",
+          "protein_rows": 2392952,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918997",
+          "protein_rows": 2718530,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918998",
+          "protein_rows": 2603759,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5918999",
+          "protein_rows": 2500964,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919106",
+          "protein_rows": 2553708,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919107",
+          "protein_rows": 2181585,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919108",
+          "protein_rows": 2825875,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919109",
+          "protein_rows": 2179317,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919112",
+          "protein_rows": 2396538,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919197",
+          "protein_rows": 2590926,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919198",
+          "protein_rows": 2606501,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919199",
+          "protein_rows": 2782457,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919201",
+          "protein_rows": 2712822,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919202",
+          "protein_rows": 2827538,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919204",
+          "protein_rows": 2722084,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919205",
+          "protein_rows": 1621779,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5919206",
+          "protein_rows": 2019137,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5947199",
+          "protein_rows": 2848043,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5947207",
+          "protein_rows": 5331847,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5947208",
+          "protein_rows": 5157947,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR5947209",
+          "protein_rows": 9170713,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6056297",
+          "protein_rows": 2698302,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6056300",
+          "protein_rows": 1076939,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6058998",
+          "protein_rows": 965471,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6059036",
+          "protein_rows": 986893,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6059058",
+          "protein_rows": 1565981,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6184192",
+          "protein_rows": 987473,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6185295",
+          "protein_rows": 10123458,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6185312",
+          "protein_rows": 8139384,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6185369",
+          "protein_rows": 8753606,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6185436",
+          "protein_rows": 10324972,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6185437",
+          "protein_rows": 8403889,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6185503",
+          "protein_rows": 10269958,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6186713",
+          "protein_rows": 1474003,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6186997",
+          "protein_rows": 1318255,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187200",
+          "protein_rows": 1404274,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187397",
+          "protein_rows": 1305273,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187399",
+          "protein_rows": 1452537,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187401",
+          "protein_rows": 1464193,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187402",
+          "protein_rows": 1839516,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187431",
+          "protein_rows": 1519762,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187455",
+          "protein_rows": 1456391,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187549",
+          "protein_rows": 1678660,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6187551",
+          "protein_rows": 1591169,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6188472",
+          "protein_rows": 1829531,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6188474",
+          "protein_rows": 1533263,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6188508",
+          "protein_rows": 1450712,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6188768",
+          "protein_rows": 1909827,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6195256",
+          "protein_rows": 534476,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6195952",
+          "protein_rows": 685800,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201746",
+          "protein_rows": 121192,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201747",
+          "protein_rows": 144818,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201981",
+          "protein_rows": 399501,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201982",
+          "protein_rows": 406734,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201984",
+          "protein_rows": 442700,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201985",
+          "protein_rows": 462114,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201986",
+          "protein_rows": 609143,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201987",
+          "protein_rows": 831176,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201988",
+          "protein_rows": 511382,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201989",
+          "protein_rows": 539146,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201990",
+          "protein_rows": 447333,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201991",
+          "protein_rows": 609266,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201992",
+          "protein_rows": 547896,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201993",
+          "protein_rows": 684204,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201994",
+          "protein_rows": 521055,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201995",
+          "protein_rows": 792158,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201996",
+          "protein_rows": 1247498,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201997",
+          "protein_rows": 652667,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201998",
+          "protein_rows": 474417,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6201999",
+          "protein_rows": 729621,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202000",
+          "protein_rows": 589301,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202007",
+          "protein_rows": 502458,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202008",
+          "protein_rows": 870593,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202011",
+          "protein_rows": 843329,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202012",
+          "protein_rows": 1193495,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202020",
+          "protein_rows": 428165,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202021",
+          "protein_rows": 536088,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202022",
+          "protein_rows": 732640,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202023",
+          "protein_rows": 536443,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202030",
+          "protein_rows": 577858,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202034",
+          "protein_rows": 636516,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202035",
+          "protein_rows": 1923189,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202040",
+          "protein_rows": 520597,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202041",
+          "protein_rows": 442847,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202042",
+          "protein_rows": 460101,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202043",
+          "protein_rows": 454863,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202044",
+          "protein_rows": 549870,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202045",
+          "protein_rows": 425266,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202046",
+          "protein_rows": 624560,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202047",
+          "protein_rows": 602504,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202048",
+          "protein_rows": 501932,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202049",
+          "protein_rows": 607966,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202050",
+          "protein_rows": 673258,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202051",
+          "protein_rows": 741756,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202140",
+          "protein_rows": 665195,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202142",
+          "protein_rows": 549699,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202158",
+          "protein_rows": 780444,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202161",
+          "protein_rows": 605009,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202162",
+          "protein_rows": 793184,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202163",
+          "protein_rows": 552865,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202165",
+          "protein_rows": 573001,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202166",
+          "protein_rows": 519629,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202167",
+          "protein_rows": 764276,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202171",
+          "protein_rows": 781127,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202451",
+          "protein_rows": 536402,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202453",
+          "protein_rows": 481744,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202521",
+          "protein_rows": 839678,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202522",
+          "protein_rows": 251222,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202789",
+          "protein_rows": 556365,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202790",
+          "protein_rows": 555482,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6202795",
+          "protein_rows": 633824,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6204780",
+          "protein_rows": 536300,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6218665",
+          "protein_rows": 2525000,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266403",
+          "protein_rows": 1561752,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266404",
+          "protein_rows": 3195038,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266436",
+          "protein_rows": 2655688,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266446",
+          "protein_rows": 3063279,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266478",
+          "protein_rows": 2629084,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266480",
+          "protein_rows": 2216626,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266481",
+          "protein_rows": 2663904,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266487",
+          "protein_rows": 2243966,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266496",
+          "protein_rows": 2460392,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266498",
+          "protein_rows": 2048516,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266508",
+          "protein_rows": 2607598,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266511",
+          "protein_rows": 2295352,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266513",
+          "protein_rows": 1616630,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266516",
+          "protein_rows": 2488510,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266536",
+          "protein_rows": 2433031,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266540",
+          "protein_rows": 2802032,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266542",
+          "protein_rows": 2612967,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266545",
+          "protein_rows": 3409328,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266550",
+          "protein_rows": 2832578,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266566",
+          "protein_rows": 2744569,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266567",
+          "protein_rows": 2866574,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266568",
+          "protein_rows": 2875325,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266571",
+          "protein_rows": 2602763,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266576",
+          "protein_rows": 1965120,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266581",
+          "protein_rows": 2440337,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266699",
+          "protein_rows": 1692082,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266700",
+          "protein_rows": 2322519,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266702",
+          "protein_rows": 2468561,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266704",
+          "protein_rows": 1583667,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266705",
+          "protein_rows": 1635221,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266849",
+          "protein_rows": 3294434,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266850",
+          "protein_rows": 3058575,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266851",
+          "protein_rows": 3296713,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266852",
+          "protein_rows": 2743021,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6266853",
+          "protein_rows": 1832064,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6267142",
+          "protein_rows": 2147582,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6267143",
+          "protein_rows": 1979876,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6267154",
+          "protein_rows": 1968887,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6267378",
+          "protein_rows": 2313139,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6476469",
+          "protein_rows": 4047005,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6476619",
+          "protein_rows": 2879830,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6476620",
+          "protein_rows": 4671092,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6476646",
+          "protein_rows": 4375261,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6476659",
+          "protein_rows": 4034465,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6476660",
+          "protein_rows": 3572586,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6476661",
+          "protein_rows": 3943089,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6478609",
+          "protein_rows": 4596324,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6478672",
+          "protein_rows": 5186060,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6478735",
+          "protein_rows": 4945945,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6478736",
+          "protein_rows": 3553706,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6478752",
+          "protein_rows": 3752006,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6516162",
+          "protein_rows": 5156424,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6516164",
+          "protein_rows": 5015193,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6516165",
+          "protein_rows": 5596312,
+          "in_mgnify": false
+        },
+        {
+          "run_accession": "SRR6516225",
+          "protein_rows": 5366455,
+          "in_mgnify": false
+        }
+      ],
+      "inputs": {
+        "accession_index_receipt": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/indexes/accession_cluster_20261111_buffered/complete.json",
+          "sha256": "0650223f2d6f74318a32cf2f3c5e41d0727fdff79d18a6277bc920e17753d9a5",
+          "source": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+            "size": 1700270120977,
+            "mtime_ns": 1707674540911752223,
+            "footer_sha256": "a6d8b27a400a3907b3310686daabbbeb1ba9fac07dda270757354100dde4e18b",
+            "rows": 19388011922,
+            "row_groups": 116210
+          },
+          "rows": 19388011922
+        },
+        "mgnify_mapping": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/erz_sra_mapping/erz_to_sra.tsv.gz",
+          "sha256": "5c8c42a45dd3c78fa7384ee799dd26bc688b21e210edfa8e3696b53a45302d3b"
+        },
+        "mgnify_receipt": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/erz_sra_mapping/complete.json",
+          "sha256": "a1a41990970cf07d21745c56907329caad61f9adb0e0e6b7e9bd709811d27282"
+        },
+        "mgnify_source": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/mgy_proteins_metadata.2026_07.parquet",
+          "bytes": 546647111537,
+          "mtime_ns": 1794011203761725180,
+          "footer_sha256": "453906324fe437e1ba4067d8dcbd98132bbf37ac96516a56d2e0ca9149b6c5d6"
+        }
+      },
+      "bucket_checks": [
+        {
+          "bucket": "00",
+          "src_rows": 7861024,
+          "runs": 632,
+          "seconds": 2.5037039797753096
+        },
+        {
+          "bucket": "01",
+          "src_rows": 7858911,
+          "runs": 632,
+          "seconds": 2.561862991191447
+        },
+        {
+          "bucket": "02",
+          "src_rows": 7862304,
+          "runs": 632,
+          "seconds": 2.5229868879541755
+        },
+        {
+          "bucket": "03",
+          "src_rows": 7862315,
+          "runs": 632,
+          "seconds": 2.505014892667532
+        },
+        {
+          "bucket": "04",
+          "src_rows": 7862266,
+          "runs": 632,
+          "seconds": 2.417618351057172
+        },
+        {
+          "bucket": "05",
+          "src_rows": 7862519,
+          "runs": 632,
+          "seconds": 2.6491473903879523
+        },
+        {
+          "bucket": "06",
+          "src_rows": 7862889,
+          "runs": 632,
+          "seconds": 2.7250355165451765
+        },
+        {
+          "bucket": "07",
+          "src_rows": 7858965,
+          "runs": 632,
+          "seconds": 2.4172486602328718
+        },
+        {
+          "bucket": "08",
+          "src_rows": 7859211,
+          "runs": 632,
+          "seconds": 2.543847346212715
+        },
+        {
+          "bucket": "09",
+          "src_rows": 7859407,
+          "runs": 632,
+          "seconds": 2.3962034471333027
+        },
+        {
+          "bucket": "0a",
+          "src_rows": 7860647,
+          "runs": 632,
+          "seconds": 2.641659503802657
+        },
+        {
+          "bucket": "0b",
+          "src_rows": 7858343,
+          "runs": 632,
+          "seconds": 2.703675569035113
+        },
+        {
+          "bucket": "0c",
+          "src_rows": 7863384,
+          "runs": 632,
+          "seconds": 2.520003856625408
+        },
+        {
+          "bucket": "0d",
+          "src_rows": 7862477,
+          "runs": 632,
+          "seconds": 2.4598216363228858
+        },
+        {
+          "bucket": "0e",
+          "src_rows": 7858247,
+          "runs": 632,
+          "seconds": 2.617704621050507
+        },
+        {
+          "bucket": "0f",
+          "src_rows": 7858964,
+          "runs": 632,
+          "seconds": 2.7517105769366026
+        },
+        {
+          "bucket": "10",
+          "src_rows": 7861428,
+          "runs": 632,
+          "seconds": 2.501331848092377
+        },
+        {
+          "bucket": "11",
+          "src_rows": 7860015,
+          "runs": 632,
+          "seconds": 2.457339473068714
+        },
+        {
+          "bucket": "12",
+          "src_rows": 7864845,
+          "runs": 632,
+          "seconds": 2.6228839298710227
+        },
+        {
+          "bucket": "13",
+          "src_rows": 7861329,
+          "runs": 632,
+          "seconds": 2.5957640009000897
+        },
+        {
+          "bucket": "14",
+          "src_rows": 7859600,
+          "runs": 632,
+          "seconds": 2.5794209269806743
+        },
+        {
+          "bucket": "15",
+          "src_rows": 7860431,
+          "runs": 632,
+          "seconds": 2.410878509748727
+        },
+        {
+          "bucket": "16",
+          "src_rows": 7858821,
+          "runs": 632,
+          "seconds": 2.618981865234673
+        },
+        {
+          "bucket": "17",
+          "src_rows": 7858859,
+          "runs": 632,
+          "seconds": 2.6118912459351122
+        },
+        {
+          "bucket": "18",
+          "src_rows": 7860389,
+          "runs": 632,
+          "seconds": 2.5706665641628206
+        },
+        {
+          "bucket": "19",
+          "src_rows": 7860619,
+          "runs": 632,
+          "seconds": 2.5294823721051216
+        },
+        {
+          "bucket": "1a",
+          "src_rows": 7861977,
+          "runs": 632,
+          "seconds": 2.7169019673019648
+        },
+        {
+          "bucket": "1b",
+          "src_rows": 7857052,
+          "runs": 632,
+          "seconds": 2.600836344063282
+        },
+        {
+          "bucket": "1c",
+          "src_rows": 7863325,
+          "runs": 632,
+          "seconds": 2.6611049780622125
+        },
+        {
+          "bucket": "1d",
+          "src_rows": 7863347,
+          "runs": 632,
+          "seconds": 2.4790520602837205
+        },
+        {
+          "bucket": "1e",
+          "src_rows": 7862618,
+          "runs": 632,
+          "seconds": 2.6004284601658583
+        },
+        {
+          "bucket": "1f",
+          "src_rows": 7866358,
+          "runs": 632,
+          "seconds": 2.6783735882490873
+        },
+        {
+          "bucket": "20",
+          "src_rows": 7864980,
+          "runs": 632,
+          "seconds": 2.401428725104779
+        },
+        {
+          "bucket": "21",
+          "src_rows": 7860087,
+          "runs": 632,
+          "seconds": 2.394719862844795
+        },
+        {
+          "bucket": "22",
+          "src_rows": 7865612,
+          "runs": 632,
+          "seconds": 2.63158205896616
+        },
+        {
+          "bucket": "23",
+          "src_rows": 7860823,
+          "runs": 632,
+          "seconds": 2.6183812469244003
+        },
+        {
+          "bucket": "24",
+          "src_rows": 7867914,
+          "runs": 632,
+          "seconds": 2.4444401981309056
+        },
+        {
+          "bucket": "25",
+          "src_rows": 7863868,
+          "runs": 632,
+          "seconds": 2.3975347368977964
+        },
+        {
+          "bucket": "26",
+          "src_rows": 7863702,
+          "runs": 632,
+          "seconds": 2.6014525443315506
+        },
+        {
+          "bucket": "27",
+          "src_rows": 7857424,
+          "runs": 632,
+          "seconds": 2.6535759861581028
+        },
+        {
+          "bucket": "28",
+          "src_rows": 7857696,
+          "runs": 632,
+          "seconds": 2.5079677221365273
+        },
+        {
+          "bucket": "29",
+          "src_rows": 7865696,
+          "runs": 632,
+          "seconds": 2.4332770840264857
+        },
+        {
+          "bucket": "2a",
+          "src_rows": 7862912,
+          "runs": 632,
+          "seconds": 2.7266784836538136
+        },
+        {
+          "bucket": "2b",
+          "src_rows": 7865339,
+          "runs": 632,
+          "seconds": 2.775962431449443
+        },
+        {
+          "bucket": "2c",
+          "src_rows": 7866896,
+          "runs": 632,
+          "seconds": 2.694603052921593
+        },
+        {
+          "bucket": "2d",
+          "src_rows": 7859934,
+          "runs": 632,
+          "seconds": 2.599419109057635
+        },
+        {
+          "bucket": "2e",
+          "src_rows": 7867550,
+          "runs": 632,
+          "seconds": 2.768632945138961
+        },
+        {
+          "bucket": "2f",
+          "src_rows": 7860213,
+          "runs": 632,
+          "seconds": 2.6737203425727785
+        },
+        {
+          "bucket": "30",
+          "src_rows": 7858465,
+          "runs": 632,
+          "seconds": 2.704606940038502
+        },
+        {
+          "bucket": "31",
+          "src_rows": 7864479,
+          "runs": 632,
+          "seconds": 2.367531224153936
+        },
+        {
+          "bucket": "32",
+          "src_rows": 7863732,
+          "runs": 632,
+          "seconds": 2.6492722099646926
+        },
+        {
+          "bucket": "33",
+          "src_rows": 7865227,
+          "runs": 632,
+          "seconds": 2.6755491010844707
+        },
+        {
+          "bucket": "34",
+          "src_rows": 7862595,
+          "runs": 632,
+          "seconds": 2.4772665197961032
+        },
+        {
+          "bucket": "35",
+          "src_rows": 7856919,
+          "runs": 632,
+          "seconds": 2.435886916704476
+        },
+        {
+          "bucket": "36",
+          "src_rows": 7865100,
+          "runs": 632,
+          "seconds": 2.646621788851917
+        },
+        {
+          "bucket": "37",
+          "src_rows": 7864055,
+          "runs": 632,
+          "seconds": 2.7440534899942577
+        },
+        {
+          "bucket": "38",
+          "src_rows": 7859046,
+          "runs": 632,
+          "seconds": 2.4287674711085856
+        },
+        {
+          "bucket": "39",
+          "src_rows": 7858775,
+          "runs": 632,
+          "seconds": 2.3959393529221416
+        },
+        {
+          "bucket": "3a",
+          "src_rows": 7860095,
+          "runs": 632,
+          "seconds": 2.5668773241341114
+        },
+        {
+          "bucket": "3b",
+          "src_rows": 7865979,
+          "runs": 632,
+          "seconds": 2.551755649037659
+        },
+        {
+          "bucket": "3c",
+          "src_rows": 7861392,
+          "runs": 632,
+          "seconds": 2.481086954008788
+        },
+        {
+          "bucket": "3d",
+          "src_rows": 7866094,
+          "runs": 632,
+          "seconds": 2.4220909760333598
+        },
+        {
+          "bucket": "3e",
+          "src_rows": 7857946,
+          "runs": 632,
+          "seconds": 2.714801650028676
+        },
+        {
+          "bucket": "3f",
+          "src_rows": 7859974,
+          "runs": 632,
+          "seconds": 2.6922569600865245
+        },
+        {
+          "bucket": "40",
+          "src_rows": 7860334,
+          "runs": 632,
+          "seconds": 2.4423122983425856
+        },
+        {
+          "bucket": "41",
+          "src_rows": 7862537,
+          "runs": 632,
+          "seconds": 2.384196760132909
+        },
+        {
+          "bucket": "42",
+          "src_rows": 7861292,
+          "runs": 632,
+          "seconds": 2.647936759982258
+        },
+        {
+          "bucket": "43",
+          "src_rows": 7866337,
+          "runs": 632,
+          "seconds": 2.4294071993790567
+        },
+        {
+          "bucket": "44",
+          "src_rows": 7865583,
+          "runs": 632,
+          "seconds": 2.379976245108992
+        },
+        {
+          "bucket": "45",
+          "src_rows": 7865446,
+          "runs": 632,
+          "seconds": 2.6268629687838256
+        },
+        {
+          "bucket": "46",
+          "src_rows": 7858055,
+          "runs": 632,
+          "seconds": 2.3753810031339526
+        },
+        {
+          "bucket": "47",
+          "src_rows": 7868652,
+          "runs": 632,
+          "seconds": 2.415607347153127
+        },
+        {
+          "bucket": "48",
+          "src_rows": 7859633,
+          "runs": 632,
+          "seconds": 2.662337654735893
+        },
+        {
+          "bucket": "49",
+          "src_rows": 7861592,
+          "runs": 632,
+          "seconds": 2.6610858226194978
+        },
+        {
+          "bucket": "4a",
+          "src_rows": 7861556,
+          "runs": 632,
+          "seconds": 2.4514101818203926
+        },
+        {
+          "bucket": "4b",
+          "src_rows": 7862695,
+          "runs": 632,
+          "seconds": 2.573671598918736
+        },
+        {
+          "bucket": "4c",
+          "src_rows": 7859538,
+          "runs": 632,
+          "seconds": 2.5793078378774226
+        },
+        {
+          "bucket": "4d",
+          "src_rows": 7860025,
+          "runs": 632,
+          "seconds": 2.5972034609876573
+        },
+        {
+          "bucket": "4e",
+          "src_rows": 7859772,
+          "runs": 632,
+          "seconds": 2.432778213173151
+        },
+        {
+          "bucket": "4f",
+          "src_rows": 7859808,
+          "runs": 632,
+          "seconds": 2.5670430809259415
+        },
+        {
+          "bucket": "50",
+          "src_rows": 7859627,
+          "runs": 632,
+          "seconds": 2.6588216591626406
+        },
+        {
+          "bucket": "51",
+          "src_rows": 7862650,
+          "runs": 632,
+          "seconds": 2.6487558954395354
+        },
+        {
+          "bucket": "52",
+          "src_rows": 7859798,
+          "runs": 632,
+          "seconds": 2.588189166970551
+        },
+        {
+          "bucket": "53",
+          "src_rows": 7859080,
+          "runs": 632,
+          "seconds": 2.484857404138893
+        },
+        {
+          "bucket": "54",
+          "src_rows": 7861781,
+          "runs": 632,
+          "seconds": 2.574519703630358
+        },
+        {
+          "bucket": "55",
+          "src_rows": 7861968,
+          "runs": 632,
+          "seconds": 2.698309796862304
+        },
+        {
+          "bucket": "56",
+          "src_rows": 7859188,
+          "runs": 632,
+          "seconds": 2.6029849741607904
+        },
+        {
+          "bucket": "57",
+          "src_rows": 7862048,
+          "runs": 632,
+          "seconds": 2.466423793695867
+        },
+        {
+          "bucket": "58",
+          "src_rows": 7860479,
+          "runs": 632,
+          "seconds": 2.4547707210294902
+        },
+        {
+          "bucket": "59",
+          "src_rows": 7861568,
+          "runs": 632,
+          "seconds": 2.595058956183493
+        },
+        {
+          "bucket": "5a",
+          "src_rows": 7864494,
+          "runs": 632,
+          "seconds": 2.7766289450228214
+        },
+        {
+          "bucket": "5b",
+          "src_rows": 7859314,
+          "runs": 632,
+          "seconds": 2.649178157094866
+        },
+        {
+          "bucket": "5c",
+          "src_rows": 7858942,
+          "runs": 632,
+          "seconds": 2.505078004207462
+        },
+        {
+          "bucket": "5d",
+          "src_rows": 7862863,
+          "runs": 632,
+          "seconds": 2.660224014893174
+        },
+        {
+          "bucket": "5e",
+          "src_rows": 7860708,
+          "runs": 632,
+          "seconds": 2.6812145826406777
+        },
+        {
+          "bucket": "5f",
+          "src_rows": 7861990,
+          "runs": 632,
+          "seconds": 2.5757922190241516
+        },
+        {
+          "bucket": "60",
+          "src_rows": 7857570,
+          "runs": 632,
+          "seconds": 2.3895320668816566
+        },
+        {
+          "bucket": "61",
+          "src_rows": 7863062,
+          "runs": 632,
+          "seconds": 2.5635774550028145
+        },
+        {
+          "bucket": "62",
+          "src_rows": 7862556,
+          "runs": 632,
+          "seconds": 2.645125474780798
+        },
+        {
+          "bucket": "63",
+          "src_rows": 7861371,
+          "runs": 632,
+          "seconds": 2.4175722962245345
+        },
+        {
+          "bucket": "64",
+          "src_rows": 7860003,
+          "runs": 632,
+          "seconds": 2.513230136130005
+        },
+        {
+          "bucket": "65",
+          "src_rows": 7863807,
+          "runs": 632,
+          "seconds": 2.582997763995081
+        },
+        {
+          "bucket": "66",
+          "src_rows": 7861322,
+          "runs": 632,
+          "seconds": 2.3751765936613083
+        },
+        {
+          "bucket": "67",
+          "src_rows": 7859653,
+          "runs": 632,
+          "seconds": 2.60283832391724
+        },
+        {
+          "bucket": "68",
+          "src_rows": 7865204,
+          "runs": 632,
+          "seconds": 2.6229386320337653
+        },
+        {
+          "bucket": "69",
+          "src_rows": 7856353,
+          "runs": 632,
+          "seconds": 2.615800791885704
+        },
+        {
+          "bucket": "6a",
+          "src_rows": 7863578,
+          "runs": 632,
+          "seconds": 2.4332829788327217
+        },
+        {
+          "bucket": "6b",
+          "src_rows": 7865494,
+          "runs": 632,
+          "seconds": 2.643677443265915
+        },
+        {
+          "bucket": "6c",
+          "src_rows": 7863313,
+          "runs": 632,
+          "seconds": 2.7436813949607313
+        },
+        {
+          "bucket": "6d",
+          "src_rows": 7865958,
+          "runs": 632,
+          "seconds": 2.4483824563212693
+        },
+        {
+          "bucket": "6e",
+          "src_rows": 7855494,
+          "runs": 632,
+          "seconds": 2.3766058082692325
+        },
+        {
+          "bucket": "6f",
+          "src_rows": 7856461,
+          "runs": 632,
+          "seconds": 2.58021951187402
+        },
+        {
+          "bucket": "70",
+          "src_rows": 7856533,
+          "runs": 632,
+          "seconds": 2.6017683842219412
+        },
+        {
+          "bucket": "71",
+          "src_rows": 7861915,
+          "runs": 632,
+          "seconds": 2.4405858209356666
+        },
+        {
+          "bucket": "72",
+          "src_rows": 7860991,
+          "runs": 632,
+          "seconds": 2.3756840024143457
+        },
+        {
+          "bucket": "73",
+          "src_rows": 7859447,
+          "runs": 632,
+          "seconds": 2.6554101980291307
+        },
+        {
+          "bucket": "74",
+          "src_rows": 7864893,
+          "runs": 632,
+          "seconds": 2.556871165987104
+        },
+        {
+          "bucket": "75",
+          "src_rows": 7860935,
+          "runs": 632,
+          "seconds": 2.4416064959950745
+        },
+        {
+          "bucket": "76",
+          "src_rows": 7864596,
+          "runs": 632,
+          "seconds": 2.4398414329625666
+        },
+        {
+          "bucket": "77",
+          "src_rows": 7861311,
+          "runs": 632,
+          "seconds": 2.683457037899643
+        },
+        {
+          "bucket": "78",
+          "src_rows": 7863836,
+          "runs": 632,
+          "seconds": 2.6060457290150225
+        },
+        {
+          "bucket": "79",
+          "src_rows": 7861636,
+          "runs": 632,
+          "seconds": 2.641591829713434
+        },
+        {
+          "bucket": "7a",
+          "src_rows": 7864905,
+          "runs": 632,
+          "seconds": 2.3951451401226223
+        },
+        {
+          "bucket": "7b",
+          "src_rows": 7868074,
+          "runs": 632,
+          "seconds": 2.717341322917491
+        },
+        {
+          "bucket": "7c",
+          "src_rows": 7865765,
+          "runs": 632,
+          "seconds": 2.6278381189331412
+        },
+        {
+          "bucket": "7d",
+          "src_rows": 7866395,
+          "runs": 632,
+          "seconds": 2.6149724307470024
+        },
+        {
+          "bucket": "7e",
+          "src_rows": 7857931,
+          "runs": 632,
+          "seconds": 2.4095895309001207
+        },
+        {
+          "bucket": "7f",
+          "src_rows": 7860783,
+          "runs": 632,
+          "seconds": 2.5961398291401565
+        },
+        {
+          "bucket": "80",
+          "src_rows": 7858182,
+          "runs": 632,
+          "seconds": 2.6252975738607347
+        },
+        {
+          "bucket": "81",
+          "src_rows": 7863629,
+          "runs": 632,
+          "seconds": 2.5932151642628014
+        },
+        {
+          "bucket": "82",
+          "src_rows": 7860099,
+          "runs": 632,
+          "seconds": 2.3530018967576325
+        },
+        {
+          "bucket": "83",
+          "src_rows": 7862216,
+          "runs": 632,
+          "seconds": 2.7274652528576553
+        },
+        {
+          "bucket": "84",
+          "src_rows": 7857824,
+          "runs": 632,
+          "seconds": 2.6702836379408836
+        },
+        {
+          "bucket": "85",
+          "src_rows": 7865367,
+          "runs": 632,
+          "seconds": 2.637338390108198
+        },
+        {
+          "bucket": "86",
+          "src_rows": 7862436,
+          "runs": 632,
+          "seconds": 2.4238663678988814
+        },
+        {
+          "bucket": "87",
+          "src_rows": 7861071,
+          "runs": 632,
+          "seconds": 2.7138837561942637
+        },
+        {
+          "bucket": "88",
+          "src_rows": 7864363,
+          "runs": 632,
+          "seconds": 2.666572589892894
+        },
+        {
+          "bucket": "89",
+          "src_rows": 7859238,
+          "runs": 632,
+          "seconds": 2.6337373377755284
+        },
+        {
+          "bucket": "8a",
+          "src_rows": 7857431,
+          "runs": 632,
+          "seconds": 2.384857056196779
+        },
+        {
+          "bucket": "8b",
+          "src_rows": 7863491,
+          "runs": 632,
+          "seconds": 2.489481440745294
+        },
+        {
+          "bucket": "8c",
+          "src_rows": 7863842,
+          "runs": 632,
+          "seconds": 2.7285429630428553
+        },
+        {
+          "bucket": "8d",
+          "src_rows": 7861687,
+          "runs": 632,
+          "seconds": 2.565629594027996
+        },
+        {
+          "bucket": "8e",
+          "src_rows": 7859911,
+          "runs": 632,
+          "seconds": 2.610517276916653
+        },
+        {
+          "bucket": "8f",
+          "src_rows": 7863467,
+          "runs": 632,
+          "seconds": 2.425524089951068
+        },
+        {
+          "bucket": "90",
+          "src_rows": 7862159,
+          "runs": 632,
+          "seconds": 2.768456312827766
+        },
+        {
+          "bucket": "91",
+          "src_rows": 7857926,
+          "runs": 632,
+          "seconds": 2.8016253989189863
+        },
+        {
+          "bucket": "92",
+          "src_rows": 7862647,
+          "runs": 632,
+          "seconds": 2.692562313284725
+        },
+        {
+          "bucket": "93",
+          "src_rows": 7863922,
+          "runs": 632,
+          "seconds": 2.417525243014097
+        },
+        {
+          "bucket": "94",
+          "src_rows": 7861827,
+          "runs": 632,
+          "seconds": 2.4358917037025094
+        },
+        {
+          "bucket": "95",
+          "src_rows": 7862778,
+          "runs": 632,
+          "seconds": 2.609071366954595
+        },
+        {
+          "bucket": "96",
+          "src_rows": 7862274,
+          "runs": 632,
+          "seconds": 2.529121486004442
+        },
+        {
+          "bucket": "97",
+          "src_rows": 7863123,
+          "runs": 632,
+          "seconds": 2.4809903129935265
+        },
+        {
+          "bucket": "98",
+          "src_rows": 7862051,
+          "runs": 632,
+          "seconds": 2.5219743568450212
+        },
+        {
+          "bucket": "99",
+          "src_rows": 7859564,
+          "runs": 632,
+          "seconds": 2.625305761117488
+        },
+        {
+          "bucket": "9a",
+          "src_rows": 7864115,
+          "runs": 632,
+          "seconds": 2.6277573970146477
+        },
+        {
+          "bucket": "9b",
+          "src_rows": 7865052,
+          "runs": 632,
+          "seconds": 2.4075853480026126
+        },
+        {
+          "bucket": "9c",
+          "src_rows": 7857424,
+          "runs": 632,
+          "seconds": 2.420952565036714
+        },
+        {
+          "bucket": "9d",
+          "src_rows": 7860845,
+          "runs": 632,
+          "seconds": 2.615980281960219
+        },
+        {
+          "bucket": "9e",
+          "src_rows": 7856885,
+          "runs": 632,
+          "seconds": 2.626376061234623
+        },
+        {
+          "bucket": "9f",
+          "src_rows": 7857669,
+          "runs": 632,
+          "seconds": 2.395807030145079
+        },
+        {
+          "bucket": "a0",
+          "src_rows": 7854685,
+          "runs": 632,
+          "seconds": 2.4179663322865963
+        },
+        {
+          "bucket": "a1",
+          "src_rows": 7862655,
+          "runs": 632,
+          "seconds": 2.5495978137478232
+        },
+        {
+          "bucket": "a2",
+          "src_rows": 7862703,
+          "runs": 632,
+          "seconds": 2.5966121712699533
+        },
+        {
+          "bucket": "a3",
+          "src_rows": 7857015,
+          "runs": 632,
+          "seconds": 2.3992298687808216
+        },
+        {
+          "bucket": "a4",
+          "src_rows": 7858116,
+          "runs": 632,
+          "seconds": 2.431981708854437
+        },
+        {
+          "bucket": "a5",
+          "src_rows": 7868904,
+          "runs": 632,
+          "seconds": 2.588501315098256
+        },
+        {
+          "bucket": "a6",
+          "src_rows": 7864453,
+          "runs": 632,
+          "seconds": 2.5666594631038606
+        },
+        {
+          "bucket": "a7",
+          "src_rows": 7859295,
+          "runs": 632,
+          "seconds": 2.4803791353479028
+        },
+        {
+          "bucket": "a8",
+          "src_rows": 7863194,
+          "runs": 632,
+          "seconds": 2.405512294732034
+        },
+        {
+          "bucket": "a9",
+          "src_rows": 7861116,
+          "runs": 632,
+          "seconds": 2.547645227983594
+        },
+        {
+          "bucket": "aa",
+          "src_rows": 7860294,
+          "runs": 632,
+          "seconds": 2.5614210818894207
+        },
+        {
+          "bucket": "ab",
+          "src_rows": 7857116,
+          "runs": 632,
+          "seconds": 2.633671431336552
+        },
+        {
+          "bucket": "ac",
+          "src_rows": 7857621,
+          "runs": 632,
+          "seconds": 2.351747981272638
+        },
+        {
+          "bucket": "ad",
+          "src_rows": 7863197,
+          "runs": 632,
+          "seconds": 2.7107695839367807
+        },
+        {
+          "bucket": "ae",
+          "src_rows": 7864566,
+          "runs": 632,
+          "seconds": 2.5345922987908125
+        },
+        {
+          "bucket": "af",
+          "src_rows": 7859815,
+          "runs": 632,
+          "seconds": 2.7261692080646753
+        },
+        {
+          "bucket": "b0",
+          "src_rows": 7858082,
+          "runs": 632,
+          "seconds": 2.341685388237238
+        },
+        {
+          "bucket": "b1",
+          "src_rows": 7859345,
+          "runs": 632,
+          "seconds": 2.6414221939630806
+        },
+        {
+          "bucket": "b2",
+          "src_rows": 7857512,
+          "runs": 632,
+          "seconds": 2.5984490159898996
+        },
+        {
+          "bucket": "b3",
+          "src_rows": 7861474,
+          "runs": 632,
+          "seconds": 2.3990191207267344
+        },
+        {
+          "bucket": "b4",
+          "src_rows": 7858644,
+          "runs": 632,
+          "seconds": 2.6749283112585545
+        },
+        {
+          "bucket": "b5",
+          "src_rows": 7864373,
+          "runs": 632,
+          "seconds": 2.5614715940319
+        },
+        {
+          "bucket": "b6",
+          "src_rows": 7860499,
+          "runs": 632,
+          "seconds": 2.5372364381328225
+        },
+        {
+          "bucket": "b7",
+          "src_rows": 7863005,
+          "runs": 632,
+          "seconds": 2.39396436419338
+        },
+        {
+          "bucket": "b8",
+          "src_rows": 7861125,
+          "runs": 632,
+          "seconds": 2.5442602140828967
+        },
+        {
+          "bucket": "b9",
+          "src_rows": 7859372,
+          "runs": 632,
+          "seconds": 2.6636369358748198
+        },
+        {
+          "bucket": "ba",
+          "src_rows": 7858932,
+          "runs": 632,
+          "seconds": 2.5883269240148365
+        },
+        {
+          "bucket": "bb",
+          "src_rows": 7859808,
+          "runs": 632,
+          "seconds": 2.420226070098579
+        },
+        {
+          "bucket": "bc",
+          "src_rows": 7863559,
+          "runs": 632,
+          "seconds": 2.5831053210422397
+        },
+        {
+          "bucket": "bd",
+          "src_rows": 7865285,
+          "runs": 632,
+          "seconds": 2.6350002042017877
+        },
+        {
+          "bucket": "be",
+          "src_rows": 7857229,
+          "runs": 632,
+          "seconds": 2.5394813120365143
+        },
+        {
+          "bucket": "bf",
+          "src_rows": 7860747,
+          "runs": 632,
+          "seconds": 2.571903521195054
+        },
+        {
+          "bucket": "c0",
+          "src_rows": 7864084,
+          "runs": 632,
+          "seconds": 2.665995264891535
+        },
+        {
+          "bucket": "c1",
+          "src_rows": 7861208,
+          "runs": 632,
+          "seconds": 2.5667400429956615
+        },
+        {
+          "bucket": "c2",
+          "src_rows": 7859033,
+          "runs": 632,
+          "seconds": 2.6895824898965657
+        },
+        {
+          "bucket": "c3",
+          "src_rows": 7861823,
+          "runs": 632,
+          "seconds": 2.3676542290486395
+        },
+        {
+          "bucket": "c4",
+          "src_rows": 7861955,
+          "runs": 632,
+          "seconds": 2.5737721011973917
+        },
+        {
+          "bucket": "c5",
+          "src_rows": 7857206,
+          "runs": 632,
+          "seconds": 2.685505885630846
+        },
+        {
+          "bucket": "c6",
+          "src_rows": 7864808,
+          "runs": 632,
+          "seconds": 2.741801274009049
+        },
+        {
+          "bucket": "c7",
+          "src_rows": 7865812,
+          "runs": 632,
+          "seconds": 2.377469201106578
+        },
+        {
+          "bucket": "c8",
+          "src_rows": 7865766,
+          "runs": 632,
+          "seconds": 2.6838889117352664
+        },
+        {
+          "bucket": "c9",
+          "src_rows": 7862681,
+          "runs": 632,
+          "seconds": 2.604468171019107
+        },
+        {
+          "bucket": "ca",
+          "src_rows": 7858566,
+          "runs": 632,
+          "seconds": 2.404199237935245
+        },
+        {
+          "bucket": "cb",
+          "src_rows": 7860109,
+          "runs": 632,
+          "seconds": 2.597388260997832
+        },
+        {
+          "bucket": "cc",
+          "src_rows": 7866192,
+          "runs": 632,
+          "seconds": 2.6296355361118913
+        },
+        {
+          "bucket": "cd",
+          "src_rows": 7860897,
+          "runs": 632,
+          "seconds": 2.3786288942210376
+        },
+        {
+          "bucket": "ce",
+          "src_rows": 7858780,
+          "runs": 632,
+          "seconds": 2.661259660962969
+        },
+        {
+          "bucket": "cf",
+          "src_rows": 7866624,
+          "runs": 632,
+          "seconds": 2.579493725206703
+        },
+        {
+          "bucket": "d0",
+          "src_rows": 7865267,
+          "runs": 632,
+          "seconds": 2.6692563300020993
+        },
+        {
+          "bucket": "d1",
+          "src_rows": 7863344,
+          "runs": 632,
+          "seconds": 2.403735553845763
+        },
+        {
+          "bucket": "d2",
+          "src_rows": 7863673,
+          "runs": 632,
+          "seconds": 2.5812071529217064
+        },
+        {
+          "bucket": "d3",
+          "src_rows": 7857828,
+          "runs": 632,
+          "seconds": 2.678567834198475
+        },
+        {
+          "bucket": "d4",
+          "src_rows": 7866436,
+          "runs": 632,
+          "seconds": 2.641300923191011
+        },
+        {
+          "bucket": "d5",
+          "src_rows": 7859239,
+          "runs": 632,
+          "seconds": 2.452623632736504
+        },
+        {
+          "bucket": "d6",
+          "src_rows": 7863289,
+          "runs": 632,
+          "seconds": 2.635730959009379
+        },
+        {
+          "bucket": "d7",
+          "src_rows": 7859003,
+          "runs": 632,
+          "seconds": 2.769922725856304
+        },
+        {
+          "bucket": "d8",
+          "src_rows": 7859579,
+          "runs": 632,
+          "seconds": 2.5569350998848677
+        },
+        {
+          "bucket": "d9",
+          "src_rows": 7857195,
+          "runs": 632,
+          "seconds": 2.4286338221281767
+        },
+        {
+          "bucket": "da",
+          "src_rows": 7856389,
+          "runs": 632,
+          "seconds": 2.5790961030870676
+        },
+        {
+          "bucket": "db",
+          "src_rows": 7863448,
+          "runs": 632,
+          "seconds": 2.409248284995556
+        },
+        {
+          "bucket": "dc",
+          "src_rows": 7855867,
+          "runs": 632,
+          "seconds": 2.5560400057584047
+        },
+        {
+          "bucket": "dd",
+          "src_rows": 7859666,
+          "runs": 632,
+          "seconds": 2.380160976666957
+        },
+        {
+          "bucket": "de",
+          "src_rows": 7859645,
+          "runs": 632,
+          "seconds": 2.54595694784075
+        },
+        {
+          "bucket": "df",
+          "src_rows": 7864420,
+          "runs": 632,
+          "seconds": 2.3892975482158363
+        },
+        {
+          "bucket": "e0",
+          "src_rows": 7862914,
+          "runs": 632,
+          "seconds": 2.7983258250169456
+        },
+        {
+          "bucket": "e1",
+          "src_rows": 7863772,
+          "runs": 632,
+          "seconds": 2.488098426256329
+        },
+        {
+          "bucket": "e2",
+          "src_rows": 7856485,
+          "runs": 632,
+          "seconds": 2.6113752140663564
+        },
+        {
+          "bucket": "e3",
+          "src_rows": 7862351,
+          "runs": 632,
+          "seconds": 2.4909056429751217
+        },
+        {
+          "bucket": "e4",
+          "src_rows": 7862423,
+          "runs": 632,
+          "seconds": 2.3948892788030207
+        },
+        {
+          "bucket": "e5",
+          "src_rows": 7859335,
+          "runs": 632,
+          "seconds": 2.7480908068828285
+        },
+        {
+          "bucket": "e6",
+          "src_rows": 7865530,
+          "runs": 632,
+          "seconds": 2.6227867221459746
+        },
+        {
+          "bucket": "e7",
+          "src_rows": 7857751,
+          "runs": 632,
+          "seconds": 2.5735678328201175
+        },
+        {
+          "bucket": "e8",
+          "src_rows": 7862537,
+          "runs": 632,
+          "seconds": 2.3749048309400678
+        },
+        {
+          "bucket": "e9",
+          "src_rows": 7859737,
+          "runs": 632,
+          "seconds": 2.5758974789641798
+        },
+        {
+          "bucket": "ea",
+          "src_rows": 7864069,
+          "runs": 632,
+          "seconds": 2.6712402501143515
+        },
+        {
+          "bucket": "eb",
+          "src_rows": 7860802,
+          "runs": 632,
+          "seconds": 2.5058646271936595
+        },
+        {
+          "bucket": "ec",
+          "src_rows": 7859852,
+          "runs": 632,
+          "seconds": 2.436529949773103
+        },
+        {
+          "bucket": "ed",
+          "src_rows": 7859883,
+          "runs": 632,
+          "seconds": 2.6268322495743632
+        },
+        {
+          "bucket": "ee",
+          "src_rows": 7859584,
+          "runs": 632,
+          "seconds": 2.4740296988748014
+        },
+        {
+          "bucket": "ef",
+          "src_rows": 7861149,
+          "runs": 632,
+          "seconds": 2.562081230804324
+        },
+        {
+          "bucket": "f0",
+          "src_rows": 7864400,
+          "runs": 632,
+          "seconds": 2.4119098661467433
+        },
+        {
+          "bucket": "f1",
+          "src_rows": 7857203,
+          "runs": 632,
+          "seconds": 2.405871864873916
+        },
+        {
+          "bucket": "f2",
+          "src_rows": 7857805,
+          "runs": 632,
+          "seconds": 2.4344987394288182
+        },
+        {
+          "bucket": "f3",
+          "src_rows": 7857000,
+          "runs": 632,
+          "seconds": 2.548902619164437
+        },
+        {
+          "bucket": "f4",
+          "src_rows": 7864630,
+          "runs": 632,
+          "seconds": 2.3848657300695777
+        },
+        {
+          "bucket": "f5",
+          "src_rows": 7859490,
+          "runs": 632,
+          "seconds": 2.62495701899752
+        },
+        {
+          "bucket": "f6",
+          "src_rows": 7863364,
+          "runs": 632,
+          "seconds": 2.479742541909218
+        },
+        {
+          "bucket": "f7",
+          "src_rows": 7854856,
+          "runs": 632,
+          "seconds": 2.6164622949436307
+        },
+        {
+          "bucket": "f8",
+          "src_rows": 7862307,
+          "runs": 632,
+          "seconds": 2.4243309986777604
+        },
+        {
+          "bucket": "f9",
+          "src_rows": 7854340,
+          "runs": 632,
+          "seconds": 2.6184373823925853
+        },
+        {
+          "bucket": "fa",
+          "src_rows": 7863295,
+          "runs": 632,
+          "seconds": 2.5496400580741465
+        },
+        {
+          "bucket": "fb",
+          "src_rows": 7860656,
+          "runs": 632,
+          "seconds": 2.640338693279773
+        },
+        {
+          "bucket": "fc",
+          "src_rows": 7861961,
+          "runs": 632,
+          "seconds": 2.429373648017645
+        },
+        {
+          "bucket": "fd",
+          "src_rows": 7864071,
+          "runs": 632,
+          "seconds": 2.6638619690202177
+        },
+        {
+          "bucket": "fe",
+          "src_rows": 7862757,
+          "runs": 632,
+          "seconds": 2.3783384249545634
+        },
+        {
+          "bucket": "ff",
+          "src_rows": 7861297,
+          "runs": 632,
+          "seconds": 2.402647045906633
+        }
+      ],
+      "validation": [
+        "All completed accession-index buckets processed; bucket sizes/mtimes checked before and after reading",
+        "Exact SRC prefix and anchored SRA-run/protein-suffix format; no unparsed SRC rows",
+        "SRC row total matches independent full DeepClust source census",
+        "MGnify compressed mapping SHA256 and all assembly/run counts match completion receipt",
+        "No repeated assembly-run pairs or mapped/unresolved assembly conflicts",
+        "Generated gzip table read to EOF; exact union membership and row count verified"
+      ],
+      "limits": [
+        "MGnify run identity unresolved for 761 assemblies; SRC-only means absent from the resolved mapping, not proven global absence",
+        "MGnify scope is the pinned local release, not the entire current live service",
+        "SRC scope is retained identifiers in DeepClust, not every original read contributing before source clustering",
+        "Run overlap does not establish shared protein sequences, contigs or equivalent assemblies",
+        "SRC weighted counts are retained protein identifier rows, not unique sequences"
+      ],
+      "output": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261115/src_mgnify_sra/src-mgnify-sra-runs.tsv.gz",
+        "bytes": 334485,
+        "sha256": "3ba8812878716593a3e85ab9072317ddd9012b546fbfa6024839f18749a34ed2"
+      },
+      "seconds": 168.6448546787724,
+      "independent_raw_mapping_check": {
+        "method": "All SRR/ERR/DRR tokens from the raw decompressed mapping, without CSV column parsing",
+        "MGnify_runs": 50201,
+        "intersection_with_SRC": 0
+      },
+      "completion_receipt": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust_audit_20261115/src_mgnify_sra/complete.json",
+        "sha256": "5c72a16ac65feea93fd2fedd3cef718f927f7968feaa435fe6456cd81b6601cc"
+      },
+      "code": {
+        "scripts/deepclust/audit/compare_src_mgnify_runs.py": "dc86100757070c5eabf28dbb0d405589fb55c558669908f1d07c555c7c53564a",
+        "tests/test_src_mgnify_run_comparison.py": "81847aadeb6a589a9b8a1f4f5f972f5ca2ee5c535aba058553a279402e44c524"
+      },
+      "tests": {
+        "command": ".venv/bin/python -m unittest tests.test_src_mgnify_run_comparison -v",
+        "passed": 3,
+        "log_sha256": "88c274695730a2cda4d03bd8fd82dd69267d9f0e950d430b1e97d68e68a22f51"
+      },
+      "repository_artifacts": {
+        "report": "reports/src-mgnify-sra-comparison.pdf",
+        "source": "docs/src-mgnify-sra-comparison.md",
+        "run_table": "data/src-mgnify-sra-runs.tsv.gz"
+      },
+      "artifact_checksums": {
+        "docs/src-mgnify-sra-comparison.md": "2dec6591742adc77d2a17d7cee51022d58a0baa3914977568edca1c02ae2600a",
+        "reports/src-mgnify-sra-comparison.pdf": "e78649184aaaf72f8e375a05f541d933ed918bfad08e79bb1123891d1f5c34a9",
+        "reports/img-retrieval-validation.pdf": "772de84737f65f3abadbbdd8d5028f0f0f125071aa53370391f579ba6a9a2f1d",
+        "data/src-mgnify-sra-runs.tsv.gz": "3ba8812878716593a3e85ab9072317ddd9012b546fbfa6024839f18749a34ed2"
+      },
+      "pdf_validation": {
+        "comparison_pages": 3,
+        "test_document_pages": 14,
+        "visual_review": "All three comparison pages and changed validation page reviewed; tables and text fit without clipping"
+      }
+    },
     "Recombinase_HMM_full_cluster_followup": {
       "status": "waiting_for_representatives",
       "updated": "2026-11-14T23:30:48.592600-05:00",
@@ -3601,19 +8497,19 @@
     },
     "Recombinase_HMM_live_progress": {
       "snapshot": {
-        "captured": "2026-11-15T04:55:08.673657+00:00",
-        "finished": "2026-11-15T04:55:12.043682+00:00",
+        "captured": "2026-11-15T05:16:36.142275+00:00",
+        "finished": "2026-11-15T05:16:39.196787+00:00",
         "manifest_sha256": "20d4e83aadbb992857f45ea1d3de77082f9c003a6cd433604349f097bfe4c7e5",
         "total_sequences": 1697450317,
-        "records_passed_lower_bound": 1696313313,
-        "percent_lower_bound": 99.9330169496796,
-        "hit_rows": 1485340,
-        "unique_proteins": 1344799,
-        "completed_shards": 51,
-        "running_shards": 2,
+        "records_passed_lower_bound": 1697027639,
+        "percent_lower_bound": 99.97509924174116,
+        "hit_rows": 1485846,
+        "unique_proteins": 1345261,
+        "completed_shards": 52,
+        "running_shards": 1,
         "queued_shards": 0,
         "missing_from_queue": 0,
-        "running_slots": 16,
+        "running_slots": 8,
         "auxiliary_jobs": [
           {
             "job_id": "1769107926",
@@ -3809,29 +8705,24 @@
           },
           {
             "shard": 9,
-            "complete": false,
-            "phase": "running",
+            "complete": true,
+            "phase": "complete",
             "job_id": "1769867530",
-            "scheduler_state": "r",
-            "attempt": "continuation",
-            "slots": 8,
+            "scheduler_state": null,
+            "attempt": "complete",
+            "slots": 0,
             "total": 36192500,
-            "last_hit": "Environmental_JGI_Aquatic_Ga0207422_10554531",
-            "last_hit_position_1based": 36046105,
-            "records_passed_lower_bound": 36046105,
-            "percent_lower_bound": 99.59551011949989,
-            "hit_rows": 22610,
-            "unique_proteins": 20839,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0207433_103588922",
+            "last_hit_position_1based": 36191753,
+            "records_passed_lower_bound": 36192500,
+            "percent_lower_bound": 100.0,
+            "hit_rows": 22826,
+            "unique_proteins": 21036,
             "sources": [
               {
-                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_continuation/shard_009/prefix.hits.tbl",
-                "bytes": 3626246,
-                "mtime_ns": 1794685918269341806
-              },
-              {
-                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_continuation/shard_009/suffix.hits.partial",
-                "bytes": 704512,
-                "mtime_ns": 1794718415157613375
+                "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/run/shard_009.hits.hmmscan.tbl",
+                "bytes": 4372913,
+                "mtime_ns": 1794718946773607914
               }
             ]
           },
@@ -3936,12 +8827,12 @@
             "attempt": "continuation",
             "slots": 8,
             "total": 34545780,
-            "last_hit": "Environmental_JGI_Aquatic_Ga0453677_0023688_1792_3372",
-            "last_hit_position_1based": 33555171,
-            "records_passed_lower_bound": 33555171,
-            "percent_lower_bound": 97.13247464668622,
-            "hit_rows": 17741,
-            "unique_proteins": 16192,
+            "last_hit": "Environmental_JGI_Aquatic_Ga0453698_0261248_32_1183",
+            "last_hit_position_1based": 34123102,
+            "records_passed_lower_bound": 34123102,
+            "percent_lower_bound": 98.77646994799365,
+            "hit_rows": 18031,
+            "unique_proteins": 16457,
             "sources": [
               {
                 "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_continuation/shard_014/prefix.hits.tbl",
@@ -3950,8 +8841,8 @@
               },
               {
                 "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/checkpoint_continuation/shard_014/suffix.hits.partial",
-                "bytes": 1318912,
-                "mtime_ns": 1794718238202927248
+                "bytes": 1376256,
+                "mtime_ns": 1794719680433303452
               }
             ]
           },
@@ -4855,22 +9746,19 @@
         ]
       },
       "comparison": {
-        "previous_captured": "2026-11-15T04:36:33.599082+00:00",
-        "elapsed_seconds": 1115.074575,
+        "previous_captured": "2026-11-15T05:11:14.913414+00:00",
+        "elapsed_seconds": 321.228861,
         "deltas": {
-          "records_passed_lower_bound": 1478847,
-          "hit_rows": 466,
-          "unique_proteins": 436,
-          "completed_shards": 2,
-          "running_shards": -2
+          "records_passed_lower_bound": 99227,
+          "hit_rows": 84,
+          "unique_proteins": 73,
+          "completed_shards": 0,
+          "running_shards": 0
         },
-        "last_hit_position_rate_per_second": 1326.2314764911575,
-        "percentage_point_gain": 0.08712166625375062,
-        "newly_completed": [
-          11,
-          22
-        ],
-        "advanced_shards": 4,
+        "last_hit_position_rate_per_second": 308.89814723092394,
+        "percentage_point_gain": 0.005845649737509007,
+        "newly_completed": [],
+        "advanced_shards": 1,
         "unchanged_last_hit_shards": [],
         "rewound_shards": [],
         "shards": [
@@ -4948,11 +9836,11 @@
           },
           {
             "shard": 9,
-            "previous_percent": 98.75567589970298,
-            "current_percent": 99.59551011949989,
-            "record_position_gain": 303957,
+            "previous_percent": 100.0,
+            "current_percent": 100.0,
+            "record_position_gain": 0,
             "newly_complete": false,
-            "unchanged_last_hit": false,
+            "unchanged_last_hit": true,
             "rewound_to_checkpoint": false
           },
           {
@@ -4966,11 +9854,11 @@
           },
           {
             "shard": 11,
-            "previous_percent": 98.24707770559208,
+            "previous_percent": 100.0,
             "current_percent": 100.0,
-            "record_position_gain": 634655,
-            "newly_complete": true,
-            "unchanged_last_hit": false,
+            "record_position_gain": 0,
+            "newly_complete": false,
+            "unchanged_last_hit": true,
             "rewound_to_checkpoint": false
           },
           {
@@ -4993,9 +9881,9 @@
           },
           {
             "shard": 14,
-            "previous_percent": 96.09600941127975,
-            "current_percent": 97.13247464668622,
-            "record_position_gain": 358055,
+            "previous_percent": 98.48923660140254,
+            "current_percent": 98.77646994799365,
+            "record_position_gain": 99227,
             "newly_complete": false,
             "unchanged_last_hit": false,
             "rewound_to_checkpoint": false
@@ -5065,11 +9953,11 @@
           },
           {
             "shard": 22,
-            "previous_percent": 99.4788304552624,
+            "previous_percent": 100.0,
             "current_percent": 100.0,
-            "record_position_gain": 182180,
-            "newly_complete": true,
-            "unchanged_last_hit": false,
+            "record_position_gain": 0,
+            "newly_complete": false,
+            "unchanged_last_hit": true,
             "rewound_to_checkpoint": false
           },
           {

@@ -1,7 +1,7 @@
 ---
 title: "DeepClust: tests and validation"
 author: "DeepClust retrieval project"
-date: "14 November 2026"
+date: "15 November 2026"
 ---
 
 # Scope and outcome
@@ -581,3 +581,25 @@ receipts and unchanged representative model scores/E-values. Its measurements
 are in the consolidated evidence. It does not independently validate every
 cluster size, prove all expanded members are recombinases, or predict farm-wide
 throughput. The separate direct row-count audit addresses index-size validation.
+
+# Full SRC–MGnify run-comparison checks
+
+Source: [test_src_mgnify_run_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_src_mgnify_run_comparison.py).
+All three synthetic tests passed. They create small accession Parquets and a
+compressed MGnify assembly/run mapping; they make no provider requests.
+
+| Check | Required behavior |
+|---|---|
+| Exact sets, row weights and unresolved scope | Two index buckets contain repeated SRC accessions and a non-SRC row. Count every SRC row, collapse run membership, retain multiple assemblies per run, keep an unresolved assembly outside the resolved run set, and verify every exported union row |
+| Independent census mismatch | Reject a completed-looking index when its observed SRC row count differs from the supplied independent census |
+| Changed mapping | Reject the MGnify input when its compressed-file SHA-256 differs from the completed mapping receipt |
+
+The full-input analysis additionally checked all accession buckets, input
+identities, SRC format validity, exact census agreement, assembly/run uniqueness,
+mapped/unresolved consistency and gzip export integrity. Independent extraction
+of run tokens from the raw MGnify mapping reproduced its run set and zero SRC
+intersection. Measurements and fingerprints are consolidated under
+`SRC_MGnify_full_SRA_run_comparison` in the evidence file. The
+[separate comparison PDF](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
+explains the scope: the tests do not resolve missing MGnify provenance or establish
+protein-sequence or biological-sample overlap.

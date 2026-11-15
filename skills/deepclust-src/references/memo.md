@@ -235,3 +235,16 @@ by a request simply to analyze stdout.
 When provider tests are added or changed, update the shared validation description
 and rebuild its PDF in the same change. Follow the test documentation and PDF
 updates section in the shared batch contract; describe actual checks and their limits.
+
+## Full SRC–MGnify SRA-run comparison
+
+For a full database comparison, use all SRC accession rows from the completed
+DeepClust accession/cluster index and the release-restricted MGnify ERZ-to-SRA
+mapping. Do not use a search-hit subset or infer runs for unresolved assemblies.
+The one-time analysis is `scripts/deepclust/audit/compare_src_mgnify_runs.py`;
+all input paths, validation totals and resources come from its external config.
+Completed results, checksums and exact settings are consolidated in
+`SRC_MGnify_full_SRA_run_comparison` in `data/project-evidence.json`. The separate
+`reports/src-mgnify-sra-comparison.pdf` explains the comparison, and
+`data/src-mgnify-sra-runs.tsv.gz` contains every run and assembly association.
+“Only” refers to these pinned resolved lists, not global biological absence.

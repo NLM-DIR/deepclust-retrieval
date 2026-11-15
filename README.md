@@ -20,6 +20,7 @@ cache contents are external inputs.
 - [Script cleanup review](docs/script-review.json)
 - [Report directory and topic PDFs](reports/project_report.pdf)
 - [IMG retrieval tests and validation](reports/img-retrieval-validation.pdf) — test explanations, complete inventory and live checks.
+- [Full SRC–MGnify SRA run comparison](reports/src-mgnify-sra-comparison.pdf) — complete run lists, overlap, mapping coverage and reproducibility; [all run memberships](data/src-mgnify-sra-runs.tsv.gz).
 - [Editable report source](docs/project-report.md) · [Supporting evidence and validation](data/project-evidence.json)
 - [Detailed procedures for each database](skills/deepclust-retrieval/references/databases.md)
 
