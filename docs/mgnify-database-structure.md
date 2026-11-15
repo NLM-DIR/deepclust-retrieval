@@ -71,14 +71,14 @@ those existing sorted tables; it does not rescan the original occurrence data
 or create another external sort. Adjacent identical pairs are removed across
 batch boundaries before insertion.
 
-Build on explicitly configured local scratch storage with bounded SQLite cache
+Build in an explicitly configured VAST directory with bounded SQLite cache
 memory and transactional batches. Each link target is checked against the
 scaffold presence bitvector. Validate source identity, row conservation, unique
 pair counts and SQLite `quick_check`. Copy the closed database to the persistent
 cache, verify its SHA-256, compare sampled mappings against the input tables,
 and benchmark batches. Only then publish `complete.json`. With the explicitly
 authorized retirement option, delete the two derived Parquet tables and the
-local SQLite copy. The original release metadata has a separate, user-authorized
+build copy of SQLite. The original release metadata has a separate, user-authorized
 retirement policy documented above. A failed validation
 leaves the source tables available and does not publish a completion receipt.
 An interrupted partial load is retained for diagnosis; this importer does not
@@ -87,7 +87,7 @@ resume inside a partially loaded SQLite database.
 The final SQLite can be larger than compressed Parquet because its B-tree pages
 are not compressed. Estimate storage from a representative pilot and monitor
 actual growth. Use a single build file and small shared receipts, not files per
-protein. During publication both the local build and persistent copy coexist;
+protein. During publication both the VAST build and published copy can coexist;
 there is no occurrence-wide sort scratch.
 
 ## Batch lookup

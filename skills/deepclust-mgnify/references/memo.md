@@ -1,5 +1,16 @@
 # MGnify: current retrieval procedure
 
+## First rule: user decisions and database storage
+
+The user explicitly requires: **Never decide anything without asking. Never guess.**
+Follow choices already authorized; ask before any unspecified choice or change.
+**Never create, build, stage, copy or benchmark a database in `/tmp` or another
+system temporary directory.** A database is not temporary because it is being
+built or tested. Use the explicitly configured VAST location. Ask before choosing
+any other non-temporary location. This applies to database files and indexes of
+any size. Configure database-test temporary paths explicitly on VAST as well.
+Do not use a local-scratch database for a VAST performance comparison.
+
 ## Batch-first requirement
 
 Implement and validate for thousands of proteins/scaffolds, not just individual
@@ -175,7 +186,7 @@ distinct contig per protein. Preserve the first source scaffold description and
 assembly; do not silently merge or select other assemblies.
 
 `mgnify_sqlite_index.py --config CONFIG` streams the existing sorted Parquet
-intermediates through the native importer. Build on configured local scratch;
+intermediates through the native importer. Build in the configured VAST directory;
 use the shared cache only for the closed, checksum-verified immutable database.
 Validate all link targets, input/output counts, SQLite quick_check, source
 identity, sample mappings and batch timings before publication. Delete the

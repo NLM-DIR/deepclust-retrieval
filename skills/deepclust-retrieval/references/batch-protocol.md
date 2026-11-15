@@ -1,5 +1,16 @@
 # Shared batch retrieval contract
 
+## First rule: user decisions and database storage
+
+The user explicitly requires: **Never decide anything without asking. Never guess.**
+Follow choices already authorized; ask before any unspecified choice or change.
+**Never create, build, stage, copy or benchmark a database in `/tmp` or another
+system temporary directory.** A database is not temporary because it is being
+built or tested. Use the explicitly configured VAST location. Ask before choosing
+any other non-temporary location. This applies to database files and indexes of
+any size. Configure database-test temporary paths explicitly on VAST as well.
+Do not use a local-scratch database for a VAST performance comparison.
+
 ## One-time work and reusable tooling
 
 Ask before turning a one-time task into reusable tooling. Use a one-time procedure unless reusable code is explicitly requested; remove disposable code after the requested result is verified when instructed.

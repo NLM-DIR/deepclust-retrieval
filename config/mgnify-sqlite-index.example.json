@@ -1,7 +1,7 @@
 {
   "source_index": "/ABS/MGnify_cache/sorted_scaffold_index",
   "index": "/ABS/MGnify_cache/sqlite_index",
-  "scratch": "/ABS/local_scratch/sqlite_build",
+  "scratch": "/ABS/VAST/MGnify_cache/sqlite_build",
   "binary": "/ABS/bin/mgnify_sqlite",
   "binary_sha256": "REPLACE_WITH_COMPILED_BINARY_SHA256",
   "minimum_id": 9379,
