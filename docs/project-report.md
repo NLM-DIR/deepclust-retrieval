@@ -1816,6 +1816,14 @@ established lag of our cached release behind the website.
 
 ### Indexed historical assembly relationships
 
+The complete indexed table contains **1,809,629,539 protein rows** in **45.41 GB**.
+Full reconstructed source content and row count matched. A single post-build
+1,000-protein batch recovered every requested entry in **0.0567 seconds**, using
+the integer primary key; this is not a cold-cache benchmark. The **7.74 GB**
+source archive was removed only after validation. Original assembly lists retain
+73,930 `NA` placeholders, which are excluded from returned valid ERZ parents.
+
+
 The 2022_05 [assembly table](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_assemblies.tsv.gz)
 contains 1,809,629,539 rows: an unchanged MGYP ID and its semicolon-separated ERZ
 assembly list. It provides assembly relationships, not contig IDs or lengths.

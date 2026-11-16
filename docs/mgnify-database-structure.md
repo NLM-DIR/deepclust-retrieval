@@ -77,6 +77,16 @@ manual read-only analyses as completed publication validation.
 
 ## Historical protein-to-assembly table
 
+The full import is complete: **1,809,629,539 protein rows**, **45,413,138,432 bytes**
+(45.41 GB) on VAST. Complete source/table readback matched; import and readback
+took 3,462.54 seconds (57 minutes 43 seconds). The single 1,000-protein validation
+query returned all 1,000 in 0.0567 seconds using the integer primary key. This is
+an immediate post-build observation, not a cold-cache or random-sample benchmark.
+The 7,738,381,187-byte source archive was deleted after validation. All **73,930
+`NA` tokens** remain preserved in original assembly lists; they are not ERZ IDs
+and are not returned as valid assembly parents.
+
+
 The complete 2022_05 `mgy_assemblies.tsv.gz` contains two source fields:
 exact `MGYP` accession and a semicolon-separated list of `ERZ` assemblies.
 It contains no contig ID, name, length, coordinates, strand or sequence.

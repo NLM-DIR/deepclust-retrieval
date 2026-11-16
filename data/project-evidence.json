@@ -12,7 +12,7 @@
       "config": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/config.json",
       "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/complete.json",
       "validation_contract": "Full reconstructed source SHA-256 and row count equality, then 1000 exact protein batch results against source; source deletion occurs only after validation",
-      "production_complete": false,
+      "production_complete": true,
       "fixture_test_count": 25,
       "tests": [
         "test_mgnify_assembly_index",
@@ -30,7 +30,55 @@
         "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/validation-tests.log",
         "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/validation-upgrade-tests.log",
         "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/validation-reader-tests.log"
-      ]
+      ],
+      "completion": {
+        "status": "complete",
+        "schema": "mgnify_assembly_lists_v1",
+        "release": "2022_05",
+        "source": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/range_objects/mgy_assemblies.tsv.gz/mgy_assemblies.tsv.gz",
+          "download_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/range_objects/mgy_assemblies.tsv.gz/complete.json",
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_assemblies.tsv.gz",
+          "bytes": 7738381187,
+          "md5": "819a585afddd13f99d5b01bcd0a5e7de"
+        },
+        "archive_sha256": "9a7eb3f09031335540d90e7748ecd6dc2fe3f9df2d102a1cffe04409cc61950e",
+        "config_sha256": "c0da8a8d8767649b2f70cfaf3b15e95766d709a767823a1b24b84b76837426d8",
+        "validation": {
+          "stage": "complete",
+          "rows": 1809629539,
+          "expected_rows": 1809629539,
+          "NA_tokens": 73930,
+          "resumed_after_rows": 0,
+          "elapsed_seconds": 3462.54,
+          "content_sha256": "ab306acd1206355d6d8ff623bc43f08053ef2b3aec6a6d1f6b48be060389a00f"
+        },
+        "database": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/assemblies.sqlite",
+          "bytes": 45413138432,
+          "mtime_ns": 1794868587149922541
+        },
+        "batch_validation": {
+          "requested_proteins": 1000,
+          "matched_proteins": 1000,
+          "seconds": 0.056656714994460344,
+          "query_plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN TABLE requested AS q"
+            ],
+            [
+              5,
+              0,
+              0,
+              "SEARCH TABLE protein_assemblies AS a USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        "source_archive_deleted": true
+      }
     },
     "provider_figure_directories_20261116": {
       "reason": "Group IMG and MGnify figures by provider",
