@@ -25,6 +25,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from matplotlib.colors import to_rgb
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 
@@ -86,15 +87,16 @@ def collect(config):
                 raise ValueError('Duplicate model: ' + name)
             models[name] = {'accession': fields.get('ACC', ['-'])[0],
                             'ga_sequence': float(fields['GA'][0].rstrip(';'))}
-    scores = collections.defaultdict(list)
-    database_scores = collections.defaultdict(lambda: collections.defaultdict(list))
+    scores = collections.defaultdict(collections.Counter)
+    database_scores = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     database_hits = collections.Counter()
     database_proteins = collections.defaultdict(set)
 
     def add(protein, model, score):
-        scores[model].append(float(score))
+        score = float(score)
+        scores[model][score] += 1
         source = source_label(protein)
-        database_scores[model][source].append(float(score))
+        database_scores[model][source][score] += 1
         database_hits[source] += 1
         database_proteins[source].add(protein)
 
@@ -103,14 +105,22 @@ def collect(config):
     if config['input_format'] == 'merged':
         receipt = json.loads(Path(config['completion_receipt']).read_text())
         path = Path(config['input'])
-        if receipt['status'] != 'complete' or sha(path) != receipt['outputs']['hits']['sha256']:
+        input_sha256 = sha(path)
+        if receipt['status'] != 'complete' or input_sha256 != receipt['outputs']['hits']['sha256']:
             raise ValueError('Merged hits are not validated by completion receipt')
         with path.open() as handle:
-            for row in csv.DictReader(handle, delimiter='\t'):
-                add(row['target'], row['model'], row['sequence_score'])
-        if sum(map(len, scores.values())) != receipt['outputs']['hits']['rows']:
+            header = next(handle).rstrip('\n').split('\t')
+            protein_col, model_col, score_col = [header.index(k) for k in
+                                                ('target', 'model', 'sequence_score')]
+            last_col = max(protein_col, model_col, score_col)
+            for row_number, line in enumerate(handle, 1):
+                row = line.split('\t', last_col + 1)
+                add(row[protein_col], row[model_col], row[score_col])
+                if config.get('progress_every_rows') and row_number % config['progress_every_rows'] == 0:
+                    print(json.dumps({'stage': 'collect', 'rows': row_number}), flush=True)
+        if sum(sum(local.values()) for local in scores.values()) != receipt['outputs']['hits']['rows']:
             raise ValueError('Merged row count mismatch')
-        sources.append({'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size})
+        sources.append({'path': str(path), 'sha256': input_sha256, 'bytes': path.stat().st_size})
     elif config['input_format'] in ('hmmscan', 'hmmscan_run'):
         if config['input_format'] == 'hmmscan_run':
             selected = run_tables(config)
@@ -164,20 +174,25 @@ def collect(config):
         raise ValueError('Hits contain unknown models')
     panels = []
     for name in sorted(models):
-        values = np.asarray(scores[name], dtype=float)
+        values = np.asarray(sorted(scores[name]), dtype=float)
+        weights = np.asarray([scores[name][v] for v in values], dtype=np.int64)
+        count = int(weights.sum())
         if not np.isfinite(values).all():
             raise ValueError('Non-finite score')
-        counts, edges = np.histogram(values, bins=config['bins'])
-        assert int(counts.sum()) == len(values)
-        by_database = {source: np.histogram(local, bins=edges)[0].tolist()
+        counts, edges = np.histogram(values, bins=config['bins'], weights=weights)
+        assert int(counts.sum()) == count
+        by_database = {source: np.histogram(list(local), bins=edges, weights=list(local.values()))[0].tolist()
                        for source, local in sorted(database_scores[name].items())}
         stacked = np.zeros(len(counts), dtype=np.int64)
         for local in by_database.values():
             stacked += np.asarray(local, dtype=np.int64)
         if not np.array_equal(stacked, counts):
             raise ValueError('Database stacks do not conserve histogram counts')
-        panels.append(dict(model=name, **models[name], count=len(values),
-                           median=float(np.median(values)) if len(values) else None,
+        cumulative = np.cumsum(weights)
+        median = (float(np.mean(values[np.searchsorted(cumulative, [(count-1)//2+1, count//2+1])] ))
+                  if count else None)
+        panels.append(dict(model=name, **models[name], count=count,
+                           median=median,
                            counts=counts.tolist(), edges=edges.tolist(), database_counts=by_database))
     return dict(status='final' if receipt else 'partial',
                 captured_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -250,6 +265,9 @@ def plot(config, snapshot):
                         transform=ax.transAxes, ha='left', va='bottom', fontsize=8)
         panel_text.append((ax,title,stats))
         ax.tick_params(axis='y',labelsize=7);ax.tick_params(axis='x',bottom=False,labelbottom=False)
+        ax.yaxis.set_major_formatter(FuncFormatter(
+            lambda value, position: f'{value/1e6:g}M' if abs(value) >= 1e6 else
+            f'{value/1e3:g}k' if abs(value) >= 1e3 else f'{value:g}'))
         ax.set_ylabel('Hit rows', fontsize=8); ax.grid(axis='y', alpha=.16)
         ax.set_axisbelow(True); ax.spines[['top', 'right']].set_visible(False)
     label = 'FINAL — validated merged results' if snapshot['status'] == 'final' else 'IN PROGRESS — partial output snapshot'
@@ -298,7 +316,8 @@ def plot_databases(config, snapshot):
     state = 'FINAL — validated merged results' if snapshot['status'] == 'final' else 'IN PROGRESS — partial output snapshot'
     fig.suptitle(f"{config['database_title']}\n{state}\n"
                  f"{snapshot['unique_protein_ids']:,} unique protein IDs | {snapshot['total_rows']:,} hit rows | {snapshot['captured_utc'][:19]} UTC", fontsize=15)
-    fig.text(.5, .025, 'Representative proteins with reported HMM hits only. One protein can match several models.\n'
+    scope = config.get('protein_scope', 'Representative proteins with reported HMM hits only.')
+    fig.text(.5, .025, scope + ' One protein can match several models.\n'
              'Sources are retained accession labels, not all biological origins; IMG/VR membership is not separated from IMG.\n'
              'Sorted by unique protein count. Counts are not deduplicated by amino-acid sequence.', ha='center', fontsize=10)
     fig.tight_layout(rect=(0, .11, 1, .86), w_pad=3)

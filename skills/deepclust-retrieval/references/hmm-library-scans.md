@@ -192,6 +192,12 @@ validated merge completes, rebuild the same PNG from the merged hits and verify
 the completion receipt's checksum and row count. Do not leave an interim plot
 labelled as the final distribution.
 When a source-database chart is configured, rebuild it from the same snapshot.
+For completed full-cluster scans, use a separate explicit output/evidence key
+and set `protein_scope` to full cluster members; preserve the representative
+figures. Aggregate exact score frequencies for histogram bins and medians,
+rather than keeping one score object per hit. Unique protein IDs still require
+exact accession sets in memory; review available memory before full-set plotting.
+No sequence export or database copy is needed.
 Report unique protein IDs separately from protein–model rows, use the established
 DeepClust source-label classification, and retain counts in the consolidated
 evidence. IMG/VR membership must not be inferred from IMG prefixes alone.

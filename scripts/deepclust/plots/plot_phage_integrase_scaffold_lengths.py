@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-time representative-hit scaffold-length analysis, configured externally.
+"""Model-hit scaffold-length analysis, configured externally.
 
 Reload an in-memory requested table with the selected model's MGnify proteins.
 Count every distinct protein/scaffold link, not every distinct scaffold.
@@ -44,44 +44,65 @@ def run(cfg):
         print(json.dumps({'stage': stage, **extra}), flush=True)
 
     try:
-        status('selecting_representative_hits')
-        ids = {}
-        hit_rows = total_rows = 0
-        accessions = set()
-        digest = hashlib.sha256()
-        with Path(cfg['hits']).open('rb') as raw:
-            def lines():
-                for line in raw:
-                    digest.update(line)
-                    yield line.decode('utf-8')
-            for row in csv.DictReader(lines(), delimiter='\t'):
-                total_rows += 1
-                if row['model'] != cfg['model']:
-                    continue
-                match = re.fullmatch(cfg['protein_pattern'], row['target'])
-                if match:
-                    protein = int(match.group(1))
-                    if protein in ids and ids[protein] != row['target']:
-                        raise ValueError('Distinct accessions collapse to one numeric protein ID')
-                    ids[protein] = row['target']
-                    accessions.add(row['model_accession'])
-                    hit_rows += 1
-        summary = json.loads(Path(cfg['hits_summary']).read_text())
-        assert summary['status'] == 'complete'
-        assert total_rows == summary['outputs']['hits']['rows']
-        assert digest.hexdigest() == summary['outputs']['hits']['sha256']
-        assert ids, 'No selected MGnify proteins'
-        with gzip.open(cfg['selected_proteins'], 'wt') as f:
-            f.write('protein_accession\tprotein_id\n')
-            for protein, accession in sorted(ids.items()):
-                f.write(f'{accession}\t{protein}\n')
+        if cfg.get('selection_receipt'):
+            status('loading_selected_hits')
+            selection = json.loads(Path(cfg['selection_receipt']).read_text())
+            assert selection['status'] == 'complete' and selection['model'] == cfg['model']
+            src = Path(cfg['hits']).stat()
+            assert (src.st_size, src.st_mtime_ns) == (selection['input_bytes'], selection['input_mtime_ns'])
+            assert hashlib.sha256(Path(cfg['selected_proteins']).read_bytes()).hexdigest() == selection['selected_sha256']
+            ids = {}
+            with gzip.open(cfg['selected_proteins'], 'rt') as handle:
+                for row in csv.DictReader(handle, delimiter='\t'):
+                    protein = int(row['protein_id'])
+                    assert protein not in ids
+                    ids[protein] = row['protein_accession']
+            assert len(ids) == selection['selected_proteins'] and ids
+            hit_rows = selection['selected_hit_rows']
+            accessions = set(selection['model_accessions'])
+            hits_sha256 = selection['hits_sha256']
+            summary = json.loads(Path(cfg['hits_summary']).read_text())
+            assert summary['status'] == 'complete' and summary['outputs']['hits']['sha256'] == hits_sha256
+        else:
+            status('selecting_hits')
+            ids = {}
+            hit_rows = total_rows = 0
+            accessions = set()
+            digest = hashlib.sha256()
+            with Path(cfg['hits']).open('rb') as raw:
+                def lines():
+                    for line in raw:
+                        digest.update(line)
+                        yield line.decode('utf-8')
+                for row in csv.DictReader(lines(), delimiter='\t'):
+                    total_rows += 1
+                    if row['model'] != cfg['model']:
+                        continue
+                    match = re.fullmatch(cfg['protein_pattern'], row['target'])
+                    if match:
+                        protein = int(match.group(1))
+                        if protein in ids and ids[protein] != row['target']:
+                            raise ValueError('Distinct accessions collapse to one numeric protein ID')
+                        ids[protein] = row['target']
+                        accessions.add(row['model_accession'])
+                        hit_rows += 1
+            summary = json.loads(Path(cfg['hits_summary']).read_text())
+            assert summary['status'] == 'complete'
+            assert total_rows == summary['outputs']['hits']['rows']
+            assert digest.hexdigest() == summary['outputs']['hits']['sha256']
+            assert ids, 'No selected MGnify proteins'
+            with gzip.open(cfg['selected_proteins'], 'wt') as f:
+                f.write('protein_accession\tprotein_id\n')
+                for protein, accession in sorted(ids.items()):
+                    f.write(f'{accession}\t{protein}\n')
+            hits_sha256 = digest.hexdigest()
         db = Path(cfg['sqlite']).resolve()
         assert str(db).startswith('/netmnt/vast01/'), 'Database must reside on VAST'
         before = db.stat()
         move = json.loads(Path(cfg['move_receipt']).read_text())
         assert move['stage'] == 'moved_to_VAST' and move['copy_size_verified']
         assert before.st_size == move['destination_bytes']
-        state.update(hits_sha256=digest.hexdigest(), selected_hit_rows=hit_rows,
+        state.update(hits_sha256=hits_sha256, selected_hit_rows=hit_rows,
                      selected_proteins=len(ids), model_accessions=sorted(accessions),
                      input_threshold=summary['threshold'], sqlite_bytes=before.st_size,
                      sqlite_mtime_ns=before.st_mtime_ns,
@@ -91,7 +112,7 @@ def run(cfg):
         con.execute('PRAGMA cache_size=-' + str(cfg['sqlite_cache_kib']))
         # A new connection has no benchmark table; explicitly reload every selected ID.
         con.execute('CREATE TEMP TABLE requested(protein_id INTEGER PRIMARY KEY)')
-        con.executemany('INSERT INTO requested VALUES(?)', [(p,) for p in ids])
+        con.executemany('INSERT INTO requested VALUES(?)', ((p,) for p in ids))
         con.commit()
         assert con.execute('SELECT COUNT(*) FROM requested').fetchone()[0] == len(ids)
         query = ('SELECT q.protein_id, l.contig_id, s.contig_length '
@@ -174,7 +195,7 @@ def run(cfg):
         fig.text(.5, .87, f'Median: {percentile(50):,.0f} bp  |  99th percentile: {percentile(99):,.0f} bp',
                  ha='center', fontsize=10, color='#444444')
         fig.text(.5, .027,
-                 f"MGnify {cfg['metadata_release']} metadata; representative hits passing model-specific GA thresholds.\n"
+                 f"MGnify {cfg['metadata_release']} metadata; {cfg.get('protein_scope', 'representative hits')} passing model-specific GA thresholds.\n"
                  f"Shared scaffolds count once per matching protein. {cfg['histogram_bins']} equal-width log-length bins.\n"
                  'Lengths describe full scaffolds; this plot does not establish nucleotide-download completion.',
                  ha='center', fontsize=9, color='#444444')

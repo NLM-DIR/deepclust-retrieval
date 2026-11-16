@@ -32,5 +32,7 @@
     "NovelFams": "#000000",
     "GPD": "#8C564B"
   },
-  "database_row_normalization": "within_source_peak"
+  "database_row_normalization": "within_source_peak",
+  "protein_scope": "Representative proteins with reported HMM hits only.",
+  "progress_every_rows": 5000000
 }

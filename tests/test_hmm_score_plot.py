@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import numpy as np
 
 from scripts.deepclust.plots.plot_hmm_model_scores import collect, sha
 
@@ -11,6 +12,37 @@ def hit(protein, score):
 
 
 class CheckpointPlotTests(unittest.TestCase):
+    def test_merged_weighted_scores_match_expanded_histogram_and_median(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            model = root/'model.hmm'
+            model.write_text('NAME Model\nGA 10 10;\n//\nNAME Empty\nGA 10 10;\n//\n')
+            values = [10., 10., 10., 20., 30., 100.]
+            path = root/'hits.tsv'
+            path.write_text('shard\ttarget\ttarget_accession\tmodel\tmodel_accession\tsequence_evalue\tsequence_score\tsequence_bias\n' +
+                            ''.join(f'1\tNR_{i//2}\t-\tModel\t-\t1e-8\t{score}\t0\n'
+                                    for i, score in enumerate(values)))
+            receipt = root/'summary.json'
+            receipt.write_text(json.dumps(dict(status='complete', outputs=dict(hits=dict(
+                sha256=sha(path), rows=len(values))))))
+            cfg = dict(input_format='merged', input=str(path), completion_receipt=str(receipt),
+                       model_library=str(model), bins=4)
+            result = collect(cfg)
+            panel = next(p for p in result['panels'] if p['model']=='Model')
+            counts, edges = np.histogram(values, bins=4)
+            self.assertEqual(panel['counts'], counts.tolist())
+            self.assertEqual(panel['edges'], edges.tolist())
+            self.assertEqual(panel['median'], float(np.median(values)))
+            self.assertEqual(panel['database_counts']['NR'], counts.tolist())
+            self.assertEqual(result['unique_protein_ids'], 3)
+            self.assertEqual(result['total_rows'], 6)
+            empty = next(p for p in result['panels'] if p['model']=='Empty')
+            self.assertIsNone(empty['median'])
+            receipt.write_text(json.dumps(dict(status='complete', outputs=dict(hits=dict(
+                sha256='incorrect', rows=len(values))))))
+            with self.assertRaisesRegex(ValueError, 'not validated'):
+                collect(cfg)
+
     def setup_run(self, root):
         run=root/'run';run.mkdir()
         cp=root/'checkpoint'/'shard_001';cp.mkdir(parents=True)

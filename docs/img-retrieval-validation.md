@@ -487,9 +487,9 @@ and `rve_MGnify_representative_scaffold_lengths` evidence records.
 # HMM plots after checkpoint restarts
 
 Source: [test_hmm_score_plot.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_score_plot.py).
-All five plot tests passed. Each fixture includes an original stopped table, a repaired
-prefix, a new suffix, and a separate completed shard. No production search is
-launched by these tests.
+All six plot tests passed. Checkpoint fixtures include an original stopped table,
+a repaired prefix, a new suffix and a completed shard. A separate merged-table
+fixture checks exact score-frequency aggregation. No production search is launched.
 
 | Test | Setup and required result |
 |---|---|
@@ -498,6 +498,7 @@ launched by these tests.
 | Prefix/suffix overlap is rejected | Insert the same protein into both parts. Abort plotting rather than silently double-count or deduplicate unexplained overlap |
 | Modified prefix is rejected | Change the saved prefix after recording its checksum. Reject the snapshot rather than plot altered checkpoint data |
 | Database-colored histogram conservation | Place three NR scores and one MGnify score in known bins; require source counts `[3,0,0,0]` and `[0,0,0,1]` to sum to the original histogram. An empty model retains zero counts |
+| Exact score-frequency aggregation | Compare repeated-score counters against the expanded NumPy histogram and median, including an even-sized sample, an empty model and repeated protein IDs. Reject a merged table whose receipt checksum differs |
 
 The plotter also checks checkpoint manifest/shard identity and model-library
 identity. These checks are implemented safeguards; the fixtures above do not
@@ -506,9 +507,14 @@ separately exercise every identity-failure branch.
 The existing [progress tests](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_progress.py)
 were rerun: all three passed. They cover before/after deltas and checkpoint rewinds,
 repaired-prefix/suffix selection with separate hit-row and unique-protein counts,
-and scheduler array-range matching. Thus eight reporting tests passed in this
-update. They do not validate HMM biological classifications or establish that a
+and scheduler array-range matching. Together with the six plot fixtures, nine reporting tests passed. They do not validate HMM biological classifications or establish that a
 live search is complete.
+
+For large merged results, the collector stores frequencies of distinct scores
+rather than one floating-point object per hit. Integer weights reproduce the
+original histogram and exact median. Unique accession counts remain exact sets;
+they are not sequence-deduplicated or approximate. The plot scope is configured
+explicitly for representative or full cluster-member hits.
 
 Each model panel shows a gray histogram of total hit counts above separate
 colored database score profiles, using the same bin edges. Each database row's
@@ -528,6 +534,19 @@ Separate optimized experiments are not automatically added to the main run.
 Plots remain labeled partial until a validated merged result is supplied. The
 snapshot counts, selected files and hashes are in the existing consolidated plot
 evidence record, rather than a separate statistics document.
+
+## MGnify model-batch selection
+
+Two fixtures for `prepare_model_mgnify_requests.py` passed. They check selecting
+two models during one read of the merged hit table, excluding other source
+labels, retaining the same protein independently for both models, collapsing
+repeated hits within each request list, sorting numeric protein IDs, rejecting
+an existing selection and rejecting a changed input before writing requests.
+The mapping script verifies the saved selection checksum and original input
+fingerprint before loading all selected IDs into its in-memory requested table.
+These tests make no database queries and do not validate source mapping coverage.
+The existing indexed SQLite query and saved length-count plotting route are
+unchanged. Database files remain on VAST and are opened read-only.
 
 # Provider references
 

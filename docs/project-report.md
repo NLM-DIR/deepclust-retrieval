@@ -834,16 +834,12 @@ models, indexes, inventory and checksums are under
 `${SEARCH_OUTPUT}/model_library/`.
 The library and its validation files occupy about **19 MB**.
 
-The prepared route is **BLAST representative shard → sequence stream → configured
-length filter → hmmscan against all 68 models**. It reads each representative
-shard once and writes no intermediate FASTA. The planned target is all
-**1,697,450,317 representatives in 53 physical shards**. The approved input rule
-allows X and excludes length >100,000; each model's embedded GA values supply
-the sequence/domain cutoffs. The configured example uses **53 parallel tasks**
-and eight slots per task. A dependent merge validates every completion receipt
-and checksum before publishing combined results. Execution identifiers and live
-status are retained in the consolidated evidence and run receipts. Final hit
-counts are reported only after those completion checks pass.
+The completed representative stage streamed **1,697,450,317 records** from 53
+physical BLAST shards without an intermediate FASTA. It allowed X and excluded
+one sequence longer than 100,000 residues. The validated merged result contains
+**1,486,066 protein–model hit rows** from **1,345,465 unique representative IDs**.
+Each model's embedded GA values supplied sequence/domain cutoffs. Shard receipts,
+checksums and row counts were checked before publishing the merged result.
 
 Unlike `hmmsearch`, `hmmscan` treats the model library as its statistical database.
 Its sequence and independent-domain E-values therefore use **68 models**, while
@@ -903,6 +899,26 @@ FASTA. Retention changes require an explicit choice. File-count permission is
 checked before production preparation/submission; a prepared plan is not a
 submitted run. Live counts, storage estimates and approval state are recorded
 in the consolidated evidence.
+
+### Completed full-cluster results
+
+The validated full-cluster scan covered **1,345,465 selected clusters** and
+**259,036,078 member records**, with no length exclusions. All 50 shards completed;
+the merge verified shard checksums, disjoint cluster coverage, indexed member
+counts and output row counts. Results contain **157,043,207 protein–model hit
+rows** and **154,575,125 domain rows**. Member records are not necessarily globally
+unique protein IDs, and one protein can match several models. This scan covers
+clusters selected by representative hits, not every DeepClust cluster.
+
+The [full member score panels](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/recombinase_full_model_score_distributions.png)
+use the same 40-bin layout and source colors as the representative plots, with
+models ordered by decreasing hit count. Gray histograms show all hit rows;
+colored database profiles are scaled separately to each row's peak, and dashed
+orange lines show model-specific sequence GA thresholds. The
+[database distribution](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/recombinase_full_database_distribution.png)
+separates exact unique protein IDs from protein–model hit rows. Both figures use
+the validated merged hit table. Source labels describe retained accession labels;
+they do not establish IMG/VR membership or deduplicate identical sequences.
 
 ### Farm execution optimization
 

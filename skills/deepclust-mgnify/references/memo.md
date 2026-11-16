@@ -102,3 +102,18 @@ Follow the shared batch/storage contract. Never put databases in `/tmp`, change
 an unspecified user choice, or create thousands of files without explicit approval.
 Keep installed and repository skills synchronized. When tests change, update their
 validation document and PDF; do not present historical fixtures as new live tests.
+
+## Model-specific scaffold-length reports
+
+For multiple requested models, prepare all MGnify ID lists in one pass over the
+validated merged HMM table with `prepare_model_mgnify_requests.py`. Use explicit
+analysis configs and output paths. It verifies the full hit checksum/count,
+retains each protein once per model and records the selected-file checksum.
+`plot_phage_integrase_scaffold_lengths.py` accepts that `selection_receipt`,
+checks the input fingerprint, loads the complete requested set into memory and
+runs the existing indexed join against the read-only VAST SQLite database.
+Do not reread the full HMM table separately for each model or repeat completed
+SQLite lookups to redraw plots. Reuse saved length frequencies and the existing
+`fit_mgnify_scaffold_length_tail.py` for the requested declining-tail regression.
+Count a scaffold once per linked selected protein. Label full-member reports
+separately from representative reports and retain their distinct populations.
