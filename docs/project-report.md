@@ -1683,7 +1683,7 @@ Cache: `${IMG_VR_CACHE}/`. `imgvr_cached_contigs.py` connects protein-membership
 ### Result sets and counting units
 
 The results below describe different input sets: the original sequence-search
-retrieval, the cleaned shared-search subset, and two representative HMM selections.
+retrieval, the cleaned shared-search subset, representative HMM selections, and full cluster-member HMM selections.
 Their protein counts must not be combined. A scaffold mapping establishes a
 parent relationship and metadata length; it does not establish that nucleotide
 FASTA has been downloaded. Several proteins can share a scaffold, and a protein
@@ -1730,6 +1730,29 @@ The longest Phage_integrase scaffold is **ERZ1948697.18-contig-114**, **6,218,17
 linked to eight selected proteins. MGnify identifies it as **MGYC000051276681**
 in analysis **MGYA00585614**. Its direct FASTA endpoint returned HTTP 200 and the
 exact requested header; the length reported here comes from the metadata.
+
+### Int_Des full cluster-member scaffold lengths
+
+The complete cluster-member scan contains **1,460 Int_Des hit rows** across
+sources, including **248 distinct MGnify proteins**. Of these, **227 proteins**
+have **246 protein–scaffold links** with valid lengths; **21 proteins** have no
+link in the pinned metadata. These counts use the model-specific GA threshold
+and are separate from representative-only selections.
+
+The [Int_Des full-hit length PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/Int_Des_MGnify_full_scaffold_lengths.png)
+counts each scaffold once per linked matching protein. Median length is
+**1,440 bp**, the range is **508–1,448,095 bp**, and the 99th percentile is
+**57,944 bp**. All 246 links are included in 60 logarithmic bins. Indexed
+protein-to-contig and contig-to-length lookup took **0.615 seconds**; this excludes
+selection from the merged hit table and is not a controlled cold-cache benchmark.
+
+Using the same declining-tail method as above, the fitted slope is **−0.4563**,
+intercept **2.4151**, and **R² = 0.6874** across 31 nonempty bins. The sparse tail
+includes one scaffold near 1.45 Mb; empty bins are excluded from the fit, not from
+the histogram. This is a descriptive fit of bin counts, not evidence for a
+power-law distribution. The selection checksum, configuration, saved length
+frequencies and validation are recorded in the consolidated evidence. No DNA
+was downloaded for this metadata-length analysis.
 
 ### Live accession checks and release differences
 

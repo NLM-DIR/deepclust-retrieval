@@ -8,7 +8,8 @@
       "source_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/summary.json",
       "models": [
         "Phage_integrase",
-        "rve"
+        "rve",
+        "Int_Des"
       ],
       "tests": {
         "path": "tests/test_mgnify_model_selection.py",
@@ -315,6 +316,302 @@
             "links_read": 147042,
             "elapsed_seconds": 300.12492210185155
           }
+        }
+      },
+      "Int_Des_completed": {
+        "selection": {
+          "status": "complete",
+          "model": "Int_Des",
+          "hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+          "input_bytes": 22262671962,
+          "input_mtime_ns": 1794794509427569340,
+          "hits_sha256": "b233392439abc47a16a1797445300bbecbe3455e9600f67deadb37a356c5f72c",
+          "total_hit_rows": 157043207,
+          "selected_hit_rows": 248,
+          "selected_proteins": 248,
+          "model_accessions": [
+            "-"
+          ],
+          "selected_proteins_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/selected_proteins.tsv.gz",
+          "selected_sha256": "b1ca8e87139aad336a45c27e2ee33508fabe2254172263b2e591189879a55cd9"
+        },
+        "length_analysis": {
+          "started": "2026-11-15T22:39:21.440127-05:00",
+          "config": {
+            "hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+            "hits_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/summary.json",
+            "model": "Int_Des",
+            "protein_pattern": "Mgnify_MGYP(\\d+)",
+            "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+            "move_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/vast_move.json",
+            "sqlite_cache_kib": 65536,
+            "progress_seconds": 30,
+            "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/receipt.json",
+            "selected_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/selected_proteins.tsv.gz",
+            "unresolved_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/unresolved_proteins.tsv.gz",
+            "length_counts": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/length_counts.tsv.gz",
+            "histogram_bins": 60,
+            "percentiles": [
+              25,
+              50,
+              75,
+              90,
+              95,
+              99
+            ],
+            "figure_inches": [
+              11,
+              7
+            ],
+            "dpi": 180,
+            "color": "#277da8",
+            "title": "Int_Des: MGnify full cluster-member scaffold lengths",
+            "metadata_release": "2026_07",
+            "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/Int_Des_MGnify_full_scaffold_lengths.png",
+            "selection_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/selection.json",
+            "protein_scope": "full cluster-member hits",
+            "lookup_strategy": "two_stage"
+          },
+          "counting_unit": "One count per selected protein–contig link; shared contigs counted once for each linked protein",
+          "stage": "complete",
+          "updated": "2026-11-15T22:39:22.920092-05:00",
+          "hits_sha256": "b233392439abc47a16a1797445300bbecbe3455e9600f67deadb37a356c5f72c",
+          "selected_hit_rows": 248,
+          "selected_proteins": 248,
+          "model_accessions": [
+            "-"
+          ],
+          "input_threshold": "Model-specific GA sequence and domain bit-score cutoffs",
+          "sqlite_bytes": 479208833024,
+          "sqlite_mtime_ns": 1794756956203359395,
+          "sqlite_validation": "Copy size verified; full integrity check pending; no database checksum requested",
+          "link_query": "SELECT q.protein_id, l.contig_id FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id",
+          "link_query_plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN TABLE requested AS q"
+            ],
+            [
+              5,
+              0,
+              0,
+              "SEARCH TABLE links AS l USING PRIMARY KEY (protein_id=?)"
+            ]
+          ],
+          "link_lookup_seconds": 0.38324266066774726,
+          "proteins_with_links": 227,
+          "links_read": 246,
+          "distinct_contigs": 246,
+          "elapsed_seconds": 0.6148623870685697,
+          "scaffold_query": "SELECT q.contig_id, q.weight, s.contig_length FROM requested_contigs AS q LEFT JOIN scaffolds AS s ON s.contig_id=q.contig_id",
+          "scaffold_query_plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN TABLE requested_contigs AS q"
+            ],
+            [
+              5,
+              0,
+              0,
+              "SEARCH TABLE scaffolds AS s USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ],
+          "contigs_read": 246,
+          "scaffold_lookup_seconds": 0.20554540120065212,
+          "weighted_links_read": 246,
+          "lookup_seconds": 0.6148608736693859,
+          "proteins_with_valid_lengths": 227,
+          "proteins_without_links": 21,
+          "proteins_without_valid_lengths": 21,
+          "total_links": 246,
+          "invalid_length_links": 0,
+          "plotted_links": 246,
+          "stats": {
+            "minimum_bp": 508,
+            "maximum_bp": 1448095,
+            "mean_bp": 11206.414634146342,
+            "percentiles_bp": {
+              "25": 870.25,
+              "50": 1440.0,
+              "75": 4146.25,
+              "90": 12582.5,
+              "95": 34811.25,
+              "99": 57944.40000000001
+            }
+          },
+          "histogram_counts": [
+            9,
+            18,
+            19,
+            15,
+            23,
+            12,
+            15,
+            15,
+            13,
+            12,
+            9,
+            7,
+            7,
+            2,
+            6,
+            4,
+            8,
+            7,
+            6,
+            0,
+            2,
+            5,
+            3,
+            3,
+            4,
+            0,
+            3,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "histogram_edges_bp": [
+            508.0,
+            580.0239607996433,
+            662.2594391765875,
+            756.1542184806196,
+            863.3613479891492,
+            985.7682453976092,
+            1125.5299254449528,
+            1285.1069396754121,
+            1467.3086952788206,
+            1675.3429156523193,
+            1912.872113453311,
+            2184.0780703708147,
+            2493.73545880339,
+            2847.2959015780666,
+            3250.983949610042,
+            3711.9066672222175,
+            4238.178754411091,
+            4839.065408878778,
+            5525.145442965388,
+            6308.497527210402,
+            7202.912839423882,
+            8224.137863026073,
+            9390.15160920216,
+            10721.482143461784,
+            12241.567989160132,
+            13977.170770611794,
+            15958.846360518235,
+            18221.482826418796,
+            20804.914646893936,
+            23754.62401100383,
+            27122.541547576253,
+            30967.960581452913,
+            35358.58101248339,
+            40371.701195109556,
+            46095.5788019826,
+            52630.9846300749,
+            60092.97670456921,
+            68612.92591422223,
+            78340.82884019642,
+            89447.94849649136,
+            102129.82947310504,
+            116609.74056453267,
+            133142.60549224238,
+            152019.4909228242,
+            173572.7307948858,
+            198181.77717019684,
+            226279.8806152948,
+            258361.71772392493,
+            294992.1000654143,
+            336815.91788296483,
+            384569.4936040246,
+            439093.54504511826,
+            501347.986532728,
+            572428.828518974,
+            653587.4732155042,
+            746252.7459517464,
+            852056.05012705,
+            972860.0886180933,
+            1110791.6572916515,
+            1268279.0879635888,
+            1448095.0
+          ],
+          "png_sha256": "47b9aa5c597880751d559f3be41b7c592e740a943959ba6df98269ee1a3ffd36"
+        },
+        "regression": {
+          "config": {
+            "receipts": [
+              "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/receipt.json"
+            ],
+            "line_color": "#ce561c",
+            "line_width": 2.4,
+            "output_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/regression.json"
+          },
+          "regressions": [
+            {
+              "model": "Int_Des",
+              "slope": -0.4563404554508395,
+              "intercept": 2.415066461355078,
+              "r_squared": 0.6874010683795254,
+              "fitted_bins": 31,
+              "excluded_zero_bins": 25,
+              "peak_bin_1_based": 5,
+              "peak_bin_interval_bp": [
+                863.3613479891492,
+                985.7682453976092
+              ],
+              "geometric_center_range_bp": [
+                922.536829157177,
+                1355207.9566932276
+              ],
+              "method": "Unweighted ordinary least squares: log10(link count per bin) = intercept + slope * log10(scaffold length in bp); geometric bin centers; all nonempty bins from first maximum-count bin onward",
+              "scope": "Descriptive regression of logarithmic-bin counts, not a fitted probability density or a power-law goodness-of-fit test",
+              "source_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/receipt.json",
+              "source_receipt_sha256": "4eb6e28007c945407171db5d2f46438f7d6d3c9546d474fcda7c71705a58d241",
+              "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/Int_Des_MGnify_full_scaffold_lengths.png",
+              "png_sha256": "a07856e89317f992ec272f07a92b10cf801451e187dec0abcc0d9f16b0c9a575"
+            }
+          ],
+          "database_queries": 0
+        },
+        "validation": {
+          "selected_equals_full_plot_MGnify_count": 248,
+          "selected_equals_mapped_plus_missing": true,
+          "histogram_sum_equals_valid_links": 246,
+          "invalid_length_links": 0,
+          "visual_review": "PNG reviewed: titles, axes, fit annotation and footer readable; no overlapping text."
         }
       }
     },
@@ -80598,12 +80895,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "1963f777d86854cbe7b4cf054878fd4720765efaefba8b51a85028ec891dfe0a",
+      "source_sha256": "fa7320dc4d45aeae5588eaf38922a11852ae7e7352cfe2774f0ad1bc814b1385",
       "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "3fe2e2b0fe128d95d476dca78c8d2045ef4b84372b9dc10165d4728f42dc3133"
+        "sha256": "2eb7912693e5efb9a70997c855d9faee039915726ad2ed5f53a16253030c200c"
       },
       "sections": [
         {
@@ -80682,9 +80979,9 @@
           "id": "10-mgnify",
           "title": "MGnify occurrences and source assemblies",
           "path": "sections/10-mgnify.pdf",
-          "pages": 2,
-          "bytes": 72114,
-          "sha256": "9c23db207eda71dc9a50b80b6b0b07b1d396ecb7a2d64d8216e337e22bf08ea2"
+          "pages": 3,
+          "bytes": 74152,
+          "sha256": "156aab7c366e96cc92254fdfacf8491929d4488df629afd3251fe5a72a6aff88"
         },
         {
           "id": "11-metaclust",
