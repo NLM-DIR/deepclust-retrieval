@@ -2,6 +2,36 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "MGnify_2022_assembly_index_20261116": {
+      "schema": "mgnify_assembly_lists_v1",
+      "table": "protein_assemblies(protein_id INTEGER PRIMARY KEY, assembly_accessions TEXT NOT NULL)",
+      "source_rows": 1809629539,
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_assemblies.tsv.gz",
+      "source_bytes": 7738381187,
+      "source_md5": "819a585afddd13f99d5b01bcd0a5e7de",
+      "config": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/config.json",
+      "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/complete.json",
+      "validation_contract": "Full reconstructed source SHA-256 and row count equality, then 1000 exact protein batch results against source; source deletion occurs only after validation",
+      "production_complete": false,
+      "fixture_test_count": 25,
+      "tests": [
+        "test_mgnify_assembly_index",
+        "test_mgnify_legacy_probe",
+        "test_metadata_mapping",
+        "test_metadata_batch_retry"
+      ],
+      "scripts": {
+        "src/deepclust/index_mgnify_assemblies.cpp": "5725c58d0137cdb06e306f92f4b06c09c1f26a72d767a058379e7359022bbedc",
+        "scripts/deepclust/providers/mgnify/mgnify_assembly_index.py": "29c1639e6a92aeda42afe7d40173ce612179d9016168c99f02d7d3d77cd7414d",
+        "scripts/deepclust/providers/mgnify/probe_mgnify_legacy.py": "7991ed80ed14601d8bee8745379edca0ae3bec95a1de49607d4077af29d852fe",
+        "scripts/deepclust/retrieval/metadata_mapping.py": "ad2dd227b911aac0f56fc27f0ed89dad5bb7289585efc2e769719476ad23653d"
+      },
+      "validation_logs": [
+        "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/validation-tests.log",
+        "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/validation-upgrade-tests.log",
+        "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/historical/2022_05/assembly_index/validation-reader-tests.log"
+      ]
+    },
     "provider_figure_directories_20261116": {
       "reason": "Group IMG and MGnify figures by provider",
       "paths": {

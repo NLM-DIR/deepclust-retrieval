@@ -1814,6 +1814,21 @@ identifies 2026_07 as both the portal and FTP release. Thus the established
 comparison is **older protein IDs against current occurrence links**, not an
 established lag of our cached release behind the website.
 
+### Indexed historical assembly relationships
+
+The 2022_05 [assembly table](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_assemblies.tsv.gz)
+contains 1,809,629,539 rows: an unchanged MGYP ID and its semicolon-separated ERZ
+assembly list. It provides assembly relationships, not contig IDs or lengths.
+Its MD5 is `819a585afddd13f99d5b01bcd0a5e7de`.
+
+The indexed-table procedure stores these two fields in SQLite on VAST, keyed by
+protein ID. It retains every original assembly list and verifies complete
+source/table content equality before deleting the compressed source. Batch
+readers then use the table, with all source URLs and checksums retained for
+reacquisition. Historical-only matches are explicitly `assembly_only`; no
+contig, length or sequence is inferred. See the [database structure and import
+contract](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md#historical-protein-to-assembly-table).
+
 ### What a missing link means, and what explains it
 
 A missing link means the requested MGYP has **no row in the current local

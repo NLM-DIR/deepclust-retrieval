@@ -75,6 +75,57 @@ mapping entry point accepts `providers.mgnify.sqlite_index` and
 `sqlite_cache_kib`. Do not bypass its receipt requirement or label the current
 manual read-only analyses as completed publication validation.
 
+## Historical protein-to-assembly table
+
+The complete 2022_05 `mgy_assemblies.tsv.gz` contains two source fields:
+exact `MGYP` accession and a semicolon-separated list of `ERZ` assemblies.
+It contains no contig ID, name, length, coordinates, strand or sequence.
+The input has 1,809,629,539 rows and occupies 7,738,381,187 compressed bytes.
+Its MD5 is `819a585afddd13f99d5b01bcd0a5e7de`.
+
+Reacquire the original from the [official 2022 assembly table](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_assemblies.tsv.gz).
+The [release README](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt)
+and [publisher checksums](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/md5sum.txt)
+document its format and identity. The assembly list is indexed separately from
+the current contig tables, under `historical/2022_05/assembly_index/assemblies.sqlite`
+in the configured MGnify cache on VAST:
+
+```sql
+CREATE TABLE protein_assemblies (
+    protein_id INTEGER PRIMARY KEY,
+    assembly_accessions TEXT NOT NULL
+);
+```
+
+The numeric key is a lossless representation of the original 12-digit MGYP
+suffix; lookup results preserve the input accession. There is no old-to-new ID
+conversion. Each source assembly list is retained exactly, including repeated
+ERZ values and `NA` placeholders. The reader returns distinct valid assemblies
+and reports placeholders separately. Integer-primary-key lookup requires no
+second copy of the key index; all requested IDs are loaded together into an
+in-memory request table. The tiny `progress` table supports durable checkpoints.
+
+Build with `mgnify_assembly_index.py build --config CONFIG`; lookup with
+`mgnify_assembly_index.py lookup --index INDEX --ids PROTEIN_IDS --output TSV
+--cache-kib CACHE_KIB`. Configuration is external; see
+[`mgnify-assembly-index.example.json`](../config/mgnify-assembly-index.example.json).
+The C++ importer reads gzip directly, commits bounded batches and verifies
+source row order, exact accession syntax and assembly tokens. Before archive
+removal, it reconstructs every source row from the indexed table and requires
+matching SHA-256 and row count, then verifies a single 1,000-protein batch against
+the source sample. Failed validation retains the archive and withholds the
+completion receipt. Restart replays the compressed stream through the committed
+checkpoint; no decompressed TSV or external sort is created.
+
+`probe_mgnify_legacy.py` uses this completed table instead of redownloading or
+scanning the archive. A detected incomplete table stops lookup rather than
+redownloading its input. The main metadata mapper accepts
+`providers.mgnify.legacy_assembly_index`; for proteins with no current contig
+relationship it returns historical assembly parents with status `assembly_only`,
+reason `assembly_found_contig_unresolved`, and empty contig ID/length. These
+records are not counted as retrieved contigs or scaffold-length observations.
+Configure the table only after its completion receipt is published.
+
 ## Full-scaffold sequence retrieval
 
 ```mermaid

@@ -22,5 +22,7 @@
     ],
     "backoff_seconds": 2,
     "checkpoint_seconds": 15
-  }
+  },
+  "mapping_batch_size": 1000,
+  "sqlite_cache_kib": 65536
 }

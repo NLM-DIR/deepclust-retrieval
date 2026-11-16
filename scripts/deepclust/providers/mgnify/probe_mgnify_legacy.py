@@ -23,6 +23,36 @@ from scripts.deepclust.common.nucleotide_common import now,write_json
 from scripts.deepclust.common.script_config import ArgumentParser
 
 
+def indexed_assemblies(index_path, ids, output, receipt, batch_size, cache_kib, release, source):
+    from scripts.deepclust.providers.mgnify.mgnify_assembly_index import AssemblyIndex
+    index=AssemblyIndex(index_path,cache_kib)
+    if index.receipt['release']!=release or index.receipt['source']['md5']!=source['md5']:
+        index.close();raise ValueError('Assembly index belongs to a different release/source')
+    requested=matched=0;pending=[];seen=set()
+    try:
+        with ids.open() as inp,output.open('w') as out:
+            def flush():
+                nonlocal requested,matched
+                found,_=index.lookup(pending);requested+=len(pending)
+                for p,value in found.items():
+                    if value['found']:
+                        out.write(p+'\t'+value['raw_assembly_accessions']+'\n');matched+=1
+                pending.clear()
+            for line in inp:
+                value=line.strip()
+                if not re.fullmatch(r'\d{1,12}',value):raise ValueError('Expected numeric MGYP key')
+                key=int(value)
+                if key in seen:continue
+                seen.add(key)
+                pending.append('MGYP'+value.zfill(12))
+                if len(pending)==batch_size:flush()
+            if pending:flush()
+        result=dict(backend='indexed_assembly_table',requested_ids=requested,matched_rows=matched,matched_unique_ids=matched,
+                    source_rows=index.receipt['validation']['rows'],index=str(index_path),release=release)
+        write_json(receipt,result);return result
+    finally:index.close()
+
+
 def normalize_assemblies(source,output,separator):
     """Release-specific delimiters are explicit; raw rows remain untouched."""
     if not separator:raise ValueError('Assembly separator must be explicit')
@@ -51,6 +81,17 @@ def main():
             cache=ProjectCache(args.cache)
             project=cache.project(config['release'],metadata=dict(provider='MGnify',release=config['release']))
         for item in config['files']:
+            assembly_index=Path(item.get('assembly_index',args.cache/'assembly_index'))
+            if item['name']=='mgy_assemblies.tsv.gz' and (assembly_index/'manifest.json').exists():
+                if not (assembly_index/'complete.json').exists():
+                    raise RuntimeError('Assembly table build is not complete; do not redownload its source')
+                output=args.output/(item['name']+'.matches.tsv');receipt=args.output/(item['name']+'.scan.json')
+                stats=indexed_assemblies(assembly_index,args.ids,output,receipt,config['mapping_batch_size'],
+                                        config['sqlite_cache_kib'],config['release'],item)
+                result=dict(completed=now(),release=config['release'],source=item,scan=stats,
+                            index=str(assembly_index),ids_sha256=hashlib.sha256(args.ids.read_bytes()).hexdigest())
+                write_json(args.output/(item['name']+'.complete.json'),result);print(json.dumps(result),flush=True)
+                continue
             print(json.dumps(dict(updated=now(),stage='caching_legacy_metadata',file=item['name'],bytes=item['bytes'])),flush=True)
             if 'range_download' in config:
                 settings=dict(config['range_download'],url=item['url'],name=item['name'],bytes=item['bytes'],md5=item['md5'])

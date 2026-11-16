@@ -729,3 +729,21 @@ statuses match all 68 previous receipts exactly. The PNG was decoded and its
 first and final panels visually reviewed. Regeneration used saved histogram
 counts, with zero database queries; this is a presentation change, not a new
 metadata-retrieval or sequence-validation result.
+
+# Historical MGnify assembly-table validation
+
+Four fixtures in `test_mgnify_assembly_index.py` validate lossless import and
+indexed batch lookup, exact IDs, duplicate assembly values, `NA` placeholders,
+missing IDs, and rejection of IMG accessions. The source archive is removed only
+after complete table readback and source-sample comparison; lookup and a repeated
+completed-build command work without that archive. An assembly-only fallback
+keeps contig ID and length empty and does not count the result as a recovered
+contig. A later verified contig supersedes provisional assembly-only cache rows
+without retaining a false length gap. The legacy lookup route reads the table
+without an HTTP request or a source archive.
+
+A wrong expected source count and corrupted gzip CRC each fail the build, retain
+the source, and withhold completion. The 25 targeted assembly-table, historical
+lookup, metadata-mapping and retry tests passed. These fixtures verify the
+procedure; full-release validation is recorded separately in its completion
+receipt and must not be inferred from the fixture results.

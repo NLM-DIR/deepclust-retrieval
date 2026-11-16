@@ -84,6 +84,10 @@ For request errors, use [targeted recovery](references/error-recovery.md). Prese
 
 For pinned-release misses, use [the exact-ID and historical-metadata investigation procedure](references/metadata-misses.md).
 
+Historical assembly lookups use the common indexed 2022 assembly table once its
+completion receipt exists. Do not redownload its retired gzip; preserve exact
+MGYP IDs and report assembly-only matches separately from contig recovery.
+
 ## Keep test descriptions and PDF current
 
 When adding or changing tests, update the validation document and rebuild its PDF

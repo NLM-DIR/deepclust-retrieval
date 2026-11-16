@@ -34,7 +34,8 @@
       "mapping_batch_size": 1000,
       "scaffold_index": null,
       "sqlite_index": null,
-      "sqlite_cache_kib": 65536
+      "sqlite_cache_kib": 65536,
+      "legacy_assembly_index": null
     },
     "agnostos": {
       "enabled": true,

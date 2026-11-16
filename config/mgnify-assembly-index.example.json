@@ -1,0 +1,18 @@
+{
+  "release": "2022_05",
+  "source": {
+    "path": "/ABS/CACHE/historical/2022_05/range_objects/mgy_assemblies.tsv.gz/mgy_assemblies.tsv.gz",
+    "download_receipt": "/ABS/CACHE/historical/2022_05/range_objects/mgy_assemblies.tsv.gz/complete.json",
+    "url": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/mgy_assemblies.tsv.gz",
+    "bytes": 7738381187,
+    "md5": "819a585afddd13f99d5b01bcd0a5e7de"
+  },
+  "output_directory": "/ABS/CACHE/historical/2022_05/assembly_index",
+  "native_source": "/ABS/REPOSITORY/src/deepclust/index_mgnify_assemblies.cpp",
+  "compiler": "/usr/bin/g++",
+  "expected_rows": 1809629539,
+  "cache_kib": 262144,
+  "commit_rows": 1000000,
+  "benchmark_proteins": 1000,
+  "delete_source_after_validation": true
+}

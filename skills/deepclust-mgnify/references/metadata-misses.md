@@ -60,6 +60,39 @@ an independent positive control.
    lists and large source caches outside Git. State unknown source-removal reasons
    explicitly; current-release absence is not proof that original DNA is gone.
 
+## Group missing proteins by historical assembly
+
+The official historical `mgy_assemblies.tsv.gz` is an exact MGYP-to-ERZ
+crosswalk. It is sufficient for assembly grouping even though it contains no
+contig identifiers. Reuse the common historical cache, scan the requested IDs in
+one pass, retain all parent assemblies, and keep releases separate. To compare
+losses within an assembly, include the selected linked proteins as controls;
+label their status as "has a current link somewhere" unless the current
+occurrence in that same assembly was checked explicitly. Count unique proteins
+separately from protein-assembly links and preserve unknown assignments.
+
+Compare historical ERZs against the complete current occurrence-release assembly
+inventory, not only a hit-derived catalogue or the first assembly retained per
+scaffold. An ERZ absent from that inventory may still be a public ENA assembly.
+Use batched ENA analysis queries for status and source-file metadata.
+
+When an exact assembly is omitted by ENA search, request
+`https://www.ebi.ac.uk/ena/browser/api/xml/ERZ_ACCESSION`. Validate the returned
+analysis accession and inspect its `ENA-STATUS` attribute: HTTP 200 may contain
+a **SUPPRESSED** record. Preserve that explicit status instead of treating a
+successful HTTP response as evidence of a public record. Conversely, suppression
+does not prove file deletion: source FASTA locations supplied in the XML can
+remain accessible. Check the exact listed file URL with a bounded byte-range
+request before reporting file availability; record failures separately from
+record suppression. Do not infer a suppression reason or date from unrelated
+first-public/last-update fields.
+
+Keep one compact raw source-row match export and compact protein-assembly links.
+Do not repeat a potentially long multi-assembly source row for every normalized
+link. The optional legacy normalizer does that repetition; omit
+`assembly_separator` in its transfer/scan configuration when a separate grouped
+export already preserves the raw rows and all parent relationships.
+
 
 ## Existing historical assets
 
@@ -70,3 +103,15 @@ indexes and do not establish absence for new HMM protein lists. Keep inputs and
 releases separate. Current recovery counts and remaining integration work are
 maintained in the canonical report's MGnify section and consolidated evidence,
 not duplicated as live status in this procedure.
+
+## Indexed 2022 assembly lists
+
+For the entire downloaded 2022_05 assembly table, use
+`mgnify_assembly_index.py` and the common VAST cache's
+`historical/2022_05/assembly_index/`. It preserves exact MGYP IDs and original
+ERZ lists. `probe_mgnify_legacy.py` prefers the completed table, and the main
+metadata mapper accepts `legacy_assembly_index` as an assembly-only fallback.
+Never interpret these records as mapped contigs or infer a contig length.
+Do not redownload an archive retired after full table/source validation; reuse
+the table. The download URL, checksum, schema, deletion gate and batch commands
+are in [the database structure document](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md#historical-protein-to-assembly-table).

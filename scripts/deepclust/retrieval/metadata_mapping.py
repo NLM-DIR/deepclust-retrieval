@@ -54,7 +54,8 @@ def failure(error):
 def outcome(records=(), reason='', complete=True):
     records = list(records)
     return dict(records=records, reason=reason, complete=bool(complete),
-                status=('mapped' if all(r.get('nucleotide_length') for r in records) else 'length_unresolved')
+                status=('assembly_only' if all(r.get('sequence_kind')=='assembly_only' for r in records) else
+                        'mapped' if all(r.get('nucleotide_length') for r in records) else 'length_unresolved')
                 if records else 'unresolved')
 
 
@@ -108,7 +109,13 @@ class Store:
         # lengths are explicit errors, never silently replaced.
         old = self.get(scope, provider, protein)
         records = {}
-        for r in (old or {}).get('records', []) + value['records']:
+        combined=(old or {}).get('records', []) + value['records']
+        if any(r.get('nucleotide_id') for r in combined):
+            # Once verified contigs exist, provisional assembly-only rows must
+            # not keep their protein marked length-unresolved. The complete
+            # historical assembly relationships remain in the assembly index.
+            combined=[r for r in combined if r.get('sequence_kind')!='assembly_only']
+        for r in combined:
             key = (r['nucleotide_id'], r.get('taxon', ''), r.get('assembly', ''), r['sequence_kind'])
             previous = records.get(key)
             if previous and previous.get('nucleotide_length') and r.get('nucleotide_length'):
@@ -283,6 +290,26 @@ def img(proteins, settings, client, cfg, sources):
     return results
 
 
+def mgnify_assembly_fallback(results, settings, client):
+    """Assembly-only parents must never be reported as recovered contigs."""
+    if not settings.get('legacy_assembly_index'):return results
+    missing=[p for p,v in results.items() if not v['records']]
+    if not missing:return results
+    if not hasattr(client,'_mgnify_assemblies'):
+        from scripts.deepclust.providers.mgnify.mgnify_assembly_index import AssemblyIndex
+        client._mgnify_assemblies=AssemblyIndex(settings['legacy_assembly_index'],settings['sqlite_cache_kib'])
+    index=client._mgnify_assemblies;found,stats=index.lookup(missing)
+    for p,value in found.items():
+        if not value['assembly_accessions']:continue
+        evidence=dict(method='MGnify_historical_assembly_table',release=index.receipt['release'],
+                      source=index.receipt['source'],missing_assembly_tokens=value['missing_assembly_tokens'])
+        results[p]=outcome([dict(nucleotide_id='',nucleotide_length=None,assembly=a,
+                                sequence_kind='assembly_only',evidence=evidence) for a in value['assembly_accessions']],
+                           'assembly_found_contig_unresolved',complete=False)
+    print(json.dumps(dict(stage='legacy_assembly_lookup',**stats)),flush=True)
+    return results
+
+
 def mgnify(proteins, settings, client, cfg, sources):
     release = sources['mgnify_bulk_mapping.py']['RELEASE']
     if settings.get('sqlite_index') or settings.get('scaffold_index') or settings.get('global_index'):
@@ -320,7 +347,7 @@ def mgnify(proteins, settings, client, cfg, sources):
                 'full_contig_length_missing' if missing_length else ('' if records else 'not_present_in_pinned_release'))
             results[p] = outcome(records, reason, not errors and not missing_length)
         print(json.dumps(dict(stage='global_index_lookup', **stats)), flush=True)
-        return results
+        return mgnify_assembly_fallback(results,settings,client)
     index = Path(settings['cache']) / ('occurrences.' + release + '.sqlite')
     results = {}
     for p in proteins:
@@ -353,7 +380,7 @@ def mgnify(proteins, settings, client, cfg, sources):
         missing = any(not r['nucleotide_length'] for r in records)
         results[p] = outcome(records, reason or ('full_contig_length_not_in_API_metadata' if missing else ''),
                              bool(records) and not missing and indexed)
-    return results
+    return mgnify_assembly_fallback(results,settings,client)
 
 
 ADAPTERS = dict(agnostos=agnostos, nr=nr, jgi=img, mgnify=mgnify)
@@ -449,6 +476,9 @@ def worker(provider, proteins, cfg, sources, defaults, cache_root, scope, output
             print(json.dumps(dict(provider=provider, processed=min(start+size,len(proteins)),
                                   total=len(proteins), updated=common.now())), flush=True)
     finally:
+        for name in ('_mgnify_index','_mgnify_assemblies'):
+            index=getattr(client,name,None)
+            if index is not None:index.close()
         client.session.close(); store.close()
 
 
@@ -506,6 +536,7 @@ def export(rows, store, scopes, output):
             if (protein, provider) not in unique:
                 unique.add((protein, provider)); counts[provider]['proteins'] += 1
                 counts[provider]['mapped_with_length' if value['status']=='mapped' else 'unresolved'] += 1
+                if value['status']=='assembly_only':counts[provider]['assembly_only'] += 1
                 if not value['complete']: counts[provider]['incomplete_metadata_lookup'] += 1
             for r in value['records'] or [{}]:
                 row = dict(input_row=number, protein_id=protein, provider=provider, status=value['status'], reason=value['reason'])
