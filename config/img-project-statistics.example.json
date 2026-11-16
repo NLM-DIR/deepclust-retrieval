@@ -1,0 +1,65 @@
+{
+  "output_directory": "/ABS/OUTPUT_DIRECTORY",
+  "output_statistics": "/ABS/OUTPUT_STATISTICS",
+  "reuse_html": true,
+  "mapping": {
+    "source_settings": "/ABS/SOURCE_SETTINGS",
+    "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+    "cookie_file": "/ABS/COOKIE_FILE",
+    "timeout": [
+      15,
+      90
+    ],
+    "max_hops": 4,
+    "request_interval": 1,
+    "mapping_workers": 10,
+    "retry_delays_seconds": [
+      30,
+      60,
+      120
+    ],
+    "mapping_cache": "/ABS/MAPPING_CACHE",
+    "mapping_cache_timeout_seconds": 30,
+    "read_mapping_cache": true,
+    "request_log": "/ABS/REQUEST_LOG",
+    "mapping_batch_size": 50
+  },
+  "projects": [
+    {
+      "gold": "Ga0006571",
+      "taxon": "3300003330",
+      "name": "AR20-1-R",
+      "project_type": "Metatranscriptome Analysis"
+    },
+    {
+      "gold": "Ga0006573",
+      "taxon": "3300003329",
+      "name": "AR20-3-R",
+      "project_type": "Metatranscriptome Analysis"
+    },
+    {
+      "gold": "Ga0006564",
+      "taxon": "3300002523",
+      "name": "AR20-1-D",
+      "project_type": "Metagenome Analysis"
+    },
+    {
+      "gold": "Ga0006566",
+      "taxon": "3300002542",
+      "name": "AR20-3-D",
+      "project_type": "Metagenome Analysis"
+    }
+  ],
+  "queries": {
+    "genome": {
+      "section": "TaxonDetail",
+      "page": "taxonDetail",
+      "taxon_oid": "{taxon}"
+    },
+    "length_distribution": {
+      "section": "MetaDetail",
+      "page": "seqLengthScaffoldDist",
+      "taxon_oid": "{taxon}"
+    }
+  }
+}

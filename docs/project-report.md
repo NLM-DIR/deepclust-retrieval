@@ -1525,6 +1525,27 @@ The single mapping command now checks the indexed project catalogue, validates c
 
 Reproduction uses `compare_img_project_lists.py` and its `project_type_summary` function with the completed DeepClust project-label inventory and the pinned GOLD SQLite catalogue. `download_img_catalogue.py --root IMG_CACHE --refresh` refreshes the two public exports and replaces the index after a successful rebuild. Exact source fingerprints, catalogue receipt, counts and validation evidence are in `IMG_public_catalogue_and_project_types_20261116` in the consolidated evidence file.
 
+### Complete-project length comparison: RNA versus DNA
+
+IMG exposes project-wide statistics without downloading sequence files. The `TaxonDetail` statistics tab gives assembled scaffold count and total bases. The `MetaDetail` action `seqLengthScaffoldDist` gives ten native length intervals and their counts. For the four projects below, these bin counts sum exactly to each project's entire assembled-scaffold count; this comparison is not selected by protein hits.
+
+Two sample labels from the same Joint BioEnergy Institute AR20 study have corresponding RNA and DNA projects:
+
+| Sample | Analysis type | Scaffolds | Mean length, nt | Last bin upper bound, nt |
+|---|---|---:|---:|---:|
+| AR20-1-R | Metatranscriptome | 263,017 | 600 | 52,515 |
+| AR20-3-R | Metatranscriptome | 126,692 | 845 | 61,120 |
+| AR20-1-D | Metagenome | 245,855 | 1,421 | 154,096 |
+| AR20-3-D | Metagenome | 123,112 | 1,411 | 456,306 |
+
+Mean lengths are lower in both RNA projects: the corresponding DNA/RNA mean ratios are 2.37 for AR20-1 and 1.67 for AR20-3. This describes two sample pairs, not a database-wide effect. The reported lower bin bounds differ (RNA 150 nt; DNA 200 nt), and assembly/protocol differences also affect the comparison.
+
+![Complete project scaffold-length comparison](../figures/img-project-lengths/paired_RNA_DNA_scaffold_lengths.png)
+
+The figure preserves IMG's bins, whose boundaries differ by project. Counts per bin are not comparable density estimates. No median, quantile, fine logarithmic histogram or formal distribution test is reconstructed from these coarse bins. The dashed means use exact totals, not bin midpoints. Per-scaffold lengths or full nucleotide files are needed for a common fine-bin comparison. These results establish metadata availability, not sequence-download completion.
+
+Source pages: [AR20-1-R](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300003330), [AR20-3-R](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300003329), [AR20-1-D](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300002523), [AR20-3-D](https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300002542). An authenticated IMG browser session may be required. The source HTML, exact intervals, counts and fingerprints are retained in the common project-metadata cache and consolidated evidence.
+
 ### Original assembled-FASTA recovery for the 21 missing records
 
 All 21 original scaffold names were resolved from current official detail pages

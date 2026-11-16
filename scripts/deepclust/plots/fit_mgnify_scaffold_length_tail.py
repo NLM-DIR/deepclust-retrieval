@@ -86,7 +86,8 @@ def run(config):
         fig.text(.5,.91,f"{receipt['proteins_with_valid_lengths']:,} of {receipt['selected_proteins']:,} selected proteins mapped  |  "
                  f"{receipt['plotted_links']:,} protein–scaffold links",ha='center',fontsize=11)
         fig.text(.5,.87,subtitle,ha='center',fontsize=10,color='#444444')
-        fig.text(.5,.026,f"MGnify {cfg['metadata_release']}; {len(counts)} logarithmic length bins; one count per protein–scaffold link.\n"
+        source_label=cfg.get('source_label') or f"MGnify {cfg['metadata_release']}"
+        fig.text(.5,.026,f"{source_label}; {len(counts)} logarithmic length bins; one count per protein–scaffold link.\n"
                  'Fit: unweighted OLS on nonempty bins from the peak onward. N = links per bin; L = length (bp).\n'
                  'Full-scaffold metadata lengths; neither DNA-download completion nor a formal power-law test.',
                  ha='center',fontsize=9,color='#444444')

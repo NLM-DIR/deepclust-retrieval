@@ -2,6 +2,324 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_four_project_scaffold_length_comparison_20261116": {
+      "projects": [
+        {
+          "gold": "Ga0006571",
+          "taxon": "3300003330",
+          "name": "AR20-1-R",
+          "project_type": "Metatranscriptome Analysis",
+          "scaffolds": 263017,
+          "bases": 157759216,
+          "bins": [
+            {
+              "low": 150,
+              "high": 5385,
+              "count": 261359
+            },
+            {
+              "low": 5386,
+              "high": 10621,
+              "count": 1351
+            },
+            {
+              "low": 10622,
+              "high": 15857,
+              "count": 222
+            },
+            {
+              "low": 15858,
+              "high": 21093,
+              "count": 52
+            },
+            {
+              "low": 21094,
+              "high": 26329,
+              "count": 21
+            },
+            {
+              "low": 26330,
+              "high": 31565,
+              "count": 4
+            },
+            {
+              "low": 31566,
+              "high": 36801,
+              "count": 3
+            },
+            {
+              "low": 36802,
+              "high": 42037,
+              "count": 2
+            },
+            {
+              "low": 42038,
+              "high": 47273,
+              "count": 2
+            },
+            {
+              "low": 47274,
+              "high": 52515,
+              "count": 1
+            }
+          ],
+          "mean_length": 599.8061570164666,
+          "counts_reconcile": true,
+          "binned_count": 263017,
+          "stats_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300003330",
+          "length_distribution_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300003330",
+          "html_sha256": {
+            "genome": "55dc4a84f2c96ac401d03b5e8e42cbe19d1727580edf4b52ae2b01adda6e2b3b",
+            "length_distribution": "a08754142f260252517b8c08dc2e8cd0d8ba7403317d38706aaa3a4b1da7ae25"
+          }
+        },
+        {
+          "gold": "Ga0006573",
+          "taxon": "3300003329",
+          "name": "AR20-3-R",
+          "project_type": "Metatranscriptome Analysis",
+          "scaffolds": 126692,
+          "bases": 107110060,
+          "bins": [
+            {
+              "low": 150,
+              "high": 6246,
+              "count": 125090
+            },
+            {
+              "low": 6247,
+              "high": 12343,
+              "count": 1258
+            },
+            {
+              "low": 12344,
+              "high": 18440,
+              "count": 226
+            },
+            {
+              "low": 18441,
+              "high": 24537,
+              "count": 65
+            },
+            {
+              "low": 24538,
+              "high": 30634,
+              "count": 23
+            },
+            {
+              "low": 30635,
+              "high": 36731,
+              "count": 14
+            },
+            {
+              "low": 36732,
+              "high": 42828,
+              "count": 9
+            },
+            {
+              "low": 42829,
+              "high": 48925,
+              "count": 2
+            },
+            {
+              "low": 48926,
+              "high": 55022,
+              "count": 3
+            },
+            {
+              "low": 55023,
+              "high": 61120,
+              "count": 2
+            }
+          ],
+          "mean_length": 845.4366495122028,
+          "counts_reconcile": true,
+          "binned_count": 126692,
+          "stats_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300003329",
+          "length_distribution_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300003329",
+          "html_sha256": {
+            "genome": "2e07846ebfd4adbce21e2a412cafa1c0fceca434ef16b20a3ae5432c9bb9b633",
+            "length_distribution": "4e9b00109d835cca0ce35f7684243adf09dcca75dbf1dcaa0d6e5db9b08bf4b2"
+          }
+        },
+        {
+          "gold": "Ga0006564",
+          "taxon": "3300002523",
+          "name": "AR20-1-D",
+          "project_type": "Metagenome Analysis",
+          "scaffolds": 245855,
+          "bases": 349365063,
+          "bins": [
+            {
+              "low": 200,
+              "high": 15588,
+              "count": 244085
+            },
+            {
+              "low": 15589,
+              "high": 30977,
+              "count": 1289
+            },
+            {
+              "low": 30978,
+              "high": 46366,
+              "count": 310
+            },
+            {
+              "low": 46367,
+              "high": 61755,
+              "count": 92
+            },
+            {
+              "low": 61756,
+              "high": 77144,
+              "count": 40
+            },
+            {
+              "low": 77145,
+              "high": 92533,
+              "count": 20
+            },
+            {
+              "low": 92534,
+              "high": 107922,
+              "count": 10
+            },
+            {
+              "low": 107923,
+              "high": 123311,
+              "count": 4
+            },
+            {
+              "low": 123312,
+              "high": 138700,
+              "count": 3
+            },
+            {
+              "low": 138701,
+              "high": 154096,
+              "count": 2
+            }
+          ],
+          "mean_length": 1421.020776473938,
+          "counts_reconcile": true,
+          "binned_count": 245855,
+          "stats_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300002523",
+          "length_distribution_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300002523",
+          "html_sha256": {
+            "genome": "7b0c1bc5e5bfc0fb5eb5713b98b09984cf586f3f2ec19234e02c91558937d928",
+            "length_distribution": "0a51dccba57298e8c26a5602fac7c7de3dbf632da5e50612f67d08270a28082e"
+          }
+        },
+        {
+          "gold": "Ga0006566",
+          "taxon": "3300002542",
+          "name": "AR20-3-D",
+          "project_type": "Metagenome Analysis",
+          "scaffolds": 123112,
+          "bases": 173711512,
+          "bins": [
+            {
+              "low": 200,
+              "high": 45809,
+              "count": 122839
+            },
+            {
+              "low": 45810,
+              "high": 91419,
+              "count": 202
+            },
+            {
+              "low": 91420,
+              "high": 137029,
+              "count": 47
+            },
+            {
+              "low": 137030,
+              "high": 182639,
+              "count": 13
+            },
+            {
+              "low": 182640,
+              "high": 228249,
+              "count": 5
+            },
+            {
+              "low": 228250,
+              "high": 273859,
+              "count": 4
+            },
+            {
+              "low": 273860,
+              "high": 319469,
+              "count": 0
+            },
+            {
+              "low": 319470,
+              "high": 365079,
+              "count": 1
+            },
+            {
+              "low": 365080,
+              "high": 410689,
+              "count": 0
+            },
+            {
+              "low": 410690,
+              "high": 456306,
+              "count": 1
+            }
+          ],
+          "mean_length": 1411.0038988888166,
+          "counts_reconcile": true,
+          "binned_count": 123112,
+          "stats_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300002542",
+          "length_distribution_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaDetail&page=seqLengthScaffoldDist&taxon_oid=3300002542",
+          "html_sha256": {
+            "genome": "c502e11cd2fa6544a75c00ff0edad988894d1619b5034e04b520c22c509da269",
+            "length_distribution": "bc6de202049e3fa410c36b84dc8b3bd46257ec3edf9bb3359dc49588ca4899c8"
+          }
+        }
+      ],
+      "source": "IMG TaxonDetail and MetaDetail seqLengthScaffoldDist",
+      "scope": "All assembled scaffolds; native provider bins, no within-bin interpolation",
+      "plot_configuration": {
+        "statistics": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/project_length_comparison/validated_statistics.json",
+        "taxon_order": [
+          "3300003330",
+          "3300002523",
+          "3300003329",
+          "3300002542"
+        ],
+        "figure_inches": [
+          12,
+          9
+        ],
+        "dpi": 180,
+        "colors": {
+          "Metatranscriptome Analysis": "#228833",
+          "Metagenome Analysis": "#4477AA"
+        },
+        "title": "IMG scaffold lengths: metatranscriptomes versus metagenomes",
+        "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/img-project-lengths/paired_RNA_DNA_scaffold_lengths.png",
+        "subtitle": "Same study, paired sample labels AR20-1 and AR20-3; all assembled scaffolds",
+        "footer": "IMG native 10-bin histograms: bin boundaries differ between projects; heights are counts per provider bin.\nDashed lines: exact means from total bases / scaffold count. RNA bins start at 150 nt; DNA bins start at 200 nt.\nSource: IMG statistics pages. No sequence download, estimated median, or within-bin reconstruction."
+      },
+      "method": "All assembled scaffolds: native IMG ten-bin histograms, no within-bin interpolation; means from bases/count",
+      "validation": {
+        "all_four_count_totals_reconciled": true,
+        "fixture_tests": 2,
+        "sequence_downloads": 0
+      },
+      "inputs": {
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/project_length_comparison/validated_statistics.json": "69b060b6d23e55f95dc01ca68e677d0c189b58a58c60ea4d9e1da808b976633e",
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/project_length_comparison/plot.config.json": "f2c3aff9f0ac16a8cdd9e7dfd8c40f2728993256c61a6a121d9d11200a18d67c",
+        "scripts/deepclust/providers/img/img_project_statistics.py": "d23ee4a8a5d9794f95e05e64bf5cddcd283fed4f9c7ed22c1b48f4dcf1d5c89a",
+        "scripts/deepclust/plots/plot_img_project_lengths.py": "7adbdad163b2e5637a13fdbe578e6893a473f6abff272f2ec1f2c25484516268",
+        "tests/test_img_length_reports.py": "ca637a5507c8d3b201f28030ef54b10c64db8b903789a8e8d14b279637438872",
+        "figures/img-project-lengths/paired_RNA_DNA_scaffold_lengths.png": "e9ed9f232fa2ddfc7770f136856cf1ea9e8c1e7ab71ec9828f07af60e41cf40d"
+      }
+    },
     "IMG_public_catalogue_and_project_types_20261116": {
       "catalogue": {
         "status": "complete",

@@ -1,0 +1,22 @@
+{
+  "statistics": "/ABS/STATISTICS",
+  "taxon_order": [
+    "3300003330",
+    "3300002523",
+    "3300003329",
+    "3300002542"
+  ],
+  "figure_inches": [
+    12,
+    9
+  ],
+  "dpi": 180,
+  "colors": {
+    "Metatranscriptome Analysis": "#228833",
+    "Metagenome Analysis": "#4477AA"
+  },
+  "title": "IMG scaffold lengths: metatranscriptomes versus metagenomes",
+  "output_png": "/ABS/OUTPUT_PNG",
+  "subtitle": "Same study, paired sample labels AR20-1 and AR20-3; all assembled scaffolds",
+  "footer": "IMG native 10-bin histograms: bin boundaries differ between projects; heights are counts per provider bin.\nDashed lines: exact means from total bases / scaffold count. RNA bins start at 150 nt; DNA bins start at 200 nt.\nSource: IMG statistics pages. No sequence download, estimated median, or within-bin reconstruction."
+}

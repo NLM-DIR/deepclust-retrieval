@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "model": "MODEL_NAME",
+      "expected_hit_rows": 1
+    }
+  ],
+  "hits": "/ABS/HITS",
+  "completion_receipt": "/ABS/COMPLETION_RECEIPT",
+  "output_directory": "/ABS/OUTPUT_DIRECTORY",
+  "retrieval_script": "/ABS/RETRIEVAL_SCRIPT",
+  "mapping_config": "/ABS/MAPPING_CONFIG",
+  "metadata_cache": "/ABS/METADATA_CACHE",
+  "progress_rows": 5000000,
+  "figure_directory": "/ABS/FIGURE_DIRECTORY",
+  "figure_filename_template": "{model}_IMG_full_scaffold_lengths.png",
+  "title_template": "{model}: IMG full scaffold-length distribution",
+  "plot": {
+    "histogram_bins": 60,
+    "percentiles": [
+      25,
+      50,
+      75,
+      90,
+      95,
+      99
+    ],
+    "figure_inches": [
+      11,
+      7
+    ],
+    "dpi": 180,
+    "color": "#277da8",
+    "protein_scope": "full cluster-member hits",
+    "source_label": "IMG/GOLD project metadata"
+  },
+  "regression": {
+    "line_color": "#ce561c",
+    "line_width": 2.4,
+    "output_receipt": "/ABS/OUTPUT/regressions.json"
+  }
+}

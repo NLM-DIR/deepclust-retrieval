@@ -560,3 +560,24 @@ Capture planned versus actual storage in the run receipt and consolidated eviden
 When provider tests are added or changed, update the shared validation description
 and rebuild its PDF in the same change. Follow the test documentation and PDF
 updates section in the shared batch contract; describe actual checks and their limits.
+
+
+## Whole-project scaffold-length statistics
+
+Before downloading entire assemblies solely for a length histogram, check the
+IMG `TaxonDetail` statistics tab and `MetaDetail&page=seqLengthScaffoldDist`
+with the exact `taxon_oid`. The existing browser session can retrieve these.
+`img_project_statistics.py` validates the taxon, complete scaffold count, bases
+and native histogram bins; `plot_img_project_lengths.py` plots their saved counts.
+Use explicit external project/config paths. All four tested AR20 RNA/DNA projects
+have native-bin counts equal to the full assembled-scaffold count. These are only
+ten coarse bins, with project-specific boundaries. Do not interpolate lengths,
+claim medians or rebin them as if exact per-scaffold lengths were available.
+Mean = total bases / scaffold count. These statistics do not prove FASTA access.
+The authenticated Data Portal route and tape staging remain independent.
+
+For model-selected length distributions, `plot_img_model_lengths.py` streams the
+completed full hit table once, maps the combined requested protein list with
+`retrieve_nucleotides.py --mapping-only`, reuses permanent caches, and counts each
+unique protein/scaffold relationship per model. Reuse the MGnify plotting style;
+project-wide and hit-selected distributions have different denominators.
