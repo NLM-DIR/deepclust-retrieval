@@ -1,5 +1,15 @@
 # MGnify: current retrieval procedure
 
+## Protein IDs remain unchanged
+
+The user explicitly instructed: **“proteinID never changing”**. Preserve the
+exact supplied protein ID across caches, current lookups and historical mapping
+files. Match the same ID directly; do not infer renamed IDs, invent an old-to-new
+map, or substitute another accession. “Old mapping” means an older mapping file
+for the same protein IDs, not an identifier conversion. Identify the actual
+file and provider before using it; do not apply an MGnify map to IMG IDs. A
+missing mapping does not establish that a protein ID changed or was deleted.
+
 ## First rule: user decisions and database storage
 
 The user explicitly requires: **Never decide anything without asking. Never guess.**
