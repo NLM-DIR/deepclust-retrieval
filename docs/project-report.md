@@ -1495,6 +1495,25 @@ were around 316/minute. These measurements explain the observed throughput;
 they are not a guaranteed future service rate. Final queue counts and validation
 are recorded in section 3, rather than repeated as minute-by-minute progress.
 
+### Source projects for missing model-selected scaffolds
+
+For the **271 proteins without scaffold lengths** in the ten-model IMG analysis,
+exact-ID checks assigned **41 proteins to 10 IMG assembly projects**; 34 of these
+project assignments were recovered by a separate 34-ID Gene ID search. The
+remaining **230 proteins** have no verified source project: 192 `loc_` IDs, 23
+numeric IDs and 15 other named IDs. The authenticated `loc_` search returned an
+incomplete Loading page; numeric and named batches returned no exact matches.
+These observations do not establish deletion.
+
+The project counts are Ga0005849: **19**; Ga0005848: **7**; Ga0008901: **7**;
+Ga0007284: **2**; and Ga0005347, Ga0005349, Ga0005352, Ga0005350, Ga0007285,
+Ga0007283: **1 each**. These are counts of requested proteins with missing
+scaffolds, not total project proteins or newly recovered nucleotide records.
+All ten project identities and descriptions were verified on IMG TaxonDetail;
+exact protein/taxon mappings and project metadata are retained in the common
+caches. Source links, descriptions and per-protein export fingerprints are in
+`IMG_missing_scaffold_projects_20261116` in the consolidated evidence.
+
 ### Protein identifier formats across the full IMG dataset
 
 This census covers **all 19,388,011,922 DeepClust sequence-Parquet rows**, selecting
