@@ -50,8 +50,8 @@
     },
     {
       "id": "10-mgnify",
-      "title": "MGnify occurrences and source assemblies",
-      "start": "## MGnify: complete occurrence lookup, source assemblies and release misses"
+      "title": "MGnify releases, missing links and contig retrieval",
+      "start": "## MGnify: protein-to-contig links, release differences and retrieval results"
     },
     {
       "id": "11-metaclust",

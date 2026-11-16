@@ -1678,150 +1678,285 @@ Cache: `${IMG_VR_CACHE}/`. `imgvr_cached_contigs.py` connects protein-membership
 
 ### Source-project access limitations
 
-## MGnify: complete occurrence lookup, source assemblies and release misses
+## MGnify: protein-to-contig links, release differences and retrieval results
 
-### Result sets and counting units
+### Release provenance: older proteins, current links
 
-The results below describe different input sets: the original sequence-search
-retrieval, the cleaned shared-search subset, representative HMM selections, and full cluster-member HMM selections.
-Their protein counts must not be combined. A scaffold mapping establishes a
-parent relationship and metadata length; it does not establish that nucleotide
-FASTA has been downloaded. Several proteins can share a scaffold, and a protein
-can have multiple scaffold links.
+We search proteins retained in DeepClust and resolve their original MGYP
+accessions against a newer MGnify occurrence inventory. These are different
+snapshots; the DeepClust cluster representative is not necessarily a current
+MGnify cluster representative.
 
-### Global metadata and representative HMM results
+| Resource | Release / provenance |
+|:--|:--|
+| MGnify proteins used to construct DeepClust | **2022_05**, with **1,977,479,951 input sequences** listed in DeepClust Supplementary Table 4 |
+| Protein-to-contig metadata behind our SQLite index | **2026_07** |
+| MGnify protein portal and latest published bulk release | **2026_07**, according to MGnify's resource documentation checked in November 2026 |
 
-The normalized `2026_07` SQLite database contains **3,710,587,142 scaffold rows**
-and **8,548,176,522 distinct protein–scaffold links**, occupying **479.21 GB**.
-It retains one first-observed name, length, assembly and pipeline description
-per scaffold ID. Alternative descriptions and assembly associations are not
-merged by that selection. The original metadata had 19 fields; their names and
-pinned reacquisition URL are preserved in the
-[database-structure document](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md).
-These are metadata tables, not a nucleotide sequence database.
+[DeepClust Supplementary Table 4](https://static-content.springer.com/esm/art%3A10.1038%2Fs41592-026-03030-z/MediaObjects/41592_2026_3030_MOESM1_ESM.pdf)
+provides the MGnify-specific release. The paper's Methods gives a broader
+March–April 2022 collection window, slightly inconsistent with the May release
+label; the exact MGnify download day is not documented. The
+[MGnify 2022_05 README](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt)
+lists 2,477,479,951 sequences for that published release, 500 million more than
+the DeepClust source-table count. The reason for that count discrepancy has not
+been established, so the source table does not prove inclusion of every record
+in the release. Publication of DeepClust in 2026 does not make its source proteins
+2026 data.
 
-Completed MGnify representative-hit analyses used model-specific GA thresholds
-from the 68-model recombinase library:
+The [current MGnify documentation](https://docs.mgnify.org/src/docs/mgnify-proteins.html)
+identifies 2026_07 as both the portal and FTP release. Thus the established
+comparison is **older protein IDs against current occurrence links**, not an
+established lag of our cached release behind the website.
 
-| Model | Selected proteins | Proteins with scaffold lengths | No link in selected metadata | Protein–scaffold links | Median scaffold length |
+### What a missing link means, and what explains it
+
+A missing link means the requested MGYP has **no row in the current local
+protein-to-contig link table**. It is different from a known contig with an
+invalid length, an unavailable assembly download, or a nucleotide FASTA not yet
+cached. Changing a download route cannot repair an absent identifier relationship.
+
+There are two independently observed gaps:
+
+- **Historical metadata gaps.** The 2022_05 README explicitly states that a subset
+  of sequences had no associated metadata, including no FL flag, biome or ERZ
+  assembly association. For **MGYP000025871056**, the archived 2022 amino-acid
+  sequence matches the supplied DeepClust sequence, its header lacks FL, and the
+  2019 assembly table supplies **ERZ650754**. This demonstrates a source-metadata
+  gap for that accession; it does not assign this cause to every HMM hit.
+- **Exact accessions absent from the newer sequence release.** For the original
+  sequence-search retrieval set, a complete candidate ID-column scan found all
+  **7,882 metadata-missing IDs absent from the 2026_07 sequence Parquet**, with ten
+  known-present controls recovered. This establishes a difference in accession
+  inventories for that set. It does not establish why MGnify omitted those IDs,
+  whether identical amino-acid sequences exist under other IDs, or whether the
+  original assemblies remain accessible.
+
+For the new HMM selections, the all-model audit below tests **link-table
+membership**, not membership in the separate sequence catalogue. Historical
+metadata omission, later reprocessing or catalogue changes are possible
+explanations, but their contributions have not been measured for this set.
+No provider removal reason has been established for each missing HMM accession.
+Use the label **“no contig link in MGnify 2026_07”**, rather than “dead protein.”
+
+The website is not an exhaustive membership test. MGnify's
+[Proteins API documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-api.html)
+states that detailed records are for current MGnify cluster representatives;
+a 302 can identify a replacement representative, while a 404 means no such
+representative record. A successful HTML response alone is also not proof of a
+protein record. Live checks demonstrate why this distinction matters:
+
+| Accession | Link in local 2026_07 table | Live protein API result |
+|:--|:--|:--|
+| MGYP000000000481 | Absent | 404, no redirect |
+| MGYP000000001643 | Present | 404, no redirect |
+| MGYP000000002099 | Present | 404, no redirect |
+| MGYP000261684433 | Not part of this local sample; API connectivity control | 200, one occurrence |
+
+Four sampled missing Phage_integrase IDs returned 404; the table shows one.
+Both sampled linked IDs also returned 404, while the control returned valid JSON.
+This small diagnostic sample is not a population estimate. Earlier checks of
+MGYP000000509257, MGYP000000532736 and MGYP000000599094 returned API records with
+contig names matching the local mappings and lengths of 866, 1,614 and 2,209 bp.
+
+### Full cluster-member HMM results: all models and unique total
+
+These results use the completed 68-model scan of full members of the selected
+DeepClust clusters, with model-specific GA thresholds. They are not a new scan
+of every protein in current MGnify or of all DeepClust clusters. A protein can
+match several models. Within each model, each MGYP is counted once; the overall
+unique total counts it once across all models.
+
+**Across all models: 3,881,811 of 16,777,998 unique MGnify proteins have no contig link (23.14%). 12,896,187 have at least one link.**
+
+| Model | MGnify proteins | With links | Missing links | Missing % |
+|:--|--:|--:|--:|--:|
+| Phage_integrase | 4,939,935 | 3,820,415 | 1,119,520 | 22.66 |
+| rve | 1,785,610 | 1,415,338 | 370,272 | 20.74 |
+| DDE_Tnp_1 | 1,621,200 | 1,285,634 | 335,566 | 20.70 |
+| ser_lsr | 1,023,022 | 748,730 | 274,292 | 26.81 |
+| rve_3 | 923,932 | 741,416 | 182,516 | 19.75 |
+| Relaxase | 856,660 | 619,425 | 237,235 | 27.69 |
+| DDE_Tnp_IS66 | 650,414 | 506,273 | 144,141 | 22.16 |
+| Transposase_20 | 641,081 | 502,279 | 138,802 | 21.65 |
+| DEDD_Tnp_IS110 | 639,767 | 494,191 | 145,576 | 22.75 |
+| Transposase_mut | 624,199 | 487,932 | 136,267 | 21.83 |
+| Int_Tn916 | 533,154 | 396,155 | 136,999 | 25.70 |
+| rve_2 | 526,131 | 414,543 | 111,588 | 21.21 |
+| Int_CTnDOT | 476,451 | 353,075 | 123,376 | 25.89 |
+| DDE_Tnp_1_6 | 421,252 | 325,781 | 95,471 | 22.66 |
+| DDE_Tnp_ISL3 | 412,994 | 317,029 | 95,965 | 23.24 |
+| PDDEXK_2 | 386,656 | 281,914 | 104,742 | 27.09 |
+| OrfB_IS605 | 378,600 | 281,479 | 97,121 | 25.65 |
+| Mob_Pre | 365,130 | 261,641 | 103,489 | 28.34 |
+| MobA_MobL | 348,922 | 249,289 | 99,633 | 28.55 |
+| huh_y1 | 293,206 | 222,009 | 71,197 | 24.28 |
+| DDE_Tnp_IS240 | 286,813 | 230,310 | 56,503 | 19.70 |
+| DDE_3 | 264,405 | 210,147 | 54,258 | 20.52 |
+| Xer | 257,240 | 209,728 | 47,512 | 18.47 |
+| huh_y2 | 206,632 | 161,390 | 45,242 | 21.89 |
+| DDE_Tnp_1_4 | 205,569 | 166,277 | 39,292 | 19.11 |
+| DDE_Tnp_1_3 | 174,046 | 136,842 | 37,204 | 21.38 |
+| ser_ce | 164,420 | 132,325 | 32,095 | 19.52 |
+| DDE_Tnp_IS1595 | 144,825 | 113,316 | 31,509 | 21.76 |
+| DDE_5 | 143,160 | 111,636 | 31,524 | 22.02 |
+| DDE_Tnp_1_2 | 140,083 | 111,126 | 28,957 | 20.67 |
+| cas1 | 136,286 | 105,560 | 30,726 | 22.55 |
+| Transposase_31 | 125,640 | 89,709 | 35,931 | 28.60 |
+| DDE_Tnp_4 | 97,449 | 73,123 | 24,326 | 24.96 |
+| DDE_Tnp_Tn3 | 93,549 | 80,213 | 13,336 | 14.26 |
+| ser_tn | 49,099 | 36,926 | 12,173 | 24.79 |
+| TrwC | 47,688 | 37,832 | 9,856 | 20.67 |
+| Int_SXT | 45,620 | 36,977 | 8,643 | 18.95 |
+| DDE_Tnp_ISAZ013 | 44,177 | 35,532 | 8,645 | 19.57 |
+| DDE_Tnp_2 | 41,757 | 33,832 | 7,925 | 18.98 |
+| Integron | 35,907 | 28,541 | 7,366 | 20.51 |
+| Tn7_Tnp_TnsA_N | 35,393 | 30,462 | 4,931 | 13.93 |
+| Int_P2 | 34,615 | 30,081 | 4,534 | 13.10 |
+| DDE_1 | 32,482 | 23,997 | 8,485 | 26.12 |
+| Rep_2 | 29,710 | 23,122 | 6,588 | 22.17 |
+| DDE_Tnp_1_5 | 28,222 | 23,734 | 4,488 | 15.90 |
+| RitC | 25,818 | 20,156 | 5,662 | 21.93 |
+| DDE_Tnp_IS1 | 25,016 | 18,326 | 6,690 | 26.74 |
+| Rep_1 | 22,785 | 17,586 | 5,199 | 22.82 |
+| RitB | 20,724 | 15,990 | 4,734 | 22.84 |
+| RitA | 17,361 | 13,469 | 3,892 | 22.42 |
+| DDE_Tnp_1_7 | 15,693 | 11,578 | 4,115 | 26.22 |
+| DDE_2 | 15,422 | 11,686 | 3,736 | 24.23 |
+| Viral_Rep | 15,265 | 10,869 | 4,396 | 28.80 |
+| Phage_GPA | 14,482 | 10,308 | 4,174 | 28.82 |
+| Cyan | 12,763 | 10,937 | 1,826 | 14.31 |
+| Int_BPP-1 | 9,936 | 8,217 | 1,719 | 17.30 |
+| Transposase_21 | 9,934 | 3,641 | 6,293 | 63.35 |
+| TnpR | 4,276 | 3,621 | 655 | 15.32 |
+| Int_Brujita | 3,504 | 2,479 | 1,025 | 29.25 |
+| Myc | 2,706 | 2,145 | 561 | 20.73 |
+| Arch2 | 2,060 | 1,870 | 190 | 9.22 |
+| Gemini_AL1 | 1,369 | 813 | 556 | 40.61 |
+| TnpA | 1,239 | 947 | 292 | 23.57 |
+| Candidate | 1,185 | 1,130 | 55 | 4.64 |
+| IntKX | 714 | 482 | 232 | 32.49 |
+| Arch1 | 567 | 546 | 21 | 3.70 |
+| Int_Des | 248 | 227 | 21 | 8.47 |
+| Rep_N | 6 | 6 | 0 | 0.00 |
+
+Summing model rows gives **20,936,176 protein–model memberships**, of which **4,771,861 lack links**. Those are overlapping memberships, not unique proteins. The deduplicated total above is the appropriate count of distinct missing MGYP accessions. All 68 models have MGnify hits.
+
+
+The audit selects MGnify IDs from the checksum-validated merged hit table, merges
+model memberships by exact accession, reuses compatible completed lookup outcomes,
+and checks remaining proteins with an indexed `EXISTS` lookup in SQLite. It
+retrieves no DNA and no scaffold lengths. Per-model selected counts equal linked
+plus missing counts; the same reconciliation holds for the deduplicated total.
+The source counts and previously completed model results are independent checks.
+
+### Scaffold-length distributions
+
+Model PNGs are grouped in the [MGnify model-length figure directory](https://github.com/tolstoy-cbb/deepclust-retrieval/tree/main/figures/mgnify-model-lengths).
+
+Each histogram counts a full scaffold **once per linked matching protein**;
+a scaffold shared by several selected proteins therefore contributes several
+counts. The axes and 60 length bins are logarithmic. These are metadata lengths,
+not proof that nucleotide FASTA has been downloaded.
+
+| Model | Proteins with lengths | Protein–scaffold links | Median bp | 99th percentile bp | Maximum bp |
 |:--|--:|--:|--:|--:|--:|
-| Phage_integrase / PF00589.21 | 72,487 | 58,347 | 14,140 | 66,322 | 1,270.5 bp |
-| rve / PF00665.25 | 22,070 | 18,194 | 3,876 | 19,936 | 1,442 bp |
+| Phage_integrase | 3,820,415 | 6,905,603 | 1,980 | 196,896 | 6,287,658 |
+| rve | 1,415,338 | 2,271,776 | 1,374 | 99,213 | 5,297,318 |
+| Int_Des | 227 | 246 | 1,440 | 57,944 | 1,448,095 |
 
-Every returned link in these two batches had a positive scaffold length. All
-missing lengths arose from absent protein links, not invalid length fields.
-Each histogram counts a scaffold once per matching protein linked to it; both
-axes are logarithmic. The [Phage_integrase PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/Phage_integrase_MGnify_scaffold_lengths.png)
-and [rve PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/rve_MGnify_scaffold_lengths.png)
-account for every valid returned link. Single batch lookups took **110.1 seconds**
-and **42.7 seconds**, respectively. Cache conditions were not controlled, so these
-are observed batch measurements, not cold-cache guarantees. Output reconciliation
-does not constitute a whole-database integrity audit.
+[Phage_integrase full-hit PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_integrase_MGnify_full_scaffold_lengths.png), [rve full-hit PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_MGnify_full_scaffold_lengths.png), [Int_Des full-hit PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Des_MGnify_full_scaffold_lengths.png).
 
-For the declining portions of the saved histograms, unweighted log–log regression
-from each peak onward gave slopes **−0.6441** (Phage_integrase, **R² = 0.9853**,
-55 bins) and **−0.6502** (rve, **R² = 0.9708**, 54 bins). The fitted relationship
-is log10(count per logarithmic bin) against log10(scaffold length), using geometric
-bin centers and excluding empty bins. These are descriptive histogram fits, not
-probability-density exponents or formal power-law tests. Both PNGs show the fitted
-line, equation, R² and fitted length range.
+All returned links in these three batches had positive lengths. Minimum lengths
+were 135, 117 and 508 bp for Phage_integrase, rve and Int_Des, respectively.
+The Int_Des scan had 1,460 hit rows across all sources; its 248 MGnify proteins
+are the source-specific subset used here.
 
-The longest Phage_integrase scaffold is **ERZ1948697.18-contig-114**, **6,218,175 bp**,
-linked to eight selected proteins. MGnify identifies it as **MGYC000051276681**
-in analysis **MGYA00585614**. Its direct FASTA endpoint returned HTTP 200 and the
-exact requested header; the length reported here comes from the metadata.
+Completed declining-tail fits: Phage_integrase: slope -1.0540, R² 0.8760, 52 bins; rve: slope -1.1282, R² 0.9608, 47 bins; Int_Des: slope -0.4563, R² 0.6874, 31 bins.
 
-### Int_Des full cluster-member scaffold lengths
 
-The complete cluster-member scan contains **1,460 Int_Des hit rows** across
-sources, including **248 distinct MGnify proteins**. Of these, **227 proteins**
-have **246 protein–scaffold links** with valid lengths; **21 proteins** have no
-link in the pinned metadata. These counts use the model-specific GA threshold
-and are separate from representative-only selections.
+The declining-tail line fits log10(link count per bin) against log10(geometric
+bin-centre length), using unweighted ordinary least squares on nonempty bins from
+the first maximum-count bin onward. Equations, R² and fit ranges are printed on
+the PNGs. These are descriptive fits of histogram counts, not probability-density
+exponents or formal power-law tests. The sparse Int_Des tail includes one scaffold
+near 1.45 Mb; empty bins remain in the histogram but are excluded from its fit.
 
-The [Int_Des full-hit length PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/Int_Des_MGnify_full_scaffold_lengths.png)
-counts each scaffold once per linked matching protein. Median length is
-**1,440 bp**, the range is **508–1,448,095 bp**, and the 99th percentile is
-**57,944 bp**. All 246 links are included in 60 logarithmic bins. Indexed
-protein-to-contig and contig-to-length lookup took **0.615 seconds**; this excludes
-selection from the merged hit table and is not a controlled cold-cache benchmark.
+Earlier **representative-only** results remain a separate comparison:
 
-Using the same declining-tail method as above, the fitted slope is **−0.4563**,
-intercept **2.4151**, and **R² = 0.6874** across 31 nonempty bins. The sparse tail
-includes one scaffold near 1.45 Mb; empty bins are excluded from the fit, not from
-the histogram. This is a descriptive fit of bin counts, not evidence for a
-power-law distribution. The selection checksum, configuration, saved length
-frequencies and validation are recorded in the consolidated evidence. No DNA
-was downloaded for this metadata-length analysis.
+| Model | Selected proteins | With lengths | Missing links | Protein–scaffold links | Median bp |
+|:--|--:|--:|--:|--:|--:|
+| Phage_integrase | 72,487 | 58,347 | 14,140 | 66,322 | 1,270.5 |
+| rve | 22,070 | 18,194 | 3,876 | 19,936 | 1,442 |
 
-### Live accession checks and release differences
+The [representative Phage_integrase PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_integrase_MGnify_scaffold_lengths.png)
+and [representative rve PNG](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_MGnify_scaffold_lengths.png)
+have fitted slopes −0.6441 (R² 0.9853; 55 bins) and −0.6502 (R² 0.9708; 54 bins).
+All returned links had positive lengths. Their observed lookup durations were
+110.1 and 42.7 seconds; cache conditions were not controlled. The longest scaffold
+in the representative Phage_integrase set is **ERZ1948697.18-contig-114**, 6,218,175
+bp, linked to eight selected proteins. Its MGYC is **MGYC000051276681**, in
+**MGYA00585614**; its direct FASTA endpoint returned the exact requested header.
+These older counts must not be added to the full-member results.
 
-Three locally mapped Phage_integrase proteins—**MGYP000000509257**,
-**MGYP000000532736** and **MGYP000000599094**—returned HTTP 200 from the live
-protein API. Their live contig names matched the local mappings; corresponding
-metadata lengths were **866**, **1,614** and **2,209 bp**.
-Three missing examples—**MGYP000000054844**, **MGYP000000172846** and
-**MGYP000000233424**—returned API 404 and had no local scaffold link.
+### Completed sequence retrieval and historical recovery
 
-The older DeepClust inventory and the `2026_07` occurrence release are different
-snapshots. MGnify's detailed API covers its own representatives, not every
-DeepClust representative. Consequently, API 404 does not establish obsolete
-protein sequence, formal suppression or loss of original DNA. The causes of the
-HMM-set mapping gaps have not been established. See the
-[official API coverage documentation](https://docs.mgnify.org/src/docs/mgnify-proteins-api.html).
+The original sequence-search retrieval and its cleaned shared-search subset are
+separate from the HMM selections above. For the original **49,225-protein** input,
+retrieval recovered **41,343 proteins**, **53,374 distinct full contigs** and
+**56,306 official occurrence links**. The occurrence audit found zero missing or
+extra keys for the mapped proteins. The other 7,882 IDs are the release misses
+described above. Full parent contigs were preserved, not CDS windows.
 
-### Original sequence-search retrieval results
+The occurrence inventory contains 17,558 links across 5,579 pipeline-4.1
+assemblies and 38,748 links across 8,167 pipeline-5.0 assemblies. A completed
+repair added 47 links and 46 distinct contigs, including all 27 formerly
+unresolved processed-assembly cases; these are already included in the totals.
+The audit checked official identifiers, available coordinates, full record lengths
+and saved sequence hashes. It did not validate translation or globally classify
+assemblies as genomic versus transcript-derived. **1,141 historical links lack
+a saved pipeline-version field**.
 
-For the original **49,225-protein** input, completed retrieval recovered
-**41,343 proteins**, **53,374 distinct full contigs** and **56,306 official
-occurrence links**. The occurrence audit found **zero missing or extra keys**
-for the mapped proteins. The other **7,882 proteins** lacked entries in the
-selected occurrence release. Full parent contigs were retained, not CDS windows.
+For the 7,882 missing IDs, a verified complete 2019_05 assembly table and four
+original-header archives restore relationships for **2,176 proteins**:
+**2,444 protein/assembly pairs across 1,467 assemblies**. The other **5,706** IDs
+had no match in that table. A recovered assembly relationship alone is not a
+recovered full contig; it must lead to the correct original contig namespace.
 
-The recorded metadata inventory contains **17,558 occurrence links across 5,579
-pipeline-4.1 assemblies** and **38,748 across 8,167 pipeline-5.0 assemblies**.
-These are mapping counts, not downloaded-file counts or speed measurements.
-The completed repair added 47 links and 46 distinct contigs, including the 27
-previously unresolved proteins; these recoveries are already included above.
-Their earlier failure labels are not additional unresolved cases.
+The **cleaned shared-search subset** has 3,678 metadata misses: 198 proteins with
+validated cached full-contig candidates, 419 with incompatible cached contig
+identifiers, 446 without indexed source assemblies in the inspected inventory,
+and 2,615 without matching historical headers. These candidate results are not
+merged production recoveries and are not added to the original retrieval totals.
 
-The audit checked exact occurrence identifiers, available coordinates, full
-record lengths and saved sequence hashes. **1,141 historical links lack a saved
-pipeline-version field**. These identifier/integrity checks do not establish
-amino-acid translation agreement, and the assembly molecule types were not
-exhaustively classified as genomic versus transcript-derived.
+### Metadata cache, lookup and validation boundaries
 
-### Historical membership and remaining mapping gaps
+The normalized 2026_07 SQLite database on VAST contains **3,710,587,142 scaffold
+rows** and **8,548,176,522 distinct protein–scaffold links**, occupying **479.21 GB**.
+The `links` table is keyed by `(protein_id, contig_id)` and the `scaffolds` table by
+`contig_id`. Scaffold lookup retains the first-observed name, length, assembly and
+pipeline description for each scaffold ID; alternative descriptions and assembly
+associations are not merged. Its original 19-field schema and reacquisition URL
+are preserved in the [database-structure document](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md).
 
-For that original retrieval input, an independent exact-ID scan also found all
-**7,882 missing accessions absent from the 2026_07 sequence Parquet**; all ten
-known-present controls were recovered. This result applies to that input only,
-not automatically to the new HMM selections. Complete candidate ID-column
-coverage establishes accession absence in the pinned release, not absence of an
-identical sequence under a different ID.
+For length queries, batch protein-to-contig links are read first; distinct contig
+IDs and their multiplicities are then looked up in primary-key order. Counts
+preserve every selected protein–contig relationship. Requested tables are held in
+memory, and the VAST database is opened read-only. Saved length frequencies allow
+redrawing and regression without repeating database queries. Output reconciliation
+and the verified copy size do not constitute a whole-database integrity audit.
 
-The verified complete `2019_05` assembly table and four original-header archives
-restore relationships for **2,176** of those proteins: **2,444 protein/assembly
-pairs across 1,467 assemblies**. **5,706** had no match in that historical table.
-An assembly/header match alone is not a recovered full nucleotide record.
-For **MGYP000025871056**, the 2022 protein sequence matched the supplied DeepClust
-sequence, but its header lacked the FL metadata field; the 2019 table retained
-its **ERZ650754** assembly relationship. The
-[2022 release README](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt)
-documents such incomplete metadata. This explains that example, not every miss.
+For DNA retrieval, resolve occurrence-compatible assembly/analysis and pipeline
+identifiers. Pipeline 5.0 supports the exact-contig route; pipeline 4.1 can require
+the processed assembly FASTA and its persistent index. Use an exact versioned ENA
+record when it identifies the same original parent. A newer similar assembly is
+not an interchangeable source. Historical metadata recovery uses original IDs
+and archived files; it does not infer a parent from a homologous protein.
 
-The separate cleaned shared-search subset has **3,678** metadata misses:
-**198** proteins with validated cached full-contig candidates, **419** with
-incompatible cached contig identifiers, **446** without indexed source assemblies
-in the inspected inventory, and **2,615** without matching historical headers.
-The candidate records are not merged production recoveries. Detailed identifiers
-and validation limits appear in the shared-search results section; they are not
-added to the original retrieval totals.
-
-The separate [SRC–MGnify run comparison](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
-reports the pinned assembly-to-SRA inventory. Full input fingerprints, completed
-checks and result-specific limitations are consolidated in
-[`data/project-evidence.json`](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/project-evidence.json).
+The [SRC–MGnify comparison](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
+covers the separate pinned assembly-to-SRA inventory. Full source fingerprints,
+queries, output checksums, result counts and validation limits are consolidated
+in [project-evidence.json](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/project-evidence.json).
 
 ## Metaclust: accession systems and exact original sources
 
@@ -2377,7 +2512,7 @@ The references below include actual source papers and official documentation. A 
 | NR classification / taxonomy | NR metadata timestamp 2026-11-04T04:25:00; taxonomy Last-Modified 2026-11-08 16:30:31 UTC. These are separate from the earlier targeted NR nucleotide-retrieval state. |
 | IMG/M | Per-project source file IDs, versions and checksums; no single release covers every retrieved project. Current project catalogue and dated inventories have their own snapshots. |
 | IMG/VR | IMG_VR_2022-12-19_7, selected v4.1 assets, source and derived-index receipts. |
-| MGnify | Protein occurrence release 2026_07; sequence retrieval follows the occurrence-compatible analysis/pipeline version. |
+| MGnify | DeepClust source labelled 2022_05 in Supplementary Table 4; our occurrence lookup uses 2026_07, also documented for the current portal. Exact download day and source-count discrepancy are unresolved. Sequence retrieval follows the occurrence-compatible analysis/pipeline version. |
 | AGNOSTOS | agnostosDB_dbf02445-20200519 original-data archive plus exact original-source assembly identities. |
 | Metaclust | Mixed original accession/source routes; OM-RGC v1 crosswalk is pinned separately. A single unified source release was not established for all hits. |
 | MGV | MGV_v1.0_2021_07_08. |

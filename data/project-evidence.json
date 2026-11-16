@@ -1287,6 +1287,1290 @@
           "status": 404,
           "url": "https://www.ebi.ac.uk/metagenomics/proteins/MGYP000000000481/"
         }
+      },
+      "all_model_link_audit": {
+        "started": "2026-11-15T23:05:51.407967-05:00",
+        "config": {
+          "hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+          "summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/summary.json",
+          "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+          "sqlite_cache_kib": 65536,
+          "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_link_audit/receipt.json",
+          "progress_seconds": 30,
+          "progress_rows": 5000000,
+          "reuse_receipts": [
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/receipt.json",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/rve_mgnify_lengths/receipt.json",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/receipt.json"
+          ],
+          "expected_rows": 157043207,
+          "expected_mgnify_unique": 16777998,
+          "expected_mgnify_rows": 20936176,
+          "models": [
+            {
+              "model": "Phage_integrase",
+              "expected_mgnify_rows": 4939935
+            },
+            {
+              "model": "rve",
+              "expected_mgnify_rows": 1785610
+            },
+            {
+              "model": "DDE_Tnp_1",
+              "expected_mgnify_rows": 1621200
+            },
+            {
+              "model": "rve_3",
+              "expected_mgnify_rows": 923932
+            },
+            {
+              "model": "Transposase_20",
+              "expected_mgnify_rows": 641081
+            },
+            {
+              "model": "DEDD_Tnp_IS110",
+              "expected_mgnify_rows": 639767
+            },
+            {
+              "model": "DDE_Tnp_IS66",
+              "expected_mgnify_rows": 650414
+            },
+            {
+              "model": "DDE_3",
+              "expected_mgnify_rows": 264405
+            },
+            {
+              "model": "Transposase_mut",
+              "expected_mgnify_rows": 624199
+            },
+            {
+              "model": "DDE_Tnp_1_4",
+              "expected_mgnify_rows": 205569
+            },
+            {
+              "model": "DDE_Tnp_1_6",
+              "expected_mgnify_rows": 421252
+            },
+            {
+              "model": "DDE_Tnp_ISL3",
+              "expected_mgnify_rows": 412994
+            },
+            {
+              "model": "rve_2",
+              "expected_mgnify_rows": 526131
+            },
+            {
+              "model": "DDE_5",
+              "expected_mgnify_rows": 143160
+            },
+            {
+              "model": "huh_y2",
+              "expected_mgnify_rows": 206632
+            },
+            {
+              "model": "DDE_Tnp_IS240",
+              "expected_mgnify_rows": 286813
+            },
+            {
+              "model": "DDE_Tnp_1_2",
+              "expected_mgnify_rows": 140083
+            },
+            {
+              "model": "DDE_Tnp_IS1595",
+              "expected_mgnify_rows": 144825
+            },
+            {
+              "model": "DDE_Tnp_ISAZ013",
+              "expected_mgnify_rows": 44177
+            },
+            {
+              "model": "OrfB_IS605",
+              "expected_mgnify_rows": 378600
+            },
+            {
+              "model": "huh_y1",
+              "expected_mgnify_rows": 293206
+            },
+            {
+              "model": "ser_lsr",
+              "expected_mgnify_rows": 1023022
+            },
+            {
+              "model": "Xer",
+              "expected_mgnify_rows": 257240
+            },
+            {
+              "model": "Relaxase",
+              "expected_mgnify_rows": 856660
+            },
+            {
+              "model": "ser_ce",
+              "expected_mgnify_rows": 164420
+            },
+            {
+              "model": "TrwC",
+              "expected_mgnify_rows": 47688
+            },
+            {
+              "model": "Int_Tn916",
+              "expected_mgnify_rows": 533154
+            },
+            {
+              "model": "DDE_Tnp_4",
+              "expected_mgnify_rows": 97449
+            },
+            {
+              "model": "DDE_Tnp_Tn3",
+              "expected_mgnify_rows": 93549
+            },
+            {
+              "model": "DDE_Tnp_1_3",
+              "expected_mgnify_rows": 174046
+            },
+            {
+              "model": "PDDEXK_2",
+              "expected_mgnify_rows": 386656
+            },
+            {
+              "model": "MobA_MobL",
+              "expected_mgnify_rows": 348922
+            },
+            {
+              "model": "Int_CTnDOT",
+              "expected_mgnify_rows": 476451
+            },
+            {
+              "model": "cas1",
+              "expected_mgnify_rows": 136286
+            },
+            {
+              "model": "Mob_Pre",
+              "expected_mgnify_rows": 365130
+            },
+            {
+              "model": "DDE_Tnp_IS1",
+              "expected_mgnify_rows": 25016
+            },
+            {
+              "model": "Transposase_31",
+              "expected_mgnify_rows": 125640
+            },
+            {
+              "model": "Integron",
+              "expected_mgnify_rows": 35907
+            },
+            {
+              "model": "DDE_1",
+              "expected_mgnify_rows": 32482
+            },
+            {
+              "model": "DDE_Tnp_1_7",
+              "expected_mgnify_rows": 15693
+            },
+            {
+              "model": "DDE_Tnp_1_5",
+              "expected_mgnify_rows": 28222
+            },
+            {
+              "model": "Int_SXT",
+              "expected_mgnify_rows": 45620
+            },
+            {
+              "model": "Int_P2",
+              "expected_mgnify_rows": 34615
+            },
+            {
+              "model": "ser_tn",
+              "expected_mgnify_rows": 49099
+            },
+            {
+              "model": "DDE_Tnp_2",
+              "expected_mgnify_rows": 41757
+            },
+            {
+              "model": "Tn7_Tnp_TnsA_N",
+              "expected_mgnify_rows": 35393
+            },
+            {
+              "model": "RitC",
+              "expected_mgnify_rows": 25818
+            },
+            {
+              "model": "RitA",
+              "expected_mgnify_rows": 17361
+            },
+            {
+              "model": "RitB",
+              "expected_mgnify_rows": 20724
+            },
+            {
+              "model": "Phage_GPA",
+              "expected_mgnify_rows": 14482
+            },
+            {
+              "model": "Transposase_21",
+              "expected_mgnify_rows": 9934
+            },
+            {
+              "model": "Cyan",
+              "expected_mgnify_rows": 12763
+            },
+            {
+              "model": "Rep_1",
+              "expected_mgnify_rows": 22785
+            },
+            {
+              "model": "Myc",
+              "expected_mgnify_rows": 2706
+            },
+            {
+              "model": "Int_BPP-1",
+              "expected_mgnify_rows": 9936
+            },
+            {
+              "model": "Rep_2",
+              "expected_mgnify_rows": 29710
+            },
+            {
+              "model": "DDE_2",
+              "expected_mgnify_rows": 15422
+            },
+            {
+              "model": "Viral_Rep",
+              "expected_mgnify_rows": 15265
+            },
+            {
+              "model": "TnpR",
+              "expected_mgnify_rows": 4276
+            },
+            {
+              "model": "Gemini_AL1",
+              "expected_mgnify_rows": 1369
+            },
+            {
+              "model": "TnpA",
+              "expected_mgnify_rows": 1239
+            },
+            {
+              "model": "Arch2",
+              "expected_mgnify_rows": 2060
+            },
+            {
+              "model": "Candidate",
+              "expected_mgnify_rows": 1185
+            },
+            {
+              "model": "Int_Brujita",
+              "expected_mgnify_rows": 3504
+            },
+            {
+              "model": "IntKX",
+              "expected_mgnify_rows": 714
+            },
+            {
+              "model": "Arch1",
+              "expected_mgnify_rows": 567
+            },
+            {
+              "model": "Rep_N",
+              "expected_mgnify_rows": 6
+            },
+            {
+              "model": "Int_Des",
+              "expected_mgnify_rows": 248
+            }
+          ]
+        },
+        "stage": "complete",
+        "updated": "2026-11-15T23:17:39.623683-05:00",
+        "rows_read": 155000000,
+        "unique_mgnify": 16777998,
+        "hits_sha256": "b233392439abc47a16a1797445300bbecbe3455e9600f67deadb37a356c5f72c",
+        "hits_bytes": 22262671962,
+        "mgnify_hit_rows": 20936176,
+        "sqlite_bytes": 479208833024,
+        "sqlite_mtime_ns": 1794756956203359395,
+        "reused": [
+          {
+            "model": "Phage_integrase",
+            "selected": 4939935,
+            "missing": 1119520
+          },
+          {
+            "model": "rve",
+            "selected": 1785610,
+            "missing": 370272
+          },
+          {
+            "model": "Int_Des",
+            "selected": 248,
+            "missing": 21
+          }
+        ],
+        "reused_unique": 6725458,
+        "remaining_to_query": 10052540,
+        "query": "SELECT q.protein_id, EXISTS(SELECT 1 FROM links AS l WHERE l.protein_id=q.protein_id) FROM requested AS q",
+        "query_plan": [
+          [
+            2,
+            0,
+            0,
+            "SCAN TABLE requested AS q"
+          ],
+          [
+            5,
+            0,
+            0,
+            "CORRELATED SCALAR SUBQUERY 1"
+          ],
+          [
+            9,
+            5,
+            0,
+            "SEARCH TABLE links AS l USING PRIMARY KEY (protein_id=?)"
+          ]
+        ],
+        "queried": 10052540,
+        "queried_with_links": 7544545,
+        "queried_missing_links": 2391297,
+        "query_seconds": 337.1502674012445,
+        "models": [
+          {
+            "model": "Phage_integrase",
+            "mgnify_hit_rows": 4939935,
+            "unique_proteins": 4939935,
+            "with_links": 3820415,
+            "missing_links": 1119520,
+            "missing_percent": 22.662646370853057
+          },
+          {
+            "model": "rve",
+            "mgnify_hit_rows": 1785610,
+            "unique_proteins": 1785610,
+            "with_links": 1415338,
+            "missing_links": 370272,
+            "missing_percent": 20.73644300827168
+          },
+          {
+            "model": "DDE_Tnp_1",
+            "mgnify_hit_rows": 1621200,
+            "unique_proteins": 1621200,
+            "with_links": 1285634,
+            "missing_links": 335566,
+            "missing_percent": 20.698618307426596
+          },
+          {
+            "model": "rve_3",
+            "mgnify_hit_rows": 923932,
+            "unique_proteins": 923932,
+            "with_links": 741416,
+            "missing_links": 182516,
+            "missing_percent": 19.75426763008533
+          },
+          {
+            "model": "Transposase_20",
+            "mgnify_hit_rows": 641081,
+            "unique_proteins": 641081,
+            "with_links": 502279,
+            "missing_links": 138802,
+            "missing_percent": 21.65124219872372
+          },
+          {
+            "model": "DEDD_Tnp_IS110",
+            "mgnify_hit_rows": 639767,
+            "unique_proteins": 639767,
+            "with_links": 494191,
+            "missing_links": 145576,
+            "missing_percent": 22.75453407256079
+          },
+          {
+            "model": "DDE_Tnp_IS66",
+            "mgnify_hit_rows": 650414,
+            "unique_proteins": 650414,
+            "with_links": 506273,
+            "missing_links": 144141,
+            "missing_percent": 22.161423339596013
+          },
+          {
+            "model": "DDE_3",
+            "mgnify_hit_rows": 264405,
+            "unique_proteins": 264405,
+            "with_links": 210147,
+            "missing_links": 54258,
+            "missing_percent": 20.52079196686901
+          },
+          {
+            "model": "Transposase_mut",
+            "mgnify_hit_rows": 624199,
+            "unique_proteins": 624199,
+            "with_links": 487932,
+            "missing_links": 136267,
+            "missing_percent": 21.830698222842393
+          },
+          {
+            "model": "DDE_Tnp_1_4",
+            "mgnify_hit_rows": 205569,
+            "unique_proteins": 205569,
+            "with_links": 166277,
+            "missing_links": 39292,
+            "missing_percent": 19.113776882701185
+          },
+          {
+            "model": "DDE_Tnp_1_6",
+            "mgnify_hit_rows": 421252,
+            "unique_proteins": 421252,
+            "with_links": 325781,
+            "missing_links": 95471,
+            "missing_percent": 22.663631270593374
+          },
+          {
+            "model": "DDE_Tnp_ISL3",
+            "mgnify_hit_rows": 412994,
+            "unique_proteins": 412994,
+            "with_links": 317029,
+            "missing_links": 95965,
+            "missing_percent": 23.23641505687734
+          },
+          {
+            "model": "rve_2",
+            "mgnify_hit_rows": 526131,
+            "unique_proteins": 526131,
+            "with_links": 414543,
+            "missing_links": 111588,
+            "missing_percent": 21.209166538371623
+          },
+          {
+            "model": "DDE_5",
+            "mgnify_hit_rows": 143160,
+            "unique_proteins": 143160,
+            "with_links": 111636,
+            "missing_links": 31524,
+            "missing_percent": 22.020117351215422
+          },
+          {
+            "model": "huh_y2",
+            "mgnify_hit_rows": 206632,
+            "unique_proteins": 206632,
+            "with_links": 161390,
+            "missing_links": 45242,
+            "missing_percent": 21.894963026055983
+          },
+          {
+            "model": "DDE_Tnp_IS240",
+            "mgnify_hit_rows": 286813,
+            "unique_proteins": 286813,
+            "with_links": 230310,
+            "missing_links": 56503,
+            "missing_percent": 19.70029252509475
+          },
+          {
+            "model": "DDE_Tnp_1_2",
+            "mgnify_hit_rows": 140083,
+            "unique_proteins": 140083,
+            "with_links": 111126,
+            "missing_links": 28957,
+            "missing_percent": 20.671316291056016
+          },
+          {
+            "model": "DDE_Tnp_IS1595",
+            "mgnify_hit_rows": 144825,
+            "unique_proteins": 144825,
+            "with_links": 113316,
+            "missing_links": 31509,
+            "missing_percent": 21.756602796478507
+          },
+          {
+            "model": "DDE_Tnp_ISAZ013",
+            "mgnify_hit_rows": 44177,
+            "unique_proteins": 44177,
+            "with_links": 35532,
+            "missing_links": 8645,
+            "missing_percent": 19.56900649659325
+          },
+          {
+            "model": "OrfB_IS605",
+            "mgnify_hit_rows": 378600,
+            "unique_proteins": 378600,
+            "with_links": 281479,
+            "missing_links": 97121,
+            "missing_percent": 25.652667723190703
+          },
+          {
+            "model": "huh_y1",
+            "mgnify_hit_rows": 293206,
+            "unique_proteins": 293206,
+            "with_links": 222009,
+            "missing_links": 71197,
+            "missing_percent": 24.282245247368746
+          },
+          {
+            "model": "ser_lsr",
+            "mgnify_hit_rows": 1023022,
+            "unique_proteins": 1023022,
+            "with_links": 748730,
+            "missing_links": 274292,
+            "missing_percent": 26.81193561819785
+          },
+          {
+            "model": "Xer",
+            "mgnify_hit_rows": 257240,
+            "unique_proteins": 257240,
+            "with_links": 209728,
+            "missing_links": 47512,
+            "missing_percent": 18.46991136681698
+          },
+          {
+            "model": "Relaxase",
+            "mgnify_hit_rows": 856660,
+            "unique_proteins": 856660,
+            "with_links": 619425,
+            "missing_links": 237235,
+            "missing_percent": 27.69301706628067
+          },
+          {
+            "model": "ser_ce",
+            "mgnify_hit_rows": 164420,
+            "unique_proteins": 164420,
+            "with_links": 132325,
+            "missing_links": 32095,
+            "missing_percent": 19.520131370879454
+          },
+          {
+            "model": "TrwC",
+            "mgnify_hit_rows": 47688,
+            "unique_proteins": 47688,
+            "with_links": 37832,
+            "missing_links": 9856,
+            "missing_percent": 20.66767320919309
+          },
+          {
+            "model": "Int_Tn916",
+            "mgnify_hit_rows": 533154,
+            "unique_proteins": 533154,
+            "with_links": 396155,
+            "missing_links": 136999,
+            "missing_percent": 25.695952764116935
+          },
+          {
+            "model": "DDE_Tnp_4",
+            "mgnify_hit_rows": 97449,
+            "unique_proteins": 97449,
+            "with_links": 73123,
+            "missing_links": 24326,
+            "missing_percent": 24.962801054910774
+          },
+          {
+            "model": "DDE_Tnp_Tn3",
+            "mgnify_hit_rows": 93549,
+            "unique_proteins": 93549,
+            "with_links": 80213,
+            "missing_links": 13336,
+            "missing_percent": 14.255630738971021
+          },
+          {
+            "model": "DDE_Tnp_1_3",
+            "mgnify_hit_rows": 174046,
+            "unique_proteins": 174046,
+            "with_links": 136842,
+            "missing_links": 37204,
+            "missing_percent": 21.375958080047802
+          },
+          {
+            "model": "PDDEXK_2",
+            "mgnify_hit_rows": 386656,
+            "unique_proteins": 386656,
+            "with_links": 281914,
+            "missing_links": 104742,
+            "missing_percent": 27.089195564015558
+          },
+          {
+            "model": "MobA_MobL",
+            "mgnify_hit_rows": 348922,
+            "unique_proteins": 348922,
+            "with_links": 249289,
+            "missing_links": 99633,
+            "missing_percent": 28.554519348163772
+          },
+          {
+            "model": "Int_CTnDOT",
+            "mgnify_hit_rows": 476451,
+            "unique_proteins": 476451,
+            "with_links": 353075,
+            "missing_links": 123376,
+            "missing_percent": 25.894792958772257
+          },
+          {
+            "model": "cas1",
+            "mgnify_hit_rows": 136286,
+            "unique_proteins": 136286,
+            "with_links": 105560,
+            "missing_links": 30726,
+            "missing_percent": 22.545235754222738
+          },
+          {
+            "model": "Mob_Pre",
+            "mgnify_hit_rows": 365130,
+            "unique_proteins": 365130,
+            "with_links": 261641,
+            "missing_links": 103489,
+            "missing_percent": 28.34305589789938
+          },
+          {
+            "model": "DDE_Tnp_IS1",
+            "mgnify_hit_rows": 25016,
+            "unique_proteins": 25016,
+            "with_links": 18326,
+            "missing_links": 6690,
+            "missing_percent": 26.742884553885514
+          },
+          {
+            "model": "Transposase_31",
+            "mgnify_hit_rows": 125640,
+            "unique_proteins": 125640,
+            "with_links": 89709,
+            "missing_links": 35931,
+            "missing_percent": 28.598376313276027
+          },
+          {
+            "model": "Integron",
+            "mgnify_hit_rows": 35907,
+            "unique_proteins": 35907,
+            "with_links": 28541,
+            "missing_links": 7366,
+            "missing_percent": 20.514105884646447
+          },
+          {
+            "model": "DDE_1",
+            "mgnify_hit_rows": 32482,
+            "unique_proteins": 32482,
+            "with_links": 23997,
+            "missing_links": 8485,
+            "missing_percent": 26.122159965519366
+          },
+          {
+            "model": "DDE_Tnp_1_7",
+            "mgnify_hit_rows": 15693,
+            "unique_proteins": 15693,
+            "with_links": 11578,
+            "missing_links": 4115,
+            "missing_percent": 26.221882367934747
+          },
+          {
+            "model": "DDE_Tnp_1_5",
+            "mgnify_hit_rows": 28222,
+            "unique_proteins": 28222,
+            "with_links": 23734,
+            "missing_links": 4488,
+            "missing_percent": 15.902487421160796
+          },
+          {
+            "model": "Int_SXT",
+            "mgnify_hit_rows": 45620,
+            "unique_proteins": 45620,
+            "with_links": 36977,
+            "missing_links": 8643,
+            "missing_percent": 18.94563787812363
+          },
+          {
+            "model": "Int_P2",
+            "mgnify_hit_rows": 34615,
+            "unique_proteins": 34615,
+            "with_links": 30081,
+            "missing_links": 4534,
+            "missing_percent": 13.098367759641773
+          },
+          {
+            "model": "ser_tn",
+            "mgnify_hit_rows": 49099,
+            "unique_proteins": 49099,
+            "with_links": 36926,
+            "missing_links": 12173,
+            "missing_percent": 24.79276563677468
+          },
+          {
+            "model": "DDE_Tnp_2",
+            "mgnify_hit_rows": 41757,
+            "unique_proteins": 41757,
+            "with_links": 33832,
+            "missing_links": 7925,
+            "missing_percent": 18.978853844864336
+          },
+          {
+            "model": "Tn7_Tnp_TnsA_N",
+            "mgnify_hit_rows": 35393,
+            "unique_proteins": 35393,
+            "with_links": 30462,
+            "missing_links": 4931,
+            "missing_percent": 13.932133472720594
+          },
+          {
+            "model": "RitC",
+            "mgnify_hit_rows": 25818,
+            "unique_proteins": 25818,
+            "with_links": 20156,
+            "missing_links": 5662,
+            "missing_percent": 21.9304361298319
+          },
+          {
+            "model": "RitA",
+            "mgnify_hit_rows": 17361,
+            "unique_proteins": 17361,
+            "with_links": 13469,
+            "missing_links": 3892,
+            "missing_percent": 22.418063475606242
+          },
+          {
+            "model": "RitB",
+            "mgnify_hit_rows": 20724,
+            "unique_proteins": 20724,
+            "with_links": 15990,
+            "missing_links": 4734,
+            "missing_percent": 22.843080486392587
+          },
+          {
+            "model": "Phage_GPA",
+            "mgnify_hit_rows": 14482,
+            "unique_proteins": 14482,
+            "with_links": 10308,
+            "missing_links": 4174,
+            "missing_percent": 28.821985913547852
+          },
+          {
+            "model": "Transposase_21",
+            "mgnify_hit_rows": 9934,
+            "unique_proteins": 9934,
+            "with_links": 3641,
+            "missing_links": 6293,
+            "missing_percent": 63.34809744312462
+          },
+          {
+            "model": "Cyan",
+            "mgnify_hit_rows": 12763,
+            "unique_proteins": 12763,
+            "with_links": 10937,
+            "missing_links": 1826,
+            "missing_percent": 14.306981117292173
+          },
+          {
+            "model": "Rep_1",
+            "mgnify_hit_rows": 22785,
+            "unique_proteins": 22785,
+            "with_links": 17586,
+            "missing_links": 5199,
+            "missing_percent": 22.817643186306782
+          },
+          {
+            "model": "Myc",
+            "mgnify_hit_rows": 2706,
+            "unique_proteins": 2706,
+            "with_links": 2145,
+            "missing_links": 561,
+            "missing_percent": 20.73170731707317
+          },
+          {
+            "model": "Int_BPP-1",
+            "mgnify_hit_rows": 9936,
+            "unique_proteins": 9936,
+            "with_links": 8217,
+            "missing_links": 1719,
+            "missing_percent": 17.30072463768116
+          },
+          {
+            "model": "Rep_2",
+            "mgnify_hit_rows": 29710,
+            "unique_proteins": 29710,
+            "with_links": 23122,
+            "missing_links": 6588,
+            "missing_percent": 22.174352070010098
+          },
+          {
+            "model": "DDE_2",
+            "mgnify_hit_rows": 15422,
+            "unique_proteins": 15422,
+            "with_links": 11686,
+            "missing_links": 3736,
+            "missing_percent": 24.22513292698742
+          },
+          {
+            "model": "Viral_Rep",
+            "mgnify_hit_rows": 15265,
+            "unique_proteins": 15265,
+            "with_links": 10869,
+            "missing_links": 4396,
+            "missing_percent": 28.79790370127743
+          },
+          {
+            "model": "TnpR",
+            "mgnify_hit_rows": 4276,
+            "unique_proteins": 4276,
+            "with_links": 3621,
+            "missing_links": 655,
+            "missing_percent": 15.318054256314312
+          },
+          {
+            "model": "Gemini_AL1",
+            "mgnify_hit_rows": 1369,
+            "unique_proteins": 1369,
+            "with_links": 813,
+            "missing_links": 556,
+            "missing_percent": 40.61358655953251
+          },
+          {
+            "model": "TnpA",
+            "mgnify_hit_rows": 1239,
+            "unique_proteins": 1239,
+            "with_links": 947,
+            "missing_links": 292,
+            "missing_percent": 23.567393058918483
+          },
+          {
+            "model": "Arch2",
+            "mgnify_hit_rows": 2060,
+            "unique_proteins": 2060,
+            "with_links": 1870,
+            "missing_links": 190,
+            "missing_percent": 9.223300970873787
+          },
+          {
+            "model": "Candidate",
+            "mgnify_hit_rows": 1185,
+            "unique_proteins": 1185,
+            "with_links": 1130,
+            "missing_links": 55,
+            "missing_percent": 4.641350210970464
+          },
+          {
+            "model": "Int_Brujita",
+            "mgnify_hit_rows": 3504,
+            "unique_proteins": 3504,
+            "with_links": 2479,
+            "missing_links": 1025,
+            "missing_percent": 29.25228310502283
+          },
+          {
+            "model": "IntKX",
+            "mgnify_hit_rows": 714,
+            "unique_proteins": 714,
+            "with_links": 482,
+            "missing_links": 232,
+            "missing_percent": 32.49299719887955
+          },
+          {
+            "model": "Arch1",
+            "mgnify_hit_rows": 567,
+            "unique_proteins": 567,
+            "with_links": 546,
+            "missing_links": 21,
+            "missing_percent": 3.7037037037037037
+          },
+          {
+            "model": "Rep_N",
+            "mgnify_hit_rows": 6,
+            "unique_proteins": 6,
+            "with_links": 6,
+            "missing_links": 0,
+            "missing_percent": 0.0
+          },
+          {
+            "model": "Int_Des",
+            "mgnify_hit_rows": 248,
+            "unique_proteins": 248,
+            "with_links": 227,
+            "missing_links": 21,
+            "missing_percent": 8.46774193548387
+          }
+        ],
+        "unique_total": {
+          "proteins": 16777998,
+          "with_links": 12896187,
+          "missing_links": 3881811,
+          "missing_percent": 23.13631817097606
+        },
+        "membership_total": {
+          "proteins": 20936176,
+          "with_links": 16164315,
+          "missing_links": 4771861
+        },
+        "validation": "Exact source checksum and model/source counts; one membership per model and accession; reused outcomes consistent across models; indexed EXISTS checks; per-model and deduplicated counts reconcile. No scaffold or sequence download.",
+        "script_sha256": "19e5cf4c80100ef3eff2dcf3d367d43148f1950d7c20a4259887d9b1bb6cd51b",
+        "receipt_sha256": "d0a4651bc605c3cd2b2bb6062c5f0c643b8611e994289b09d65c653674b3bd64"
+      },
+      "figure_relocation": {
+        "figures/Phage_integrase_MGnify_full_scaffold_lengths.png": "figures/mgnify-model-lengths/Phage_integrase_MGnify_full_scaffold_lengths.png",
+        "figures/rve_MGnify_full_scaffold_lengths.png": "figures/mgnify-model-lengths/rve_MGnify_full_scaffold_lengths.png",
+        "figures/Int_Des_MGnify_full_scaffold_lengths.png": "figures/mgnify-model-lengths/Int_Des_MGnify_full_scaffold_lengths.png",
+        "figures/Phage_integrase_MGnify_scaffold_lengths.png": "figures/mgnify-model-lengths/Phage_integrase_MGnify_scaffold_lengths.png",
+        "figures/rve_MGnify_scaffold_lengths.png": "figures/mgnify-model-lengths/rve_MGnify_scaffold_lengths.png"
+      },
+      "all_model_length_batch": {
+        "config": {
+          "hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+          "summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/summary.json",
+          "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+          "sqlite_cache_kib": 65536,
+          "models": [
+            {
+              "model": "Phage_integrase",
+              "expected_mgnify_rows": 4939935
+            },
+            {
+              "model": "rve",
+              "expected_mgnify_rows": 1785610
+            },
+            {
+              "model": "DDE_Tnp_1",
+              "expected_mgnify_rows": 1621200
+            },
+            {
+              "model": "rve_3",
+              "expected_mgnify_rows": 923932
+            },
+            {
+              "model": "Transposase_20",
+              "expected_mgnify_rows": 641081
+            },
+            {
+              "model": "DEDD_Tnp_IS110",
+              "expected_mgnify_rows": 639767
+            },
+            {
+              "model": "DDE_Tnp_IS66",
+              "expected_mgnify_rows": 650414
+            },
+            {
+              "model": "DDE_3",
+              "expected_mgnify_rows": 264405
+            },
+            {
+              "model": "Transposase_mut",
+              "expected_mgnify_rows": 624199
+            },
+            {
+              "model": "DDE_Tnp_1_4",
+              "expected_mgnify_rows": 205569
+            },
+            {
+              "model": "DDE_Tnp_1_6",
+              "expected_mgnify_rows": 421252
+            },
+            {
+              "model": "DDE_Tnp_ISL3",
+              "expected_mgnify_rows": 412994
+            },
+            {
+              "model": "rve_2",
+              "expected_mgnify_rows": 526131
+            },
+            {
+              "model": "DDE_5",
+              "expected_mgnify_rows": 143160
+            },
+            {
+              "model": "huh_y2",
+              "expected_mgnify_rows": 206632
+            },
+            {
+              "model": "DDE_Tnp_IS240",
+              "expected_mgnify_rows": 286813
+            },
+            {
+              "model": "DDE_Tnp_1_2",
+              "expected_mgnify_rows": 140083
+            },
+            {
+              "model": "DDE_Tnp_IS1595",
+              "expected_mgnify_rows": 144825
+            },
+            {
+              "model": "DDE_Tnp_ISAZ013",
+              "expected_mgnify_rows": 44177
+            },
+            {
+              "model": "OrfB_IS605",
+              "expected_mgnify_rows": 378600
+            },
+            {
+              "model": "huh_y1",
+              "expected_mgnify_rows": 293206
+            },
+            {
+              "model": "ser_lsr",
+              "expected_mgnify_rows": 1023022
+            },
+            {
+              "model": "Xer",
+              "expected_mgnify_rows": 257240
+            },
+            {
+              "model": "Relaxase",
+              "expected_mgnify_rows": 856660
+            },
+            {
+              "model": "ser_ce",
+              "expected_mgnify_rows": 164420
+            },
+            {
+              "model": "TrwC",
+              "expected_mgnify_rows": 47688
+            },
+            {
+              "model": "Int_Tn916",
+              "expected_mgnify_rows": 533154
+            },
+            {
+              "model": "DDE_Tnp_4",
+              "expected_mgnify_rows": 97449
+            },
+            {
+              "model": "DDE_Tnp_Tn3",
+              "expected_mgnify_rows": 93549
+            },
+            {
+              "model": "DDE_Tnp_1_3",
+              "expected_mgnify_rows": 174046
+            },
+            {
+              "model": "PDDEXK_2",
+              "expected_mgnify_rows": 386656
+            },
+            {
+              "model": "MobA_MobL",
+              "expected_mgnify_rows": 348922
+            },
+            {
+              "model": "Int_CTnDOT",
+              "expected_mgnify_rows": 476451
+            },
+            {
+              "model": "cas1",
+              "expected_mgnify_rows": 136286
+            },
+            {
+              "model": "Mob_Pre",
+              "expected_mgnify_rows": 365130
+            },
+            {
+              "model": "DDE_Tnp_IS1",
+              "expected_mgnify_rows": 25016
+            },
+            {
+              "model": "Transposase_31",
+              "expected_mgnify_rows": 125640
+            },
+            {
+              "model": "Integron",
+              "expected_mgnify_rows": 35907
+            },
+            {
+              "model": "DDE_1",
+              "expected_mgnify_rows": 32482
+            },
+            {
+              "model": "DDE_Tnp_1_7",
+              "expected_mgnify_rows": 15693
+            },
+            {
+              "model": "DDE_Tnp_1_5",
+              "expected_mgnify_rows": 28222
+            },
+            {
+              "model": "Int_SXT",
+              "expected_mgnify_rows": 45620
+            },
+            {
+              "model": "Int_P2",
+              "expected_mgnify_rows": 34615
+            },
+            {
+              "model": "ser_tn",
+              "expected_mgnify_rows": 49099
+            },
+            {
+              "model": "DDE_Tnp_2",
+              "expected_mgnify_rows": 41757
+            },
+            {
+              "model": "Tn7_Tnp_TnsA_N",
+              "expected_mgnify_rows": 35393
+            },
+            {
+              "model": "RitC",
+              "expected_mgnify_rows": 25818
+            },
+            {
+              "model": "RitA",
+              "expected_mgnify_rows": 17361
+            },
+            {
+              "model": "RitB",
+              "expected_mgnify_rows": 20724
+            },
+            {
+              "model": "Phage_GPA",
+              "expected_mgnify_rows": 14482
+            },
+            {
+              "model": "Transposase_21",
+              "expected_mgnify_rows": 9934
+            },
+            {
+              "model": "Cyan",
+              "expected_mgnify_rows": 12763
+            },
+            {
+              "model": "Rep_1",
+              "expected_mgnify_rows": 22785
+            },
+            {
+              "model": "Myc",
+              "expected_mgnify_rows": 2706
+            },
+            {
+              "model": "Int_BPP-1",
+              "expected_mgnify_rows": 9936
+            },
+            {
+              "model": "Rep_2",
+              "expected_mgnify_rows": 29710
+            },
+            {
+              "model": "DDE_2",
+              "expected_mgnify_rows": 15422
+            },
+            {
+              "model": "Viral_Rep",
+              "expected_mgnify_rows": 15265
+            },
+            {
+              "model": "TnpR",
+              "expected_mgnify_rows": 4276
+            },
+            {
+              "model": "Gemini_AL1",
+              "expected_mgnify_rows": 1369
+            },
+            {
+              "model": "TnpA",
+              "expected_mgnify_rows": 1239
+            },
+            {
+              "model": "Arch2",
+              "expected_mgnify_rows": 2060
+            },
+            {
+              "model": "Candidate",
+              "expected_mgnify_rows": 1185
+            },
+            {
+              "model": "Int_Brujita",
+              "expected_mgnify_rows": 3504
+            },
+            {
+              "model": "IntKX",
+              "expected_mgnify_rows": 714
+            },
+            {
+              "model": "Arch1",
+              "expected_mgnify_rows": 567
+            },
+            {
+              "model": "Rep_N",
+              "expected_mgnify_rows": 6
+            },
+            {
+              "model": "Int_Des",
+              "expected_mgnify_rows": 248
+            }
+          ],
+          "expected_mgnify_unique": 16777998,
+          "progress_rows": 5000000,
+          "progress_seconds": 30,
+          "reuse_receipts": [
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/receipt.json",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/rve_mgnify_lengths/receipt.json",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/int_des_mgnify_lengths/receipt.json"
+          ],
+          "output_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths",
+          "link_audit_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_link_audit/receipt.json",
+          "figure_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/mgnify-model-lengths",
+          "figure_filename_template": "{model}_MGnify_full_scaffold_lengths.png",
+          "title_template": "{model}: MGnify full cluster-member scaffold lengths",
+          "gzip_compresslevel": 1,
+          "plot": {
+            "histogram_bins": 60,
+            "percentiles": [
+              25,
+              50,
+              75,
+              90,
+              95,
+              99
+            ],
+            "figure_inches": [
+              11,
+              7
+            ],
+            "dpi": 180,
+            "color": "#277da8",
+            "metadata_release": "2026_07",
+            "protein_scope": "full cluster-member hits"
+          },
+          "regression": {
+            "line_color": "#ce561c",
+            "line_width": 2.4,
+            "output_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/regressions.json"
+          }
+        },
+        "launch": {
+          "pid": 3080557,
+          "started": "2026-11-15T23:18:28.412308-05:00",
+          "command": [
+            "nohup",
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/resources.txt",
+            "/opt/python-3.11/bin/python3",
+            "-u",
+            "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/plots/plot_mgnify_all_model_lengths.py",
+            "--config",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/config.json"
+          ],
+          "script_sha256": "f1815f239cbb771781301d5118937d3a11ed295ddc32a2804b44322d751ced3a"
+        },
+        "tests": {
+          "path": "tests/test_mgnify_all_model_lengths.py",
+          "passed": 4,
+          "storage": "SQLite in-memory only; no on-disk test database",
+          "checks": [
+            "shared models and contigs",
+            "multiple and invalid parents",
+            "membership above bit 64",
+            "empty and single-length histograms",
+            "regression and insufficient-data statuses"
+          ]
+        },
+        "source_checksums": {
+          "scripts/deepclust/plots/plot_mgnify_all_model_lengths.py": "f1815f239cbb771781301d5118937d3a11ed295ddc32a2804b44322d751ced3a",
+          "scripts/deepclust/plots/fit_mgnify_scaffold_length_tail.py": "1b3fdfa6d921f58f0c011f3565e140419b4e17dc5aa607a70f5f9771fad47011",
+          "tests/test_mgnify_all_model_lengths.py": "893d6b978b220fbb87c692b9b00e46140e6bdc0c5e8f7ae3182e6e3cca2bc8e8"
+        }
+      },
+      "pdf_review": {
+        "mgnify_pages": 6,
+        "reviewed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "all_68_models_in_table": true,
+        "unique_total": 3881811,
+        "no_live_job_details": true,
+        "validation_pdf_reviewed_page": 14,
+        "validation_pdf_sha256": "431f4893a271a57b60882f620c68242a101842853c61b23218b16117218c88c2"
       }
     },
     "Recombinase_full_model_score_distributions": {
@@ -81569,12 +82853,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "fa7320dc4d45aeae5588eaf38922a11852ae7e7352cfe2774f0ad1bc814b1385",
-      "config_sha256": "5838b9435cd9decda80245a3846b1c38a31ab3fa182110ad1c9bd722ac37b946",
+      "source_sha256": "8a5905f847c398b4f9ae1ec5634a8131600ee96e1c149276bcb551cbb9f52be3",
+      "config_sha256": "e9b31d4547b0f508818e1a0fde080a78c5afa5d23d1d5c829ed5db5c66138b6c",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "2eb7912693e5efb9a70997c855d9faee039915726ad2ed5f53a16253030c200c"
+        "sha256": "80cf31ed72aaab5c2ae6cf345b875d12d77620ae98b279107321c04472d9d05f"
       },
       "sections": [
         {
@@ -81651,11 +82935,11 @@
         },
         {
           "id": "10-mgnify",
-          "title": "MGnify occurrences and source assemblies",
+          "title": "MGnify releases, missing links and contig retrieval",
           "path": "sections/10-mgnify.pdf",
-          "pages": 3,
-          "bytes": 74152,
-          "sha256": "156aab7c366e96cc92254fdfacf8491929d4488df629afd3251fe5a72a6aff88"
+          "pages": 6,
+          "bytes": 85956,
+          "sha256": "d849ef1e481b3e92a4ac75b8ba6a3d4cded6009fad7ccd016bbf23b684c00ce5"
         },
         {
           "id": "11-metaclust",
@@ -81718,8 +83002,8 @@
           "title": "Reproducibility, releases and references",
           "path": "sections/18-provenance.pdf",
           "pages": 3,
-          "bytes": 80123,
-          "sha256": "60ba714465995f896db25ee0e15b6344254c39f95904b4dc2f5c4703a91c8ab5"
+          "bytes": 80202,
+          "sha256": "2aabaed1eba42a04997b97969c4741f7c8bd43d80b61ba1c5f4ed26b949f9e56"
         },
         {
           "id": "19-img-interfaces",

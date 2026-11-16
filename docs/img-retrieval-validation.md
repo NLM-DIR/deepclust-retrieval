@@ -623,3 +623,27 @@ restart advantage was demonstrated; only the duplicate experiment was stopped.
 The full-cluster follow-up evidence entry preserves input IDs, checksums, cursor
 and receipts. Output agreement validates the sample, not a production
 prefix/suffix merge. Independent results were not merged into production.
+
+
+# All-model MGnify scaffold-length batch
+
+`tests/test_mgnify_all_model_lengths.py` contains four passing fixtures. SQLite
+fixtures use `:memory:` with `temp_store=MEMORY`; no disk database is created.
+The batch procedure checks model membership and retrieves distinct scaffolds
+once while retaining one length count per matching protein–scaffold link.
+
+| Check | What is exercised | Required result |
+|:--|:--|:--|
+| Shared models and parents | A protein matches two models; proteins share a scaffold; one protein has both a valid and a zero-length parent; another parent is absent | Correct per-model selected, linked and valid-protein counts; shared scaffolds retain their per-protein weights; invalid parents remain distinct from absent protein links |
+| More than 64 model bits | One protein belongs to models 1 and 70 | No truncation at the 64-bit boundary; both models receive the length |
+| Empty and constant-length selections | No lengths, or six links of exactly the same length | Empty selection is explicit; all six equal-length links remain in the histogram and percentiles |
+| Regression limits | An exact log–log relationship, empty data, fewer than three populated tail bins, or constant bin counts | Correct fitted slope/R² where estimable; otherwise an explicit no-fit status, without a fabricated line |
+
+The complete all-model link audit independently verifies the merged source
+checksum and source/model row counts, collapses repeated MGYP/model memberships,
+reuses compatible completed model lookups, and queries remaining IDs through the
+SQLite links primary key. The batch length calculation must reconcile every
+model's linked and missing counts against that audit and every valid/invalid
+protein–scaffold link against its histogram. These checks validate this output;
+they do not replace a full integrity check of the global SQLite database or
+establish current MGnify sequence-catalogue membership for link misses.

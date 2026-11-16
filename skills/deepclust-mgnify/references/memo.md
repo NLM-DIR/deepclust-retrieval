@@ -29,6 +29,26 @@ read-only queries do not remove that gate. The loader still includes automatic
 checksum/benchmark stages that were waived or stopped for the current migration.
 Do not rerun it merely to manufacture completion.
 
+## Release provenance and missing links
+
+DeepClust Supplementary Table 4 identifies its MGnify source as 2022_05.
+The current lookup cache uses 2026_07; MGnify documentation checked in November
+2026 identifies that same release for the portal and FTP. Recheck release
+provenance before calling the local cache outdated. The source table's MGnify
+count differs from the 2022 README total, and its release label is later than
+the paper's broad March–April collection window; neither discrepancy provides
+an exact download day or a per-accession removal reason.
+
+Distinguish no link-table row, absence from the sequence catalogue, absence of
+a representative API record, and failure to download a known contig. The 2022
+README documents sequences without source metadata. Historical recovery has
+confirmed that case for specific earlier query IDs, but do not assign that cause
+to all new HMM misses. API 404 can occur for IDs with current local links.
+All-model missing-link totals must deduplicate MGYP accessions across models;
+per-model totals overlap. Exact-ID sequence membership checks are a separate
+operation from indexed protein-to-contig link checks. Preserve source-controlled
+results and details in the canonical MGnify report and consolidated evidence.
+
 ## Source lookup and complete records
 
 1. Reuse the global protein/scaffold index and compatible sequence caches. The
@@ -122,3 +142,16 @@ SQLite lookups to redraw plots. Reuse saved length frequencies and the existing
 `fit_mgnify_scaffold_length_tail.py` for the requested declining-tail regression.
 Count a scaffold once per linked selected protein. Label full-member reports
 separately from representative reports and retain their distinct populations.
+
+
+For all-model length plots, use `plot_mgnify_all_model_lengths.py` with an explicit
+configuration. Reuse completed model distributions; select remaining MGYP/model
+memberships in one source pass. Query links in a single memory-resident batch,
+then distinct contig IDs in primary-key order. A contig contributes once per
+selected protein linked to it in each matched model; neither model overlap nor
+shared scaffolds should be collapsed out of the histogram. Reconcile per-model
+linked/missing counts with the independent all-model link audit. Save length
+frequencies so redraws do not repeat SQLite queries. Individual length PNGs live
+in `figures/mgnify-model-lengths/`; overview plots remain separate. Small samples
+may not support the declining-tail regression; report insufficient populated
+bins or constant counts explicitly and still publish their length histogram.
