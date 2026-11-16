@@ -14994,6 +14994,838 @@
         "all_68_models_link_to_png": true,
         "final_pdf_sha256": "5219838167490427a83bad9d561ead314461f858e5feed0e34623b744b150ffc",
         "final_review": "All six pages reviewed after adding 68 figure links; table headers repeat, no clipping or overlaps. Final change only updates the printed date to 2026-11-16."
+      },
+      "model_descriptions": {
+        "checked_date": "2026-11-16",
+        "path": "figures/mgnify-model-lengths/README.md",
+        "models": [
+          {
+            "model": "Phage_integrase",
+            "description": "Tyrosine-recombinase integrase family, including phage integrases; a match alone does not identify a phage.",
+            "reference_accession": "PF00589.21",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF00589/",
+            "local_header": {
+              "NAME": "Phage_integrase",
+              "ACC": "PF00589.21",
+              "DESC": "Phage integrase family"
+            }
+          },
+          {
+            "model": "rve",
+            "description": "DDE-type integrase catalytic core, shared by integrases and related transposases.",
+            "reference_accession": "PF00665.25",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF00665/",
+            "local_header": {
+              "NAME": "rve",
+              "ACC": "PF00665.25",
+              "DESC": "Integrase core domain"
+            }
+          },
+          {
+            "model": "DDE_Tnp_1",
+            "description": "DDE catalytic domain of a transposase; identifies a sequence family involved in DNA transposition.",
+            "reference_accession": "PF01609.20",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01609/",
+            "local_header": {
+              "NAME": "DDE_Tnp_1",
+              "ACC": "PF01609.20",
+              "DESC": "Transposase DDE domain"
+            }
+          },
+          {
+            "model": "ser_lsr",
+            "description": "Large serine recombinases involved in site-specific integration and excision of phages and integrative conjugative elements (ICEs).",
+            "reference_accession": "SM001436",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=ser_lsr",
+            "local_header": {
+              "NAME": "ser_lsr",
+              "DESC": "c3_n1ser"
+            }
+          },
+          {
+            "model": "rve_3",
+            "description": "Additional integrase-core profile in the rve/DDE group; the suffix distinguishes the profile, not an MGE category.",
+            "reference_accession": "PF13683.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13683/",
+            "local_header": {
+              "NAME": "rve_3",
+              "ACC": "PF13683.5",
+              "DESC": "Integrase core domain"
+            }
+          },
+          {
+            "model": "Relaxase",
+            "description": "DNA mobilisation nuclease domain of relaxases, which initiate transfer of DNA during conjugation.",
+            "reference_accession": "PF03432.13",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF03432/",
+            "local_header": {
+              "NAME": "Relaxase",
+              "ACC": "PF03432.13",
+              "DESC": "Relaxase/Mobilisation nuclease domain"
+            }
+          },
+          {
+            "model": "DDE_Tnp_IS66",
+            "description": "IS66-family transposase domain, associated with movement of insertion sequences.",
+            "reference_accession": "PF03050.13",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF03050/",
+            "local_header": {
+              "NAME": "DDE_Tnp_IS66",
+              "ACC": "PF03050.13",
+              "DESC": "Transposase IS66 family"
+            }
+          },
+          {
+            "model": "Transposase_20",
+            "description": "Transposase-family domain associated with IS116, IS110 and IS902 elements.",
+            "reference_accession": "PF02371.15",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF02371/",
+            "local_header": {
+              "NAME": "Transposase_20",
+              "ACC": "PF02371.15",
+              "DESC": "Transposase IS116/IS110/IS902 family"
+            }
+          },
+          {
+            "model": "DEDD_Tnp_IS110",
+            "description": "IS110-associated transposase profile in the DEDD group; retains the historical model name used in this scan.",
+            "reference_accession": "PF01548.16",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01548/",
+            "local_header": {
+              "NAME": "DEDD_Tnp_IS110",
+              "ACC": "PF01548.16",
+              "DESC": "Transposase"
+            }
+          },
+          {
+            "model": "Transposase_mut",
+            "description": "Mutator-family transposase profile, associated with DNA transposition.",
+            "reference_accession": "PF00872.17",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF00872/",
+            "local_header": {
+              "NAME": "Transposase_mut",
+              "ACC": "PF00872.17",
+              "DESC": "Transposase, Mutator family"
+            }
+          },
+          {
+            "model": "Int_Tn916",
+            "description": "Tyrosine integrases of the Tn916-related subgroup, occurring in ICEs and phages.",
+            "reference_accession": "SM001455",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Int_Tn916",
+            "local_header": {
+              "NAME": "Int_Tn916"
+            }
+          },
+          {
+            "model": "rve_2",
+            "description": "Another integrase-core domain profile in the rve/DDE group; it is distinct from the rve and rve_3 HMMs.",
+            "reference_accession": "PF13333.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13333/",
+            "local_header": {
+              "NAME": "rve_2",
+              "ACC": "PF13333.5",
+              "DESC": "Integrase core domain"
+            }
+          },
+          {
+            "model": "Int_CTnDOT",
+            "description": "Tyrosine integrases related to CTnDOT, associated with conjugative and mobilizable elements.",
+            "reference_accession": "SM001454",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Int_CTnDOT",
+            "local_header": {
+              "NAME": "Int_CTnDOT"
+            }
+          },
+          {
+            "model": "DDE_Tnp_1_6",
+            "description": "Distinct DDE transposase-domain profile; the numerical suffix is a profile label, not a separate biochemical mechanism.",
+            "reference_accession": "PF13751.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13751/",
+            "local_header": {
+              "NAME": "DDE_Tnp_1_6",
+              "ACC": "PF13751.5",
+              "DESC": "Transposase DDE domain"
+            }
+          },
+          {
+            "model": "DDE_Tnp_ISL3",
+            "description": "ISL3-associated transposase profile; its embedded Pfam description is simply “Transposase”.",
+            "reference_accession": "PF01610.16",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01610/",
+            "local_header": {
+              "NAME": "DDE_Tnp_ISL3",
+              "ACC": "PF01610.16",
+              "DESC": "Transposase"
+            }
+          },
+          {
+            "model": "PDDEXK_2",
+            "description": "Transposase-associated nuclease family with the PD-(D/E)XK catalytic motif.",
+            "reference_accession": "PF12784.6",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF12784/",
+            "local_header": {
+              "NAME": "PDDEXK_2",
+              "ACC": "PF12784.6",
+              "DESC": "PD-(D/E)XK nuclease family transposase"
+            }
+          },
+          {
+            "model": "OrfB_IS605",
+            "description": "IS200/IS605-associated OrfB/TnpB family. The historical HMM says “Probable transposase”; characterized TnpB proteins can instead act as RNA-guided DNA nucleases. [Experimental study][tnpb].",
+            "reference_accession": "PF01385.18",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01385/",
+            "local_header": {
+              "NAME": "OrfB_IS605",
+              "ACC": "PF01385.18",
+              "DESC": "Probable transposase"
+            }
+          },
+          {
+            "model": "Mob_Pre",
+            "description": "Plasmid recombination/mobilisation enzyme family, associated with DNA processing in mobile plasmids.",
+            "reference_accession": "PF01076.18",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01076/",
+            "local_header": {
+              "NAME": "Mob_Pre",
+              "ACC": "PF01076.18",
+              "DESC": "Plasmid recombination enzyme"
+            }
+          },
+          {
+            "model": "MobA_MobL",
+            "description": "MobA/MobL mobilisation-protein family, associated with plasmid DNA transfer.",
+            "reference_accession": "PF03389.14",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF03389/",
+            "local_header": {
+              "NAME": "MobA_MobL",
+              "ACC": "PF03389.14",
+              "DESC": "MobA/MobL family"
+            }
+          },
+          {
+            "model": "huh_y1",
+            "description": "HUH nuclease subgroup with one catalytic tyrosine; catalyses site-specific DNA cleavage and joining.",
+            "reference_accession": "SM001465",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=huh_y1",
+            "local_header": {
+              "NAME": "huh_y1"
+            }
+          },
+          {
+            "model": "DDE_Tnp_IS240",
+            "description": "IS240-associated DDE-domain profile; the embedded annotation specifies the catalytic-domain family rather than a precise host element.",
+            "reference_accession": "PF13610.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13610/",
+            "local_header": {
+              "NAME": "DDE_Tnp_IS240",
+              "ACC": "PF13610.5",
+              "DESC": "DDE domain"
+            }
+          },
+          {
+            "model": "DDE_3",
+            "description": "DDE-superfamily endonuclease profile; a distinct nuclease/transposition-associated sequence family.",
+            "reference_accession": "PF13358.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13358/",
+            "local_header": {
+              "NAME": "DDE_3",
+              "ACC": "PF13358.5",
+              "DESC": "DDE superfamily endonuclease"
+            }
+          },
+          {
+            "model": "Xer",
+            "description": "Tyrosine recombinases that resolve chromosome dimers in bacteria and archaea; principally a chromosome-maintenance family.",
+            "reference_accession": "SM001453",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Xer",
+            "local_header": {
+              "NAME": "Xer"
+            }
+          },
+          {
+            "model": "huh_y2",
+            "description": "HUH nuclease subgroup with two catalytic tyrosines; catalyses site-specific DNA cleavage and joining.",
+            "reference_accession": "SM001464",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=huh_y2",
+            "local_header": {
+              "NAME": "huh_y2"
+            }
+          },
+          {
+            "model": "DDE_Tnp_1_4",
+            "description": "DDE transposase-domain group 1 profile; a separate sequence family within the DDE collection.",
+            "reference_accession": "PF13701.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13701/",
+            "local_header": {
+              "NAME": "DDE_Tnp_1_4",
+              "ACC": "PF13701.5",
+              "DESC": "Transposase DDE domain group 1"
+            }
+          },
+          {
+            "model": "DDE_Tnp_1_3",
+            "description": "Distinct DDE transposase-domain profile; the historical annotation does not assign a narrower biological function.",
+            "reference_accession": "PF13612.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13612/",
+            "local_header": {
+              "NAME": "DDE_Tnp_1_3",
+              "ACC": "PF13612.5",
+              "DESC": "Transposase DDE domain"
+            }
+          },
+          {
+            "model": "ser_ce",
+            "description": "Serine-recombinase/resolvase subgroup associated with conjugative elements and transposons; mediates site-specific DNA recombination.",
+            "reference_accession": "SM001437",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=ser_ce",
+            "local_header": {
+              "NAME": "ser_ce",
+              "DESC": "c2_n1ser"
+            }
+          },
+          {
+            "model": "DDE_Tnp_IS1595",
+            "description": "ISXO2-like transposase domain, retained under the library's IS1595-associated model name.",
+            "reference_accession": "PF12762.6",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF12762/",
+            "local_header": {
+              "NAME": "DDE_Tnp_IS1595",
+              "ACC": "PF12762.6",
+              "DESC": "ISXO2-like transposase domain"
+            }
+          },
+          {
+            "model": "DDE_5",
+            "description": "DDE-superfamily endonuclease profile; distinct from the DDE_1 and DDE_3 profiles.",
+            "reference_accession": "PF13546.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13546/",
+            "local_header": {
+              "NAME": "DDE_5",
+              "ACC": "PF13546.5",
+              "DESC": "DDE superfamily endonuclease"
+            }
+          },
+          {
+            "model": "DDE_Tnp_1_2",
+            "description": "Distinct DDE transposase-domain profile; marks a sequence family rather than a uniquely specified element type.",
+            "reference_accession": "PF13586.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13586/",
+            "local_header": {
+              "NAME": "DDE_Tnp_1_2",
+              "ACC": "PF13586.5",
+              "DESC": "Transposase DDE domain"
+            }
+          },
+          {
+            "model": "cas1",
+            "description": "Solo Cas1/casposase profile for casposon integration. This library's annotation is “Casposon”, not a generic call of CRISPR immunity.",
+            "reference_accession": "SM001431",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=cas1",
+            "local_header": {
+              "NAME": "cas1",
+              "DESC": "Casposon"
+            }
+          },
+          {
+            "model": "Transposase_31",
+            "description": "Putative YhgA-like transposase family; its transposase assignment is tentative in the embedded annotation.",
+            "reference_accession": "PF04754.11",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF04754/",
+            "local_header": {
+              "NAME": "Transposase_31",
+              "ACC": "PF04754.11",
+              "DESC": "Putative transposase, YhgA-like"
+            }
+          },
+          {
+            "model": "DDE_Tnp_4",
+            "description": "DDE-superfamily endonuclease/transposase-associated profile; the model is distinct from DDE_Tnp_1.",
+            "reference_accession": "PF13359.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13359/",
+            "local_header": {
+              "NAME": "DDE_Tnp_4",
+              "ACC": "PF13359.5",
+              "DESC": "DDE superfamily endonuclease"
+            }
+          },
+          {
+            "model": "DDE_Tnp_Tn3",
+            "description": "DDE catalytic domain of Tn3-family transposases.",
+            "reference_accession": "PF01526.16",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01526/",
+            "local_header": {
+              "NAME": "DDE_Tnp_Tn3",
+              "ACC": "PF01526.16",
+              "DESC": "Tn3 transposase DDE domain"
+            }
+          },
+          {
+            "model": "ser_tn",
+            "description": "Serine-recombinase subgroup associated with insertion sequences and transposons; mediates site-specific DNA recombination.",
+            "reference_accession": "SM001438",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=ser_tn",
+            "local_header": {
+              "NAME": "ser_tn",
+              "DESC": "c1_n1ser"
+            }
+          },
+          {
+            "model": "TrwC",
+            "description": "TrwC-family relaxase domain, associated with DNA processing for conjugative transfer.",
+            "reference_accession": "PF08751.10",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF08751/",
+            "local_header": {
+              "NAME": "TrwC",
+              "ACC": "PF08751.10",
+              "DESC": "TrwC relaxase"
+            }
+          },
+          {
+            "model": "Int_SXT",
+            "description": "Tyrosine-integrase subgroup found in SXT-related ICEs and in phages.",
+            "reference_accession": "SM001440",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Int_SXT",
+            "local_header": {
+              "NAME": "Int_SXT"
+            }
+          },
+          {
+            "model": "DDE_Tnp_ISAZ013",
+            "description": "Rhodopirellula-associated transposase DDE-domain profile; this historical name does not restrict the taxonomy of matching proteins.",
+            "reference_accession": "PF07592.10",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF07592/",
+            "local_header": {
+              "NAME": "DDE_Tnp_ISAZ013",
+              "ACC": "PF07592.10",
+              "DESC": "Rhodopirellula transposase DDE domain"
+            }
+          },
+          {
+            "model": "DDE_Tnp_2",
+            "description": "Putative archaeal ISC1217 transposase profile; the functional assignment remains tentative in the embedded annotation.",
+            "reference_accession": "PF04693.11",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF04693/",
+            "local_header": {
+              "NAME": "DDE_Tnp_2",
+              "ACC": "PF04693.11",
+              "DESC": "Archaeal putative transposase ISC1217"
+            }
+          },
+          {
+            "model": "Integron",
+            "description": "Integron tyrosine integrases, responsible for recombination of gene cassettes in integron platforms.",
+            "reference_accession": "SM001444",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Integron",
+            "local_header": {
+              "NAME": "Integron"
+            }
+          },
+          {
+            "model": "Tn7_Tnp_TnsA_N",
+            "description": "N-terminal endonuclease domain of Tn7 TnsA; a component of the transposition machinery, not a complete autonomous transposase.",
+            "reference_accession": "PF08722.10",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF08722/",
+            "local_header": {
+              "NAME": "Tn7_Tnp_TnsA_N",
+              "ACC": "PF08722.10",
+              "DESC": "TnsA endonuclease N terminal"
+            }
+          },
+          {
+            "model": "Int_P2",
+            "description": "Tyrosine-integrase subgroup represented by proteobacterial phage P2/HP1 integrases; also includes Rci recombinases. [YR study][yr].",
+            "reference_accession": "SM001458",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Int_P2",
+            "local_header": {
+              "NAME": "Int_P2"
+            }
+          },
+          {
+            "model": "DDE_1",
+            "description": "DDE-superfamily endonuclease profile; the broad domain annotation does not identify a unique mobile-element type.",
+            "reference_accession": "PF03184.18",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF03184/",
+            "local_header": {
+              "NAME": "DDE_1",
+              "ACC": "PF03184.18",
+              "DESC": "DDE superfamily endonuclease"
+            }
+          },
+          {
+            "model": "Rep_2",
+            "description": "Plasmid replication-protein family; associated with replication rather than a specific integration mechanism.",
+            "reference_accession": "PF01719.16",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01719/",
+            "local_header": {
+              "NAME": "Rep_2",
+              "ACC": "PF01719.16",
+              "DESC": "Plasmid replication protein"
+            }
+          },
+          {
+            "model": "DDE_Tnp_1_5",
+            "description": "Distinct DDE transposase-domain profile; no narrower function is assigned by its embedded description.",
+            "reference_accession": "PF13737.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13737/",
+            "local_header": {
+              "NAME": "DDE_Tnp_1_5",
+              "ACC": "PF13737.5",
+              "DESC": "Transposase DDE domain"
+            }
+          },
+          {
+            "model": "RitC",
+            "description": "Tyrosine recombinase C in recombinases-in-trio (RIT) transposable elements.",
+            "reference_accession": "SM001441",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=RitC",
+            "local_header": {
+              "NAME": "RitC"
+            }
+          },
+          {
+            "model": "DDE_Tnp_IS1",
+            "description": "IS1-family transposase profile, associated with insertion-sequence transposition.",
+            "reference_accession": "PF03400.12",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF03400/",
+            "local_header": {
+              "NAME": "DDE_Tnp_IS1",
+              "ACC": "PF03400.12",
+              "DESC": "IS1 transposase"
+            }
+          },
+          {
+            "model": "Rep_1",
+            "description": "Replication-protein family represented in the HUH-related marker collection.",
+            "reference_accession": "PF01446.16",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF01446/",
+            "local_header": {
+              "NAME": "Rep_1",
+              "ACC": "PF01446.16",
+              "DESC": "Replication protein"
+            }
+          },
+          {
+            "model": "RitB",
+            "description": "Tyrosine recombinase B in recombinases-in-trio (RIT) transposable elements.",
+            "reference_accession": "SM001451",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=RitB",
+            "local_header": {
+              "NAME": "RitB"
+            }
+          },
+          {
+            "model": "RitA",
+            "description": "Tyrosine recombinase A in recombinases-in-trio (RIT) transposable elements.",
+            "reference_accession": "SM001445",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=RitA",
+            "local_header": {
+              "NAME": "RitA"
+            }
+          },
+          {
+            "model": "DDE_Tnp_1_7",
+            "description": "IS4-associated transposase profile; this is the specific family named by the embedded Pfam description.",
+            "reference_accession": "PF13843.5",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF13843/",
+            "local_header": {
+              "NAME": "DDE_Tnp_1_7",
+              "ACC": "PF13843.5",
+              "DESC": "Transposase IS4"
+            }
+          },
+          {
+            "model": "DDE_2",
+            "description": "Bacteriophage Mu transposase family, associated with transpositional integration.",
+            "reference_accession": "PF02914.14",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF02914/",
+            "local_header": {
+              "NAME": "DDE_2",
+              "ACC": "PF02914.14",
+              "DESC": "Bacteriophage Mu transposase"
+            }
+          },
+          {
+            "model": "Viral_Rep",
+            "description": "Putative viral replication-protein family; the model annotation is tentative and does not itself identify a virus species.",
+            "reference_accession": "PF02407.15",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF02407/",
+            "local_header": {
+              "NAME": "Viral_Rep",
+              "ACC": "PF02407.15",
+              "DESC": "Putative viral replication protein"
+            }
+          },
+          {
+            "model": "Phage_GPA",
+            "description": "Bacteriophage gene-A replication protein family, involved in phage DNA replication.",
+            "reference_accession": "PF05840.12",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF05840/",
+            "local_header": {
+              "NAME": "Phage_GPA",
+              "ACC": "PF05840.12",
+              "DESC": "Bacteriophage replication gene A protein (GPA)"
+            }
+          },
+          {
+            "model": "Cyan",
+            "description": "Tyrosine-recombinase subgroup associated with cyanobacteria; related to the simple chromosome-maintenance recombinases. [YR study][yr].",
+            "reference_accession": "SM001452",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Cyan",
+            "local_header": {
+              "NAME": "Cyan"
+            }
+          },
+          {
+            "model": "Int_BPP-1",
+            "description": "Tyrosine-integrase subgroup associated predominantly with phages, including Bordetella phage BPP-1. [YR study][yr].",
+            "reference_accession": "SM001448",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Int_BPP-1",
+            "local_header": {
+              "NAME": "Int_BPP-1"
+            }
+          },
+          {
+            "model": "Transposase_21",
+            "description": "Tnp2 transposase-family profile; the name denotes this sequence family, not all proteins called Tnp2.",
+            "reference_accession": "PF02992.13",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF02992/",
+            "local_header": {
+              "NAME": "Transposase_21",
+              "ACC": "PF02992.13",
+              "DESC": "Transposase family tnp2"
+            }
+          },
+          {
+            "model": "TnpR",
+            "description": "In this library, a tyrosine-recombinase subgroup associated with Tn4401-related transposons. [YR study][yr].",
+            "reference_accession": "SM001443",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=TnpR",
+            "local_header": {
+              "NAME": "TnpR"
+            }
+          },
+          {
+            "model": "Int_Brujita",
+            "description": "Tyrosine-integrase subgroup represented by Brujita and related mycobacteriophages. [YR study][yr].",
+            "reference_accession": "SM001449",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Int_Brujita",
+            "local_header": {
+              "NAME": "Int_Brujita"
+            }
+          },
+          {
+            "model": "Myc",
+            "description": "Named tyrosine-recombinase subgroup; its specific physiological role is not assigned by the SMART annotation.",
+            "reference_accession": "SM001459",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Myc",
+            "local_header": {
+              "NAME": "Myc"
+            }
+          },
+          {
+            "model": "Arch2",
+            "description": "Archaeal tyrosine-recombinase subgroup including the halovirus SNJ2 integrase. [YR study][yr].",
+            "reference_accession": "SM001456",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Arch2",
+            "local_header": {
+              "NAME": "Arch2"
+            }
+          },
+          {
+            "model": "Gemini_AL1",
+            "description": "Catalytic domain of geminivirus Rep proteins, associated with viral DNA replication.",
+            "reference_accession": "PF00799.19",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF00799/",
+            "local_header": {
+              "NAME": "Gemini_AL1",
+              "ACC": "PF00799.19",
+              "DESC": "Geminivirus Rep catalytic domain"
+            }
+          },
+          {
+            "model": "TnpA",
+            "description": "Tyrosine-recombinase subgroup related to the Tn554 transposase; this specific HMM does not represent every protein named TnpA. [YR study][yr].",
+            "reference_accession": "SM001442",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=TnpA",
+            "local_header": {
+              "NAME": "TnpA"
+            }
+          },
+          {
+            "model": "Candidate",
+            "description": "Xer-related tyrosine recombinases originally characterized in candidate bacterial phyla; “Candidate” is the subgroup name.",
+            "reference_accession": "SM001447",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Candidate",
+            "local_header": {
+              "NAME": "Candidate"
+            }
+          },
+          {
+            "model": "IntKX",
+            "description": "Tyrosine-integrase subgroup associated with ICEs and pathogenicity islands. [YR study][yr].",
+            "reference_accession": "SM001450",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=IntKX",
+            "local_header": {
+              "NAME": "IntKX"
+            }
+          },
+          {
+            "model": "Arch1",
+            "description": "Xer-like archaeal tyrosine-recombinase subgroup described in Halobacteria. [YR study][yr].",
+            "reference_accession": "SM001446",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Arch1",
+            "local_header": {
+              "NAME": "Arch1"
+            }
+          },
+          {
+            "model": "Int_Des",
+            "description": "Desulfovibrio-associated tyrosine-recombinase subgroup; its physiological function was unresolved in the classification study. [YR study][yr].",
+            "reference_accession": "SM001457",
+            "reference_url": "https://smart.embl.de/smart/do_annotation.pl?DOMAIN=Int_Des",
+            "local_header": {
+              "NAME": "Int_Des"
+            }
+          },
+          {
+            "model": "Rep_N",
+            "description": "Rep-like catalytic-domain profile associated with replication proteins; distinct from the Rep_1 and Rep_2 profiles.",
+            "reference_accession": "PF08724.9",
+            "reference_url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF08724/",
+            "local_header": {
+              "NAME": "Rep_N",
+              "ACC": "PF08724.9",
+              "DESC": "Rep protein catalytic domain like"
+            }
+          }
+        ],
+        "source_library_sha256": "0df151d2e8793ea5e1861221ad8e6180ef618935b2c137e293a25068ddc5e805",
+        "sources": {
+          "framework": "https://doi.org/10.1093/nar/gkac163",
+          "tyrosine_subgroups": "https://link.springer.com/article/10.15252/msb.20209880",
+          "methods": "https://promge.embl.de/documentation.cgi",
+          "tnpb_experimental": "https://www.nature.com/articles/s41586-021-04058-1"
+        },
+        "validation": {
+          "exact_model_name_set_matches_supplied_hmm": true,
+          "all_68_full_hit_png_links_exist": true,
+          "pfam_references_from_embedded_accessions": 42,
+          "smart_annotations_retrieved": 26,
+          "scope": "Family/domain interpretation; no functional validation or taxonomic assignment of individual hits; exact public HMM-file identity not established.",
+          "pdf_review": "Rebuilt recombinase topic PDF (four pages) and master directory; reviewed all four topic pages for clipping and layout."
+        },
+        "source_snapshots": [
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Arch1.html",
+            "sha256": "1c9009cb7b7aba34d8d19f072c37682d8aa5c6ff08a26b41a1e3a52c5fb1d841"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Arch2.html",
+            "sha256": "f4d4d80142af1a3b67ee9f2ce9a78d07667dc2bf538343572fb75bf2a5ca9ebf"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Candidate.html",
+            "sha256": "300fce1dd55a9e6aeef008884dbfd0f201058144e341fd466f61123b1144f57b"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Cyan.html",
+            "sha256": "80fd0396918df2b6289b9c0962dae3d10edc84e062d2022bd317db39429ab21e"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_IntKX.html",
+            "sha256": "61c02aa9b407887e765db0155abe7bc251ab07090a969be09a50ce169db2eb69"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Int_BPP-1.html",
+            "sha256": "95e0b4d9b9330b545fc709a48da077d944bc85c72af708879665fbeafe3f2b6c"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Int_Brujita.html",
+            "sha256": "676412e7b6424317ccc35ae97634b5a79b0b887dc81f6b081f8410271f1b22a8"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Int_CTnDOT.html",
+            "sha256": "82b713d95fda8ef2bc3fd175f70762ea8a7a4e32c6aa981ae99508baab0ad2ae"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Int_Des.html",
+            "sha256": "5eb3d2fd2b5859d784ff8ae01596922685aa650e3988ac3bd7c378a54ae3ad74"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Int_P2.html",
+            "sha256": "5f9aeaac3d160b5eb4ac7c7872acac6d4c1df96028a1c436925a2b930bac2f50"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Int_SXT.html",
+            "sha256": "03c706956a81bd04ce122f8fe11283fee779d059bf608f2263ac874b63a94731"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Int_Tn916.html",
+            "sha256": "6ff3e5d39afde9672ec9453d196e24875a37141ae91610221bf511a539f339be"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Integron.html",
+            "sha256": "4364237788ddbbb8dee477b88572cc653af4a2130b040300c80d92017a1f1375"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Myc.html",
+            "sha256": "9a9d903ff33d5555d98917f2d783f1de2a41f988996116a8dbfa1617bd08cccf"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_RitA.html",
+            "sha256": "c86ec388e9f8ba481dad683ccfaeef782fbf31669c4166be3f2d08db60898f2a"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_RitB.html",
+            "sha256": "31094b7c2fb96c2e589977b949265e06ea381dde29ec950a5b926c2c204f249b"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_RitC.html",
+            "sha256": "130aaad612a7b75fc82dc8b19a54efa2238793fe2e8c6008ffb749520b3b27e2"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_TnpA.html",
+            "sha256": "e7321d46ffbb9cc15020363ce29c221d8f1c0324ebe99438f7937ba2f38a685d"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_TnpR.html",
+            "sha256": "a9ba18816c061641cb3d98dba3c461ecb1d31570ef2dbeb36dc9f19bc7bd601e"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_Xer.html",
+            "sha256": "ad0c47a431d2b0a6193bfb28cd8bebdbbcb41293feaeba768b86dba19ffa724b"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_cas1.html",
+            "sha256": "a78f51e44ec69cd2dfb047b669b2685933b0b895e7769ef86c19316363e87ce8"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_huh_y1.html",
+            "sha256": "3ba5e78a9d714267a2acb6bc71055226f3e575c994f34a39111a13fbe7c671c6"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_huh_y2.html",
+            "sha256": "aa603dff428b3410e176bf05eb10584658a699178fd738d56a7df1641e0f8894"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_ser_ce.html",
+            "sha256": "c4bc78267ba8ed014b42924eabd3bbd0283977dee73f182e71af6c7c580dbd20"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_ser_lsr.html",
+            "sha256": "aeabea6186a2236d73d22d9544fc3d5107b1e74666a105851951d35715885ae5"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/smart_ser_tn.html",
+            "sha256": "bc31e52af8acfb29e31beeab8b82c495cf33122991e2c08ac4ff0ea57b42829b"
+          },
+          {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_descriptions/khedkar2022.xml",
+            "sha256": "fd305b3bfa4ade5ebcd6d8be28fba256030062069d14f6baf82b6ff06de8a21f"
+          }
+        ],
+        "readme_sha256": "55ba3e5d8f648122ed61c1fd5b7c25a558ffe02d175b47646ed7ecbc5065b3ea"
       }
     },
     "Recombinase_full_model_score_distributions": {
@@ -95276,12 +96108,12 @@
     },
     "Report_PDF_directory_20261113": {
       "status": "complete",
-      "source_sha256": "9e7e0a0dd3992ecf336fb824534eb99453076f004400a33a9c56a0dd6a662629",
+      "source_sha256": "341a5d38345fe44805bab9e8607a1eda0d725fec04011486585b90b6de6c5759",
       "config_sha256": "e9b31d4547b0f508818e1a0fde080a78c5afa5d23d1d5c829ed5db5c66138b6c",
       "master": {
         "path": "project_report.pdf",
         "pages": 1,
-        "sha256": "80cf31ed72aaab5c2ae6cf345b875d12d77620ae98b279107321c04472d9d05f"
+        "sha256": "10dad691c309f83e6151a5d304584772134596b90813497f7cac478c874b83c2"
       },
       "sections": [
         {
@@ -95321,8 +96153,8 @@
           "title": "Recombinase HMM-library scan project",
           "path": "sections/05-recombinases.pdf",
           "pages": 4,
-          "bytes": 75136,
-          "sha256": "096ec3ad33718a41a4e7fb5348d03b6c776f0bf2d02dd191794bdb023a830d95"
+          "bytes": 76281,
+          "sha256": "2809fa7788471bac94bd5293068355e9f232b052bac3878fa86188983a1945ee"
         },
         {
           "id": "06-retrieval-results",

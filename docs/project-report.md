@@ -825,8 +825,16 @@ The recombinase example uses the supplied `bork.68subfam.hmm.gz`, with SHA-256
 Local inspection found **68 distinct protein HMMs**, all with GA score cutoffs;
 42 also contain TC/NC cutoffs. Model lengths range from **52 to 548 positions**.
 Names include `cas1`, `huh_y1`, `huh_y2`, `ser_ce`, `ser_lsr` and `ser_tn`.
-The supplied filenames and model descriptions identify this library; an external
-publication or release provenance has not been established.
+The model names and annotations are consistent with the 68-marker framework of
+[Khedkar et al. (2022)](https://doi.org/10.1093/nar/gkac163): 42 Pfam profiles,
+20 named tyrosine-recombinase subgroups and six additional profiles. The 26
+non-Pfam names were checked against SMART; Pfam accessions and descriptions
+were read from the supplied HMM headers. This establishes annotation
+correspondence, not byte-for-byte identity with a particular public release.
+The [model-description directory](https://github.com/tolstoy-cbb/deepclust-retrieval/tree/main/figures/mgnify-model-lengths)
+provides a description and reference for every model, alongside its full-hit
+MGnify scaffold-length graph. Descriptions identify families or domains; they
+do not establish each hit's biochemical activity or its surrounding MGE type.
 
 HMMER 3.4 `hmmpress` successfully built the `.h3m`, `.h3i`, `.h3f` and `.h3p`
 library indexes: 68 names and 42 model accessions. The source, uncompressed
