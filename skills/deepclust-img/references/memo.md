@@ -528,6 +528,18 @@ batch's parser error. Authentication failure stops subsequent discovery. Keep
 strict identifier/link validation: a successful HTTP status alone is not a valid
 table, and malformed identities are never promoted to official mappings.
 
+Global Gene ID search is not an exhaustive existence check. Five
+`Ga0006571J49611` / `Ga0006573J49613` / `Ga0006574J49614` /
+`Ga0006575J49615` proteins omitted by that search were verified on their exact
+gene-detail pages in four accessible metatranscriptome projects. For composite
+Ga/J identifiers, a matching base GOLD analysis may supply a candidate taxon;
+verify the exact unchanged native gene ID and returned taxon on IMG before
+caching any relationship. Do not equate a global-search miss with deletion or
+silently strip the J suffix from a protein ID. This candidate-detail fallback
+was a diagnostic check, not yet an automatic stage of the batch entry point.
+The genome fields, direct URLs and proof are in evidence record
+`IMG_Gemini_AL1_mapping_and_daily_lengths_20261116`.
+
 
 ## Storage planning requirement
 
