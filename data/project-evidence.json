@@ -613,6 +613,24 @@
           "invalid_length_links": 0,
           "visual_review": "PNG reviewed: titles, axes, fit annotation and footer readable; no overlapping text."
         }
+      },
+      "Int_Des_NR_accession_export": {
+        "status": "complete",
+        "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+        "source_size": 22262671962,
+        "source_mtime_ns": 1794794509427569340,
+        "recorded_source_sha256": "b233392439abc47a16a1797445300bbecbe3455e9600f67deadb37a356c5f72c",
+        "selection": {
+          "model": "Int_Des",
+          "target_prefix": "NR_"
+        },
+        "source_hit_rows": 127,
+        "unique_NR_accessions": 127,
+        "output": "data/Int_Des_NR_accessions.txt",
+        "output_sha256": "30e55a1bcb34280162f99ebc64c96e2f9e8b28b5b3d9d4fe19450bb694dfd014",
+        "format": "One accession per line; NR_ source prefix removed; accession version retained; lexicographic order.",
+        "scope": "All NR-labelled Int_Des matches in completed full-cluster scan; not a new search of current NCBI NR.",
+        "validation": "Exact model and NR prefix; 127 rows and unique accessions reconcile to full-model source count; source size/mtime unchanged."
       }
     },
     "Recombinase_full_model_score_distributions": {
