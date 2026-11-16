@@ -37,6 +37,21 @@
   "regression": {
     "line_color": "#ce561c",
     "line_width": 2.4,
-    "output_receipt": "/ABS/OUTPUT/regressions.json"
+    "output_receipt": "/ABS/OUTPUT/regressions.json",
+    "combined_figure": {
+      "output_png": "/ABS/FIGURE_DIRECTORY/all_models_scaffold_lengths.png",
+      "columns": 3,
+      "panel_inches": [
+        5.2,
+        4.5
+      ],
+      "header_inches": 1.6,
+      "dpi": 150,
+      "font_size": 8,
+      "title_fontsize": 19,
+      "primary_scope": "full members",
+      "title": "IMG scaffold lengths by recombinase model",
+      "subtitle": "Ten smallest nonzero IMG model selections \u00b7 sorted by selected proteins\nOne count per protein\u2013scaffold link; log\u2013log axes; orange: descriptive declining-tail fit\nGenomic and transcript contigs; unresolved proteins excluded from length distributions"
+    }
   }
 }

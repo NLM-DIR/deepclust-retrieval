@@ -75,8 +75,9 @@ def run_combined(config):
     grid = fig.add_gridspec(rows, columns, left=.04, right=.99, bottom=.008,
                            top=1-layout['header_inches']/(rows*height+layout['header_inches']),
                            wspace=.26, hspace=.16)
-    fig.suptitle(layout['title'], y=.996, fontsize=layout['title_fontsize'], fontweight='bold')
-    fig.text(.5, .988, layout['subtitle'], ha='center', va='top', fontsize=layout['font_size'])
+    figure_height = rows * height + layout['header_inches']
+    fig.suptitle(layout['title'], y=1-.08/figure_height, fontsize=layout['title_fontsize'], fontweight='bold')
+    fig.text(.5, 1-.45/figure_height, layout['subtitle'], ha='center', va='top', fontsize=layout['font_size'])
     fits = []
     for number, (receipt, counts, edges, fit) in enumerate(entries, 1):
         panel = grid[(number-1)//columns, (number-1)%columns].subgridspec(3, 1, height_ratios=[.20,.60,.20], hspace=.15)
