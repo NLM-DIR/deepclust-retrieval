@@ -25,3 +25,15 @@ Counts, source fingerprints and fit parameters are preserved in [project evidenc
 [yr]: https://link.springer.com/article/10.15252/msb.20209880
 [promge]: https://promge.embl.de/documentation.cgi
 [tnpb]: https://www.nature.com/articles/s41586-021-04058-1
+
+## Complete project comparison
+
+[Open the paired RNA/DNA comparison](paired_RNA_DNA_scaffold_lengths.png).
+
+The figure covers complete projects from two sample labels in the same AR20 study, using IMG's official scaffold-count and length-distribution pages. It is not a selection of HMM hits. Native bin boundaries differ by project; no within-bin lengths are invented. See the [IMG PDF](../../reports/sections/08-img-m.pdf) for the table, source links and interpretation, and the [canonical evidence](../../data/project-evidence.json) for numerical data and fingerprints.
+
+Reproduce metadata extraction with `scripts/deepclust/providers/img/img_project_statistics.py --config CONFIG`, then render with `scripts/deepclust/plots/plot_img_project_lengths.py --config CONFIG`. Pass project IDs, paths and plot settings in external configuration.
+
+## Original mapped-scaffold distribution
+
+[Open the original IMG/M mapped-scaffold histogram](IMG_mapped_scaffold_lengths.png). This separate selection is documented in the [IMG retrieval guide](../../docs/img-scaffold-retrieval.md).

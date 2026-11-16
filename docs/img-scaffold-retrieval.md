@@ -388,7 +388,7 @@ saved mappings and scaffold queues. DNA retrieval is not required to obtain it.
 scaffold JSON list, rejects invalid or conflicting lengths, and counts each
 exact taxon/scaffold pair once. Use
 [the external plotting configuration](../config/img-scaffold-lengths.example.json).
-The [PNG](../figures/IMG_mapped_scaffold_lengths.png) uses 60 equal-width bins in
+The [PNG](../figures/img/IMG_mapped_scaffold_lengths.png) uses 60 equal-width bins in
 log(length) and logarithmic count and length axes, as requested. The full range
 is retained, including the sparse long-scaffold tail. It includes all 72,081 mapped
 scaffolds, both cached and pending, rather than one count per protein.

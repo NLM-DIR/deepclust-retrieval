@@ -2,6 +2,22 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "provider_figure_directories_20261116": {
+      "reason": "Group IMG and MGnify figures by provider",
+      "paths": {
+        "figures/img-model-lengths/": "figures/img/",
+        "figures/img-project-lengths/": "figures/img/",
+        "figures/mgnify-model-lengths/": "figures/mgnify/",
+        "figures/IMG_mapped_scaffold_lengths.png": "figures/img/IMG_mapped_scaffold_lengths.png"
+      },
+      "outputs": {
+        "figures/img/all_models_scaffold_lengths.png": "3c0fe1c05b3bc4bb40c77bdb3c3382f8b13e6652f73eb82c69e4b8b8f6a230e4",
+        "figures/img/paired_RNA_DNA_scaffold_lengths.png": "e9ed9f232fa2ddfc7770f136856cf1ea9e8c1e7ab71ec9828f07af60e41cf40d",
+        "figures/img/IMG_mapped_scaffold_lengths.png": "150017220d0d69642f496f57474666a74fa6442f6b7d97a8919cee391d2ee595",
+        "figures/mgnify/all_models_scaffold_lengths.png": "7678e80b3d3e90a3eade724e6e22638cf19a6621f5526682e96324ca67027c1c"
+      },
+      "note": "Historical evidence paths are retained as provenance; this map identifies current repository destinations."
+    },
     "IMG_combined_model_length_figure_20261116": {
       "mapping_table_sha256": "c6c085c92e462081ddc034061f92338445ec3dcfdb247d6ab625afa608d89473",
       "selected_unique_proteins": 45794,

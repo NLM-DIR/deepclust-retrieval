@@ -162,7 +162,7 @@ selected protein linked to it in each matched model; neither model overlap nor
 shared scaffolds should be collapsed out of the histogram. Reconcile per-model
 linked/missing counts with the independent all-model link audit. Save length
 frequencies so redraws do not repeat SQLite queries. The single combined length PNG lives
-in `figures/mgnify-model-lengths/`; other overview plots remain separate. Small samples
+in `figures/mgnify/`; other overview plots remain separate. Small samples
 may not support the declining-tail regression; report insufficient populated
 bins or constant counts explicitly and still publish their length histogram.
 
