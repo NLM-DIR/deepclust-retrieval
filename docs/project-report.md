@@ -910,6 +910,25 @@ rows** and **154,575,125 domain rows**. Member records are not necessarily globa
 unique protein IDs, and one protein can match several models. This scan covers
 clusters selected by representative hits, not every DeepClust cluster.
 
+The reported hits involve **129,682,742 distinct protein IDs**.
+Source counts use retained DeepClust accession labels, with each protein counted
+once within its source even when it matches several models.
+
+| Source | Unique protein IDs with hits | Protein–model hit rows |
+|---|---:|---:|
+| IMG | 88,757,523 | 106,448,203 |
+| MGnify | 16,777,998 | 20,936,176 |
+| SRC | 15,827,563 | 18,580,392 |
+| NR | 4,319,429 | 5,963,721 |
+| AGNOSTOS | 1,986,159 | 2,628,005 |
+| Metaclust | 1,830,592 | 2,274,439 |
+| GPD | 50,777 | 65,124 |
+| MERC | 44,935 | 47,227 |
+| MGV | 44,425 | 55,584 |
+| MetaEuk | 30,602 | 31,265 |
+| TOPAZ | 12,731 | 13,063 |
+| NovelFams | 8 | 8 |
+
 The [full member score panels](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/recombinase_full_model_score_distributions.png)
 use the same 40-bin layout and source colors as the representative plots, with
 models ordered by decreasing hit count. Gray histograms show all hit rows;

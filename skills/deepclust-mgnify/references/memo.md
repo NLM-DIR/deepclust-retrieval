@@ -111,7 +111,12 @@ analysis configs and output paths. It verifies the full hit checksum/count,
 retains each protein once per model and records the selected-file checksum.
 `plot_phage_integrase_scaffold_lengths.py` accepts that `selection_receipt`,
 checks the input fingerprint, loads the complete requested set into memory and
-runs the existing indexed join against the read-only VAST SQLite database.
+uses the read-only VAST SQLite database. With `lookup_strategy: two_stage`,
+read indexed protein-to-contig links first, aggregate contig multiplicities,
+then load distinct contig IDs into an in-memory primary-key table and fetch
+lengths in that order. This avoids repeated scattered scaffold lookups while
+preserving one count per selected protein–contig link. Compact in-memory link
+arrays preserve per-protein outcomes if any contig length is invalid or absent.
 Do not reread the full HMM table separately for each model or repeat completed
 SQLite lookups to redraw plots. Reuse saved length frequencies and the existing
 `fit_mgnify_scaffold_length_tail.py` for the requested declining-tail regression.

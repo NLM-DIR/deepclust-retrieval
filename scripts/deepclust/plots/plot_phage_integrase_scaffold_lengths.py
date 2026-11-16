@@ -6,6 +6,7 @@ Count every distinct protein/scaffold link, not every distinct scaffold.
 The on-disk SQLite database is opened read-only and is never modified.
 """
 import argparse
+from array import array
 from collections import Counter
 import csv
 import datetime
@@ -27,6 +28,67 @@ import numpy as np
 
 def now():
     return datetime.datetime.now().astimezone().isoformat()
+
+
+def lookup_lengths_two_stage(con, cfg, status, state):
+    """Read indexed links, then each distinct scaffold once in primary-key order."""
+    link_query = ('SELECT q.protein_id, l.contig_id '
+                  'FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id')
+    state['link_query'] = link_query
+    state['link_query_plan'] = [list(r) for r in con.execute('EXPLAIN QUERY PLAN ' + link_query)]
+    status('querying_links')
+    found, weights = set(), Counter()
+    proteins, contigs = array('Q'), array('Q')
+    links = 0
+    start = last = time.monotonic()
+    for protein, contig in con.execute(link_query):
+        found.add(protein)
+        weights[contig] += 1
+        proteins.append(protein)
+        contigs.append(contig)
+        links += 1
+        if time.monotonic() - last >= cfg['progress_seconds']:
+            status('querying_links', proteins_with_links=len(found), links_read=links,
+                   distinct_contigs=len(weights), elapsed_seconds=time.monotonic() - start)
+            last = time.monotonic()
+    state['link_lookup_seconds'] = time.monotonic() - start
+    distinct_contigs = len(weights)
+    status('loading_contig_requests', proteins_with_links=len(found), links_read=links,
+           distinct_contigs=distinct_contigs, elapsed_seconds=time.monotonic() - start)
+    con.execute('DROP TABLE requested')
+    con.execute('CREATE TEMP TABLE requested_contigs(contig_id INTEGER PRIMARY KEY, weight INTEGER NOT NULL)')
+    con.executemany('INSERT INTO requested_contigs VALUES(?,?)',
+                    ((contig, weights[contig]) for contig in sorted(weights)))
+    con.commit()
+    del weights
+    query = ('SELECT q.contig_id, q.weight, s.contig_length '
+             'FROM requested_contigs AS q LEFT JOIN scaffolds AS s ON s.contig_id=q.contig_id')
+    state['scaffold_query'] = query
+    state['scaffold_query_plan'] = [list(r) for r in con.execute('EXPLAIN QUERY PLAN ' + query)]
+    status('querying_scaffold_lengths', contigs_read=0, distinct_contigs=distinct_contigs)
+    lengths, invalid_contigs = Counter(), set()
+    invalid = visited = weighted_links = 0
+    scaffold_start = last = time.monotonic()
+    for contig, weight, length in con.execute(query):
+        visited += 1
+        weighted_links += weight
+        if isinstance(length, int) and length > 0:
+            lengths[length] += weight
+        else:
+            invalid += weight
+            invalid_contigs.add(contig)
+        if time.monotonic() - last >= cfg['progress_seconds']:
+            status('querying_scaffold_lengths', contigs_read=visited,
+                   distinct_contigs=distinct_contigs, weighted_links_read=weighted_links,
+                   elapsed_seconds=time.monotonic() - start)
+            last = time.monotonic()
+    assert visited == distinct_contigs and weighted_links == links
+    valid = (found if not invalid_contigs else
+             {protein for protein, contig in zip(proteins, contigs) if contig not in invalid_contigs})
+    state.update(scaffold_lookup_seconds=time.monotonic() - scaffold_start,
+                 distinct_contigs=distinct_contigs, contigs_read=visited,
+                 weighted_links_read=weighted_links)
+    return lengths, found, valid, invalid, links, start
 
 
 def run(cfg):
@@ -115,28 +177,31 @@ def run(cfg):
         con.executemany('INSERT INTO requested VALUES(?)', ((p,) for p in ids))
         con.commit()
         assert con.execute('SELECT COUNT(*) FROM requested').fetchone()[0] == len(ids)
-        query = ('SELECT q.protein_id, l.contig_id, s.contig_length '
-                 'FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id '
-                 'LEFT JOIN scaffolds AS s ON s.contig_id=l.contig_id')
-        state['query'] = query
-        state['query_plan'] = [list(r) for r in con.execute('EXPLAIN QUERY PLAN ' + query)]
-        status('querying_sqlite', requested_table_rows=len(ids))
-        lengths = Counter()
-        found, valid = set(), set()
-        invalid = links = 0
-        start = last = time.monotonic()
-        for protein, contig, length in con.execute(query):
-            found.add(protein)
-            links += 1
-            if isinstance(length, int) and length > 0:
-                lengths[length] += 1
-                valid.add(protein)
-            else:
-                invalid += 1
-            if time.monotonic() - last >= cfg['progress_seconds']:
-                status('querying_sqlite', proteins_with_links=len(found),
-                       links_read=links, elapsed_seconds=time.monotonic() - start)
-                last = time.monotonic()
+        if cfg.get('lookup_strategy') == 'two_stage':
+            lengths, found, valid, invalid, links, start = lookup_lengths_two_stage(con, cfg, status, state)
+        else:
+            query = ('SELECT q.protein_id, l.contig_id, s.contig_length '
+                     'FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id '
+                     'LEFT JOIN scaffolds AS s ON s.contig_id=l.contig_id')
+            state['query'] = query
+            state['query_plan'] = [list(r) for r in con.execute('EXPLAIN QUERY PLAN ' + query)]
+            status('querying_sqlite', requested_table_rows=len(ids))
+            lengths = Counter()
+            found, valid = set(), set()
+            invalid = links = 0
+            start = last = time.monotonic()
+            for protein, contig, length in con.execute(query):
+                found.add(protein)
+                links += 1
+                if isinstance(length, int) and length > 0:
+                    lengths[length] += 1
+                    valid.add(protein)
+                else:
+                    invalid += 1
+                if time.monotonic() - last >= cfg['progress_seconds']:
+                    status('querying_sqlite', proteins_with_links=len(found),
+                           links_read=links, elapsed_seconds=time.monotonic() - start)
+                    last = time.monotonic()
         con.close()
         assert (db.stat().st_size, db.stat().st_mtime_ns) == (before.st_size, before.st_mtime_ns)
         assert sum(lengths.values()) + invalid == links

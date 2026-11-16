@@ -535,18 +535,26 @@ Plots remain labeled partial until a validated merged result is supplied. The
 snapshot counts, selected files and hashes are in the existing consolidated plot
 evidence record, rather than a separate statistics document.
 
-## MGnify model-batch selection
+## MGnify model-batch selection and ordered lookup
 
-Two fixtures for `prepare_model_mgnify_requests.py` passed. They check selecting
-two models during one read of the merged hit table, excluding other source
-labels, retaining the same protein independently for both models, collapsing
-repeated hits within each request list, sorting numeric protein IDs, rejecting
-an existing selection and rejecting a changed input before writing requests.
-The mapping script verifies the saved selection checksum and original input
-fingerprint before loading all selected IDs into its in-memory requested table.
-These tests make no database queries and do not validate source mapping coverage.
-The existing indexed SQLite query and saved length-count plotting route are
-unchanged. Database files remain on VAST and are opened read-only.
+Three fixtures in `test_mgnify_model_selection.py` passed. Two selection tests
+check one-pass selection of both models, exclusion of other source labels,
+within-model deduplication, numeric-ID ordering, preservation of a shared protein
+across models, no overwrite and changed-input rejection before writing requests.
+The mapping script verifies the selection checksum and original input fingerprint.
+
+An additional in-memory SQLite fixture checks the two-stage lookup: retrieve
+indexed protein-to-contig links, then fetch each distinct contig's length once
+in primary-key order. A shared scaffold contributes its number of linked
+selected proteins to the histogram. Zero lengths, absent scaffold rows and
+proteins with both valid and invalid parents retain distinct mapping outcomes.
+The fixture reconciles five links, four contig lookups and three valid links.
+It creates no on-disk database and does not establish full production coverage.
+
+The real source database is opened read-only on VAST. Requested tables and
+compact link arrays stay in memory; no database copy or FASTA is created.
+Saved length frequencies support later plots and regression without repeating
+the database query.
 
 # Provider references
 
