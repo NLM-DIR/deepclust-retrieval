@@ -2,6 +2,730 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_Gemini_AL1_mapping_and_daily_lengths_20261116": {
+      "updated": "2026-11-16T17:45:13.200662+00:00",
+      "tested_commit": "d0bd9cbef2a5adb714575f767586f69c5f5f01c4",
+      "model": "Gemini_AL1",
+      "workers": 10,
+      "proteins_per_batch": 50,
+      "preflight": {
+        "total": 4243,
+        "uncached": 4243,
+        "cached": 0,
+        "unknown_taxa": 228,
+        "seconds": 134.737,
+        "cached_proteins": []
+      },
+      "final_report": {
+        "input_rows": 4243,
+        "unique_proteins": 4243,
+        "mapping_rows": 4227,
+        "providers": {
+          "jgi": {
+            "proteins": 4243,
+            "unresolved": 16,
+            "incomplete_metadata_lookup": 16,
+            "mapped_with_length": 4227
+          }
+        },
+        "nucleotide_sequences_downloaded": 0,
+        "translation_performed": false,
+        "output_sha256": {
+          "protein_to_nucleotide.tsv": "bf8e2c12ae1deddd6071a8731760f4d5b1738d15b22e8a54adb4daa6affda14b",
+          "unresolved.tsv": "14744d0f9c4e5622bfb86ce8e3c78aca6d949ac8e296834ab34334afd30f98a7"
+        },
+        "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census",
+        "finished": "2026-11-16T12:43:05.544398-05:00",
+        "input_sha256": "d633749435796283595a3565c6ee52487150d460da6a4428ffdd1aad5f12bd43",
+        "config_sha256": "12529176898e70747bcc612caceadcef25a72080fa37ec6ad8138820a7e4cd35",
+        "code_sha256": "056ce873c8897a2f3dda8be81c5ed6d9738b8b226245969449165bf15ad1404e",
+        "policy": "metadata_only_v1",
+        "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_metadata.sqlite",
+        "status": "finished_with_unresolved"
+      },
+      "unresolved_reasons": {
+        "protein_not_returned_by_gene_search": 9,
+        "mapping_unverified": 7
+      },
+      "elapsed_seconds": 855.166,
+      "stage_seconds": {
+        "local_taxon": 85.05,
+        "taxon_discovery": 132.4,
+        "scaffold_mapping": 564.284
+      },
+      "live_scaffold_lookup_proteins": 4234,
+      "scaffold_cache_hits": 0,
+      "peak_concurrent_requests": 10,
+      "HTTP_status_counts": {
+        "200": 191
+      },
+      "request_event_counts": {
+        "request_started": 191,
+        "request_finished": 191
+      },
+      "mapping_phase_proteins_per_minute": 450.2,
+      "artifacts": {
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Gemini_AL1_w10/selection.json": "8416676062544d879e635408d5823f52ac399d1bd67e7f34cb7716784ae6c6d7",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Gemini_AL1_w10/config.json": "12529176898e70747bcc612caceadcef25a72080fa37ec6ad8138820a7e4cd35",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Gemini_AL1_w10/img.config.json": "a2ec354b08340e471a3d7f87f052eecf84baf70761f608f6b2f1287c3ae63180",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Gemini_AL1_w10/run.log": "6d764feafa3b84e55c140d72252b22018d9635838b9be0c2c96c901bb1260e55",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Gemini_AL1_w10/results/report.json": "4fd7302af181147e80759296508c079e91e4ddf1c55f6bb0fc57ecf62e99540f",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Gemini_AL1_w10/img_requests.jsonl": "60ca385433e7560e13684aa108a9865ab29ee596e9e4d89be694ceb0304d61a0"
+      },
+      "five_global_search_misses": {
+        "exact_search": {
+          "seconds": 4.344,
+          "results": [
+            {
+              "protein": "Engineered_Metagenomes_JGI_Ga0006571J49611_10824081",
+              "native": "Ga0006571J49611_10824081",
+              "taxa": [],
+              "error": ""
+            },
+            {
+              "protein": "Engineered_Metagenomes_JGI_Ga0006573J49613_10090641",
+              "native": "Ga0006573J49613_10090641",
+              "taxa": [],
+              "error": ""
+            },
+            {
+              "protein": "Engineered_Metagenomes_JGI_Ga0006573J49613_10090644",
+              "native": "Ga0006573J49613_10090644",
+              "taxa": [],
+              "error": ""
+            },
+            {
+              "protein": "Engineered_Metagenomes_JGI_Ga0006574J49614_10022001",
+              "native": "Ga0006574J49614_10022001",
+              "taxa": [],
+              "error": ""
+            },
+            {
+              "protein": "Engineered_Metagenomes_JGI_Ga0006575J49615_1017811",
+              "native": "Ga0006575J49615_1017811",
+              "taxa": [],
+              "error": ""
+            }
+          ]
+        },
+        "gene_details": [
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0006571J49611_10824081",
+            "native": "Ga0006571J49611_10824081",
+            "candidate_GOLD_project": "Ga0006571",
+            "candidate_taxon": "3300003330",
+            "project_name": "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-1-R (Metagenome Metatranscriptome, Counting Only)",
+            "project_type": "Metatranscriptome Analysis",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300003330&gene_oid=Ga0006571J49611_10824081",
+            "response_bytes": 44177,
+            "candidate_only": false,
+            "exact_gene_verified": true,
+            "site_messages": []
+          },
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0006573J49613_10090641",
+            "native": "Ga0006573J49613_10090641",
+            "candidate_GOLD_project": "Ga0006573",
+            "candidate_taxon": "3300003329",
+            "project_name": "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-3-R (Metagenome Metatranscriptome, Counting Only)",
+            "project_type": "Metatranscriptome Analysis",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300003329&gene_oid=Ga0006573J49613_10090641",
+            "response_bytes": 46850,
+            "candidate_only": false,
+            "exact_gene_verified": true,
+            "site_messages": []
+          },
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0006573J49613_10090644",
+            "native": "Ga0006573J49613_10090644",
+            "candidate_GOLD_project": "Ga0006573",
+            "candidate_taxon": "3300003329",
+            "project_name": "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-3-R (Metagenome Metatranscriptome, Counting Only)",
+            "project_type": "Metatranscriptome Analysis",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300003329&gene_oid=Ga0006573J49613_10090644",
+            "response_bytes": 46877,
+            "candidate_only": false,
+            "exact_gene_verified": true,
+            "site_messages": []
+          },
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0006574J49614_10022001",
+            "native": "Ga0006574J49614_10022001",
+            "candidate_GOLD_project": "Ga0006574",
+            "candidate_taxon": "3300003327",
+            "project_name": "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-4-R (Metagenome Metatranscriptome, Counting Only)",
+            "project_type": "Metatranscriptome Analysis",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300003327&gene_oid=Ga0006574J49614_10022001",
+            "response_bytes": 46116,
+            "candidate_only": false,
+            "exact_gene_verified": true,
+            "site_messages": []
+          },
+          {
+            "protein": "Engineered_Metagenomes_JGI_Ga0006575J49615_1017811",
+            "native": "Ga0006575J49615_1017811",
+            "candidate_GOLD_project": "Ga0006575",
+            "candidate_taxon": "3300003326",
+            "project_name": "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-5-R (Metagenome Metatranscriptome, Counting Only)",
+            "project_type": "Metatranscriptome Analysis",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=MetaGeneDetail&page=metaGeneDetail&data_type=assembled&taxon_oid=3300003326&gene_oid=Ga0006575J49615_1017811",
+            "response_bytes": 46805,
+            "candidate_only": false,
+            "exact_gene_verified": true,
+            "site_messages": []
+          }
+        ],
+        "genomes": [
+          {
+            "taxon": "3300003330",
+            "gold": "Ga0006571",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300003330",
+            "fields": [
+              [
+                "Study Name (Proposal Name)",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Sample Name",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-1-R (Metagenome Metatranscriptome, Counting Only)"
+              ],
+              [
+                "Taxon Object ID",
+                "3300003330"
+              ],
+              [
+                "GOLD IDs in IMG Database",
+                "Study ID: Gs0110114 Project ID: Gp0061320 Analysis ID: Ga0006571"
+              ],
+              [
+                "Biosample Information",
+                "Biosample ID: Gb0061320"
+              ],
+              [
+                "GOLD Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "Submission Type",
+                "Primary"
+              ],
+              [
+                "JGI Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "JGI Data Utilization Status",
+                "Unrestricted"
+              ],
+              [
+                "Sequencing Status",
+                "Permanent Draft"
+              ],
+              [
+                "Sequencing Center",
+                "DOE Joint Genome Institute (JGI)"
+              ],
+              [
+                "Sample Information",
+                ""
+              ],
+              [
+                "Ecosystem",
+                "Engineered"
+              ],
+              [
+                "Ecosystem Category",
+                "Bioreactor"
+              ],
+              [
+                "Ecosystem Subtype",
+                "Aerobic, Engineered"
+              ],
+              [
+                "Ecosystem Type",
+                "SSF (Solid state fermentation)"
+              ],
+              [
+                "Geographic Location",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Habitat",
+                "Ionic liquid and high solid enriched"
+              ],
+              [
+                "Isolation",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Isolation Country",
+                "USA"
+              ],
+              [
+                "NCBI Bioproject Accession",
+                "PRJNA366886"
+              ],
+              [
+                "NCBI Biosample Accession",
+                "SAMN06268258"
+              ],
+              [
+                "Sample Collection Date",
+                "2013/1/20"
+              ],
+              [
+                "Sequencing Method",
+                "Illumina HiSeq 2500"
+              ],
+              [
+                "Sequencing Status",
+                "Complete"
+              ],
+              [
+                "Sequencing Strategy",
+                "Metatranscriptome"
+              ],
+              [
+                "Specific Ecosystem",
+                "Biomass, Engineered"
+              ],
+              [
+                "Project Geographical Map",
+                ""
+              ],
+              [
+                "Data Type",
+                "assembled"
+              ]
+            ],
+            "site_messages": [],
+            "response_bytes": 62688
+          },
+          {
+            "taxon": "3300003329",
+            "gold": "Ga0006573",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300003329",
+            "fields": [
+              [
+                "Study Name (Proposal Name)",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Sample Name",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-3-R (Metagenome Metatranscriptome, Counting Only)"
+              ],
+              [
+                "Taxon Object ID",
+                "3300003329"
+              ],
+              [
+                "GOLD IDs in IMG Database",
+                "Study ID: Gs0110114 Project ID: Gp0061322 Analysis ID: Ga0006573"
+              ],
+              [
+                "Biosample Information",
+                "Biosample ID: Gb0061322"
+              ],
+              [
+                "GOLD Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "Submission Type",
+                "Primary"
+              ],
+              [
+                "JGI Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "JGI Data Utilization Status",
+                "Unrestricted"
+              ],
+              [
+                "Sequencing Status",
+                "Permanent Draft"
+              ],
+              [
+                "Sequencing Center",
+                "DOE Joint Genome Institute (JGI)"
+              ],
+              [
+                "Sample Information",
+                ""
+              ],
+              [
+                "Ecosystem",
+                "Engineered"
+              ],
+              [
+                "Ecosystem Category",
+                "Bioreactor"
+              ],
+              [
+                "Ecosystem Subtype",
+                "Aerobic, Engineered"
+              ],
+              [
+                "Ecosystem Type",
+                "SSF (Solid state fermentation)"
+              ],
+              [
+                "Geographic Location",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Habitat",
+                "Ionic liquid and high solid enriched"
+              ],
+              [
+                "Isolation",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Isolation Country",
+                "USA"
+              ],
+              [
+                "NCBI Bioproject Accession",
+                "PRJNA365973"
+              ],
+              [
+                "NCBI Biosample Accession",
+                "SAMN06268260"
+              ],
+              [
+                "Sample Collection Date",
+                "2013/1/20"
+              ],
+              [
+                "Sequencing Method",
+                "Illumina HiSeq 2500"
+              ],
+              [
+                "Sequencing Status",
+                "Complete"
+              ],
+              [
+                "Sequencing Strategy",
+                "Metatranscriptome"
+              ],
+              [
+                "Specific Ecosystem",
+                "Biomass, Engineered"
+              ],
+              [
+                "Project Geographical Map",
+                ""
+              ],
+              [
+                "Data Type",
+                "assembled"
+              ]
+            ],
+            "site_messages": [],
+            "response_bytes": 62681
+          },
+          {
+            "taxon": "3300003327",
+            "gold": "Ga0006574",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300003327",
+            "fields": [
+              [
+                "Study Name (Proposal Name)",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Sample Name",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-4-R (Metagenome Metatranscriptome, Counting Only)"
+              ],
+              [
+                "Taxon Object ID",
+                "3300003327"
+              ],
+              [
+                "GOLD IDs in IMG Database",
+                "Study ID: Gs0110114 Project ID: Gp0061323 Analysis ID: Ga0006574"
+              ],
+              [
+                "Biosample Information",
+                "Biosample ID: Gb0061323"
+              ],
+              [
+                "GOLD Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "Submission Type",
+                "Primary"
+              ],
+              [
+                "JGI Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "JGI Data Utilization Status",
+                "Unrestricted"
+              ],
+              [
+                "Sequencing Status",
+                "Permanent Draft"
+              ],
+              [
+                "Sequencing Center",
+                "DOE Joint Genome Institute (JGI)"
+              ],
+              [
+                "Sample Information",
+                ""
+              ],
+              [
+                "Ecosystem",
+                "Engineered"
+              ],
+              [
+                "Ecosystem Category",
+                "Bioreactor"
+              ],
+              [
+                "Ecosystem Subtype",
+                "Aerobic, Engineered"
+              ],
+              [
+                "Ecosystem Type",
+                "SSF (Solid state fermentation)"
+              ],
+              [
+                "Geographic Location",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Habitat",
+                "Ionic liquid and high solid enriched"
+              ],
+              [
+                "Isolation",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Isolation Country",
+                "USA"
+              ],
+              [
+                "NCBI Bioproject Accession",
+                "PRJNA365974"
+              ],
+              [
+                "NCBI Biosample Accession",
+                "SAMN06268261"
+              ],
+              [
+                "Sample Collection Date",
+                "2013/1/20"
+              ],
+              [
+                "Sequencing Method",
+                "Illumina HiSeq 2500"
+              ],
+              [
+                "Sequencing Status",
+                "Complete"
+              ],
+              [
+                "Sequencing Strategy",
+                "Metatranscriptome"
+              ],
+              [
+                "Specific Ecosystem",
+                "Biomass, Engineered"
+              ],
+              [
+                "Project Geographical Map",
+                ""
+              ],
+              [
+                "Data Type",
+                "assembled"
+              ]
+            ],
+            "site_messages": [],
+            "response_bytes": 62644
+          },
+          {
+            "taxon": "3300003326",
+            "gold": "Ga0006575",
+            "url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=3300003326",
+            "fields": [
+              [
+                "Study Name (Proposal Name)",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Sample Name",
+                "Ionic liquid and high solid enriched microbial communities from the Joint BioEnergy Institute, USA - AR20-5-R (Metagenome Metatranscriptome, Counting Only)"
+              ],
+              [
+                "Taxon Object ID",
+                "3300003326"
+              ],
+              [
+                "GOLD IDs in IMG Database",
+                "Study ID: Gs0110114 Project ID: Gp0061324 Analysis ID: Ga0006575"
+              ],
+              [
+                "Biosample Information",
+                "Biosample ID: Gb0061324"
+              ],
+              [
+                "GOLD Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "Submission Type",
+                "Primary"
+              ],
+              [
+                "JGI Analysis Project Type",
+                "Metatranscriptome Analysis"
+              ],
+              [
+                "JGI Data Utilization Status",
+                "Unrestricted"
+              ],
+              [
+                "Sequencing Status",
+                "Permanent Draft"
+              ],
+              [
+                "Sequencing Center",
+                "DOE Joint Genome Institute (JGI)"
+              ],
+              [
+                "Sample Information",
+                ""
+              ],
+              [
+                "Ecosystem",
+                "Engineered"
+              ],
+              [
+                "Ecosystem Category",
+                "Bioreactor"
+              ],
+              [
+                "Ecosystem Subtype",
+                "Aerobic, Engineered"
+              ],
+              [
+                "Ecosystem Type",
+                "SSF (Solid state fermentation)"
+              ],
+              [
+                "Geographic Location",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Habitat",
+                "Ionic liquid and high solid enriched"
+              ],
+              [
+                "Isolation",
+                "Joint BioEnergy Institute, California, USA"
+              ],
+              [
+                "Isolation Country",
+                "USA"
+              ],
+              [
+                "NCBI Bioproject Accession",
+                "PRJNA365975"
+              ],
+              [
+                "NCBI Biosample Accession",
+                "SAMN06268262"
+              ],
+              [
+                "Sample Collection Date",
+                "2013/1/20"
+              ],
+              [
+                "Sequencing Method",
+                "Illumina HiSeq 2500"
+              ],
+              [
+                "Sequencing Status",
+                "Complete"
+              ],
+              [
+                "Sequencing Strategy",
+                "Metatranscriptome"
+              ],
+              [
+                "Specific Ecosystem",
+                "Biomass, Engineered"
+              ],
+              [
+                "Project Geographical Map",
+                ""
+              ],
+              [
+                "Data Type",
+                "assembled"
+              ]
+            ],
+            "site_messages": [],
+            "response_bytes": 62639
+          }
+        ],
+        "conclusion": "All five exact gene IDs and four corresponding taxon pages are accessible. Global gene search omission is not evidence of deletion. Only verified per-protein taxa were cached; these checks did not yet recover scaffold relationships."
+      },
+      "daily_length_table": {
+        "path": "data/IMG_mapped_contig_lengths_20261116.tsv",
+        "sha256": "90e45604a1648adc1e88605460b52c258258a5ed6c43571ed238e1dbcb292478",
+        "unique_scaffolds": 7150,
+        "unique_proteins": 7225,
+        "minimum_nt": 150,
+        "maximum_nt": 2942950,
+        "deduplication_key": [
+          "img_taxon_id",
+          "scaffold_id"
+        ],
+        "conflicting_lengths": 0,
+        "source_models": {
+          "Rep_N": {
+            "proteins": 21,
+            "unique_scaffolds": 21,
+            "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/rep_n_img_mapping/results/protein_to_nucleotide.tsv",
+            "sha256": "21c23991da7853a9824b9a8047917e5ad0b958fb2c97f5afedf80d9c97f57a95"
+          },
+          "IntKX": {
+            "proteins": 398,
+            "unique_scaffolds": 397,
+            "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/results/protein_to_nucleotide.tsv",
+            "sha256": "ce0a0837a0cbe223f41ce7b913ad7e5361beef89e87eebedad3280ed14c4438b"
+          },
+          "Int_Des": {
+            "proteins": 972,
+            "unique_scaffolds": 954,
+            "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/results/protein_to_nucleotide.tsv",
+            "sha256": "c45417f654f126333bf472e56b1f99f2afe0b1c607363b97c1f34fe89600225e"
+          },
+          "Arch1": {
+            "proteins": 1607,
+            "unique_scaffolds": 1606,
+            "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/results/protein_to_nucleotide.tsv",
+            "sha256": "6e2f3d8d823c5e88f75cbcfbcfe76bc8045407352e6f6908a307158126531796"
+          },
+          "Gemini_AL1": {
+            "proteins": 4227,
+            "unique_scaffolds": 4172,
+            "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Gemini_AL1_w10/results/protein_to_nucleotide.tsv",
+            "sha256": "bf8e2c12ae1deddd6071a8731760f4d5b1738d15b22e8a54adb4daa6affda14b"
+          }
+        },
+        "scope": "Successful mappings from the five model runs completed today; excludes unresolved proteins and the five previously cached Arch1 proteins omitted from the uncached benchmark. No new IMG requests or sequence downloads for this table."
+      }
+    },
     "IMG_mapping_parallel_performance_20261116": {
       "status": "complete",
       "updated": "2026-11-16T17:06:52.382130+00:00",
