@@ -27,6 +27,7 @@ def main():
     parser = ArgumentParser(source_id=__file__, description=__doc__)
     parser.add_argument('--root',type=Path,required=True)
     parser.add_argument('--rebuild',action='store_true')
+    parser.add_argument('--refresh',action='store_true',help='Download current public exports and rebuild the catalogue')
     args=parser.parse_args()
     directory=args.root/'catalogue'
     directory.mkdir(parents=True,exist_ok=True)
@@ -34,7 +35,7 @@ def main():
     for mode,name in [('site_excel','goldData.xlsx'),('sra_biome_img_excel','sraBiomeImg.xlsx')]:
         url='https://gold.jgi.doe.gov/download?mode='+mode
         path=directory/name
-        if not path.exists():
+        if args.refresh or not path.exists():
             response=requests.get(url,stream=True,timeout=(15,120));response.raise_for_status()
             partial=Path(str(path)+'.partial')
             with partial.open('wb') as out:
@@ -42,12 +43,17 @@ def main():
                     if block:out.write(block)
             expected=response.headers.get('Content-Length')
             if expected and partial.stat().st_size!=int(expected):raise ValueError('Incomplete bulk metadata export')
+            if partial.open('rb').read(4)!=b'PK\x03\x04':raise ValueError('Export is not an XLSX file: '+name)
+            # Keep the previous source until the replacement is a readable workbook.
+            with partial.open('rb') as stream:
+                probe=openpyxl.load_workbook(stream,read_only=True,data_only=True)
+                probe.close()
             partial.replace(path)
         if path.open('rb').read(4)!=b'PK\x03\x04':raise ValueError('Export is not an XLSX file: '+name)
         records.append(dict(file=name,url=url,bytes=path.stat().st_size,sha256=digest_file(path)))
     (directory/'downloads.json').write_text(json.dumps(records,indent=2)+'\n')
     database=directory/'metadata.sqlite'
-    if database.exists() and not args.rebuild:
+    if database.exists() and not (args.rebuild or args.refresh):
         print('REUSE',database,flush=True)
         return
     partial=Path(str(database)+'.partial')

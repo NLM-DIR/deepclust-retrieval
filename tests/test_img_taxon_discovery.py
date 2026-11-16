@@ -38,6 +38,76 @@ class TaxonDiscoveryTests(unittest.TestCase):
         self.assertEqual(request.call_count,2);sleep.assert_called_once_with(3)
         self.assertEqual(failures,{})
 
+    def candidate_row(self):
+        return dict(protein='X_JGI_Ga123J456_789',native='Ga123J456_789',taxon='',
+                    catalogue_candidates=[dict(taxon='12',gold_id='Ga123',project_name='fixture',project_type='Metatranscriptome Analysis')])
+
+    def candidate_lookup(self, rows, *, gene='Ga123J456_789', taxon='12', authenticated=True):
+        calls=[]
+        class Web:
+            def __init__(self,*args):
+                self.base_url=BASE;self.session=SimpleNamespace(close=lambda:None)
+            def request(self,method,url,fields=()):
+                calls.append(url)
+                if url==BASE:return ('<a href="?logout=1">Logout</a>' if authenticated else 'Login',url)
+                return (f'<table><tr><th>Gene ID</th><td>{gene}</td></tr><tr><th>Taxon ID</th><td>{taxon}</td></tr></table>',url)
+        failures={}
+        with patch('scripts.deepclust.providers.img.img_batch_mapping.ImgWeb',Web), \
+             patch('scripts.deepclust.providers.img.img_batch_mapping._discover_taxa_request',
+                   side_effect=lambda c,s,rs,ca:{r['protein']:set() for r in rs}) as search:
+            result=discover_taxa(dict(self.cfg,mapping_workers=3),SETTINGS,rows,self.cache,failures=failures)
+        return result,failures,calls,search.call_count
+
+    def test_catalogue_candidate_verified_without_changing_native_or_global_search(self):
+        row=self.candidate_row();result,failures,calls,searches=self.candidate_lookup([row])
+        self.assertEqual(result,{row['protein']:{'12'}});self.assertEqual(failures,{})
+        self.assertEqual(searches,0);self.assertIn('gene_oid=Ga123J456_789',calls[1])
+        saved=json.loads(self.cache.db.execute('select evidence_json from protein_taxa').fetchone()[0])
+        self.assertEqual(saved['project_type'],'Metatranscriptome Analysis')
+        self.assertEqual(row['project_metadata']['gold_id'],'Ga123')
+        self.assertEqual(self.cache.db.execute('select count(*) from relationships').fetchone()[0],0)
+
+    def test_catalogue_candidate_wrong_gene_or_taxon_never_cached(self):
+        for options in [dict(gene='Ga123_789'),dict(taxon='99')]:
+            with self.subTest(options=options):
+                row=self.candidate_row();result,errors,_,searches=self.candidate_lookup([row],**options)
+                self.assertFalse(result[row['protein']]);self.assertEqual(searches,1)
+                self.assertTrue(errors);self.assertFalse(self.cache.taxa(row['protein'],row['native']))
+
+    def test_catalogue_auth_failure_does_not_try_global_search(self):
+        row=self.candidate_row();result,errors,calls,searches=self.candidate_lookup([row],authenticated=False)
+        self.assertFalse(result[row['protein']]);self.assertEqual(errors[row['protein']],'browser_auth_required')
+        self.assertEqual(len(calls),1);self.assertEqual(searches,0)
+
+    def test_catalogue_multiple_candidates_with_unreadable_one_not_promoted(self):
+        row=self.candidate_row();row['catalogue_candidates'].append(dict(row['catalogue_candidates'][0],taxon='13'))
+        result,errors,_,_=self.candidate_lookup([row])
+        self.assertFalse(result[row['protein']]);self.assertTrue(errors)
+        self.assertFalse(self.cache.taxa(row['protein'],row['native']))
+
+    def test_catalogue_thousand_inputs_use_shared_cache_and_exact_observations(self):
+        rows=[dict(self.candidate_row(),protein='P'+str(i)) for i in range(1000)]
+        result,errors,_,searches=self.candidate_lookup(rows)
+        self.assertEqual(len(result),1000);self.assertTrue(all(v=={'12'} for v in result.values()))
+        self.assertFalse(errors);self.assertEqual(searches,0)
+        self.assertEqual(self.cache.db.execute('select count(*) from protein_taxa').fetchone()[0],1000)
+
+    def test_composite_project_is_candidate_until_exact_taxon_verified(self):
+        gold=self.root/'gold.sqlite'
+        with sqlite3.connect(gold) as con:
+            con.execute('create table analysis_projects(gold_id text primary key,name text,type text,img_taxon_ids text)')
+            con.execute('insert into analysis_projects values (?,?,?,?)',('Ga123','fixture','Metatranscriptome Analysis','12'))
+        con.close()
+        projects=ProjectCache(self.root/'projects');self.addCleanup(projects.db.close)
+        row=self.candidate_row();protein=row['protein']
+        first=resolve_taxa([protein],self.cache,projects,gold)[protein]
+        self.assertEqual(first['taxon'],'');self.assertEqual(first['native'],row['native'])
+        self.assertEqual(first['catalogue_candidates'],row['catalogue_candidates'])
+        self.candidate_lookup([first])
+        second=resolve_taxa([protein],self.cache,projects,gold)[protein]
+        self.assertEqual(second['taxon'],'12');self.assertNotIn('catalogue_candidates',second)
+        self.assertEqual(second['project_metadata']['project_type'],'Metatranscriptome Analysis')
+
     def test_exhausted_batch_does_not_hide_successes_or_skip_later_batches(self):
         rows=[dict(ROW,protein='P'+str(i),native='G'+str(i)) for i in range(6)]
         cfg=dict(self.cfg,mapping_batch_size=2,retry_delays_seconds=[0,0]);calls=[];failures={}

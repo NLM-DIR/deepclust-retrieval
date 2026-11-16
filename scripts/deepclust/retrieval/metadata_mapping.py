@@ -251,8 +251,10 @@ def img(proteins, settings, client, cfg, sources):
                 mapped = mapper.map_rows(pending[start:start+window])
                 for value in mapped:
                     row = value['row']
-                    records = [record(r['scaffold'], r.get('length'), 'genomic_scaffold',
-                        dict(method='IMG_official_identifier_relationship', source=r['url']), taxon=row['taxon'])
+                    project = row.get('project_metadata', {})
+                    kind = 'transcript_contig' if 'transcriptome' in project.get('project_type','').lower() else 'genomic_scaffold'
+                    records = [record(r['scaffold'], r.get('length'), kind,
+                        dict(method='IMG_official_identifier_relationship', source=r['url'], project=project), taxon=row['taxon'])
                         for r in value['links']]
                     results[row['protein']] = outcome(records, value.get('reason', ''), bool(records))
                 cached = sum(bool(v.get('mapping_cache_hit')) for v in mapped)
@@ -263,8 +265,10 @@ def img(proteins, settings, client, cfg, sources):
             # BatchMapper persists successful positives before raising; retry reads them.
             for row in pending:
                 saved = cache.lookup(row['taxon'], row['native'])
-                records = [record(r['scaffold'], r.get('length'), 'genomic_scaffold',
-                    dict(method='IMG_permanent_mapping_cache', source=saved['source']), taxon=row['taxon'])
+                project = row.get('project_metadata', {})
+                kind = 'transcript_contig' if 'transcriptome' in project.get('project_type','').lower() else 'genomic_scaffold'
+                records = [record(r['scaffold'], r.get('length'), kind,
+                    dict(method='IMG_permanent_mapping_cache', source=saved['source'], project=project), taxon=row['taxon'])
                     for r in saved['links']] if saved else []
                 results[row['protein']] = outcome(records, failure(e), False)
         finally:
@@ -353,6 +357,10 @@ ADAPTERS = dict(agnostos=agnostos, nr=nr, jgi=img, mgnify=mgnify)
 def scope_for(provider, cfg, sources):
     settings = cfg['providers'].get(provider) or {}
     files = {}
+    if provider == 'jgi':
+        # Refresh exported metadata after introducing transcript classification;
+        # permanent taxon/scaffold relationships remain reusable without HTTP.
+        files['mapping_metadata_policy'] = 'GOLD_project_type_v1'
     for key in ('config', 'internal_config'):
         if settings.get(key):
             try: files[key] = file_sha(settings[key])

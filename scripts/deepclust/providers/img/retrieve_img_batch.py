@@ -99,14 +99,28 @@ def resolve_taxa(proteins,mappings,project_cache,catalogue):
             known[protein].add(taxon)
     aliases=dict(project_cache.db.execute('select alias,project_key from aliases'))
     gold=sqlite3.connect(Path(catalogue).resolve().as_uri()+'?mode=ro',uri=True)
+    gold.row_factory=sqlite3.Row
     try:
         for protein in proteins:
             project=jgi_project(protein) or '';values=set(known[protein]) | mappings.taxa(protein,jgi_native(protein));key=aliases.get(project,'')
             if key.startswith('IMG_') and key[4:].isdigit():values.add(key[4:])
-            if project.startswith('Ga'):
-                row=gold.execute('select img_taxon_ids from analysis_projects where gold_id=?',(project,)).fetchone()
-                if row:values.update(re.findall(r'\d+',row[0] or ''))
-            result[protein]=dict(protein=protein,native=jgi_native(protein),taxon=next(iter(values)) if len(values)==1 else '',reason='taxon_ambiguous' if len(values)>1 else 'taxon_not_in_official_catalogues')
+            composite=re.fullmatch(r'(Ga\d+)J\d+',project)
+            row=gold.execute('select * from analysis_projects where gold_id=?',
+                             (composite[1] if composite else project,)).fetchone() if project.startswith('Ga') else None
+            if row and not composite:values.update(re.findall(r'\d+',row['img_taxon_ids'] or ''))
+            item=dict(protein=protein,native=jgi_native(protein),taxon=next(iter(values)) if len(values)==1 else '',reason='taxon_ambiguous' if len(values)>1 else 'taxon_not_in_official_catalogues')
+            # Composite historical IDs retain their complete native identifier.
+            # GOLD supplies candidates only; the online discovery stage verifies
+            # the exact gene and returned taxon before caching any relationship.
+            if row:
+                metadata=dict(gold_id=row['gold_id'],project_name=row['name'] if 'name' in row.keys() else '',
+                              project_type=row['type'] if 'type' in row.keys() else '')
+                catalogue_taxa=set(re.findall(r'\d+',row['img_taxon_ids'] or ''))
+                if not composite or (item['taxon'] and item['taxon'] in catalogue_taxa):
+                    item['project_metadata']=metadata
+                if not values and composite:
+                    item['catalogue_candidates']=[dict(metadata,taxon=t) for t in sorted(catalogue_taxa)]
+            result[protein]=item
     finally:gold.close()
     return result
 

@@ -2,6 +2,146 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_public_catalogue_and_project_types_20261116": {
+      "catalogue": {
+        "status": "complete",
+        "created": "2026-11-16T12:59:35.380269-05:00",
+        "counts": {
+          "Analysis Project": 463255,
+          "Sequencing Project": 641388,
+          "SRA biomes with IMG annotations": 7126,
+          "distinct_img_taxa": 248231,
+          "analysis_projects_with_img": 248231
+        },
+        "database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/metadata.sqlite",
+        "database_sha256": "8486e96bf2da97deba3f097d8424e06e0d5bee5f7d99afec93cc2ca67a6b99da",
+        "downloads": [
+          {
+            "file": "goldData.xlsx",
+            "url": "https://gold.jgi.doe.gov/download?mode=site_excel",
+            "bytes": 240295494,
+            "sha256": "bcb4685cc5c71ae9e8b9d5b9b2a14f7ac92991838156910874300fbda8d33847"
+          },
+          {
+            "file": "sraBiomeImg.xlsx",
+            "url": "https://gold.jgi.doe.gov/download?mode=sra_biome_img_excel",
+            "bytes": 658978,
+            "sha256": "2903b4d9db904914f4869c3c91a35af8c508c29461e4a7a447a1cd23083ad244"
+          }
+        ],
+        "coverage": "Public GOLD exports, including IMG-linked projects; private projects are not included"
+      },
+      "deepclust_inventory": {
+        "status": "complete",
+        "updated": 1794026843.6404293,
+        "chunks_complete": 7264,
+        "chunks_total": 7264,
+        "rows_scanned": 19388011922,
+        "img_protein_rows": 13977237406,
+        "unmapped_loc_protein_rows": 10790362,
+        "project_labels": 2075494,
+        "input": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+          "bytes": 1700270120977,
+          "mtime_ns": 1707674540911752223,
+          "rows": 19388011922,
+          "rowgroups": 116210,
+          "id_column": "f0",
+          "rowgroups_per_chunk": 16
+        }
+      },
+      "identifier_coverage": {
+        "complete_protein_scan": true,
+        "labels": {
+          "unresolved_numeric_identifier": 2054759,
+          "unresolved_legacy_label": 1526,
+          "identified_GOLD_project": 19209
+        },
+        "protein_rows": {
+          "unresolved_numeric_identifier": 2054760,
+          "unresolved_legacy_label": 470745065,
+          "identified_GOLD_project": 13493647219
+        },
+        "loc_only_protein_rows": 10790362,
+        "scope": "All source IMG protein rows; only exact Ga identifiers are asserted to identify projects"
+      },
+      "project_types": {
+        "exact_projects_by_type": {
+          "Metatranscriptome Analysis": 3179,
+          "Metagenome Analysis": 9314,
+          "Unclassified": 32,
+          "Metagenome - Cell Enrichment": 1809,
+          "Combined Assembly": 153,
+          "Metagenome - Co-Culture": 3,
+          "Metagenome - Single Particle Sort": 4718,
+          "Genome Analysis (Isolate)": 1
+        },
+        "exact_protein_rows_by_type": {
+          "Metatranscriptome Analysis": 893819888,
+          "Metagenome Analysis": 11620891881,
+          "Unclassified": 2851837,
+          "Metagenome - Cell Enrichment": 17368419,
+          "Combined Assembly": 955941997,
+          "Metagenome - Co-Culture": 83333,
+          "Metagenome - Single Particle Sort": 2684787,
+          "Genome Analysis (Isolate)": 5077
+        },
+        "composite_candidate_labels": 170,
+        "composite_candidate_projects_by_type": {
+          "Metatranscriptome Analysis": 170
+        },
+        "composite_candidate_additional_projects_by_type": {
+          "Metatranscriptome Analysis": 170
+        },
+        "composite_candidate_protein_rows_by_type": {
+          "Metatranscriptome Analysis": 11096807
+        },
+        "counting_unit": "Distinct exact Ga analysis projects; protein rows are not deduplicated sequences.",
+        "candidate_policy": "Composite Ga/J base IDs are candidate associations, excluded from exact-project totals; validate requested genes against IMG before mapping."
+      },
+      "input_fingerprints": {
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all/identified_GOLD_projects.tsv": "85b29c922909f630f4d615722268aaa4b086a3f5678dcff3b11765a4f3dd7d37",
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all/unresolved_legacy_labels.tsv": "d00823adef06565ddc7e7ba70207c06d7971c5460d6acb3ba19af3d478a688df",
+        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all/status.json": "7c50434f03eb814ac4eabb8ab9f8232e2fd392e0d2cad96da17475fb7401b24f"
+      },
+      "validation": {
+        "targeted_tests": 37,
+        "behavioral_failures": 0,
+        "initial_cleanup_errors": 2,
+        "cleanup_errors_fixed": true,
+        "affected_recheck_tests_passed": 2,
+        "live_proteins": 6,
+        "live_scaffold_mapping_cache_hits": 0,
+        "live_unique_scaffolds": 5,
+        "new_automatic_taxon_discovery_proteins": 1,
+        "previously_verified_taxa": 5,
+        "scaffold_lengths_nt": [
+          168,
+          512,
+          2322,
+          3424,
+          4258
+        ],
+        "sequence_downloads": 0,
+        "translation_performed": false
+      },
+      "validation_fingerprints": {
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/catalogue_verification/results/report.json": "f342ee08e820f3dfc54c9cb6b28c9199e18f663ab3a4f9cc92f09bacaf8dd57e",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/catalogue_verification/results/protein_to_nucleotide.tsv": "6c90f201caf319251703ddc2c71a649f7ad54bd033818756e3c8d911a79623fd",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/catalogue_verification/results_with_project_types/report.json": "31a4862748791616e8630f43597af5972d7e4479f1a2548c9d0090ef51809d14",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/catalogue_verification/results_with_project_types/protein_to_nucleotide.tsv": "0cc2862cc2b245cdaf53b68b34cd308543366365588003afccd9cded7f7f77c6",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/catalogue_verification/requests.jsonl": "1d0594fadb2df3148a8a16e5ae690743b47e2e0572c3753e75850e7385b26c3c",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/validation/img_catalogue_20261116/tests.log": "b996139d7e66f4cd1c3183c7b685f04fd260defee7bc13b0e4ae47bfb7c5200a",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/validation/img_catalogue_20261116/recheck.log": "075b18ecd2ef3956802d7dec44f3ff2fdfda7ab327f0d714c5ac29df991bc9a4",
+        "scripts/deepclust/providers/img/img_batch_mapping.py": "5f62bef30125ab63f7b01d1fe1db2a1f8266c4552755930d97b021dd66969328",
+        "scripts/deepclust/providers/img/retrieve_img_batch.py": "6d138592319e4a51a825eb4a70226654f03d35a280ecbb8e991568b2ec875ca7",
+        "scripts/deepclust/providers/img/download_img_catalogue.py": "c85d46cb42de5b06417186619668c94a89f79b437790e088b71341cfe6130df3",
+        "scripts/deepclust/providers/img/compare_img_project_lists.py": "1730641435831c4ed3c946557131702a67e620b5c56b723fa309be55d855b408",
+        "scripts/deepclust/retrieval/metadata_mapping.py": "6bd7f784e6d682acca85594775a380bdb488ec29b5fd7d29f63a7357ca3bdbab",
+        "tests/test_img_taxon_discovery.py": "56a47583c83a37d3df91690e5e040860099b1aa41334bb17a2cae6b00b23d88f",
+        "tests/test_img_project_comparison.py": "71c0626084199629a8ca091fd4596b973b7d4592f536f6c47fa599a955aec04a"
+      }
+    },
     "IMG_Gemini_AL1_mapping_and_daily_lengths_20261116": {
       "updated": "2026-11-16T17:45:13.200662+00:00",
       "tested_commit": "d0bd9cbef2a5adb714575f767586f69c5f5f01c4",

@@ -1495,6 +1495,36 @@ were around 316/minute. These measurements explain the observed throughput;
 they are not a guaranteed future service rate. Final queue counts and validation
 are recorded in section 3, rather than repeated as minute-by-minute progress.
 
+### Project metadata and metatranscriptomes
+
+The complete public GOLD export is cached and indexed for project lookup, independently of any hit list. The November 15 export, downloaded November 16, contains **463,255 analysis projects**, **641,388 sequencing projects** and **248,231 IMG-linked taxa**. Private projects are outside this export. Source: [GOLD bulk downloads](https://gold.jgi.doe.gov/downloads).
+
+The full DeepClust Parquet inventory contains **19,209 exact Ga project identifiers**, representing **13,493,647,219 IMG protein rows**. Joining those identifiers to GOLD gives:
+
+| GOLD project type | Distinct projects | DeepClust protein rows |
+|---|---:|---:|
+| Metagenome Analysis | 9,314 | 11,620,891,881 |
+| Metagenome - Single Particle Sort | 4,718 | 2,684,787 |
+| Metatranscriptome Analysis | 3,179 | 893,819,888 |
+| Metagenome - Cell Enrichment | 1,809 | 17,368,419 |
+| Combined Assembly | 153 | 955,941,997 |
+| Unclassified | 32 | 2,851,837 |
+| Metagenome - Co-Culture | 3 | 83,333 |
+| Genome Analysis (Isolate) | 1 | 5,077 |
+| **Total exact Ga projects** | **19,209** | **13,493,647,219** |
+
+These are source rows, not unique amino-acid sequences. The counts come from the completed inventory of all 19,388,011,922 Parquet rows; only IMG-labelled records enter this table. This is not a census of all source projects: numeric, loc-only and other legacy identifiers remain outside the exact-project denominator. The 32 unclassified exact projects have no usable type in this GOLD snapshot.
+
+A further **170 composite Ga/J labels** match 170 additional base GOLD projects, all annotated **Metatranscriptome Analysis**, with **11,096,807 protein rows**. These are candidate project associations and are excluded from the exact-ID table. Each requested composite protein must be verified against its unchanged native gene ID and the candidate IMG taxon before its mapping is accepted. Thus 3,179 metatranscriptome projects are directly identified; 170 more are catalogue-supported candidates, not a fully verified extension of that total.
+
+Metatranscriptome analysis describes RNA-derived data. Its assembled contigs provide transcript context rather than equivalent genomic flanking sequence. It does not imply that scaffold records are absent. Length alone cannot identify the source type, and these counts do not establish that all metatranscriptome contigs are shorter.
+
+Global IMG Gene ID search omitted six tested composite-ID proteins. Five already had taxa verified on their exact gene pages; the automatic catalogue fallback verified the sixth without a cached taxon. The normal expanded-table mapper subsequently resolved **all six proteins to five scaffolds**, of **168, 512, 2,322, 3,424 and 4,258 nt**. Two proteins share the 4,258-nt scaffold. This is a lookup-route gap, not evidence that those contigs were deleted. This validation established IDs and lengths; it did not download their sequence bytes.
+
+The single mapping command now checks the indexed project catalogue, validates composite-ID candidates against exact IMG gene/taxon identity, persists verified taxa, and invokes the parallel scaffold mapper. Requests retain the full native gene ID, including the J suffix. Project names and analysis types accompany the cached evidence; metadata-only exports label confirmed metatranscriptome-derived records `transcript_contig`. Authentication failures, ambiguous candidates and unreadable pages remain separate from valid no-match results. Existing cached scaffold relationships remain reusable.
+
+Reproduction uses `compare_img_project_lists.py` and its `project_type_summary` function with the completed DeepClust project-label inventory and the pinned GOLD SQLite catalogue. `download_img_catalogue.py --root IMG_CACHE --refresh` refreshes the two public exports and replaces the index after a successful rebuild. Exact source fingerprints, catalogue receipt, counts and validation evidence are in `IMG_public_catalogue_and_project_types_20261116` in the consolidated evidence file.
+
 ### Original assembled-FASTA recovery for the 21 missing records
 
 All 21 original scaffold names were resolved from current official detail pages

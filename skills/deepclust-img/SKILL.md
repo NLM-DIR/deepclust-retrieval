@@ -111,7 +111,10 @@ input protein has a mapped scaffold. Read the memo for current coverage and limi
 ## Automatic discovery when the taxon is missing
 
 Use `retrieve_img_batch.py` (also dispatched by `retrieve_nucleotides.py`).
-Missing cached taxa trigger authenticated IMG Gene ID search, exact returned-ID
+Composite Ga/J identifiers first use the indexed public GOLD catalogue to obtain
+candidate taxa; exact unchanged gene-detail identity and taxon must verify each
+candidate before caching. Other missing cached taxa trigger authenticated IMG
+Gene ID search, exact returned-ID
 and link checks, then permanent taxon/name/genome caching before the existing
 scaffold mapper runs. No-match, ambiguity and service failures remain distinct.
 The standalone mapper still requires a known taxon. Read the automatic-discovery

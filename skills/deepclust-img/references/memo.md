@@ -536,7 +536,12 @@ Ga/J identifiers, a matching base GOLD analysis may supply a candidate taxon;
 verify the exact unchanged native gene ID and returned taxon on IMG before
 caching any relationship. Do not equate a global-search miss with deletion or
 silently strip the J suffix from a protein ID. This candidate-detail fallback
-was a diagnostic check, not yet an automatic stage of the batch entry point.
+is now an automatic stage of both batch entry points, using the configured
+parallel workers and permanent catalogue. Verified evidence retains project name
+and analysis type; metadata-only exports label confirmed metatranscriptome
+records as transcript contigs. All six tested composite IDs subsequently mapped
+to five official scaffolds. Do not infer nucleotide-download completion from
+those metadata results.
 The genome fields, direct URLs and proof are in evidence record
 `IMG_Gemini_AL1_mapping_and_daily_lengths_20261116`.
 

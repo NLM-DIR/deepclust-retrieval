@@ -31,4 +31,21 @@ class ProjectComparisonTests(unittest.TestCase):
             result=subprocess.run(command,capture_output=True,text=True);self.assertNotEqual(result.returncode,0)
 
 
+class ProjectTypeTests(unittest.TestCase):
+    def test_exact_and_candidate_counts_do_not_merge_or_double_count_projects(self):
+        from scripts.deepclust.providers.img.compare_img_project_lists import project_type_summary
+        with tempfile.TemporaryDirectory() as directory:
+            with sqlite3.connect(Path(directory)/'catalogue.sqlite') as con:
+                con.execute('create table analysis_projects(gold_id text,type text)')
+                con.executemany('insert into analysis_projects values (?,?)',[
+                    ('Ga1','Metatranscriptome Analysis'),('Ga2','Metagenome Analysis')])
+                result=project_type_summary({'Ga1':5,'Ga9':3},[('Ga1J1',2),('Ga2J2',4),('Ga2J3',6),('old',7)],con)
+            con.close()
+        self.assertEqual(result['exact_projects_by_type'],{'Metatranscriptome Analysis':1,'Unclassified':1})
+        self.assertEqual(result['composite_candidate_labels'],3)
+        self.assertEqual(result['composite_candidate_projects_by_type']['Metagenome Analysis'],1)
+        self.assertEqual(result['composite_candidate_protein_rows_by_type']['Metagenome Analysis'],10)
+        self.assertEqual(result['composite_candidate_additional_projects_by_type']['Metatranscriptome Analysis'],0)
+
+
 if __name__=='__main__':unittest.main()

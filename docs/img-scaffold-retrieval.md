@@ -40,6 +40,26 @@ and full test inventory are in `docs/img-retrieval-validation.md` and
 `reports/img-retrieval-validation.pdf`.
 
 
+## Project-catalogue lookup for composite identifiers
+
+The configured `catalogue` points to the permanent public GOLD SQLite index.
+For `Ga...J...` identifiers, the base Ga project supplies candidate IMG taxa;
+the unchanged full native gene ID is sent to the configured gene-detail route.
+The page must explicitly identify that gene and the candidate taxon. Only then
+is the per-protein taxon cached and the normal expanded-table mapping performed.
+Candidates use the configured `mapping_workers`, pacing and bounded retries;
+only the coordinator writes taxon observations. An expired login stops discovery.
+A candidate failure does not become a negative existence claim; the global Gene
+ID search remains a fallback. Conflicting or unreadable alternatives are not
+silently reduced to the first candidate. No scaffold ID is inferred from a suffix.
+
+The catalogue retains project names and types for all public projects, not just
+hits. Refresh it with `download_img_catalogue.py --root IMG_CACHE --refresh`.
+Public spreadsheets and the existing index remain in the configured VAST cache;
+the replacement database is built beside the old one and published after success.
+Project-type counts and coverage limits are in the IMG topic PDF and canonical
+project report. Metadata-only exports distinguish confirmed transcript contigs.
+
 ## Current method: Expanded Gene List followed by its JSON table
 
 Use `map_img_requested_proteins.py --config /absolute/job.json` for an explicit

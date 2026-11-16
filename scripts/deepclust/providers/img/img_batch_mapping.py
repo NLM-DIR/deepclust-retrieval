@@ -16,11 +16,86 @@ from urllib.parse import urlencode, urljoin, urlsplit, parse_qs
 from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
 from scripts.deepclust.providers.img.img_request_retry import configure, retry_delays
 from scripts.deepclust.providers.img.img_html_table import table_records
-from scripts.deepclust.providers.img.img_scaffold_web import ImgWeb, Page, safe_url
+from scripts.deepclust.providers.img.img_scaffold_web import ImgWeb, Page, safe_url, check_gene_identity, gene_taxon
 from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
 def discover_taxa(cfg, settings, rows, cache, failures=None):
+    """Verify project-catalogue candidates, then search remaining exact gene IDs."""
+    candidates=[r for r in rows if r.get('catalogue_candidates')]
+    if not candidates:
+        return _discover_search_taxa(cfg,settings,rows,cache,failures)
+    errors={}
+    verified=_discover_catalogue_taxa(cfg,settings,candidates,cache,errors)
+    remaining=[r for r in rows if not verified.get(r['protein']) and errors.get(r['protein'])!='browser_auth_required']
+    if 'browser_auth_required' in errors.values():
+        # An expired session cannot be repaired by changing the lookup route.
+        if failures is None:
+            raise Unresolved('browser_auth_required','IMG authenticated connection check failed')
+        for r in rows:
+            if not verified.get(r['protein']):failures[r['protein']]='browser_auth_required'
+        return {r['protein']:verified.get(r['protein'],set()) for r in rows}
+    search_errors={}
+    found=_discover_search_taxa(cfg,settings,remaining,cache,search_errors if failures is not None else None)
+    if failures is not None:
+        failures.update(search_errors)
+        for protein,reason in errors.items():
+            if not found.get(protein) and protein not in failures:failures[protein]=reason
+    return {r['protein']:verified.get(r['protein'],set()) | found.get(r['protein'],set()) for r in rows}
+
+
+def _discover_catalogue_taxa(cfg,settings,rows,cache,failures):
+    """Bounded HTTP workers; only the coordinator writes permanent SQLite."""
+    workers=cfg['mapping_workers']
+    size=cfg['mapping_batch_size']
+    if type(workers) is not int or workers<1 or type(size) is not int or size<1:
+        raise ValueError('Positive configured mapping workers and batch size required')
+    blocked=threading.Event()
+    def lookup(row):
+        if blocked.is_set():return row,[],'browser_auth_required'
+        web=configure(ImgWeb(cfg['base_url'],Path(cfg['cookie_file']),tuple(cfg['timeout']),
+                            cfg['max_hops'],settings,cfg['request_interval']),cfg)
+        observations=[];reason=''
+        try:
+            body,_=web.request('get',web.base_url)
+            if not any(re.search(settings['taxon_discovery']['authenticated_link_pattern'],l['href'],re.I) for l in Page(body).links):
+                raise Unresolved('browser_auth_required','IMG authenticated connection check failed')
+            for candidate in row['catalogue_candidates']:
+                taxon=candidate['taxon']
+                if not taxon.isdigit():raise Unresolved('taxon_search_invalid','Nonnumeric catalogue candidate')
+                query={k:v.format(gene=row['native'],taxon=taxon) for k,v in settings['metagenome_gene_query'].items()}
+                target=web.base_url+'?'+urlencode(query)
+                try:
+                    body,url=web.request('get',target)
+                    page=Page(body);check_gene_identity(page,row['native'])
+                    if gene_taxon(page)!=taxon:
+                        raise Unresolved('taxon_search_invalid','Gene page disagrees with catalogue candidate')
+                    evidence=dict(candidate,method='GOLD_candidate_verified_by_IMG_gene_detail',native=row['native'],gene_url=safe_url(url))
+                    observations.append((taxon,url,evidence))
+                except Unresolved as error:
+                    if error.reason=='browser_auth_required':raise
+                    reason=error.reason
+            # A failed candidate request leaves ambiguity unresolved: do not
+            # promote the one successful candidate while another was unreadable.
+            return row,observations if not reason else [],reason
+        except Unresolved as error:
+            if error.reason=='browser_auth_required':blocked.set()
+            return row,[],error.reason
+        finally:web.session.close()
+    result={r['protein']:set() for r in rows}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for start in range(0,len(rows),workers*size):
+            for row,observations,reason in pool.map(lookup,rows[start:start+workers*size]):
+                if reason:failures[row['protein']]=reason
+                for taxon,url,evidence in observations:
+                    cache.store_taxon(row['protein'],row['native'],taxon,url,evidence)
+                    result[row['protein']].add(taxon)
+                if len(observations)==1:
+                    row['project_metadata']={k:observations[0][2][k] for k in ('gold_id','project_name','project_type')}
+    return result
+
+
+def _discover_search_taxa(cfg, settings, rows, cache, failures=None):
     """Discover taxa with per-batch failure isolation for batch entry points.
 
     Supplying a failure dictionary keeps unsuccessful lookups distinct from

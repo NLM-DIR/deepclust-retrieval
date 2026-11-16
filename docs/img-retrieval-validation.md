@@ -679,3 +679,13 @@ model's linked and missing counts against that audit and every valid/invalid
 protein–scaffold link against its histogram. These checks validate this output;
 they do not replace a full integrity check of the global SQLite database or
 establish current MGnify sequence-catalogue membership for link misses.
+
+# Public project catalogue and composite-ID recovery
+
+The updated batch path was checked with 37 targeted fixtures covering taxon discovery, batch retrieval, parallel mapping, metadata exports and project comparisons. The initial run passed all behavioral assertions but two new fixture databases were left open during NFS cleanup. Closing those connections fixed both cleanup errors; both affected tests then passed. No database fixture was created on system temporary storage.
+
+New checks verify that a base GOLD project remains only a candidate until the unchanged composite gene ID and numeric taxon are confirmed on the returned page; wrong genes and taxa never enter the permanent cache; authentication failure prevents fallback requests; and an unreadable alternative candidate is not silently discarded to manufacture uniqueness. A 1,000-input fixture exercises bounded concurrent lookup with one shared cache. Project-type fixtures separately count exact projects, candidate composite labels, distinct candidate projects and protein rows, including missing types and overlapping project IDs.
+
+In the live six-protein test, five taxa had been verified previously, while `Ga0007410J51695_12439971` had no cached taxon. The new fallback verified taxon 3300003574 for that unchanged ID. The normal batch mapper then returned all six protein-to-scaffold relationships and five distinct lengths. All six scaffold mappings were live cache misses. A later metadata-classification repeat reused those relationships. Neither run requested DNA or checked translation. This is not proof that every legacy label can be recovered or that every scaffold sequence is downloadable.
+
+The public GOLD refresh completed with 463,255 analysis projects, 641,388 sequencing projects and 248,231 IMG-linked taxa. The completed full-Parquet project-label inventory was joined to the new index; 19,209 exact project IDs reconcile to 13,493,647,219 protein rows. Candidate Ga/J associations are reported separately. Counts, source fingerprints and live records are retained in the canonical evidence rather than independent statistics documents.

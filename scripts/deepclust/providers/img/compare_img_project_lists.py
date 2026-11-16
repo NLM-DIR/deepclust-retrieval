@@ -23,6 +23,28 @@ def write_tsv(path,names,rows):
         writer=csv.writer(out,delimiter='\t');writer.writerow(names);writer.writerows(rows)
 
 
+def project_type_summary(deep, legacy, gold):
+    """Count exact GOLD projects; keep composite-label candidates separate."""
+    annotations={p:t or 'Unclassified' for p,t in gold.execute('select gold_id,type from analysis_projects')}
+    projects=Counter();proteins=Counter();candidate_projects=defaultdict(set);candidate_rows=Counter()
+    for project,count in deep.items():
+        kind=annotations.get(project,'Unclassified');projects[kind]+=1;proteins[kind]+=count
+    candidate_labels=0
+    for label,count,*_ in legacy:
+        match=re.fullmatch(r'(Ga\d+)J\d+',label)
+        if not match:continue
+        candidate_labels+=1
+        kind=annotations.get(match[1],'Unclassified')
+        candidate_projects[kind].add(match[1]);candidate_rows[kind]+=count
+    return dict(exact_projects_by_type=dict(projects),exact_protein_rows_by_type=dict(proteins),
+                composite_candidate_labels=candidate_labels,
+                composite_candidate_projects_by_type={k:len(v) for k,v in candidate_projects.items()},
+                composite_candidate_additional_projects_by_type={k:len(v-set(deep)) for k,v in candidate_projects.items()},
+                composite_candidate_protein_rows_by_type=dict(candidate_rows),
+                counting_unit='Distinct exact Ga analysis projects; protein rows are not deduplicated sequences.',
+                candidate_policy='Composite Ga/J base IDs are candidate associations, excluded from exact-project totals; validate requested genes against IMG before mapping.')
+
+
 def main():
     parser=ArgumentParser(source_id=__file__,description=__doc__)
     parser.add_argument('--deepclust-output',type=Path,required=True)
@@ -88,6 +110,7 @@ def main():
                 unresolved_loc_protein_rows=deep_status['unmapped_loc_protein_rows'],
                 unresolved_native_labels=dict(unresolved),unresolved_native_protein_rows=dict(unresolved_rows),
                 unresolved_examples=dict(examples),current_datasets_by_type=dict(current_types),
+                deepclust_project_types=project_type_summary(deep,legacy,gold),
                 limitations=['Legacy/numeric/loc-only protein identifiers are not inferred to be genomes.',
                             'A current-only project has no identifiable Ga-ID match; unresolved protein provenance prevents claiming its proteins are absent from DeepClust.',
                             'A project absent from the current public catalogue is not automatically deleted or unavailable in the Data Portal.',
