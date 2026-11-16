@@ -2,6 +2,18 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_mapping_batch_retry_validation_20261116": {
+      "status": "validated",
+      "tests_passed": 9,
+      "validation_scope": "Synthetic bounded-retry, model-length, authentication-stop and partial-metadata fixtures; not proof of historical generic OperationalError cause",
+      "files_sha256": {
+        "scripts/deepclust/retrieval/metadata_mapping.py": "577e89f32ba8c52fa8f588739e3a0d085bf16dc00937b21239a1e847baba867e",
+        "scripts/deepclust/plots/plot_img_model_lengths.py": "65abaed30f8520f888e7880c6ecb43183d6c62b83345a034a8d0130a9e950b8b",
+        "tests/test_metadata_batch_retry.py": "5a2f96649184926f84202e2494a1dcf47ebd5f22f82d964ba648022d71579ecf",
+        "tests/test_img_length_reports.py": "01abf74d20b63a3287467c88c96a9a274bdbde06745888e11c2d633c99223efc",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/validation/img_catalogue_20261116/retry-tests.log": "4b64b818869ec82c88196179cdb45f01f6a8412ace6b58b280ff37f7809fb94f"
+      }
+    },
     "IMG_four_project_scaffold_length_comparison_20261116": {
       "projects": [
         {

@@ -53,7 +53,12 @@ def run(cfg):
     status('mapping',unique_proteins=len(union),models=list(models))
     command=[sys.executable,'-u',cfg['retrieval_script'],'--input',str(inp),'--output',str(root/'mapping'),
              '--cache',cfg['metadata_cache'],'--config',cfg['mapping_config'],'--mapping-only']
-    subprocess.run(command,check=True)
+    completed=subprocess.run(command,check=False)
+    if completed.returncode not in (0,1):
+        raise RuntimeError('Mapping command failed before producing a usable report')
+    report=json.loads((root/'mapping/report.json').read_text())
+    if report.get('status') not in ('complete','finished_with_unresolved') or report.get('unique_proteins')!=len(union):
+        raise ValueError('Mapping report does not account for the complete requested set')
     mapped=defaultdict(dict);unresolved=Counter()
     with (root/'mapping/protein_to_nucleotide.tsv').open() as f:
         for r in csv.DictReader(f,delimiter='\t'):

@@ -72,6 +72,19 @@ and full test inventory are in `docs/img-retrieval-validation.md` and
 
 ## Primary method and canonical procedure
 
+The main `retrieve_nucleotides.py --mapping-only` driver checkpoints each batch
+attempt and retries only transient failures. Set
+`mapping_only.batch_retry_delays_seconds` explicitly to override the provider's
+existing configured retry delays. Successful relationships persist before waits;
+authentication failures stop further provider requests, and a valid no-match is
+reported without a retry loop. SQLite busy/locked result writes retry only the
+transaction. Other operational errors retain their symbolic code. A historical
+generic `OperationalError` alone does not prove database locking.
+
+Model-length plotting accepts a completed mapping report with unresolved inputs
+and plots only verified positive lengths. Missing proteins remain counted and
+reported; they do not abort every model's figure.
+
 Use the cart-independent **Expanded Gene List → paginated JSON table** route
 for requested IMG proteins whose exact native ID and taxon are known.
 `map_img_requested_proteins.py --config /absolute/job.json` implements it;

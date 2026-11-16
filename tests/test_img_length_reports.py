@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 from scripts.deepclust.providers.img.img_project_statistics import parse_statistics
 from scripts.deepclust.plots.plot_img_model_lengths import run
@@ -33,6 +34,7 @@ class IMGLengthReportTests(unittest.TestCase):
             calls=[]
             def retrieve(command,check):
                 calls.append(command)
+                self.assertFalse(check)
                 self.assertEqual((root/'out/proteins.txt').read_text().splitlines(),['X_JGI_P1','X_JGI_P2','X_JGI_P3'])
                 out=root/'out/mapping';out.mkdir()
                 with (out/'protein_to_nucleotide.tsv').open('w') as f:
@@ -40,6 +42,8 @@ class IMGLengthReportTests(unittest.TestCase):
                     w.writerows([['X_JGI_P1','1','S1',100,'genomic_scaffold',''],['X_JGI_P1','1','S2',200,'genomic_scaffold',''],
                                  ['X_JGI_P1','1','S1',100,'genomic_scaffold',''],['X_JGI_P2','1','S1',100,'genomic_scaffold',''],
                                  ['X_JGI_P3','','','','','not_found']])
+                (out/'report.json').write_text(json.dumps(dict(status='finished_with_unresolved',unique_proteins=3)))
+                return SimpleNamespace(returncode=1)
             with patch('scripts.deepclust.plots.plot_img_model_lengths.subprocess.run',side_effect=retrieve), \
                  patch('scripts.deepclust.plots.plot_img_model_lengths.draw'):
                 run(cfg)

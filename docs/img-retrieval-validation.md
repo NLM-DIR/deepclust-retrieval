@@ -695,3 +695,22 @@ The public GOLD refresh completed with 463,255 analysis projects, 641,388 sequen
 Two additional tests check project-wide and model-selected counting. The project test requires an exact taxon ID, contiguous positive length intervals and bin counts that reconcile to the complete scaffold total; a different taxon, changed count or gap is rejected. The model test gives two overlapping model selections to one combined mapping request. It verifies one mapping of the union, deduplication of repeated protein/scaffold rows, separate counts for different proteins sharing a scaffold, multiple parents, and explicit unresolved proteins. Histogram totals reconcile to protein–scaffold links rather than unique scaffold counts.
 
 Live statistics for all four AR20 RNA/DNA projects passed the same parser and count-reconciliation checks. The project PNG was visually inspected for labels, legends, shared axes and text overlap. It displays the provider's coarse native bins and exact means; it does not claim an exact-length reconstruction or nucleotide download. The ten-model workflow reuses the existing MGnify histogram/tail-fit implementation and the single IMG mapping command, with its provider label supplied externally.
+
+# Bounded retries in the mapping-only driver
+
+Five fixtures in `tests/test_metadata_batch_retry.py` check that transient adapter
+failures are retried after configured delays, successful and partial relationships
+survive, exhausted retries remain unresolved, and authentication or valid no-match
+responses are not retried. SQLite busy/locked writes retry the transaction without
+repeating provider requests; other SQLite operational errors are reported with
+their symbolic error code and are not automatically treated as locks.
+
+The model-length fixture also checks that a completed mapping report containing
+unresolved proteins still produces distributions from the recovered relationships.
+A nonzero command exit alone does not establish a usable report: its completion
+state and requested-protein count must also match.
+
+All nine targeted retry, length-report, authentication-stop and partial-metadata
+tests passed. These fixtures validate error handling, not the cause of a historical
+batch that recorded only `OperationalError`; its original SQLite error code was
+not captured and cannot be reconstructed from that label.

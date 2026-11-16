@@ -11,6 +11,14 @@ so a 50-protein batch with five workers can map 250 proteins concurrently.
 Saved positive mappings are reused and new results persist in the common caches.
 Stage timings distinguish local taxon lookup, online discovery and mapping.
 
+The main mapping-only driver checkpoints each attempt and retries only transient
+failed items, using `mapping_only.batch_retry_delays_seconds` when supplied or
+the existing IMG retry configuration. Cached successes remain available. A
+SQLite busy/locked result-store write retries the transaction without repeating
+HTTP requests. Authentication failures stop further provider requests, while
+valid no-match responses and nontransient database errors remain explicit
+unresolved outcomes. Exhausted retries are logged with their actual reason.
+
 ## Automatic discovery when the taxon is missing
 
 `retrieve_img_batch.py` now resolves a requested protein with no cached taxon

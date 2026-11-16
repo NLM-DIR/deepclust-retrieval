@@ -40,6 +40,11 @@ def file_sha(path):
 
 def failure(error):
     # Never serialize subprocess argv or authentication response bodies.
+    if isinstance(error, sqlite3.OperationalError):
+        code = getattr(error, 'sqlite_errorcode', 0) & 255
+        if code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED) or str(error) in ('database is locked', 'database table is locked'):
+            return 'sqlite_busy' if code != sqlite3.SQLITE_LOCKED else 'sqlite_locked'
+        return 'sqlite_operational_error:' + getattr(error, 'sqlite_errorname', 'unknown')
     if isinstance(error, common.Unresolved):
         return error.reason
     status = getattr(getattr(error, 'response', None), 'status_code', None)
@@ -402,6 +407,7 @@ def worker(provider, proteins, cfg, sources, defaults, cache_root, scope, output
     if not isinstance(size, int) or size < 1:
         raise ValueError('Provider mapping_batch_size must be a positive integer')
     blocked = None
+    delays = cfg['mapping_only'].get('batch_retry_delays_seconds', [])
     try:
         if provider == 'jgi' and settings and settings.get('enabled', True):
             mapping = json.loads(Path(settings['config']).read_text())['mapping']
@@ -410,6 +416,10 @@ def worker(provider, proteins, cfg, sources, defaults, cache_root, scope, output
                     raise ValueError('IMG ' + key + ' must be a positive integer')
             # One provider window must feed all configured HTTP batch workers.
             size = mapping['mapping_batch_size'] * mapping['mapping_workers']
+            delays = cfg['mapping_only'].get('batch_retry_delays_seconds',
+                mapping.get('retry_delays_seconds', defaults['img_request_retry.py']['retry_delays_seconds']))
+        if not isinstance(delays, (list, tuple)) or any(type(v) not in (int,float) or v < 0 for v in delays):
+            raise ValueError('Batch retry delays must be configured nonnegative seconds')
         if provider == 'mgnify' and settings and settings.get('enabled', True):
             prepare_mgnify(proteins, settings, sources, output)
         for start in range(0, len(proteins), size):
@@ -424,11 +434,10 @@ def worker(provider, proteins, cfg, sources, defaults, cache_root, scope, output
             elif blocked:
                 values = {p: outcome(reason=blocked, complete=False) for p in pending}
             else:
-                try:
-                    values = ADAPTERS[provider](pending, settings, client, cfg, sources)
-                    if set(values) != set(pending): raise ValueError('Adapter did not account for every requested protein')
-                except Exception as error:
-                    values = {p: outcome(reason=failure(error), complete=False) for p in pending}
+                blocked=retry_adapter_batch(provider,pending,settings,client,cfg,sources,store,scope,delays)
+                print(json.dumps(dict(provider=provider, processed=min(start+size,len(proteins)),
+                                      total=len(proteins), updated=common.now())), flush=True)
+                continue
             # One durable transaction per bounded batch, not a network-filesystem
             # fsync for every individual protein.
             with store.db:
@@ -441,6 +450,49 @@ def worker(provider, proteins, cfg, sources, defaults, cache_root, scope, output
                                   total=len(proteins), updated=common.now())), flush=True)
     finally:
         client.session.close(); store.close()
+
+
+def retry_adapter_batch(provider, pending, settings, client, cfg, sources, store, scope, delays):
+    """Checkpoint each attempt; repeat only transient failures, retaining positives."""
+    transient={'sqlite_busy','sqlite_locked','network_error','service_unavailable',
+               'html_table_unrecognized','html_table_incomplete','batch_mapping_interface_unrecognized',
+               'Timeout','ReadTimeout','ConnectTimeout','ConnectionError',
+               'HTTPError:HTTP_429','HTTPError:HTTP_500','HTTPError:HTTP_502','HTTPError:HTTP_503','HTTPError:HTTP_504'}
+    pending=list(pending)
+    for attempt in range(len(delays)+1):
+        try:
+            values=ADAPTERS[provider](pending,settings,client,cfg,sources)
+            if set(values)!=set(pending):raise ValueError('Adapter did not account for every requested protein')
+        except Exception as error:
+            reason=failure(error)
+            print(json.dumps(dict(provider=provider,stage='adapter_error',reason=reason,
+                sqlite_errorname=getattr(error,'sqlite_errorname',None),proteins=len(pending))),flush=True)
+            values={p:outcome(reason=reason,complete=False) for p in pending}
+        # A busy result-store write retries the transaction without repeating HTTP.
+        for write_attempt in range(len(delays)+1):
+            try:
+                with store.db:
+                    for protein,value in values.items():
+                        try:store.put(scope,provider,protein,value,commit=False)
+                        except ValueError:
+                            store.put(scope,provider,protein,outcome(reason='conflicting_metadata',complete=False),commit=False)
+                break
+            except sqlite3.OperationalError as error:
+                if failure(error) not in ('sqlite_busy','sqlite_locked') or write_attempt==len(delays):raise
+                print(json.dumps(dict(provider=provider,stage='result_store_retry',reason=failure(error),
+                    retry=write_attempt+1,delay_seconds=delays[write_attempt])),flush=True)
+                time.sleep(delays[write_attempt])
+        failed=[p for p,v in values.items() if not v['complete'] and v['reason'] in transient]
+        # Authentication is terminal for this provider invocation, never a retry loop.
+        if any(v['reason']=='browser_auth_required' for v in values.values()):return 'browser_auth_required'
+        if not failed:return
+        if attempt==len(delays):
+            print(json.dumps(dict(provider=provider,stage='batch_retries_exhausted',proteins=len(failed),
+                                  reasons=dict(Counter(values[p]['reason'] for p in failed)))),flush=True)
+            return
+        print(json.dumps(dict(provider=provider,stage='batch_retry',proteins=len(failed),retry=attempt+1,
+            delay_seconds=delays[attempt],reasons=dict(Counter(values[p]['reason'] for p in failed)))),flush=True)
+        time.sleep(delays[attempt]);pending=failed
 
 
 def export(rows, store, scopes, output):
