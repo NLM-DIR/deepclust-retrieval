@@ -2,6 +2,570 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "MGnify_combined_model_length_figure_20261116": {
+      "status": "complete",
+      "panels": 70,
+      "full_member_models": 68,
+      "representative_comparisons": 2,
+      "database_queries": 0,
+      "unchanged_full_model_regressions": 68,
+      "tests_passed": 7,
+      "output": "figures/mgnify-model-lengths/all_models_scaffold_lengths.png",
+      "output_sha256": "7678e80b3d3e90a3eade724e6e22638cf19a6621f5526682e96324ca67027c1c",
+      "removed_separate_pngs": 70,
+      "removed_bytes": 13261340,
+      "retained_png_bytes": 2859356,
+      "source_receipts": [
+        {
+          "model": "Phage_integrase",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Phage_integrase.json",
+          "sha256": "b9b397e9f4a8ec8eb89f5bd7bbf31072587972a69e630e20f2338cd4ef02abe6"
+        },
+        {
+          "model": "rve",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/rve.json",
+          "sha256": "e2f739ade57636eb65dfd74438b89f490c26d829412438f59d7ae68a314371ea"
+        },
+        {
+          "model": "DDE_Tnp_1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1.json",
+          "sha256": "e78d55f0e62c1ecde2b1fddf2530a5c9184c8e15bbcd5e008fedbd9723b83f77"
+        },
+        {
+          "model": "ser_lsr",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/ser_lsr.json",
+          "sha256": "384a924554e53e91fbca4d7134dbeab114bdd7a7edc5f6fffb826165bd458182"
+        },
+        {
+          "model": "rve_3",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/rve_3.json",
+          "sha256": "f15fb96c5f7dfb88a8a22fe3f39b567ad97b3fc131bf3381ec79b5b3689e32bf"
+        },
+        {
+          "model": "Relaxase",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Relaxase.json",
+          "sha256": "4681795deebdbbceae9c2384ddc35b132b202fb2e65b5fd33f0ee640570eff21"
+        },
+        {
+          "model": "DDE_Tnp_IS66",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS66.json",
+          "sha256": "45944d8fd94c8b98e39fa7c2c55904b76d819569de8818bcfe28eeb5de861843"
+        },
+        {
+          "model": "Transposase_20",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_20.json",
+          "sha256": "f36824e979e228ddd68875e11df29d5307161f93d91c1318b9dd77798daf0295"
+        },
+        {
+          "model": "DEDD_Tnp_IS110",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DEDD_Tnp_IS110.json",
+          "sha256": "bc00413f47f9f8ecb5f5ccf1fe8d7a360bb47e61c05fc870ba1cc584d2ba75e9"
+        },
+        {
+          "model": "Transposase_mut",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_mut.json",
+          "sha256": "cf3005d5f7dc13915ba7b8f00c2ff2905ab5c243fc6f2399363be11aed31b845"
+        },
+        {
+          "model": "Int_Tn916",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_Tn916.json",
+          "sha256": "a3a6cd8929a72fd9498c4b0739b59f19853948e6958925710f10b89d3ee4294a"
+        },
+        {
+          "model": "rve_2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/rve_2.json",
+          "sha256": "d419e8a41460708a5561044ecdb8f9db5dc3d9c08fc1f3e90e94348cdbfaa32a"
+        },
+        {
+          "model": "Int_CTnDOT",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_CTnDOT.json",
+          "sha256": "5026a0465b595ac991c50ffdb3827a47b4b87a180593d5d1123c9e8372155937"
+        },
+        {
+          "model": "DDE_Tnp_1_6",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_6.json",
+          "sha256": "e65e359ab4a1a9024d55432d7afa4b104a6aefc6e0599ab36762a04a24364d00"
+        },
+        {
+          "model": "DDE_Tnp_ISL3",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_ISL3.json",
+          "sha256": "9baa8f46e269b022dc922c93c9752d91b008bea5ffe75e48f07abae67f33298f"
+        },
+        {
+          "model": "PDDEXK_2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/PDDEXK_2.json",
+          "sha256": "d6823c6a94246b89385b6233b06cdb97687ae27d61e439fab54fe59b298ff71b"
+        },
+        {
+          "model": "OrfB_IS605",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/OrfB_IS605.json",
+          "sha256": "3321e90ec6ff38151e5ef413ad900a6a55771f9a0baec154dc0f76b021765639"
+        },
+        {
+          "model": "Mob_Pre",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Mob_Pre.json",
+          "sha256": "d267d003da79ecd7731fd8d78a65e887f1a9a9303000e27a2af613381958a8c5"
+        },
+        {
+          "model": "MobA_MobL",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/MobA_MobL.json",
+          "sha256": "d849758007ac46f7d50909bfd0a7e60b95d219d8023b196ee4cf0739e89bbbbc"
+        },
+        {
+          "model": "huh_y1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/huh_y1.json",
+          "sha256": "c46e1e72f8de9a146b3f0868705958830443816c1a246e83f76409b46bc05287"
+        },
+        {
+          "model": "DDE_Tnp_IS240",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS240.json",
+          "sha256": "4d0044bb907eefa34068ea240bef6ec52316ac8d3b05c46a0085a32a3303b3f6"
+        },
+        {
+          "model": "DDE_3",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_3.json",
+          "sha256": "d6d4a4bad4676ecef9d735d281a248969fe7f77435c6785676a55320051dae9e"
+        },
+        {
+          "model": "Xer",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Xer.json",
+          "sha256": "6a094139fa6c7b51dc9f2f071b683779145fb68b38fecb0ff1bb7cf803979ae5"
+        },
+        {
+          "model": "huh_y2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/huh_y2.json",
+          "sha256": "b6a12f04d985e55a8a40995906041c50d8b22561f5ee38ab2b40c1b42dda4918"
+        },
+        {
+          "model": "DDE_Tnp_1_4",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_4.json",
+          "sha256": "876bdfd99c4382e458b3e5b771dd1db1d1b7e79902586f791158f04ba89891b4"
+        },
+        {
+          "model": "DDE_Tnp_1_3",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_3.json",
+          "sha256": "d5d81027df6912291c0f36e55e6ede040a69f9bf6a3f2784ad96efdd9f94a0c3"
+        },
+        {
+          "model": "ser_ce",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/ser_ce.json",
+          "sha256": "f9683d3eca0707b06d873262771321fa5a6b1454dc60c2339adea5d5c3d9b39a"
+        },
+        {
+          "model": "DDE_Tnp_IS1595",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS1595.json",
+          "sha256": "ac7e96657e906d33144a4ef0ead824489934544c39a54783572fa7be1fc44945"
+        },
+        {
+          "model": "DDE_5",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_5.json",
+          "sha256": "fd4fb2b74aa4799ef13223a98d5ca3fa602a552062c4e3e890d768aec0ac705b"
+        },
+        {
+          "model": "DDE_Tnp_1_2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_2.json",
+          "sha256": "4dabb59b5b3c01ec63c903c4016703e14e9a07e33ad9ec2b12f670b99ba2d6f8"
+        },
+        {
+          "model": "cas1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/cas1.json",
+          "sha256": "c6cde5fe6044ad8c7fd93fbbfc4e66232d0fc174da98f81bd8a50487ec3a0727"
+        },
+        {
+          "model": "Transposase_31",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_31.json",
+          "sha256": "afa461baf35c78891992384c0303c6b370a3759fd64686d5dcb4665c3d44cf70"
+        },
+        {
+          "model": "DDE_Tnp_4",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_4.json",
+          "sha256": "d704fd4f285bf224d565675a28ea27adbbf2249e948358e24535bfefbdc8cb37"
+        },
+        {
+          "model": "DDE_Tnp_Tn3",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_Tn3.json",
+          "sha256": "86753d568c801ae252cc9fb37a1f78086d442a64e171bbe86d3cfc1f8983e7d2"
+        },
+        {
+          "model": "ser_tn",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/ser_tn.json",
+          "sha256": "12d0b2e6f0c3682ee2d67e40819c68228d9ff860a2137a3350cb7c0356c87dd7"
+        },
+        {
+          "model": "TrwC",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/TrwC.json",
+          "sha256": "828b37b89612020ea7c9412261f75c7aefe465a31147a4e3a462f94b164cbf2c"
+        },
+        {
+          "model": "Int_SXT",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_SXT.json",
+          "sha256": "c0cd72264ecc44adf365d620697b193570d68b381bc64154ab10bf08a5f148e6"
+        },
+        {
+          "model": "DDE_Tnp_ISAZ013",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_ISAZ013.json",
+          "sha256": "6fbd9361449b41916afaf89b1faa26cf17b79ab60554f575ee5dc3e5c47de2f4"
+        },
+        {
+          "model": "DDE_Tnp_2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_2.json",
+          "sha256": "544834dbe1ea85fcdcf94413dc29625ed0f10bdc2c83d3c2212160b336374de7"
+        },
+        {
+          "model": "Integron",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Integron.json",
+          "sha256": "471e7f3fac308a179f097f96fd99de7482489cebff9af69b4d29b20e3c54d968"
+        },
+        {
+          "model": "Tn7_Tnp_TnsA_N",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Tn7_Tnp_TnsA_N.json",
+          "sha256": "7cacb54b8169ee4a03cedd34e2c6a93f2140b2e0b3a0ab70502c416ffd2a1abb"
+        },
+        {
+          "model": "Int_P2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_P2.json",
+          "sha256": "66ac71194cedbd7e6726288aa1455cef38155aa6e38b61987f2aeed43027b8d4"
+        },
+        {
+          "model": "DDE_1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_1.json",
+          "sha256": "2dcc27ac7ad2fe31b8493f4aad9c07cde80510fa4b662b98d5827f64e3de07db"
+        },
+        {
+          "model": "Rep_2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Rep_2.json",
+          "sha256": "7e7fb79ea1d54e327b0cd6e3e024695a1e0afdbee8f3cc3528c2ccfd91c16bcc"
+        },
+        {
+          "model": "DDE_Tnp_1_5",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_5.json",
+          "sha256": "568a4e3f9ef9dcba9cea231a5cad9c9425e4d6b0ac919ea55976fef890409729"
+        },
+        {
+          "model": "RitC",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/RitC.json",
+          "sha256": "571e3d3bab72b8bd0d60bf8e8d4d96428d9ef33e599691833609d4ed540ae645"
+        },
+        {
+          "model": "DDE_Tnp_IS1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS1.json",
+          "sha256": "e503bc5d786c573c8910d12ee915e085e1488beb5841b7c46aebedabef54c9ae"
+        },
+        {
+          "model": "Rep_1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Rep_1.json",
+          "sha256": "3d41fdd7f3caeaccd9d2f347db15e4fd4a93b7ad30ad61ba6bbfe33636d2f7cf"
+        },
+        {
+          "model": "RitB",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/RitB.json",
+          "sha256": "a2aae14e01832f44293e1bf8cff8c91262d25c2403455d3dc03f454cfe8b47dd"
+        },
+        {
+          "model": "RitA",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/RitA.json",
+          "sha256": "ae7c85be3fbf7d04716f2ae252015ed4456256c04b188de021df43649014348c"
+        },
+        {
+          "model": "DDE_Tnp_1_7",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_7.json",
+          "sha256": "c3f134f5de74d5c9a746a781747ceaa1f9b626da08abe1d1a65aec93e9cac03c"
+        },
+        {
+          "model": "DDE_2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_2.json",
+          "sha256": "8fe82217af86d76c3c481071f491b8d6243eb59f02365c881b72e452aa491a97"
+        },
+        {
+          "model": "Viral_Rep",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Viral_Rep.json",
+          "sha256": "5de8e7acb08fce32ea3782d4d49163f561cc540a5ee5345d72ec972debb7f1d4"
+        },
+        {
+          "model": "Phage_GPA",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Phage_GPA.json",
+          "sha256": "fbede6b7e5848ae9a4594dbc3e8ceb15b76950f576df246556412c2343ed7ddd"
+        },
+        {
+          "model": "Cyan",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Cyan.json",
+          "sha256": "705503c246926cce82a425b25b334ced57339b3d0e42c3a5018da044a537a62b"
+        },
+        {
+          "model": "Int_BPP-1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_BPP-1.json",
+          "sha256": "13041850fdf5fb99719dcb921b1b9fbaab95b1398c1fbf462aaf013143249501"
+        },
+        {
+          "model": "Transposase_21",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_21.json",
+          "sha256": "4491bc1a929d9e42e3776ea6d5947869c4914c533bf9566e8e8dbaef992e234d"
+        },
+        {
+          "model": "TnpR",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/TnpR.json",
+          "sha256": "062da35d17f43f951b7ad5f74978ccf2fdf39201f3b0df182700d7113fdfe96b"
+        },
+        {
+          "model": "Int_Brujita",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_Brujita.json",
+          "sha256": "84af6c3684ee0abbfea9025ca8a2a7f8bc7896f5f4b8896c4be4d4a414f814bb"
+        },
+        {
+          "model": "Myc",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Myc.json",
+          "sha256": "3d74a85078183db73e7e1759d8ae59dbddd3c48c32c56ac865959cf50efafbd9"
+        },
+        {
+          "model": "Arch2",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Arch2.json",
+          "sha256": "673667f2bf11f410d07c7cb3b5e27499e34b4ae903757cfbbdc766cab850e6c5"
+        },
+        {
+          "model": "Gemini_AL1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Gemini_AL1.json",
+          "sha256": "587589f7991cb96f0cdca54b516842fa7cb6971e671a8f3936131684d58b1b67"
+        },
+        {
+          "model": "TnpA",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/TnpA.json",
+          "sha256": "af765711ce9558f4a3bcbe2d847aef18d942852fe881d53fcd85ed84b9d35325"
+        },
+        {
+          "model": "Candidate",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Candidate.json",
+          "sha256": "a1de5a14fd597631632ad3224340e82a3f8f0ceb62ab94b40b7fc57cce766bda"
+        },
+        {
+          "model": "IntKX",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/IntKX.json",
+          "sha256": "7ebde76476eb3b9553880a8e649b6a6df3fa6d0fb6c0bd7b982d8161c9a9f2a7"
+        },
+        {
+          "model": "Arch1",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Arch1.json",
+          "sha256": "9fb71b7f42ee7d236bacd6c6dfde0eff63ff67465306ada1814f3705338d36b9"
+        },
+        {
+          "model": "Int_Des",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_Des.json",
+          "sha256": "ffa1808278fda459c1583c199fc9d20a9995d45d93589ad8f57a66f74edf8e58"
+        },
+        {
+          "model": "Rep_N",
+          "scope": "full members",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Rep_N.json",
+          "sha256": "dfbe2a9eaa155620c8a706c59147a812692ec097106bd79edc20c83277438e4a"
+        },
+        {
+          "model": "Phage_integrase",
+          "scope": "representatives only",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/receipt.json",
+          "sha256": "9a15a7886c3d32eda5d7f450f8ae5bf601b4827df79652e40c5a0efa693c2268"
+        },
+        {
+          "model": "rve",
+          "scope": "representatives only",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/receipt.json",
+          "sha256": "d667fa2e76b7d20dabfbb48e17fe3bdfafed710ce526553431ada292c9dfab70"
+        }
+      ],
+      "configuration": {
+        "line_color": "#ce561c",
+        "line_width": 2.4,
+        "output_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/combined_regressions.json",
+        "combined_figure": {
+          "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/mgnify-model-lengths/all_models_scaffold_lengths.png",
+          "columns": 4,
+          "panel_inches": [
+            5.2,
+            4.5
+          ],
+          "header_inches": 1.6,
+          "dpi": 150,
+          "font_size": 8,
+          "title_fontsize": 19,
+          "primary_scope": "full members",
+          "title": "MGnify scaffold lengths across the recombinase HMM library",
+          "subtitle": "68 full-member models, ordered by selected protein count; two representative-only comparisons at the end.\nMGnify 2026_07 metadata; one count per protein\u2013scaffold link. Both axes are logarithmic.\nOrange: declining-tail OLS fit; N = links per bin, L = length in bp. Descriptive fit, not a power-law test or DNA-download count."
+        },
+        "additional_receipts": [
+          {
+            "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/phage_integrase_mgnify_lengths/receipt.json",
+            "scope": "representatives only"
+          },
+          {
+            "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/rve_mgnify_lengths/receipt.json",
+            "scope": "representatives only"
+          }
+        ],
+        "receipts": [
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Phage_integrase.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/rve.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/rve_3.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_20.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DEDD_Tnp_IS110.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS66.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_3.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_mut.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_4.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_6.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_ISL3.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/rve_2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_5.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/huh_y2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS240.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS1595.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_ISAZ013.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/OrfB_IS605.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/huh_y1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/ser_lsr.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Xer.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Relaxase.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/ser_ce.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/TrwC.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_Tn916.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_4.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_Tn3.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_3.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/PDDEXK_2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/MobA_MobL.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_CTnDOT.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/cas1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Mob_Pre.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_IS1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_31.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Integron.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_7.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_1_5.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_SXT.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_P2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/ser_tn.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_Tnp_2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Tn7_Tnp_TnsA_N.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/RitC.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/RitA.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/RitB.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Phage_GPA.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Transposase_21.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Cyan.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Rep_1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Myc.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_BPP-1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Rep_2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/DDE_2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Viral_Rep.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/TnpR.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Gemini_AL1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/TnpA.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Arch2.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Candidate.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_Brujita.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/IntKX.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Arch1.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Rep_N.json",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/all_models_mgnify_lengths/Int_Des.json"
+        ]
+      }
+    },
+    "IMG_full_identifier_format_counts_20261116": {
+      "status": "complete",
+      "scope": "All DeepClust sequence-Parquet IMG rows, independent of model hits",
+      "counting_unit": "Protein rows; accessions and sequences not deduplicated",
+      "input": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+        "bytes": 1700270120977,
+        "mtime_ns": 1707674540911752223,
+        "rows": 19388011922,
+        "rowgroups": 116210,
+        "id_column": "f0",
+        "rowgroups_per_chunk": 16
+      },
+      "img_protein_rows": 13977237406,
+      "format_rows": {
+        "Ga": 13493647219,
+        "JGI_J": 273392971,
+        "named": 186255287,
+        "Ga_J": 11096807,
+        "numeric": 2054760,
+        "loc": 10790362
+      },
+      "legacy_rows_excluding_composite": 470438620,
+      "legacy_and_composite_rows": 481535427,
+      "source_inventory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all",
+      "source_status_sha256": "7c50434f03eb814ac4eabb8ab9f8232e2fd392e0d2cad96da17475fb7401b24f",
+      "classification": "Aggregate native project labels: exact Ga digits, JGI digits J digits, Ga digits J digits, numeric, other named; loc from dedicated full-scan count"
+    },
     "IMG_mapping_batch_retry_validation_20261116": {
       "status": "validated",
       "tests_passed": 9,

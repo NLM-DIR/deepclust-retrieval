@@ -714,3 +714,18 @@ All nine targeted retry, length-report, authentication-stop and partial-metadata
 tests passed. These fixtures validate error handling, not the cause of a historical
 batch that recorded only `OperationalError`; its original SQLite error code was
 not captured and cannot be reconstructed from that label.
+
+# Combined MGnify model figure
+
+The combined-figure fixture checks that full-member and representative selections
+remain distinct even when they share a model name; full-member panels are ordered
+by selected-protein count; an empty distribution remains explicit; and only one
+PNG is written. An inconsistent histogram total is rejected before replacing a
+previous image. Seven targeted MGnify/IMG length-report tests passed.
+
+The real combined figure contains 68 full-member distributions and two labelled
+representative-only comparisons. Its full-member regression parameters and fit
+statuses match all 68 previous receipts exactly. The PNG was decoded and its
+first and final panels visually reviewed. Regeneration used saved histogram
+counts, with zero database queries; this is a presentation change, not a new
+metadata-retrieval or sequence-validation result.

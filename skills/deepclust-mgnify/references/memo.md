@@ -151,7 +151,18 @@ then distinct contig IDs in primary-key order. A contig contributes once per
 selected protein linked to it in each matched model; neither model overlap nor
 shared scaffolds should be collapsed out of the histogram. Reconcile per-model
 linked/missing counts with the independent all-model link audit. Save length
-frequencies so redraws do not repeat SQLite queries. Individual length PNGs live
-in `figures/mgnify-model-lengths/`; overview plots remain separate. Small samples
+frequencies so redraws do not repeat SQLite queries. The single combined length PNG lives
+in `figures/mgnify-model-lengths/`; other overview plots remain separate. Small samples
 may not support the declining-tail regression; report insufficient populated
 bins or constant counts explicitly and still publish their length histogram.
+
+## Combined model-length figure
+
+Publish all model-length distributions in one PNG using the existing
+`fit_mgnify_scaffold_length_tail.py` renderer's external `combined_figure`
+configuration. The all-model batch forwards this configuration and reports the
+single output. Saved histogram receipts permit replotting without rereading the
+HMM table or querying SQLite. Keep representative-only comparisons explicitly
+labelled and separate from full-member counts. The former individual PNGs were
+removed after all their distributions were retained in the combined image; keep
+model descriptions in the figure-directory README.

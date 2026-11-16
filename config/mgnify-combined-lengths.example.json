@@ -1,0 +1,29 @@
+{
+  "line_color": "#ce561c",
+  "line_width": 2.4,
+  "output_receipt": "/configured/outputs/combined_regressions.json",
+  "combined_figure": {
+    "output_png": "/configured/figures/all_models_scaffold_lengths.png",
+    "columns": 4,
+    "panel_inches": [
+      5.2,
+      4.5
+    ],
+    "header_inches": 1.6,
+    "dpi": 150,
+    "font_size": 8,
+    "title_fontsize": 19,
+    "primary_scope": "full members",
+    "title": "MGnify scaffold lengths across the recombinase HMM library",
+    "subtitle": "68 full-member models, ordered by selected protein count; two representative-only comparisons at the end.\nMGnify 2026_07 metadata; one count per protein\u2013scaffold link. Both axes are logarithmic.\nOrange: declining-tail OLS fit; N = links per bin, L = length in bp. Descriptive fit, not a power-law test or DNA-download count."
+  },
+  "additional_receipts": [
+    {
+      "receipt": "/configured/representative-histogram/receipt.json",
+      "scope": "representatives only"
+    }
+  ],
+  "receipts": [
+    "/configured/model-histograms/MODEL.json"
+  ]
+}

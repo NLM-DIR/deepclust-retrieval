@@ -41,7 +41,95 @@ def fit_histogram(counts, edges):
                 r_squared=1-float(np.sum((y-prediction)**2))/total_ss)
 
 
+def run_combined(config):
+    """Render saved distributions into one image without writing per-model PNGs."""
+    layout = config['combined_figure']
+    entries = []
+    groups = [(config['receipts'], layout['primary_scope'])]
+    groups += [([item['receipt']], item['scope']) for item in config.get('additional_receipts', [])]
+    seen = set()
+    for paths, scope in groups:
+        group = []
+        for source in paths:
+            path = Path(source); raw = path.read_bytes(); receipt = json.loads(raw)
+            if receipt['stage'] != 'complete':
+                raise ValueError('Incomplete histogram receipt: ' + str(path))
+            key = (scope, receipt['config']['model'])
+            if key in seen:
+                raise ValueError('Duplicate model within figure scope: ' + repr(key))
+            seen.add(key)
+            counts = np.asarray(receipt['histogram_counts'], dtype=np.int64)
+            edges = np.asarray(receipt['histogram_edges_bp'], dtype=float)
+            if int(counts.sum()) != receipt['plotted_links']:
+                raise ValueError('Histogram does not reconcile to protein-scaffold links')
+            fit = fit_histogram(counts, edges)
+            fit.update(model=key[1], selection_scope=scope, source_receipt=str(path),
+                       source_receipt_sha256=hashlib.sha256(raw).hexdigest())
+            group.append((receipt, counts, edges, fit))
+        entries.extend(sorted(group, key=lambda item: (-item[0]['selected_proteins'], item[3]['model'])))
+    if not entries:
+        raise ValueError('No model receipts supplied')
+    columns = layout['columns']; rows = (len(entries) + columns - 1) // columns
+    width, height = layout['panel_inches']
+    fig = plt.figure(figsize=(columns * width, rows * height + layout['header_inches']))
+    grid = fig.add_gridspec(rows, columns, left=.04, right=.99, bottom=.008,
+                           top=1-layout['header_inches']/(rows*height+layout['header_inches']),
+                           wspace=.26, hspace=.16)
+    fig.suptitle(layout['title'], y=.996, fontsize=layout['title_fontsize'], fontweight='bold')
+    fig.text(.5, .988, layout['subtitle'], ha='center', va='top', fontsize=layout['font_size'])
+    fits = []
+    for number, (receipt, counts, edges, fit) in enumerate(entries, 1):
+        panel = grid[(number-1)//columns, (number-1)%columns].subgridspec(3, 1, height_ratios=[.20,.60,.20], hspace=.15)
+        heading = fig.add_subplot(panel[0]); heading.axis('off')
+        heading.text(0, .95, f"{number}. {fit['model']} · {fit['selection_scope']}",
+                     va='top', fontsize=layout['font_size']+1, fontweight='bold')
+        heading.text(0, .48, f"Mapped {receipt['proteins_with_valid_lengths']:,} / {receipt['selected_proteins']:,} proteins\n"
+                     f"{receipt['plotted_links']:,} protein–scaffold links", va='top', fontsize=layout['font_size'])
+        ax = fig.add_subplot(panel[1]); footer = fig.add_subplot(panel[2]); footer.axis('off')
+        if len(counts):
+            ax.bar(edges[:-1], counts, width=np.diff(edges), align='edge', color=receipt['config']['color'])
+            ymax=float(counts.max())
+            if fit['status']=='fitted':
+                centers=np.sqrt(edges[:-1]*edges[1:]); peak=fit['peak_bin_1_based']-1
+                selected=(np.arange(len(counts))>=peak)&(counts>0)
+                prediction=10**(fit['intercept']+fit['slope']*np.log10(centers[selected]))
+                ax.plot(centers[selected],prediction,color=config['line_color'],linewidth=config['line_width'])
+                ymax=max(ymax,float(prediction.max()))
+                detail=(f"log₁₀N = {fit['intercept']:.3f} {fit['slope']:+.3f} log₁₀L; R² = {fit['r_squared']:.3f}\n"
+                        f"{fit['fitted_bins']} tail bins; L = {fit['geometric_center_range_bp'][0]:,.0f}–{fit['geometric_center_range_bp'][1]:,.0f} bp")
+            else:
+                detail='No tail fit: ' + fit['status'].replace('_',' ')
+            pct=receipt['stats']['percentiles_bp']
+            detail+=f"\nMedian {pct['50']:,.0f} bp; P99 {pct['99']:,.0f} bp"
+            ax.set(xscale='log',yscale='log',xlim=(edges[0],edges[-1]),ylim=(.8,ymax*1.5),
+                   xlabel='Scaffold length (bp)',ylabel='Links per bin')
+            ax.xaxis.set_major_locator(LogLocator(base=10,numticks=5))
+            ax.yaxis.set_major_locator(LogLocator(base=10,numticks=5))
+            ax.tick_params(labelsize=layout['font_size'])
+            ax.xaxis.label.set_size(layout['font_size']);ax.yaxis.label.set_size(layout['font_size'])
+            ax.spines[['top','right']].set_visible(False);ax.set_axisbelow(True)
+            ax.grid(axis='y',color='#e0e5eb',linewidth=.5)
+        else:
+            ax.axis('off');ax.text(.5,.5,'No valid scaffold lengths',ha='center',transform=ax.transAxes)
+            detail='No length distribution or regression available.'
+        footer.text(0,.45,detail,va='top',fontsize=layout['font_size'],linespacing=1.45)
+        fit['panel']=number; fits.append(fit)
+    output=Path(layout['output_png']);output.parent.mkdir(parents=True,exist_ok=True)
+    temporary=output.with_suffix('.partial.png')
+    try:
+        fig.savefig(temporary,dpi=layout['dpi'],facecolor='white');temporary.replace(output)
+    finally:
+        plt.close(fig);temporary.unlink(missing_ok=True)
+    result=dict(config=config,regressions=fits,database_queries=0,output_png=str(output),
+                png_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),panels=len(fits))
+    Path(config['output_receipt']).write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(panels=len(fits),output_png=str(output),database_queries=0)),flush=True)
+    return result
+
+
 def run(config):
+    if 'combined_figure' in config:
+        return run_combined(config)
     results=[]
     for source in config['receipts']:
         path=Path(source);raw=path.read_bytes();receipt=json.loads(raw)

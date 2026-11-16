@@ -2,7 +2,7 @@
 %ìåãû ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2+0 95 0 R /F3+0 99 0 R /F4+0 103 0 R
+/F1 2 0 R /F2+0 93 0 R /F3+0 97 0 R /F4+0 101 0 R
 >>
 endobj
 2 0 obj
@@ -47,7 +47,7 @@ endobj
 endobj
 8 0 obj
 <<
-/Annots [ 3 0 R 4 0 R 5 0 R 6 0 R 7 0 R ] /Contents 115 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 114 0 R /Resources <<
+/Annots [ 3 0 R 4 0 R 5 0 R 6 0 R 7 0 R ] /Contents 113 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 112 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -65,98 +65,98 @@ endobj
 10 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_integrase_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 336.4525 117.3511 346.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 11 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 314.4525 67.13623 324.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 292.4525 97.65625 302.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 13 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/ser_lsr_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 270.4525 79.42993 280.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 14 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_3_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 248.4525 75.65796 258.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 15 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Relaxase_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 226.4525 89.06128 236.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 16 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS66_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 204.4525 109.4006 214.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 17 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_20_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 182.4525 115.5896 192.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 18 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DEDD_Tnp_IS110_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 160.4525 119.9475 170.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 19 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_mut_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 138.4525 121.0461 148.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 20 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Tn916_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 116.4525 92.30591 126.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 21 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 94.4525 75.65796 104.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 22 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_CTnDOT_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 72.4525 99.4873 82.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 23 0 obj
 <<
 /Annots [ 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 
-  19 0 R 20 0 R 21 0 R 22 0 R ] /Contents 116 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 114 0 R /Resources <<
+  19 0 R 20 0 R 21 0 R 22 0 R ] /Contents 114 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 112 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -167,224 +167,224 @@ endobj
 24 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_6_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 757.4525 106.178 767.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 25 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_ISL3_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 735.4525 108.8074 745.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 26 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/PDDEXK_2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 713.4525 94.38965 723.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 27 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/OrfB_IS605_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 691.4525 96.8103 701.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 28 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Mob_Pre_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 669.4525 86.79077 679.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 29 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/MobA_MobL_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 647.4525 99.69971 657.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 30 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/huh_y1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 625.4525 82.22046 635.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 31 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS240_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 603.4525 114.1724 613.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 32 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_3_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 581.4525 79.81079 591.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 33 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Xer_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 559.4525 67.83569 569.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 34 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/huh_y2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 537.4525 82.22046 547.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 35 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_4_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 515.4525 106.178 525.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 36 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_3_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 493.4525 106.178 503.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 37 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/ser_ce_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 471.4525 79.09302 481.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 38 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS1595_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 449.4525 118.9441 459.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 39 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_5_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 427.4525 79.81079 437.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 40 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 405.4525 106.178 415.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 41 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/cas1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 383.4525 72.39868 393.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 42 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_31_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 361.4525 115.5896 371.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 43 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_4_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 339.4525 97.65625 349.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 44 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_Tn3_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 317.4525 106.991 327.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 45 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/ser_tn_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 295.4525 78.04932 305.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 46 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/TrwC_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 273.4525 74.03564 283.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 47 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_SXT_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 251.4525 83.13599 261.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 48 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_ISAZ013_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 229.4525 124.4409 239.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 49 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 207.4525 97.65625 217.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 50 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Integron_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 185.4525 86.70654 195.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 51 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Tn7_Tnp_TnsA_N_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 163.4525 118.4351 173.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 52 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_P2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 141.4525 77.95044 151.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 53 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 119.4525 79.81079 129.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 54 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Rep_2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 97.4525 78.10791 107.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 55 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_5_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 75.4525 106.178 85.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -393,7 +393,7 @@ endobj
 /Annots [ 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 
   34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 
   44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 
-  54 0 R 55 0 R ] /Contents 117 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 114 0 R /Resources <<
+  54 0 R 55 0 R ] /Contents 115 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 112 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -404,70 +404,70 @@ endobj
 57 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/RitC_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 757.4525 70.47241 767.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 58 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 735.4525 104.6289 745.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 59 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Rep_1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 713.4525 78.10791 723.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 60 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/RitB_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 691.4525 70.38086 701.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 61 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/RitA_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 669.4525 70.36621 679.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 62 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_7_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 647.4525 106.178 657.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 63 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 625.4525 79.81079 635.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 64 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Viral_Rep_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 603.4525 90.31372 613.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 65 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_GPA_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 581.4525 97.46216 591.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 66 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Cyan_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 559.4525 74.02466 569.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -481,84 +481,84 @@ endobj
 68 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_21_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 515.4525 115.5896 525.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 69 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/TnpR_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 493.4525 74.30664 503.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 70 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Brujita_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 471.4525 93.34229 481.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 71 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Myc_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 449.4525 70.03296 459.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 72 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Arch2_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 427.4525 76.86279 437.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 73 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Gemini_AL1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 405.4525 99.48364 415.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 74 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/TnpA_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 383.4525 74.22607 393.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 75 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Candidate_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 361.4525 93.34229 371.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 76 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/IntKX_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 339.4525 74.96216 349.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 77 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Arch1_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 317.4525 76.86279 327.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 78 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Des_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 295.4525 82.95288 305.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
 79 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Rep_N_MGnify_full_scaffold_lengths.png)
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
 >> /Border [ 0 0 0 ] /Rect [ 55 273.4525 78.94653 283.4525 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -571,54 +571,40 @@ endobj
 endobj
 81 0 obj
 <<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
+>> /Border [ 0 0 0 ] /Rect [ 49 92.09 144.8887 102.89 ] /Subtype /Link /Type /Annot
+>>
+endobj
+82 0 obj
+<<
 /Annots [ 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 
   67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 
-  77 0 R 78 0 R 79 0 R 80 0 R ] /Contents 118 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 114 0 R /Resources <<
+  77 0 R 78 0 R 79 0 R 80 0 R 81 0 R ] /Contents 116 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 112 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
 
 >> /Type /Page
->>
-endobj
-82 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_integrase_MGnify_full_scaffold_lengths.png)
->> /Border [ 0 0 0 ] /Rect [ 49 627.09 177.5313 637.89 ] /Subtype /Link /Type /Annot
 >>
 endobj
 83 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_MGnify_full_scaffold_lengths.png)
->> /Border [ 0 0 0 ] /Rect [ 183.2529 627.09 251.5264 637.89 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
+>> /Border [ 0 0 0 ] /Rect [ 68.59961 349.09 234.3306 359.89 ] /Subtype /Link /Type /Annot
 >>
 endobj
 84 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Des_MGnify_full_scaffold_lengths.png)
->> /Border [ 0 0 0 ] /Rect [ 257.248 627.09 344.5015 637.89 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/all_models_scaffold_lengths.png)
+>> /Border [ 0 0 0 ] /Rect [ 256.9844 349.09 362.4575 359.89 ] /Subtype /Link /Type /Annot
 >>
 endobj
 85 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_integrase_MGnify_scaffold_lengths.png)
->> /Border [ 0 0 0 ] /Rect [ 68.59961 349.09 234.3306 359.89 ] /Subtype /Link /Type /Annot
->>
-endobj
-86 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_MGnify_scaffold_lengths.png)
->> /Border [ 0 0 0 ] /Rect [ 256.9844 349.09 362.4575 359.89 ] /Subtype /Link /Type /Annot
->>
-endobj
-87 0 obj
-<<
-/Annots [ 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R ] /Contents 119 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 114 0 R /Resources <<
+/Annots [ 83 0 R 84 0 R ] /Contents 117 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 112 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -626,30 +612,30 @@ endobj
 >> /Type /Page
 >>
 endobj
-88 0 obj
+86 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md)
 >> /Border [ 0 0 0 ] /Rect [ 49 642.09 183.2837 652.89 ] /Subtype /Link /Type /Annot
 >>
 endobj
-89 0 obj
+87 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
 >> /Border [ 0 0 0 ] /Rect [ 68.59961 492.09 178.1992 502.89 ] /Subtype /Link /Type /Annot
 >>
 endobj
-90 0 obj
+88 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/project-evidence.json)
 >> /Border [ 0 0 0 ] /Rect [ 421.2432 480.09 517.9888 490.89 ] /Subtype /Link /Type /Annot
 >>
 endobj
-91 0 obj
+89 0 obj
 <<
-/Annots [ 88 0 R 89 0 R 90 0 R ] /Contents 120 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 114 0 R /Resources <<
+/Annots [ 86 0 R 87 0 R 88 0 R ] /Contents 118 0 R /MediaBox [ 0 0 595.28 841.89 ] /Parent 112 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -657,7 +643,7 @@ endobj
 >> /Type /Page
 >>
 endobj
-92 0 obj
+90 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 692
 >>
@@ -672,7 +658,7 @@ xúm’…nAÖ·=O—ÀDY@’ù	!yà%/2(DŸc(;D°A,¸ˆ©”Ÿ•$Hˆ˝°ª'˜‚NoÓoÔ˚Ì©õ~ˆÎe9uè€~3î„˛<
 ø“Ø+˝
 ø“Ø˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô˝–˝–˝–˝–˝–˝–˝–˝–ŸóMÄ]Å=˜≤É÷Áa®Îi\Ü„‚¡ ŸˆÂe_ˆú¬œ¯ÚûÛendstream
 endobj
-93 0 obj
+91 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 18965 /Length1 35996
 >>
@@ -760,16 +746,16 @@ Wê∫äƒ.c$≤1ì´k’∫2ê¥ÆTΩ‰_34C¿÷0F◊+:Î¯@s+@±æ”Åâ°|vmX∆;ñV´u’âj›Ïi3 JÍŸF_yıLP6F
 ù≠—˙À¥Ó2≠ΩLÔ∏Lk4Z≠—*çŒå§∑ktÜ#Kú1ÅVj¥b!ù7Â-”h©FK4:M£≈h—ez´ôN’ËÕù¢—¬…äXxôNVË$ˇ qR*-–ËDybÕw”	ÿ.N§„]Ù¶Q~‚MÕ3—q;∆.é’Ë;Õ’Ëhx3Z££rÏ‚(?öfsÏt§Öé–Ëı4{=¶—°§∑8Ù2Õzûfé¶ç—Ë‡ù‚`ΩqêMº—I¥àÉ<Wmt†Ö–hÜF˚˜sâ˝/”~}Ìb?Ìõn˚⁄i∫âˆ	ßiözÉIL’Ë&öílS,4ŸDìz≈$;Ìm§â©¥WœX±W)Ìô‡{∆“'Ì+ˆ»§Ò±4.÷$∆Ÿh¨â∆h4Z£Q6	tF:©ZJ#.”p !ºîÜYh(p0T£!óipÇõ çñ“ ‡TÄF˝°ìuk‘•Q?ç:°ÅS£†’ëEÌ©≠îZ5j1˚ãçö°µŸüö4™ÿ©Q£24ì5jpQ©î
 R pSxJ5J‡ûÙ¶ÿNëFq.]~Óıˇ¬?ÙﬂF‡ˇÖ˝™øÙWendstream
 endobj
-94 0 obj
+92 0 obj
 <<
-/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 4 /FontBBox [ -1020.508 -462.8906 1793.457 1232.422 ] /FontFile2 93 0 R 
+/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 4 /FontBBox [ -1020.508 -462.8906 1793.457 1232.422 ] /FontFile2 91 0 R 
   /FontName /AAAAAA+DejaVuSans /ItalicAngle 0 /MissingWidth 600.0977 /StemV 87 /Type /FontDescriptor
 >>
 endobj
-95 0 obj
+93 0 obj
 <<
-/BaseFont /AAAAAA+DejaVuSans /FirstChar 0 /FontDescriptor 94 0 R /LastChar 127 /Name /F2+0 /Subtype /TrueType 
-  /ToUnicode 92 0 R /Type /Font /Widths [ 600.0977 500 589.8438 518.0664 518.0664 400.8789 837.8906 600.0977 600.0977 600.0977 
+/BaseFont /AAAAAA+DejaVuSans /FirstChar 0 /FontDescriptor 92 0 R /LastChar 127 /Name /F2+0 /Subtype /TrueType 
+  /ToUnicode 90 0 R /Type /Font /Widths [ 600.0977 500 589.8438 518.0664 518.0664 400.8789 837.8906 600.0977 600.0977 600.0977 
   600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
   600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
   600.0977 600.0977 317.8711 400.8789 459.9609 837.8906 636.2305 950.1953 779.7852 274.9023 
@@ -784,7 +770,7 @@ endobj
   591.7969 591.7969 524.9023 636.2305 336.9141 636.2305 837.8906 600.0977 ]
 >>
 endobj
-96 0 obj
+94 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 689
 >>
@@ -800,7 +786,7 @@ xú}’MkQ∆Ò˝|äY∂î¢wŒ[
 ø“Ø+˝
 ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝–˝–˝–˝–˝–˝–˝–˝–˝óqŸÿX{Øãhu«≤£ŒªÒºx∞r∂}~]ü√~¿S¯¸]£‹endstream
 endobj
-97 0 obj
+95 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 18347 /Length1 35400
 >>
@@ -865,16 +851,16 @@ M„‡{PW•A„Û∞´TÑr˘ZÏª6ˆe\Á«tzüØWüÎ≠ˆ-JN’∆Wp©˙ÿÍ≈uïzUMùØæ—[ÆW‘˚jÙÏzÔBˇG`Å9¯WwM
 q`ÜEBzƒêæ]@I:¿OﬂN“,$5òÙO*ıo#)°n)e(ÈWN˙ñìdJ˙Ñí§pßîKzÎƒKz%˙ıä%âNíÄ¨RBâ∑ìxè®áê8çƒ∆íòhó„&—ˆ`)⁄E¢˜Åœ∏Kå≤íH◊)rq¡§Æ	$Çíp'	ÉŸ¬⁄H(‹uìêrÏ$Aî8·⁄Iâ£úÿm…LÏáDõÉÿVàVxbm#ñb“ÃaƒºB‘¨DÛà*%
 %&JdIìdJ$çHQl#§ú0J†‡Ω¨vd%x.øa%Ó˜ˇ?Ëøç¿øÒ'˝ø©?endstream
 endobj
-98 0 obj
+96 0 obj
 <<
-/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 262148 /FontBBox [ -1069.336 -415.0391 1975.098 1175.293 ] /FontFile2 97 0 R 
+/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 262148 /FontBBox [ -1069.336 -415.0391 1975.098 1175.293 ] /FontFile2 95 0 R 
   /FontName /AAAAAA+DejaVuSans-Bold /ItalicAngle 0 /MissingWidth 600.0977 /StemV 165 /Type /FontDescriptor
 >>
 endobj
-99 0 obj
+97 0 obj
 <<
-/BaseFont /AAAAAA+DejaVuSans-Bold /FirstChar 0 /FontDescriptor 98 0 R /LastChar 127 /Name /F3+0 /Subtype /TrueType 
-  /ToUnicode 96 0 R /Type /Font /Widths [ 600.0977 657.2266 657.2266 500 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
+/BaseFont /AAAAAA+DejaVuSans-Bold /FirstChar 0 /FontDescriptor 96 0 R /LastChar 127 /Name /F3+0 /Subtype /TrueType 
+  /ToUnicode 94 0 R /Type /Font /Widths [ 600.0977 657.2266 657.2266 500 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
   600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
   600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
   600.0977 600.0977 348.1445 456.0547 520.9961 837.8906 695.8008 1001.953 872.0703 306.1523 
@@ -889,14 +875,14 @@ endobj
   645.0195 651.8555 582.0312 711.9141 365.2344 711.9141 837.8906 600.0977 ]
 >>
 endobj
-100 0 obj
+98 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 675
 >>
 stream
 xúu’MoQ∆Ò=übñp9oöí⁄⁄§ã™±∆=ÖK≈»@XÙ€{“ﬁùŒ2s3ø›_ﬂ›‹ıõc7˛:Ïñıÿ≠7˝j®á›iX÷Ó±>m˙Qôv´ÕÚxπ;ˇ/∑ã˝húáû«∫ΩÎ◊ª—l÷çøÂ√√qxÓﬁ\ùØw7ı◊‚«Èa—Ów˝ÓÌh¸eX’a”?˝ˇçá”~ˇªnkÏ&£˘º[’u~Í~±ˇºÿ÷n¸œcØ/}ﬁ◊nzæ//w´zÿ/ñuXÙOu4õLÊ›,nÁ£⁄Ø˛zV¶ÔyÊqΩ¸π.ÔNÚögó¶ßMK”⁄¥5ÌMG”Ôõ˛–ÙU”õæn˙¶ÈOMﬂævi¸•Òó∆_i¸•Òó∆_i¸•Òó∆_i¸•Òó∆_ˇî˛ÈπÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?«h&Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿/Ù¸Bø¿ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬ØÙ+¸Jø¬oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡oÙ¸Fø¡ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√ÔÙ;¸Nø√Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸A¿Ù¸AˇeC\6vvﬁÀZûÜ!W‘y1ûVŒ¶Ø/ªsø€„~ ‡)£jendstream
 endobj
-101 0 obj
+99 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 16017 /Length1 25896
 >>
@@ -967,16 +953,16 @@ w(Æwá™;)`ª‹âΩ´°"UÂ2WUs<Ã≠gÒåcRYS^[_Ì&ù≥Ø¨1Õ„Cmã9p'^[ø8ﬁ¶˝ﬂ‹M‡YRx'Ã—…˚qÒº7
 níÒîåN“(Iß:…ÿëÅ“ÿid%£G¯H£)IôFF%J£¶ëd¯J¶$	&&Q2.è$âÅ$F	˛$^„'≈%#‚º•>dDß¿∂ç3ô•8o«–mcÔ≤K±î‹3Ô≤ì!Mä°d8%—îDâ›/S≤gìaFIIÑ—(EPn!ÖØ"∂$l	ÖùC)	°$xLIH%(ÄR@â?%VÄ`Õ!~æ#$øL‚Îcí|GÒÜyﬁ>ƒÎ-îòÅrs&1¡&31)º3Ùí—Hå
 Ô^Z…†'Öw^¿;/-ÒﬁΩ Í5Dœtkå®£Dîh)—¯µâ®(ë¥Lâ‰CGnNixA&Ç;±s˝V˚ˇŒ˙øç¿ˇÚ'˝üw¨ßendstream
 endobj
-102 0 obj
+100 0 obj
 <<
-/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 5 /FontBBox [ -558.5938 -374.5117 717.7734 1028.32 ] /FontFile2 101 0 R 
+/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 5 /FontBBox [ -558.5938 -374.5117 717.7734 1028.32 ] /FontFile2 99 0 R 
   /FontName /AAAAAA+DejaVuSansMono /ItalicAngle 0 /MissingWidth 602.0508 /StemV 87 /Type /FontDescriptor
 >>
 endobj
-103 0 obj
+101 0 obj
 <<
-/BaseFont /AAAAAA+DejaVuSansMono /FirstChar 0 /FontDescriptor 102 0 R /LastChar 127 /Name /F4+0 /Subtype /TrueType 
-  /ToUnicode 100 0 R /Type /Font /Widths [ 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 
+/BaseFont /AAAAAA+DejaVuSansMono /FirstChar 0 /FontDescriptor 100 0 R /LastChar 127 /Name /F4+0 /Subtype /TrueType 
+  /ToUnicode 98 0 R /Type /Font /Widths [ 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 
   602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 
   602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 
   602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 
@@ -991,98 +977,98 @@ endobj
   602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 602.0508 ]
 >>
 endobj
+102 0 obj
+<<
+/Outlines 104 0 R /PageMode /UseNone /Pages 112 0 R /Type /Catalog
+>>
+endobj
+103 0 obj
+<<
+/Author (Prepared for tolstoy@nih.gov) /CreationDate (D:20261116155035-05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261116155035-05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (MGnify releases, missing links and contig retrieval) /Trapped /False
+>>
+endobj
 104 0 obj
 <<
-/Outlines 106 0 R /PageMode /UseNone /Pages 114 0 R /Type /Catalog
+/Count 8 /First 105 0 R /Last 105 0 R /Type /Outlines
 >>
 endobj
 105 0 obj
 <<
-/Author (Prepared for tolstoy@nih.gov) /CreationDate (D:20261116002358-05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261116002358-05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (MGnify releases, missing links and contig retrieval) /Trapped /False
+/Count 6 /Dest [ 8 0 R /Fit ] /First 106 0 R /Last 111 0 R /Parent 104 0 R /Title (MGnify releases, missing links and contig retrieval)
 >>
 endobj
 106 0 obj
 <<
-/Count 8 /First 107 0 R /Last 107 0 R /Type /Outlines
+/Dest [ 8 0 R /Fit ] /Next 107 0 R /Parent 105 0 R /Title (Release provenance: older proteins, current links)
 >>
 endobj
 107 0 obj
 <<
-/Count 6 /Dest [ 8 0 R /Fit ] /First 108 0 R /Last 113 0 R /Parent 106 0 R /Title (MGnify releases, missing links and contig retrieval)
+/Dest [ 8 0 R /Fit ] /Next 108 0 R /Parent 105 0 R /Prev 106 0 R /Title (What a missing link means, and what explains it)
 >>
 endobj
 108 0 obj
 <<
-/Dest [ 8 0 R /Fit ] /Next 109 0 R /Parent 107 0 R /Title (Release provenance: older proteins, current links)
+/Dest [ 23 0 R /Fit ] /Next 109 0 R /Parent 105 0 R /Prev 107 0 R /Title (Full cluster-member HMM results: all models and unique total)
 >>
 endobj
 109 0 obj
 <<
-/Dest [ 8 0 R /Fit ] /Next 110 0 R /Parent 107 0 R /Prev 108 0 R /Title (What a missing link means, and what explains it)
+/Dest [ 82 0 R /Fit ] /Next 110 0 R /Parent 105 0 R /Prev 108 0 R /Title (Scaffold-length distributions)
 >>
 endobj
 110 0 obj
 <<
-/Dest [ 23 0 R /Fit ] /Next 111 0 R /Parent 107 0 R /Prev 109 0 R /Title (Full cluster-member HMM results: all models and unique total)
+/Dest [ 85 0 R /Fit ] /Next 111 0 R /Parent 105 0 R /Prev 109 0 R /Title (Completed sequence retrieval and historical recovery)
 >>
 endobj
 111 0 obj
 <<
-/Dest [ 81 0 R /Fit ] /Next 112 0 R /Parent 107 0 R /Prev 110 0 R /Title (Scaffold-length distributions)
+/Dest [ 89 0 R /Fit ] /Parent 105 0 R /Prev 110 0 R /Title (Metadata cache, lookup and validation boundaries)
 >>
 endobj
 112 0 obj
 <<
-/Dest [ 87 0 R /Fit ] /Next 113 0 R /Parent 107 0 R /Prev 111 0 R /Title (Completed sequence retrieval and historical recovery)
+/Count 6 /Kids [ 8 0 R 23 0 R 56 0 R 82 0 R 85 0 R 89 0 R ] /Type /Pages
 >>
 endobj
 113 0 obj
-<<
-/Dest [ 91 0 R /Fit ] /Parent 107 0 R /Prev 112 0 R /Title (Metadata cache, lookup and validation boundaries)
->>
-endobj
-114 0 obj
-<<
-/Count 6 /Kids [ 8 0 R 23 0 R 56 0 R 81 0 R 87 0 R 91 0 R ] /Type /Pages
->>
-endobj
-115 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2779
 >>
 stream
 Gatm<gN)>o&Ui84oNN#bKQ/.8_L@@$Q.A^4;VGER>Y1d72$A]QX?[2RMn#e0a63('DNoBCD"#qiT`Jd%G5?=TGi[kfB7?^^U;&;DgH1HYT,)55B$Q>N+6[lfp$7kV\m?"po^`$&F+m=pHd4/b5GH+4Vtba].HY.&p6=le;XT"TS#W>kWP?N]VGci(=jqlbT=^AejbeH;O/AL-oqF\"iX7?P@G.F9_cc>ZZY4McLc=&_&Sh&t,npT@1J_C*Q<ghEW4P\g^o%C.j2Z.uh\W=oK^Z/S5;j_Rh\U&+%-;OZ.ToJZX/\c,)p21N=HP"4Pj4uDRna\O%NOA#m"*cbX@jk37,GVKqCWaNO'7B0nX$9Q?E<qG(N+36VSQ,d$*%p&G_#6O$(%i<8[ZjE>!N%p:mnZ;:R;.R9"emZ**4eN_HoCGF2Rh/-RT1/57@Q8h[?4?XU<sDWg73$R?]6&+C.1'<@\o^+,KDQQ=1<l]QVLhU<]]`hCdb.;CdTk,49b)9**F="F7+-%6H;rWMl(7.YhoV$:]2;F?>^</LXY?Qg<fd(28PfYujWN;[ZUH<G0@[.]CW<RGUfPN34>;d^cYlP#!V[Q"F*9dC"&H40Eo23oLVVDeAp1r-o#<YHWILOYFM&iRpa6PDL8E..YJp^jP\u$NUK[7ljuX-<R7D.\L#"PU3rsk]U!d^q66DkPm8Mr[b%3U.hn"C`c\E3!\;Mc]f&NH]f@Z<K\ub7MR,FqtL,:+H`N6Sj[*\Cp9P@:a,QeaSNQI%+fKo+IUJgZ);B.=sHrPEGu'DKgUbl_DR:WQ!1AfEC*Z]?'XZcqVHa=cn+:N2SGb+4p@IMUoLB?2,mts7&f`i&tKN8OkmRW`Ph:fcJig*`</UUD/i/FA-VK`8]VD^M1WKdk7iM=VnNZJ[/T21:o83B6X3=<l3'P?ph++&N6iX;05GWr6!:%RZ;%K37ei+(%DUqNMrJYF3'JcA!p0GO3GjRuN&DF?=_l=5W\,6p<f`"DVFKu.;Jej,Bd6dj?>5"kirA"m7`mG[-aZsJhY-p6rSAfVj2iiI-;!D%o=G4RQG5>J!nGCk5lju&;R.\)+TXbc]3R%WS436I$aIo%c-A^#R/b/S4BV>RCHZN+EXT#MN=/q49S">e2Z!@AK;pr&=7Y[2@(]@#UJZhrET8iEHI3f92<'c.Naqq/;6RJ3CmKlHL1i--r37auQXKR";:jQL*-L1H?*:]#+YBc)J#WoeF8jW\Vp3e5RN=/IAhneA9`GX!mrf$6@o5aTq)eS(\T6[hR`-D[\Jlf%11qYQ5oe7LpK(*Tqk!&\L?nU`VpAu*D:dQq'mK;0IJ\?R4DG]&d&i#.Fq"u<>2Zl*Gd(t43.mRm9`*>1qXFiT]CGDL0^t:dNE?l'NS'Y2kB4mp9B$G0O<IYH8<p0#2R(YF-W>,"Ba6h#1!uD_]gL08AY&'c72qIE<+B*t>+i.aUOLP^r]dROh<[rR3T-Q[S`f3/!=nU#Z-rLU<Opgo29MdGQtDb::b3'f)-')^7NjRR1:MC/RND%(jBpr[,)6f<_PXaqGDMJ6X8U#?Yt`H.JEbPMc+El-Qel2CXN1X_%OBfXWuW$4dFX3?+dZD3-9r+BU[jp\Z.1.E4/-uIEnI1Veg=k*DMm0%:uVaslbqFWK,7LPo&ruIc]eb%Kr(";JQ5+=#McJAYVpF%Lm=;"F&QX1+Ad\*e8+^&ZK+PqqNL<^H\jmJ*nX6BkOY:]&o?KZ+!b[A,6Yf;XTEpm[@`$9cZV_U4?f>h[K4'$\%E"R0,h=Ogbo4%5KR"85b\D506N34&\['R*le$*<!TQG`<]o.@K9CJC4LS/lGo212"U@g]:gnGe0"@t6\k]q,ngq.E<$Y_g]i>r[H"ifMKB!^Xs137Hb$4SP0X@c\hm<URUgkZUl0jk$@RK`!J]FAkL]:j/na3qXKtNDo5j-Sd32*Dr6,'pP\uM[ADC$;+..5o9J2im-Xp1k.eUO#WaQmb`12%6*Ap2RN(MY8O`]fbhL%D:!'\;RZS(ndNdNCnQJE6ikSCGDE$R+l;_Eu&SZuh,.E%EH\KM5U<N+b7kCR:!$-"bB^m[*H\jd>):q=46]XT\XHBr[])M`bAa_f[3U-A^V2sB:";=MV">T!;[="JVV)I3q/jQmUJVKV,gG&_CaEJ"<r..'9%n$Qj]GHtT[@'YMNjV+B!_1;=:3UpE03t<nXM78Q[C8QIf.R0Zs?m92noM%%jjIF#;W>C>tb[cQ&'cVj+Y>*8#\Q(MkZ"E,>C0?8s'tOo+&>2s5DH&[m'3ckY;[=Z+I@rH2@mWhb\!$9$qruu?Ek2>a7u-O%p4T-01G8\%iB.<78#KIif8NX`3tCpo0BIQo>?0md8:fsL*n6`!8@/\,EF5O2or-lYhb?d]as8o&+Mm]TJmF+E%cmGQ`<Xk.&T(<,RI'E4'Y89D4.3d?N:U%ec-U1a,J$o`*:om'pQm)]%sMRW:hubtg+^"ofMl7UjkehEo,mGi.9#p8>HecOq$3SGh?8l-FDTAEMIHhFS"2`h?/7UHp,h:H3SYKp4/_fGC"0Dp[r1u87U/Zic)'NqQ+8Y</Ht1sc*j8PMstnB1*cAfPVM]])i616e#k0fP!#-)!^F+nkRDnN-(aCc-/,fHkiE5":YQg6_r;tL_/b$[^tNB:i>u_oK;bgO_rV3^V=s?GYK#(jLLg^15oJV1T8B$6gbhTJX(isbN!'m-%TReH@6d*M/;'k<%HmDH`.Y-t6#EPYS8m8!1oETum\#3R[TUYNQ?"J[4-5(JiCm>Q"*<lh<r~>endstream
 endobj
-116 0 obj
+114 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 3206
 >>
 stream
 Gatm>=``@V&q8H9ka0dK$,mG\6.13[,$uePET0Q,D3_/$'F3(5iK+_9,M?)oj0s$td&]bfcm1e'OQZoFlf2at"9SLnkWcC*^s=P+kqrK.@<D[*q]&Y'n7m+:pPBsr,S:.hs/p99E"]Er3!1X<[7)P:`rI;0-8nas0;RD%;XBkgG'3IHAhDMQ=4Jo#(]N3ldoNW&##q*)E^n"AYkeF%+-c2UplJ!pa9A2:6:V]=a(=uQ9-@]fNt^:q%Zb-)&/$;U/FW`_KkfrJg&RK9K)g+/'d_Q^qT\9jWeP[ATp5<@pAK>OA:ZhbX0V9fGZkeogM/;J8GDG_KkjgjpX%'[D*TcEVq:9#A<E4.S[I^)+^ln1f<T9Pq9FG9W8<04C.Fm^?7NA=jo`#HdmicR)XWE?qg1!>9L>&RBi3^SV%7M9VQK,G9+)H_VJ,uDWbpTL\-ENOS5q.fl7.uW<o*mq\=X8a-7s.I")6TW4Pa$4Tj#/-\gu2a[FVkE[q]V;:9VgKcLGQ?!]K;6e@W5VZG\Vrc+ZX`\C$&U)dILN_hUiEb?_j5X4^NtC!l7IECs6*SAp@MgS46/An.[Y1u!Q;&[#GKP\,4p<U%DnNRTWs.0;:/aQFZgAYk`ahh$GMRJHfN1;EY9Y<oed<=n,uF:p),@3a=2dLu%:[[-/]mAlLtl/Mbni3W`,/#)*E[q1D:gI4nDiAU/dFd&RFTNRQ!E>e?5-H/g*n&EYMrR85;r0MP*T*/RB;t(Z_BGb4:;\FsU.6IKAp<^VNa*4bjZMdgiXTi*-m8nE;L^a\m->6hIrg"@@h<eB7*oSBq:0YoCWn5t21lBu#Y#2-''P&\E=P&dsd<6n,Q]M7V.!fP5kUZuVI[d@@MDUN3<<k<B\DQ3_*X5:F4Q+?s94]Jap?4aPVh&!B&*N5[Ei5CT!H2'.0C_cC6bcZq?^9?pC!fo6h?\7H"8FD6:`h^&Oa!dXB,d9;eY%?!.&b[iHb]Ag_I8GoR[6(S^c$&W#0i&d[gBqqg\H]Nfa1A4\qQc0l9XP";LM=q#6kL);$tJ25Fci2STONI(`Z.LK2.QE=552AcP`7;qV`i$Wul5d1j$t5/fZ7J6))^B6:B-rEbV;WW)TY#_$W6H:9%kf6t^0!=_\ODMmX$)oT"@I:9#"Y&a#tUrL<h7%(cI`9U;gFXQo^e"i@S$S/#H,WQKtH>3?_?F7p6_&aVphB?U!h<qXjNNb*i'C\S,=A+:->7Y;sh2OLhN-QC94_`ogl&^N6M'h$!1Z_r'#S0g"dl@Z)h.<9)Q0"O`D4P-C`>p3RTbgTW3UbS^?W-<Oabtt[FGX;aZ2$+3g%oa^R1/l&r`tIgDq"r6k+%:cO=J+T'-!5iuQk:)gpuBVUceuMj;HmG(e5HC?oOp2WE$Q9KA)@4bbTsWLps>!h_N*SB2\pEqL(E)WUNR%fbSUqK5uO]IIi.f4Q5FtKp\bWYqqiJEhn1Js#;:<ad)!ag0td"\Q=XE-cWKqSpu<^7Pui7ab1esGo()4C_:WGqFbq2KYe8IBflSObVRg[[VEXo_[@:Kg@`J20R]7d^Lt`>Y/Dnn(XRcmIOO`N0q"<*S++.1)m_?a?#q8Yr>?4:A197G<YHY'NqdL\:8fL[[*/P7[mT!F,3H@M\V_Br^'S`R60_34.N(-J`-XMi=P9`]oYekB&FU[q,7iU+CTM2i9DGbhj;-)5LKoX)g]%c17UZE;t]PTTR7BmCF&5Nk?hbXh>.pVQ@3D.<q?%ALWa:k;A%h8/X1oI1qB85m@Nl\Gfk(RPO6+<n,U&-UcNY1!F9rE&c>#>hm3[8eoNU6;T^?IaI_5pB56u:W@7T"IgfT"U:D,j9<PIB_qYD8kV]1M?N'g+Wk>1Qi_P?E?eme#W]kG.TB<NI/$F7Pf<3/hpXT"\,RmpuC!B6*e5THCu[7Ib\/>JGn9j4^o>DP<8e`+h6I`M;Y(1V41t`qA<rVJB1ASp=@3W>n.'p8-JYKpgFYAYfP=%Ik8mo6CF`X!_<D>@W"D_Kj_]=L<`3Z&/LbB0JQ0o)b9qa2En`+jj1UGYo0#$"dJT>\hDdf1Ob<JHp&dk>TNN_S?!GID>,I6G5>j*f2*t"WPWOVG4+LNg_i;6c#DK*O-`1muD)@9^@u:VO9d_q=/O%5;`54*m@7UF*=7I>(\Q3Je@#6kA8+<Z?\$l0V9CPbBGaqO[bYV:EPueSI%N^b=dj,3B%LU_@lbe0"HM="q5u"GaqHCYTD`(JTuhn?:]\poURj9MM,jWGoe%:q>+t@D=6-V&2/o.,TY@"Z=lHi"![+e(,)BKXFWfk7jGTu[Bk6!psJ_b/D>i9ULARjn`jjhm]L.3D%,FR[1,K\8I:R'7DtglJL[:$dl+Og4)84ToYR$kZ\U]d=,9Z,#Aqp1"!.L57b1X0;_R+sI.0\>J27$c*?Q&8B+5H6]nfD;bG+ATT17VR3k^3T]6rS`*0LXOh<F$@Er"80nW1\Y31lK`LigM"OEQs4EL"eHj3Ae7/g"_PiJ`/:oJ>PUIPf;1e,eIspt?gq8A?bj2<'#3)i)9D@O[;Kb83^C3*d_Bmd_fb4?>hc/_KL^,@=+d9qu:PnL.RB[blM%WCdqFkEBWm.b6^f<A!.So#!^8O.+?h(3!p^KQE4DktGjnGF";[HmX'1A]XCdg8[okAlgi,i)_^OL5"FYbZnPm%;(K]L"og[(f5m53_CsacLMQ@0+O:?\%@#[Hngu7PN22?McU]22TEj4]4;IK>e,[+hE)@t!oVA`H%I3,9`($igK?YtaNL?TqX#gT"+7P)8&sY(j7qL!VuKW@^`Bru&j[6Re+%)/Fr&EaBU0/I\=LSPL';),=Uj03i\@t'l"VId4<@XP=1/t#a\;La5_lLQ,\5+DiDT&d(=1L@GIYTASAd"OP8Q;:5Wan%iBk/)e?cN_l$0GG[PNK/L]Ue\f$<9;qg%/Eob?.n44>uP4>cM)S*eGFLem3Fm,N(A(!OFob)>.X$UD>0%NYq;LJ'Tg+)ZeV$YJ[oJ_?HR;<G.&'(*o`69foM9g&ATL\f%KH^,e2&+4BF,NCj*LYk8-rB]K3$AWrm7n%WY6Tt+;]Xu1WT)-k6Sd?Fn(*WX!&MgpN6M_'7A9;=7oN+N'kfsIu09$N$BL?[jNKQS3gaS-d?(t7D##2a/`(.H)2q?e[$*^^M>FDD*Ji$m!\a#0")W%\@7'G(+<V4c0L1;c3rPgsBDp04;3;FWs8.QU~>endstream
 endobj
-117 0 obj
+115 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2579
 >>
 stream
 Gau0GgPut,&:NH>n4TR1R#]@65B7-(!XY3MK(:\N/@2P`AiDN(&5k\Uj_<I2TX9WVBs_?KXmSAaqmc!&],QF?+5$NUHRHbfL%sUs&>7#%>_!ir=?I3,(+9-P$r0+Z+?ogToBHH#Jq@KlcsA9[+c?8*M3)0*M"9s3e`uGVg\9H<EOE?)ZT>]6S(6'Nk$%[5I_U2SHG+VR[*nq3^hrSuM8^F=\<URm_)iS?B>'iG@eLjjMT'H:9>ZH--ELd]9Ic;u3a&QNOBa\aA_)*Q5^92i\?.WS;4QN);*1/MY.Fm9]*?]cH"n<P!iRipr\MpT=V#DRkkU;2*?(7Bn`@sEgJ>u,?NX,,raX:sXtS'bk-i$2?*(N!EO8?U0t$f:iqg'-Ha3Qs3eRN!\rN`3`HHU5IRQZ0?j8b]P]%lnGi<-`4URF3&UTZq5s'kdTu$PH8A+io+"S5oX!K;[d0X"+KBm&*8F86"4s/Zq-US#gGs6[tdY;K2O`EXueq9T4Hu'YgB;bX)kDp%jG7AmYhk4OQQK"BnD]hTI'?)mL+8J[g;1,_/2*O4[37oq9cGoSl,lGV7bN[e4>h>'mEtQ+XDS#]\Y1`S2JkRlS>_QrO4t%q6SSk&d2S]/u:t%QB>6\a;\]FbeF++o]gT0SQ>Ni4U&#VKWl'8",B&dO8D'2cHNLte*9b-:_ik(m?E+$R32&k;20E53>frQU%'j$5/mj&a5C,Wg"+MB(6D)OR+,Ait=8qh&0q;Yk/_mg*GWAN]4c4YUi,1pcf%qjWdR5Cbfq"WPiWB4pTD"I0qP28l*RZZq]MB<)T95NeRdqGrB^KuAZcATQHA'9pDUfQ!(I0@:8;K_-7_DE2rJ:nUbVYS3?K8r*lc$\gC7ZD1F4jXt]%:;GI).>Qb$K6A[USNJ*ne]0rps)O1aOFh>6Q3g`iNZg!5)#:/Vq,-**b.[IdWWQ9+e"H&8qNU/]g=OphcZr7FRBm<q8HE&B+r,iS)tAs030$Djq`q"15"qQ(F.0pi2\+jB+,bok2Y2=O[Oe55!6cWdmpZOr-Z(l2cWe7lP>Su">6hd--H#XJ.gW_C?4O;>DF5aA=DC<0Q\!T2N42Vis_7&R_R3dg!W5JM8c4QB&eO<;?pt7k2RDFpkbf9?i2arZn04OdISkE+K+N@p$he\/!Zrap_!9*F^HNp$JfNGK@>pNcA"YE)]l??oRs_SoBERJC9p$t[Sg9o7cL*qe)ZJ4a#@0?4Y?R=dqjDb=,GWB5GIqP0?d+[:RKrh\\N?f1c!nh+'p7/AaD*+14B?i(gM,VNu]J*I!c%+k+_Rpq!a[*Tm,R/gq5#),ghW(TraC7WRO*5*rmT08MhAN'AY[..R^W%[2r:+[E[<bBTs]Z;&OI+W?Sa:EWeSS%@X)^NN]*NNnQTW!aZ>M\+VR2T0tb&h,9`</K@DFkt#Np,OfnTT3?O1nVtC3r,hH:cYRi"lgApU/d#_GH*KA8Dm(e&Vq]bM:lMm!LGPZqo]3.^+$V(iaB`dL]Q#]L>%]+N&$P$?l)iSj@=F&&/[Sa+K56[&[$Fm.oAKdD!^/\:'WTjUg7m5tEr-^K+n`41[e%7^[THJOlk]85ZAir_fkgG^V!]5*'XHE]=m("i?QkmLDhh(h_KO>ul*J%D^0X`#C\CtF#oBQdcYRh?"Gmh)I!F!N!d2T'LW?4Y]N'UOU?3,$Mp7$('[)B74D^*C:2^LTQJ(aSaOo0b0.aHgPDl&VjU0+GF@psKS55FK[(]j1J$C,@D@mEB):]S7A&a;MfhCgeoALod8Lg/(kR`NpeeL*$ru1cGGQ(R4H*6Z(fnY.pa1l=T$K#ZEPfJg.CHd..S(\tGUZ_U'DI/h.'cFE5dUF9C1s"%C:19S#Dp0#Vi-b<M.Y)&uNLhr<GNJo[T,b`\I._5q8I;[<P*9rYO[QP7F[TM2]fsSo&(5R6as][L$a0cd43L;Rb-?(;CTQoojf\gAM(P6f1l9p&jeF>?4dFN5FSc5G-Z!aL]$i9<KR#H.'5HG8Crp4a#O4^8O.Q*rWGH1A>FbYk6Ol"652CM]0n7\5lg.<Z)9gZ&>1uN]!RBP&1,<uYgF_k(ncbD?e?mFQ\fX!%X5S)?55Fkf78#;Y5)`,iFF%\)41!?+Xs^c%k+[4e3m7N.E^&KI&paWVCRe7bhe;OkOX@j'i.&<d6Y@MnTBrceBhM@JhHk9@s1[[k1]D`B15+S&!&6lQP"(%u!>CE:p@)THi^<T*s5!)FrG9.^cUY1EkZ+8MeEF_!UM'>Fm_2Jhc@;hYD0N&ZH^bfcjLKV]V:Z5I/!FW&h6g_$CIYisDsjbC]3VbqcZH]um*BE$QEYZtG5]gTXlf<Lc>5?k/qJlrXlb>kL=rS5QYLrTe\%SFb?"5G)D,1<X)#(Y26X%-Z;nRrenE`O?=0I=X*JQAQEB;')D,1DCJp.XXl^'M>.0mOeS*WN?;mV1X*I^)QEBH&Ysuo;oD0@W>Kpr!ZtqV'Y0jOT]o[!9Cc-.0dB_<8Y"$T8o9pRL>KmO5>.1FiemNL$O0gOFa'#0RY?%c'29M:&l6\l%p5E.JDXsQ.)08.#A4O6eAq[b;NH4.FmRNfF#N7ZH+o~>endstream
 endobj
+116 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3034
+>>
+stream
+Gatm?>Ar<.&UsJXi(F+F<7^#&Pgo;h`&U<@,]Ma[HO:H@A1d1KU6RXJfJ1_phk<S\f1mUB>TnntO/-\Ro?E5KP"6.=Iq8>BD\7</6GNLp&><c[M[0hR>.mFE=!um#_?c?)&G5mEF*@[%&VIt=U&qI*J3s9f;64.<NH0=tjmGjr[iO0[obX$?W0+^'l-Oq-5Bc@oPA<Q@'k`2i&b0M@qLVb_.,>-t&Wahc$U1\G+'eRIVJR]H_DP2XUgU(*-8ei"2!&+^Qpth`XJt.ULaFOe.6=4<-AcVi3PbfX2KnR$*]uimImuj.73EV8**u"6UM1Pcb[(0e4.sFN5LaIO4u)!B"G5Yf3<oGV.W->no/g)SmA(e\e*n2)r`+%Z<#4$9BbcR<i9LYIMRG+:4,4SH=@a7Tnu#%g!oaQVLa"fN&r7gQ@N%[s+-]/;I>P\a7JFg<^/ao:@qZQ%,]Sop"?[10>R06en51;2FV&u>j@P`E3Kch:(s1t(Dm*6mmeY`SEH+-Vp#-gQBeg+KhXDcs(j0ld%5.dF@MdYq^(FetkIBY`\V-9\CF@<#^6`%jK/e]m/:59u3/A1pbMM_c5gn0$ne&SBPNdAoDP;I"ZMiKGnu0j3Y/YQE?4G$5n0A@hR:J*!Hc,FtB%)r&,l@HC8=iOe9U@%#Q&B2>gLrjP0elr^%*AM</Dstuf*odXn17+.kIoOf*D#=6REUiU)R/bg9Whk1f2eqJ`eg*q6Z[YY4:.a,]$8]/qnr#UOQfu0k1Umtm`fj>lY+s8Cg*063V%'MU4CRW@T`>Z-\66nS,M:`PjN1,_m23^jWU2\[M`;P"8c`YAE>]@@4nFFGFK9M<4KND,N*R'3,>uf4:bQZAD.un-=J[c>_$&"Ea@>Z-G,Jn(RM;:[+4tm.X8aARS(K)5<KDmG#iL!Gc9CRlQ3sN2nEIEY&`!5\Q8(A@obT\[d%2E!\C@)lh5]/4:Y7Ih-=WVO+7b(R>&0uq$;'`ZKWtVg_)9lMS6(%ldqJiB<L@&ebNZi;IIB7N5Qf$#q0fam#=blR(*pX8"dmGRk*6X0@tr\R]L7JFdof0RQARQ^-.5qgU2q47q[D2drRHYH_ZLLc7Be@g&C1dACKoRG_Id%NPX?6Z\r;Xhoa<uREsaR5k.Nm)N)5U7H@WOq.#U:A@&aW]Nc+.<:-R_;KS=bBC+AfYTUg.<;&eZ!KUOR[QceZ0Qf/<5PI")5o5>&b;E]M*chS(<gs=!0m7.!1$F9dHV$$[NulP.a4'r-0ln>SEslV)QKu:l2>P8bGf8n=huJ]"%`:!eN=K65m!>OW"M43dPWs=Ps87eZjVk<1\Lji@qUKpodq+ejnA&WW>o8m@d1\:+$\i/0ltGN][c,jXS)\Ib7Y""MU(*ITH&,J`5qceEHG.^)mTMgM@oMRfMBf?.(er=]TQI_^lV1E^$h`JCKAtCq>p7K0bf>7[X>2ZPhVc\.g)HH8@d]ds]Ng?uc1KonE)7MNp(B*"p!DRBEt:i"XkqEHAgO3tonI'8jO;XQTP3$8b&u<q]YB[De()Kdg#igh?*Bd2TkDs-jsrW&A/<J_K!8-XY+nmQhfCgV3MK[OqS+q0ID+eS9q@=p]qJ`MH6Xfr9SXb;Z<qU"FKk'/i5\.Jo!k,a?X242`u?tU5D/qSr;UdM`j+GV6",@J8qG0=&Jd1pq;NZ1keV_Q]cFi?<hg:5Bdjf?`D:#H9AkVl%+bpN4hY%tKh&+*)d=1<&q\5%Y8)X,>7?DB:iOr>1Ub=@NeWFjNg[.8`Z_:Z3G-8q=S7&J4Q/c07TM#&.#!eKo$Ie%Z;NIS:lRpn91Ni6A>Sgp9oZ52)RZQ,Q*O8V)HeL1[AhP%V9,Z1NN?*<g=429q5@#IXH\b!e7b)0FO[0W<Z7%QeAt7W;4AJ,.3#[oOd2),Ri7:7A5nl]Fbrt\38i"YG$pRmMEZkN]T4_h\rJ5PO"PcI7hjh#Q9Cu&$1B+^*;T4hTj\/Q\7=Oo!D)p(/&fsOO&^r#D%U7i0F=B>2b]`Jp"QVFZ@8i44J8R#B[L+*03^9_J7!e=cd&HR[AaEG8S7k:IkYL2lE/juaJRc-]@L6c>[)aD>P,-Ko$%k4&)rrZM'/b@nui;Q$@W*ca"heKg=35m=X-dl0:O`Om08dJdg8iNGGq^&DnWO4/jcr!8@4]KITI<\Yj8-d]<"ER%D\X273*?QYbp87`PLR%1p?eV;l6XS[O\Aj6X-l_iPWXL02\%u')nttMH=AG7&&MlU.kj-B(s?Ckh:!eLdN$Npug-rjStrT=dSgIU-l%6A_shik',u?\o$a"?sgX1q:E(4T&"$jU%eP&ATJ*k@"P?#DFtd[8W/%j);RDYVo\<E35XAjTLSW,>a3jp?.Ka@1CQpU<0VP([GR[hmm&4N+':dtWPEZ2XJh@B8#FXcg;pT"f&3p6f((o<R)n43/:[Q;];sK47+dI0M[Ea<H=(bL7.8V0W3.SF$N-nnk9"%?'7sY^B=G?m#r@mt?+0i(04f4%*MM9rdhq)<h0\-c%oK,h(QRn*^9upn:],'KI%+t!W6OWX01lL'n/9r1-K(b=L,48e9c^NVh)DllY#S2@f?!i`mb@=&^t0p@A_WO_""Hs.qfWU$5SS"3cNbZ52@tAp:[ick6-/!M866Vf]ef&h+^^\tVH:d_lkY3-.6f<SJ+(SO9Z?JHoFCkk-pQBn\kWEjEaa-`'r=M4'h=._iT05Ef5CF'TLXLe(3_olXUBr;Y&8>:=h@E6\jn^(@B8>7q/oV85l'N^Me>k*XQhR+946VYEfWt*[*'q!RHeB9)n>J$d>%=^8O"5/!P#6_lN_i5pJ;qW^'`;_K:i=-aKgIt)@<+i6@;((hoi@;JqI6*Lk`Tc]!=\X4eN][&R:]GqtV&_lq[Na1YH=K7)*o6<=%0D;L0SH;Q(C.YLar/!g+s:D-,UPg"%FiONC_[APh/;PPdHNqC:B5eXa9NQ"_WIIA=/6funQMaWReP[SV_V:_*K)C4nM,!W7`6pUokEb""55T_tdY6rq,E7JR"T%+-i[=`aQ5ZpQ5@!s9F@6N~>endstream
+endobj
+117 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3651
+>>
+stream
+Gau0F=d.UM&Up?Zd?!;s72*>uH#e:D;`e2iHW$i=>igQ.8A^f>\3+@mWVlO5K-Wj#6qPRY]sTae!8ZiPrADF,_>fo%45Bu9oaY<BB>@c^>64>4+7=T/GB[,<>hO\GP*!N=^X`/f(U9QlmsuFph%m!"IrQST13#hGqQ1=jS%PjB-nFu&8/nKqWN$1%$i_V2hM;SF`siiD/QhcLmXBr'T8<5tI,IM<i.q:gP@1ce2r(jp=9;>2fl;UQip.1N#Mb,kOj(T(G7Fu1dn[7koZ6\eSo.p\lUJ!,^4fOo78j;D<L`/JVgPmMGm9`;bP0l0@TB3*8l7l,Mf1$.Q8e%t(2M>e,@o1T461[>oF:&2_^f!'gd*O[7E+jaf'?N#W)"E!WR]@36mYm6'"H8^WT:@%6p7X;pMRn)7K@qV!FB:J3fo8/h/$Ij'Ta-lC<\9^Cpl+LPA=T/ddU9o*"BscFgVC,dahDKg]28cB[^4b7V2_Y^]&WT)E,6_V%<f@lCl96cU;ApB<_Q.Kn3lQAgb:T-#V_;IdA>Q#P,Y3k9hte:'(gL7DFH):KN/tY6LnJp57BQ4n&b$FupK",pWGoK9<XjO-M&Hp:41ka<q-^*'<l`%n%f0ZP*a2%L.>H1Do6JqOV6AU;.8V0R>qC093pS#McXU+.d*4L(7+MY>UKS?GNk:ADm97XjoJ%8!9O3@l1'WBOi_j1%RQKAu*TF!qAdkD7?F1K]p!'WIN^m[J2507UT9Na60f_cK=1jZ0PLU$dQB?C`]:83.Vf*hAPdNc%&qgm%!gOq=KltMNdPB4$>r"DB)ef&>/G=2kEUR]"c%5AlE@'4dP8*Dr#ZbC`]b@7a-aaBbPS0oF)nUa?T,ZZfriojg&V#2\%[66"%5pA9mO+",/OFs'.Bfhhp[)_>)A^#-Jo9GFmL+rGu:$QSNm$ImMeV90S05`1M3Fj"o$7IV_$dZ./etr;ZLA)^EXhYW.O]06+6VM`p2k*dmg'AUEo#<+oKAUZ"QMTCk:DJ)u(P`n=/P#+qt)_u:Z?%.ASYItnQP45<I&%Ni9+Z/</9;)LQHBbi%d'@F&[@><UR8'TC_pLFIj0<ksho>;"6Y2>XtL<Yd.ppVK%Y<N`8LBDF%.cTK3o_)<*6OBdc;mjTu*c]%hY1k!:n/a43!\sm;)Ce:3mplGF019+keLu]#`g7JW\G-sQN%ZhFp^lE155r=03*Fc:Z$/Zl%[&sii\a')8i1BR6Kg1h[b:&^fi/#G3<E6;BJpjXOK)k:n&9fQCq,aaY/U5Rn:2nnQkrl?=JWnAS/<b65j2b$h#l%V5b[l+?<V_"l4O+7ZH@A3Wp5?F]G5`G(d\M42A/ljH9cS;<iX/h#Wet$$dneTA7H6"VP4oF588.GgLE9r>UX@%?pQ@*8u>Fob??aLeu076IA_30SC9V/NpH\(g6T8lPaR@BFcYa/J_lTc1H"hU37-)(W,krG=>8J9I)gh7#UM0Flo5@B=5[hXGsf._9kA5/p/?r#*'4ItfE+;&Qh7jHb8f7I6>t0nN$I3]O6PmVQ/P6rJgieo9a>FKB;'H6YaILY1ed2-[RU8+)[_if"^Ek-=UTp3\j@q,n:L.#27P/j=Bd$G5lqbM8Wk43I6>;f><E2%hN0m"Q-"VZ4']jhFT"^fY#9m%&<@W:>;j)'d]Y..eK2)\(!bQW^gti0&SL$Z#@:t"]L*#e#oqU7d@A>O=6.H8=GtHVbDH_#&PJkun^e:oh_<EpRAeS,Q9#ehL=GK[-cInQQ@(-&g$BKB-np*o`Y$.!M;h@\79(%p>Fo>\@gF`.rW%qVLR(D8nuCQeTXKk3d_*i3<lD_K;@$S06iV_ljULQVAU%6bMtZG"b\5=i,dh1B;3T6ch3)G"T+.D\q=RhFm8-6cK3CIUdiJt_d50n.Fnl_kG:DsWVgC'4A>CC25h=gAQH3VE,pYXJ1AEVko`dD@W,-NlcUBH?7=CNc:WLLTbKRT&@oh\(4b'1R<f%IF'Fi3!rsR9)6lV'tCn%14H?4&T-JFhGqFJLO=f^Q4.7q0LUn;?H7H+/6;E,KC?._]::&jgYpK^TacfOgqfkfSOMlNtYBBr4APT&M&/*]G`s'tn5ql5"OOCqd+c[bkA\oBQr;rh,2Hi\&QO(`%Ho;<Hg(\%;;]*,dkAe9]_kINkhnMA@J:^'&`mpFQtRZI+n-^n*6Zf+*+/XB)*k3!n:c\bNjTUq/<=^i]6"`;9B+T>k'GraT>#)"%OB@4G]1.M/grs.3r1<5Nj)*UI^B&GYS2oE[uI6W)^fm@.H*8.so7'RJ5<c(^qX"@p>-\u9>MW[EG&:be2/-lnmF\m-"Ji5+62$q1_>*kM(Q7N't,G[61X8f./dFbQ*4BF8]6Jn[^_Z8VX3:Lh0.>t:+,k'IrrIVh)`sX(=^4F)g-e`O8:N3riJ4c"?-j7o,B:Q!O\(2P.f3)=#32ga00T7Kp$fA?:X?fcbA6>G$4Oq]A,*SeT</0_"Y:@jeefg5^&S,YM!2K]4,IhaA49Y8\lCY#QhgP>[k-I$@,+HOZ@P-1>`r([fg4I[l.0i>@i6iOX9K*;8Xu([j&>5]II`>:`p;=Z%SCe5Z48:12DA7g[S(n-]@%,#L,S14>U^S8#b%*rm$+`pVU<#r\.bi^-XC1S>ou2PJ=u:m"Qgd[J"'.jK+C+0Glu2-g!Z?!7fIG'*eS+U1k4rI:[S*.F"-\osM@Pfu>m>eNL)JJ""U?WGRW_AK#V,*TLjOfhjG+Y8<\idtm]!c6eaCp^comDeR"/J4@Z]DL(<CIId\92BSSep\7Wq@E_8u]5`J%`,hl\0qCf$Yd9`4;Op>Au(%Of%Zfkbno^qUcU@D[*``,a[AEVaPVH=#8_enEsS$H;'X%\I1'l$\VdNqr=co"Z2o41ZaU/dlbkI=n>Rf.!0c1jjs-erNQ3C:05(6nqZ0[T00;AWKZZP3asPBJOK\J&)K*5D/ul9#7q@=ef<%G\ei>ho)[p%ZE<cQC$\==S?:i!X_=2*>h#Uh=iNP5s6]k8W09lZ,GaVKh3$C'USq2cX&D5<n7#.EcoteHLphd4NJ^F&#Wp!Z1-G%lUY$]\AoViC:A,TZcEK*\3Fg+p247A;$*RF"Z6N$5+N`CpNDtJrmHcB>ESsa.O-mLAum9%lG.R4X7;.t]oOd/i46\o*:)%;*t@l+U^Fs5=g(AsDhaBgW<'^4UioI<2,WHsBFE=rb3qF0V?6R*Mk3!;N@)SbY;$JMSl_:MG=.^637fio2EW'6)JSr_P;<(p3`M'ib)@r_XJDe6KD_=aS1eqE<P.[26[a+u-krLXAm4sTABjS`3HE%'NR5][b+<<3_=3b4a3=$A2_OBu.n8pEFfq%/$PY0_.B2\u2H1-$;5gTj!RjElet?+1cJ&Cr$p:Q[I%Q3iL?ObZ'6RrWS>Y9<Q`59;N3.pGm0qOmpD].2n&^JdmR6(f\]ET^7,%n7O9[J$d57X$Z;YB5%pXl9?a15"%ao%Fkshpm/!I.Qh/NgE%\V7iD,sPq:(LXH[?5$e@4&AH@bDBc9>n$2=8Re!qUI7DXso*!m*Z-.B]K>pZKU/7FkW>-doPO_;u)uI,aG<^lL"k"&]C/6Pn`W_e&cENX=fGtC2M.ss3!p].;B?U.Fh-uJV34>'K-e0\r\\fCH!+<^(ke4djJLgi9Ggjgta%~>endstream
+endobj
 118 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2852
->>
-stream
-Gatm?>Ar<.&UsJXi(F+F<7^#&PghlWEFRuc$(Q7pScT'(=f/l+[*hD[q\\OXmnfagCHE/EXq8OK8('>dq.<)`8L+SZ5LTSU2[I*"TjQ[j6mu6p,/Q^-<Zf`$e^9GQ0Z#(M"?lcjh]9O%`8GThW'IBmT[:G]'Pj(H5WM#lEr3</RMKc+lC6"%<6K,Y\*1Tj+5<9dPrFM..S^70+l^g]oaS$PdCT)1,9DUP(OTBmhn/@c9\W;nKkmD:8\n);9kpb#C!+9G0TG]i>>rE7&PZ)T;fk>T9G61\EeJe0_:[U3\G$QBrYZFW'S3VmZ@<=gNi$6l2g>5@D3"mbs&@gqie[^5-4h/PaW]m2V7M*)c>TO/Rn5aWVr8e"r(FG5<2fBbZjK8.n9'71WbGFXkKq'P$g@^rr\UT?5[7_2;$9B\!g1E'9VVmaK9Ad$YL3)E[;R)P>BR,-L.4Hq&dRY+^uGF=FV*sO*sFu-#LNcMSqJP^,?Z:MOaM?GmV5a>Y<H2((Y>E_+0I>d-Gsfi%8W.;;('uPn0/DmG&cp<)\L);Nb^8595(lLEj@gmHbC^^Lm,p!Z8Xn&K.(`FljY$?,Y_Pq+5iVBRB@@a(<VspgM^=BO6V,XC.tPceWB,,:SJu&8N&rA2`qU[2Ec=QZG1=.jOmMPF@hWk>pNq;7KZPJM<R?88G7gO!>j4qAk;WMB0h\An'0_Q5VetTA<nduJ;s;8EYU[G[T\)7:<YO6"4mdnP9>a\gUr)QIs<"G14@=`\FrFJHS_5S3a/s&S(;.QNkASl.,ZnY(mb-Z8KaPtAq,%0AU>?OYj@?EGt@,0D8qn-_#C=uXLNjGbf)F1DNgfF$<J$e!'C`(BC5DJk5e5H9REP`,YY))$ZHJVXp_jDB6Wq3r5*TC[Q7bk"V:B%;e_WmLW9G5cH>M`&!_KRh.)iG7b:>[<Gn6Xf8@7ibXr,^<o*(EJ45`Bh4>.-a$IkFRu;jY"5nfBAmmlbHiQ2<flWPfDMa]q`BKOReXMJT'A)g.l?ous.59_,7cKK#"I(lkp-pDq9O*M="46(ic'<.gQYXK>F]LETWlZ0)7@dt1hk!3!m92sUUU*5Tl+%b=^!T86B,1o1Ck$OBZK_&d]L%tN`aEZVeO;4cDe3VKb\(j9TQheG%E72f,'#98r38g-ZIrG<?EOV#X*3<I;f1[V)>gi\/;UMdQ+bRZ^ggHXm>k!D9V"lScTM_McikW8E_Y2aa5"M8e`O\6N*Vj!#Wgqn?5a[S7uq8Risko-0QS5REslV)QKu:\l[8)G4C[u/E.GoLLLD%n7Y`TUG!4;<!8[Hkar`^9J,VmhEfJ\]go++VSUPZ<>ump0%rCCUKjiXR4X&:b?o[l"Nb2U/)ihV:3=]\:"F,SNg2OToLKJ[?oMXhIf,Hm7Y2tj32Kca;2uoG%dIbWd8sekPhIbl/dN;4E-r0`q(#jVWHjKMk.W_98)r0+BHR&,Ybe8(VQYWk!RK!*P%VfM2?6U`!*nhQZmNLg[X#Dl+=ih)bH:'J,o''m9:pb%WjgsbIhHrm3l0;cmm.5toY#eBTcnfHQo+dlN1(.`@6!,Qgf2:eOn!T^F*76<brEl&)^>AI:VTq\shU!la]oeLtVF(o.frqnL4';0)nDg0`H/*sH?X242`u?tU5D/qErdR!:j&kf<TJ425V8-ZZ#`BSsH@?P`oO,GdhXo]AlVW3c#:UE2`D:#hOMHuEdU1Iqp[i5!(ETFHCi!\88-gPj^"*I$Cb[>MIDOISbh*tH39i#k5%_h.(l+cYk*R%$Yj2%sGf#G>O/u=-;$nNujeEQ:A>Ni/TcT1kQB'\ka@bJiRiY^H1htJa.qPJ64gIsJC=AqT8s<,A*a,HZ[HWg=nkkkt=XbB!l-Un*l)7=;X>D!+l&h6#UGb9@;Dr:=,:b(82E_tTaf$cDkn9a@Z,`9/CsOSH'R^U&GSa_Qoc^4%0"UD3+enHY[d9,"T("A<b`OR)',kHoNB8JY++RlD[o,=_nQ9H!YUs<8![cmTh1gdHbAOZ6?e0/fL'L[Z%h6*KpTd)5%J]TZHZhU'Y>%HY8M]$:rdupEY277E[B,k*g,A*YkLou:h4f\4b1BSe4G[J[,_D[5bJ3L_.sM@9Nb.L#[B:F)Z<F!f?IhQRh=`2_VA#W.C/J'4+.]dn/jcpK96;Cs\o"/3Ib.4s[98'dCOe^N5qO&]Ye&Q>C2\*9S6'"LC/]"Le#G0AdDg!!piQN($^Bb`KKguhij:+q8-\fHBUo1.g&80VD%fY\E<p%qs.%f!r*Rrgla#qJ[A]4AbhHaZr8F_C[ro+CmE=*:s5%jePP_FX_qq#FXRG'`9G"VbFWlB'd\%C5U[(G9'_t6'Nj,qsW0U]k(Zj1ZS$`TBqI(PTMP@,bG?\$h/]]4,!t/cu'tA.FWD\(aA-tK`N@_\[%?=G6,Q@`\',g_9jmRZuE4NQM#b+]#.ad@EO/eHgqOfc4[C)/YnB200I6R$G"N)S4DJuQWAh;-;Fq'C:aSKFd`8F[`7NW/cc4`E'La!kNE,8a#N=Cs-`4tu*DmG?*[<Yd7WdsR?T:n,U!cG$L5N?<g%O'S+?(K1%>4mQX[CfR@f+a9m^,DrBS$%8Ycrm+!\!?FbU3LYRHlu='"7bRQ"Q+>8K_3!=L?`6\G;=EHc^.g@GM:];h*NQJPComhqlV>BFSu,3DsuS?nrrI=lVmju(M<E0.Wf^p37;@1-VsKHG10M'4o42>h/r^@UEC'#WZI>Fg3"C0G?MYg$kGal3c9o)5!;WRl:WFV$%fa?/j>m<[0P^&X%T"'rS_l'5uKS?Kc9t8[f<?0IQ6d^eoEFMo:gkF7+X3?+K'ADb=YUckPtZsWj49!#3U7_TqhVgh$ugb~>endstream
-endobj
-119 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3644
->>
-stream
-Gau0FD3LGK')k)0U-DEH0L<@8q39(WmFBK_2OUVH]1Q'q#2*%/JI%V\?epdXD?2M4N9t1/g"HQRWE\Y*[JG.[!sej9qX8M6nCKaHrg!S+iGJhC[sbd`%GolGIClceLF"*r_gg55$4!hBNphN<_VH!(\:8K@+u+'bjnc@reZ6?b)lQa37ALA@;3e/4s2%"#N&Mp_f5\\3@ga&9K=`dUpC$4,M%BO*%fF\G<YC>qrdiNV'2'GT,!/P=RJ;(RdfDBO@C51SoK*9oe]U^p*H]Kt)kLqT,O;43/&$_ECl>.p%]_M6ThbDu<TY04rQjAI#D:2D'i52?\LbJS9"2H)2mQPL/K,djIb:@>)jG8/f,Ll3k]-p9\/1%c_cj6ZOeY(EXd<'UZOog28gSGJ7AJqLD+$OGlfW0'h*qBo`!0OY&3>o2@bkj.8J4i9jQ2g\fke)PeX^Ja<)W<g1`ROVqf0"I7B*t)Y&FHTJYGk[;)U0CnFkta]9fb\2(XG0+=eOk]]>L%m-d&[i3P-,N6gjdO1`D*I'es*"S=qk=CD.SL;6AgiOKe,YkmHrE95U]eBZpT3i!!D+iJ8r@Q\08+*K>q2Ys],_U(NVAL?ui"XK*KHh[i?POdB5"n)\O5+ijRnU#UY.V;OcLLD#_?1B;_@7(%_eRK"`.sF>c--\BJa<WEH=\UC8r4plqSZO,.0ZnAoVP7a7/l!ke4i_/Fb4uG)O)ium:FQT)FD"3q^Yrtu=Vd"4XL-lWe$1l:P@qk;A,.Z8+*Ou5KN@(8<p4d@U2.1=AgO^'5-j=o:I6R,_XlaY";A=cA;*<s,+@;3VJp[-5m5Guc7!uic^UN;M4iN_>g&+o'h-S(kT]3sMsqqjHj%][T-T`GVW6P:ctil:jX-,OYu:Z;cBS9Cd<pBpVU#G[6ZX!PDKJ'eAde@Z7Eo)Z)#=.7BkOUD+L2W03[d_H4D"AojWqlEs53AH03:("3'Y:>/9\\E`SrHBQkt&;iSBdd_8B*CD0:hm%lo$en!sBBoA(?uhkb,d@9aZCn*jb1kPP3>Hl1`!<4[;Kd(PA94p4HWq-c[t0^41FR`uAllioXWL>'3de)5M.D8_kbVV-1lc3;^6Ie:m7*%?:6U$t3]E.d1!`nQ+_RlNcnoa8tfEe=@sR`g::3=]g7$4%)R()trBqqp:FG8j(pD0>()KQoOCSg^:.+fD-+KFC/ZLC=iI*pr!8Cl+L7j-44\<?RIQ2(lt%O;(lpfdMDo,,$obgP-s&.Vm^.>]*o-gMeYN?0Lr7huOu<0JBY\Yt.6`^ko<)"N4lKQ9I";"_9pagY2a9Lq5opLT9oN#MB:p@:<L+\`!HToL?hujT@iY<0]??6b'L>Z-'1e5W0r>A"JV;p0AhC]00OI4GQSs#:rEB>fd]FG$0_-g)=fpR.@WOK6+J6_/\5E.^rD1#f:0t7GB%D?8PpLYel73J-.=8J3#>6!=NL$JaZ_1!HAHa908/#r"Z^[_VUA+7pVN%]7!aj$HGn.-apgOqB<OhbqR33K@&@g#ij"8^gjtQ8RqNmE5i`gGMF%rir_*qZd?-'9[9/()M</l?IK6@Rnq@\Y;sn.)>^F'M%Esd(U86O?q1[bqWXE%5"5"Z$?2\6Ootg2irQ=;i^(ZYLAXoK9GUn#E$.ZuosY](V1u9@Y[<3'ea,?2@&;#JNhDY:fPfN<SjbS,m"$B&\B8W4K+])*(A353*3GVqImnq4Mm_ccZ;TcYN)YsfbQi::7d/u.e>\UrhM^)Sjm!)>`\8'!^6H0EG)K$.\:8]L&B&(4b99?Q<4"s#4NB%6>Bl;%#A?Lgn0N4r<P@:Bg,lT2o/>&u&UV6h&6o7Rpjq2]%I?f#F=OOaJ+ZBF2!8H)k`pup/N2p292!1qg$h:,T7>Hl8m14:W9#9%8-"bm4]<k:=$ORt0#cZ=Eppu!S2BRmOS*gP-#m(E.jR3N1&*Mjo`dD0W+pD@cUBH?76u[Od!QM@3k[bTpc._/3_ncL,Cb;a;kh,_7>GoPs+2dZ_6HjhD0%O#mgbB/6m)#T\?dbNags$0S6Cb.g?E6PW[OC`;MB08j+T&7D##.`U[NdIIBK`&b%:b=pohD6T5?5a;eh!74P,9t_9X:Xp*K\(7@rVoT"lTKBi\uWVT?1Cp]=,K+"kU"k>*UQ.\#@#lk3hg><s*0T'QAD3e:FOKI6I#AAUcGe9iIVEh[9c5FG/PZ,Ml?8H(G,_6`,7"P8k%"I</HG6*Kp'KY2T87#%;6j*@J_R!3nkq]+KUAka@@)O%_%8?@:D."9Bdfu]F3,R#$+/'.V0K;fH\FDtl'japX;<<-Gr-qdh*J1^E5[KeBIo\*$j<LBW]W;(3%aiq2#!>t,RtX%l?_=J+!11WTG@OBN<(/)n@4.R;59Oq#nUS];D]nQHN]%m9$'#Z#BJc]]6i`3f`i`nK[5H"lFk3Q&#PCIc_d0*OiOa8d2/$//)4'G7:H/,#DC.leW=7BcG0;ua=bf]AOs!]0#9Y%k(r;2qmNIsY<W>HMrT;#40qZEn'%ngBOD;=40]l.FeJ<h(90"[m"'=(Cft/\!j%9DU%KQo?m8kjXDr:NZeVVCEZ\*`/k!ibrZcPe3"f=`$6ih9=:9L:C7[[4t=/#M?/W-VZd:@V(Nt!W]\\?V`X[P0^^4^,c%9O?.JoIR$2R'$)&ELbU@]M'G9V]ukd9^%^?"2\4R%-QAFHE#))>nn$AkXj231sMkRPA)E:rF-*H\B*ILDl7(R;rZ/[(I2iGA8HA*lh2Q^b/A:W,=0p<&dQc;'Ull2[;,`^SJEujFHZ!`6b]cWsCj-'PEei^YR`f>a`qXMD&sd2S;K:hi-_P&NP;L\SeW2I;o?6YA,"l2"0:S@e,D4c`kdg^;j'j@X;L.i/Krp>n[X5"bredT$m#X.@L&iHpfO:O%ouBC*cf8b:(iH<D#d)*hiK[ZHGe6cFh-o"Y5Q2%/qJN$/6M3NOVgTfI.5:`NCNl7QY,'X(hbgHa.\)"X8j7N*fr\\P"6)UCpb;)#0"8%Ndf,VSJk?'PMU^QKb]TcB"3j420q/l]:NXMl_:c]a#D_T7"//9I5UDS7/C?g24dl@6&'+6/3P?4hVe:6'OV\.m`7S_Pbibf=bJPZG4fI`E)&L5K^&H;_qGeAoqEBUX=>+C$q`h%sVu24NG#ij[Xqc3iPG"ERl)WlH(`#/J6A,mrd7#WX4sZTInO9AU`Ms2AN/L>P-WhdHEnZpDQEgnQ]KHh$kpiE3<WhCj8/!@aa4h-Y<-sFJtS*Po8EM=@o3*K)D4`S1eqE<BGB1+eDtX'\]B51DE#)ZKCoA*4b&$7d+=hf:M4d_<ii=!h7Sq@9h;&.n4X?3\Qh5$X?kqX!HDIm&1iRU+!K+"\]GL>D"!!RC<?k(jK$?q*)&F)59VZ:=PhQEh7a9hpgpm@!k[`BP(q<So6ToIo"qDE[Q[TjJ$T8&oG+/LHL)+)-oTf+?sEarkNYYneir4'-N;.SL06;<ge?Kk`/l?Er_1XVHM#'3^%Qgf1&eHL7,9GMe,P+/ePjc*pk28kXRirZ_flrp+CctM+1?].Z<_i=f8s44DdM^30iAM8Q(CKPhj<rD?o^/1F;G^rTRi>4>n#D6)(f!a8b^-GM4nZacu(fY/%kqC^M-:=1XJKa(s9E$GI6t`R>pC/A]m:!0eGfVu~>endstream
-endobj
-120 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 1839
 >>
@@ -1090,7 +1076,7 @@ stream
 Gat%#gN)%,&:O:Sm%`$-$n7=Me5&gZVjVPQ``Dr#R1)JM&n2J]!76`erV.Fa2d)!uG!'9VjC0cTcQ9/tMXV;VhcWPCC.U(^@uA=6>Z7/G#q^)Zc1:5U=dV\K@N*_SVr!s&:u(n=-8_=BZ@nS7Y7]$LRsF&Ur/1+2F\s)NPu_7;AkDSdBhSKQV^c>Fk;84=dnq*GiophSI\l-Z0(tn61ms&31/3c6fg#6DC%mH9BU5IQI"='CGgC"jPD+)?C;05a+r&T(??dIfS+Ga-PP>(IH?/L).l`a6he\_Cq8dNPZRqSkA[lT<*."A31GfE8ZT4<+1=XXK'ZP+`)o[`G_oQjA%6Y'1V$C%W#,7&f>Fp%=T!.IS(hH<CZ,%rYHRfb+&hf];6>!7!QkcZR[tgrj(HKP!>&`j=,ZB1XeJ;e<rnWj7C7XlY(.39,WY!t$Jh5hFIMEb-;^!7@9^,hJaF_FJ1erCI-*u9*a:3!?JW7`Q6!MWT":baB)F!6=8(68CKf'!$8Lc^YH@nJu-*K*TPQZCiot[uYa2RBR=e<OV.\@lYD1k;>bq1Jt,MlO'R.(DZ%]L)eH`D1HGflFbi*RK$[\gd@n%2nPVunN6]!!WV?e[r7q+B0mB.idS=\P%CkCfC$r\IuZdO!oPh%&&'BL[1fDhR65Z<T+LO*pr<]N]\_0ZU[J,bG4G3""+0/;TKER>e9"WlRc47rsXL.(_#!7t:+Q:$+`(Rg/,%9KB$PY1ep2T;-)Ja!cVR58GLeQ">*GF8S(^GqrTWj-\];3o\#?YWJ?p]K?pu!$T?S(qSll5ePe[jW=9oI,7ot7H?`rK)#3<`<l#rKob<FJb)QQX5,K8I0rJA\a/d(=H"-g"E@SHKf4+MTQ'a9:QHbO*UC8kfI`nl;2h'LV%OLJQs^soR22'[KXK7HR1marf"7sj@YNoI@TFPA=LWA.3o/C6PmQ#F4HYP`hEaJS&Vq5Ja;ojL$tm\p4,raeC12eAkL8gXG>UYTHtBG0FhtpS9'>e#Kp0VpS>Ne#a)O.G\,e_\->I(mL.'R2PH1c;+cQDF5H<lo`@%3&c\P@8&*gLYZ"nmC5Yp9P08oq6SG%+n26s6o/3L%_W;n&Zg3GDH@;GQ(b&f`[RS!jkW!\Xf/+*rB4b/+U1]_&n$:(Z!.%/qO0H"O(Zp(;;O?KtG_j3:3HUif,boJQ5Ib]\0]P-$1'idf6**!lga#6``VM_Kk/&IUblu+&f;_N"$emVHV`SFP]WZETllp,XSqV2.]eh2j(I"=_[*kPgT#ec:^'^Nc6]:Eue*hDFM*87&4is=/jH.ZsnEecq&]^89]J(1pt-7CY`775lp@s=c#V='eTJ.Aru9-Nl"F6*^gZfm[V+m"Y(\#SA]ThK0_Og#\83Z%KHh4j*#\l3^_qJ\H"XT?-S<M6ZnP-kLQI'gA3FHcTb@2O2XR&@O"[uZ47BD44lUV>W_Y2%%L-kQF(1>C2Z"*8oGpe&EUm1eWm.6nDf!;t!d,sFj*?%X/a4q$>*M9$NaDI-U:^C#\e$)#/)&*Y"n=q*]7I.\B@N=K=rKH5q`Ou1P'6%:@<<SENe8b,BSdG.V69HS.S43(:7b"1D^/<`bF\C^=a-O]25@?p-Pa*&W[;2mGRLtW<C>=sUEqH@9A/qt8rFG`!hKj5iUen0eR:aQ+pW_sRHUMA6ekt+JnZh_o`(Uk[gT2#3Ig>:Z"G"V<(XVC(AH'W/QPWY%2nrU6'i3:%X$(=Dq7ft,sGINpV&f]7Vp?EE/^]j3boF0^ooVhEiX.!bBNKW+e\hnjCTTk9!jmHON/(!m2X`Yki]#>`Eok_n?5>EI&i+N<5I/U>._p6W^^\TiJk5~>endstream
 endobj
 xref
-0 121
+0 119
 0000000000 65535 f 
 0000000061 00000 n 
 0000000132 00000 n 
@@ -1102,126 +1088,124 @@ xref
 0000001397 00000 n 
 0000001642 00000 n 
 0000001847 00000 n 
-0000002132 00000 n 
-0000002405 00000 n 
-0000002684 00000 n 
-0000002961 00000 n 
-0000003236 00000 n 
-0000003514 00000 n 
-0000003796 00000 n 
-0000004080 00000 n 
-0000004364 00000 n 
-0000004649 00000 n 
-0000004928 00000 n 
-0000005202 00000 n 
-0000005479 00000 n 
-0000005795 00000 n 
-0000006075 00000 n 
-0000006357 00000 n 
-0000006635 00000 n 
-0000006914 00000 n 
-0000007191 00000 n 
-0000007470 00000 n 
-0000007746 00000 n 
-0000008029 00000 n 
-0000008304 00000 n 
-0000008577 00000 n 
-0000008853 00000 n 
-0000009133 00000 n 
-0000009413 00000 n 
-0000009689 00000 n 
-0000009973 00000 n 
-0000010248 00000 n 
-0000010528 00000 n 
-0000010802 00000 n 
-0000011086 00000 n 
-0000011365 00000 n 
-0000011645 00000 n 
-0000011921 00000 n 
-0000012195 00000 n 
-0000012472 00000 n 
-0000012757 00000 n 
-0000013036 00000 n 
-0000013314 00000 n 
-0000013598 00000 n 
-0000013874 00000 n 
-0000014149 00000 n 
-0000014423 00000 n 
-0000014701 00000 n 
-0000015150 00000 n 
-0000015424 00000 n 
-0000015705 00000 n 
-0000015980 00000 n 
-0000016254 00000 n 
-0000016528 00000 n 
-0000016808 00000 n 
-0000017083 00000 n 
-0000017362 00000 n 
-0000017641 00000 n 
-0000017915 00000 n 
-0000018194 00000 n 
-0000018478 00000 n 
-0000018752 00000 n 
-0000019033 00000 n 
-0000019306 00000 n 
-0000019581 00000 n 
-0000019861 00000 n 
-0000020135 00000 n 
-0000020414 00000 n 
-0000020689 00000 n 
-0000020964 00000 n 
-0000021241 00000 n 
-0000021516 00000 n 
-0000021753 00000 n 
-0000022143 00000 n 
-0000022424 00000 n 
-0000022699 00000 n 
-0000022977 00000 n 
-0000023259 00000 n 
-0000023529 00000 n 
-0000023780 00000 n 
-0000024017 00000 n 
-0000024264 00000 n 
-0000024500 00000 n 
-0000024737 00000 n 
-0000025505 00000 n 
-0000044563 00000 n 
-0000044822 00000 n 
-0000046156 00000 n 
-0000046921 00000 n 
-0000065361 00000 n 
-0000065631 00000 n 
-0000066980 00000 n 
-0000067732 00000 n 
-0000083843 00000 n 
-0000084107 00000 n 
-0000085479 00000 n 
-0000085569 00000 n 
-0000085904 00000 n 
-0000085981 00000 n 
-0000086140 00000 n 
-0000086273 00000 n 
-0000086418 00000 n 
-0000086577 00000 n 
-0000086705 00000 n 
-0000086856 00000 n 
-0000086989 00000 n 
-0000087085 00000 n 
-0000089957 00000 n 
-0000093256 00000 n 
-0000095928 00000 n 
-0000098873 00000 n 
-0000102610 00000 n 
+0000002115 00000 n 
+0000002383 00000 n 
+0000002651 00000 n 
+0000002919 00000 n 
+0000003187 00000 n 
+0000003455 00000 n 
+0000003723 00000 n 
+0000003991 00000 n 
+0000004259 00000 n 
+0000004527 00000 n 
+0000004795 00000 n 
+0000005062 00000 n 
+0000005327 00000 n 
+0000005643 00000 n 
+0000005910 00000 n 
+0000006178 00000 n 
+0000006446 00000 n 
+0000006713 00000 n 
+0000006981 00000 n 
+0000007249 00000 n 
+0000007517 00000 n 
+0000007785 00000 n 
+0000008053 00000 n 
+0000008321 00000 n 
+0000008589 00000 n 
+0000008856 00000 n 
+0000009123 00000 n 
+0000009391 00000 n 
+0000009659 00000 n 
+0000009927 00000 n 
+0000010194 00000 n 
+0000010462 00000 n 
+0000010730 00000 n 
+0000010998 00000 n 
+0000011265 00000 n 
+0000011533 00000 n 
+0000011801 00000 n 
+0000012069 00000 n 
+0000012337 00000 n 
+0000012605 00000 n 
+0000012873 00000 n 
+0000013141 00000 n 
+0000013409 00000 n 
+0000013677 00000 n 
+0000013944 00000 n 
+0000014209 00000 n 
+0000014658 00000 n 
+0000014926 00000 n 
+0000015194 00000 n 
+0000015462 00000 n 
+0000015730 00000 n 
+0000015998 00000 n 
+0000016265 00000 n 
+0000016533 00000 n 
+0000016801 00000 n 
+0000017069 00000 n 
+0000017337 00000 n 
+0000017616 00000 n 
+0000017884 00000 n 
+0000018152 00000 n 
+0000018420 00000 n 
+0000018688 00000 n 
+0000018956 00000 n 
+0000019224 00000 n 
+0000019492 00000 n 
+0000019760 00000 n 
+0000020028 00000 n 
+0000020296 00000 n 
+0000020564 00000 n 
+0000020832 00000 n 
+0000021069 00000 n 
+0000021332 00000 n 
+0000021729 00000 n 
+0000021999 00000 n 
+0000022269 00000 n 
+0000022499 00000 n 
+0000022736 00000 n 
+0000022983 00000 n 
+0000023219 00000 n 
+0000023456 00000 n 
+0000024224 00000 n 
+0000043282 00000 n 
+0000043541 00000 n 
+0000044875 00000 n 
+0000045640 00000 n 
+0000064080 00000 n 
+0000064350 00000 n 
+0000065699 00000 n 
+0000066450 00000 n 
+0000082560 00000 n 
+0000082823 00000 n 
+0000084194 00000 n 
+0000084284 00000 n 
+0000084619 00000 n 
+0000084696 00000 n 
+0000084855 00000 n 
+0000084988 00000 n 
+0000085133 00000 n 
+0000085292 00000 n 
+0000085420 00000 n 
+0000085571 00000 n 
+0000085704 00000 n 
+0000085800 00000 n 
+0000088672 00000 n 
+0000091971 00000 n 
+0000094643 00000 n 
+0000097770 00000 n 
+0000101514 00000 n 
 trailer
 <<
 /ID 
-[<6cbd789af8431876d000386da80631e3><6cbd789af8431876d000386da80631e3>]
+[<164dca21cda1f407353c0ce1bd1b85b7><164dca21cda1f407353c0ce1bd1b85b7>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 105 0 R
-/Root 104 0 R
-/Size 121
+/Info 103 0 R
+/Root 102 0 R
+/Size 119
 >>
 startxref
-104542
+103446
 %%EOF

@@ -201,7 +201,10 @@ def run(cfg):
         Path(cfg['figure_directory']).mkdir(exist_ok=True)
         status('plotting')
         draw(dict(cfg['regression'], receipts=receipts))
-        status('complete', figures=[json.loads(Path(p).read_text())['config']['output_png'] for p in receipts])
+        figures = ([cfg['regression']['combined_figure']['output_png']]
+                   if 'combined_figure' in cfg['regression'] else
+                   [json.loads(Path(p).read_text())['config']['output_png'] for p in receipts])
+        status('complete', figures=figures)
     except BaseException as e:
         status('failed',error=repr(e));raise
 

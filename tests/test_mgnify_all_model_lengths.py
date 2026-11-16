@@ -1,6 +1,9 @@
 import sqlite3
 import unittest
-from scripts.deepclust.plots.fit_mgnify_scaffold_length_tail import fit_histogram
+import json
+from pathlib import Path
+import tempfile
+from scripts.deepclust.plots.fit_mgnify_scaffold_length_tail import fit_histogram, run as plot
 from scripts.deepclust.plots.plot_mgnify_all_model_lengths import bulk_lengths, summarize
 
 
@@ -50,6 +53,29 @@ class AllModelLengthTests(unittest.TestCase):
         self.assertEqual(fit_histogram([],[])['status'],'no_valid_lengths')
         self.assertEqual(fit_histogram([6],[100,101])['status'],'insufficient_populated_tail_bins')
         self.assertEqual(fit_histogram([1,1,1],[1,2,3,4])['status'],'constant_tail_bin_counts')
+
+    def test_combined_plot_preserves_scopes_and_writes_only_one_image(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);receipts=[]
+            for name,model,selected,lengths in [('small','A',2,{}),('large','B',100,{100:80,1000:10,10000:1}),('repr','B',4,{100:3})]:
+                data=dict(stage='complete',config=dict(model=model,color='#4477AA',output_png=str(root/(name+'.png'))),
+                          selected_proteins=selected,proteins_with_valid_lengths=sum(lengths.values()),
+                          plotted_links=sum(lengths.values()),**summarize(lengths,4,[50,99]))
+                p=root/(name+'.json');p.write_text(json.dumps(data));receipts.append(str(p))
+            cfg=dict(receipts=receipts[:2],additional_receipts=[dict(receipt=receipts[2],scope='representatives only')],
+                     line_color='#ce561c',line_width=1,output_receipt=str(root/'result.json'),
+                     combined_figure=dict(output_png=str(root/'combined.png'),columns=2,panel_inches=[4,4],header_inches=1,
+                         dpi=60,font_size=7,title_fontsize=12,primary_scope='full members',title='Fixture',subtitle='Saved metadata'))
+            result=plot(cfg)
+            self.assertEqual(result['database_queries'],0)
+            self.assertEqual([(x['model'],x['selection_scope']) for x in result['regressions']],
+                             [('B','full members'),('A','full members'),('B','representatives only')])
+            self.assertEqual(result['regressions'][1]['status'],'no_valid_lengths')
+            self.assertEqual([p.name for p in root.glob('*.png')],['combined.png'])
+            before=(root/'combined.png').read_bytes()
+            data=json.loads(Path(receipts[0]).read_text());data['plotted_links']=10;Path(receipts[0]).write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,'reconcile'):plot(cfg)
+            self.assertEqual((root/'combined.png').read_bytes(),before)
 
 
 if __name__=='__main__':unittest.main()
