@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-15"
+date: "Updated 2026-11-16"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -1771,74 +1771,74 @@ unique total counts it once across all models.
 
 | Model | MGnify proteins | With links | Missing links | Missing % |
 |:--|--:|--:|--:|--:|
-| Phage_integrase | 4,939,935 | 3,820,415 | 1,119,520 | 22.66 |
-| rve | 1,785,610 | 1,415,338 | 370,272 | 20.74 |
-| DDE_Tnp_1 | 1,621,200 | 1,285,634 | 335,566 | 20.70 |
-| ser_lsr | 1,023,022 | 748,730 | 274,292 | 26.81 |
-| rve_3 | 923,932 | 741,416 | 182,516 | 19.75 |
-| Relaxase | 856,660 | 619,425 | 237,235 | 27.69 |
-| DDE_Tnp_IS66 | 650,414 | 506,273 | 144,141 | 22.16 |
-| Transposase_20 | 641,081 | 502,279 | 138,802 | 21.65 |
-| DEDD_Tnp_IS110 | 639,767 | 494,191 | 145,576 | 22.75 |
-| Transposase_mut | 624,199 | 487,932 | 136,267 | 21.83 |
-| Int_Tn916 | 533,154 | 396,155 | 136,999 | 25.70 |
-| rve_2 | 526,131 | 414,543 | 111,588 | 21.21 |
-| Int_CTnDOT | 476,451 | 353,075 | 123,376 | 25.89 |
-| DDE_Tnp_1_6 | 421,252 | 325,781 | 95,471 | 22.66 |
-| DDE_Tnp_ISL3 | 412,994 | 317,029 | 95,965 | 23.24 |
-| PDDEXK_2 | 386,656 | 281,914 | 104,742 | 27.09 |
-| OrfB_IS605 | 378,600 | 281,479 | 97,121 | 25.65 |
-| Mob_Pre | 365,130 | 261,641 | 103,489 | 28.34 |
-| MobA_MobL | 348,922 | 249,289 | 99,633 | 28.55 |
-| huh_y1 | 293,206 | 222,009 | 71,197 | 24.28 |
-| DDE_Tnp_IS240 | 286,813 | 230,310 | 56,503 | 19.70 |
-| DDE_3 | 264,405 | 210,147 | 54,258 | 20.52 |
-| Xer | 257,240 | 209,728 | 47,512 | 18.47 |
-| huh_y2 | 206,632 | 161,390 | 45,242 | 21.89 |
-| DDE_Tnp_1_4 | 205,569 | 166,277 | 39,292 | 19.11 |
-| DDE_Tnp_1_3 | 174,046 | 136,842 | 37,204 | 21.38 |
-| ser_ce | 164,420 | 132,325 | 32,095 | 19.52 |
-| DDE_Tnp_IS1595 | 144,825 | 113,316 | 31,509 | 21.76 |
-| DDE_5 | 143,160 | 111,636 | 31,524 | 22.02 |
-| DDE_Tnp_1_2 | 140,083 | 111,126 | 28,957 | 20.67 |
-| cas1 | 136,286 | 105,560 | 30,726 | 22.55 |
-| Transposase_31 | 125,640 | 89,709 | 35,931 | 28.60 |
-| DDE_Tnp_4 | 97,449 | 73,123 | 24,326 | 24.96 |
-| DDE_Tnp_Tn3 | 93,549 | 80,213 | 13,336 | 14.26 |
-| ser_tn | 49,099 | 36,926 | 12,173 | 24.79 |
-| TrwC | 47,688 | 37,832 | 9,856 | 20.67 |
-| Int_SXT | 45,620 | 36,977 | 8,643 | 18.95 |
-| DDE_Tnp_ISAZ013 | 44,177 | 35,532 | 8,645 | 19.57 |
-| DDE_Tnp_2 | 41,757 | 33,832 | 7,925 | 18.98 |
-| Integron | 35,907 | 28,541 | 7,366 | 20.51 |
-| Tn7_Tnp_TnsA_N | 35,393 | 30,462 | 4,931 | 13.93 |
-| Int_P2 | 34,615 | 30,081 | 4,534 | 13.10 |
-| DDE_1 | 32,482 | 23,997 | 8,485 | 26.12 |
-| Rep_2 | 29,710 | 23,122 | 6,588 | 22.17 |
-| DDE_Tnp_1_5 | 28,222 | 23,734 | 4,488 | 15.90 |
-| RitC | 25,818 | 20,156 | 5,662 | 21.93 |
-| DDE_Tnp_IS1 | 25,016 | 18,326 | 6,690 | 26.74 |
-| Rep_1 | 22,785 | 17,586 | 5,199 | 22.82 |
-| RitB | 20,724 | 15,990 | 4,734 | 22.84 |
-| RitA | 17,361 | 13,469 | 3,892 | 22.42 |
-| DDE_Tnp_1_7 | 15,693 | 11,578 | 4,115 | 26.22 |
-| DDE_2 | 15,422 | 11,686 | 3,736 | 24.23 |
-| Viral_Rep | 15,265 | 10,869 | 4,396 | 28.80 |
-| Phage_GPA | 14,482 | 10,308 | 4,174 | 28.82 |
-| Cyan | 12,763 | 10,937 | 1,826 | 14.31 |
-| Int_BPP-1 | 9,936 | 8,217 | 1,719 | 17.30 |
-| Transposase_21 | 9,934 | 3,641 | 6,293 | 63.35 |
-| TnpR | 4,276 | 3,621 | 655 | 15.32 |
-| Int_Brujita | 3,504 | 2,479 | 1,025 | 29.25 |
-| Myc | 2,706 | 2,145 | 561 | 20.73 |
-| Arch2 | 2,060 | 1,870 | 190 | 9.22 |
-| Gemini_AL1 | 1,369 | 813 | 556 | 40.61 |
-| TnpA | 1,239 | 947 | 292 | 23.57 |
-| Candidate | 1,185 | 1,130 | 55 | 4.64 |
-| IntKX | 714 | 482 | 232 | 32.49 |
-| Arch1 | 567 | 546 | 21 | 3.70 |
-| Int_Des | 248 | 227 | 21 | 8.47 |
-| Rep_N | 6 | 6 | 0 | 0.00 |
+| [Phage_integrase](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_integrase_MGnify_full_scaffold_lengths.png) | 4,939,935 | 3,820,415 | 1,119,520 | 22.66 |
+| [rve](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_MGnify_full_scaffold_lengths.png) | 1,785,610 | 1,415,338 | 370,272 | 20.74 |
+| [DDE_Tnp_1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_MGnify_full_scaffold_lengths.png) | 1,621,200 | 1,285,634 | 335,566 | 20.70 |
+| [ser_lsr](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/ser_lsr_MGnify_full_scaffold_lengths.png) | 1,023,022 | 748,730 | 274,292 | 26.81 |
+| [rve_3](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_3_MGnify_full_scaffold_lengths.png) | 923,932 | 741,416 | 182,516 | 19.75 |
+| [Relaxase](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Relaxase_MGnify_full_scaffold_lengths.png) | 856,660 | 619,425 | 237,235 | 27.69 |
+| [DDE_Tnp_IS66](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS66_MGnify_full_scaffold_lengths.png) | 650,414 | 506,273 | 144,141 | 22.16 |
+| [Transposase_20](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_20_MGnify_full_scaffold_lengths.png) | 641,081 | 502,279 | 138,802 | 21.65 |
+| [DEDD_Tnp_IS110](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DEDD_Tnp_IS110_MGnify_full_scaffold_lengths.png) | 639,767 | 494,191 | 145,576 | 22.75 |
+| [Transposase_mut](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_mut_MGnify_full_scaffold_lengths.png) | 624,199 | 487,932 | 136,267 | 21.83 |
+| [Int_Tn916](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Tn916_MGnify_full_scaffold_lengths.png) | 533,154 | 396,155 | 136,999 | 25.70 |
+| [rve_2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/rve_2_MGnify_full_scaffold_lengths.png) | 526,131 | 414,543 | 111,588 | 21.21 |
+| [Int_CTnDOT](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_CTnDOT_MGnify_full_scaffold_lengths.png) | 476,451 | 353,075 | 123,376 | 25.89 |
+| [DDE_Tnp_1_6](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_6_MGnify_full_scaffold_lengths.png) | 421,252 | 325,781 | 95,471 | 22.66 |
+| [DDE_Tnp_ISL3](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_ISL3_MGnify_full_scaffold_lengths.png) | 412,994 | 317,029 | 95,965 | 23.24 |
+| [PDDEXK_2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/PDDEXK_2_MGnify_full_scaffold_lengths.png) | 386,656 | 281,914 | 104,742 | 27.09 |
+| [OrfB_IS605](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/OrfB_IS605_MGnify_full_scaffold_lengths.png) | 378,600 | 281,479 | 97,121 | 25.65 |
+| [Mob_Pre](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Mob_Pre_MGnify_full_scaffold_lengths.png) | 365,130 | 261,641 | 103,489 | 28.34 |
+| [MobA_MobL](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/MobA_MobL_MGnify_full_scaffold_lengths.png) | 348,922 | 249,289 | 99,633 | 28.55 |
+| [huh_y1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/huh_y1_MGnify_full_scaffold_lengths.png) | 293,206 | 222,009 | 71,197 | 24.28 |
+| [DDE_Tnp_IS240](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS240_MGnify_full_scaffold_lengths.png) | 286,813 | 230,310 | 56,503 | 19.70 |
+| [DDE_3](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_3_MGnify_full_scaffold_lengths.png) | 264,405 | 210,147 | 54,258 | 20.52 |
+| [Xer](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Xer_MGnify_full_scaffold_lengths.png) | 257,240 | 209,728 | 47,512 | 18.47 |
+| [huh_y2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/huh_y2_MGnify_full_scaffold_lengths.png) | 206,632 | 161,390 | 45,242 | 21.89 |
+| [DDE_Tnp_1_4](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_4_MGnify_full_scaffold_lengths.png) | 205,569 | 166,277 | 39,292 | 19.11 |
+| [DDE_Tnp_1_3](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_3_MGnify_full_scaffold_lengths.png) | 174,046 | 136,842 | 37,204 | 21.38 |
+| [ser_ce](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/ser_ce_MGnify_full_scaffold_lengths.png) | 164,420 | 132,325 | 32,095 | 19.52 |
+| [DDE_Tnp_IS1595](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS1595_MGnify_full_scaffold_lengths.png) | 144,825 | 113,316 | 31,509 | 21.76 |
+| [DDE_5](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_5_MGnify_full_scaffold_lengths.png) | 143,160 | 111,636 | 31,524 | 22.02 |
+| [DDE_Tnp_1_2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_2_MGnify_full_scaffold_lengths.png) | 140,083 | 111,126 | 28,957 | 20.67 |
+| [cas1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/cas1_MGnify_full_scaffold_lengths.png) | 136,286 | 105,560 | 30,726 | 22.55 |
+| [Transposase_31](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_31_MGnify_full_scaffold_lengths.png) | 125,640 | 89,709 | 35,931 | 28.60 |
+| [DDE_Tnp_4](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_4_MGnify_full_scaffold_lengths.png) | 97,449 | 73,123 | 24,326 | 24.96 |
+| [DDE_Tnp_Tn3](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_Tn3_MGnify_full_scaffold_lengths.png) | 93,549 | 80,213 | 13,336 | 14.26 |
+| [ser_tn](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/ser_tn_MGnify_full_scaffold_lengths.png) | 49,099 | 36,926 | 12,173 | 24.79 |
+| [TrwC](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/TrwC_MGnify_full_scaffold_lengths.png) | 47,688 | 37,832 | 9,856 | 20.67 |
+| [Int_SXT](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_SXT_MGnify_full_scaffold_lengths.png) | 45,620 | 36,977 | 8,643 | 18.95 |
+| [DDE_Tnp_ISAZ013](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_ISAZ013_MGnify_full_scaffold_lengths.png) | 44,177 | 35,532 | 8,645 | 19.57 |
+| [DDE_Tnp_2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_2_MGnify_full_scaffold_lengths.png) | 41,757 | 33,832 | 7,925 | 18.98 |
+| [Integron](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Integron_MGnify_full_scaffold_lengths.png) | 35,907 | 28,541 | 7,366 | 20.51 |
+| [Tn7_Tnp_TnsA_N](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Tn7_Tnp_TnsA_N_MGnify_full_scaffold_lengths.png) | 35,393 | 30,462 | 4,931 | 13.93 |
+| [Int_P2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_P2_MGnify_full_scaffold_lengths.png) | 34,615 | 30,081 | 4,534 | 13.10 |
+| [DDE_1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_1_MGnify_full_scaffold_lengths.png) | 32,482 | 23,997 | 8,485 | 26.12 |
+| [Rep_2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Rep_2_MGnify_full_scaffold_lengths.png) | 29,710 | 23,122 | 6,588 | 22.17 |
+| [DDE_Tnp_1_5](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_5_MGnify_full_scaffold_lengths.png) | 28,222 | 23,734 | 4,488 | 15.90 |
+| [RitC](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/RitC_MGnify_full_scaffold_lengths.png) | 25,818 | 20,156 | 5,662 | 21.93 |
+| [DDE_Tnp_IS1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_IS1_MGnify_full_scaffold_lengths.png) | 25,016 | 18,326 | 6,690 | 26.74 |
+| [Rep_1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Rep_1_MGnify_full_scaffold_lengths.png) | 22,785 | 17,586 | 5,199 | 22.82 |
+| [RitB](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/RitB_MGnify_full_scaffold_lengths.png) | 20,724 | 15,990 | 4,734 | 22.84 |
+| [RitA](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/RitA_MGnify_full_scaffold_lengths.png) | 17,361 | 13,469 | 3,892 | 22.42 |
+| [DDE_Tnp_1_7](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_Tnp_1_7_MGnify_full_scaffold_lengths.png) | 15,693 | 11,578 | 4,115 | 26.22 |
+| [DDE_2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/DDE_2_MGnify_full_scaffold_lengths.png) | 15,422 | 11,686 | 3,736 | 24.23 |
+| [Viral_Rep](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Viral_Rep_MGnify_full_scaffold_lengths.png) | 15,265 | 10,869 | 4,396 | 28.80 |
+| [Phage_GPA](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Phage_GPA_MGnify_full_scaffold_lengths.png) | 14,482 | 10,308 | 4,174 | 28.82 |
+| [Cyan](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Cyan_MGnify_full_scaffold_lengths.png) | 12,763 | 10,937 | 1,826 | 14.31 |
+| [Int_BPP-1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_BPP-1_MGnify_full_scaffold_lengths.png) | 9,936 | 8,217 | 1,719 | 17.30 |
+| [Transposase_21](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Transposase_21_MGnify_full_scaffold_lengths.png) | 9,934 | 3,641 | 6,293 | 63.35 |
+| [TnpR](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/TnpR_MGnify_full_scaffold_lengths.png) | 4,276 | 3,621 | 655 | 15.32 |
+| [Int_Brujita](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Brujita_MGnify_full_scaffold_lengths.png) | 3,504 | 2,479 | 1,025 | 29.25 |
+| [Myc](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Myc_MGnify_full_scaffold_lengths.png) | 2,706 | 2,145 | 561 | 20.73 |
+| [Arch2](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Arch2_MGnify_full_scaffold_lengths.png) | 2,060 | 1,870 | 190 | 9.22 |
+| [Gemini_AL1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Gemini_AL1_MGnify_full_scaffold_lengths.png) | 1,369 | 813 | 556 | 40.61 |
+| [TnpA](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/TnpA_MGnify_full_scaffold_lengths.png) | 1,239 | 947 | 292 | 23.57 |
+| [Candidate](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Candidate_MGnify_full_scaffold_lengths.png) | 1,185 | 1,130 | 55 | 4.64 |
+| [IntKX](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/IntKX_MGnify_full_scaffold_lengths.png) | 714 | 482 | 232 | 32.49 |
+| [Arch1](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Arch1_MGnify_full_scaffold_lengths.png) | 567 | 546 | 21 | 3.70 |
+| [Int_Des](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Int_Des_MGnify_full_scaffold_lengths.png) | 248 | 227 | 21 | 8.47 |
+| [Rep_N](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/mgnify-model-lengths/Rep_N_MGnify_full_scaffold_lengths.png) | 6 | 6 | 0 | 0.00 |
 
 Summing model rows gives **20,936,176 protein–model memberships**, of which **4,771,861 lack links**. Those are overlapping memberships, not unique proteins. The deduplicated total above is the appropriate count of distinct missing MGYP accessions. All 68 models have MGnify hits.
 
@@ -1852,7 +1852,7 @@ The source counts and previously completed model results are independent checks.
 
 ### Scaffold-length distributions
 
-Model PNGs are grouped in the [MGnify model-length figure directory](https://github.com/tolstoy-cbb/deepclust-retrieval/tree/main/figures/mgnify-model-lengths).
+Full-hit length distributions for **all 68 models** are available in the [MGnify model-length figure directory](https://github.com/tolstoy-cbb/deepclust-retrieval/tree/main/figures/mgnify-model-lengths). Each model name in the table above links to its PNG. All returned links had positive scaffold lengths: no links were excluded because of an absent or invalid length.
 
 Each histogram counts a full scaffold **once per linked matching protein**;
 a scaffold shared by several selected proteins therefore contributes several
@@ -1881,6 +1881,8 @@ the first maximum-count bin onward. Equations, R² and fit ranges are printed on
 the PNGs. These are descriptive fits of histogram counts, not probability-density
 exponents or formal power-law tests. The sparse Int_Des tail includes one scaffold
 near 1.45 Mb; empty bins remain in the histogram but are excluded from its fit.
+Rep_N has only six selected proteins and 37 protein–scaffold links; its five-bin
+tail fit is descriptive and does not establish a population-level distribution.
 
 Earlier **representative-only** results remain a separate comparison:
 
