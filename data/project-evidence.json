@@ -3,7 +3,7 @@
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
     "MGnify_full_model_scaffold_reports": {
-      "status": "two_stage_lookups_running",
+      "status": "complete",
       "selection_config": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_length_selection.config.json",
       "source_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/summary.json",
       "models": [
@@ -905,6 +905,388 @@
           "database_queries": 0
         },
         "validation": "Saved histogram counts reconcile to 2,271,776 valid links; 1,415,338 mapped plus 370,272 missing equals 1,785,610 selected proteins; no repeated database query for regression; PNG visually reviewed."
+      },
+      "Phage_integrase_completed": {
+        "length_analysis": {
+          "started": "2026-11-15T22:18:44.314998-05:00",
+          "config": {
+            "hits": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+            "hits_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/summary.json",
+            "model": "Phage_integrase",
+            "protein_pattern": "Mgnify_MGYP(\\d+)",
+            "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
+            "move_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/vast_move.json",
+            "sqlite_cache_kib": 65536,
+            "progress_seconds": 30,
+            "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/receipt.json",
+            "selected_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/selected_proteins.tsv.gz",
+            "unresolved_proteins": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/unresolved_proteins.tsv.gz",
+            "length_counts": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/length_counts.tsv.gz",
+            "histogram_bins": 60,
+            "percentiles": [
+              25,
+              50,
+              75,
+              90,
+              95,
+              99
+            ],
+            "figure_inches": [
+              11,
+              7
+            ],
+            "dpi": 180,
+            "color": "#277da8",
+            "title": "Phage_integrase: MGnify full cluster-member scaffold lengths",
+            "metadata_release": "2026_07",
+            "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/Phage_integrase_MGnify_full_scaffold_lengths.png",
+            "selection_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/selection.json",
+            "protein_scope": "full cluster-member hits",
+            "lookup_strategy": "two_stage"
+          },
+          "counting_unit": "One count per selected protein–contig link; shared contigs counted once for each linked protein",
+          "stage": "complete",
+          "updated": "2026-11-15T23:08:47.602837-05:00",
+          "hits_sha256": "b233392439abc47a16a1797445300bbecbe3455e9600f67deadb37a356c5f72c",
+          "selected_hit_rows": 4939935,
+          "selected_proteins": 4939935,
+          "model_accessions": [
+            "PF00589.21"
+          ],
+          "input_threshold": "Model-specific GA sequence and domain bit-score cutoffs",
+          "sqlite_bytes": 479208833024,
+          "sqlite_mtime_ns": 1794756956203359395,
+          "sqlite_validation": "Copy size verified; full integrity check pending; no database checksum requested",
+          "link_query": "SELECT q.protein_id, l.contig_id FROM requested AS q CROSS JOIN links AS l ON l.protein_id=q.protein_id",
+          "link_query_plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN TABLE requested AS q"
+            ],
+            [
+              5,
+              0,
+              0,
+              "SEARCH TABLE links AS l USING PRIMARY KEY (protein_id=?)"
+            ]
+          ],
+          "proteins_with_links": 3820415,
+          "links_read": 6905603,
+          "distinct_contigs": 6598863,
+          "elapsed_seconds": 2978.9292954239063,
+          "link_lookup_seconds": 287.9291760418564,
+          "scaffold_query": "SELECT q.contig_id, q.weight, s.contig_length FROM requested_contigs AS q LEFT JOIN scaffolds AS s ON s.contig_id=q.contig_id",
+          "scaffold_query_plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN TABLE requested_contigs AS q"
+            ],
+            [
+              5,
+              0,
+              0,
+              "SEARCH TABLE scaffolds AS s USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ],
+          "contigs_read": 6598863,
+          "weighted_links_read": 6905603,
+          "scaffold_lookup_seconds": 2667.815451176837,
+          "lookup_seconds": 2978.9292885139585,
+          "proteins_with_valid_lengths": 3820415,
+          "proteins_without_links": 1119520,
+          "proteins_without_valid_lengths": 1119520,
+          "total_links": 6905603,
+          "invalid_length_links": 0,
+          "plotted_links": 6905603,
+          "stats": {
+            "minimum_bp": 135,
+            "maximum_bp": 6287658,
+            "mean_bp": 13693.813148540396,
+            "percentiles_bp": {
+              "25": 899.0,
+              "50": 1980.0,
+              "75": 6827.0,
+              "90": 29805.0,
+              "95": 63857.0,
+              "99": 196895.9600000009
+            }
+          },
+          "histogram_counts": [
+            1,
+            8,
+            1588,
+            3406,
+            2108,
+            1725,
+            1516,
+            418457,
+            551824,
+            483166,
+            445548,
+            422016,
+            400387,
+            381258,
+            342651,
+            309828,
+            287865,
+            276358,
+            288515,
+            216636,
+            187585,
+            173437,
+            160121,
+            146363,
+            136808,
+            127792,
+            120533,
+            113236,
+            104028,
+            98315,
+            90946,
+            88281,
+            79510,
+            72379,
+            65224,
+            58390,
+            51134,
+            43924,
+            36588,
+            30482,
+            23984,
+            17637,
+            13464,
+            10099,
+            7230,
+            4734,
+            3162,
+            1970,
+            1278,
+            749,
+            387,
+            258,
+            179,
+            145,
+            130,
+            116,
+            43,
+            24,
+            54,
+            23
+          ],
+          "histogram_edges_bp": [
+            135.0,
+            161.48654919933747,
+            193.1696709060002,
+            231.06891529319725,
+            276.4038648735737,
+            330.633380176247,
+            395.5025452946279,
+            473.09882399395616,
+            565.9192334596202,
+            676.95069731058,
+            809.7661636057097,
+            968.6395808820155,
+            1158.683432107624,
+            1386.013252337073,
+            1657.9444241812187,
+            1983.227583891168,
+            2372.33021332981,
+            2837.7734793478426,
+            3394.5351599205965,
+            4060.531623047392,
+            4857.194368301543,
+            5810.159683907202,
+            6950.093612231759,
+            8313.678770753068,
+            9944.794784005207,
+            11895.93031233015,
+            14229.872115955503,
+            17021.72550780392,
+            20361.331212396966,
+            24356.15640440555,
+            29134.752959309597,
+            34850.89420128957,
+            41688.52326724041,
+            49867.67232328107,
+            59651.54311177755,
+            71354.9766780479,
+            85354.58482916417,
+            102100.8693511394,
+            122132.71897605853,
+            146094.75060574917,
+            174758.05282563114,
+            209044.99922671635,
+            250058.93001852295,
+            299119.6570753326,
+            357805.9349539604,
+            428006.26458339026,
+            511979.66446866904,
+            612428.3650020742,
+            732584.7651553872,
+            876315.4497848172,
+            1048245.6147838181,
+            1253907.9040353813,
+            1499920.447677391,
+            1794199.830881091,
+            2146215.846392758,
+            2567296.2286733477,
+            3070991.175858757,
+            3673509.389711455,
+            4394239.665154572,
+            5256374.813930845,
+            6287658.0
+          ],
+          "png_sha256": "c300089d850245667498f3ae028f4297d5264906801225595f91511d59b8dfd8"
+        },
+        "regression": {
+          "config": {
+            "receipts": [
+              "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/receipt.json"
+            ],
+            "line_color": "#ce561c",
+            "line_width": 2.4,
+            "output_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/regression.json"
+          },
+          "regressions": [
+            {
+              "model": "Phage_integrase",
+              "slope": -1.0540316104570646,
+              "intercept": 9.30845683547403,
+              "r_squared": 0.8760433943500724,
+              "fitted_bins": 52,
+              "excluded_zero_bins": 0,
+              "peak_bin_1_based": 9,
+              "peak_bin_interval_bp": [
+                565.9192334596202,
+                676.95069731058
+              ],
+              "geometric_center_range_bp": [
+                618.9502562500146,
+                5748937.914937923
+              ],
+              "method": "Unweighted ordinary least squares: log10(link count per bin) = intercept + slope * log10(scaffold length in bp); geometric bin centers; all nonempty bins from first maximum-count bin onward",
+              "scope": "Descriptive regression of logarithmic-bin counts, not a fitted probability density or a power-law goodness-of-fit test",
+              "source_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/phage_integrase_mgnify_lengths/receipt.json",
+              "source_receipt_sha256": "9dd57844c6e4406291ac049413df28dffd5ffb5eee282d9c6031cbde98d0faee",
+              "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/Phage_integrase_MGnify_full_scaffold_lengths.png",
+              "png_sha256": "7f1a13cf59c2a296d7f615fd5dcfdd7462363f49299cb6c3ab2f0cba54b39be0"
+            }
+          ],
+          "database_queries": 0
+        },
+        "validation": "All 6,905,603 links have valid lengths; selected proteins reconcile as 3,820,415 mapped plus 1,119,520 missing; regression uses saved histogram; PNG visually reviewed."
+      },
+      "release_comparison": {
+        "deepclust_mgnify_release": "2022_05",
+        "deepclust_table_input_sequences": 1977479951,
+        "mgnify_2022_readme_sequences": 2477479951,
+        "source_count_difference": 500000000,
+        "count_difference_explanation": "Not established",
+        "deepclust_general_collection_window": "March-April 2022; table specifically labels MGnify 2022_05; exact download day unknown",
+        "lookup_release": "2026_07",
+        "portal_release_documented": "2026_07",
+        "sources": {
+          "deepclust_supplement": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41592-026-03030-z/MediaObjects/41592_2026_3030_MOESM1_ESM.pdf",
+          "table": "Supplementary Table 4",
+          "supplement_sha256": "a88f8bfcd41acd0c316bd85e3f9b83c4ed2c3c7cd29fa316db499e37787cc0cf",
+          "historical_readme": "https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2022_05/README.txt",
+          "portal_release": "https://docs.mgnify.org/src/docs/mgnify-proteins.html",
+          "api_coverage": "https://docs.mgnify.org/src/docs/mgnify-proteins-api.html"
+        },
+        "interpretation": "Historical protein IDs vs current occurrence links. Link absence, sequence-catalogue absence, representative API absence and unavailable DNA download are different findings."
+      },
+      "live_link_absence_sample": {
+        "checked": "2026-11-15T23:00:36.230632-05:00",
+        "sample": {
+          "selection": "First four absent and first two present among first 100 sorted Phage_integrase MGnify IDs; diagnostic sample, not random",
+          "missing": [
+            "MGYP000000000481",
+            "MGYP000000001964",
+            "MGYP000000002024",
+            "MGYP000000002395"
+          ],
+          "present": [
+            "MGYP000000001643",
+            "MGYP000000002099"
+          ]
+        },
+        "results": [
+          {
+            "accession": "MGYP000000000481",
+            "local_link": false,
+            "status": 404,
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000000481",
+            "redirects": [],
+            "detail": "Not Found",
+            "returned_accession": null,
+            "occurrences": 0
+          },
+          {
+            "accession": "MGYP000000001964",
+            "local_link": false,
+            "status": 404,
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000001964",
+            "redirects": [],
+            "detail": "Not Found",
+            "returned_accession": null,
+            "occurrences": 0
+          },
+          {
+            "accession": "MGYP000000002024",
+            "local_link": false,
+            "status": 404,
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000002024",
+            "redirects": [],
+            "detail": "Not Found",
+            "returned_accession": null,
+            "occurrences": 0
+          },
+          {
+            "accession": "MGYP000000002395",
+            "local_link": false,
+            "status": 404,
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000002395",
+            "redirects": [],
+            "detail": "Not Found",
+            "returned_accession": null,
+            "occurrences": 0
+          },
+          {
+            "accession": "MGYP000000001643",
+            "local_link": true,
+            "status": 404,
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000001643",
+            "redirects": [],
+            "detail": "Not Found",
+            "returned_accession": null,
+            "occurrences": 0
+          },
+          {
+            "accession": "MGYP000000002099",
+            "local_link": true,
+            "status": 404,
+            "url": "https://www.ebi.ac.uk/metagenomics/proteins/api/v1/protein/MGYP000000002099",
+            "redirects": [],
+            "detail": "Not Found",
+            "returned_accession": null,
+            "occurrences": 0
+          }
+        ],
+        "connectivity_control": {
+          "accession": "MGYP000261684433",
+          "status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "occurrences": 1
+        },
+        "missing_page_check": {
+          "accession": "MGYP000000000481",
+          "status": 404,
+          "url": "https://www.ebi.ac.uk/metagenomics/proteins/MGYP000000000481/"
+        }
       }
     },
     "Recombinase_full_model_score_distributions": {
