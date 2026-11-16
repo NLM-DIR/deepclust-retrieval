@@ -8,18 +8,55 @@ if __package__ in (None, ""):
 import time
 import threading
 import re
+import json
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_EXCEPTION
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit, parse_qs
 
 from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
-from scripts.deepclust.providers.img.img_request_retry import configure
+from scripts.deepclust.providers.img.img_request_retry import configure, retry_delays
 from scripts.deepclust.providers.img.img_html_table import table_records
 from scripts.deepclust.providers.img.img_scaffold_web import ImgWeb, Page, safe_url
 from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
-def discover_taxa(cfg, settings, rows, cache):
+def discover_taxa(cfg, settings, rows, cache, failures=None):
+    """Discover taxa with per-batch failure isolation for batch entry points.
+
+    Supplying a failure dictionary keeps unsuccessful lookups distinct from
+    valid empty results. Without it, diagnostic callers retain strict exceptions.
+    """
+    if failures is None:
+        return _discover_taxa_request(cfg, settings, rows, cache)
+    size = cfg['mapping_batch_size']
+    if type(size) is not int or size < 1:
+        raise ValueError('Taxon discovery requires a positive configured batch size')
+    delays = retry_delays(cfg, 'retry_delays_seconds')
+    result = {row['protein']: set() for row in rows}
+    for start in range(0, len(rows), size):
+        group = rows[start:start+size]
+        for attempt in range(len(delays)+1):
+            try:
+                result.update(_discover_taxa_request(cfg, settings, group, cache))
+                break
+            except Unresolved as error:
+                if error.reason in ('html_table_unrecognized', 'html_table_incomplete', 'service_unavailable') and attempt < len(delays):
+                    print(json.dumps(dict(provider='jgi', stage='taxon_batch_retry',
+                        proteins=len(group), reason=error.reason, retry=attempt+1,
+                        delay_seconds=delays[attempt])), flush=True)
+                    time.sleep(delays[attempt])
+                    continue
+                for row in group:
+                    failures[row['protein']] = error.reason
+                if error.reason == 'browser_auth_required':
+                    for row in rows[start+size:]:
+                        failures[row['protein']] = error.reason
+                    return result
+                break
+    return result
+
+
+def _discover_taxa_request(cfg, settings, rows, cache):
     """Resolve missing taxa through IMG Gene ID search, preserving exact evidence.
 
     The source-controlled query mirrors IMG's search form and geneSearch.js.

@@ -29,6 +29,37 @@ def record(native=NATIVE, taxon='12'):
 
 
 class TaxonDiscoveryTests(unittest.TestCase):
+    def test_unreadable_batch_retried_then_success_is_returned(self):
+        failures={};cfg=dict(self.cfg,retry_delays_seconds=[3])
+        with patch('scripts.deepclust.providers.img.img_batch_mapping._discover_taxa_request',
+                   side_effect=[Unresolved('html_table_unrecognized','fixture'), {PROTEIN:{'12'}}]) as request, \
+             patch('scripts.deepclust.providers.img.img_batch_mapping.time.sleep') as sleep:
+            self.assertEqual(discover_taxa(cfg,SETTINGS,[ROW],self.cache,failures=failures),{PROTEIN:{'12'}})
+        self.assertEqual(request.call_count,2);sleep.assert_called_once_with(3)
+        self.assertEqual(failures,{})
+
+    def test_exhausted_batch_does_not_hide_successes_or_skip_later_batches(self):
+        rows=[dict(ROW,protein='P'+str(i),native='G'+str(i)) for i in range(6)]
+        cfg=dict(self.cfg,mapping_batch_size=2,retry_delays_seconds=[0,0]);calls=[];failures={}
+        def request(config,settings,group,cache):
+            calls.append([r['protein'] for r in group])
+            if group[0]['protein']=='P2':raise Unresolved('html_table_unrecognized','fixture')
+            return {r['protein']:{'12'} for r in group}
+        with patch('scripts.deepclust.providers.img.img_batch_mapping._discover_taxa_request',side_effect=request):
+            result=discover_taxa(cfg,SETTINGS,rows,self.cache,failures=failures)
+        self.assertEqual(calls,[['P0','P1'],['P2','P3'],['P2','P3'],['P2','P3'],['P4','P5']])
+        self.assertEqual(failures,{'P2':'html_table_unrecognized','P3':'html_table_unrecognized'})
+        self.assertEqual([p for p,taxa in result.items() if taxa],['P0','P1','P4','P5'])
+
+    def test_auth_failure_stops_remaining_discovery_batches_without_retry(self):
+        rows=[dict(ROW,protein='P'+str(i),native='G'+str(i)) for i in range(3)];failures={}
+        with patch('scripts.deepclust.providers.img.img_batch_mapping._discover_taxa_request',
+                   side_effect=Unresolved('browser_auth_required','fixture')) as request:
+            result=discover_taxa(dict(self.cfg,retry_delays_seconds=[0]),SETTINGS,rows,self.cache,failures=failures)
+        self.assertEqual(request.call_count,1)
+        self.assertEqual(failures,{r['protein']:'browser_auth_required' for r in rows})
+        self.assertTrue(all(not x for x in result.values()))
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

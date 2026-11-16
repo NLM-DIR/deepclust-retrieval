@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import sqlite3
 import tempfile
+import threading
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch, Mock
@@ -13,6 +15,42 @@ from scripts.deepclust.retrieval import metadata_mapping as m
 
 
 class MetadataMappingTests(unittest.TestCase):
+    def test_img_entry_point_uses_configured_parallel_batches_and_discovers_taxa(self):
+        for workers in (1, 5, 10):
+            with self.subTest(workers=workers), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                options = dict(mapping_cache=str(root/'img.sqlite'), cache_timeout_seconds=30,
+                    project_cache=str(root/'projects'), catalogue=str(root/'catalogue.sqlite'),
+                    mapping=dict(mapping_workers=workers, mapping_batch_size=50,
+                        source_settings=str(Path(m.__file__).parents[1]/'source_releases.json')))
+                path=root/'img.json';path.write_text(json.dumps(options))
+                cfg=self.config();cfg['providers']['jgi']=dict(config=str(path))
+                sizes=[]; state=dict(active=0, peak=0); lock=threading.Lock()
+                class FakeBatch:
+                    def __init__(self, *args): pass
+                    def map_rows(self, rows):
+                        with lock:
+                            sizes.append(len(rows));state['active']+=1
+                            state['peak']=max(state['peak'],state['active'])
+                        time.sleep(0.03)
+                        with lock: state['active']-=1
+                        return [dict(row=r, links=[dict(scaffold='S'+r['native'],length=100,url='https://example.org/')]) for r in rows]
+                    def close(self): pass
+                def taxa(proteins, *args):
+                    return {p:dict(protein=p,native=p,taxon='' if p=='P0' else '1',reason='unknown') for p in proteins}
+                with patch('scripts.deepclust.providers.img.img_project_cache.ProjectCache'), \
+                     patch('scripts.deepclust.providers.img.retrieve_img_batch.resolve_taxa',side_effect=taxa), \
+                     patch('scripts.deepclust.providers.img.img_batch_mapping.discover_taxa',return_value={'P0':{'1'}}) as discover, \
+                     patch('scripts.deepclust.providers.img.img_batch_mapping.BatchMapper',FakeBatch):
+                    status,report=self.execute(root,[('P'+str(i),'jgi') for i in range(511)],cfg)
+                self.assertEqual(status,0)
+                self.assertEqual(report['providers']['jgi']['mapped_with_length'],511)
+                self.assertEqual(sum(sizes),511)
+                self.assertEqual(max(sizes),50)
+                self.assertGreater(state['peak'],1 if workers>1 else 0)
+                self.assertLessEqual(state['peak'],workers)
+                discover.assert_called_once()
+
     def config(self):
         return dict(contact_email='fixture@example.org', max_parallel_providers=2, progress_seconds=1,
             sources_file=None, defaults_file=None, mapping_only=dict(batch_size=50,cache_timeout_seconds=30),

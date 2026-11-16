@@ -2,6 +2,398 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_mapping_parallel_performance_20261116": {
+      "status": "complete",
+      "updated": "2026-11-16T17:06:52.382130+00:00",
+      "repository_base_commit": "067a8f200b514637abf489f602bae14daac778e5",
+      "entry_point": "retrieve_nucleotides.py --mapping-only",
+      "batch_size": 50,
+      "storage": {
+        "run_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance",
+        "common_IMG_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
+        "common_metadata_cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache",
+        "sequence_downloads": 0,
+        "cache_deleted": false
+      },
+      "local_taxon_lookup": {
+        "proteins": 21,
+        "before_seconds": 90.781,
+        "after_seconds": 0.605,
+        "scope": "local cached taxon lookup only; not live IMG mapping throughput",
+        "original_query_plan": "relationship_native (provider=?)",
+        "corrected_query_plan": "relationship_protein (provider=? AND protein=?)"
+      },
+      "uncached_preflight": {
+        "Int_Des": {
+          "total": 975,
+          "cached": 0,
+          "uncached": 975,
+          "unknown_taxa": 122,
+          "preflight_seconds": 27.679,
+          "cached_proteins": []
+        },
+        "Arch1": {
+          "total": 1612,
+          "cached": 5,
+          "uncached": 1607,
+          "unknown_taxa": 265,
+          "preflight_seconds": 75.309,
+          "cached_proteins": [
+            "Environmental_JGI_Aquatic_GSLSAAI_01127080",
+            "Environmental_JGI_Aquatic_GSLSAAI_01660340",
+            "Environmental_JGI_Aquatic_Ga0136571_1121051",
+            "Environmental_JGI_Aquatic_SL_5KL_010_BRINEDRAFT_100359702",
+            "Environmental_JGI_NON_Aquatic_Ga0102962_11564611"
+          ]
+        }
+      },
+      "taxon_response_failure": {
+        "affected_proteins": 169,
+        "failed_batch_proteins": 50,
+        "unattempted_proteins": 119,
+        "HTTP_status": 200,
+        "failed_response_bytes": 29355,
+        "failed_response_seconds": 61.699,
+        "original_response_body_retained": false,
+        "repeat_response_bytes": 77919,
+        "repeat_response_seconds": 29.596,
+        "repeat_has_paginated_table": true,
+        "exact_server_cause": "unknown; incomplete response suspected, not proven",
+        "fix": "per-batch bounded table retries and failure isolation; continue subsequent batches",
+        "all_169_recovered": true
+      },
+      "fixtures": {
+        "preceding_regression_suite": {
+          "passed": 19,
+          "seconds": 256.283
+        },
+        "final_taxon_and_entry_point_suite": {
+          "passed": 13,
+          "seconds": 38.693,
+          "log": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/taxon_regression.log",
+          "sha256": "d963ba99d76d516da3ec97f669954318f99de5f54df054b4ce0be0ed22803b55"
+        },
+        "taxon_index_fixture": "passed separately and in final suite"
+      },
+      "tested_files": {
+        "scripts/deepclust/retrieval/metadata_mapping.py": "056ce873c8897a2f3dda8be81c5ed6d9738b8b226245969449165bf15ad1404e",
+        "scripts/deepclust/providers/img/retrieve_img_batch.py": "3eb8943a61ab0de2b6a3001834ea9da361513284e42199b3f4ad5871bf493163",
+        "scripts/deepclust/providers/img/img_batch_mapping.py": "d566b77d72e8688697fb27f2f77f831a781ea3549a2cd07ccf6d84244ecbb2ac",
+        "tests/test_metadata_mapping.py": "e07f118fb80118caf5c7f597d5d1de146b8c215dbd002508107420ea1f95dc2d",
+        "tests/test_img_batch_retrieval.py": "29f4dba3bde157ef308587de7d6b9a6b21642a204ffe254531898efd2135728f",
+        "tests/test_img_taxon_discovery.py": "2a499ed1dda81014df8675646a2484091a9f609948086d03e17076189989da46"
+      },
+      "fixture_inventory": {
+        "tests/test_metadata_mapping.py": [
+          "test_img_entry_point_uses_configured_parallel_batches_and_discovers_taxa",
+          "test_thousands_batch_restart_duplicates_and_bounded_file_count",
+          "test_transient_batch_failure_retries_only_incomplete_on_resume",
+          "test_partial_metadata_survives_failure_and_conflicting_lengths_rejected",
+          "test_plan_no_files_and_changed_request_refused",
+          "test_missing_provider_configuration_file_does_not_abort_other_providers",
+          "test_invalid_lengths_rejected_without_rounding",
+          "test_metadata_client_prohibits_download_and_dna_efetch",
+          "test_exact_ncbi_version_and_full_summary_length_only",
+          "test_mgnify_does_not_use_cds_span_as_length",
+          "test_mgnify_complete_index_multiple_occurrences_no_http",
+          "test_nr_public_precedes_internal_and_preserves_union",
+          "test_auth_failure_stops_further_live_batches"
+        ],
+        "tests/test_img_batch_retrieval.py": [
+          "test_taxon_lookup_uses_protein_index_and_preserves_ambiguity",
+          "test_both_caches_failures_duplicates_and_every_input_accounted_for",
+          "test_import_requires_whole_record_and_exact_digest_and_handles_new_input_sets"
+        ],
+        "tests/test_img_taxon_discovery.py": [
+          "test_unreadable_batch_retried_then_success_is_returned",
+          "test_exhausted_batch_does_not_hide_successes_or_skip_later_batches",
+          "test_auth_failure_stops_remaining_discovery_batches_without_retry",
+          "test_exact_search_persists_taxon_name_and_genome_before_scaffold_mapping",
+          "test_auth_failure_prevents_search_and_negative_cache",
+          "test_missing_and_ambiguous_are_distinct",
+          "test_wrong_identity_or_link_never_enters_cache",
+          "test_numeric_gene_uses_only_its_official_same_origin_genome_link",
+          "test_batch_driver_discovers_maps_exports_and_reuses_without_http"
+        ],
+        "tests/test_img_batch_mapping.py": [
+          "test_three_concurrent_batches_retain_successes_when_another_fails",
+          "test_rejects_wrong_identity_length_and_link",
+          "test_paginated_batch_then_reuse_without_http",
+          "test_missing_inputs_skipped_and_valid_returned_mapping_retained"
+        ]
+      },
+      "distinct_fixture_tests": 29,
+      "live_results": {
+        "IntKX_w5": {
+          "final_report": {
+            "input_rows": 399,
+            "unique_proteins": 399,
+            "mapping_rows": 398,
+            "providers": {
+              "jgi": {
+                "proteins": 399,
+                "mapped_with_length": 398,
+                "unresolved": 1,
+                "incomplete_metadata_lookup": 1
+              }
+            },
+            "nucleotide_sequences_downloaded": 0,
+            "translation_performed": false,
+            "output_sha256": {
+              "protein_to_nucleotide.tsv": "ce0a0837a0cbe223f41ce7b913ad7e5361beef89e87eebedad3280ed14c4438b",
+              "unresolved.tsv": "fb059491d7d5113a2955263744c491684bd231c7f2f2284e50e86ea7ccacd44a"
+            },
+            "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census",
+            "finished": "2026-11-16T11:44:02.791239-05:00",
+            "input_sha256": "db44e496ccfc2dec633d81bab20d3d64fd3d495bee22f577f43a5883c4764e73",
+            "config_sha256": "8db09fd4c7ae01d6ff1d1a73d7f7834a89e444e74c3a5a0d3d96e8376c5fad61",
+            "code_sha256": "1a538dcc77516b42017685e07847a4c88e27cf35de5cea17ac099b963101ce8c",
+            "policy": "metadata_only_v1",
+            "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_metadata.sqlite",
+            "status": "finished_with_unresolved"
+          },
+          "final_unresolved_reasons": {
+            "mapping_unverified": 1
+          },
+          "initial_pass": {
+            "status": {
+              "input_rows": 399,
+              "unique_proteins": 399,
+              "mapping_rows": 398,
+              "providers": {
+                "jgi": {
+                  "proteins": 399,
+                  "mapped_with_length": 398,
+                  "unresolved": 1,
+                  "incomplete_metadata_lookup": 1
+                }
+              },
+              "nucleotide_sequences_downloaded": 0,
+              "translation_performed": false,
+              "output_sha256": {
+                "protein_to_nucleotide.tsv": "ce0a0837a0cbe223f41ce7b913ad7e5361beef89e87eebedad3280ed14c4438b",
+                "unresolved.tsv": "fb059491d7d5113a2955263744c491684bd231c7f2f2284e50e86ea7ccacd44a"
+              },
+              "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census",
+              "finished": "2026-11-16T11:44:02.791239-05:00",
+              "input_sha256": "db44e496ccfc2dec633d81bab20d3d64fd3d495bee22f577f43a5883c4764e73",
+              "config_sha256": "8db09fd4c7ae01d6ff1d1a73d7f7834a89e444e74c3a5a0d3d96e8376c5fad61",
+              "code_sha256": "1a538dcc77516b42017685e07847a4c88e27cf35de5cea17ac099b963101ce8c",
+              "policy": "metadata_only_v1",
+              "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_metadata.sqlite",
+              "status": "finished_with_unresolved"
+            },
+            "elapsed_seconds": 133.499,
+            "stage_seconds": {
+              "local_taxon_seconds": 9.363,
+              "taxon_discovery_seconds": 27.031,
+              "scaffold_mapping_seconds": 89.043
+            },
+            "peak_simultaneous_requests": 5,
+            "http_requests": 22,
+            "HTTP_status_counts": {
+              "200": 22
+            },
+            "live_scaffold_lookup_proteins": null,
+            "scaffold_cache_hits": null,
+            "mapping_stage_proteins_per_minute": null
+          },
+          "artifacts": {
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/config.json": "8db09fd4c7ae01d6ff1d1a73d7f7834a89e444e74c3a5a0d3d96e8376c5fad61",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/img.config.json": "fdd94f124739718dec897e7b0c767e3d99c6b954d2f9e14954c51927ece2bdc2",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/results/request.json": "7782d5e96b88afa63be37e31879757ba51ca7c9946e04763c0ef96972d196b3a",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/results/report.json": "8640490aec621d98d67a7323ec3d3997b16939d39c5843406645ab3d185aec83",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/results/protein_to_nucleotide.tsv": "ce0a0837a0cbe223f41ce7b913ad7e5361beef89e87eebedad3280ed14c4438b",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/results/unresolved.tsv": "fb059491d7d5113a2955263744c491684bd231c7f2f2284e50e86ea7ccacd44a",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/img_requests.jsonl": "8118c1c9ac9eb7fd08294006254064d890aec54bed90912b0cd49a9b1b42e8a0",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/IntKX_w5/run.log": "258918a0fff8bf7b7e4367b9e2779a2189117592f011ab33c823659e34d3cb02"
+          }
+        },
+        "Int_Des_w5": {
+          "final_report": {
+            "input_rows": 975,
+            "unique_proteins": 975,
+            "mapping_rows": 972,
+            "providers": {
+              "jgi": {
+                "proteins": 975,
+                "mapped_with_length": 972,
+                "unresolved": 3,
+                "incomplete_metadata_lookup": 3
+              }
+            },
+            "nucleotide_sequences_downloaded": 0,
+            "translation_performed": false,
+            "output_sha256": {
+              "protein_to_nucleotide.tsv": "c45417f654f126333bf472e56b1f99f2afe0b1c607363b97c1f34fe89600225e",
+              "unresolved.tsv": "03f3e5ec8d52c992c36d3aa1e608f507eff05455d66c94b8bef9a35649472bd2"
+            },
+            "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census",
+            "finished": "2026-11-16T11:49:49.861314-05:00",
+            "input_sha256": "7692f794540e01ee7407c6ac71f310e8de9ffd88640fd8d8281792682e08ad08",
+            "config_sha256": "53daeae6fb222230c04b8e408a473b556f1220c7c54178a41ba7d0ce6446cd61",
+            "code_sha256": "46878eee7dc98285916f944d8905747876c613f3d5e70fb525c45e5f1af0240d",
+            "policy": "metadata_only_v1",
+            "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_metadata.sqlite",
+            "status": "finished_with_unresolved"
+          },
+          "final_unresolved_reasons": {
+            "protein_not_returned_by_gene_search": 3
+          },
+          "initial_pass": {
+            "status": {
+              "input_rows": 975,
+              "unique_proteins": 975,
+              "mapping_rows": 972,
+              "providers": {
+                "jgi": {
+                  "proteins": 975,
+                  "mapped_with_length": 972,
+                  "unresolved": 3,
+                  "incomplete_metadata_lookup": 3
+                }
+              },
+              "nucleotide_sequences_downloaded": 0,
+              "translation_performed": false,
+              "output_sha256": {
+                "protein_to_nucleotide.tsv": "c45417f654f126333bf472e56b1f99f2afe0b1c607363b97c1f34fe89600225e",
+                "unresolved.tsv": "03f3e5ec8d52c992c36d3aa1e608f507eff05455d66c94b8bef9a35649472bd2"
+              },
+              "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census",
+              "finished": "2026-11-16T11:49:49.861314-05:00",
+              "input_sha256": "7692f794540e01ee7407c6ac71f310e8de9ffd88640fd8d8281792682e08ad08",
+              "config_sha256": "53daeae6fb222230c04b8e408a473b556f1220c7c54178a41ba7d0ce6446cd61",
+              "code_sha256": "46878eee7dc98285916f944d8905747876c613f3d5e70fb525c45e5f1af0240d",
+              "policy": "metadata_only_v1",
+              "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_metadata.sqlite",
+              "status": "finished_with_unresolved"
+            },
+            "elapsed_seconds": 252.01,
+            "stage_seconds": {
+              "local_taxon_seconds": 23.189,
+              "taxon_discovery_seconds": 55.823,
+              "scaffold_mapping_seconds": 154.664
+            },
+            "peak_simultaneous_requests": 5,
+            "http_requests": 51,
+            "HTTP_status_counts": {
+              "200": 51
+            },
+            "live_scaffold_lookup_proteins": 972,
+            "scaffold_cache_hits": 0,
+            "mapping_stage_proteins_per_minute": 377.08
+          },
+          "artifacts": {
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/config.json": "53daeae6fb222230c04b8e408a473b556f1220c7c54178a41ba7d0ce6446cd61",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/img.config.json": "9b710ee2c3e7924f9943d22feb4db03d3272f9d32d6856d79ec09a53f0c13b56",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/results/request.json": "f522465eb5fea4d6d12bb4a27d0de7cdb99e792f92d9f3eea6440e7a34752652",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/results/report.json": "e3f6c3972d86cef32096932fcbcdc5d98a61902f41f97939cf725d8c3b2de520",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/results/protein_to_nucleotide.tsv": "c45417f654f126333bf472e56b1f99f2afe0b1c607363b97c1f34fe89600225e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/results/unresolved.tsv": "03f3e5ec8d52c992c36d3aa1e608f507eff05455d66c94b8bef9a35649472bd2",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/img_requests.jsonl": "787ec9f645264a1c561edbbb7825a390dc357be5bcb8992430e48faa58faa2c9",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Int_Des_w5/run.log": "e9c28f053d978a2cf16f7c65c622a5b661948e77d4463b220ea35245aa66e3d7"
+          }
+        },
+        "Arch1_w10": {
+          "final_report": {
+            "input_rows": 1607,
+            "unique_proteins": 1607,
+            "mapping_rows": 1607,
+            "providers": {
+              "jgi": {
+                "proteins": 1607,
+                "mapped_with_length": 1607
+              }
+            },
+            "nucleotide_sequences_downloaded": 0,
+            "translation_performed": false,
+            "output_sha256": {
+              "protein_to_nucleotide.tsv": "6e2f3d8d823c5e88f75cbcfbcfe76bc8045407352e6f6908a307158126531796",
+              "unresolved.tsv": "fbaca73b8f484fd177c5702909e98029389f340a23995144eb0edceb88dc9741"
+            },
+            "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census",
+            "finished": "2026-11-16T12:05:18.824754-05:00",
+            "input_sha256": "3a07ed044c70408b8f5c2af9d96527c3f27b91c9ee2871083827f21096cddc0e",
+            "config_sha256": "838a181ec84f2ebfaf70cb7cb4584854350b631425776708771f114d0d502f7e",
+            "code_sha256": "056ce873c8897a2f3dda8be81c5ed6d9738b8b226245969449165bf15ad1404e",
+            "policy": "metadata_only_v1",
+            "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_metadata.sqlite",
+            "status": "complete"
+          },
+          "final_unresolved_reasons": {},
+          "initial_pass": {
+            "status": {
+              "updated": "2026-11-16T11:55:21.669375-05:00",
+              "active_providers": [],
+              "input_rows": 1607,
+              "unique_proteins": 1607,
+              "mapping_rows": 1438,
+              "providers": {
+                "jgi": {
+                  "proteins": 1607,
+                  "mapped_with_length": 1438,
+                  "unresolved": 169,
+                  "incomplete_metadata_lookup": 169
+                }
+              },
+              "nucleotide_sequences_downloaded": 0,
+              "translation_performed": false,
+              "output_sha256": {
+                "protein_to_nucleotide.tsv": "f981dacecceeb047939f37eb445a57dde7a18c47114530cb9d57757290a27600",
+                "unresolved.tsv": "76f63b4052296697a15edcfcb5450c4dce5cfb0f9c84b007d5e4bf508abb8c42"
+              },
+              "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census"
+            },
+            "elapsed_seconds": -414.586,
+            "stage_seconds": {
+              "local_taxon_seconds": 28.927,
+              "taxon_discovery_seconds": 95.304,
+              "scaffold_mapping_seconds": 175.355
+            },
+            "peak_simultaneous_requests": 10,
+            "http_requests": 67,
+            "HTTP_status_counts": {
+              "200": 67
+            },
+            "live_scaffold_lookup_proteins": 1438,
+            "scaffold_cache_hits": 0,
+            "mapping_stage_proteins_per_minute": 492.03
+          },
+          "artifacts": {
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/config.json": "838a181ec84f2ebfaf70cb7cb4584854350b631425776708771f114d0d502f7e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/img.config.json": "743a61d703aa72ddc77b33620a92e7b9a13b722511b0d22c16ab654fc29a002e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/results/request.json": "c278c3ff108cdf7fcc9629939edafbc26df18bf1f5577adf08ddeb3c8f108ccd",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/results/report.json": "299fdfe43067d7e718fa5fb360d280bf78ffdc81f9a800a8a6363887b005d28e",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/results/protein_to_nucleotide.tsv": "6e2f3d8d823c5e88f75cbcfbcfe76bc8045407352e6f6908a307158126531796",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/results/unresolved.tsv": "fbaca73b8f484fd177c5702909e98029389f340a23995144eb0edceb88dc9741",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/img_requests.jsonl": "7c2174ac4e10d423d3b1d70f129e075270658d62779f66c65c7419fbe13abeb8",
+            "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/initial_run.log": "0f57de0aa627f053fbe81a7becc7ffc837f5661428b88df3e51a26ce1c71b1d5"
+          },
+          "recovery": {
+            "only_unresolved_proteins_reprocessed": 169,
+            "previously_mapped_reused": 1438,
+            "newly_mapped": 169,
+            "scaffold_cache_hits_in_recovery": 0,
+            "initial_process_exit": 143,
+            "initial_outputs_checkpointed": true,
+            "final_completion_receipt_written": true,
+            "artifacts": {
+              "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/initial_status.json": "8fab628c9096c77b99aee1d1d669c91be80c1790ec81307f8e0d465fed662ea4",
+              "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/resume.log": "52551ec0abbe06bda4df1214ac606d4752cb292a13ff32c588d2933d06023c68",
+              "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/img_mapping_performance/Arch1_w10/taxon_response_diagnostic.html": "a7e950936c06a6195646579d0f90a34a6721966ce75fa72cc5d905fccf56981f"
+            }
+          }
+        }
+      },
+      "comparison_limits": "Different model inputs and taxon-discovery needs; timings are observational, not a controlled same-input concurrency speedup. Local scaffold cache was empty for Int_Des and the selected Arch1 inputs. Remote IMG server cache state is unknown. Arch1 initial failure/recovery is reported separately.",
+      "documentation": {
+        "docs/img-retrieval-validation.md": "09e6f16a61f07d483c8e7219b94802fea6439b42aba23aa6ba539a3939766d97",
+        "docs/project-report.md": "af7f406da5b5109d7b29c5569330fb5a8fbdb91d3232c5806fc9e0440f82f56d",
+        "reports/img-retrieval-validation.pdf": "39f0d1ed10cff104a85f16e550c433a8158dc64629757f9f22719ad594ac0bf0",
+        "reports/sections/08-img-m.pdf": "0d13021ba300b4d7d29bf012421e6914892a1da2f02a672a6714b7a8e6622bcb",
+        "reports/project_report.pdf": "54c18160530d65a337bfe05a920c595370f36834caf6c2d81fecbbe413944a53"
+      }
+    },
     "MGnify_full_model_scaffold_reports": {
       "status": "complete",
       "selection_config": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_length_selection.config.json",

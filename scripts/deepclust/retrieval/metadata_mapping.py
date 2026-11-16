@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import time
 from types import SimpleNamespace
 from urllib.parse import urlencode, urlsplit, parse_qsl, urlunsplit
 
@@ -213,38 +214,51 @@ def img(proteins, settings, client, cfg, sources):
     from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
     from scripts.deepclust.providers.img.img_project_cache import ProjectCache
     from scripts.deepclust.providers.img.retrieve_img_batch import resolve_taxa
-    from scripts.deepclust.providers.img.img_batch_mapping import BatchMapper, discover_taxa
+    from scripts.deepclust.providers.img.img_batch_mapping import ParallelBatchMapper, discover_taxa
     options = json.loads(Path(settings['config']).read_text())
     mapping_cfg = options['mapping']
     controls = json.loads(Path(mapping_cfg['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
     results = {}
     cache = MappingCache(options['mapping_cache'], options['cache_timeout_seconds'])
     projects = ProjectCache(options['project_cache'], readonly=True)
+    started = time.monotonic()
+    def progress(stage, **counts):
+        print(json.dumps(dict(provider='jgi', stage=stage, proteins=len(proteins),
+            elapsed_seconds=round(time.monotonic()-started, 3), **counts)), flush=True)
     try:
         resolved = resolve_taxa(proteins, cache, projects, options['catalogue'])
         unknown = [r for r in resolved.values() if not r['taxon'] and r['reason'] != 'taxon_ambiguous']
+        progress('local_taxa_resolved', unknown_taxa=len(unknown))
         if unknown:
             try:
-                discovered = discover_taxa(mapping_cfg, controls, unknown, cache)
+                discovery_failures = {}
+                discovered = discover_taxa(mapping_cfg, controls, unknown, cache, failures=discovery_failures)
                 for r in unknown:
                     taxa = discovered[r['protein']]
                     if len(taxa) == 1: r['taxon'] = next(iter(taxa))
-                    else: r['reason'] = 'taxon_ambiguous' if taxa else 'protein_not_returned_by_gene_search'
+                    else: r['reason'] = 'taxon_ambiguous' if taxa else discovery_failures.get(r['protein'], 'protein_not_returned_by_gene_search')
             except Exception as e:
                 for r in unknown: r['reason'] = failure(e)
+            progress('taxon_discovery_finished')
         pending = []
         for p, row in resolved.items():
             if row['taxon']: pending.append(row)
             else: results[p] = outcome(reason=row['reason'], complete=False)
-        mapper = BatchMapper(mapping_cfg, controls)
+        mapper = ParallelBatchMapper(mapping_cfg, controls)
         try:
-            if pending:
-                for value in mapper.map_rows(pending):
+            window = mapping_cfg['mapping_batch_size'] * mapping_cfg['mapping_workers']
+            for start in range(0, len(pending), window):
+                mapped = mapper.map_rows(pending[start:start+window])
+                for value in mapped:
                     row = value['row']
                     records = [record(r['scaffold'], r.get('length'), 'genomic_scaffold',
                         dict(method='IMG_official_identifier_relationship', source=r['url']), taxon=row['taxon'])
                         for r in value['links']]
                     results[row['protein']] = outcome(records, value.get('reason', ''), bool(records))
+                cached = sum(bool(v.get('mapping_cache_hit')) for v in mapped)
+                progress('scaffold_mapping_finished', processed=min(start+window, len(pending)),
+                    cached_proteins=cached, live_proteins=len(mapped)-cached,
+                    mapping_workers=mapping_cfg['mapping_workers'])
         except Exception as e:
             # BatchMapper persists successful positives before raising; retry reads them.
             for row in pending:
@@ -381,6 +395,13 @@ def worker(provider, proteins, cfg, sources, defaults, cache_root, scope, output
         raise ValueError('Provider mapping_batch_size must be a positive integer')
     blocked = None
     try:
+        if provider == 'jgi' and settings and settings.get('enabled', True):
+            mapping = json.loads(Path(settings['config']).read_text())['mapping']
+            for key in ('mapping_batch_size', 'mapping_workers'):
+                if type(mapping[key]) is not int or mapping[key] < 1:
+                    raise ValueError('IMG ' + key + ' must be a positive integer')
+            # One provider window must feed all configured HTTP batch workers.
+            size = mapping['mapping_batch_size'] * mapping['mapping_workers']
         if provider == 'mgnify' and settings and settings.get('enabled', True):
             prepare_mgnify(proteins, settings, sources, output)
         for start in range(0, len(proteins), size):

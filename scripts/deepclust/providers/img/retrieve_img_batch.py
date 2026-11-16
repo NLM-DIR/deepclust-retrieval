@@ -92,8 +92,10 @@ def resolve_taxa(proteins,mappings,project_cache,catalogue):
     # Use the existing provider/protein index. A small batch must not repeatedly
     # scan every relationship accumulated by previous projects.
     for protein in proteins:
-        for (taxon,) in mappings.db.execute('select distinct taxon from relationships '
-                'where provider="IMG" and protein=? and quality="verified"', (protein,)):
+        # DISTINCT can make SQLite prefer the taxon-ordered native index and
+        # scan all IMG rows per protein. The set below already deduplicates taxa.
+        for (taxon,) in mappings.db.execute('select taxon from relationships '
+                'where provider=? and protein=? and quality=?', ('IMG', protein, 'verified')):
             known[protein].add(taxon)
     aliases=dict(project_cache.db.execute('select alias,project_key from aliases'))
     gold=sqlite3.connect(Path(catalogue).resolve().as_uri()+'?mode=ro',uri=True)
@@ -205,11 +207,13 @@ def run(cfg):
             if unknown:
                 report('discovering_taxa',taxon_discovery_pending=len(unknown))
                 try:
-                    discovered=discover_taxa(cfg['mapping'],settings,unknown,mappings)
+                    discovery_failures={}
+                    discovered=discover_taxa(cfg['mapping'],settings,unknown,mappings,failures=discovery_failures)
+                    if 'browser_auth_required' in discovery_failures.values():AUTH_BLOCKED.set()
                     for row in unknown:
                         values=discovered[row['protein']]
                         row.update(taxon=next(iter(values)) if len(values)==1 else '',
-                                   reason='' if len(values)==1 else 'taxon_ambiguous' if values else 'protein_not_returned_by_gene_search')
+                                   reason='' if len(values)==1 else 'taxon_ambiguous' if values else discovery_failures.get(row['protein'],'protein_not_returned_by_gene_search'))
                 except Unresolved as error:
                     if error.reason=='browser_auth_required':AUTH_BLOCKED.set()
                     # Successful earlier search batches have already been cached.

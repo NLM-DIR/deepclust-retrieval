@@ -1,7 +1,7 @@
 ---
 title: "DeepClust: tests and validation"
 author: "DeepClust retrieval project"
-date: "15 November 2026"
+date: "16 November 2026"
 ---
 
 # Scope and outcome
@@ -348,6 +348,38 @@ Source: [test_imgvr_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retri
 
 # Metadata-only batch validation
 
+## IMG concurrency and local taxon lookup regression
+
+The single `retrieve_nucleotides.py --mapping-only` entry point uses the existing
+parallel expanded-table mapper. The IMG configuration supplies both
+`mapping_batch_size` and `mapping_workers`; the provider window is their product.
+Taxon discovery remains automatic within the same command. No nucleotide
+sequence is requested by these tests.
+
+The entry-point fixture processes 511 proteins with 1, 5 and 10 workers. It
+checks actual overlapping worker calls, a maximum of 50 proteins per HTTP batch,
+complete output accounting and discovery of an initially missing taxon. Existing
+parallel-mapper fixtures check that successful batches remain in the shared cache
+when another batch fails. These fixtures mock IMG HTTP responses; live timings
+are recorded separately in `IMG_mapping_parallel_performance_20261116` in the
+consolidated evidence file.
+
+The local taxon fixture preserves duplicate and ambiguous taxon observations and
+checks the query plan for the existing provider/protein index. SQL `DISTINCT`
+is unnecessary because the caller already collects taxa in a set; on the live
+cache it caused SQLite to choose the taxon-ordered index and scan the provider's
+relationships for each protein. The corrected query requires no new index or
+database copy.
+
+The taxon-discovery regression fixtures also verify that an unreadable table is
+retried with the configured delays, that an exhausted batch does not discard
+earlier results or prevent later batches from being searched, and that an
+authentication failure stops further discovery without retrying. Failure reasons
+are assigned only to the affected batch. A live HTTP-200 response without a
+recognizable table was followed by a successful response for the same 50 IDs;
+this does not establish that any of those proteins were absent. The original
+response body was not retained, so its exact server-side failure remains unknown.
+
 The metadata-only entry point resolves protein accessions to full parent IDs and
 lengths. It does not fetch nucleotide sequences or translate CDSs. This review
 extends the earlier IMG validation; it does not reclassify the earlier full-FASTA
@@ -371,7 +403,7 @@ experiment as metadata-only. Canonical evidence is
 | MGnify occurrences | A completed release index returns every saved occurrence without HTTP |
 | Global MGnify index | Cover every source row, collapse only duplicate protein/block references, preserve all occurrences, reject changed sources/incomplete indexes, and use a single packed index column |
 
-The metadata-only suite has 12 tests; the global-index suite now has four tests, including the benchmark validation below.
+The metadata-only suite has 13 tests; the global-index suite now has four tests, including the benchmark validation below.
 Regression checks also passed for IMG (110), NR (23), prior MGnify tests (27),
 and the existing ID-list entry point (11). These are fixture checks; they do not
 establish provider availability for every accession.

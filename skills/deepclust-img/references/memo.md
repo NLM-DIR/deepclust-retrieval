@@ -508,6 +508,26 @@ index for requested IDs instead of scanning all cached relationships per batch.
 Authentication and missing-parent failures remain distinct. General command,
 configuration and supported-provider limits are in `docs/workflow.md`.
 
+The same entry point uses `ParallelBatchMapper`, including when only one worker
+is configured. The provider window is `mapping_batch_size * mapping_workers`,
+so configuring several workers actually feeds several concurrent batches.
+Keep both controls in the IMG JSON configuration. Taxon discovery is internal;
+no preparatory taxon-lookup command is required. Stage timings separate local
+taxon resolution, online taxon discovery and scaffold mapping.
+
+Do not add SQL `DISTINCT` to the local relationship-to-taxon query. Taxa are
+already collected in a set. On the shared cache, `DISTINCT` made SQLite prefer
+the native/taxon index and scan all provider relationships per protein; removing
+it uses the existing provider/protein index without another index or database.
+
+Taxon discovery in both batch entry points isolates each configured search batch.
+Unreadable/incomplete tables use the external retry delays before being reported
+as failures; successful batches persist and later batches continue. An exhausted
+search batch must not mark unattempted proteins as missing or give them that
+batch's parser error. Authentication failure stops subsequent discovery. Keep
+strict identifier/link validation: a successful HTTP status alone is not a valid
+table, and malformed identities are never promoted to official mappings.
+
 
 ## Storage planning requirement
 

@@ -1,5 +1,16 @@
 # IMG/M: batch protein-to-scaffold mapping and full-contig retrieval
 
+## One command for scaffold IDs and lengths
+
+Use `retrieve_nucleotides.py --mapping-only` with the protein list, shared cache,
+output path and external configuration. It performs missing-taxon discovery and
+scaffold mapping within one command. The IMG configuration's `mapping_workers`
+controls the existing parallel expanded-table mapper; `mapping_batch_size`
+controls proteins per request batch. The provider window is their product,
+so a 50-protein batch with five workers can map 250 proteins concurrently.
+Saved positive mappings are reused and new results persist in the common caches.
+Stage timings distinguish local taxon lookup, online discovery and mapping.
+
 ## Automatic discovery when the taxon is missing
 
 `retrieve_img_batch.py` now resolves a requested protein with no cached taxon

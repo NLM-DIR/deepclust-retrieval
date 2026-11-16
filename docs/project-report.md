@@ -1455,15 +1455,19 @@ IMG retrieval starts from the native gene ID. Metagenome identifiers normally al
 
 The current online batch table supplies the exact protein-to-scaffold relationship. Compatible cached GFF/FNA pairs can also supply that official relationship for requested IDs, without indexing unrelated genes. Exact scaffold headers locate the complete nucleotide record. Gene DNA/CDS-window exports are not full contigs.
 
-The current reusable mapper is **`map_img_requested_proteins.py`**, using
-`mapping_method=expanded_table`, **50 proteins per batch and three concurrent
-batches**. It maps only the supplied known-taxon protein list, reuses permanent
-relationships and records unmappable proteins separately. It changes neither
-Gene Cart nor Scaffold Cart and does not fetch nucleotide sequences. The earlier
-individual-page method is described in the appendix, not the main procedure.
+For protein IDs and scaffold lengths, use **`retrieve_nucleotides.py --mapping-only`**.
+This single entry point discovers missing taxa and calls the existing parallel
+expanded-table mapper. The external IMG configuration supplies
+`mapping_batch_size` and `mapping_workers`; each provider window feeds their
+product to the worker pool. The known-taxon entry point
+`map_img_requested_proteins.py` uses the same mapping implementation. Both reuse
+permanent relationships, retain unresolved proteins with reasons, and leave the
+browser carts unchanged. Neither downloads nucleotide sequences in this mode.
+The earlier individual-page method is described in the appendix.
 
 The primary metadata route is Expanded Gene List followed by its actual
-paginated JSON table. Three batches of 50 proteins were verified. The returned
+paginated JSON table. Live tests used batches of 50 with five and ten concurrent
+workers. The returned
 native ID, taxon, scaffold link and full length are checked; unmappable records
 are skipped with reasons. The complete relationship is saved permanently before
 retrieval. A metadata relationship does not establish that sequence bytes are
