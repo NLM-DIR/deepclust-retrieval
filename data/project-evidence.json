@@ -13784,14 +13784,15 @@
         },
         "published_protein_details": {
           "path": "data/hmm_rare_pair_region_analysis.tsv",
-          "bytes": 273958,
-          "sha256": "be39460a89a5c12a49fcec94411a3b0c7e3a8d3ccfb702590f085b0e8ec88bed"
+          "bytes": 271947,
+          "sha256": "f9f35435b175c9efe83fcfff73344e4aee9fab5ffd539fc387ef08fbc42c9b7e",
+          "line_endings": "LF"
         },
         "code": {
           "scripts/deepclust/hmm/analyze_model_pair_regions.py": "7f8d98431b04a40384b566b091e697eacaab97b917acabeeea2af3c2c3d2be3a",
           "scripts/deepclust/plots/plot_hmm_exact_pair_graph.py": "ba2aa1c046a59d0ac45ecf026318a2de5cf413c6263a5adea0c3289559196535"
         },
-        "maintained_script_sha256": "b4529aec5fc6f24d6cab8bf62520edfd8fbe7690f72265331f4b35fa8639cf71"
+        "maintained_script_sha256": "2fee8238128c794b8ecffe0f2313cd646ef88d6446ed17641000668bc4166d6e"
       }
     },
     "IMG_missing_scaffold_projects_20261116": {

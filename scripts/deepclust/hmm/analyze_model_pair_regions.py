@@ -154,7 +154,7 @@ def analyze(config,selected,out,extraction):
         classifications.append(r);counts[(a,b)][r['status']]+=1
     fields=['protein_id','model_a','model_b','status','target_length','aligned_overlap_aa','envelope_overlap_aa','aligned_overlap_fraction_shorter','model_a_alignment_intervals','model_b_alignment_intervals','model_a_envelope_intervals','model_b_envelope_intervals']
     with (out/'proteins.tsv').open('w') as f:
-        w=csv.DictWriter(f,fieldnames=fields,delimiter='\t');w.writeheader()
+        w=csv.DictWriter(f,fieldnames=fields,delimiter='\t',lineterminator='\n');w.writeheader()
         for r in classifications:w.writerow({k:json.dumps(r[k]) if isinstance(r[k],list) else r[k] for k in fields})
     statuses=['overlapping_regions','separate_regions','boundary_ambiguous','missing_domain_coordinates','inconsistent_target_lengths','invalid_coordinates']
     pair_rows=[]
@@ -166,7 +166,7 @@ def analyze(config,selected,out,extraction):
         row['assessment']=active[0] if len(active)==1 else 'mixed'
         pair_rows.append(row)
     with (out/'pairs.tsv').open('w') as f:
-        w=csv.DictWriter(f,fieldnames=list(pair_rows[0]),delimiter='\t');w.writeheader();w.writerows(pair_rows)
+        w=csv.DictWriter(f,fieldnames=list(pair_rows[0]),delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(pair_rows)
     totals={k:sum(p[k] for p in pair_rows) for k in statuses}
     result=dict(status='classified',pair_count=len(pair_rows),proteins_analyzed=len(classifications),pair_population_proteins=sum(p['population'] for p in pair_rows),exhaustive=all(p['exhaustive'] for p in pair_rows),protein_classifications=totals,pair_classifications=dict(Counter(p['assessment'] for p in pair_rows)),pairs=pair_rows,
                 graph_pairs=[dict(model_a=p['model_a'],model_b=p['model_b'],unique_proteins=p['overlapping_regions']) for p in pair_rows if p['overlapping_regions']],
