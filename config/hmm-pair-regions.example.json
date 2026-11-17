@@ -1,0 +1,19 @@
+{
+  "evidence": "/path/to/project-evidence.json",
+  "evidence_key": "EXACT_MODEL_MULTIPLICITY_RECORD",
+  "intersections": "/vast/path/to/multi_model_proteins.tsv.gz",
+  "domains": "/vast/path/to/completed/run/domains.tsv",
+  "expected_domain_rows": 0,
+  "output": "/vast/path/to/pair-region-analysis",
+  "max_pair_proteins": 20,
+  "max_proteins_per_pair": 20,
+  "sample_seed": 12345,
+  "graph": {
+    "model": "/vast/path/to/completed/run/model.hmm",
+    "renderer": "/path/to/repository/scripts/deepclust/plots/plot_hmm_exact_pair_graph.py",
+    "png": "/path/to/repository/figures/hmm_rare_pairs_overlapping_regions.png",
+    "html": "/path/to/repository/figures/hmm_rare_pairs_overlapping_regions.html",
+    "title": "Rare model pairs with overlapping aligned regions",
+    "scope_note": "Pairs with ≤20 proteins only; all members examined. Edges retain proteins with ≥1 aligned position shared between models."
+  }
+}

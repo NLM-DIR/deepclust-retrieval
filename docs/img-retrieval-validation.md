@@ -650,6 +650,29 @@ artists and HTML edges at counts 1, 100 and 10,000 against the endpoints and
 midpoint of the logarithmic legend, verifies opacity and increasing width,
 and preserves a zero-degree node. The test passed without writing files.
 
+# HMM pair-region classification checks
+
+The five tests in `tests/test_hmm_pair_regions.py` exercise the independent
+batch analysis in `scripts/deepclust/hmm/analyze_model_pair_regions.py`:
+
+- Coordinates are 1-based and inclusive: sharing one terminal amino acid counts
+  as one aligned overlapping position.
+- Disjoint alignment and envelope intervals are distinguished from disjoint
+  alignments with overlapping envelopes. The latter remain boundary-ambiguous.
+- All reported domains participate. An additional overlapping domain prevents
+  a false separation call; duplicate or overlapping intervals are unioned before
+  lengths are calculated.
+- Missing domain coordinates, inconsistent target lengths and invalid interval
+  ordering are unresolved conditions, not evidence for fusion.
+- A four-protein batch checks exhaustive pair selection, domain extraction,
+  mixed pair classifications, retained graph counts and reuse of verified
+  extraction files. A changed selection configuration is rejected.
+
+All five tests and the existing graph-color regression test passed. Fixture
+files were created under the explicit VAST test directory and removed after
+testing. These tests validate coordinate handling and bookkeeping; disjoint
+domains alone do not prove evolutionary fusion or an assembly error.
+
 # Full SRC–MGnify run-comparison checks
 
 Source: [test_src_mgnify_run_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_src_mgnify_run_comparison.py).

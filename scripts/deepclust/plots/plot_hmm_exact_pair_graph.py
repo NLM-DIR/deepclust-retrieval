@@ -41,7 +41,7 @@ def prepare(evidence, key, model_path):
     return nodes, pairs, expected
 
 
-def draw(nodes, pairs, total, png, web):
+def draw(nodes, pairs, total, png, web, title='HMM links from proteins matching exactly two models', scope_note=None):
     size = len(nodes)
     positions = {r['model']: np.array([math.cos(t), math.sin(t)]) for r, t in
                  zip(nodes, np.linspace(math.pi / 2, math.pi / 2 - 2 * math.pi, size, endpoint=False))}
@@ -65,7 +65,7 @@ def draw(nodes, pairs, total, png, web):
                 ha='left' if right else 'right', va='center', rotation_mode='anchor', fontsize=9.5, color='#162d40')
     ax.set(xlim=(-1.39, 1.39), ylim=(-1.39, 1.39), aspect='equal')
     ax.axis('off')
-    fig.suptitle('HMM links from proteins matching exactly two models', fontsize=23, y=.965, fontweight='bold')
+    fig.suptitle(title, fontsize=23, y=.965, fontweight='bold')
     fig.text(.5, .938, f'{size} models · {len(pairs):,} nonzero pairs · {total:,} unique proteins', ha='center', fontsize=14)
     fig.text(.5, .918, 'Node label: model (number of distinct partners) · all nonzero links shown', ha='center', fontsize=12)
     cax = fig.add_axes([.24, .065, .52, .016])
@@ -75,7 +75,8 @@ def draw(nodes, pairs, total, png, web):
     cb.set_ticks(ticks)
     cb.set_ticklabels([f'{n:,}' for n in ticks])
     cb.set_label('Proteins in the exact pair (logarithmic color scale; thicker lines mean more proteins)', fontsize=11)
-    fig.text(.5, .025, 'GA-filtered full-cluster hits. Proteins matching ≥3 models are excluded. Counts use unchanged protein accessions.', ha='center', fontsize=10)
+    footnote=scope_note or 'GA-filtered full-cluster hits. Proteins matching ≥3 models are excluded. Counts use unchanged protein accessions.'
+    fig.text(.5, .025, footnote, ha='center', fontsize=10)
     fig.savefig(png, dpi=200, facecolor='white')
     plt.close(fig)
 
@@ -102,9 +103,9 @@ def draw(nodes, pairs, total, png, web):
         legend+=f'<text x="{x}" y="50" text-anchor="{anchor}" font-size="13">{n:,}</text>'
     legend+='<text x="500" y="80" text-anchor="middle" font-size="14">Proteins in exact pair · logarithmic color scale · fully opaque edges</text></svg>'
     template='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exact two-model HMM links</title><style>
+<title>__TITLE__</title><style>
 body{font:15px system-ui,sans-serif;color:#183044;margin:24px;background:#f5f7fa}h1{font-size:25px;margin-bottom:8px}p{max-width:1100px;line-height:1.5}.layout{display:grid;grid-template-columns:minmax(600px,2fr) minmax(350px,1fr);gap:20px}svg{width:100%;background:white;border-radius:10px}.edge{fill:none;pointer-events:stroke}.edge:hover{stroke-width:7}.node{cursor:pointer;fill:#234b70}.node text{font-size:13px;fill:#162d40}.node:hover text{fill:#c7431d;font-weight:bold}select,button{font:inherit;padding:8px;margin:0 6px 10px 0}table{border-collapse:collapse;width:100%;background:white}th,td{padding:6px 10px;border-bottom:1px solid #ddd;text-align:left}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}thead{position:sticky;top:0;background:#e9eef3}tbody tr{cursor:pointer}tbody tr:hover{background:#e8f3fc}.scroll{max-height:70vh;overflow:auto}#details{font-weight:600;margin:8px 0 12px}@media(max-width:1000px){.layout{display:block}.scroll{max-height:55vh}}
-</style><h1>HMM links from proteins matching exactly two models</h1>
+</style><h1>__TITLE__</h1><p>__SCOPE__</p>
 <p>All __N__ models and __E__ nonzero pairs are shown. Edges count unique protein accessions matching <b>exactly the two linked models</b>; proteins with three or more model hits are excluded. Edge color uses the logarithmic scale below, without transparency. Thicker edges indicate more proteins. Node labels show the number of distinct partners.</p>
 <label for="model">Select a model: </label><select id="model"><option value="">All models</option></select><button id="reset">Reset</button>
 <p>Click a model or its table row to inspect all its pair counts. Hover over an edge for the exact protein count. All results use the original GA cutoffs.</p>
@@ -120,7 +121,7 @@ document.getElementById('head').innerHTML='<tr><th>Model</th><th class="num">Par
 rows=data.nodes.slice().sort((a,b)=>b.partners-a.partners||b.proteins-a.proteins).map(n=>[n.model,n.partners,n.proteins]);}
 const body=document.getElementById('body');body.replaceChildren();rows.forEach(values=>{const tr=document.createElement('tr');values.forEach((value,i)=>{const td=document.createElement('td');td.textContent=i?fmt(value):value;if(i)td.className='num';tr.append(td)});tr.onclick=()=>{select.value=values[0];render()};body.append(tr)});}
 select.onchange=render;document.getElementById('reset').onclick=()=>{select.value='';render()};document.querySelectorAll('.node').forEach(n=>n.onclick=()=>{select.value=n.dataset.model;render()});render();</script></html>'''
-    web.write_text(template.replace('__SVG__','\n'.join(svg)).replace('__DATA__',payload).replace('__LEGEND__',legend).replace('__N__',str(size)).replace('__E__',str(len(pairs))))
+    web.write_text(template.replace('__SVG__','\n'.join(svg)).replace('__DATA__',payload).replace('__LEGEND__',legend).replace('__N__',str(size)).replace('__E__',str(len(pairs))).replace('__TITLE__',html.escape(title)).replace('__SCOPE__',html.escape(footnote)))
 
 
 def main():
