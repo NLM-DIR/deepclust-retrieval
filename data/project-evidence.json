@@ -5748,28 +5748,39 @@
         "png": "figures/hmm_exact_two_model_graph.png",
         "html": "figures/hmm_exact_two_model_graph.html",
         "all_nonzero_pairs_drawn": true,
-        "edge_scale": "logarithmic color and width",
-        "validation": {
-          "all_68_model_nodes_and_566_edges_present_in_HTML": true,
-          "javascript_syntax": "node --check passed",
-          "PNG": "visually inspected; labels and legend readable",
-          "interactive_browser_execution": "not tested in browser"
+        "edge_scale": "viridis(LogNorm(count, 1, maximum pair count)); opacity 1; width increases quadratically with log-normalized count",
+        "independent_recount": {
+          "status": "passed",
+          "method": "Independent streaming recount of exact-two-model rows from the per-protein intersection export; comparison of every unordered model pair with plotted evidence",
+          "protein_rows_checked": 23016624,
+          "pairs_checked": 566,
+          "exact_two_model_proteins": 19482376,
+          "seconds": 35.254935113247484
+        },
+        "color_validation": {
+          "edge_colors_checked": 566,
+          "formula": "viridis(log10(pair_count) / log10(3836900))",
+          "opacity": 1,
+          "maximum_colorbar_tick": 3836900,
+          "HTML_filters": "Hide unrelated edges without recoloring retained edges",
+          "PNG": "Corrected PNG visually inspected",
+          "javascript": "node --check passed"
         },
         "artifacts": [
           {
             "path": "figures/hmm_exact_two_model_graph.png",
-            "bytes": 3594269,
-            "sha256": "47cbdc8dd31309955333d7f424d1cfd777e998e97b657ba2bb71f9913244740b"
+            "bytes": 4315591,
+            "sha256": "8f34fa23f23fcf82476f9bdb516ba745537bbe94a8c0c2f307db1ba37149e6e4"
           },
           {
             "path": "figures/hmm_exact_two_model_graph.html",
-            "bytes": 286314,
-            "sha256": "81b7673e22c34d03f0aaca44c89496ee4f6ad31e4724429f95a21f48d9b604dc"
+            "bytes": 273996,
+            "sha256": "3caa3a446f6cb6631eef3fa74442ccd15e501280abcedfff7ceb932eeb93153d"
           },
           {
             "path": "scripts/deepclust/plots/plot_hmm_exact_pair_graph.py",
-            "bytes": 10974,
-            "sha256": "e9c17e3e9033e1eb9b3bbef306ef4bcd1f2fe690f424f9f579c255ffea007414"
+            "bytes": 11950,
+            "sha256": "89365b80221f9d9f5c3a34088c72e338bd352029e935c673c1955e82325b539a"
           }
         ]
       }

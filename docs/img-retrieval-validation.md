@@ -639,6 +639,17 @@ including the zero-degree model. JavaScript passed `node --check`, and the PNG
 was visually inspected. Browser execution of the interactive controls was not
 tested. The figure preserves all nonzero pairs and uses logarithmic edge colors.
 
+The color audit independently recounted all 23,016,624 multi-model protein rows
+and reproduced every one of the 566 exact-two-model pair counts, totaling
+19,482,376 proteins. All 566 rendered SVG edge colors matched the independently
+computed logarithmic color mapping. The original varying transparency was
+removed because it washed out the colors relative to the opaque legend.
+Both outputs now use opaque edges, with the maximum count shown on the scale.
+The regression test in `tests/test_hmm_pair_graph.py` checks actual Matplotlib
+artists and HTML edges at counts 1, 100 and 10,000 against the endpoints and
+midpoint of the logarithmic legend, verifies opacity and increasing width,
+and preserves a zero-degree node. The test passed without writing files.
+
 # Full SRC–MGnify run-comparison checks
 
 Source: [test_src_mgnify_run_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_src_mgnify_run_comparison.py).
