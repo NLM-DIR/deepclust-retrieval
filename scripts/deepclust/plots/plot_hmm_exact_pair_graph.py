@@ -17,6 +17,113 @@ from matplotlib.patches import PathPatch
 import numpy as np
 
 
+def region_heatmap_data(names, pairs, method, metric):
+    """Observed fractions; missing observations remain distinct from zero."""
+    from scipy.cluster.hierarchy import leaves_list, linkage
+    from scipy.spatial.distance import pdist
+    if len(set(names)) != len(names) or len(names) < 2:
+        raise ValueError('Need distinct model names')
+    index = {name: i for i, name in enumerate(names)}
+    fractions = np.full((len(names), len(names)), np.nan)
+    counts = np.zeros_like(fractions, dtype=int)
+    eligible = np.zeros_like(counts)
+    present = np.zeros_like(counts, dtype=bool)
+    seen = set()
+    for row in pairs:
+        i, j = index[row['model_a']], index[row['model_b']]
+        if i == j or tuple(sorted((i, j))) in seen:
+            raise ValueError('Duplicate or self pair')
+        seen.add(tuple(sorted((i, j))))
+        n, k = int(row['eligible']), int(row['overlapping_regions'])
+        if n < 0 or not 0 <= k <= n:
+            raise ValueError('Invalid overlap numerator/usable denominator')
+        for a, b in [(i, j), (j, i)]:
+            present[a, b] = True
+            counts[a, b], eligible[a, b] = k, n
+            if n:
+                fractions[a, b] = k / n
+    # Zero filling is used ONLY for descriptive ordering, never displayed as
+    # evidence of a measured zero. Missing and self cells remain masked.
+    profiles = np.nan_to_num(fractions, nan=0.0)
+    tree = linkage(pdist(profiles, metric=metric), method=method, optimal_ordering=True)
+    order = leaves_list(tree)
+    return fractions, counts, eligible, present, tree, order
+
+
+def draw_region_heatmap(names, pairs, png, web, title, method, metric):
+    from scipy.cluster.hierarchy import dendrogram
+    fractions, counts, eligible, present, tree, order = region_heatmap_data(names, pairs, method, metric)
+    labels = [names[i] for i in order]
+    matrix = fractions[np.ix_(order, order)]
+    cmap = matplotlib.colormaps['viridis'].copy()
+    cmap.set_bad('#eeeeee')
+    norm = matplotlib.colors.Normalize(0, 1)
+    fig = plt.figure(figsize=(25, 26))
+    ax = fig.add_axes([.13, .17, .80, .77])
+    # Square cells; top dendrogram shares the same left/right coordinates.
+    ax.set_aspect('auto')
+    image = ax.imshow(np.ma.masked_invalid(matrix), cmap=cmap, norm=norm,
+                      interpolation='nearest', aspect='auto')
+    ax.set_xticks(range(len(labels)), labels, rotation=90, fontsize=8)
+    ax.set_yticks(range(len(labels)), labels, fontsize=8)
+    ax.tick_params(length=0)
+    ax.set_xticks(np.arange(-.5, len(labels), 1), minor=True)
+    ax.set_yticks(np.arange(-.5, len(labels), 1), minor=True)
+    ax.grid(which='minor', color='white', linewidth=.25)
+    ax.tick_params(which='minor', length=0)
+    for r, i in enumerate(order):
+        for c, j in enumerate(order):
+            if r > c and present[i, j]:
+                n, k = eligible[i, j], counts[i, j]
+                value = fractions[i, j]
+                color = 'white' if n and value < .55 else '#222222'
+                ax.text(c, r, f'{k}/{n}' if n else 'NA', ha='center', va='center',
+                        fontsize=5.1, color=color)
+    # Dendrogram is above the heatmap; one shared order on both axes.
+    ax.set_position([.13, .17, .80, .70])
+    top = fig.add_axes([.13, .88, .80, .055])
+    dendrogram(tree, ax=top, no_labels=True, color_threshold=0,
+               above_threshold_color='#486276')
+    top.axis('off')
+    fig.suptitle(title, fontsize=23, y=.977, fontweight='bold')
+    fig.text(.53, .953, 'Color: overlapping / coordinate-eligible examples · lower triangle: numerator / denominator',
+             ha='center', fontsize=12)
+    cbax = fig.add_axes([.25, .072, .52, .012])
+    cb = fig.colorbar(image, cax=cbax, orientation='horizontal')
+    cb.set_ticks([0, .25, .5, .75, 1], labels=['0%', '25%', '50%', '75%', '100%'])
+    fig.text(.53, .047, 'Gray: no usable pair observation or diagonal; NA: sampled pair lacking coordinates. Missing-coordinate proteins excluded.',
+             ha='center', fontsize=10)
+    fig.text(.53, .033, 'Separate and boundary-ambiguous regions contribute zero overlap. Up to 20 proteins per pair; sample fractions are not population estimates.',
+             ha='center', fontsize=10)
+    fig.text(.53, .019, f'Ordering: {method} linkage, {metric} distance between overlap profiles; missing cells filled with zero for ordering only. Not a phylogeny.',
+             ha='center', fontsize=10)
+    fig.savefig(png, dpi=180, facecolor='white')
+    plt.close(fig)
+    cells=[]
+    for i in order:
+        row=['<tr><th>'+html.escape(names[i])+'</th>']
+        for j in order:
+            n,k=eligible[i,j],counts[i,j]
+            text=f'{k}/{n}' if n else ('NA' if present[i,j] else '')
+            color=to_hex(cmap(norm(fractions[i,j]))) if n else '#eeeeee'
+            foreground='white' if n and fractions[i,j]<.55 else '#222222'
+            tip=f'{names[i]} / {names[j]}: '+(f'{k} overlap / {n} eligible ({k/n:.1%})' if n else 'no usable pair observation')
+            row.append(f'<td style="background:{color};color:{foreground}" title="{html.escape(tip, quote=True)}">{text}</td>')
+        cells.append(''.join(row)+'</tr>')
+    heading=''.join('<th class="col">'+html.escape(n)+'</th>' for n in labels)
+    Path(web).write_text('<!doctype html><meta charset="utf-8"><title>'+html.escape(title)+'</title>'
+        '<style>body{font-family:sans-serif}table{border-collapse:collapse}td{min-width:44px;height:30px;text-align:center;font-size:10px;border:1px solid white}th{background:white;white-space:nowrap}th.col{writing-mode:vertical-rl;height:155px}tr th{position:sticky;left:0}thead{position:sticky;top:0} .view{max-height:85vh;overflow:auto}</style>'
+        '<h1>'+html.escape(title)+'</h1><p>Cells: overlapping / coordinate-eligible examples. Color: 0% purple to 100% yellow. Gray: no usable observation or diagonal. '
+        'Missing coordinates excluded; separated and boundary-ambiguous examples contribute zero overlap. Hover for details. '
+        'Up to 20 checked per pair; no population extrapolation.</p><p>'+html.escape(f'{method} linkage; {metric} distance between overlap profiles. Missing cells are zero-filled for ordering only. Not a phylogeny.')+'</p>'
+        '<div class="view"><table><thead><tr><th>Model</th>'+heading+'</tr></thead><tbody>'+''.join(cells)+'</tbody></table></div>')
+    return dict(type='clustered_heatmap',model_order=labels,linkage=method,distance=metric,
+                ordering_missing_value='zero for clustering only; masked in display',
+                cell_value='overlapping_regions / eligible',lower_triangle='overlap / eligible',
+                usable_pairs=int(np.count_nonzero(np.triu(eligible,1))),
+                positive_overlap_pairs=int(np.count_nonzero(np.triu(counts,1))))
+
+
 def prepare(evidence, key, model_path):
     record = json.loads(evidence.read_text())['records'][key]
     if hashlib.sha256(model_path.read_bytes()).hexdigest() != record['model']['sha256']:

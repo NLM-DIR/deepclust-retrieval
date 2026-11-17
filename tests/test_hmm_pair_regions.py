@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.deepclust.hmm.analyze_model_pair_regions import classify,overlap,run
+from scripts.deepclust.hmm.analyze_model_pair_regions import classify,overlap,run,select
 
 
 def domain(start,end,env_start=None,env_end=None,length=500):
@@ -16,6 +16,24 @@ def domain(start,end,env_start=None,env_end=None,length=500):
 
 
 class RegionTests(unittest.TestCase):
+    def test_abundant_pair_sampling_is_reproducible_without_replacement(self):
+        parent=Path(os.environ['DEEPCLUST_TEST_TMP_ROOT']);parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=parent) as temp:
+            root=Path(temp);source=root/'pairs.tsv.gz'
+            counts=[('A','B',7),('A','C',2),('B','C',11)]
+            with gzip.open(source,'wt') as f:
+                f.write('protein_id\tmodel_count\tmodels\n')
+                for a,b,n in counts:
+                    for i in range(n):f.write(f'{a}_{b}_{i}\t2\t{a};{b}\n')
+            config=dict(intersections=str(source),min_pair_proteins=3,max_pair_proteins=None,max_proteins_per_pair=3,sample_seed=123)
+            record=dict(exact_two_model_pairs=dict(counts=[dict(model_a=a,model_b=b,unique_proteins=n) for a,b,n in counts]))
+            out1=root/'one';out2=root/'two';out1.mkdir();out2.mkdir()
+            a=select(config,record,out1);b=select(config,record,out2)
+            self.assertEqual(a,b);self.assertEqual(len(a['proteins']),6)
+            self.assertEqual({r['population'] for r in a['pairs']},{7,11})
+            self.assertTrue(all(r['selected']==3 for r in a['pairs']))
+            self.assertNotIn(['A','C'],a['proteins'].values())
+
     def test_inclusive_alignment_overlap(self):
         r=classify('A','B',{'A':[domain(10,20)],'B':[domain(20,30)]})
         self.assertEqual(r['status'],'overlapping_regions');self.assertEqual(r['aligned_overlap_aa'],1)
@@ -49,12 +67,19 @@ class RegionTests(unittest.TestCase):
             with domains.open('w') as f:
                 w=csv.DictWriter(f,fieldnames=fields,delimiter='\t');w.writeheader()
                 for acc,model,d in entries:w.writerow(dict(d,shard=1,target=acc,target_accession='-',model=model,model_start=1,model_end=20,model_length=20,domain_score=30,independent_evalue='1e-8'))
-            config=dict(evidence=str(evidence),evidence_key='fixture',intersections=str(intersections),domains=str(domains),expected_domain_rows=len(entries),output=str(root/'out'),max_pair_proteins=2,max_proteins_per_pair=20,sample_seed=123)
+            config=dict(evidence=str(evidence),evidence_key='fixture',intersections=str(intersections),domains=str(domains),expected_domain_rows=len(entries),output=str(root/'out'),min_pair_proteins=1,max_pair_proteins=2,max_proteins_per_pair=20,sample_seed=123)
             run(config);result=json.loads((root/'out/summary.json').read_text())
             self.assertEqual(result['proteins_analyzed'],4);self.assertTrue(result['exhaustive'])
+            self.assertEqual(result['eligible_region_proteins'],3)
+            self.assertEqual(result['excluded_no_usable_coordinates'],1)
+            with (root/'out/proteins.tsv').open() as f:usable=list(csv.DictReader(f,delimiter='\t'))
+            with (root/'out/excluded.tsv').open() as f:excluded=list(csv.DictReader(f,delimiter='\t'))
+            self.assertEqual({x['protein_id'] for x in usable},{'p1','p2','p3'})
+            self.assertEqual([x['protein_id'] for x in excluded],['p4'])
             self.assertEqual(result['protein_classifications'],dict(overlapping_regions=1,separate_regions=1,boundary_ambiguous=1,missing_domain_coordinates=1,inconsistent_target_lengths=0,invalid_coordinates=0))
             self.assertEqual(result['graph_pairs'],[dict(model_a='A',model_b='B',unique_proteins=1)])
             self.assertEqual(result['pairs'][0]['assessment'],'mixed')
+            self.assertEqual(result['pair_classifications_usable'],dict(mixed=1,boundary_ambiguous=1,excluded_no_coordinates=1))
             self.assertEqual(result['domain_extraction']['matched_rows'],7)
             mtime=(root/'out/selected_domains.tsv').stat().st_mtime_ns;run(config)
             self.assertEqual((root/'out/selected_domains.tsv').stat().st_mtime_ns,mtime)

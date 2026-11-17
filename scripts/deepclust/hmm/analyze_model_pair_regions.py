@@ -80,7 +80,10 @@ def classify(model_a,model_b,domains):
 def select(config,record,out):
     size=config['max_pair_proteins'];limit=config['max_proteins_per_pair']
     if limit<1 or (size is not None and size<1):raise ValueError('Invalid pair/sample limit')
-    pairs=[r for r in record['exact_two_model_pairs']['counts'] if size is None or r['unique_proteins']<=size]
+    minimum=config['min_pair_proteins']
+    if minimum<1 or (size is not None and size<minimum):raise ValueError('Invalid pair population range')
+    pairs=[r for r in record['exact_two_model_pairs']['counts'] if r['unique_proteins']>=minimum and (size is None or r['unique_proteins']<=size)]
+    if not pairs:raise ValueError('No exact pairs in requested population range')
     keys={tuple(sorted((r['model_a'],r['model_b']))):r['unique_proteins'] for r in pairs}
     spec=dict(source=fingerprint(config['intersections']),pairs=[list(k)+[v] for k,v in sorted(keys.items())],sample_limit=limit,seed=config['sample_seed'])
     path=out/'selected.json'
@@ -151,28 +154,39 @@ def analyze(config,selected,out,extraction):
     classifications=[];counts=defaultdict(Counter)
     for accession,models in sorted(selected['proteins'].items()):
         a,b=models;r=classify(a,b,domains[accession]);r.update(protein_id=accession,model_a=a,model_b=b)
+        r['eligible_for_region_analysis']=r['status'] in ['overlapping_regions','separate_regions','boundary_ambiguous']
         classifications.append(r);counts[(a,b)][r['status']]+=1
-    fields=['protein_id','model_a','model_b','status','target_length','aligned_overlap_aa','envelope_overlap_aa','aligned_overlap_fraction_shorter','model_a_alignment_intervals','model_b_alignment_intervals','model_a_envelope_intervals','model_b_envelope_intervals']
-    with (out/'proteins.tsv').open('w') as f:
-        w=csv.DictWriter(f,fieldnames=fields,delimiter='\t',lineterminator='\n');w.writeheader()
-        for r in classifications:w.writerow({k:json.dumps(r[k]) if isinstance(r[k],list) else r[k] for k in fields})
+    fields=['protein_id','model_a','model_b','status','eligible_for_region_analysis','target_length','aligned_overlap_aa','envelope_overlap_aa','aligned_overlap_fraction_shorter','model_a_alignment_intervals','model_b_alignment_intervals','model_a_envelope_intervals','model_b_envelope_intervals']
+    for filename,eligible in [('proteins.tsv',True),('excluded.tsv',False)]:
+        with (out/filename).open('w') as f:
+            w=csv.DictWriter(f,fieldnames=fields,delimiter='\t',lineterminator='\n');w.writeheader()
+            for r in classifications:
+                if r['eligible_for_region_analysis']==eligible:
+                    w.writerow({k:json.dumps(r[k]) if isinstance(r[k],list) else r[k] for k in fields})
     statuses=['overlapping_regions','separate_regions','boundary_ambiguous','missing_domain_coordinates','inconsistent_target_lengths','invalid_coordinates']
     pair_rows=[]
     for p in selected['pairs']:
         row=dict(p);row.update({k:counts[(p['model_a'],p['model_b'])][k] for k in statuses})
         if sum(row[k] for k in statuses)!=row['selected']:raise ValueError('Pair classified counts mismatch')
         row['exhaustive']=row['selected']==row['population']
+        row['eligible']=sum(row[k] for k in ['overlapping_regions','separate_regions','boundary_ambiguous'])
+        row['excluded_no_usable_coordinates']=row['selected']-row['eligible']
         active=[k for k in statuses if row[k]]
         row['assessment']=active[0] if len(active)==1 else 'mixed'
+        usable=[k for k in ['overlapping_regions','separate_regions','boundary_ambiguous'] if row[k]]
+        row['assessment_usable']=('excluded_no_coordinates' if not usable else (usable[0] if len(usable)==1 else 'mixed'))
         pair_rows.append(row)
     with (out/'pairs.tsv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(pair_rows[0]),delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(pair_rows)
     totals={k:sum(p[k] for p in pair_rows) for k in statuses}
     result=dict(status='classified',pair_count=len(pair_rows),proteins_analyzed=len(classifications),pair_population_proteins=sum(p['population'] for p in pair_rows),exhaustive=all(p['exhaustive'] for p in pair_rows),protein_classifications=totals,pair_classifications=dict(Counter(p['assessment'] for p in pair_rows)),pairs=pair_rows,
                 graph_pairs=[dict(model_a=p['model_a'],model_b=p['model_b'],unique_proteins=p['overlapping_regions']) for p in pair_rows if p['overlapping_regions']],
-                interpretation=dict(overlapping_regions='At least one aligned amino-acid position shared between models; all reported domains considered',separate_regions='No intersection of either aligned intervals or domain envelopes; fusion-compatible architecture, not proof of biological fusion or assembly error',boundary_ambiguous='Aligned intervals disjoint but envelopes overlap; not called fusion',missing_domain_coordinates='At least one sequence-level model hit has no reported domain coordinates',graph='Counts only examined proteins with overlapping aligned regions; no extrapolation from samples'),
+                interpretation=dict(overlapping_regions='At least one aligned amino-acid position shared between models; all reported domains considered',separate_regions='No intersection of either aligned intervals or domain envelopes; fusion-compatible architecture, not proof of biological fusion or assembly error',boundary_ambiguous='Aligned intervals disjoint but envelopes overlap; not called fusion',missing_domain_coordinates='Excluded: at least one sequence-level model hit has no reported domain coordinates',graph='Counts only examined proteins with overlapping aligned regions; missing coordinates are excluded; no extrapolation from samples'),
                 domain_extraction=extraction,configuration=config,
-                outputs={name:dict(path=str(out/name),bytes=(out/name).stat().st_size,sha256=sha(out/name)) for name in ['selected.json','selected_domains.tsv','proteins.tsv','pairs.tsv']})
+                outputs={name:dict(path=str(out/name),bytes=(out/name).stat().st_size,sha256=sha(out/name)) for name in ['selected.json','selected_domains.tsv','proteins.tsv','excluded.tsv','pairs.tsv']})
+    result['eligible_region_proteins']=sum(r['eligible_for_region_analysis'] for r in classifications)
+    result['excluded_no_usable_coordinates']=len(classifications)-result['eligible_region_proteins']
+    result['pair_classifications_usable']=dict(Counter(p['assessment_usable'] for p in pair_rows))
     save(out/'summary.json',result);save(out/'status.json',dict(stage='classified',pairs=len(pair_rows),proteins=len(classifications),classifications=totals))
     print(json.dumps({k:result[k] for k in ['status','pair_count','proteins_analyzed','exhaustive','protein_classifications','pair_classifications']}),flush=True)
     return result
@@ -199,8 +213,14 @@ def run(config):
         if total:
             spec=importlib.util.spec_from_file_location('pair_graph_renderer',settings['renderer'])
             renderer=importlib.util.module_from_spec(spec);spec.loader.exec_module(renderer)
-            renderer.draw(nodes,result['graph_pairs'],total,Path(settings['png']),Path(settings['html']),title=settings['title'],scope_note=settings['scope_note'])
+            if settings.get('style') == 'clustered_heatmap':
+                visualization = renderer.draw_region_heatmap(names,result['pairs'],Path(settings['png']),Path(settings['html']),
+                    settings['title'],settings['linkage_method'],settings['distance_metric'])
+            else:
+                renderer.draw(nodes,result['graph_pairs'],total,Path(settings['png']),Path(settings['html']),title=settings['title'],scope_note=settings['scope_note'])
+                visualization = dict(type='network')
             result['graph']=dict(nodes=nodes,edges=len(result['graph_pairs']),proteins=total,scope=settings['scope_note'],outputs={k:dict(path=settings[k],sha256=sha(settings[k])) for k in ['png','html']})
+            result['graph']['visualization']=visualization
         else:result['graph']=dict(nodes=nodes,edges=0,proteins=0,status='No overlapping aligned regions; no graph drawn')
     result['status']='complete';result['seconds']=time.monotonic()-start;save(out/'summary.json',result)
     save(out/'status.json',dict(stage='complete',pairs=result['pair_count'],proteins=result['proteins_analyzed'],classifications=result['protein_classifications']))

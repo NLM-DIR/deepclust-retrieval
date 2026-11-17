@@ -652,7 +652,7 @@ and preserves a zero-degree node. The test passed without writing files.
 
 # HMM pair-region classification checks
 
-The five tests in `tests/test_hmm_pair_regions.py` exercise the independent
+The six tests in `tests/test_hmm_pair_regions.py` exercise the independent
 batch analysis in `scripts/deepclust/hmm/analyze_model_pair_regions.py`:
 
 - Coordinates are 1-based and inclusive: sharing one terminal amino acid counts
@@ -664,13 +664,23 @@ batch analysis in `scripts/deepclust/hmm/analyze_model_pair_regions.py`:
   lengths are calculated.
 - Missing domain coordinates, inconsistent target lengths and invalid interval
   ordering are unresolved conditions, not evidence for fusion.
+- Fixed-seed reservoir selection reproducibly draws without replacement,
+  respects the configured population range and skips excluded rare pairs.
 - A four-protein batch checks exhaustive pair selection, domain extraction,
   mixed pair classifications, retained graph counts and reuse of verified
-  extraction files. A changed selection configuration is rejected.
+  extraction files. Missing-coordinate proteins are absent from the primary
+  analysis table and written to a separate exclusion log. Pair summaries use
+  coordinate-eligible examples for their assessment. A changed selection
+  configuration is rejected.
 
-All five tests and the existing graph-color regression test passed. Fixture
+All six region tests and both visualization tests passed. The clustered-heatmap
+test checks usable denominators, symmetric fractions, measured zero versus
+missing observations, the masked diagonal, reproducible ordering and rejection
+of an impossible overlap count. Fixture
 files were created under the explicit VAST test directory and removed after
-testing. These tests validate coordinate handling and bookkeeping; disjoint
+testing. Independent residue-position sets reproduced the outcomes for all
+6,290 checked proteins; the graph contains none of the 678 coordinate exclusions.
+These tests validate coordinate handling and bookkeeping; disjoint
 domains alone do not prove evolutionary fusion or an assembly error.
 
 # Full SRC–MGnify run-comparison checks

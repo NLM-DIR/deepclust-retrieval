@@ -995,52 +995,91 @@ representative GA screen. Broader sensitivity requires relaxing the representati
 screen as well. Overlap alone does not establish a false positive: related profiles
 can recognize the same family, and different domains can match different models.
 
-### Rare-pair domain separation versus overlapping model hits
+### Domain separation versus overlapping model hits
 
-The first region-analysis batch covers **all 2,010 proteins in the 352 exact
-model pairs containing at most 20 proteins**. It is exhaustive within that
-scope, not a sample. The 214 more abundant pairs are outside this batch.
-All reported domains from the completed GA-filtered scan participate. Coordinates
-are 1-based and inclusive; repeated or overlapping intervals within a model are
-unioned before comparison.
+All **566 exact two-model pairs** have been checked. Every protein was examined
+for the **352 pairs containing at most 20 proteins** (2,010 proteins). For the
+**214 more abundant pairs**, a reproducible random sample of **20 proteins per
+pair** added 4,280 proteins. Sampling uses a fixed external seed and reservoir
+selection without replacement. All reported domains participate; coordinates
+are 1-based and inclusive, and repeated/overlapping intervals within each model
+are unioned before comparison.
 
-| Protein classification | Proteins |
+| Coordinate assessment | Rare pairs: all proteins | Abundant pairs: sampled proteins | Combined checked proteins |
+|---|---:|---:|---:|
+| Aligned regions overlap | 640 | 1,954 | 2,594 |
+| Alignments and envelopes disjoint: fusion-compatible | 819 | 1,304 | 2,123 |
+| Alignments disjoint but envelopes overlap: boundary-ambiguous | 371 | 524 | 895 |
+| Excluded: missing coordinates for at least one model | 180 | 498 | 678 |
+| Total checked | 2,010 | 4,280 | 6,290 |
+
+**Proteins without usable coordinates for both models are excluded.** This
+leaves 5,612 proteins eligible for region comparison. They are written separately
+from the exclusion log. Six abundant pairs yielded fewer than ten usable
+coordinate examples among their twenty draws; the pair report shows the actual
+denominator. No population-wide classification is inferred from these samples.
+
+The [clustered heatmap](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_pair_regions_filtered.png)
+shows **416 positive-overlap pairs and 2,594 overlapping examined proteins**. Separated,
+boundary-ambiguous and missing-coordinate cases do not contribute. Mixed pairs
+contribute only their overlapping examined proteins to the numerator. Counts
+refer to checked proteins, **not estimated population abundance**. Heatmap color
+is the fraction of coordinate-eligible examples with aligned overlap; the lower
+triangle prints overlap/eligible counts. Gray cells have no usable observation
+or are self comparisons; measured zero overlap has the zero-end color. Both axes
+share an average-linkage hierarchical order using Euclidean distances between
+overlap profiles. Missing observations are zero-filled only for ordering, not
+reported as measured zeros. Clustering is descriptive and depends on sparse
+sampling; it is not a phylogeny. The minimum
+is one shared aligned residue: **470 retained proteins overlap by only 1–5
+residues**, while **1,310** overlap across at least half of the shorter model's
+aligned span. Small overlaps are weak evidence for equivalent specificity.
+
+Among proteins with usable coordinates, 115 pairs have only overlap, 83 only
+separated regions, 20 only ambiguous boundaries, and 325 have mixed results;
+23 pairs have no usable coordinates. These labels describe examined proteins.
+For abundant pairs specifically, the corresponding counts are 64 overlap-only,
+6 separation-only and 144 mixed. All six separation-only abundant pairs are
+have zero overlap in the heatmap:
+
+| Pair | Usable separated examples / random draws |
 |---|---:|
-| Aligned regions overlap | 640 |
-| Alignments and envelopes both disjoint: fusion-compatible | 819 |
-| Alignments disjoint but envelopes overlap: boundary-ambiguous | 371 |
-| Missing reported domain coordinates for at least one model | 180 |
-| Total | 2,010 |
+| DDE_Tnp_1_7 / rve | 15 / 20 |
+| DDE_Tnp_4 / rve | 17 / 20 |
+| DEDD_Tnp_IS110 / Transposase_20 | 20 / 20 |
+| MobA_MobL / OrfB_IS605 | 20 / 20 |
+| Tn7_Tnp_TnsA_N / rve | 19 / 20 |
+| Transposase_21 / rve | 18 / 20 |
 
-The [filtered graph](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_rare_pairs_overlapping_regions.png)
-retains **210 pairs and 640 proteins with overlapping aligned regions**. Mixed
-pairs contribute only their overlapping proteins, not their original population
-counts. Separated, boundary-ambiguous and unresolved proteins are excluded.
-The criterion is at least one shared aligned residue: **189 retained proteins
-overlap by only 1–5 residues**, and only **94** overlap across at least half of
-the shorter model's aligned span. The graph is a coordinate-overlap result,
-not proof of equivalent model specificity or a global fusion-free catalogue.
-
-At the pair level, 45 pairs contain only overlapping proteins, 65 only separated
-proteins, 19 only boundary-ambiguous proteins, 23 only unresolved proteins, and
-200 contain mixed classifications. Among the 102 pairs with one protein each,
-38 are separated, 32 overlap, 16 are boundary-ambiguous and 16 lack coordinates.
-Neither rarity nor separated domains alone establishes an assembly error.
+For contrast, rve / rve_3 and Phage_integrase / Xer each overlapped in all twenty
+examined examples. The graph has one connected component of 65 models and three
+isolates (Rep_N, Tn7_Tnp_TnsA_N and Transposase_21). Its 416 edges are 20% of the
+possible links among those 65 models: connectivity does not mean all-to-all
+matching. These are exact-two-model, sampled relationships, not a phylogeny.
 
 For `Environmental_JGI_Aquatic_Ga0209742_101113541`, ser_tn aligns at **2–121**
-and rve_3 at **159–216**; their envelopes are **1–127** and **157–219**.
-This is a clear separated-region example under the stated criterion.
+and rve_3 at **159–216**; envelopes are **1–127** and **157–219**. This is a
+clear separated-region example. Among the 102 one-protein pairs, 38 are separated,
+32 overlap, 16 have ambiguous boundaries, and 16 lack coordinates. Neither
+rarity nor separated domains alone establishes an assembly error or evolutionary
+fusion.
 
-The [protein-level table](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_rare_pair_region_analysis.tsv)
-preserves all classifications, aligned/envelope coordinates, overlap lengths
-and fractions. The existing email response includes all 352 pair summaries.
-The batch script `scripts/deepclust/hmm/analyze_model_pair_regions.py` accepts
-an external configuration; `config/hmm-pair-regions.example.json` documents its
-paths, population threshold and sample limit. If the sample limit is below a
-pair's population, seeded reservoir sampling is explicitly reported, and graph
-counts describe examined proteins without extrapolation. Verified selection and
-domain-extraction files can be reused. Six tests passed; an independent coordinate
-set calculation reproduced every classification for all 2,010 proteins.
+An audit of the original 180 missing-coordinate proteins found 186 affected
+protein–model hits, all with `reported_domains=0`. They passed the sequence-level
+GA cutoff but had no domain reported under the separate domain cutoff. For
+example, NR_SCI39347.1 / ser_tn has sequence score 86.4 bits versus GA 77.25,
+but its best domain scores 46.9 bits. These are reporting exclusions, not lost
+sequence records. Missing coordinates are excluded without a fusion call.
+
+The [protein-level table](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_pair_region_analysis.tsv)
+contains only the 5,612 coordinate-eligible records, with aligned/envelope
+coordinates and overlap lengths/fractions. A [separate exclusion log](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_pair_region_excluded.tsv)
+lists the 678 omitted records. The existing email response includes all 566 pair
+summaries. The batch script `scripts/deepclust/hmm/analyze_model_pair_regions.py`
+uses `config/hmm-pair-regions.example.json` for paths, population range and sample
+limits; verified selection and extraction caches are reusable. Eight tests
+passed. Independent coordinate-set calculations reproduced all 6,290 outcomes,
+and the plotted fractions, denominators and missing-value masks were checked.
 
 ### Farm execution optimization
 

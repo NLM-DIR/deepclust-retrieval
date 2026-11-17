@@ -691,394 +691,635 @@ ser_tn           rve                         1
 ser_tn           rve_3                       1
 TOTAL                               19,482,376
 
-Region analysis: first batch, all pairs with 20 proteins or fewer
+Region analysis: all 566 exact two-model pairs
 
-All 2,010 proteins in 352 pairs were examined, using every reported domain.
-819 have disjoint alignments and envelopes (fusion-compatible); 640 have
-overlapping aligned regions; 371 have disjoint alignments but overlapping
-envelopes; 180 lack reported domain coordinates for one model.
+We checked all 2,010 proteins in 352 rare pairs and 20 reproducibly random
+proteins in each of the 214 abundant pairs (4,280 additional proteins).
+All reported domains were compared, using inclusive alignment coordinates.
 
-The filtered graph retains only the 640 overlapping proteins in 210 pairs.
-It excludes separated, boundary-ambiguous and unresolved cases. The overlap
-criterion is at least one aligned residue: 189 retained proteins overlap by
-only 1–5 residues, so these are weak evidence for shared model specificity.
-The other 214, more abundant pairs have not been region-analyzed in this batch.
+                          Rare       Abundant sample       Combined
+Aligned regions overlap    640                 1,954          2,594
+Separate regions           819                 1,304          2,123
+Ambiguous boundaries       371                   524            895
+Missing coordinates        180                   498            678
+Total                    2,010                 4,280          6,290
 
-Of the 102 one-protein pairs, 38 have separated regions, 32 have overlapping
-regions, 16 are boundary-ambiguous, and 16 lack coordinates. Separation alone
-does not establish an assembly error or evolutionary fusion.
+Missing-coordinate proteins are excluded. The filtered graph retains only
+2,594 overlapping examined proteins across 416 pairs. Separate-region
+(fusion-compatible) cases and ambiguous boundaries do not contribute.
+Mixed pairs retain only their overlapping examples. Edge counts describe
+checked proteins, not estimates for the full populations.
 
-The ser_tn/rve_3 example has ser_tn alignment 2–121 and rve_3 alignment 159–216
-(envelopes 1–127 and 157–219): both models are clearly separated.
+The heatmap colors overlap/usable fractions and prints both counts. Models
+are ordered by average-linkage clustering of their overlap profiles using
+Euclidean distance. Missing cells are zero-filled for ordering only and
+remain gray in the display. This grouping is descriptive, not a phylogeny.
 
-Filtered graph:
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_rare_pairs_overlapping_regions.png
+Among abundant pairs, usable examples give 64 overlap-only pairs, six
+separation-only pairs, and 144 mixed pairs. Six pairs have fewer than ten
+usable examples after missing coordinates were excluded; denominators are
+shown below. We do not label unsampled proteins as fusions.
 
-All protein classifications and coordinates:
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_rare_pair_region_analysis.tsv
+The six separation-only abundant pairs (usable separated / 20 draws) are:
+  DDE_Tnp_1_7 / rve: 15/20
+  DDE_Tnp_4 / rve: 17/20
+  DEDD_Tnp_IS110 / Transposase_20: 20/20
+  MobA_MobL / OrfB_IS605: 20/20
+  Tn7_Tnp_TnsA_N / rve: 19/20
+  Transposase_21 / rve: 18/20
+
+For comparison, rve/rve_3 and Phage_integrase/Xer each overlap in 20/20
+examples. The graph has one connected component of 65 models and three
+isolates; 416 edges represent 20% of possible links among active models.
+It is connected, not all-to-all. Separation does not by itself establish
+an assembly error or evolutionary fusion. The overlap rule is at least
+one aligned residue; 470 retained examples share only 1–5 residues.
+
+The first 180 missing-coordinate cases were audited in the original hits:
+they passed sequence GA but had no reported domain under the domain cutoff.
+They are excluded, not classified as fusions.
+
+Clustered heatmap:
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_pair_regions_filtered.png
+
+Eligible protein coordinates:
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_pair_region_analysis.tsv
+
+Excluded proteins:
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_pair_region_excluded.tsv
 
 Pair analysis script:
 https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/scripts/deepclust/hmm/analyze_model_pair_regions.py
 
-Exact rare-pair classifications (all proteins, not samples):
-Separate means both alignment and envelope regions are disjoint. Boundary
-means envelopes overlap but alignments do not. Missing means coordinates
-are unavailable for at least one model. Mixed pairs retain only their
-overlapping proteins in the graph.
+All checked pairs (exact-two-model membership only):
 
-Model A             Model B               N Overlap Separate Boundary Missing
-DDE_Tnp_1_2         DDE_Tnp_IS66         20       4        8        7       1
-DDE_Tnp_1_4         huh_y2               20      13        1        6       0
-DDE_Tnp_IS240       DDE_Tnp_ISAZ013      20      11        5        3       1
-DDE_Tnp_Tn3         rve_3                20       4       14        1       1
-huh_y1              rve                  20      11        4        4       1
-DDE_1               DDE_Tnp_4            19       1       17        1       0
-DDE_3               DDE_Tnp_Tn3          19       8        9        1       1
-DDE_Tnp_1_6         DDE_Tnp_IS240        19       5       10        4       0
-DDE_Tnp_IS66        ser_lsr              19       5       14        0       0
-DDE_Tnp_ISL3        huh_y2               19      10        3        6       0
-DDE_Tnp_Tn3         huh_y2               19      12        2        5       0
-Transposase_20      rve_2                19       1       14        1       3
-DDE_Tnp_1_4         DDE_Tnp_Tn3          18      11        3        3       1
-DDE_Tnp_1_6         DDE_Tnp_IS66         18       6        7        1       4
-DDE_Tnp_ISAZ013     DDE_Tnp_Tn3          18      16        1        1       0
-DDE_3               DDE_Tnp_1_7          17       0       11        2       4
-DDE_5               DDE_Tnp_IS1595       17       4        8        5       0
-DDE_Tnp_1           OrfB_IS605           17       9        3        2       3
-DDE_Tnp_1_2         rve                  17       6        3        4       4
-DDE_Tnp_IS1595      DDE_Tnp_ISL3         17       5        7        0       5
-Phage_integrase     rve_2                17       8        5        2       2
-Transposase_20      TrwC                 17       5        6        6       0
-huh_y1              ser_ce               17       0        5       12       0
-DDE_3               DDE_Tnp_IS1          16       2        5        4       5
-DDE_5               huh_y2               16       7        5        4       0
-DDE_Tnp_1_5         DEDD_Tnp_IS110       16       1       12        1       2
-DDE_Tnp_IS66        huh_y1               16       4        6        6       0
-DDE_Tnp_Tn3         DEDD_Tnp_IS110       16       2       10        3       1
-DDE_Tnp_1           DDE_Tnp_IS1          15       3        6        3       3
-DDE_Tnp_1_6         DDE_Tnp_ISL3         15       3       11        1       0
-DDE_Tnp_IS1595      rve_3                15       4        4        1       6
-DDE_Tnp_ISAZ013     DEDD_Tnp_IS110       15       4        9        0       2
-MobA_MobL           Mob_Pre              15       7        1        1       6
-Transposase_mut     ser_ce               15       6        1        7       1
-rve                 ser_lsr              15       4       10        1       0
-DDE_3               Relaxase             14       0        0       14       0
-DDE_5               DDE_Tnp_Tn3          14       2       10        2       0
-DDE_Tnp_1_3         huh_y2               14      14        0        0       0
-DDE_Tnp_1_4         DDE_Tnp_IS1595       14       4        5        5       0
-DDE_Tnp_1_4         DDE_Tnp_IS240        14       4        7        3       0
-DDE_Tnp_1_4         DDE_Tnp_ISAZ013      14       5        7        2       0
-DDE_Tnp_1_5         Transposase_mut      14       7        4        2       1
-DDE_Tnp_1_7         DDE_Tnp_4            14       0       13        0       1
-DDE_Tnp_IS1         DDE_Tnp_ISAZ013      14       7        6        0       1
-DDE_Tnp_ISAZ013     rve_3                14       3        6        5       0
-OrfB_IS605          Phage_integrase      14       1       11        2       0
-Transposase_20      ser_lsr              14       4        9        0       1
-DDE_3               DDE_Tnp_1_6          13       4        5        2       2
-DDE_Tnp_1           ser_ce               13       5        3        4       1
-DDE_Tnp_1_2         Transposase_20       13       0        8        4       1
-DDE_Tnp_1_5         DDE_Tnp_IS66         13       5        4        4       0
-DDE_Tnp_1_5         rve_3                13      10        2        1       0
-DDE_Tnp_1_6         ser_lsr              13      10        2        1       0
-DDE_Tnp_4           Transposase_mut      13       2        5        4       2
-DEDD_Tnp_IS110      OrfB_IS605           13       5        7        0       1
-Gemini_AL1          Phage_GPA            13       4        0        0       9
-huh_y2              rve_3                13       6        3        4       0
-DDE_3               DDE_Tnp_1_5          12       3        5        4       0
-DDE_3               DDE_Tnp_4            12       1        8        2       1
-DDE_Tnp_1_5         Phage_integrase      12       6        3        2       1
-DDE_Tnp_IS1595      DDE_Tnp_ISAZ013      12       5        6        1       0
-DEDD_Tnp_IS110      huh_y1               12       6        2        3       1
-Transposase_mut     ser_lsr              12       3        6        2       1
-huh_y1              rve_3                12       5        2        4       1
-huh_y2              ser_lsr              12       2        6        4       0
-DDE_Tnp_1_2         DDE_Tnp_ISL3         11       3        2        4       2
-DDE_Tnp_1_2         DDE_Tnp_Tn3          11       1        8        1       1
-DDE_Tnp_4           Phage_integrase      11       4        5        2       0
-DDE_Tnp_IS1595      DDE_Tnp_Tn3          11       7        4        0       0
-DDE_Tnp_IS1595      huh_y2               11       2        9        0       0
-DDE_Tnp_ISL3        huh_y1               11       3        1        6       1
-Gemini_AL1          MobA_MobL            11       0        0        0      11
-Mob_Pre             TrwC                 11       6        0        0       5
-OrfB_IS605          rve                  11       1       10        0       0
-PDDEXK_2            Phage_integrase      11       2        4        4       1
-Phage_integrase     ser_tn               11      11        0        0       0
-DDE_Tnp_1_2         DEDD_Tnp_IS110       10       2        7        0       1
-DDE_Tnp_1_5         rve                  10       1        8        1       0
-DDE_Tnp_1_6         huh_y1               10       2        4        2       2
-DDE_Tnp_IS1         huh_y2               10       5        1        4       0
-Transposase_mut     TrwC                 10       4        3        3       0
-huh_y1              rve_2                10       7        0        2       1
-DDE_3               ser_ce                9       2        7        0       0
-DDE_Tnp_1           TrwC                  9       1        4        4       0
-DDE_Tnp_1           ser_lsr               9       0        9        0       0
-DDE_Tnp_1_2         huh_y2                9       5        0        4       0
-DDE_Tnp_1_6         Relaxase              9       5        3        1       0
-DDE_Tnp_IS1         Transposase_20        9       1        8        0       0
-DDE_Tnp_IS240       ser_ce                9       4        5        0       0
-DDE_Tnp_IS66        Relaxase              9       3        0        6       0
-DEDD_Tnp_IS110      ser_ce                9       1        4        2       2
-Mob_Pre             Transposase_mut       9       8        1        0       0
-OrfB_IS605          Transposase_mut       9       1        2        5       1
-DDE_3               TrwC                  8       2        5        1       0
-DDE_5               DDE_Tnp_1_6           8       3        2        3       0
-DDE_Tnp_1_3         DDE_Tnp_ISL3          8       5        1        2       0
-DDE_Tnp_1_4         ser_ce                8       2        1        5       0
-DDE_Tnp_1_5         DDE_Tnp_Tn3           8       0        6        2       0
-DDE_Tnp_IS1         DDE_Tnp_Tn3           8       4        2        1       1
-DDE_Tnp_IS1595      OrfB_IS605            8       1        7        0       0
-DDE_Tnp_IS1595      huh_y1                8       3        3        2       0
-DDE_Tnp_ISAZ013     huh_y1                8       2        3        2       1
-Relaxase            rve                   8       6        1        0       1
-Transposase_20      ser_ce                8       1        4        1       2
-DDE_Tnp_1_3         DDE_Tnp_IS66          7       5        2        0       0
-DDE_Tnp_4           DEDD_Tnp_IS110        7       0        4        3       0
-DDE_Tnp_4           Transposase_20        7       2        3        2       0
-DDE_Tnp_IS1595      ser_ce                7       1        6        0       0
-DDE_Tnp_IS66        TrwC                  7       1        0        6       0
-DDE_Tnp_ISAZ013     huh_y2                7       5        1        1       0
-DDE_Tnp_ISL3        rve_2                 7       1        3        1       2
-TrwC                rve                   7       1        5        1       0
-TrwC                rve_3                 7       4        1        2       0
-DDE_1               DDE_Tnp_IS1595        6       0        2        0       4
-DDE_3               DDE_Tnp_1_3           6       1        1        2       2
-DDE_3               MobA_MobL             6       1        0        5       0
-DDE_5               huh_y1                6       2        3        1       0
-DDE_5               rve_2                 6       0        4        2       0
-DDE_5               ser_ce                6       4        2        0       0
-DDE_Tnp_1           Relaxase              6       0        1        5       0
-DDE_Tnp_1_2         DDE_Tnp_1_4           6       2        1        3       0
-DDE_Tnp_1_3         DDE_Tnp_1_6           6       2        0        1       3
-DDE_Tnp_1_5         DDE_Tnp_ISL3          6       1        4        1       0
-DDE_Tnp_1_6         DDE_Tnp_ISAZ013       6       0        4        1       1
-DDE_Tnp_1_6         huh_y2                6       2        0        2       2
-DDE_Tnp_4           DDE_Tnp_IS66          6       2        3        1       0
-DDE_Tnp_IS240       huh_y2                6       4        1        1       0
-DDE_Tnp_IS66        MobA_MobL             6       5        1        0       0
-Mob_Pre             Rep_2                 6       3        2        0       1
-DDE_2               Phage_integrase       5       2        0        1       2
-DDE_Tnp_1_2         DDE_Tnp_IS1           5       0        4        0       1
-DDE_Tnp_1_2         DDE_Tnp_IS240         5       1        2        2       0
-DDE_Tnp_4           DDE_Tnp_Tn3           5       2        3        0       0
-DDE_Tnp_4           ser_lsr               5       4        1        0       0
-DDE_Tnp_IS1595      TrwC                  5       0        5        0       0
-DDE_Tnp_ISL3        ser_lsr               5       1        3        1       0
-DDE_Tnp_Tn3         huh_y1                5       4        1        0       0
-DEDD_Tnp_IS110      rve_2                 5       1        4        0       0
-MobA_MobL           Transposase_mut       5       0        2        3       0
-PDDEXK_2            Relaxase              5       0        5        0       0
-Phage_GPA           Phage_integrase       5       3        2        0       0
-Phage_integrase     Transposase_31        5       1        4        0       0
-Phage_integrase     cas1                  5       0        4        1       0
-Relaxase            rve_3                 5       3        1        0       1
-Transposase_20      huh_y1                5       2        1        2       0
-DDE_3               OrfB_IS605            4       0        4        0       0
-DDE_3               ser_lsr               4       0        3        1       0
-DDE_5               DDE_Tnp_IS1           4       0        3        0       1
-DDE_Tnp_1           PDDEXK_2              4       1        2        1       0
-DDE_Tnp_1_2         DDE_Tnp_1_5           4       3        1        0       0
-DDE_Tnp_1_2         DDE_Tnp_ISAZ013       4       0        4        0       0
-DDE_Tnp_1_2         rve_2                 4       1        2        1       0
-DDE_Tnp_1_3         rve_2                 4       1        1        2       0
-DDE_Tnp_1_4         DDE_Tnp_1_5           4       2        2        0       0
-DDE_Tnp_1_4         DDE_Tnp_4             4       1        2        1       0
-DDE_Tnp_1_4         huh_y1                4       1        2        1       0
-DDE_Tnp_1_4         rve_2                 4       1        2        1       0
-DDE_Tnp_1_6         DDE_Tnp_Tn3           4       1        3        0       0
-DDE_Tnp_4           rve_3                 4       0        4        0       0
-DDE_Tnp_IS1         DEDD_Tnp_IS110        4       0        4        0       0
-DDE_Tnp_IS1595      ser_lsr               4       0        2        2       0
-DDE_Tnp_IS240       ser_lsr               4       0        3        1       0
-DDE_Tnp_ISL3        Int_CTnDOT            4       4        0        0       0
-DDE_Tnp_ISL3        OrfB_IS605            4       1        2        0       1
-DDE_Tnp_ISL3        TrwC                  4       3        1        0       0
-DDE_Tnp_ISL3        cas1                  4       2        1        1       0
-DDE_Tnp_Tn3         TrwC                  4       1        2        1       0
-Int_CTnDOT          Mob_Pre               4       1        2        1       0
-Mob_Pre             Rep_1                 4       3        1        0       0
-OrfB_IS605          Transposase_20        4       1        3        0       0
-PDDEXK_2            Transposase_mut       4       0        4        0       0
-PDDEXK_2            ser_lsr               4       1        1        1       1
-Relaxase            Transposase_mut       4       0        2        2       0
-Relaxase            huh_y1                4       2        1        1       0
-DDE_2               DDE_Tnp_IS240         3       2        0        0       1
-DDE_2               rve_2                 3       0        0        1       2
-DDE_5               DDE_Tnp_1_5           3       1        2        0       0
-DDE_5               OrfB_IS605            3       0        3        0       0
-DDE_5               ser_lsr               3       0        2        1       0
-DDE_Tnp_1_2         DDE_Tnp_IS1595        3       1        2        0       0
-DDE_Tnp_1_2         huh_y1                3       1        1        1       0
-DDE_Tnp_1_2         ser_ce                3       1        2        0       0
-DDE_Tnp_1_2         ser_lsr               3       1        1        1       0
-DDE_Tnp_1_6         DDE_Tnp_IS1595        3       0        3        0       0
-DDE_Tnp_1_6         rve_2                 3       0        2        1       0
-DDE_Tnp_1_7         DDE_Tnp_2             3       2        0        0       1
-DDE_Tnp_IS1         huh_y1                3       1        2        0       0
-DDE_Tnp_IS66        Transposase_31        3       1        0        2       0
-DDE_Tnp_ISAZ013     Transposase_31        3       3        0        0       0
-DDE_Tnp_ISAZ013     ser_lsr               3       0        3        0       0
-DDE_Tnp_ISL3        Transposase_31        3       3        0        0       0
-DDE_Tnp_Tn3         MobA_MobL             3       0        1        2       0
-DDE_Tnp_Tn3         Relaxase              3       0        0        3       0
-DEDD_Tnp_IS110      MobA_MobL             3       0        2        1       0
-DEDD_Tnp_IS110      TrwC                  3       1        0        2       0
-DEDD_Tnp_IS110      ser_lsr               3       0        3        0       0
-MobA_MobL           Transposase_20        3       0        1        2       0
-OrfB_IS605          ser_lsr               3       0        3        0       0
-Phage_integrase     Viral_Rep             3       0        2        0       1
-Transposase_20      cas1                  3       0        2        0       1
-Transposase_31      rve                   3       0        2        0       1
-huh_y1              huh_y2                3       3        0        0       0
-huh_y2              rve_2                 3       3        0        0       0
-rve_3               ser_lsr               3       0        3        0       0
-ser_lsr             ser_tn                3       0        0        0       3
-DDE_1               Phage_integrase       2       0        1        0       1
-DDE_2               rve_3                 2       0        0        0       2
-DDE_3               Tn7_Tnp_TnsA_N        2       0        1        0       1
-DDE_3               Transposase_21        2       0        1        0       1
-DDE_3               Transposase_31        2       1        1        0       0
-DDE_Tnp_1           MobA_MobL             2       0        1        1       0
-DDE_Tnp_1           Myc                   2       0        2        0       0
-DDE_Tnp_1_2         MobA_MobL             2       0        1        1       0
-DDE_Tnp_1_3         DDE_Tnp_ISAZ013       2       2        0        0       0
-DDE_Tnp_1_3         DEDD_Tnp_IS110        2       0        2        0       0
-DDE_Tnp_1_3         Phage_integrase       2       1        0        1       0
-DDE_Tnp_1_4         DDE_Tnp_IS1           2       0        0        0       2
-DDE_Tnp_1_4         OrfB_IS605            2       0        1        0       1
-DDE_Tnp_1_5         DDE_Tnp_1_6           2       0        2        0       0
-DDE_Tnp_1_5         DDE_Tnp_IS1595        2       1        1        0       0
-DDE_Tnp_1_5         huh_y2                2       0        2        0       0
-DDE_Tnp_1_6         OrfB_IS605            2       0        2        0       0
-DDE_Tnp_1_6         TrwC                  2       0        2        0       0
-DDE_Tnp_1_6         ser_ce                2       1        0        1       0
-DDE_Tnp_1_7         Phage_integrase       2       0        0        0       2
-DDE_Tnp_4           DDE_Tnp_IS240         2       1        0        1       0
-DDE_Tnp_4           Transposase_21        2       0        2        0       0
-DDE_Tnp_IS240       Phage_GPA             2       0        2        0       0
-DDE_Tnp_IS66        cas1                  2       0        2        0       0
-DDE_Tnp_IS66        ser_tn                2       2        0        0       0
-DDE_Tnp_ISAZ013     MobA_MobL             2       1        1        0       0
-DDE_Tnp_ISAZ013     TrwC                  2       1        0        0       1
-DDE_Tnp_ISL3        Int_Tn916             2       2        0        0       0
-Gemini_AL1          Rep_1                 2       0        0        0       2
-Int_CTnDOT          Relaxase              2       1        0        0       1
-Int_CTnDOT          Transposase_mut       2       2        0        0       0
-MobA_MobL           PDDEXK_2              2       0        1        0       1
-MobA_MobL           Rep_1                 2       2        0        0       0
-MobA_MobL           rve                   2       0        2        0       0
-MobA_MobL           rve_2                 2       1        1        0       0
-MobA_MobL           ser_ce                2       1        1        0       0
-Mob_Pre             PDDEXK_2              2       1        1        0       0
-OrfB_IS605          huh_y2                2       0        0        2       0
-PDDEXK_2            rve                   2       1        0        1       0
-PDDEXK_2            rve_2                 2       0        0        0       2
-Relaxase            Transposase_20        2       0        2        0       0
-Transposase_31      huh_y2                2       0        1        1       0
-TrwC                huh_y1                2       0        2        0       0
-cas1                huh_y2                2       2        0        0       0
-rve_2               ser_ce                2       0        2        0       0
-Arch2               DEDD_Tnp_IS110        1       1        0        0       0
-Cyan                DDE_Tnp_1_4           1       1        0        0       0
-DDE_1               DDE_Tnp_1_2           1       1        0        0       0
-DDE_1               DDE_Tnp_ISL3          1       0        0        0       1
-DDE_2               DDE_Tnp_IS66          1       0        0        0       1
-DDE_2               DEDD_Tnp_IS110        1       0        0        0       1
-DDE_3               Mob_Pre               1       0        0        0       1
-DDE_3               PDDEXK_2              1       1        0        0       0
-DDE_5               DDE_Tnp_1_3           1       0        0        1       0
-DDE_5               DDE_Tnp_4             1       1        0        0       0
-DDE_5               Transposase_31        1       1        0        0       0
-DDE_Tnp_1           Mob_Pre               1       0        0        1       0
-DDE_Tnp_1_2         OrfB_IS605            1       0        1        0       0
-DDE_Tnp_1_3         DDE_Tnp_1_4           1       0        0        1       0
-DDE_Tnp_1_3         DDE_Tnp_1_5           1       0        0        0       1
-DDE_Tnp_1_3         DDE_Tnp_IS1595        1       0        1        0       0
-DDE_Tnp_1_3         DDE_Tnp_IS240         1       1        0        0       0
-DDE_Tnp_1_3         DDE_Tnp_Tn3           1       1        0        0       0
-DDE_Tnp_1_3         Mob_Pre               1       0        1        0       0
-DDE_Tnp_1_3         Relaxase              1       1        0        0       0
-DDE_Tnp_1_3         Rep_2                 1       0        1        0       0
-DDE_Tnp_1_3         Transposase_31        1       0        1        0       0
-DDE_Tnp_1_3         Transposase_mut       1       0        1        0       0
-DDE_Tnp_1_3         huh_y1                1       1        0        0       0
-DDE_Tnp_1_3         rve_3                 1       0        0        0       1
-DDE_Tnp_1_4         MobA_MobL             1       0        0        1       0
-DDE_Tnp_1_4         Mob_Pre               1       1        0        0       0
-DDE_Tnp_1_4         TrwC                  1       1        0        0       0
-DDE_Tnp_1_4         cas1                  1       0        1        0       0
-DDE_Tnp_1_5         DDE_Tnp_IS1           1       0        0        0       1
-DDE_Tnp_1_5         DDE_Tnp_ISAZ013       1       0        1        0       0
-DDE_Tnp_1_5         TrwC                  1       1        0        0       0
-DDE_Tnp_1_5         rve_2                 1       1        0        0       0
-DDE_Tnp_1_5         ser_ce                1       1        0        0       0
-DDE_Tnp_1_6         DDE_Tnp_1_7           1       0        0        0       1
-DDE_Tnp_1_6         Mob_Pre               1       0        1        0       0
-DDE_Tnp_1_7         DDE_Tnp_IS1595        1       0        1        0       0
-DDE_Tnp_1_7         DDE_Tnp_IS240         1       1        0        0       0
-DDE_Tnp_1_7         Transposase_21        1       0        1        0       0
-DDE_Tnp_2           DDE_Tnp_ISL3          1       0        1        0       0
-DDE_Tnp_2           rve_3                 1       0        0        0       1
-DDE_Tnp_4           DDE_Tnp_IS1595        1       0        0        0       1
-DDE_Tnp_4           DDE_Tnp_ISAZ013       1       0        0        1       0
-DDE_Tnp_4           Gemini_AL1            1       0        1        0       0
-DDE_Tnp_4           TrwC                  1       0        0        1       0
-DDE_Tnp_4           rve_2                 1       0        0        0       1
-DDE_Tnp_IS1         ser_ce                1       0        0        1       0
-DDE_Tnp_IS1595      PDDEXK_2              1       1        0        0       0
-DDE_Tnp_IS1595      Viral_Rep             1       0        1        0       0
-DDE_Tnp_IS240       rve_2                 1       0        0        0       1
-DDE_Tnp_IS66        PDDEXK_2              1       1        0        0       0
-DDE_Tnp_IS66        Rep_1                 1       0        0        1       0
-DDE_Tnp_ISAZ013     Mob_Pre               1       1        0        0       0
-DDE_Tnp_ISAZ013     PDDEXK_2              1       0        1        0       0
-DDE_Tnp_ISL3        MobA_MobL             1       0        1        0       0
-DDE_Tnp_ISL3        Relaxase              1       0        0        1       0
-DDE_Tnp_ISL3        ser_ce                1       0        0        1       0
-DDE_Tnp_Tn3         Transposase_31        1       0        0        1       0
-DDE_Tnp_Tn3         rve_2                 1       0        1        0       0
-DDE_Tnp_Tn3         ser_lsr               1       1        0        0       0
-DEDD_Tnp_IS110      PDDEXK_2              1       0        0        1       0
-DEDD_Tnp_IS110      Relaxase              1       0        1        0       0
-DEDD_Tnp_IS110      Rep_2                 1       0        1        0       0
-Gemini_AL1          Rep_2                 1       0        0        0       1
-Gemini_AL1          rve                   1       0        1        0       0
-Int_CTnDOT          Transposase_20        1       0        1        0       0
-Int_CTnDOT          huh_y2                1       1        0        0       0
-Int_Tn916           TrwC                  1       0        1        0       0
-MobA_MobL           TrwC                  1       1        0        0       0
-MobA_MobL           cas1                  1       1        0        0       0
-Mob_Pre             cas1                  1       1        0        0       0
-Mob_Pre             rve                   1       0        0        0       1
-OrfB_IS605          PDDEXK_2              1       1        0        0       0
-OrfB_IS605          rve_3                 1       0        1        0       0
-OrfB_IS605          ser_ce                1       0        1        0       0
-PDDEXK_2            huh_y2                1       1        0        0       0
-PDDEXK_2            ser_tn                1       0        0        0       1
-Phage_GPA           Transposase_mut       1       0        0        1       0
-Phage_GPA           huh_y2                1       0        1        0       0
-Phage_integrase     Rep_1                 1       0        1        0       0
-Phage_integrase     Tn7_Tnp_TnsA_N        1       0        1        0       0
-Relaxase            Rep_2                 1       0        0        1       0
-Relaxase            Viral_Rep             1       0        1        0       0
-Relaxase            cas1                  1       1        0        0       0
-Relaxase            huh_y2                1       1        0        0       0
-Relaxase            rve_2                 1       1        0        0       0
-Relaxase            ser_ce                1       0        1        0       0
-Rep_1               rve_2                 1       0        1        0       0
-RitC                Xer                   1       0        0        0       1
-Tn7_Tnp_TnsA_N      Transposase_mut       1       0        1        0       0
-TnpR                rve                   1       0        1        0       0
-Transposase_31      Transposase_mut       1       1        0        0       0
-Transposase_31      TrwC                  1       1        0        0       0
-Transposase_31      huh_y1                1       0        1        0       0
-Transposase_31      rve_2                 1       1        0        0       0
-Transposase_31      ser_lsr               1       0        1        0       0
-Transposase_31      ser_tn                1       0        1        0       0
-Transposase_mut     ser_tn                1       0        0        1       0
-Viral_Rep           rve                   1       0        1        0       0
-rve                 ser_tn                1       0        0        1       0
-rve_3               ser_ce                1       0        1        0       0
-rve_3               ser_tn                1       0        1        0       0
+Model A                 Model B                 Population Drawn Usable Overlap Separate Boundary Excluded
+Arch1                   Phage_integrase               2774    20     20      20        0        0        0
+Arch2                   DEDD_Tnp_IS110                   1     1      1       1        0        0        0
+Arch2                   Phage_integrase               8328    20     19      19        0        0        1
+Candidate               Phage_integrase               9596    20     20      20        0        0        0
+Cyan                    DDE_Tnp_1_4                      1     1      1       1        0        0        0
+Cyan                    Phage_integrase              83619    20     20      20        0        0        0
+DDE_1                   DDE_3                       105011    20     17      17        0        0        3
+DDE_1                   DDE_Tnp_1_2                      1     1      1       1        0        0        0
+DDE_1                   DDE_Tnp_1_7                    154    20     18       1       16        1        2
+DDE_1                   DDE_Tnp_4                       19    19     19       1       17        1        0
+DDE_1                   DDE_Tnp_IS1595                   6     6      2       0        2        0        4
+DDE_1                   DDE_Tnp_ISL3                     1     1      0       0        0        0        1
+DDE_1                   Phage_integrase                  2     2      1       0        1        0        1
+DDE_1                   rve                             31    20     18       0       17        1        2
+DDE_2                   DDE_Tnp_IS240                    3     3      2       2        0        0        1
+DDE_2                   DDE_Tnp_IS66                     1     1      0       0        0        0        1
+DDE_2                   DEDD_Tnp_IS110                   1     1      0       0        0        0        1
+DDE_2                   Phage_integrase                  5     5      3       2        0        1        2
+DDE_2                   rve                          19587    20     19      19        0        0        1
+DDE_2                   rve_2                            3     3      1       0        0        1        2
+DDE_2                   rve_3                            2     2      0       0        0        0        2
+DDE_3                   DDE_5                           71    20     19       3       12        4        1
+DDE_3                   DDE_Tnp_1                      216    20     12       2        6        4        8
+DDE_3                   DDE_Tnp_1_2                     41    20     17       5       10        2        3
+DDE_3                   DDE_Tnp_1_3                      6     6      4       1        1        2        2
+DDE_3                   DDE_Tnp_1_4                     64    20     18       6        6        6        2
+DDE_3                   DDE_Tnp_1_5                     12    12     12       3        5        4        0
+DDE_3                   DDE_Tnp_1_6                     13    13     11       4        5        2        2
+DDE_3                   DDE_Tnp_1_7                     17    17     13       0       11        2        4
+DDE_3                   DDE_Tnp_4                       12    12     11       1        8        2        1
+DDE_3                   DDE_Tnp_IS1                     16    16     11       2        5        4        5
+DDE_3                   DDE_Tnp_IS1595                  75    20     16       5       10        1        4
+DDE_3                   DDE_Tnp_IS240                  455    20     17      14        3        0        3
+DDE_3                   DDE_Tnp_IS66                   136    20     13       5        3        5        7
+DDE_3                   DDE_Tnp_ISAZ013              58103    20     16      16        0        0        4
+DDE_3                   DDE_Tnp_ISL3                    55    20     17       7        8        2        3
+DDE_3                   DDE_Tnp_Tn3                     19    19     18       8        9        1        1
+DDE_3                   DEDD_Tnp_IS110                  99    20     20       2       14        4        0
+DDE_3                   MobA_MobL                        6     6      6       1        0        5        0
+DDE_3                   Mob_Pre                          1     1      0       0        0        0        1
+DDE_3                   OrfB_IS605                       4     4      4       0        4        0        0
+DDE_3                   PDDEXK_2                         1     1      1       1        0        0        0
+DDE_3                   Phage_integrase                229    20     20       3        8        9        0
+DDE_3                   Relaxase                        14    14     14       0        0       14        0
+DDE_3                   Tn7_Tnp_TnsA_N                   2     2      1       0        1        0        1
+DDE_3                   Transposase_20                 114    20     18       3       12        3        2
+DDE_3                   Transposase_21                   2     2      1       0        1        0        1
+DDE_3                   Transposase_31                   2     2      2       1        1        0        0
+DDE_3                   Transposase_mut                144    20     18       5       10        3        2
+DDE_3                   TrwC                             8     8      8       2        5        1        0
+DDE_3                   huh_y1                          28    20     19      10        5        4        1
+DDE_3                   huh_y2                          39    20     19      11        4        4        1
+DDE_3                   rve                          10189    20     12      12        0        0        8
+DDE_3                   rve_2                        12342    20     13      13        0        0        7
+DDE_3                   rve_3                          841    20     10      10        0        0       10
+DDE_3                   ser_ce                           9     9      9       2        7        0        0
+DDE_3                   ser_lsr                          4     4      4       0        3        1        0
+DDE_5                   DDE_Tnp_1                   583506    20     19      19        0        0        1
+DDE_5                   DDE_Tnp_1_2                     23    20     17       4        9        4        3
+DDE_5                   DDE_Tnp_1_3                      1     1      1       0        0        1        0
+DDE_5                   DDE_Tnp_1_4                    346    20     20      20        0        0        0
+DDE_5                   DDE_Tnp_1_5                      3     3      3       1        2        0        0
+DDE_5                   DDE_Tnp_1_6                      8     8      8       3        2        3        0
+DDE_5                   DDE_Tnp_1_7                    212    20     17      17        0        0        3
+DDE_5                   DDE_Tnp_2                    10517    20      8       5        0        3       12
+DDE_5                   DDE_Tnp_4                        1     1      1       1        0        0        0
+DDE_5                   DDE_Tnp_IS1                      4     4      3       0        3        0        1
+DDE_5                   DDE_Tnp_IS1595                  17    17     17       4        8        5        0
+DDE_5                   DDE_Tnp_IS240                   23    20     18       3       11        4        2
+DDE_5                   DDE_Tnp_IS66                    41    20     19       7       10        2        1
+DDE_5                   DDE_Tnp_ISAZ013                 37    20     20       3        6       11        0
+DDE_5                   DDE_Tnp_ISL3                    29    20     19      10        7        2        1
+DDE_5                   DDE_Tnp_Tn3                     14    14     14       2       10        2        0
+DDE_5                   DEDD_Tnp_IS110                  30    20     20       2       10        8        0
+DDE_5                   OrfB_IS605                       3     3      3       0        3        0        0
+DDE_5                   Phage_integrase                105    20     20       2        7       11        0
+DDE_5                   Transposase_20                  30    20     19       6        9        4        1
+DDE_5                   Transposase_31                   1     1      1       1        0        0        0
+DDE_5                   Transposase_mut                 52    20     19       7        8        4        1
+DDE_5                   huh_y1                           6     6      6       2        3        1        0
+DDE_5                   huh_y2                          16    16     16       7        5        4        0
+DDE_5                   rve                             25    20     18       4       13        1        2
+DDE_5                   rve_2                            6     6      6       0        4        2        0
+DDE_5                   rve_3                           25    20     17       3       13        1        3
+DDE_5                   ser_ce                           6     6      6       4        2        0        0
+DDE_5                   ser_lsr                          3     3      3       0        2        1        0
+DDE_Tnp_1               DDE_Tnp_1_2                1221688    20     20      20        0        0        0
+DDE_Tnp_1               DDE_Tnp_1_3                 562898    20     18      18        0        0        2
+DDE_Tnp_1               DDE_Tnp_1_4                1530676    20     20      20        0        0        0
+DDE_Tnp_1               DDE_Tnp_1_5                 180789    20     20      20        0        0        0
+DDE_Tnp_1               DDE_Tnp_1_6                2139768    20     17      14        1        2        3
+DDE_Tnp_1               DDE_Tnp_1_7                   2982    20     17      17        0        0        3
+DDE_Tnp_1               DDE_Tnp_2                    84924    20     18      18        0        0        2
+DDE_Tnp_1               DDE_Tnp_4                   327017    20     18      18        0        0        2
+DDE_Tnp_1               DDE_Tnp_IS1                     15    15     12       3        6        3        3
+DDE_Tnp_1               DDE_Tnp_IS1595                  51    20     17       2       13        2        3
+DDE_Tnp_1               DDE_Tnp_IS240                   59    20     18       5        5        8        2
+DDE_Tnp_1               DDE_Tnp_IS66                   137    20     20       4       11        5        0
+DDE_Tnp_1               DDE_Tnp_ISAZ013                 66    20     18       3       12        3        2
+DDE_Tnp_1               DDE_Tnp_ISL3                    69    20     17       2       11        4        3
+DDE_Tnp_1               DDE_Tnp_Tn3                     46    20     15       5        5        5        5
+DDE_Tnp_1               DEDD_Tnp_IS110                  78    20     17       5       10        2        3
+DDE_Tnp_1               MobA_MobL                        2     2      2       0        1        1        0
+DDE_Tnp_1               Mob_Pre                          1     1      1       0        0        1        0
+DDE_Tnp_1               Myc                              2     2      2       0        2        0        0
+DDE_Tnp_1               OrfB_IS605                      17    17     14       9        3        2        3
+DDE_Tnp_1               PDDEXK_2                         4     4      4       1        2        1        0
+DDE_Tnp_1               Phage_integrase                167    20     17       7        5        5        3
+DDE_Tnp_1               Relaxase                         6     6      6       0        1        5        0
+DDE_Tnp_1               Transposase_20                 102    20     19       1        9        9        1
+DDE_Tnp_1               Transposase_mut                178    20     18       6        8        4        2
+DDE_Tnp_1               TrwC                             9     9      9       1        4        4        0
+DDE_Tnp_1               huh_y1                          37    20     19       4        6        9        1
+DDE_Tnp_1               huh_y2                          50    20     20       3       10        7        0
+DDE_Tnp_1               rve                            150    20     16       1       13        2        4
+DDE_Tnp_1               rve_2                           23    20     11      10        1        0        9
+DDE_Tnp_1               rve_3                           63    20     18       3       11        4        2
+DDE_Tnp_1               ser_ce                          13    13     12       5        3        4        1
+DDE_Tnp_1               ser_lsr                          9     9      9       0        9        0        0
+DDE_Tnp_1_2             DDE_Tnp_1_3                    126    20     16      16        0        0        4
+DDE_Tnp_1_2             DDE_Tnp_1_4                      6     6      6       2        1        3        0
+DDE_Tnp_1_2             DDE_Tnp_1_5                      4     4      4       3        1        0        0
+DDE_Tnp_1_2             DDE_Tnp_1_6                   6392    20     16      16        0        0        4
+DDE_Tnp_1_2             DDE_Tnp_4                     2260    20     16      16        0        0        4
+DDE_Tnp_1_2             DDE_Tnp_IS1                      5     5      4       0        4        0        1
+DDE_Tnp_1_2             DDE_Tnp_IS1595                   3     3      3       1        2        0        0
+DDE_Tnp_1_2             DDE_Tnp_IS240                    5     5      5       1        2        2        0
+DDE_Tnp_1_2             DDE_Tnp_IS66                    20    20     19       4        8        7        1
+DDE_Tnp_1_2             DDE_Tnp_ISAZ013                  4     4      4       0        4        0        0
+DDE_Tnp_1_2             DDE_Tnp_ISL3                    11    11      9       3        2        4        2
+DDE_Tnp_1_2             DDE_Tnp_Tn3                     11    11     10       1        8        1        1
+DDE_Tnp_1_2             DEDD_Tnp_IS110                  10    10      9       2        7        0        1
+DDE_Tnp_1_2             MobA_MobL                        2     2      2       0        1        1        0
+DDE_Tnp_1_2             OrfB_IS605                       1     1      1       0        1        0        0
+DDE_Tnp_1_2             Phage_integrase                 29    20     18       5        4        9        2
+DDE_Tnp_1_2             Transposase_20                  13    13     12       0        8        4        1
+DDE_Tnp_1_2             Transposase_mut                 49    20     19       4        3       12        1
+DDE_Tnp_1_2             huh_y1                           3     3      3       1        1        1        0
+DDE_Tnp_1_2             huh_y2                           9     9      9       5        0        4        0
+DDE_Tnp_1_2             rve                             17    17     13       6        3        4        4
+DDE_Tnp_1_2             rve_2                            4     4      4       1        2        1        0
+DDE_Tnp_1_2             rve_3                           21    20     17       6        5        6        3
+DDE_Tnp_1_2             ser_ce                           3     3      3       1        2        0        0
+DDE_Tnp_1_2             ser_lsr                          3     3      3       1        1        1        0
+DDE_Tnp_1_3             DDE_Tnp_1_4                      1     1      1       0        0        1        0
+DDE_Tnp_1_3             DDE_Tnp_1_5                      1     1      0       0        0        0        1
+DDE_Tnp_1_3             DDE_Tnp_1_6                      6     6      3       2        0        1        3
+DDE_Tnp_1_3             DDE_Tnp_4                       47    20     17      17        0        0        3
+DDE_Tnp_1_3             DDE_Tnp_IS1595                   1     1      1       0        1        0        0
+DDE_Tnp_1_3             DDE_Tnp_IS240                    1     1      1       1        0        0        0
+DDE_Tnp_1_3             DDE_Tnp_IS66                     7     7      7       5        2        0        0
+DDE_Tnp_1_3             DDE_Tnp_ISAZ013                  2     2      2       2        0        0        0
+DDE_Tnp_1_3             DDE_Tnp_ISL3                     8     8      8       5        1        2        0
+DDE_Tnp_1_3             DDE_Tnp_Tn3                      1     1      1       1        0        0        0
+DDE_Tnp_1_3             DEDD_Tnp_IS110                   2     2      2       0        2        0        0
+DDE_Tnp_1_3             Mob_Pre                          1     1      1       0        1        0        0
+DDE_Tnp_1_3             Phage_integrase                  2     2      2       1        0        1        0
+DDE_Tnp_1_3             Relaxase                         1     1      1       1        0        0        0
+DDE_Tnp_1_3             Rep_2                            1     1      1       0        1        0        0
+DDE_Tnp_1_3             Transposase_31                   1     1      1       0        1        0        0
+DDE_Tnp_1_3             Transposase_mut                  1     1      1       0        1        0        0
+DDE_Tnp_1_3             huh_y1                           1     1      1       1        0        0        0
+DDE_Tnp_1_3             huh_y2                          14    14     14      14        0        0        0
+DDE_Tnp_1_3             rve_2                            4     4      4       1        1        2        0
+DDE_Tnp_1_3             rve_3                            1     1      0       0        0        0        1
+DDE_Tnp_1_4             DDE_Tnp_1_5                      4     4      4       2        2        0        0
+DDE_Tnp_1_4             DDE_Tnp_1_6                     32    20     13      10        2        1        7
+DDE_Tnp_1_4             DDE_Tnp_2                      120    20     14      14        0        0        6
+DDE_Tnp_1_4             DDE_Tnp_4                        4     4      4       1        2        1        0
+DDE_Tnp_1_4             DDE_Tnp_IS1                      2     2      0       0        0        0        2
+DDE_Tnp_1_4             DDE_Tnp_IS1595                  14    14     14       4        5        5        0
+DDE_Tnp_1_4             DDE_Tnp_IS240                   14    14     14       4        7        3        0
+DDE_Tnp_1_4             DDE_Tnp_IS66                    76    20     20       6       12        2        0
+DDE_Tnp_1_4             DDE_Tnp_ISAZ013                 14    14     14       5        7        2        0
+DDE_Tnp_1_4             DDE_Tnp_ISL3                    65    20     20       9        8        3        0
+DDE_Tnp_1_4             DDE_Tnp_Tn3                     18    18     17      11        3        3        1
+DDE_Tnp_1_4             DEDD_Tnp_IS110                  65    20     18       8        8        2        2
+DDE_Tnp_1_4             MobA_MobL                        1     1      1       0        0        1        0
+DDE_Tnp_1_4             Mob_Pre                          1     1      1       1        0        0        0
+DDE_Tnp_1_4             OrfB_IS605                       2     2      1       0        1        0        1
+DDE_Tnp_1_4             Phage_integrase                109    20     18       7        6        5        2
+DDE_Tnp_1_4             Transposase_20                  80    20     20       9        6        5        0
+DDE_Tnp_1_4             Transposase_mut                145    20     20      12        6        2        0
+DDE_Tnp_1_4             TrwC                             1     1      1       1        0        0        0
+DDE_Tnp_1_4             cas1                             1     1      1       0        1        0        0
+DDE_Tnp_1_4             huh_y1                           4     4      4       1        2        1        0
+DDE_Tnp_1_4             huh_y2                          20    20     20      13        1        6        0
+DDE_Tnp_1_4             rve                             41    20     18       5        5        8        2
+DDE_Tnp_1_4             rve_2                            4     4      4       1        2        1        0
+DDE_Tnp_1_4             rve_3                           36    20     19      10        6        3        1
+DDE_Tnp_1_4             ser_ce                           8     8      8       2        1        5        0
+DDE_Tnp_1_5             DDE_Tnp_1_6                      2     2      2       0        2        0        0
+DDE_Tnp_1_5             DDE_Tnp_IS1                      1     1      0       0        0        0        1
+DDE_Tnp_1_5             DDE_Tnp_IS1595                   2     2      2       1        1        0        0
+DDE_Tnp_1_5             DDE_Tnp_IS240                   23    20     20      12        5        3        0
+DDE_Tnp_1_5             DDE_Tnp_IS66                    13    13     13       5        4        4        0
+DDE_Tnp_1_5             DDE_Tnp_ISAZ013                  1     1      1       0        1        0        0
+DDE_Tnp_1_5             DDE_Tnp_ISL3                     6     6      6       1        4        1        0
+DDE_Tnp_1_5             DDE_Tnp_Tn3                      8     8      8       0        6        2        0
+DDE_Tnp_1_5             DEDD_Tnp_IS110                  16    16     14       1       12        1        2
+DDE_Tnp_1_5             Phage_integrase                 12    12     11       6        3        2        1
+DDE_Tnp_1_5             Transposase_20                  54    20     20       2       18        0        0
+DDE_Tnp_1_5             Transposase_mut                 14    14     13       7        4        2        1
+DDE_Tnp_1_5             TrwC                             1     1      1       1        0        0        0
+DDE_Tnp_1_5             huh_y2                           2     2      2       0        2        0        0
+DDE_Tnp_1_5             rve                             10    10     10       1        8        1        0
+DDE_Tnp_1_5             rve_2                            1     1      1       1        0        0        0
+DDE_Tnp_1_5             rve_3                           13    13     13      10        2        1        0
+DDE_Tnp_1_5             ser_ce                           1     1      1       1        0        0        0
+DDE_Tnp_1_6             DDE_Tnp_1_7                      1     1      0       0        0        0        1
+DDE_Tnp_1_6             DDE_Tnp_4                       27    20     13      13        0        0        7
+DDE_Tnp_1_6             DDE_Tnp_IS1595                   3     3      3       0        3        0        0
+DDE_Tnp_1_6             DDE_Tnp_IS240                   19    19     19       5       10        4        0
+DDE_Tnp_1_6             DDE_Tnp_IS66                    18    18     14       6        7        1        4
+DDE_Tnp_1_6             DDE_Tnp_ISAZ013                  6     6      5       0        4        1        1
+DDE_Tnp_1_6             DDE_Tnp_ISL3                    15    15     15       3       11        1        0
+DDE_Tnp_1_6             DDE_Tnp_Tn3                      4     4      4       1        3        0        0
+DDE_Tnp_1_6             DEDD_Tnp_IS110                  24    20     20       1        8       11        0
+DDE_Tnp_1_6             Mob_Pre                          1     1      1       0        1        0        0
+DDE_Tnp_1_6             OrfB_IS605                       2     2      2       0        2        0        0
+DDE_Tnp_1_6             Phage_integrase                 56    20     20       9        7        4        0
+DDE_Tnp_1_6             Relaxase                         9     9      9       5        3        1        0
+DDE_Tnp_1_6             Transposase_20                  22    20     19       8        5        6        1
+DDE_Tnp_1_6             Transposase_mut                 72    20     18       6        9        3        2
+DDE_Tnp_1_6             TrwC                             2     2      2       0        2        0        0
+DDE_Tnp_1_6             huh_y1                          10    10      8       2        4        2        2
+DDE_Tnp_1_6             huh_y2                           6     6      4       2        0        2        2
+DDE_Tnp_1_6             rve                             56    20     19       4       13        2        1
+DDE_Tnp_1_6             rve_2                            3     3      3       0        2        1        0
+DDE_Tnp_1_6             rve_3                           21    20     18       0       16        2        2
+DDE_Tnp_1_6             ser_ce                           2     2      2       1        0        1        0
+DDE_Tnp_1_6             ser_lsr                         13    13     13      10        2        1        0
+DDE_Tnp_1_7             DDE_Tnp_2                        3     3      2       2        0        0        1
+DDE_Tnp_1_7             DDE_Tnp_4                       14    14     13       0       13        0        1
+DDE_Tnp_1_7             DDE_Tnp_IS1595                   1     1      1       0        1        0        0
+DDE_Tnp_1_7             DDE_Tnp_IS240                    1     1      1       1        0        0        0
+DDE_Tnp_1_7             Phage_integrase                  2     2      0       0        0        0        2
+DDE_Tnp_1_7             Transposase_21                   1     1      1       0        1        0        0
+DDE_Tnp_1_7             rve                             37    20     15       0       15        0        5
+DDE_Tnp_2               DDE_Tnp_ISL3                     1     1      1       0        1        0        0
+DDE_Tnp_2               rve_3                            1     1      0       0        0        0        1
+DDE_Tnp_4               DDE_Tnp_IS1595                   1     1      0       0        0        0        1
+DDE_Tnp_4               DDE_Tnp_IS240                    2     2      2       1        0        1        0
+DDE_Tnp_4               DDE_Tnp_IS66                     6     6      6       2        3        1        0
+DDE_Tnp_4               DDE_Tnp_ISAZ013                  1     1      1       0        0        1        0
+DDE_Tnp_4               DDE_Tnp_ISL3                    30    20     20      17        1        2        0
+DDE_Tnp_4               DDE_Tnp_Tn3                      5     5      5       2        3        0        0
+DDE_Tnp_4               DEDD_Tnp_IS110                   7     7      7       0        4        3        0
+DDE_Tnp_4               Gemini_AL1                       1     1      1       0        1        0        0
+DDE_Tnp_4               Phage_integrase                 11    11     11       4        5        2        0
+DDE_Tnp_4               Transposase_20                   7     7      7       2        3        2        0
+DDE_Tnp_4               Transposase_21                   2     2      2       0        2        0        0
+DDE_Tnp_4               Transposase_mut                 13    13     11       2        5        4        2
+DDE_Tnp_4               TrwC                             1     1      1       0        0        1        0
+DDE_Tnp_4               rve                             55    20     17       0       17        0        3
+DDE_Tnp_4               rve_2                            1     1      0       0        0        0        1
+DDE_Tnp_4               rve_3                            4     4      4       0        4        0        0
+DDE_Tnp_4               ser_lsr                          5     5      5       4        1        0        0
+DDE_Tnp_IS1             DDE_Tnp_IS1595                  58    20     14      10        3        1        6
+DDE_Tnp_IS1             DDE_Tnp_IS240                43890    20     11      11        0        0        9
+DDE_Tnp_IS1             DDE_Tnp_IS66                  3501    20     19      19        0        0        1
+DDE_Tnp_IS1             DDE_Tnp_ISAZ013                 14    14     13       7        6        0        1
+DDE_Tnp_IS1             DDE_Tnp_ISL3                    30    20     15      10        4        1        5
+DDE_Tnp_IS1             DDE_Tnp_Tn3                      8     8      7       4        2        1        1
+DDE_Tnp_IS1             DEDD_Tnp_IS110                   4     4      4       0        4        0        0
+DDE_Tnp_IS1             Phage_integrase                 35    20     19       6       12        1        1
+DDE_Tnp_IS1             Transposase_20                   9     9      9       1        8        0        0
+DDE_Tnp_IS1             Transposase_mut                 44    20      5       2        2        1       15
+DDE_Tnp_IS1             huh_y1                           3     3      3       1        2        0        0
+DDE_Tnp_IS1             huh_y2                          10    10     10       5        1        4        0
+DDE_Tnp_IS1             rve                             51    20     10       8        2        0       10
+DDE_Tnp_IS1             rve_3                         1893    20      3       2        1        0       17
+DDE_Tnp_IS1             ser_ce                           1     1      1       0        0        1        0
+DDE_Tnp_IS1595          DDE_Tnp_IS240                  289    20     13      13        0        0        7
+DDE_Tnp_IS1595          DDE_Tnp_IS66                   324    20     18      17        1        0        2
+DDE_Tnp_IS1595          DDE_Tnp_ISAZ013                 12    12     12       5        6        1        0
+DDE_Tnp_IS1595          DDE_Tnp_ISL3                    17    17     12       5        7        0        5
+DDE_Tnp_IS1595          DDE_Tnp_Tn3                     11    11     11       7        4        0        0
+DDE_Tnp_IS1595          DEDD_Tnp_IS110                  21    20     16       3       13        0        4
+DDE_Tnp_IS1595          OrfB_IS605                       8     8      8       1        7        0        0
+DDE_Tnp_IS1595          PDDEXK_2                         1     1      1       1        0        0        0
+DDE_Tnp_IS1595          Phage_integrase                 39    20     18       5        9        4        2
+DDE_Tnp_IS1595          Transposase_20                  33    20     16       1       13        2        4
+DDE_Tnp_IS1595          Transposase_mut                 30    20     18       8        7        3        2
+DDE_Tnp_IS1595          TrwC                             5     5      5       0        5        0        0
+DDE_Tnp_IS1595          Viral_Rep                        1     1      1       0        1        0        0
+DDE_Tnp_IS1595          huh_y1                           8     8      8       3        3        2        0
+DDE_Tnp_IS1595          huh_y2                          11    11     11       2        9        0        0
+DDE_Tnp_IS1595          rve                             57    20     19       7        9        3        1
+DDE_Tnp_IS1595          rve_2                           72    20     16      16        0        0        4
+DDE_Tnp_IS1595          rve_3                           15    15      9       4        4        1        6
+DDE_Tnp_IS1595          ser_ce                           7     7      7       1        6        0        0
+DDE_Tnp_IS1595          ser_lsr                          4     4      4       0        2        2        0
+DDE_Tnp_IS240           DDE_Tnp_IS66                209701    20     19      19        0        0        1
+DDE_Tnp_IS240           DDE_Tnp_ISAZ013                 20    20     19      11        5        3        1
+DDE_Tnp_IS240           DDE_Tnp_ISL3                  2353    20     11      11        0        0        9
+DDE_Tnp_IS240           DDE_Tnp_Tn3                     40    20     20      10       10        0        0
+DDE_Tnp_IS240           DEDD_Tnp_IS110                  36    20     19       5       14        0        1
+DDE_Tnp_IS240           Phage_GPA                        2     2      2       0        2        0        0
+DDE_Tnp_IS240           Phage_integrase                 68    20     19       8        4        7        1
+DDE_Tnp_IS240           Transposase_20                  41    20     18       7       10        1        2
+DDE_Tnp_IS240           Transposase_mut               5872    20      7       7        0        0       13
+DDE_Tnp_IS240           huh_y2                           6     6      6       4        1        1        0
+DDE_Tnp_IS240           rve                         215952    20     17      17        0        0        3
+DDE_Tnp_IS240           rve_2                            1     1      0       0        0        0        1
+DDE_Tnp_IS240           rve_3                        30613    20     19      19        0        0        1
+DDE_Tnp_IS240           ser_ce                           9     9      9       4        5        0        0
+DDE_Tnp_IS240           ser_lsr                          4     4      4       0        3        1        0
+DDE_Tnp_IS66            DDE_Tnp_ISAZ013                 47    20     17       2        6        9        3
+DDE_Tnp_IS66            DDE_Tnp_ISL3                  2697    20      5       5        0        0       15
+DDE_Tnp_IS66            DDE_Tnp_Tn3                     38    20     20      12        6        2        0
+DDE_Tnp_IS66            DEDD_Tnp_IS110                  69    20     19       6       12        1        1
+DDE_Tnp_IS66            MobA_MobL                        6     6      6       5        1        0        0
+DDE_Tnp_IS66            OrfB_IS605                      29    20     20      18        2        0        0
+DDE_Tnp_IS66            PDDEXK_2                         1     1      1       1        0        0        0
+DDE_Tnp_IS66            Phage_integrase                190    20     17       7        7        3        3
+DDE_Tnp_IS66            Relaxase                         9     9      9       3        0        6        0
+DDE_Tnp_IS66            Rep_1                            1     1      1       0        0        1        0
+DDE_Tnp_IS66            Transposase_20                  81    20     19       2        9        8        1
+DDE_Tnp_IS66            Transposase_31                   3     3      3       1        0        2        0
+DDE_Tnp_IS66            Transposase_mut              25840    20     12      12        0        0        8
+DDE_Tnp_IS66            TrwC                             7     7      7       1        0        6        0
+DDE_Tnp_IS66            cas1                             2     2      2       0        2        0        0
+DDE_Tnp_IS66            huh_y1                          16    16     16       4        6        6        0
+DDE_Tnp_IS66            huh_y2                          63    20     19       3        2       14        1
+DDE_Tnp_IS66            rve                            224    20     20       7       11        2        0
+DDE_Tnp_IS66            rve_2                           52    20     18       1       16        1        2
+DDE_Tnp_IS66            rve_3                           89    20     19       5       12        2        1
+DDE_Tnp_IS66            ser_ce                          35    20     20       6       13        1        0
+DDE_Tnp_IS66            ser_lsr                         19    19     19       5       14        0        0
+DDE_Tnp_IS66            ser_tn                           2     2      2       2        0        0        0
+DDE_Tnp_ISAZ013         DDE_Tnp_ISL3                    26    20     19       7        6        6        1
+DDE_Tnp_ISAZ013         DDE_Tnp_Tn3                     18    18     18      16        1        1        0
+DDE_Tnp_ISAZ013         DEDD_Tnp_IS110                  15    15     13       4        9        0        2
+DDE_Tnp_ISAZ013         MobA_MobL                        2     2      2       1        1        0        0
+DDE_Tnp_ISAZ013         Mob_Pre                          1     1      1       1        0        0        0
+DDE_Tnp_ISAZ013         PDDEXK_2                         1     1      1       0        1        0        0
+DDE_Tnp_ISAZ013         Phage_integrase                 63    20     19      10        5        4        1
+DDE_Tnp_ISAZ013         Transposase_20                  45    20     20       6        9        5        0
+DDE_Tnp_ISAZ013         Transposase_31                   3     3      3       3        0        0        0
+DDE_Tnp_ISAZ013         Transposase_mut                 87    20     20       5       14        1        0
+DDE_Tnp_ISAZ013         TrwC                             2     2      1       1        0        0        1
+DDE_Tnp_ISAZ013         huh_y1                           8     8      7       2        3        2        1
+DDE_Tnp_ISAZ013         huh_y2                           7     7      7       5        1        1        0
+DDE_Tnp_ISAZ013         rve                             28    20     13       3        8        2        7
+DDE_Tnp_ISAZ013         rve_3                           14    14     14       3        6        5        0
+DDE_Tnp_ISAZ013         ser_lsr                          3     3      3       0        3        0        0
+DDE_Tnp_ISL3            DDE_Tnp_Tn3                     25    20     19       4       15        0        1
+DDE_Tnp_ISL3            DEDD_Tnp_IS110                  41    20     18       4       10        4        2
+DDE_Tnp_ISL3            Int_CTnDOT                       4     4      4       4        0        0        0
+DDE_Tnp_ISL3            Int_Tn916                        2     2      2       2        0        0        0
+DDE_Tnp_ISL3            MobA_MobL                        1     1      1       0        1        0        0
+DDE_Tnp_ISL3            OrfB_IS605                       4     4      3       1        2        0        1
+DDE_Tnp_ISL3            Phage_integrase                141    20     19       9        2        8        1
+DDE_Tnp_ISL3            Relaxase                         1     1      1       0        0        1        0
+DDE_Tnp_ISL3            Transposase_20                  49    20     19       4       12        3        1
+DDE_Tnp_ISL3            Transposase_31                   3     3      3       3        0        0        0
+DDE_Tnp_ISL3            Transposase_mut              34010    20     15      15        0        0        5
+DDE_Tnp_ISL3            TrwC                             4     4      4       3        1        0        0
+DDE_Tnp_ISL3            cas1                             4     4      4       2        1        1        0
+DDE_Tnp_ISL3            huh_y1                          11    11     10       3        1        6        1
+DDE_Tnp_ISL3            huh_y2                          19    19     19      10        3        6        0
+DDE_Tnp_ISL3            rve                             96    20     20       5       10        5        0
+DDE_Tnp_ISL3            rve_2                            7     7      5       1        3        1        2
+DDE_Tnp_ISL3            rve_3                           30    20     17       3       11        3        3
+DDE_Tnp_ISL3            ser_ce                           1     1      1       0        0        1        0
+DDE_Tnp_ISL3            ser_lsr                          5     5      5       1        3        1        0
+DDE_Tnp_Tn3             DEDD_Tnp_IS110                  16    16     15       2       10        3        1
+DDE_Tnp_Tn3             MobA_MobL                        3     3      3       0        1        2        0
+DDE_Tnp_Tn3             Phage_integrase                316    20     19       6        9        4        1
+DDE_Tnp_Tn3             Relaxase                         3     3      3       0        0        3        0
+DDE_Tnp_Tn3             Transposase_20                  32    20     20       5       15        0        0
+DDE_Tnp_Tn3             Transposase_31                   1     1      1       0        0        1        0
+DDE_Tnp_Tn3             Transposase_mut                 25    20     20      12        4        4        0
+DDE_Tnp_Tn3             TrwC                             4     4      4       1        2        1        0
+DDE_Tnp_Tn3             huh_y1                           5     5      5       4        1        0        0
+DDE_Tnp_Tn3             huh_y2                          19    19     19      12        2        5        0
+DDE_Tnp_Tn3             rve                             44    20     20       5       14        1        0
+DDE_Tnp_Tn3             rve_2                            1     1      1       0        1        0        0
+DDE_Tnp_Tn3             rve_3                           20    20     19       4       14        1        1
+DDE_Tnp_Tn3             ser_ce                          97    20     20      13        5        2        0
+DDE_Tnp_Tn3             ser_lsr                          1     1      1       1        0        0        0
+DEDD_Tnp_IS110          MobA_MobL                        3     3      3       0        2        1        0
+DEDD_Tnp_IS110          OrfB_IS605                      13    13     12       5        7        0        1
+DEDD_Tnp_IS110          PDDEXK_2                         1     1      1       0        0        1        0
+DEDD_Tnp_IS110          Phage_integrase                164    20     20       7       11        2        0
+DEDD_Tnp_IS110          Relaxase                         1     1      1       0        1        0        0
+DEDD_Tnp_IS110          Rep_2                            1     1      1       0        1        0        0
+DEDD_Tnp_IS110          Transposase_20             2646661    20     20       0       20        0        0
+DEDD_Tnp_IS110          Transposase_mut                166    20     18       2       12        4        2
+DEDD_Tnp_IS110          TrwC                             3     3      3       1        0        2        0
+DEDD_Tnp_IS110          huh_y1                          12    12     11       6        2        3        1
+DEDD_Tnp_IS110          huh_y2                          27    20     20       8        8        4        0
+DEDD_Tnp_IS110          rve                            110    20     18       6       11        1        2
+DEDD_Tnp_IS110          rve_2                            5     5      5       1        4        0        0
+DEDD_Tnp_IS110          rve_3                           59    20     18       3       14        1        2
+DEDD_Tnp_IS110          ser_ce                           9     9      7       1        4        2        2
+DEDD_Tnp_IS110          ser_lsr                          3     3      3       0        3        0        0
+Gemini_AL1              MobA_MobL                       11    11      0       0        0        0       11
+Gemini_AL1              Phage_GPA                       13    13      4       4        0        0        9
+Gemini_AL1              Rep_1                            2     2      0       0        0        0        2
+Gemini_AL1              Rep_2                            1     1      0       0        0        0        1
+Gemini_AL1              Viral_Rep                      619    20     10      10        0        0       10
+Gemini_AL1              rve                              1     1      1       0        1        0        0
+IntKX                   Phage_integrase               5999    20     20      20        0        0        0
+Int_BPP-1               Phage_integrase              22089    20     20      20        0        0        0
+Int_Brujita             Phage_integrase               9418    20     20      20        0        0        0
+Int_CTnDOT              Mob_Pre                          4     4      4       1        2        1        0
+Int_CTnDOT              Phage_integrase             587842    20     20      20        0        0        0
+Int_CTnDOT              Relaxase                         2     2      1       1        0        0        1
+Int_CTnDOT              Transposase_20                   1     1      1       0        1        0        0
+Int_CTnDOT              Transposase_mut                  2     2      2       2        0        0        0
+Int_CTnDOT              huh_y2                           1     1      1       1        0        0        0
+Int_Des                 Phage_integrase               1367    20     20      20        0        0        0
+Int_P2                  Phage_integrase             208511    20     19      19        0        0        1
+Int_SXT                 Phage_integrase             292882    20     20      20        0        0        0
+Int_Tn916               Phage_integrase            1110945    20     20      20        0        0        0
+Int_Tn916               TrwC                             1     1      1       0        1        0        0
+Integron                Phage_integrase             386310    20     20      20        0        0        0
+MobA_MobL               Mob_Pre                         15    15      9       7        1        1        6
+MobA_MobL               OrfB_IS605                      54    20     20       0       20        0        0
+MobA_MobL               PDDEXK_2                         2     2      1       0        1        0        1
+MobA_MobL               Phage_integrase                 32    20     18       6        2       10        2
+MobA_MobL               Relaxase                      1923    20     18      17        1        0        2
+MobA_MobL               Rep_1                            2     2      2       2        0        0        0
+MobA_MobL               Transposase_20                   3     3      3       0        1        2        0
+MobA_MobL               Transposase_mut                  5     5      5       0        2        3        0
+MobA_MobL               TrwC                             1     1      1       1        0        0        0
+MobA_MobL               cas1                             1     1      1       1        0        0        0
+MobA_MobL               huh_y2                         159    20      6       6        0        0       14
+MobA_MobL               rve                              2     2      2       0        2        0        0
+MobA_MobL               rve_2                            2     2      2       1        1        0        0
+MobA_MobL               ser_ce                           2     2      2       1        1        0        0
+MobA_MobL               ser_lsr                         30    20     20      12        8        0        0
+Mob_Pre                 PDDEXK_2                         2     2      2       1        1        0        0
+Mob_Pre                 Phage_integrase                 65    20     19       6        8        5        1
+Mob_Pre                 Relaxase                      2300    20     18      18        0        0        2
+Mob_Pre                 Rep_1                            4     4      4       3        1        0        0
+Mob_Pre                 Rep_2                            6     6      5       3        2        0        1
+Mob_Pre                 Transposase_mut                  9     9      9       8        1        0        0
+Mob_Pre                 TrwC                            11    11      6       6        0        0        5
+Mob_Pre                 cas1                             1     1      1       1        0        0        0
+Mob_Pre                 rve                              1     1      0       0        0        0        1
+Mob_Pre                 ser_lsr                         45    20     19       4        9        6        1
+Myc                     Phage_integrase              40666    20     19      19        0        0        1
+OrfB_IS605              PDDEXK_2                         1     1      1       1        0        0        0
+OrfB_IS605              Phage_integrase                 14    14     14       1       11        2        0
+OrfB_IS605              Transposase_20                   4     4      4       1        3        0        0
+OrfB_IS605              Transposase_mut                  9     9      8       1        2        5        1
+OrfB_IS605              huh_y1                         433    20     19       3       12        4        1
+OrfB_IS605              huh_y2                           2     2      2       0        0        2        0
+OrfB_IS605              rve                             11    11     11       1       10        0        0
+OrfB_IS605              rve_3                            1     1      1       0        1        0        0
+OrfB_IS605              ser_ce                           1     1      1       0        1        0        0
+OrfB_IS605              ser_lsr                          3     3      3       0        3        0        0
+OrfB_IS605              ser_tn                         200    20     20       1       17        2        0
+PDDEXK_2                Phage_integrase                 11    11     10       2        4        4        1
+PDDEXK_2                Relaxase                         5     5      5       0        5        0        0
+PDDEXK_2                Transposase_31                 636    20     13      13        0        0        7
+PDDEXK_2                Transposase_mut                  4     4      4       0        4        0        0
+PDDEXK_2                huh_y2                           1     1      1       1        0        0        0
+PDDEXK_2                rve                              2     2      2       1        0        1        0
+PDDEXK_2                rve_2                            2     2      0       0        0        0        2
+PDDEXK_2                ser_lsr                          4     4      3       1        1        1        1
+PDDEXK_2                ser_tn                           1     1      0       0        0        0        1
+Phage_GPA               Phage_integrase                  5     5      5       3        2        0        0
+Phage_GPA               Transposase_mut                  1     1      1       0        0        1        0
+Phage_GPA               huh_y2                           1     1      1       0        1        0        0
+Phage_integrase         Relaxase                        92    20     19       4        9        6        1
+Phage_integrase         Rep_1                            1     1      1       0        1        0        0
+Phage_integrase         RitA                        195349    20     20      20        0        0        0
+Phage_integrase         RitB                        175588    20     20      20        0        0        0
+Phage_integrase         RitC                        195886    20     20      20        0        0        0
+Phage_integrase         Tn7_Tnp_TnsA_N                   1     1      1       0        1        0        0
+Phage_integrase         TnpA                         17063    20     20      20        0        0        0
+Phage_integrase         TnpR                         26475    20     19      19        0        0        1
+Phage_integrase         Transposase_20                 211    20     17       4        5        8        3
+Phage_integrase         Transposase_31                   5     5      5       1        4        0        0
+Phage_integrase         Transposase_mut                344    20     18       9        7        2        2
+Phage_integrase         TrwC                           107    20     17       4       10        3        3
+Phage_integrase         Viral_Rep                        3     3      2       0        2        0        1
+Phage_integrase         Xer                        1412114    20     20      20        0        0        0
+Phage_integrase         cas1                             5     5      5       0        4        1        0
+Phage_integrase         huh_y1                         171    20     20      11        1        8        0
+Phage_integrase         huh_y2                        4181    20     20       9        8        3        0
+Phage_integrase         rve                            565    20     18       1       15        2        2
+Phage_integrase         rve_2                           17    17     15       8        5        2        2
+Phage_integrase         rve_3                          141    20     19       5        9        5        1
+Phage_integrase         ser_ce                          54    20     19       7        7        5        1
+Phage_integrase         ser_lsr                         52    20     19       4        6        9        1
+Phage_integrase         ser_tn                          11    11     11      11        0        0        0
+Relaxase                Rep_2                            1     1      1       0        0        1        0
+Relaxase                Transposase_20                   2     2      2       0        2        0        0
+Relaxase                Transposase_mut                  4     4      4       0        2        2        0
+Relaxase                Viral_Rep                        1     1      1       0        1        0        0
+Relaxase                cas1                             1     1      1       1        0        0        0
+Relaxase                huh_y1                           4     4      4       2        1        1        0
+Relaxase                huh_y2                           1     1      1       1        0        0        0
+Relaxase                rve                              8     8      7       6        1        0        1
+Relaxase                rve_2                            1     1      1       1        0        0        0
+Relaxase                rve_3                            5     5      4       3        1        0        1
+Relaxase                ser_ce                           1     1      1       0        1        0        0
+Relaxase                ser_lsr                         53    20     18       3       13        2        2
+Rep_1                   rve_2                            1     1      1       0        1        0        0
+RitC                    Xer                              1     1      0       0        0        0        1
+Tn7_Tnp_TnsA_N          Transposase_mut                  1     1      1       0        1        0        0
+Tn7_Tnp_TnsA_N          rve                           4733    20     19       0       19        0        1
+TnpR                    rve                              1     1      1       0        1        0        0
+Transposase_20          Transposase_mut                215    20     18       6        7        5        2
+Transposase_20          TrwC                            17    17     17       5        6        6        0
+Transposase_20          cas1                             3     3      2       0        2        0        1
+Transposase_20          huh_y1                           5     5      5       2        1        2        0
+Transposase_20          huh_y2                          54    20     19       5        9        5        1
+Transposase_20          rve                            120    20     18       2       13        3        2
+Transposase_20          rve_2                           19    19     16       1       14        1        3
+Transposase_20          rve_3                          161    20     19       4       14        1        1
+Transposase_20          ser_ce                           8     8      6       1        4        1        2
+Transposase_20          ser_lsr                         14    14     13       4        9        0        1
+Transposase_21          rve                             53    20     18       0       18        0        2
+Transposase_31          Transposase_mut                  1     1      1       1        0        0        0
+Transposase_31          TrwC                             1     1      1       1        0        0        0
+Transposase_31          huh_y1                           1     1      1       0        1        0        0
+Transposase_31          huh_y2                           2     2      2       0        1        1        0
+Transposase_31          rve                              3     3      2       0        2        0        1
+Transposase_31          rve_2                            1     1      1       1        0        0        0
+Transposase_31          ser_lsr                          1     1      1       0        1        0        0
+Transposase_31          ser_tn                           1     1      1       0        1        0        0
+Transposase_mut         TrwC                            10    10     10       4        3        3        0
+Transposase_mut         huh_y1                          64    20     20      19        0        1        0
+Transposase_mut         huh_y2                          35    20     19      13        3        3        1
+Transposase_mut         rve                            261    20     18       4       10        4        2
+Transposase_mut         rve_2                           26    20     19       6        9        4        1
+Transposase_mut         rve_3                          159    20     18       7        7        4        2
+Transposase_mut         ser_ce                          15    15     14       6        1        7        1
+Transposase_mut         ser_lsr                         12    12     11       3        6        2        1
+Transposase_mut         ser_tn                           1     1      1       0        0        1        0
+TrwC                    huh_y1                           2     2      2       0        2        0        0
+TrwC                    huh_y2                        2530    20     17      16        0        1        3
+TrwC                    rve                              7     7      7       1        5        1        0
+TrwC                    rve_3                            7     7      7       4        1        2        0
+Viral_Rep               rve                              1     1      1       0        1        0        0
+cas1                    huh_y2                           2     2      2       2        0        0        0
+huh_y1                  huh_y2                           3     3      3       3        0        0        0
+huh_y1                  rve                             20    20     19      11        4        4        1
+huh_y1                  rve_2                           10    10      9       7        0        2        1
+huh_y1                  rve_3                           12    12     11       5        2        4        1
+huh_y1                  ser_ce                          17    17     17       0        5       12        0
+huh_y1                  ser_lsr                       1044    20     19      19        0        0        1
+huh_y2                  rve                             45    20     19       2       12        5        1
+huh_y2                  rve_2                            3     3      3       3        0        0        0
+huh_y2                  rve_3                           13    13     13       6        3        4        0
+huh_y2                  ser_ce                          23    20     20      14        1        5        0
+huh_y2                  ser_lsr                         12    12     12       2        6        4        0
+rve                     rve_2                        42486    20     19      19        0        0        1
+rve                     rve_3                      3836900    20     20      20        0        0        0
+rve                     ser_ce                          30    20     20       1       17        2        0
+rve                     ser_lsr                         15    15     15       4       10        1        0
+rve                     ser_tn                           1     1      1       0        0        1        0
+rve_2                   rve_3                       683478    20     20      20        0        0        0
+rve_2                   ser_ce                           2     2      2       0        2        0        0
+rve_3                   ser_ce                           1     1      1       0        1        0        0
+rve_3                   ser_lsr                          3     3      3       0        3        0        0
+rve_3                   ser_tn                           1     1      1       0        1        0        0
+ser_ce                  ser_lsr                      10572    20     14      14        0        0        6
+ser_ce                  ser_tn                          37    20     12      12        0        0        8
+ser_lsr                 ser_tn                           3     3      0       0        0        0        3
 
 Best,
 Igor

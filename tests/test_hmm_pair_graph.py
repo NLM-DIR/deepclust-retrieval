@@ -9,7 +9,7 @@ from matplotlib.colors import to_hex
 from matplotlib.figure import Figure
 import numpy as np
 
-from scripts.deepclust.plots.plot_hmm_exact_pair_graph import draw
+from scripts.deepclust.plots.plot_hmm_exact_pair_graph import draw, region_heatmap_data
 
 
 class Edges(HTMLParser):
@@ -24,6 +24,26 @@ class Edges(HTMLParser):
 
 
 class ExactPairGraphColors(unittest.TestCase):
+    def test_clustered_heatmap_excludes_missing_from_denominator(self):
+        names = ['A', 'B', 'C', 'D']
+        pairs = [dict(model_a='A', model_b='B', eligible=2, overlapping_regions=1),
+                 dict(model_a='A', model_b='C', eligible=3, overlapping_regions=0),
+                 dict(model_a='B', model_b='C', eligible=0, overlapping_regions=0)]
+        fractions, counts, eligible, present, tree, order = region_heatmap_data(names, pairs, 'average', 'euclidean')
+        self.assertEqual(fractions[0, 1], .5)
+        self.assertEqual(fractions[1, 0], .5)
+        self.assertEqual(fractions[0, 2], 0)
+        self.assertTrue(np.isnan(fractions[1, 2]))
+        self.assertTrue(present[1, 2])
+        self.assertFalse(present[0, 3])
+        self.assertTrue(np.isnan(fractions[0, 3]))
+        self.assertTrue(np.all(np.isnan(fractions.diagonal())))
+        self.assertEqual(set(order), set(range(4)))
+        repeat = region_heatmap_data(names, pairs, 'average', 'euclidean')
+        np.testing.assert_array_equal(order, repeat[-1])
+        with self.assertRaises(ValueError):
+            region_heatmap_data(names, [dict(model_a='A', model_b='B', eligible=0, overlapping_regions=1)], 'average', 'euclidean')
+
     def test_edge_colors_match_opaque_legend_in_png_and_html(self):
         nodes = [dict(model='A', partners=2, proteins=101),
                  dict(model='B', partners=2, proteins=10001),
