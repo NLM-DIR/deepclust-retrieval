@@ -1039,7 +1039,21 @@ Among proteins with usable coordinates, 115 pairs have only overlap, 83 only
 separated regions, 20 only ambiguous boundaries, and 325 have mixed results;
 23 pairs have no usable coordinates. These labels describe examined proteins.
 For abundant pairs specifically, the corresponding counts are 64 overlap-only,
-6 separation-only and 144 mixed. All six separation-only abundant pairs are
+6 separation-only and 144 mixed.
+
+The [mixed-only clustered heatmap](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_pair_regions_mixed.png)
+shows all **325 mixed pairs**: 181 exhaustively examined rare pairs and 144
+sampled abundant pairs. Mixed means at least two coordinate-eligible region
+classes within a pair; it does not describe an individual protein. There are
+225 pairs with overlap, separation and ambiguous boundaries; 59 with overlap
+and separation; 17 with overlap and ambiguous boundaries; and 24 with separation
+and ambiguous boundaries but no overlap. The 4,135 usable examples comprise
+1,416 overlapping, 1,860 separated and 859 boundary-ambiguous proteins; another
+389 selected proteins lack coordinates and are excluded. Of these pairs, 301
+have positive overlap and 24 have measured zero overlap. Cells use the same
+overlap/usable definition as the full heatmap. Non-mixed pairs are absent from
+this separate view; all mixed pairs remain in the full analysis.
+ All six separation-only abundant pairs are
 have zero overlap in the heatmap:
 
 | Pair | Usable separated examples / random draws |

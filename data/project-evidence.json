@@ -28122,7 +28122,12 @@
             "scope_note": "Color: overlap / coordinate-eligible checked proteins; missing coordinates excluded. Up to 20 draws per pair; no population extrapolation.",
             "style": "clustered_heatmap",
             "linkage_method": "average",
-            "distance_metric": "euclidean"
+            "distance_metric": "euclidean",
+            "mixed_only": {
+              "png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_pair_regions_mixed.png",
+              "html": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_pair_regions_mixed.html",
+              "title": "Mixed model pairs only: clustered overlap heatmap"
+            }
           }
         },
         "outputs": {
@@ -28598,7 +28603,7 @@
             "positive_overlap_pairs": 416
           }
         },
-        "seconds": 12.771298729348928,
+        "seconds": 15.650539306923747,
         "validation": {
           "independent_coordinate_set_check_proteins": 6290,
           "eligible_table_rows": 5612,
@@ -28769,20 +28774,30 @@
             "sha256": "f98465492139e5cd1896553be26025b789985a766e968d2a183f648cbc0fc330"
           },
           {
+            "path": "figures/hmm_pair_regions_mixed.png",
+            "bytes": 649842,
+            "sha256": "2c10716203a06353f329b5c0be056f88e246819162436f414e64fbbb9d5aeb5a"
+          },
+          {
+            "path": "figures/hmm_pair_regions_mixed.html",
+            "bytes": 501372,
+            "sha256": "883ef4250bb02e87dde7df87132d036013d9a954e956fd6543ecc66d0a3acfa6"
+          },
+          {
             "path": "docs/hmm-overlap-email.txt",
-            "bytes": 96826,
-            "sha256": "9b4d52745619b3287cb383db21776b68a0bbcd186443ec693966b4e219140fc3"
+            "bytes": 97450,
+            "sha256": "8ac40a70db9647d7766d3c64a02273f7dfd341bff32b4b5f3c02503edb975d44"
           }
         ],
         "code": {
           "path": "scripts/deepclust/hmm/analyze_model_pair_regions.py",
-          "bytes": 15287,
-          "sha256": "40b941c3acb55ef8508fd8baf84bbee50753d85f7dadf3e07cf708e55289a704"
+          "bytes": 16077,
+          "sha256": "40c03474a8468a0ca664fa094f508c235f15379a94ba6a60d065bea5cef7b9df"
         },
         "configuration_fingerprint": {
           "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/regions_all_sample20/config.json",
-          "bytes": 1527,
-          "sha256": "cf183bfc6eff518b2530605b428c7525d460b985e7ec397b3592baf894c1b841"
+          "bytes": 1835,
+          "sha256": "40476ae0a8e678bb3c5a67d77253f641c03633f7132beac25bef90d83422f53b"
         },
         "renderer": {
           "path": "scripts/deepclust/plots/plot_hmm_exact_pair_graph.py",
@@ -28799,6 +28814,143 @@
             "sequence": "KEDAMNNGQTKPGYNVQIATENQFITNYGIYWRPTDWGTMIPFLDSFRERYGTQSNEVVADSGYGNEANYAYMESNGIDAYVKYNMFHAETKRRHANNGFLVQNMYYNACEDYYVCPMGQHMERCGTQHSVSDLGYRSKVDVYRAVNCKGCPLRGMCYSSVIDRRTIKVNHRSDSFKKRARELLTSE",
             "cluster": "Mgnify_MGYP003384066486",
             "source_row_group": 64027
+          }
+        },
+        "mixed_graph": {
+          "pairs": 325,
+          "overlapping_examples": 1416,
+          "eligible_examples": 4135,
+          "visualization": {
+            "type": "clustered_heatmap",
+            "model_order": [
+              "DDE_Tnp_IS66",
+              "huh_y2",
+              "Phage_integrase",
+              "DDE_Tnp_Tn3",
+              "Transposase_mut",
+              "DDE_Tnp_ISL3",
+              "DDE_Tnp_IS240",
+              "Mob_Pre",
+              "Relaxase",
+              "DDE_Tnp_1_5",
+              "DDE_Tnp_4",
+              "DDE_Tnp_1_2",
+              "DEDD_Tnp_IS110",
+              "Transposase_20",
+              "PDDEXK_2",
+              "Rep_1",
+              "Rep_2",
+              "DDE_Tnp_2",
+              "Int_CTnDOT",
+              "DDE_Tnp_1_7",
+              "Xer",
+              "Int_Tn916",
+              "RitC",
+              "RitA",
+              "Myc",
+              "IntKX",
+              "Cyan",
+              "TnpR",
+              "Int_BPP-1",
+              "Arch1",
+              "Transposase_21",
+              "Gemini_AL1",
+              "Rep_N",
+              "Tn7_Tnp_TnsA_N",
+              "Viral_Rep",
+              "Arch2",
+              "Int_Brujita",
+              "Candidate",
+              "Int_Des",
+              "Integron",
+              "Int_P2",
+              "RitB",
+              "Int_SXT",
+              "TnpA",
+              "ser_tn",
+              "DDE_1",
+              "cas1",
+              "Transposase_31",
+              "Phage_GPA",
+              "DDE_2",
+              "DDE_Tnp_1_3",
+              "OrfB_IS605",
+              "rve_2",
+              "ser_lsr",
+              "ser_ce",
+              "DDE_Tnp_ISAZ013",
+              "DDE_3",
+              "DDE_Tnp_1_4",
+              "DDE_5",
+              "TrwC",
+              "DDE_Tnp_IS1",
+              "DDE_Tnp_IS1595",
+              "rve_3",
+              "rve",
+              "DDE_Tnp_1",
+              "huh_y1",
+              "MobA_MobL",
+              "DDE_Tnp_1_6"
+            ],
+            "linkage": "average",
+            "distance": "euclidean",
+            "ordering_missing_value": "zero for clustering only; masked in display",
+            "cell_value": "overlapping_regions / eligible",
+            "lower_triangle": "overlap / eligible",
+            "usable_pairs": 325,
+            "positive_overlap_pairs": 301
+          },
+          "outputs": {
+            "png": {
+              "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_pair_regions_mixed.png",
+              "sha256": "2c10716203a06353f329b5c0be056f88e246819162436f414e64fbbb9d5aeb5a"
+            },
+            "html": {
+              "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_pair_regions_mixed.html",
+              "sha256": "883ef4250bb02e87dde7df87132d036013d9a954e956fd6543ecc66d0a3acfa6"
+            }
+          },
+          "class_combinations": [
+            {
+              "classes": [
+                "overlapping_regions",
+                "separate_regions",
+                "boundary_ambiguous"
+              ],
+              "pairs": 225
+            },
+            {
+              "classes": [
+                "separate_regions",
+                "boundary_ambiguous"
+              ],
+              "pairs": 24
+            },
+            {
+              "classes": [
+                "overlapping_regions",
+                "boundary_ambiguous"
+              ],
+              "pairs": 17
+            },
+            {
+              "classes": [
+                "overlapping_regions",
+                "separate_regions"
+              ],
+              "pairs": 59
+            }
+          ],
+          "validation": {
+            "cells_verified": 4624,
+            "non_mixed_pairs_masked": true,
+            "colors_and_fractions_verified": true
+          },
+          "protein_classifications": {
+            "overlapping_regions": 1416,
+            "separate_regions": 1860,
+            "boundary_ambiguous": 859,
+            "missing_domain_coordinates": 389
           }
         }
       }

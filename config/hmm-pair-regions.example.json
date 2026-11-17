@@ -17,7 +17,12 @@
     "scope_note": "Color: overlap / coordinate-eligible checked proteins; missing coordinates excluded. Up to 20 draws per pair; no population extrapolation.",
     "style": "clustered_heatmap",
     "linkage_method": "average",
-    "distance_metric": "euclidean"
+    "distance_metric": "euclidean",
+    "mixed_only": {
+      "png": "/path/to/repository/figures/hmm_pair_regions_mixed.png",
+      "html": "/path/to/repository/figures/hmm_pair_regions_mixed.html",
+      "title": "Mixed model pairs only: clustered overlap heatmap"
+    }
   },
   "min_pair_proteins": 1
 }

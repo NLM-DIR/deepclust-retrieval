@@ -751,6 +751,17 @@ https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_pair_regio
 Pair analysis script:
 https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/scripts/deepclust/hmm/analyze_model_pair_regions.py
 
+Mixed-only clustered heatmap:
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_pair_regions_mixed.png
+
+Mixed pairs: 325 total (181 rare, 144 abundant). Observed combinations:
+225 overlap + separated + boundary-ambiguous; 59 overlap + separated;
+17 overlap + boundary-ambiguous; 24 separated + boundary-ambiguous.
+Thus 301 have positive overlap; 24 have measured zero overlap.
+Coordinate-eligible examples: 4,135 = 1,416 overlapping + 1,860 separated
++ 859 boundary-ambiguous. Another 389 selected proteins lack coordinates
+and are excluded. Mixed is a pair-level classification, not a protein type.
+
 All checked pairs (exact-two-model membership only):
 
 Model A                 Model B                 Population Drawn Usable Overlap Separate Boundary Excluded

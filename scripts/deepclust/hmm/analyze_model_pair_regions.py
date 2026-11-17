@@ -221,6 +221,16 @@ def run(config):
                 visualization = dict(type='network')
             result['graph']=dict(nodes=nodes,edges=len(result['graph_pairs']),proteins=total,scope=settings['scope_note'],outputs={k:dict(path=settings[k],sha256=sha(settings[k])) for k in ['png','html']})
             result['graph']['visualization']=visualization
+            if 'mixed_only' in settings:
+                mixed_settings=settings['mixed_only']
+                mixed=[p for p in result['pairs'] if p['assessment_usable']=='mixed']
+                mixed_plot=renderer.draw_region_heatmap(names,mixed,Path(mixed_settings['png']),Path(mixed_settings['html']),
+                    mixed_settings['title'],settings['linkage_method'],settings['distance_metric'])
+                result['mixed_graph']=dict(pairs=len(mixed),
+                    overlapping_examples=sum(p['overlapping_regions'] for p in mixed),
+                    eligible_examples=sum(p['eligible'] for p in mixed),
+                    visualization=mixed_plot,
+                    outputs={k:dict(path=mixed_settings[k],sha256=sha(mixed_settings[k])) for k in ['png','html']})
         else:result['graph']=dict(nodes=nodes,edges=0,proteins=0,status='No overlapping aligned regions; no graph drawn')
     result['status']='complete';result['seconds']=time.monotonic()-start;save(out/'summary.json',result)
     save(out/'status.json',dict(stage='complete',pairs=result['pair_count'],proteins=result['proteins_analyzed'],classifications=result['protein_classifications']))
