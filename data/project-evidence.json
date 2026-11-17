@@ -5783,6 +5783,1560 @@
             "sha256": "89365b80221f9d9f5c3a34088c72e338bd352029e935c673c1955e82325b539a"
           }
         ]
+      },
+      "exact_pairs_with_one_protein_fasta": {
+        "status": "complete",
+        "model_pairs": 102,
+        "proteins": 102,
+        "source_row_groups": 102,
+        "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+        "selection": "exactly two retained GA model hits, and exactly one protein in that model pair",
+        "sequence_modifications": "none; FASTA wrapping only",
+        "assembly_quality_assessed": false,
+        "records": [
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0102944_10082482",
+            "models": [
+              "Arch2",
+              "DEDD_Tnp_IS110"
+            ],
+            "length": 241,
+            "sequence_sha256": "9bb9083f8d0e9fe9249a426c5e5924821dd3e0ebdbdc49ec7bae49dc2c51308f",
+            "source_occurrences": [
+              {
+                "row_group": 61126,
+                "cluster": "Mgnify_MGYP002762626826"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0272436_10875481",
+            "models": [
+              "Cyan",
+              "DDE_Tnp_1_4"
+            ],
+            "length": 333,
+            "sequence_sha256": "56744749c4e4115dfb5bcf86f8b99c579ef3294247af670184580194d31ac2aa",
+            "source_occurrences": [
+              {
+                "row_group": 31453,
+                "cluster": "Environmental_JGI_NON_Aquatic_Ga0272436_10875481"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002784696819",
+            "models": [
+              "DDE_1",
+              "DDE_Tnp_1_2"
+            ],
+            "length": 246,
+            "sequence_sha256": "a7cf4bd792e7d5313082e38968304b5a716fbe34185d8559f1e2a4dffe739800",
+            "source_occurrences": [
+              {
+                "row_group": 12503,
+                "cluster": "Environmental_JGI_Aquatic_Ga0194123_100780681"
+              }
+            ]
+          },
+          {
+            "accession": "NR_KZS10315.1",
+            "models": [
+              "DDE_1",
+              "DDE_Tnp_ISL3"
+            ],
+            "length": 1295,
+            "sequence_sha256": "e8842429c7a506c0c049bc37be4b086e65c374ae6adcfd2b9e9f60c4e0ac0e6b",
+            "source_occurrences": [
+              {
+                "row_group": 68351,
+                "cluster": "NR_KZS10315.1"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0136614_100313684",
+            "models": [
+              "DDE_2",
+              "DDE_Tnp_IS66"
+            ],
+            "length": 548,
+            "sequence_sha256": "4e4ed2f53756807b5193e10687148c612ca02b4b7b6fbf537fd0db3eec117eb0",
+            "source_occurrences": [
+              {
+                "row_group": 9979,
+                "cluster": "Environmental_JGI_Aquatic_Ga0136614_100313684"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0265303_111890181",
+            "models": [
+              "DDE_2",
+              "DEDD_Tnp_IS110"
+            ],
+            "length": 175,
+            "sequence_sha256": "e59e3489843a3e193df7c367597b314eaf029cc64ea4b4245a926741a358fca4",
+            "source_occurrences": [
+              {
+                "row_group": 102613,
+                "cluster": "SRC_SRR5712691_1764812"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5215469_6956449",
+            "models": [
+              "DDE_3",
+              "Mob_Pre"
+            ],
+            "length": 320,
+            "sequence_sha256": "16880d51807292831171143b3a71d0793b926b32a5ee7ecd68175c4da66b383f",
+            "source_occurrences": [
+              {
+                "row_group": 85979,
+                "cluster": "SRC_SRR5215469_12962261"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0335037_1026809_1_408",
+            "models": [
+              "DDE_3",
+              "PDDEXK_2"
+            ],
+            "length": 136,
+            "sequence_sha256": "3b87530174a3a749ef584d9dd9dd135da99a3efaa34344023c9da0147bada212",
+            "source_occurrences": [
+              {
+                "row_group": 61029,
+                "cluster": "Mgnify_MGYP002734249478"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR4051794_1117944",
+            "models": [
+              "DDE_5",
+              "DDE_Tnp_1_3"
+            ],
+            "length": 249,
+            "sequence_sha256": "5c80d943911fec0e902c1345f448f50c5441798c6842755c236c7ae5f17aceec",
+            "source_occurrences": [
+              {
+                "row_group": 12340,
+                "cluster": "Environmental_JGI_Aquatic_Ga0194060_101484881"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5215472_10358473",
+            "models": [
+              "DDE_5",
+              "DDE_Tnp_4"
+            ],
+            "length": 214,
+            "sequence_sha256": "d1ffb45ecf9b4b63d6621b0a33738485f9d17b2de3653024c63149145542cfd5",
+            "source_occurrences": [
+              {
+                "row_group": 12078,
+                "cluster": "Environmental_JGI_Aquatic_Ga0187819_101797491"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0209060_107031951",
+            "models": [
+              "DDE_5",
+              "Transposase_31"
+            ],
+            "length": 151,
+            "sequence_sha256": "ea9da1429f4693d50367d5393b87ec56c27063d9b290f4ac4d5b9645c36777f6",
+            "source_occurrences": [
+              {
+                "row_group": 47913,
+                "cluster": "Mgnify_MGYP000222534614"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002860074655",
+            "models": [
+              "DDE_Tnp_1",
+              "Mob_Pre"
+            ],
+            "length": 285,
+            "sequence_sha256": "427b038b53fd4a50509d165a77405d17f8e9d61b0db180ed42f3d70a38c307da",
+            "source_occurrences": [
+              {
+                "row_group": 61297,
+                "cluster": "Mgnify_MGYP002860074655"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5690606_27560829",
+            "models": [
+              "DDE_Tnp_1_2",
+              "OrfB_IS605"
+            ],
+            "length": 302,
+            "sequence_sha256": "7d3d562003e651667e566febf8bde6084fbd5167baed1042cca368df6a3914fd",
+            "source_occurrences": [
+              {
+                "row_group": 54853,
+                "cluster": "Mgnify_MGYP001025616025"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_Ga0150984_1063990231",
+            "models": [
+              "DDE_Tnp_1_3",
+              "DDE_Tnp_1_4"
+            ],
+            "length": 112,
+            "sequence_sha256": "d47857bf8663b4ff1b8123a40c8cbeabefcf84860bdfcbf5a51ccfc904b25896",
+            "source_occurrences": [
+              {
+                "row_group": 78740,
+                "cluster": "SRC_SRR3954453_8057991"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP001285925674",
+            "models": [
+              "DDE_Tnp_1_3",
+              "DDE_Tnp_1_5"
+            ],
+            "length": 208,
+            "sequence_sha256": "5f463bb66cf54ff668e18c6b22fcbc67f1895c9598d482f480d9de9a7438b81b",
+            "source_occurrences": [
+              {
+                "row_group": 62238,
+                "cluster": "Mgnify_MGYP003306106499"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR3954467_11075210",
+            "models": [
+              "DDE_Tnp_1_3",
+              "DDE_Tnp_IS1595"
+            ],
+            "length": 360,
+            "sequence_sha256": "4b5991351ee6b3d58dd10009d273dd09827953ab34a80afc2307a02f54fde3fd",
+            "source_occurrences": [
+              {
+                "row_group": 79248,
+                "cluster": "SRC_SRR3954467_15703739"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR4051794_5633359",
+            "models": [
+              "DDE_Tnp_1_3",
+              "DDE_Tnp_IS240"
+            ],
+            "length": 192,
+            "sequence_sha256": "af8ff7bd30db3827a1f5d914531d6fcf861b2f97066b420fa0bb3a13076ba0b2",
+            "source_occurrences": [
+              {
+                "row_group": 82929,
+                "cluster": "SRC_SRR4051794_5633359"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0495507_0120525_300_1514",
+            "models": [
+              "DDE_Tnp_1_3",
+              "DDE_Tnp_Tn3"
+            ],
+            "length": 404,
+            "sequence_sha256": "c15ab6cda9726b23a9ca9fae3cd07caa823c2cf90d51cc9ddb51e37d202a68a7",
+            "source_occurrences": [
+              {
+                "row_group": 65221,
+                "cluster": "Mgnify_MGYP003538057815"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_Ga0394156_0000420_41009_43054",
+            "models": [
+              "DDE_Tnp_1_3",
+              "Mob_Pre"
+            ],
+            "length": 681,
+            "sequence_sha256": "00539d6d5e0ecc247b1bf670cd1503ae6ecdeff97be1c86d78f4475f56716b2f",
+            "source_occurrences": [
+              {
+                "row_group": 42447,
+                "cluster": "HostAssociated_JGI_Ga0394156_0000420_41009_43054"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002906308185",
+            "models": [
+              "DDE_Tnp_1_3",
+              "Relaxase"
+            ],
+            "length": 128,
+            "sequence_sha256": "8829882e67f83e4d5153e9058a79c748998c128df4d35c8603caaa3eb79a0071",
+            "source_occurrences": [
+              {
+                "row_group": 42232,
+                "cluster": "HostAssociated_JGI_Ga0310696_101712042"
+              }
+            ]
+          },
+          {
+            "accession": "NR_WP_162174581.1",
+            "models": [
+              "DDE_Tnp_1_3",
+              "Rep_2"
+            ],
+            "length": 673,
+            "sequence_sha256": "7875f59db3da62d86a08cb1788d085ea23a5399d380712a04a0cadd1c8cb7582",
+            "source_occurrences": [
+              {
+                "row_group": 71488,
+                "cluster": "NR_WP_162174581.1"
+              }
+            ]
+          },
+          {
+            "accession": "NR_ETO31726.1",
+            "models": [
+              "DDE_Tnp_1_3",
+              "Transposase_31"
+            ],
+            "length": 339,
+            "sequence_sha256": "135c51c50799cb9b5c4ade80d6a4feb77ccee94388f9cd80b0bd04b0649fed31",
+            "source_occurrences": [
+              {
+                "row_group": 67108,
+                "cluster": "NR_ETO31726.1"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002778512256",
+            "models": [
+              "DDE_Tnp_1_3",
+              "Transposase_mut"
+            ],
+            "length": 116,
+            "sequence_sha256": "984b397ec200b7a46c169819dd9b5d7995e71d1451a918709cfd84cad827dfe7",
+            "source_occurrences": [
+              {
+                "row_group": 100196,
+                "cluster": "SRC_SRR5674476_102424"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5262250_1893245",
+            "models": [
+              "DDE_Tnp_1_3",
+              "huh_y1"
+            ],
+            "length": 266,
+            "sequence_sha256": "672917b92e2a02b1fc02881b42db4232594a49111847062c536a89dcbe89c5f1",
+            "source_occurrences": [
+              {
+                "row_group": 90473,
+                "cluster": "SRC_SRR5262250_1893245"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5215475_14177429",
+            "models": [
+              "DDE_Tnp_1_3",
+              "rve_3"
+            ],
+            "length": 105,
+            "sequence_sha256": "2d7fcb7da911891890fe05be20c83f46fd00f09b859b1414378710c8e875cb39",
+            "source_occurrences": [
+              {
+                "row_group": 15848,
+                "cluster": "Environmental_JGI_Aquatic_Ga0209986_102367761"
+              }
+            ]
+          },
+          {
+            "accession": "NR_VPU51933.1",
+            "models": [
+              "DDE_Tnp_1_4",
+              "MobA_MobL"
+            ],
+            "length": 304,
+            "sequence_sha256": "b60269ab9c48c1c9f99eb75b70f9b55c43cf908a05b8c4f6de3b55645f23c5f1",
+            "source_occurrences": [
+              {
+                "row_group": 71090,
+                "cluster": "NR_UKP60379.1"
+              }
+            ]
+          },
+          {
+            "accession": "Engineered_Metagenomes_JGI_Ga0116172_100777723",
+            "models": [
+              "DDE_Tnp_1_4",
+              "Mob_Pre"
+            ],
+            "length": 226,
+            "sequence_sha256": "197b94371ff38c7d623b198e8e7497ebecb185cc386f107cd768db0e730d4aa2",
+            "source_occurrences": [
+              {
+                "row_group": 3351,
+                "cluster": "Engineered_Metagenomes_JGI_Ga0116172_100777723"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0209265_10522481",
+            "models": [
+              "DDE_Tnp_1_4",
+              "TrwC"
+            ],
+            "length": 207,
+            "sequence_sha256": "3a96b47105d413c57004c1bc3a301659c6ce3d376b9c6aa38f367aad93b773da",
+            "source_occurrences": [
+              {
+                "row_group": 82516,
+                "cluster": "SRC_SRR4051794_16011764"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5882762_6678008",
+            "models": [
+              "DDE_Tnp_1_4",
+              "cas1"
+            ],
+            "length": 371,
+            "sequence_sha256": "72f0461ae7a883eb037d1a777e94609f349c122cfb088cb9e6c1752ac21f3fec",
+            "source_occurrences": [
+              {
+                "row_group": 104049,
+                "cluster": "SRC_SRR5882762_6678008"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0439260_05782808_3_1124",
+            "models": [
+              "DDE_Tnp_1_5",
+              "DDE_Tnp_IS1"
+            ],
+            "length": 373,
+            "sequence_sha256": "4a810a4aadcc8f81ba2aff0117bd08f69ff2f40cb7fd700fc0006cb6eac70a92",
+            "source_occurrences": [
+              {
+                "row_group": 110280,
+                "cluster": "SRC_SRR6266568_2363532"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR4051794_21094589",
+            "models": [
+              "DDE_Tnp_1_5",
+              "DDE_Tnp_ISAZ013"
+            ],
+            "length": 223,
+            "sequence_sha256": "bc0d6d3c60cfc0fd6398d9b9daf0ed3b02554ef16b510a4517915422bc81fdd5",
+            "source_occurrences": [
+              {
+                "row_group": 82600,
+                "cluster": "SRC_SRR4051794_21094589"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002715598599",
+            "models": [
+              "DDE_Tnp_1_5",
+              "TrwC"
+            ],
+            "length": 453,
+            "sequence_sha256": "978cca02bcbc449fdc55a5a55c162492b19421e1cee10a2c1d01c604b2c2a695",
+            "source_occurrences": [
+              {
+                "row_group": 66925,
+                "cluster": "NR_CEG94493.1"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000311578792",
+            "models": [
+              "DDE_Tnp_1_5",
+              "rve_2"
+            ],
+            "length": 167,
+            "sequence_sha256": "69c4b9604d236541c9d6cfffd0983a6b35453378510b591c5b76b60841a4dfb0",
+            "source_occurrences": [
+              {
+                "row_group": 48721,
+                "cluster": "Mgnify_MGYP000311578792"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_Ga0160499_1009735",
+            "models": [
+              "DDE_Tnp_1_5",
+              "ser_ce"
+            ],
+            "length": 242,
+            "sequence_sha256": "204fd53b48d776087a753624bbde203cd350f3ff6068012a7fd70638b33edef5",
+            "source_occurrences": [
+              {
+                "row_group": 108981,
+                "cluster": "SRC_SRR6266536_2620786"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0114922_102408661",
+            "models": [
+              "DDE_Tnp_1_6",
+              "DDE_Tnp_1_7"
+            ],
+            "length": 485,
+            "sequence_sha256": "a175e9226a0956b3d13dcc8df74cb4969015cd26b343535830c2dee412de2c8f",
+            "source_occurrences": [
+              {
+                "row_group": 14105,
+                "cluster": "Environmental_JGI_Aquatic_Ga0209273_100229511"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP001836321610",
+            "models": [
+              "DDE_Tnp_1_6",
+              "Mob_Pre"
+            ],
+            "length": 556,
+            "sequence_sha256": "29a694653f9d5dfb61b4a3f1703b1ff781f3870e7887e17be797819d60f7d1fa",
+            "source_occurrences": [
+              {
+                "row_group": 59231,
+                "cluster": "Mgnify_MGYP001836321610"
+              }
+            ]
+          },
+          {
+            "accession": "NR_KAF9419654.1",
+            "models": [
+              "DDE_Tnp_1_7",
+              "DDE_Tnp_IS1595"
+            ],
+            "length": 1503,
+            "sequence_sha256": "2ebbdf597ac8a4ce97f6bd8ec8cbc835f90b53e90aef2d9644b8faf743e6d6c6",
+            "source_occurrences": [
+              {
+                "row_group": 67863,
+                "cluster": "NR_KAF9419654.1"
+              }
+            ]
+          },
+          {
+            "accession": "Engineered_Metagenomes_JGI_Ga0455791_137269_2_451",
+            "models": [
+              "DDE_Tnp_1_7",
+              "DDE_Tnp_IS240"
+            ],
+            "length": 150,
+            "sequence_sha256": "8b18f92ea082f8455bce79d5ea6084dcc0feb8c05f959d5c68b76f595fd94815",
+            "source_occurrences": [
+              {
+                "row_group": 95890,
+                "cluster": "SRC_SRR5574340_1005363"
+              }
+            ]
+          },
+          {
+            "accession": "NR_GES80728.1",
+            "models": [
+              "DDE_Tnp_1_7",
+              "Transposase_21"
+            ],
+            "length": 950,
+            "sequence_sha256": "542603da4715063c75f9272f2a556b10ee5f7b61926e05a71ea1202a06ca65bd",
+            "source_occurrences": [
+              {
+                "row_group": 67183,
+                "cluster": "NR_GES80728.1"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0164318_104298032",
+            "models": [
+              "DDE_Tnp_2",
+              "DDE_Tnp_ISL3"
+            ],
+            "length": 346,
+            "sequence_sha256": "42641e23f38f27fa210867961cafb4345c75f14b19aa3b691b2ecc7ca2e8d31a",
+            "source_occurrences": [
+              {
+                "row_group": 84773,
+                "cluster": "SRC_SRR5215207_7642813"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003811147197",
+            "models": [
+              "DDE_Tnp_2",
+              "rve_3"
+            ],
+            "length": 264,
+            "sequence_sha256": "d2a7af2a53c11c809b52a79c2b1d7e69ae4c4305161a6d84d3e63071922a7ec6",
+            "source_occurrences": [
+              {
+                "row_group": 66007,
+                "cluster": "Mgnify_MGYP003811147197"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5215468_8158455",
+            "models": [
+              "DDE_Tnp_4",
+              "DDE_Tnp_IS1595"
+            ],
+            "length": 614,
+            "sequence_sha256": "988978717f0d20bbe1a43430e2d8b0be0635f535454da06d8397c2f1959d555e",
+            "source_occurrences": [
+              {
+                "row_group": 85930,
+                "cluster": "SRC_SRR5215468_8158455"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5258707_4923",
+            "models": [
+              "DDE_Tnp_4",
+              "DDE_Tnp_ISAZ013"
+            ],
+            "length": 183,
+            "sequence_sha256": "209c7aae5125cb9333879a556301ac12cd65897d05cb7e226961a5f9bd7db427",
+            "source_occurrences": [
+              {
+                "row_group": 80329,
+                "cluster": "SRC_SRR3984957_13663679"
+              }
+            ]
+          },
+          {
+            "accession": "NR_XP_039113747.1",
+            "models": [
+              "DDE_Tnp_4",
+              "Gemini_AL1"
+            ],
+            "length": 354,
+            "sequence_sha256": "9f4e04b72867fc4222b58b54f47caace64cac920dd9914086ba007411813dc08",
+            "source_occurrences": [
+              {
+                "row_group": 72247,
+                "cluster": "NR_XP_039113747.1"
+              }
+            ]
+          },
+          {
+            "accession": "NR_MBA9050542.1",
+            "models": [
+              "DDE_Tnp_4",
+              "TrwC"
+            ],
+            "length": 280,
+            "sequence_sha256": "1516bb2c2f7da5990b71f2f7b77ad410daa2c374d530275facdf61452f9be2d4",
+            "source_occurrences": [
+              {
+                "row_group": 68429,
+                "cluster": "NR_MBA9050542.1"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0075418_105187712",
+            "models": [
+              "DDE_Tnp_4",
+              "rve_2"
+            ],
+            "length": 231,
+            "sequence_sha256": "5d28666b1c5afb50c361385a717b5007c109c0acc01b353b58abdbd5fa8678e8",
+            "source_occurrences": [
+              {
+                "row_group": 23845,
+                "cluster": "Environmental_JGI_NON_Aquatic_Ga0075418_105187712"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR3954453_1490521",
+            "models": [
+              "DDE_Tnp_IS1",
+              "ser_ce"
+            ],
+            "length": 219,
+            "sequence_sha256": "117c80899c9c613f7e1ee6888fa9f0afe7ba7d1383c76410c93a6e4f65722b7a",
+            "source_occurrences": [
+              {
+                "row_group": 78628,
+                "cluster": "SRC_SRR3954453_1490521"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003346869944",
+            "models": [
+              "DDE_Tnp_IS1595",
+              "PDDEXK_2"
+            ],
+            "length": 211,
+            "sequence_sha256": "f62e70e996c5688dc0df5cc7ca7937fa6a8a53fea2dff9a10b1f7ae41a0274a3",
+            "source_occurrences": [
+              {
+                "row_group": 63022,
+                "cluster": "Mgnify_MGYP003346869944"
+              }
+            ]
+          },
+          {
+            "accession": "NR_CAG8780888.1",
+            "models": [
+              "DDE_Tnp_IS1595",
+              "Viral_Rep"
+            ],
+            "length": 277,
+            "sequence_sha256": "0a39a054f40103f71a49ad14cf4670bd7ccd40591d0536abfd89cccc9e22c32e",
+            "source_occurrences": [
+              {
+                "row_group": 66862,
+                "cluster": "NR_CAG8780888.1"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0114950_113099002",
+            "models": [
+              "DDE_Tnp_IS240",
+              "rve_2"
+            ],
+            "length": 118,
+            "sequence_sha256": "0606373e8104b2982d6ca9255aa34495f11935f8eaafb1f415e020b944f5abe3",
+            "source_occurrences": [
+              {
+                "row_group": 113842,
+                "cluster": "metaclust_all_AAGA01.1.fsa_nt_gi|60192905|gb|AAGA01009221.1|_2"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000699769197",
+            "models": [
+              "DDE_Tnp_IS66",
+              "PDDEXK_2"
+            ],
+            "length": 397,
+            "sequence_sha256": "ed7da25e54cab6fbe1efd2b1df160fcac4b4516dee878a8ce07bf916faaf275e",
+            "source_occurrences": [
+              {
+                "row_group": 52302,
+                "cluster": "Mgnify_MGYP000699769197"
+              }
+            ]
+          },
+          {
+            "accession": "NR_MBE1555409.1",
+            "models": [
+              "DDE_Tnp_IS66",
+              "Rep_1"
+            ],
+            "length": 232,
+            "sequence_sha256": "18e8b4ba6995c25b52f6d8367f5cb1060024ccfbc81b7c137088fa662d6c8746",
+            "source_occurrences": [
+              {
+                "row_group": 64997,
+                "cluster": "Mgnify_MGYP003454901273"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000715967045",
+            "models": [
+              "DDE_Tnp_ISAZ013",
+              "Mob_Pre"
+            ],
+            "length": 208,
+            "sequence_sha256": "f28c59c35cef243c22e4835c877d5741b5f81b8a40d360d434f89341ad090014",
+            "source_occurrences": [
+              {
+                "row_group": 52458,
+                "cluster": "Mgnify_MGYP000715967045"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_JGI24704J35079_109577401",
+            "models": [
+              "DDE_Tnp_ISAZ013",
+              "PDDEXK_2"
+            ],
+            "length": 108,
+            "sequence_sha256": "fc63ba0fe7aa76a4874ff3687d4592887c67eb05dc0e8a50f9530164188e0462",
+            "source_occurrences": [
+              {
+                "row_group": 43739,
+                "cluster": "HostAssociated_JGI_JGI24704J35079_109577401"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5574344_768569",
+            "models": [
+              "DDE_Tnp_ISL3",
+              "MobA_MobL"
+            ],
+            "length": 681,
+            "sequence_sha256": "650c0a7472bac9b77a5b6ebc504faf92ce95eecd020be53c2976679792d5598e",
+            "source_occurrences": [
+              {
+                "row_group": 58864,
+                "cluster": "Mgnify_MGYP001736667311"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000944485279",
+            "models": [
+              "DDE_Tnp_ISL3",
+              "Relaxase"
+            ],
+            "length": 133,
+            "sequence_sha256": "8e882c34e56890aee95d3cea3b386ea87f0b48d2ea1c441d8bbe6a0e004513e8",
+            "source_occurrences": [
+              {
+                "row_group": 49723,
+                "cluster": "Mgnify_MGYP000420324398"
+              }
+            ]
+          },
+          {
+            "accession": "NR_RBQ41312.1",
+            "models": [
+              "DDE_Tnp_ISL3",
+              "ser_ce"
+            ],
+            "length": 501,
+            "sequence_sha256": "51adc0ef5a93124028e5b1e96a0a78ac716da90d9898c92d8446c8a4143541c2",
+            "source_occurrences": [
+              {
+                "row_group": 70485,
+                "cluster": "NR_RBQ41312.1"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0169931_104769651",
+            "models": [
+              "DDE_Tnp_Tn3",
+              "Transposase_31"
+            ],
+            "length": 238,
+            "sequence_sha256": "583e5af5e3790a158e321e4e56fba2cb400cefedaae4fb0b4b63ab45b0b0b522",
+            "source_occurrences": [
+              {
+                "row_group": 64831,
+                "cluster": "Mgnify_MGYP003397881600"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_ERR1017187_884054",
+            "models": [
+              "DDE_Tnp_Tn3",
+              "rve_2"
+            ],
+            "length": 180,
+            "sequence_sha256": "ebdcf3ab5477b0762ccf11a1a0cde5fe1cf63e1bb595731142a129fd3e95504b",
+            "source_occurrences": [
+              {
+                "row_group": 72542,
+                "cluster": "SRC_ERR1017187_884054"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000407914156",
+            "models": [
+              "DDE_Tnp_Tn3",
+              "ser_lsr"
+            ],
+            "length": 270,
+            "sequence_sha256": "8a997f8c59cc6c8f2f28fbc02645ed3c4dab01e68abf54e7b7e9753593d57ef5",
+            "source_occurrences": [
+              {
+                "row_group": 52527,
+                "cluster": "Mgnify_MGYP000723267268"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003184120821",
+            "models": [
+              "DEDD_Tnp_IS110",
+              "PDDEXK_2"
+            ],
+            "length": 208,
+            "sequence_sha256": "1020a7c24f698af4912dcdd07b897266a77e915b40aa82ea3d23534324cd4037",
+            "source_occurrences": [
+              {
+                "row_group": 61670,
+                "cluster": "Mgnify_MGYP003184120821"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0400265_0053971_1_1554",
+            "models": [
+              "DEDD_Tnp_IS110",
+              "Relaxase"
+            ],
+            "length": 518,
+            "sequence_sha256": "5019ed80e8dd48bcf7e32e37399bbac4e1f9ab1f79e0caa5d0e3e9c42a8cf694",
+            "source_occurrences": [
+              {
+                "row_group": 19896,
+                "cluster": "Environmental_JGI_Aquatic_Ga0400265_0053971_1_1554"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003525938411",
+            "models": [
+              "DEDD_Tnp_IS110",
+              "Rep_2"
+            ],
+            "length": 179,
+            "sequence_sha256": "fa0867b349a695b8e2fa029afe76972fabc2cec10e8b8ab220636ef14ff83a57",
+            "source_occurrences": [
+              {
+                "row_group": 65191,
+                "cluster": "Mgnify_MGYP003525938411"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_Ga0310690_102759391",
+            "models": [
+              "Gemini_AL1",
+              "Rep_2"
+            ],
+            "length": 252,
+            "sequence_sha256": "5947c5f45ab64ea95d6d9d3e3ed9c5ef6a9250d6f51ee3b5fe6d8d20e27d3e1c",
+            "source_occurrences": [
+              {
+                "row_group": 41509,
+                "cluster": "HostAssociated_JGI_Ga0265299_100935653"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_Ga0302337_10207221",
+            "models": [
+              "Gemini_AL1",
+              "rve"
+            ],
+            "length": 600,
+            "sequence_sha256": "50aab76ba38b998bdd151f72be36c13a7262c1333f916cffbf0dbd3d92ee6550",
+            "source_occurrences": [
+              {
+                "row_group": 41788,
+                "cluster": "HostAssociated_JGI_Ga0302337_10207221"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP001667988537",
+            "models": [
+              "Int_CTnDOT",
+              "Transposase_20"
+            ],
+            "length": 542,
+            "sequence_sha256": "84e41488ace78f9a6f9fcaea9457b22fea412080a2c1c235ee9d4e0a7d146040",
+            "source_occurrences": [
+              {
+                "row_group": 58803,
+                "cluster": "Mgnify_MGYP001667988537"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000170784832",
+            "models": [
+              "Int_CTnDOT",
+              "huh_y2"
+            ],
+            "length": 344,
+            "sequence_sha256": "399eebb9b37d58ff34a1d173baa89ba456bbdce318bdbdc90f705194801a9dfc",
+            "source_occurrences": [
+              {
+                "row_group": 47447,
+                "cluster": "Mgnify_MGYP000170784832"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002585127447",
+            "models": [
+              "Int_Tn916",
+              "TrwC"
+            ],
+            "length": 1106,
+            "sequence_sha256": "8a19ee81f7aa571052debfbbb0272530bb7cbfd7ad934f347c2367a809c4f850",
+            "source_occurrences": [
+              {
+                "row_group": 60329,
+                "cluster": "Mgnify_MGYP002585127447"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_ERR1700679_3557787",
+            "models": [
+              "MobA_MobL",
+              "TrwC"
+            ],
+            "length": 143,
+            "sequence_sha256": "fa464ee46dceffc8a51daea8f361daedbf281ccb27d9953468b59361c3bcd228",
+            "source_occurrences": [
+              {
+                "row_group": 16734,
+                "cluster": "Environmental_JGI_Aquatic_Ga0255171_10063182"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000228626037",
+            "models": [
+              "MobA_MobL",
+              "cas1"
+            ],
+            "length": 252,
+            "sequence_sha256": "4d0a6ea05511828067cdf0f23ac1b0919f1d878267a1147208cda8ade2b97512",
+            "source_occurrences": [
+              {
+                "row_group": 60027,
+                "cluster": "Mgnify_MGYP002529821806"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000666756437",
+            "models": [
+              "Mob_Pre",
+              "cas1"
+            ],
+            "length": 469,
+            "sequence_sha256": "e2b07f1167b692e12ca28542c5db67a9f7d3ae0db314db250750eafdee78730e",
+            "source_occurrences": [
+              {
+                "row_group": 51996,
+                "cluster": "Mgnify_MGYP000666756437"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0498913_0394893_2_1087",
+            "models": [
+              "Mob_Pre",
+              "rve"
+            ],
+            "length": 362,
+            "sequence_sha256": "5c314f5647d19db3e180bf01b95ddb352763c424993a165f831e69c1746b3b1a",
+            "source_occurrences": [
+              {
+                "row_group": 21535,
+                "cluster": "Environmental_JGI_Aquatic_Ga0498913_0394893_2_1087"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003338337793",
+            "models": [
+              "OrfB_IS605",
+              "PDDEXK_2"
+            ],
+            "length": 238,
+            "sequence_sha256": "62b0152fc3785ea7862731cb735ff374f196b1121216bd4a970049bb03688932",
+            "source_occurrences": [
+              {
+                "row_group": 62846,
+                "cluster": "Mgnify_MGYP003338337793"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5215469_5067372",
+            "models": [
+              "OrfB_IS605",
+              "rve_3"
+            ],
+            "length": 288,
+            "sequence_sha256": "f2803949d97482294614e40120a27eec77e89ebb391c141f67949b4feb6e3223",
+            "source_occurrences": [
+              {
+                "row_group": 86085,
+                "cluster": "SRC_SRR5215469_5067372"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0370503_0003571_1356_2768",
+            "models": [
+              "OrfB_IS605",
+              "ser_ce"
+            ],
+            "length": 470,
+            "sequence_sha256": "c589df8e8a14f579c62a9c25be48296655fcbf1c60e809426b727bb392c12d0c",
+            "source_occurrences": [
+              {
+                "row_group": 34506,
+                "cluster": "Environmental_JGI_NON_Aquatic_Ga0370503_0003571_1356_2768"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002561797571",
+            "models": [
+              "PDDEXK_2",
+              "huh_y2"
+            ],
+            "length": 339,
+            "sequence_sha256": "cb2b30617549901497e7c8edb6793a74aaa199fff7b81729714703516d3d9cfb",
+            "source_occurrences": [
+              {
+                "row_group": 60209,
+                "cluster": "Mgnify_MGYP002561797571"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000086815298",
+            "models": [
+              "PDDEXK_2",
+              "ser_tn"
+            ],
+            "length": 402,
+            "sequence_sha256": "1dd83de705dbecb74affd65d992b269b5757cd3df53ec6ace7abe2a8d50d563e",
+            "source_occurrences": [
+              {
+                "row_group": 46684,
+                "cluster": "Mgnify_MGYP000086815298"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0370491_0021342_1682_2383",
+            "models": [
+              "Phage_GPA",
+              "Transposase_mut"
+            ],
+            "length": 233,
+            "sequence_sha256": "9c186905c1d5ee24f62fda0c60cce0f12a4dfe72568bfc81703c345244bf10dd",
+            "source_occurrences": [
+              {
+                "row_group": 34479,
+                "cluster": "Environmental_JGI_NON_Aquatic_Ga0370491_0021342_1682_2383"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5438552_4516326",
+            "models": [
+              "Phage_GPA",
+              "huh_y2"
+            ],
+            "length": 181,
+            "sequence_sha256": "819caf94198595bb13f1b7e12358d00d2073a1322d37b735e8c7977536670d71",
+            "source_occurrences": [
+              {
+                "row_group": 34763,
+                "cluster": "Environmental_JGI_NON_Aquatic_Ga0372958_0174956_1183_2373"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003383842687",
+            "models": [
+              "Phage_integrase",
+              "Rep_1"
+            ],
+            "length": 796,
+            "sequence_sha256": "468a4c492b990a8bd8db77a2dcc161eaeb527c8bc7456f18d001fdd4f2ea9f75",
+            "source_occurrences": [
+              {
+                "row_group": 63897,
+                "cluster": "Mgnify_MGYP003383842687"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0181527_13669221",
+            "models": [
+              "Phage_integrase",
+              "Tn7_Tnp_TnsA_N"
+            ],
+            "length": 184,
+            "sequence_sha256": "d84346ac5f73f4471f3f152d93618de2ddd63b358972f2c909485580b9759eb4",
+            "source_occurrences": [
+              {
+                "row_group": 36866,
+                "cluster": "Environmental_JGI_NON_Aquatic_Ga0455671_0168297_1_1368"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000205733746",
+            "models": [
+              "Relaxase",
+              "Rep_2"
+            ],
+            "length": 207,
+            "sequence_sha256": "459ba8e9da0c76b2a9116aa9e59cdcefa05c23da53c6f5ed4637cfdf21fd276b",
+            "source_occurrences": [
+              {
+                "row_group": 58746,
+                "cluster": "Mgnify_MGYP001625825911"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000080250377",
+            "models": [
+              "Relaxase",
+              "Viral_Rep"
+            ],
+            "length": 520,
+            "sequence_sha256": "1be3d4694f32e08236750f1c8e36796da3080fe2eadf677aaf9ef7511363d2d2",
+            "source_occurrences": [
+              {
+                "row_group": 46626,
+                "cluster": "Mgnify_MGYP000080250377"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP002568701460",
+            "models": [
+              "Relaxase",
+              "cas1"
+            ],
+            "length": 315,
+            "sequence_sha256": "af790d3f72de5175c1c9667707a8860482806bae39a5f11f16ca8e18fda37533",
+            "source_occurrences": [
+              {
+                "row_group": 60248,
+                "cluster": "Mgnify_MGYP002568701460"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000551507267",
+            "models": [
+              "Relaxase",
+              "huh_y2"
+            ],
+            "length": 467,
+            "sequence_sha256": "bb1f3afb0869078b81c8ad1b8a394f6d6f8814dcddaf4aa61065ddbe1b962f13",
+            "source_occurrences": [
+              {
+                "row_group": 50936,
+                "cluster": "Mgnify_MGYP000551507267"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003548508994",
+            "models": [
+              "Relaxase",
+              "rve_2"
+            ],
+            "length": 293,
+            "sequence_sha256": "2132e4ef444d1c5842c9c8905aa6306022cb8f59da357606144985d8770504fa",
+            "source_occurrences": [
+              {
+                "row_group": 60509,
+                "cluster": "Mgnify_MGYP002621660131"
+              }
+            ]
+          },
+          {
+            "accession": "AGNOSTOS_HMP_SRS016335-1441_+_4371_6341_orf-5|-",
+            "models": [
+              "Relaxase",
+              "ser_ce"
+            ],
+            "length": 657,
+            "sequence_sha256": "8c4aea07ba734a2db197843c4ee156862e975ecff8a016f0d1dda1c74cb81002",
+            "source_occurrences": [
+              {
+                "row_group": 583,
+                "cluster": "AGNOSTOS_HMP_SRS016335-1441_+_4371_6341_orf-5|-"
+              }
+            ]
+          },
+          {
+            "accession": "AGNOSTOS_HMP_SRS049191-contig-100_-_37_345_orf-288.9215|-",
+            "models": [
+              "Rep_1",
+              "rve_2"
+            ],
+            "length": 102,
+            "sequence_sha256": "0e600f1a10d120350ec61387b291feab6a7a291eda8297651b50428f01fb1388",
+            "source_occurrences": [
+              {
+                "row_group": 786,
+                "cluster": "AGNOSTOS_HMP_SRS049191-contig-100_-_37_345_orf-288.9215|-"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5659263_165364",
+            "models": [
+              "RitC",
+              "Xer"
+            ],
+            "length": 2938,
+            "sequence_sha256": "e75b361d09c130e8b441184816a25f0d38f99e751e592b78a2cbc48eb1d18e99",
+            "source_occurrences": [
+              {
+                "row_group": 99578,
+                "cluster": "SRC_SRR5659263_165364"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003335238688",
+            "models": [
+              "Tn7_Tnp_TnsA_N",
+              "Transposase_mut"
+            ],
+            "length": 247,
+            "sequence_sha256": "725550b52771e49ea87c0d125104cfb5cd42e50add6aa1c6509101a3c1d917a4",
+            "source_occurrences": [
+              {
+                "row_group": 62782,
+                "cluster": "Mgnify_MGYP003335238688"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR5471032_1236296",
+            "models": [
+              "TnpR",
+              "rve"
+            ],
+            "length": 667,
+            "sequence_sha256": "782f0dbfa4ad723ae4d2f29feec31d6d4a6d7abf59c88504651623054dfc7028",
+            "source_occurrences": [
+              {
+                "row_group": 95090,
+                "cluster": "SRC_SRR5471032_2251120"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000078257063",
+            "models": [
+              "Transposase_31",
+              "Transposase_mut"
+            ],
+            "length": 215,
+            "sequence_sha256": "1a67129e558b393c6870e436c7c2cf37bd2ccde76bde19fba09e93c317ef273f",
+            "source_occurrences": [
+              {
+                "row_group": 67288,
+                "cluster": "NR_GFG66519.1"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_NON_Aquatic_Ga0126375_141790351",
+            "models": [
+              "Transposase_31",
+              "TrwC"
+            ],
+            "length": 119,
+            "sequence_sha256": "f9c03f6cc610a7a45601e94cda7886a82cb684e65c4d50fbca419ee99e8a1ffe",
+            "source_occurrences": [
+              {
+                "row_group": 7735,
+                "cluster": "Environmental_JGI_Aquatic_Ga0100387_101526001"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP003380576883",
+            "models": [
+              "Transposase_31",
+              "huh_y1"
+            ],
+            "length": 1157,
+            "sequence_sha256": "ec58190076ec50b0a8f7ce8459b2e0ca47b699c9322eec5bd7b10e6e6022745a",
+            "source_occurrences": [
+              {
+                "row_group": 63335,
+                "cluster": "Mgnify_MGYP003380576883"
+              }
+            ]
+          },
+          {
+            "accession": "NR_EID4213241.1",
+            "models": [
+              "Transposase_31",
+              "rve_2"
+            ],
+            "length": 226,
+            "sequence_sha256": "e8035d0cef5ffcb0d83f2d55949f53a34bf23095a4cfa1ca4b2c7ed01d9940bc",
+            "source_occurrences": [
+              {
+                "row_group": 66990,
+                "cluster": "NR_EAO6780337.1"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000961569055",
+            "models": [
+              "Transposase_31",
+              "ser_lsr"
+            ],
+            "length": 607,
+            "sequence_sha256": "a79fefa6c059bd61935e46e2e94964d50ba9f37b1aa92eaf4aadaeefe8f5ec2a",
+            "source_occurrences": [
+              {
+                "row_group": 54262,
+                "cluster": "Mgnify_MGYP000961569055"
+              }
+            ]
+          },
+          {
+            "accession": "Mgnify_MGYP000370925611",
+            "models": [
+              "Transposase_31",
+              "ser_tn"
+            ],
+            "length": 268,
+            "sequence_sha256": "7d918c9557da142cc21a329a8287b7749f94bed82ff538e54b8486e71f3a0414",
+            "source_occurrences": [
+              {
+                "row_group": 49265,
+                "cluster": "Mgnify_MGYP000370925611"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_Ga0209680_10493001",
+            "models": [
+              "Transposase_mut",
+              "ser_tn"
+            ],
+            "length": 339,
+            "sequence_sha256": "fd95fa7cb39215be35c847df0dc413fcdeccb886e86226a5ce4be8acae06a264",
+            "source_occurrences": [
+              {
+                "row_group": 40724,
+                "cluster": "HostAssociated_JGI_Ga0209680_10493001"
+              }
+            ]
+          },
+          {
+            "accession": "HostAssociated_JGI_Ga0224741_109387",
+            "models": [
+              "Viral_Rep",
+              "rve"
+            ],
+            "length": 309,
+            "sequence_sha256": "3b0cc8050bd6d5f68e7a13c227f58a2813bb3bf1989d7e534ff6f46997144dcb",
+            "source_occurrences": [
+              {
+                "row_group": 41093,
+                "cluster": "HostAssociated_JGI_Ga0224741_109387"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0436466_1025509_5_703",
+            "models": [
+              "rve",
+              "ser_tn"
+            ],
+            "length": 232,
+            "sequence_sha256": "40d679472c065744b312a91015fbf8f3090e2d5d6bfe3e94de4fb3796b97a8c2",
+            "source_occurrences": [
+              {
+                "row_group": 20068,
+                "cluster": "Environmental_JGI_Aquatic_Ga0436466_1025509_5_703"
+              }
+            ]
+          },
+          {
+            "accession": "SRC_SRR3954452_23016841",
+            "models": [
+              "rve_3",
+              "ser_ce"
+            ],
+            "length": 174,
+            "sequence_sha256": "84a9419431b6552f82ebe0b9e8d4359f1e520b80c20b188c8173d0ccebda6914",
+            "source_occurrences": [
+              {
+                "row_group": 31423,
+                "cluster": "Environmental_JGI_NON_Aquatic_Ga0272431_102040822"
+              }
+            ]
+          },
+          {
+            "accession": "Environmental_JGI_Aquatic_Ga0209742_101113541",
+            "models": [
+              "rve_3",
+              "ser_tn"
+            ],
+            "length": 259,
+            "sequence_sha256": "2b90b21a910f996e137776a6cf95ed2becd3dbfbe23c2511f15f994908cd11d4",
+            "source_occurrences": [
+              {
+                "row_group": 15493,
+                "cluster": "Environmental_JGI_Aquatic_Ga0209742_101113541"
+              }
+            ]
+          }
+        ],
+        "output": {
+          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/exact_two_model_pairs_with_one_protein.faa",
+          "bytes": 48649,
+          "sha256": "dc6b7b7cf866795a38a92a3a987efa68efb1bbe06bb292e88dbd842c5f95dcae"
+        },
+        "validation": "All requested pairs occur exactly once in protein export; all accessions found in complete index; all FASTA sequences re-read and byte-for-byte matched to source Parquet",
+        "seconds": 15.979746229946613,
+        "script": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/export_single_protein_pairs.py",
+          "sha256": "4cf0286d922646fb02d6efb653d9d3969bb81ce1c083cdcab58580c2af040d5c"
+        },
+        "configuration": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/single_protein_pairs.config.json"
       }
     },
     "IMG_missing_scaffold_projects_20261116": {
