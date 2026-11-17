@@ -333,6 +333,35 @@
         "model_set_counts_match_histogram": true,
         "gzip_integrity_and_export_rows_verified": 23016624,
         "synthetic_fixture": "73 rows: four proteins with 1, 1, 2 and 68 models; one duplicate row collapsed; updated counter emits no pairwise output"
+      },
+      "sixteen_model_protein": {
+        "accession": "SRC_SRR5674476_866979",
+        "length": 1033,
+        "cluster": "SRC_SRR5674476_866979",
+        "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+        "row_group": 100219,
+        "source_matching_rows": 1,
+        "sequence_sha256": "2a8b38ac6e453458fde8c6e86c4c7c049917c103901e97a5f0ac7139590edfea",
+        "sequence_modified": false,
+        "fasta": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/SRC_SRR5674476_866979.faa",
+        "models": [
+          "Phage_integrase",
+          "Int_BPP-1",
+          "Int_Brujita",
+          "TnpR",
+          "Int_CTnDOT",
+          "Cyan",
+          "Int_Des",
+          "IntKX",
+          "Integron",
+          "Myc",
+          "Int_P2",
+          "RitA",
+          "RitC",
+          "Int_Tn916",
+          "TnpA",
+          "Xer"
+        ]
       }
     },
     "IMG_missing_scaffold_projects_20261116": {
