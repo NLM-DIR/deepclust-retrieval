@@ -1,0 +1,86 @@
+Subject: GA thresholds and protein overlap across the 68 HMMs
+
+Hi,
+
+I checked the completed searches and counted model memberships across the full
+cluster-member results.
+
+1. Hits below GA
+
+Both the representative search and the subsequent cluster-member search used
+HMMER's --cut_ga option. Therefore, sequence hits below each model's GA threshold
+were not retained, including in the raw result tables. We cannot add those hits
+to the existing histograms without another search.
+
+To measure below-GA overlap across the complete library, we would need to rerun
+all 68 models without --cut_ga, using an explicitly chosen, more permissive
+reporting threshold. Searching only selected models would answer a narrower
+question and would not measure overlap with models omitted from that search.
+
+There are two possible scopes. Rerunning the existing 259,036,078 cluster-member
+records would extend the score distributions within our current candidate set.
+However, those clusters were selected by representative hits passing GA. To
+recover additional clusters whose representatives fell below GA, we would also
+need to relax the representative search, expand the newly selected clusters,
+and search their members. The overlap counts below use the completed GA-filtered
+search; they are not results from a relaxed-threshold rerun.
+
+2. Best-model assignment and overlap
+
+Proteins were not restricted to their best-scoring model. Every reported
+protein-model match was retained. I counted distinct HMM names for each full
+protein accession across all 68 models, collapsing repeated rows for the same
+protein-model pair.
+
+Of 129,682,742 unique proteins with at least one reported hit:
+
+  - 106,666,118 (82.25%) hit exactly one model.
+  -  23,016,624 (17.75%) hit two or more models.
+
+The complete distribution is below. Each row means exactly that many distinct
+models, not at least that many. In a range, every individual model-count class
+has zero proteins.
+
+  Number of distinct models hit       Unique proteins
+  -----------------------------       ---------------
+  68 down to 17                                     0
+  16                                                1
+  15 down to 13                                     0
+  12                                                1
+  11                                                1
+  10                                                0
+   9                                                8
+   8                                                5
+   7                                               20
+   6                                               69
+   5                                           20,964
+   4                                          767,131
+   3                                        2,746,048
+   2                                       19,482,376
+   1                                      106,666,118
+  -----------------------------       ---------------
+  Total                                   129,682,742
+
+Thus, the highest observed multiplicity is 16 models for one protein. These are
+counts by accession, not counts of unique amino-acid sequences. Proteins without
+a reported hit are outside this table. The search covers members of the selected
+clusters, rather than all proteins in DeepClust.
+
+As a consistency check, the original 157,043,207 hit rows contain 144 repeated
+protein-model pairs. After collapsing them, there are 157,043,063 distinct
+protein-model memberships. Summing the distribution above reproduces the unique
+protein total; weighting each count by its number of models reproduces the
+distinct membership total. The saved multi-model protein list excludes all
+single-model proteins.
+
+Overlap is useful for evaluating specificity, but it is not by itself evidence
+of an incorrect assignment. Related profiles can recognize overlapping families,
+and different domains within one protein can match different models. This count
+does not distinguish those possibilities or compare domain coordinates.
+
+The updated report and calculation are available here:
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/sections/05-recombinases.pdf
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/src/deepclust/hmm_model_overlap.cpp
+
+Best,
+Igor
