@@ -1,0 +1,16 @@
+{
+  "model": "/configured/path/model.hmm",
+  "model_sets": "/configured/path/model_sets.tsv",
+  "model_totals": "/configured/path/model_totals.tsv",
+  "counts": "/configured/path/counts.json",
+  "containment_threshold": 0.9,
+  "dot": "/usr/bin/dot",
+  "neato": "/usr/bin/neato",
+  "dpi": 110,
+  "pair_table": "/configured/path/hmm_all_model_pair_similarity.tsv",
+  "receipt": "/configured/path/model_trees.json",
+  "containment_png": "/configured/path/hmm_model_containment_tree.png",
+  "containment_dot": "/configured/path/hmm_model_containment_tree.dot",
+  "similarity_png": "/configured/path/hmm_model_similarity_tree.png",
+  "similarity_dot": "/configured/path/hmm_model_similarity_tree.dot"
+}

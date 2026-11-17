@@ -1095,6 +1095,47 @@ limits; verified selection and extraction caches are reusable. Eight tests
 passed. Independent coordinate-set calculations reproduced all 6,290 outcomes,
 and the plotted fractions, denominators and missing-value masks were checked.
 
+### Model-only trees from all shared proteins
+
+Both trees use all GA-passing protein memberships from the completed full-cluster
+scan, including proteins hitting three or more models. Repeated accession/model
+rows are collapsed. The count is 129,682,742 distinct protein accessions and
+157,043,063 distinct memberships. Singleton hits contribute to model sizes.
+Each protein hitting k models contributes to all k(k−1)/2 pairs; these are
+membership counts, not sequence-deduplicated proteins. Unlike the coordinate
+heatmaps, these trees include separated-domain co-occurrences and do not apply
+the sampled fusion/overlap filter.
+
+The distance is **Jaccard distance: 1 − shared / (size A + size B − shared)**.
+The [similarity tree](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_model_similarity_tree.png)
+is a maximum spanning tree of Jaccard similarities (equivalently a minimum
+spanning tree of these distances). It contains all 68 actual models and 67
+links, with no artificial internal nodes. Each link labels Jaccard similarity
+and the shared-protein count. Rep_N has no shared proteins with any model;
+connecting all models therefore requires one zero-similarity link, shown dashed
+and explicitly labeled as arbitrary. That connector does not support a
+biological relationship; its endpoint is determined only by deterministic tie
+ordering. Layout positions and edge lengths are not distances or ancestry.
+
+The [containment hierarchy](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_model_containment_tree.png)
+requires a strictly larger parent containing at least 90% of the child's hits.
+Among qualifying parents, choose highest Jaccard similarity, then higher
+containment, smaller parent size and model name to break ties. Strictly increasing
+parent size prevents cycles. This produces 18 links and 50 roots: 16 specialized
+models under Phage_integrase, DDE_Tnp_1_3 under DDE_Tnp_1, and rve_2 under rve_3.
+Every node remains an actual model, including unlinked roots. This is a hit-set
+containment hierarchy, not an evolutionary inheritance claim.
+
+The [complete pair table](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_all_model_pair_similarity.tsv)
+contains all 2,278 pairs, model sizes, shared/union counts, Jaccard distances and
+both directional containment fractions. The maintained renderer is
+`scripts/deepclust/plots/plot_hmm_model_trees.py`, using explicit external config.
+The C++ overlap counter's `--counts-only` mode retains singleton model sets and
+per-model unique totals while omitting the large accession export. Three tree
+fixture tests passed; the independent counter fixture verifies duplicate
+collapse and singleton retention. The complete recount exactly reproduces all
+previous multihit model-set groups and accounts for all 144 duplicate hit rows.
+
 ### Farm execution optimization
 
 The installed HMMER 3.4 `hmmscan` distributes profiles in blocks of 1,000.

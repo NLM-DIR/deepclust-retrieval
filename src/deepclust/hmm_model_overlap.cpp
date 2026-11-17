@@ -1,8 +1,10 @@
 // Exact accession/model intersections from normalized HMMER hits.tsv.
 // Build: g++ -O3 -std=c++17 hmm_model_overlap.cpp -lz -o hmm_model_overlap
-// Usage: hmm_model_overlap HITS_TSV MODEL_HMM OUTPUT_DIRECTORY EXPECTED_ROWS
+// Usage: hmm_model_overlap HITS_TSV MODEL_HMM OUTPUT_DIRECTORY EXPECTED_ROWS [--counts-only]
 // Outputs contain exact model sets, multiplicity 1..N,
 // and only multi-model proteins. No sequence equivalence is inferred.
+// --counts-only includes singleton model sets and omits the accession gzip.
+// model_totals.tsv always reports deduplicated per-model protein counts.
 #include <array>
 #include <cstdint>
 #include <filesystem>
@@ -28,7 +30,9 @@ static std::ofstream output(const std::filesystem::path& root,const char* name) 
     std::ofstream s(root/name);s.exceptions(std::ios::badbit|std::ios::failbit);return s;
 }
 int main(int argc,char** argv) try {
-    if(argc!=5)throw std::runtime_error("Expected HITS_TSV MODEL_HMM OUTPUT_DIRECTORY EXPECTED_ROWS");
+    if(argc!=5 && argc!=6)throw std::runtime_error("Expected HITS_TSV MODEL_HMM OUTPUT_DIRECTORY EXPECTED_ROWS [--counts-only]");
+    const bool counts_only=argc==6;
+    if(counts_only && std::string(argv[5])!="--counts-only")throw std::runtime_error("Unknown option");
     const auto expected=std::stoull(argv[4]);
     std::ifstream hmm(argv[2]);if(!hmm)throw std::runtime_error("Cannot read model library");
     std::vector<std::string> models;std::unordered_map<std::string_view,size_t> model_ids;
@@ -55,22 +59,26 @@ int main(int argc,char** argv) try {
     std::filesystem::path root(argv[3]);
     if(!std::filesystem::create_directory(root))throw std::runtime_error("Output directory must not already exist");
     std::map<Mask,uint64_t> groups;std::vector<uint64_t> multiplicity(models.size()+1);
-    gzFile gz=gzopen((root/"multi_model_proteins.tsv.gz").c_str(),"wb1");if(!gz)throw std::runtime_error("Cannot open gzip output");
-    gzbuffer(gz,1<<20);std::string buffer="protein_id\tmodel_count\tmodels\n";
+    gzFile gz=counts_only ? nullptr : gzopen((root/"multi_model_proteins.tsv.gz").c_str(),"wb1");if(!counts_only && !gz)throw std::runtime_error("Cannot open gzip output");
+    if(gz)gzbuffer(gz,1<<20);std::string buffer=counts_only ? "" : "protein_id\tmodel_count\tmodels\n";
     uint64_t written=0;
     for(const auto& entry:proteins){
         const auto mask=entry.second;size_t n=__builtin_popcountll(mask.first)+__builtin_popcountll(mask.second);
         ++multiplicity[n];++groups[mask];
-        if(n>1){buffer+=entry.first+'\t'+std::to_string(n)+'\t'+labels(mask,models)+'\n';++written;}
+        if(n>1){if(!counts_only)buffer+=entry.first+'\t'+std::to_string(n)+'\t'+labels(mask,models)+'\n';++written;}
         if(buffer.size()>=1<<20){if(gzwrite(gz,buffer.data(),buffer.size())!=int(buffer.size()))throw std::runtime_error("Gzip write failed");buffer.clear();}
     }
     if(!buffer.empty()&&gzwrite(gz,buffer.data(),buffer.size())!=int(buffer.size()))throw std::runtime_error("Gzip write failed");
-    if(gzclose(gz)!=Z_OK)throw std::runtime_error("Gzip close failed");
+    if(gz && gzclose(gz)!=Z_OK)throw std::runtime_error("Gzip close failed");
     auto sets=output(root,"model_sets.tsv");sets<<"model_count\tproteins\tmodels\n";
+    std::vector<uint64_t> totals(models.size());
     for(const auto& entry:groups){auto mask=entry.first;auto count=entry.second;std::vector<size_t> ids;
         for(size_t i=0;i<models.size();++i)if(has(mask,i))ids.push_back(i);
-        if(ids.size()>1)sets<<ids.size()<<'\t'<<count<<'\t'<<labels(mask,models)<<'\n';
+        for(auto i:ids)totals[i]+=count;
+        if(counts_only || ids.size()>1)sets<<ids.size()<<'\t'<<count<<'\t'<<labels(mask,models)<<'\n';
     }
+    auto total_file=output(root,"model_totals.tsv");total_file<<"model\tunique_proteins\n";
+    for(size_t i=0;i<models.size();++i)total_file<<models[i]<<'\t'<<totals[i]<<'\n';
     auto hist=output(root,"multiplicity.tsv");hist<<"distinct_models\tunique_proteins\n";
     for(size_t n=models.size();n>0;--n)hist<<n<<'\t'<<multiplicity[n]<<'\n';
     auto receipt=output(root,"counts.json");receipt<<"{\"input_rows\":"<<rows<<",\"model_count\":"<<models.size()<<",\"unique_proteins\":"<<proteins.size()<<",\"unique_protein_model_pairs\":"<<pairs<<",\"duplicate_protein_model_rows\":"<<rows-pairs<<",\"single_model_proteins\":"<<multiplicity[1]<<",\"multi_model_proteins\":"<<written<<"}\n";

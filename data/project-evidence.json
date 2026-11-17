@@ -28953,6 +28953,804 @@
             "missing_domain_coordinates": 389
           }
         }
+      },
+      "all_protein_model_trees": {
+        "status": "complete",
+        "scope": "All GA-passing unique protein accession memberships from scanned full clusters; includes 3+ model matches and separated-domain co-occurrences",
+        "distance": "1 - shared/(size_A + size_B - shared)",
+        "counts": {
+          "unique_proteins": 129682742,
+          "unique_protein_model_pairs": 157043063,
+          "multiplicity": {
+            "1": 106666118,
+            "2": 19482376,
+            "3": 2746048,
+            "4": 767131,
+            "5": 20964,
+            "6": 69,
+            "7": 20,
+            "8": 5,
+            "9": 8,
+            "16": 1,
+            "11": 1,
+            "12": 1
+          },
+          "pair_membership_sum": 32535070
+        },
+        "models": {
+          "Int_SXT": 301393,
+          "Int_Tn916": 1174189,
+          "TnpA": 17119,
+          "cas1": 538622,
+          "huh_y1": 1676853,
+          "huh_y2": 2924230,
+          "ser_ce": 1202334,
+          "ser_lsr": 1598479,
+          "ser_tn": 231855,
+          "DDE_1": 383236,
+          "DDE_2": 39720,
+          "DDE_3": 6228552,
+          "DDE_5": 3195676,
+          "DDE_Tnp_1": 16225556,
+          "DDE_Tnp_1_2": 2049487,
+          "DDE_Tnp_1_3": 999614,
+          "DDE_Tnp_1_4": 4131225,
+          "DDE_Tnp_1_5": 354008,
+          "DDE_Tnp_1_6": 3618937,
+          "DDE_Tnp_1_7": 356880,
+          "DDE_Tnp_2": 213325,
+          "DDE_Tnp_4": 1140759,
+          "DDE_Tnp_IS1": 485193,
+          "DDE_Tnp_IS1595": 2010289,
+          "DDE_Tnp_IS240": 2655178,
+          "DDE_Tnp_IS66": 6613690,
+          "DDE_Tnp_ISAZ013": 1701991,
+          "DDE_Tnp_ISL3": 3337309,
+          "DDE_Tnp_Tn3": 1107883,
+          "DEDD_Tnp_IS110": 7432665,
+          "Gemini_AL1": 17653,
+          "MobA_MobL": 692813,
+          "Mob_Pre": 502956,
+          "OrfB_IS605": 1680001,
+          "PDDEXK_2": 837238,
+          "Phage_GPA": 170115,
+          "Phage_integrase": 28999251,
+          "Xer": 1416913,
+          "Relaxase": 1287887,
+          "Rep_1": 71586,
+          "Rep_2": 52458,
+          "Rep_N": 1598,
+          "rve": 16513562,
+          "rve_2": 3234695,
+          "rve_3": 9112527,
+          "Tn7_Tnp_TnsA_N": 209841,
+          "Transposase_20": 8382458,
+          "Transposase_21": 133702,
+          "Transposase_31": 402668,
+          "Transposase_mut": 6012146,
+          "TrwC": 1179446,
+          "Viral_Rep": 38211,
+          "Arch1": 2977,
+          "Arch2": 10681,
+          "Int_BPP-1": 53415,
+          "Int_Brujita": 9478,
+          "TnpR": 29651,
+          "Int_CTnDOT": 680520,
+          "Candidate": 9604,
+          "Cyan": 87494,
+          "Int_Des": 1460,
+          "IntKX": 6043,
+          "Integron": 388996,
+          "Myc": 54235,
+          "Int_P2": 239576,
+          "RitA": 197334,
+          "RitB": 177608,
+          "RitC": 198019
+        },
+        "containment": {
+          "threshold": 0.9,
+          "edges": [
+            {
+              "parent": "Phage_integrase",
+              "child": "Arch1",
+              "containment": 0.9318105475310715,
+              "jaccard": 9.565697340370616e-05,
+              "shared_proteins": 2774
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Candidate",
+              "containment": 0.9997917534360683,
+              "jaccard": 0.0003311119772636902,
+              "shared_proteins": 9602
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Cyan",
+              "containment": 0.9557683955471232,
+              "jaccard": 0.0028832759067550008,
+              "shared_proteins": 83624
+            },
+            {
+              "parent": "DDE_Tnp_1",
+              "child": "DDE_Tnp_1_3",
+              "containment": 0.907390252637518,
+              "jaccard": 0.055584800464268884,
+              "shared_proteins": 907040
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "IntKX",
+              "containment": 0.9933807711401622,
+              "jaccard": 0.00020700506091683415,
+              "shared_proteins": 6003
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Int_BPP-1",
+              "containment": 0.9923055321538894,
+              "jaccard": 0.0018277454406192735,
+              "shared_proteins": 53004
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Int_Brujita",
+              "containment": 0.997678835197299,
+              "jaccard": 0.00032607713993381836,
+              "shared_proteins": 9456
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Int_Des",
+              "containment": 0.95,
+              "jaccard": 4.7828701110412094e-05,
+              "shared_proteins": 1387
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Int_P2",
+              "containment": 0.9999916519183891,
+              "jaccard": 0.008261385215681245,
+              "shared_proteins": 239574
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Int_SXT",
+              "containment": 0.988354075907536,
+              "jaccard": 0.010270849730479108,
+              "shared_proteins": 297883
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Int_Tn916",
+              "containment": 0.9956225105157688,
+              "jaccard": 0.04030593160876917,
+              "shared_proteins": 1169049
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Integron",
+              "containment": 0.9999845756768707,
+              "jaccard": 0.013413791946462628,
+              "shared_proteins": 388990
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "RitA",
+              "containment": 0.9977398725004307,
+              "jaccard": 0.006789312315918335,
+              "shared_proteins": 196888
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "RitB",
+              "containment": 0.9998648709517589,
+              "jaccard": 0.0061237393003790615,
+              "shared_proteins": 177584
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "RitC",
+              "containment": 0.9999949499795474,
+              "jaccard": 0.006828383021741389,
+              "shared_proteins": 198018
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "TnpA",
+              "containment": 0.9973129271569601,
+              "jaccard": 0.0005887384097621401,
+              "shared_proteins": 17073
+            },
+            {
+              "parent": "Phage_integrase",
+              "child": "Xer",
+              "containment": 0.9999992942403662,
+              "jaccard": 0.0488602947413954,
+              "shared_proteins": 1416912
+            },
+            {
+              "parent": "rve_3",
+              "child": "rve_2",
+              "containment": 0.9258906944858789,
+              "jaccard": 0.32024108000557727,
+              "shared_proteins": 2994974
+            }
+          ],
+          "roots": [
+            "Arch2",
+            "DDE_1",
+            "DDE_2",
+            "DDE_3",
+            "DDE_5",
+            "DDE_Tnp_1",
+            "DDE_Tnp_1_2",
+            "DDE_Tnp_1_4",
+            "DDE_Tnp_1_5",
+            "DDE_Tnp_1_6",
+            "DDE_Tnp_1_7",
+            "DDE_Tnp_2",
+            "DDE_Tnp_4",
+            "DDE_Tnp_IS1",
+            "DDE_Tnp_IS1595",
+            "DDE_Tnp_IS240",
+            "DDE_Tnp_IS66",
+            "DDE_Tnp_ISAZ013",
+            "DDE_Tnp_ISL3",
+            "DDE_Tnp_Tn3",
+            "DEDD_Tnp_IS110",
+            "Gemini_AL1",
+            "Int_CTnDOT",
+            "MobA_MobL",
+            "Mob_Pre",
+            "Myc",
+            "OrfB_IS605",
+            "PDDEXK_2",
+            "Phage_GPA",
+            "Phage_integrase",
+            "Relaxase",
+            "Rep_1",
+            "Rep_2",
+            "Rep_N",
+            "Tn7_Tnp_TnsA_N",
+            "TnpR",
+            "Transposase_20",
+            "Transposase_21",
+            "Transposase_31",
+            "Transposase_mut",
+            "TrwC",
+            "Viral_Rep",
+            "cas1",
+            "huh_y1",
+            "huh_y2",
+            "rve",
+            "rve_3",
+            "ser_ce",
+            "ser_lsr",
+            "ser_tn"
+          ],
+          "parent_selection": "Highest Jaccard among strictly larger parents meeting containment threshold; ties: containment, smallest parent count, name"
+        },
+        "similarity_tree": {
+          "edges": [
+            {
+              "model_a": "Arch1",
+              "model_b": "Phage_integrase",
+              "jaccard": 9.565697340370616e-05,
+              "shared_proteins": 2774
+            },
+            {
+              "model_a": "Arch1",
+              "model_b": "Rep_N",
+              "jaccard": 0.0,
+              "shared_proteins": 0
+            },
+            {
+              "model_a": "Arch2",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.00028715653106635067,
+              "shared_proteins": 8328
+            },
+            {
+              "model_a": "Candidate",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.0003311119772636902,
+              "shared_proteins": 9602
+            },
+            {
+              "model_a": "Cyan",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.0028832759067550008,
+              "shared_proteins": 83624
+            },
+            {
+              "model_a": "DDE_1",
+              "model_b": "DDE_3",
+              "jaccard": 0.01618775054895417,
+              "shared_proteins": 105325
+            },
+            {
+              "model_a": "DDE_1",
+              "model_b": "DDE_Tnp_1_7",
+              "jaccard": 0.0002135256325359007,
+              "shared_proteins": 158
+            },
+            {
+              "model_a": "DDE_2",
+              "model_b": "rve",
+              "jaccard": 0.0012218533254630519,
+              "shared_proteins": 20201
+            },
+            {
+              "model_a": "DDE_3",
+              "model_b": "DDE_Tnp_ISAZ013",
+              "jaccard": 0.007396169717737521,
+              "shared_proteins": 58225
+            },
+            {
+              "model_a": "DDE_3",
+              "model_b": "rve_2",
+              "jaccard": 0.002605987085017455,
+              "shared_proteins": 24597
+            },
+            {
+              "model_a": "DDE_5",
+              "model_b": "DDE_Tnp_1",
+              "jaccard": 0.03624653270268233,
+              "shared_proteins": 679329
+            },
+            {
+              "model_a": "DDE_5",
+              "model_b": "DDE_Tnp_2",
+              "jaccard": 0.029617579786278152,
+              "shared_proteins": 98062
+            },
+            {
+              "model_a": "DDE_Tnp_1",
+              "model_b": "DDE_Tnp_1_6",
+              "jaccard": 0.1321093233082192,
+              "shared_proteins": 2315715
+            },
+            {
+              "model_a": "DDE_Tnp_1",
+              "model_b": "DDE_Tnp_1_2",
+              "jaccard": 0.09052324106921748,
+              "shared_proteins": 1516993
+            },
+            {
+              "model_a": "DDE_Tnp_1",
+              "model_b": "DDE_Tnp_1_4",
+              "jaccard": 0.08220934907732647,
+              "shared_proteins": 1546390
+            },
+            {
+              "model_a": "DDE_Tnp_1",
+              "model_b": "DDE_Tnp_1_5",
+              "jaccard": 0.01110987717497253,
+              "shared_proteins": 182173
+            },
+            {
+              "model_a": "DDE_Tnp_1_2",
+              "model_b": "DDE_Tnp_1_3",
+              "jaccard": 0.07258625080731515,
+              "shared_proteins": 206345
+            },
+            {
+              "model_a": "DDE_Tnp_1_3",
+              "model_b": "DDE_Tnp_4",
+              "jaccard": 0.08726526274723355,
+              "shared_proteins": 171789
+            },
+            {
+              "model_a": "DDE_Tnp_1_7",
+              "model_b": "DDE_Tnp_2",
+              "jaccard": 0.0008583223922094518,
+              "shared_proteins": 489
+            },
+            {
+              "model_a": "DDE_Tnp_IS1",
+              "model_b": "DDE_Tnp_IS240",
+              "jaccard": 0.014569958772618765,
+              "shared_proteins": 45098
+            },
+            {
+              "model_a": "DDE_Tnp_IS1595",
+              "model_b": "DDE_Tnp_IS240",
+              "jaccard": 0.00012476191803227732,
+              "shared_proteins": 582
+            },
+            {
+              "model_a": "DDE_Tnp_IS240",
+              "model_b": "rve_2",
+              "jaccard": 0.12351876879526243,
+              "shared_proteins": 647528
+            },
+            {
+              "model_a": "DDE_Tnp_IS240",
+              "model_b": "DDE_Tnp_IS66",
+              "jaccard": 0.03637030645534057,
+              "shared_proteins": 325281
+            },
+            {
+              "model_a": "DDE_Tnp_IS240",
+              "model_b": "Transposase_31",
+              "jaccard": 4.905437874100956e-06,
+              "shared_proteins": 15
+            },
+            {
+              "model_a": "DDE_Tnp_IS66",
+              "model_b": "Transposase_mut",
+              "jaccard": 0.002686386262906896,
+              "shared_proteins": 33827
+            },
+            {
+              "model_a": "DDE_Tnp_ISL3",
+              "model_b": "Transposase_mut",
+              "jaccard": 0.004092856617384491,
+              "shared_proteins": 38110
+            },
+            {
+              "model_a": "DDE_Tnp_ISL3",
+              "model_b": "cas1",
+              "jaccard": 1.0320111808091328e-06,
+              "shared_proteins": 4
+            },
+            {
+              "model_a": "DDE_Tnp_Tn3",
+              "model_b": "ser_ce",
+              "jaccard": 4.1989160736238813e-05,
+              "shared_proteins": 97
+            },
+            {
+              "model_a": "DEDD_Tnp_IS110",
+              "model_b": "Transposase_20",
+              "jaccard": 0.20106481180869537,
+              "shared_proteins": 2647538
+            },
+            {
+              "model_a": "Gemini_AL1",
+              "model_b": "Viral_Rep",
+              "jaccard": 0.01120463390352068,
+              "shared_proteins": 619
+            },
+            {
+              "model_a": "Gemini_AL1",
+              "model_b": "Phage_GPA",
+              "jaccard": 6.923916806476525e-05,
+              "shared_proteins": 13
+            },
+            {
+              "model_a": "Gemini_AL1",
+              "model_b": "Rep_1",
+              "jaccard": 2.241222811165772e-05,
+              "shared_proteins": 2
+            },
+            {
+              "model_a": "Gemini_AL1",
+              "model_b": "MobA_MobL",
+              "jaccard": 1.548303551949103e-05,
+              "shared_proteins": 11
+            },
+            {
+              "model_a": "Gemini_AL1",
+              "model_b": "Rep_2",
+              "jaccard": 1.4263300527742119e-05,
+              "shared_proteins": 1
+            },
+            {
+              "model_a": "IntKX",
+              "model_b": "Int_Brujita",
+              "jaccard": 0.0002577817877166978,
+              "shared_proteins": 4
+            },
+            {
+              "model_a": "IntKX",
+              "model_b": "Int_Des",
+              "jaccard": 0.00013329778725673153,
+              "shared_proteins": 1
+            },
+            {
+              "model_a": "Int_BPP-1",
+              "model_b": "Int_Tn916",
+              "jaccard": 0.025812349483669447,
+              "shared_proteins": 30890
+            },
+            {
+              "model_a": "Int_Brujita",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.00032607713993381836,
+              "shared_proteins": 9456
+            },
+            {
+              "model_a": "Int_CTnDOT",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.020208324159809166,
+              "shared_proteins": 587898
+            },
+            {
+              "model_a": "Int_P2",
+              "model_b": "Int_Tn916",
+              "jaccard": 0.019291164867109634,
+              "shared_proteins": 26757
+            },
+            {
+              "model_a": "Int_SXT",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.010270849730479108,
+              "shared_proteins": 297883
+            },
+            {
+              "model_a": "Int_Tn916",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.04030593160876917,
+              "shared_proteins": 1169049
+            },
+            {
+              "model_a": "Integron",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.013413791946462628,
+              "shared_proteins": 388990
+            },
+            {
+              "model_a": "Integron",
+              "model_b": "huh_y2",
+              "jaccard": 0.0002602370995458229,
+              "shared_proteins": 862
+            },
+            {
+              "model_a": "MobA_MobL",
+              "model_b": "Relaxase",
+              "jaccard": 0.0009723182411753528,
+              "shared_proteins": 1924
+            },
+            {
+              "model_a": "MobA_MobL",
+              "model_b": "huh_y2",
+              "jaccard": 4.3960491959377186e-05,
+              "shared_proteins": 159
+            },
+            {
+              "model_a": "MobA_MobL",
+              "model_b": "OrfB_IS605",
+              "jaccard": 2.275830678197542e-05,
+              "shared_proteins": 54
+            },
+            {
+              "model_a": "Mob_Pre",
+              "model_b": "Relaxase",
+              "jaccard": 0.0012859629318389325,
+              "shared_proteins": 2300
+            },
+            {
+              "model_a": "Myc",
+              "model_b": "Phage_integrase",
+              "jaccard": 0.0014030713845095638,
+              "shared_proteins": 40707
+            },
+            {
+              "model_a": "OrfB_IS605",
+              "model_b": "huh_y1",
+              "jaccard": 0.00012900646253851945,
+              "shared_proteins": 433
+            },
+            {
+              "model_a": "OrfB_IS605",
+              "model_b": "ser_tn",
+              "jaccard": 0.0001046213335453659,
+              "shared_proteins": 200
+            },
+            {
+              "model_a": "PDDEXK_2",
+              "model_b": "Transposase_31",
+              "jaccard": 0.0005132053547653054,
+              "shared_proteins": 636
+            },
+            {
+              "model_a": "Phage_integrase",
+              "model_b": "Xer",
+              "jaccard": 0.0488602947413954,
+              "shared_proteins": 1416912
+            },
+            {
+              "model_a": "Phage_integrase",
+              "model_b": "RitC",
+              "jaccard": 0.006828383021741389,
+              "shared_proteins": 198018
+            },
+            {
+              "model_a": "Phage_integrase",
+              "model_b": "RitA",
+              "jaccard": 0.006789312315918335,
+              "shared_proteins": 196888
+            },
+            {
+              "model_a": "Phage_integrase",
+              "model_b": "RitB",
+              "jaccard": 0.0061237393003790615,
+              "shared_proteins": 177584
+            },
+            {
+              "model_a": "Phage_integrase",
+              "model_b": "TnpR",
+              "jaccard": 0.0009130271947632512,
+              "shared_proteins": 26480
+            },
+            {
+              "model_a": "Phage_integrase",
+              "model_b": "TnpA",
+              "jaccard": 0.0005887384097621401,
+              "shared_proteins": 17073
+            },
+            {
+              "model_a": "Phage_integrase",
+              "model_b": "rve",
+              "jaccard": 1.8214982673574503e-05,
+              "shared_proteins": 829
+            },
+            {
+              "model_a": "Tn7_Tnp_TnsA_N",
+              "model_b": "rve",
+              "jaccard": 0.00028321634235454644,
+              "shared_proteins": 4735
+            },
+            {
+              "model_a": "Transposase_20",
+              "model_b": "rve_3",
+              "jaccard": 2.9152060864930214e-05,
+              "shared_proteins": 510
+            },
+            {
+              "model_a": "Transposase_21",
+              "model_b": "rve",
+              "jaccard": 3.243786796706475e-06,
+              "shared_proteins": 54
+            },
+            {
+              "model_a": "TrwC",
+              "model_b": "huh_y2",
+              "jaccard": 0.0006171447242172613,
+              "shared_proteins": 2531
+            },
+            {
+              "model_a": "huh_y1",
+              "model_b": "ser_lsr",
+              "jaccard": 0.0003188479449578046,
+              "shared_proteins": 1044
+            },
+            {
+              "model_a": "rve",
+              "model_b": "rve_3",
+              "jaccard": 0.34683455036453126,
+              "shared_proteins": 6599187
+            },
+            {
+              "model_a": "rve_2",
+              "model_b": "rve_3",
+              "jaccard": 0.32024108000557727,
+              "shared_proteins": 2994974
+            },
+            {
+              "model_a": "ser_ce",
+              "model_b": "ser_lsr",
+              "jaccard": 0.003791078529227825,
+              "shared_proteins": 10578
+            }
+          ],
+          "total_jaccard_weight": 1.8445447694824542,
+          "zero_overlap_edges": 1
+        },
+        "inputs": {
+          "model": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/model.hmm",
+            "bytes": 8258236,
+            "sha256": "de619e5fb8d735dcb176eeb9b6224d7613b2e901a211052a029b66545cacf75e"
+          },
+          "model_sets": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/tree_counts/model_sets.tsv",
+            "bytes": 49714,
+            "sha256": "f2de64b708f6f3f0cb70e9437a45196e9a6de7cde1fc6743766279b27bc719d1"
+          },
+          "model_totals": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/tree_counts/model_totals.tsv",
+            "bytes": 1134,
+            "sha256": "4e32538b95e90c77fab67bca107c5cac3ce8925c31934888862c5c789549c255"
+          },
+          "counts": {
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/tree_counts/counts.json",
+            "bytes": 210,
+            "sha256": "58388b3711dfb7bd4776bdeebc5802182caf5d0329f5459c62ddbd481ef80c30"
+          }
+        },
+        "outputs": {
+          "pair_table": {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/hmm_all_model_pair_similarity.tsv",
+            "bytes": 195436,
+            "sha256": "2c3f3ce87664a29256320d896e25a2547d189dc41f50ace52d4bbad8c293af72"
+          },
+          "containment_dot": {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_containment_tree.dot",
+            "bytes": 5714,
+            "sha256": "f1f7a5e4f7373d36861cd1a09562567a5e8151389aa66053e325f25f272cad0c"
+          },
+          "similarity_dot": {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_similarity_tree.dot",
+            "bytes": 10097,
+            "sha256": "fafd4ea40235d9763ebca0b888a49e980b35667a8624098a461b632a35da084f"
+          },
+          "containment_png": {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_containment_tree.png",
+            "bytes": 461263,
+            "sha256": "3cefa5d92f140b27c48d08a141c96b7780baa969e535284aa63e65b658ce8e6c"
+          },
+          "similarity_png": {
+            "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_similarity_tree.png",
+            "bytes": 1102173,
+            "sha256": "5e584b29fab13ecb09477eb79847ea72dedc164f0d1b38e33a4f341c664081c8"
+          }
+        },
+        "configuration": {
+          "model": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/model.hmm",
+          "model_sets": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/tree_counts/model_sets.tsv",
+          "model_totals": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/tree_counts/model_totals.tsv",
+          "counts": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/tree_counts/counts.json",
+          "containment_threshold": 0.9,
+          "dot": "/usr/bin/dot",
+          "neato": "/usr/bin/neato",
+          "dpi": 110,
+          "pair_table": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/hmm_all_model_pair_similarity.tsv",
+          "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/model_trees.json",
+          "containment_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_containment_tree.png",
+          "containment_dot": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_containment_tree.dot",
+          "similarity_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_similarity_tree.png",
+          "similarity_dot": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/hmm_model_similarity_tree.dot"
+        },
+        "validation": {
+          "original_multi_model_sets_exactly_reproduced": true,
+          "model_specific_duplicate_rows": {
+            "Phage_integrase": 43,
+            "rve": 17,
+            "DDE_Tnp_1": 7,
+            "rve_3": 12,
+            "Transposase_20": 7,
+            "DEDD_Tnp_IS110": 4,
+            "DDE_Tnp_IS66": 4,
+            "DDE_3": 1,
+            "Transposase_mut": 5,
+            "DDE_Tnp_1_6": 3,
+            "DDE_Tnp_ISL3": 3,
+            "rve_2": 9,
+            "DDE_5": 1,
+            "DDE_Tnp_1_2": 1,
+            "DDE_Tnp_IS1595": 2,
+            "OrfB_IS605": 2,
+            "Xer": 5,
+            "ser_ce": 2,
+            "Int_Tn916": 1,
+            "DDE_Tnp_4": 1,
+            "DDE_Tnp_Tn3": 3,
+            "DDE_Tnp_1_3": 1,
+            "MobA_MobL": 1,
+            "Int_CTnDOT": 2,
+            "Int_SXT": 2,
+            "ser_tn": 1,
+            "Tn7_Tnp_TnsA_N": 1,
+            "Cyan": 1,
+            "TnpR": 2
+          },
+          "fixture_tests_passed": 3,
+          "counter_fixture": "73 rows; 4 unique proteins; 72 unique memberships; all per-model totals independently verified; counts-only omits accession gzip"
+        },
+        "counting_runtime_seconds": 171.33,
+        "counting_peak_rss_kib": 18279720,
+        "code": {
+          "src/deepclust/hmm_model_overlap.cpp": "77651efd905551f2f6602dfc277c7d8a0dc48a9a36f20218b14b727dbf221e39",
+          "scripts/deepclust/plots/plot_hmm_model_trees.py": "39f73b4676705be4dbe4ec187a89005e10a0055821e72bcd407f9eb62f34e871"
+        },
+        "original_hits": {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+          "bytes": 22262671962,
+          "sha256_from_validated_merge": "b233392439abc47a16a1797445300bbecbe3455e9600f67deadb37a356c5f72c"
+        }
       }
     },
     "IMG_missing_scaffold_projects_20261116": {

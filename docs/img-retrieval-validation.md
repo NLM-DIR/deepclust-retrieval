@@ -812,3 +812,20 @@ the source, and withhold completion. The 25 targeted assembly-table, historical
 lookup, metadata-mapping and retry tests passed. These fixtures verify the
 procedure; full-release validation is recorded separately in its completion
 receipt and must not be inferred from the fixture results.
+
+# All-protein model-tree checks
+
+The three tests in `tests/test_hmm_model_trees.py` passed. They verify that
+three-model proteins contribute to every relevant pair, singleton proteins
+contribute to the Jaccard denominator, the containment hierarchy selects the
+closest qualifying larger parent, and the maximum spanning tree retains only
+real model nodes. A disconnected model requires a zero-weight connector when
+a single tree is requested. Equal-sized identical hit sets do not invent a
+parent/child direction under the strictly-larger-parent rule.
+
+The C++ counts-only path was independently checked on the existing 73-row
+fixture: four unique proteins, 72 unique memberships, one duplicate collapsed,
+correct per-model totals, singleton model sets retained, and no accession gzip
+created. The full recount reproduces every earlier multihit model-set count and
+accounts for all 144 repeated protein/model hit rows. These checks validate
+set counting and graph construction, not biological ancestry or protein function.

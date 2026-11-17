@@ -762,6 +762,18 @@ Coordinate-eligible examples: 4,135 = 1,416 overlapping + 1,860 separated
 + 859 boundary-ambiguous. Another 389 selected proteins lack coordinates
 and are excluded. Mixed is a pair-level classification, not a protein type.
 
+Model-only trees from all shared proteins (including 3+ model matches):
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_model_containment_tree.png
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_model_similarity_tree.png
+
+Containment requires >=90% of a child's hits in a strictly larger parent:
+18 links, 50 roots. Highest qualifying Jaccard similarity chooses the parent.
+The single similarity tree maximizes total Jaccard similarity across 67 links.
+Jaccard = shared/(size A + size B - shared). All 68 nodes are actual models.
+Rep_N has no shared proteins; its dashed zero-similarity connector is arbitrary.
+These are hit-set relationships, not evolutionary ancestry. No coordinate-based
+fusion exclusions are applied to these all-protein trees.
+
 All checked pairs (exact-two-model membership only):
 
 Model A                 Model B                 Population Drawn Usable Overlap Separate Boundary Excluded
