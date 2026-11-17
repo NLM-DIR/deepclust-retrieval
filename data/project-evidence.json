@@ -2,6 +2,339 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Recombinase_full_model_multiplicity_20261116": {
+      "status": "complete",
+      "counted_at": "2026-11-17T00:00:22.970834+00:00",
+      "scope": "All retained hits from the completed full-cluster 68-model hmmscan; unique unchanged accession IDs, not unique sequences",
+      "cutoff": "--cut_ga; below-GA hit rows unavailable",
+      "counts": {
+        "input_rows": 157043207,
+        "model_count": 68,
+        "unique_proteins": 129682742,
+        "unique_protein_model_pairs": 157043063,
+        "duplicate_protein_model_rows": 144,
+        "single_model_proteins": 106666118,
+        "multi_model_proteins": 23016624
+      },
+      "multiplicity": [
+        {
+          "distinct_models": 68,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 67,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 66,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 65,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 64,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 63,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 62,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 61,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 60,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 59,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 58,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 57,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 56,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 55,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 54,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 53,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 52,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 51,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 50,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 49,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 48,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 47,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 46,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 45,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 44,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 43,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 42,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 41,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 40,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 39,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 38,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 37,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 36,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 35,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 34,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 33,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 32,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 31,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 30,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 29,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 28,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 27,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 26,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 25,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 24,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 23,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 22,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 21,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 20,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 19,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 18,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 17,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 16,
+          "unique_proteins": 1
+        },
+        {
+          "distinct_models": 15,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 14,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 13,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 12,
+          "unique_proteins": 1
+        },
+        {
+          "distinct_models": 11,
+          "unique_proteins": 1
+        },
+        {
+          "distinct_models": 10,
+          "unique_proteins": 0
+        },
+        {
+          "distinct_models": 9,
+          "unique_proteins": 8
+        },
+        {
+          "distinct_models": 8,
+          "unique_proteins": 5
+        },
+        {
+          "distinct_models": 7,
+          "unique_proteins": 20
+        },
+        {
+          "distinct_models": 6,
+          "unique_proteins": 69
+        },
+        {
+          "distinct_models": 5,
+          "unique_proteins": 20964
+        },
+        {
+          "distinct_models": 4,
+          "unique_proteins": 767131
+        },
+        {
+          "distinct_models": 3,
+          "unique_proteins": 2746048
+        },
+        {
+          "distinct_models": 2,
+          "unique_proteins": 19482376
+        },
+        {
+          "distinct_models": 1,
+          "unique_proteins": 106666118
+        }
+      ],
+      "input": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/hits.tsv",
+        "bytes": 22262671962,
+        "sha256_from_validated_merge": "b233392439abc47a16a1797445300bbecbe3455e9600f67deadb37a356c5f72c"
+      },
+      "model": {
+        "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/run/model.hmm",
+        "bytes": 8258236,
+        "sha256": "de619e5fb8d735dcb176eeb9b6224d7613b2e901a211052a029b66545cacf75e"
+      },
+      "code": {
+        "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/src/deepclust/hmm_model_overlap.cpp",
+        "bytes": 5264,
+        "sha256": "549e87426450c517b9fb8820f808e011e8290207ed7d64f6d46782581b967037"
+      },
+      "outputs": [
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/results/counts.json",
+          "bytes": 210,
+          "sha256": "58388b3711dfb7bd4776bdeebc5802182caf5d0329f5459c62ddbd481ef80c30"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/results/multiplicity.tsv",
+          "bytes": 395,
+          "sha256": "37b99d68135dd4d48ada376d52831420fe5c4cb9bfa9eacfd2b0a1efcbde9154"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/results/model_sets.tsv",
+          "bytes": 48543,
+          "sha256": "45202150307b54fe024d6ceb930daca0f4efa693488f7021c54d05b0d5318ee3"
+        },
+        {
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_members_20261114/full/model_overlaps/results/multi_model_proteins.tsv.gz",
+          "bytes": 307268509,
+          "sha256": "3a2f7907fb0583bbe2b4cc8501acacd63ca53d2743338e6ce47cf752230eb64c"
+        }
+      ],
+      "validation": {
+        "histogram_sum_matches_prior_unique_protein_count": true,
+        "weighted_histogram_equals_distinct_pairs": true,
+        "model_set_counts_match_histogram": true,
+        "gzip_integrity_and_export_rows_verified": 23016624,
+        "synthetic_fixture": "73 rows: four proteins with 1, 1, 2 and 68 models; one duplicate row collapsed; updated counter emits no pairwise output"
+      }
+    },
     "IMG_missing_scaffold_projects_20261116": {
       "scope": "271 missing-scaffold proteins from the ten-model IMG length analysis",
       "requested_proteins": 271,

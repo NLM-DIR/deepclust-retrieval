@@ -947,6 +947,54 @@ separates exact unique protein IDs from protein–model hit rows. Both figures u
 the validated merged hit table. Source labels describe retained accession labels;
 they do not establish IMG/VR membership or deduplicate identical sequences.
 
+### Model overlap and below-GA coverage
+
+The scan retained every reported protein–model hit, not only the best model for
+each protein. Model multiplicity counts distinct HMM names per unchanged full
+protein accession; repeated rows for the same accession–model pair count once.
+It does not collapse identical sequences carrying different accessions.
+
+Of **129,682,742 unique proteins with hits**, **106,666,118 hit exactly one
+model** and **23,016,624 hit two or more models**. The histogram below counts
+exactly the stated number of distinct models, not at least that number.
+
+| Distinct models hit by one protein | Unique proteins |
+|---|---:|
+| 68–17 | 0 |
+| 16 | 1 |
+| 15–13 | 0 |
+| 12 | 1 |
+| 11 | 1 |
+| 10 | 0 |
+| 9 | 8 |
+| 8 | 5 |
+| 7 | 20 |
+| 6 | 69 |
+| 5 | 20,964 |
+| 4 | 767,131 |
+| 3 | 2,746,048 |
+| 2 | 19,482,376 |
+| 1 | 106,666,118 |
+
+The 157,043,207 hit rows contain **144 repeated accession–model rows**;
+deduplication leaves **157,043,063 distinct protein–model memberships**.
+Summing the histogram reproduces the independently reported unique-protein
+total; weighting it by model count reproduces the distinct membership total.
+The compressed intersection export excludes all single-model proteins and
+contains one row per multi-model protein with its model count and model names.
+The complete 1–68 histogram and export provenance are recorded under
+`Recombinase_full_model_multiplicity_20261116` in the consolidated evidence.
+
+Both search stages used `--cut_ga`. Hits below a model's sequence GA threshold
+were not retained, so the saved histograms cannot be extended below GA simply
+by replotting. A relaxed scan must explicitly select new reporting thresholds.
+For overlap across the whole library, all 68 models need to participate. Rerunning
+only the already selected cluster members would measure relaxed-threshold hits
+within that candidate set; it would not recover clusters rejected by the original
+representative GA screen. Broader sensitivity requires relaxing the representative
+screen as well. Overlap alone does not establish a false positive: related profiles
+can recognize the same family, and different domains can match different models.
+
 ### Farm execution optimization
 
 The installed HMMER 3.4 `hmmscan` distributes profiles in blocks of 1,000.

@@ -618,6 +618,19 @@ are in the consolidated evidence. It does not independently validate every
 cluster size, prove all expanded members are recombinases, or predict farm-wide
 throughput. The separate direct row-count audit addresses index-size validation.
 
+# Exact HMM model-intersection counting
+
+The [intersection counter](../src/deepclust/hmm_model_overlap.cpp) keys on the
+unchanged full protein accession and represents its distinct model memberships
+with two 64-bit masks. A synthetic fixture contains four protein IDs: one
+matching all 68 models, one matching models 1 and 68, and two matching one model
+each. Repeating a protein–model row must not increase its membership count.
+The fixture passed: 73 input rows reduce to 72 distinct protein–model pairs,
+four proteins, two single-model proteins and two multi-model proteins. The
+compressed intersection export contains only the two multi-model proteins.
+This checks the model-64 boundary and row deduplication; it does not assess
+biological specificity or recover matches excluded by the original GA cutoff.
+
 # Full SRC–MGnify run-comparison checks
 
 Source: [test_src_mgnify_run_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_src_mgnify_run_comparison.py).
