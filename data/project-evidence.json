@@ -2558,6 +2558,2845 @@
         "sequence_sha256": "16b620d35445801c1ee07a68a0a6316c9cc0944cfa4d481038d09a30a08939e2",
         "sequence_modified": false,
         "fasta": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/metaclust_all_UPI000612FC7A.faa"
+      },
+      "exact_two_model_pairs": {
+        "definition": "Unique protein accessions whose complete retained GA-filtered model set is exactly the two listed models; proteins with three or more models excluded",
+        "nonzero_pairs": 566,
+        "zero_pairs": 1712,
+        "total_proteins": 19482376,
+        "counts": [
+          {
+            "model_a": "rve",
+            "model_b": "rve_3",
+            "unique_proteins": 3836900
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "Transposase_20",
+            "unique_proteins": 2646661
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 2139768
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 1530676
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Xer",
+            "unique_proteins": 1412114
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 1221688
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Int_Tn916",
+            "unique_proteins": 1110945
+          },
+          {
+            "model_a": "rve_2",
+            "model_b": "rve_3",
+            "unique_proteins": 683478
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Int_CTnDOT",
+            "unique_proteins": 587842
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_1",
+            "unique_proteins": 583506
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_1_3",
+            "unique_proteins": 562898
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Integron",
+            "unique_proteins": 386310
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 327017
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Int_SXT",
+            "unique_proteins": 292882
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "rve",
+            "unique_proteins": 215952
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 209701
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Int_P2",
+            "unique_proteins": 208511
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "RitC",
+            "unique_proteins": 195886
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "RitA",
+            "unique_proteins": 195349
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 180789
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "RitB",
+            "unique_proteins": 175588
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "DDE_3",
+            "unique_proteins": 105011
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_2",
+            "unique_proteins": 84924
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Cyan",
+            "unique_proteins": 83619
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 58103
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 43890
+          },
+          {
+            "model_a": "rve",
+            "model_b": "rve_2",
+            "unique_proteins": 42486
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Myc",
+            "unique_proteins": 40666
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 34010
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "rve_3",
+            "unique_proteins": 30613
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "TnpR",
+            "unique_proteins": 26475
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 25840
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Int_BPP-1",
+            "unique_proteins": 22089
+          },
+          {
+            "model_a": "DDE_2",
+            "model_b": "rve",
+            "unique_proteins": 19587
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "TnpA",
+            "unique_proteins": 17063
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "rve_2",
+            "unique_proteins": 12342
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "ser_lsr",
+            "unique_proteins": 10572
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_2",
+            "unique_proteins": 10517
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "rve",
+            "unique_proteins": 10189
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Candidate",
+            "unique_proteins": 9596
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Int_Brujita",
+            "unique_proteins": 9418
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Arch2",
+            "unique_proteins": 8328
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 6392
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "IntKX",
+            "unique_proteins": 5999
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 5872
+          },
+          {
+            "model_a": "rve",
+            "model_b": "Tn7_Tnp_TnsA_N",
+            "unique_proteins": 4733
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 4181
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 3501
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_1_7",
+            "unique_proteins": 2982
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Arch1",
+            "unique_proteins": 2774
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 2697
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "TrwC",
+            "unique_proteins": 2530
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 2353
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "Relaxase",
+            "unique_proteins": 2300
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 2260
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "Relaxase",
+            "unique_proteins": 1923
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "rve_3",
+            "unique_proteins": 1893
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Int_Des",
+            "unique_proteins": 1367
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "ser_lsr",
+            "unique_proteins": 1044
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "rve_3",
+            "unique_proteins": 841
+          },
+          {
+            "model_a": "PDDEXK_2",
+            "model_b": "Transposase_31",
+            "unique_proteins": 636
+          },
+          {
+            "model_a": "Gemini_AL1",
+            "model_b": "Viral_Rep",
+            "unique_proteins": 619
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "rve",
+            "unique_proteins": 565
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 455
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 433
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 346
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 344
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 324
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 316
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 289
+          },
+          {
+            "model_a": "rve",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 261
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 229
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "rve",
+            "unique_proteins": 224
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_1",
+            "unique_proteins": 216
+          },
+          {
+            "model_a": "Transposase_20",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 215
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_1_7",
+            "unique_proteins": 212
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Transposase_20",
+            "unique_proteins": 211
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 200
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 190
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 178
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 171
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 167
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 166
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 164
+          },
+          {
+            "model_a": "rve_3",
+            "model_b": "Transposase_20",
+            "unique_proteins": 161
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 159
+          },
+          {
+            "model_a": "rve_3",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 159
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "DDE_Tnp_1_7",
+            "unique_proteins": 154
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "rve",
+            "unique_proteins": 150
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 145
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 144
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 141
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "rve_3",
+            "unique_proteins": 141
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 137
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 136
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_1_3",
+            "unique_proteins": 126
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_2",
+            "unique_proteins": 120
+          },
+          {
+            "model_a": "rve",
+            "model_b": "Transposase_20",
+            "unique_proteins": 120
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Transposase_20",
+            "unique_proteins": 114
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "rve",
+            "unique_proteins": 110
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 109
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "TrwC",
+            "unique_proteins": 107
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 105
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "Transposase_20",
+            "unique_proteins": 102
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 99
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 97
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "rve",
+            "unique_proteins": 96
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Relaxase",
+            "unique_proteins": 92
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "rve_3",
+            "unique_proteins": 89
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 87
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "Transposase_20",
+            "unique_proteins": 81
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "Transposase_20",
+            "unique_proteins": 80
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 78
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 76
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 75
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 72
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "rve_2",
+            "unique_proteins": 72
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_5",
+            "unique_proteins": 71
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 69
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 69
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 68
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 66
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 65
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 65
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 65
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 64
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 64
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "rve_3",
+            "unique_proteins": 63
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 63
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 63
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 59
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "rve_3",
+            "unique_proteins": 59
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 58
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "rve",
+            "unique_proteins": 57
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 56
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "rve",
+            "unique_proteins": 56
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 55
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "rve",
+            "unique_proteins": 55
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "Transposase_20",
+            "unique_proteins": 54
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 54
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "Transposase_20",
+            "unique_proteins": 54
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 54
+          },
+          {
+            "model_a": "rve",
+            "model_b": "Transposase_21",
+            "unique_proteins": 53
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "Relaxase",
+            "unique_proteins": 53
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 52
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "rve_2",
+            "unique_proteins": 52
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 52
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 51
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "rve",
+            "unique_proteins": 51
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_1",
+            "unique_proteins": 50
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 49
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "Transposase_20",
+            "unique_proteins": 49
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 47
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 47
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 46
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "Transposase_20",
+            "unique_proteins": 45
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "rve",
+            "unique_proteins": 45
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 45
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 44
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "rve",
+            "unique_proteins": 44
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 41
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 41
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "rve",
+            "unique_proteins": 41
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "Transposase_20",
+            "unique_proteins": 41
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 41
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 40
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 39
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_3",
+            "unique_proteins": 39
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 38
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 37
+          },
+          {
+            "model_a": "DDE_Tnp_1_7",
+            "model_b": "rve",
+            "unique_proteins": 37
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_1",
+            "unique_proteins": 37
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "ser_tn",
+            "unique_proteins": 37
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "rve_3",
+            "unique_proteins": 36
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 36
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 35
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 35
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 35
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "Transposase_20",
+            "unique_proteins": 33
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 32
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "Transposase_20",
+            "unique_proteins": 32
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 32
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "rve",
+            "unique_proteins": 31
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "Transposase_20",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "rve_3",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "rve",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 30
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 29
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 29
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 29
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "rve",
+            "unique_proteins": 28
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_3",
+            "unique_proteins": 28
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 27
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 27
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 26
+          },
+          {
+            "model_a": "rve_2",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 26
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "rve",
+            "unique_proteins": 25
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "rve_3",
+            "unique_proteins": 25
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 25
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 25
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 24
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 23
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 23
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "rve_2",
+            "unique_proteins": 23
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 23
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "ser_ce",
+            "unique_proteins": 23
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "Transposase_20",
+            "unique_proteins": 22
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "rve_3",
+            "unique_proteins": 21
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "rve_3",
+            "unique_proteins": 21
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 21
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 20
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 20
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "rve_3",
+            "unique_proteins": 20
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "rve",
+            "unique_proteins": 20
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 20
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 19
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 19
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 19
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 19
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 19
+          },
+          {
+            "model_a": "rve_2",
+            "model_b": "Transposase_20",
+            "unique_proteins": 19
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 19
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 18
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 18
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 18
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_1_7",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "rve",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "rve_2",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "Transposase_20",
+            "model_b": "TrwC",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "ser_ce",
+            "unique_proteins": 17
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 16
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 16
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 16
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 16
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_5",
+            "unique_proteins": 16
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 15
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 15
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "rve_3",
+            "unique_proteins": 15
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 15
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 15
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 15
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "rve",
+            "unique_proteins": 15
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Relaxase",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_Tnp_1_7",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "rve_3",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "OrfB_IS605",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_1_3",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "Transposase_20",
+            "unique_proteins": 14
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "Transposase_20",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "rve_3",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "Gemini_AL1",
+            "model_b": "Phage_GPA",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "rve_3",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_1",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 13
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "rve_3",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "ser_lsr",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 12
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "Gemini_AL1",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "TrwC",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "OrfB_IS605",
+            "model_b": "rve",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "PDDEXK_2",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 11
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 10
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "rve",
+            "unique_proteins": 10
+          },
+          {
+            "model_a": "Transposase_mut",
+            "model_b": "TrwC",
+            "unique_proteins": 10
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 10
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "rve_2",
+            "unique_proteins": 10
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 10
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "TrwC",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "Relaxase",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "Transposase_20",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "Relaxase",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "OrfB_IS605",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_3",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_1",
+            "unique_proteins": 9
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "TrwC",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "rve",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "Transposase_20",
+            "unique_proteins": 8
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "Transposase_20",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "TrwC",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "rve_2",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "rve",
+            "model_b": "TrwC",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "rve_3",
+            "model_b": "TrwC",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 7
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "DDE_Tnp_1_3",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "rve_2",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "Relaxase",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "Rep_2",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_5",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_5",
+            "unique_proteins": 6
+          },
+          {
+            "model_a": "DDE_2",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "TrwC",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "rve_2",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "PDDEXK_2",
+            "model_b": "Relaxase",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "Phage_GPA",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Transposase_31",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "rve_3",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "Transposase_20",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 5
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "rve_2",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "rve_2",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "rve_2",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "rve_3",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_IS1",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "Int_CTnDOT",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "TrwC",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "TrwC",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "Int_CTnDOT",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "Rep_1",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "OrfB_IS605",
+            "model_b": "Transposase_20",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "PDDEXK_2",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "Relaxase",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_3",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 4
+          },
+          {
+            "model_a": "DDE_2",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_2",
+            "model_b": "rve_2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "rve_2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_1_7",
+            "model_b": "DDE_Tnp_2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "Transposase_31",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "Transposase_31",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "Transposase_31",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "Relaxase",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "TrwC",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "Transposase_20",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Viral_Rep",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "Transposase_20",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "huh_y2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "rve_2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "rve",
+            "model_b": "Transposase_31",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_5",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "rve_3",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "ser_tn",
+            "unique_proteins": 3
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_2",
+            "model_b": "rve_3",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Tn7_Tnp_TnsA_N",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Transposase_21",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Transposase_31",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "Myc",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "TrwC",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_1_7",
+            "model_b": "Phage_integrase",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "Transposase_21",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "Phage_GPA",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "TrwC",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "Int_Tn916",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "Gemini_AL1",
+            "model_b": "Rep_1",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "Rep_1",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "rve",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "rve_2",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "PDDEXK_2",
+            "model_b": "rve",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "PDDEXK_2",
+            "model_b": "rve_2",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "Int_CTnDOT",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "Transposase_20",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "Transposase_mut",
+            "model_b": "Int_CTnDOT",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "huh_y2",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "TrwC",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "Transposase_31",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_1_6",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "rve_2",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 2
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "DDE_Tnp_1_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_1",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_2",
+            "model_b": "DDE_Tnp_IS66",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_2",
+            "model_b": "DEDD_Tnp_IS110",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_3",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_1_3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "DDE_Tnp_4",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_5",
+            "model_b": "Transposase_31",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_2",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "Relaxase",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "Rep_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "Transposase_31",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_3",
+            "model_b": "rve_3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "Cyan",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_4",
+            "model_b": "TrwC",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "TrwC",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_5",
+            "model_b": "rve_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "DDE_Tnp_1_7",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_6",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_7",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_7",
+            "model_b": "DDE_Tnp_IS240",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_1_7",
+            "model_b": "Transposase_21",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_2",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_2",
+            "model_b": "rve_3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "DDE_Tnp_IS1595",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "DDE_Tnp_ISAZ013",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "Gemini_AL1",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "TrwC",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_4",
+            "model_b": "rve_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_IS1595",
+            "model_b": "Viral_Rep",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_IS240",
+            "model_b": "rve_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_IS66",
+            "model_b": "Rep_1",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_ISAZ013",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_ISL3",
+            "model_b": "Relaxase",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "Transposase_31",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DDE_Tnp_Tn3",
+            "model_b": "rve_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "Arch2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "Relaxase",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "DEDD_Tnp_IS110",
+            "model_b": "Rep_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Gemini_AL1",
+            "model_b": "Rep_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Gemini_AL1",
+            "model_b": "rve",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "MobA_MobL",
+            "model_b": "TrwC",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Mob_Pre",
+            "model_b": "rve",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "OrfB_IS605",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "OrfB_IS605",
+            "model_b": "rve_3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Phage_GPA",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Rep_1",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Phage_integrase",
+            "model_b": "Tn7_Tnp_TnsA_N",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "Rep_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "Viral_Rep",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Relaxase",
+            "model_b": "rve_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Rep_1",
+            "model_b": "rve_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "RitC",
+            "model_b": "Xer",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Tn7_Tnp_TnsA_N",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Transposase_20",
+            "model_b": "Int_CTnDOT",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Transposase_31",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "Transposase_31",
+            "model_b": "TrwC",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "TrwC",
+            "model_b": "Int_Tn916",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "DDE_Tnp_1_4",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "MobA_MobL",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "Mob_Pre",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "cas1",
+            "model_b": "Relaxase",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "DDE_Tnp_1_3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "huh_y1",
+            "model_b": "Transposase_31",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "Int_CTnDOT",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "Phage_GPA",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "huh_y2",
+            "model_b": "Relaxase",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "rve",
+            "model_b": "TnpR",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "rve",
+            "model_b": "Viral_Rep",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "rve_2",
+            "model_b": "Transposase_31",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_1_5",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_IS1",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "DDE_Tnp_ISL3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "OrfB_IS605",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "Relaxase",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_ce",
+            "model_b": "rve_3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "DDE_Tnp_Tn3",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_lsr",
+            "model_b": "Transposase_31",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "PDDEXK_2",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "Transposase_31",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "Transposase_mut",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "rve",
+            "unique_proteins": 1
+          },
+          {
+            "model_a": "ser_tn",
+            "model_b": "rve_3",
+            "unique_proteins": 1
+          }
+        ],
+        "validation": "Pair counts sum exactly to the independently counted multiplicity-2 class; unordered model pairs are unique; source model-set export checksum verified"
       }
     },
     "IMG_missing_scaffold_projects_20261116": {
