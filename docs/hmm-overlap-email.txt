@@ -35,6 +35,87 @@ GA-filtered hits from selected full clusters, not all DeepClust proteins.
 Overlap alone does not establish false positives: related profiles or different
 domains can produce multiple matches.
 
+Each model’s participation is shown below. Partners counts distinct models;
+proteins counts accessions in exact two-model pairs containing that model.
+Each pair contributes once to each of its two models, so column totals are
+1,132 partner incidences and 38,964,752 protein incidences (twice the pair totals).
+
+Model               Partners  Proteins in exact pairs
+Phage_integrase           62                4,800,654
+rve                       41                4,132,026
+DDE_3                     37                  188,400
+Transposase_mut           37                   67,920
+DDE_Tnp_IS66              36                  243,501
+DDE_Tnp_ISL3              36                   39,871
+DDE_Tnp_1                 35                6,635,818
+DEDD_Tnp_IS110            34                2,647,773
+huh_y2                    34                    7,386
+rve_3                     32                4,554,643
+DDE_Tnp_1_4               32                1,531,975
+DDE_Tnp_IS1595            32                    1,197
+Transposase_20            31                2,648,210
+DDE_Tnp_1_6               30                2,146,613
+DDE_5                     30                  595,161
+DDE_Tnp_Tn3               30                      853
+DDE_Tnp_1_2               29                1,230,764
+rve_2                     29                  738,577
+DDE_Tnp_ISAZ013           29                   58,650
+DDE_Tnp_IS240             28                  509,502
+ser_lsr                   28                   11,939
+ser_ce                    27                   10,964
+huh_y1                    27                    1,938
+DDE_Tnp_4                 26                  329,553
+DDE_Tnp_1_3               25                  563,135
+Relaxase                  25                    4,448
+MobA_MobL                 25                    2,270
+DDE_Tnp_1_5               24                  180,993
+TrwC                      23                    2,741
+OrfB_IS605                22                      816
+DDE_Tnp_IS1               21                   49,594
+Mob_Pre                   18                    2,469
+PDDEXK_2                  18                      680
+Transposase_31            17                      666
+DDE_Tnp_1_7               12                    3,425
+ser_tn                    10                      258
+cas1                       9                       20
+DDE_1                      8                  105,225
+Int_CTnDOT                 7                  587,856
+DDE_2                      7                   19,602
+Gemini_AL1                 7                      648
+DDE_Tnp_2                  6                   95,566
+Rep_1                      6                       11
+Viral_Rep                  5                      625
+Phage_GPA                  5                       22
+Rep_2                      5                       10
+Tn7_Tnp_TnsA_N             4                    4,737
+Transposase_21             4                       58
+Int_Tn916                  3                1,110,948
+Xer                        2                1,412,115
+RitC                       2                  195,887
+Cyan                       2                   83,620
+Myc                        2                   40,668
+TnpR                       2                   26,476
+Arch2                      2                    8,329
+Integron                   1                  386,310
+Int_SXT                    1                  292,882
+Int_P2                     1                  208,511
+RitA                       1                  195,349
+RitB                       1                  175,588
+Int_BPP-1                  1                   22,089
+TnpA                       1                   17,063
+Candidate                  1                    9,596
+Int_Brujita                1                    9,418
+IntKX                      1                    5,999
+Arch1                      1                    2,774
+Int_Des                    1                    1,367
+Rep_N                      0                        0
+
+Graph (all models and pairs):
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_exact_two_model_graph.png
+
+Interactive graph (download HTML and open in a browser to select models):
+https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_exact_two_model_graph.html
+
 For proteins matching exactly two models, there are 566 nonzero pairs, totaling
 19,482,376 proteins. All counts are listed below, largest first. Each protein
 appears in exactly one pair; proteins matching three or more models are excluded.

@@ -631,6 +631,14 @@ compressed intersection export contains only the two multi-model proteins.
 This checks the model-64 boundary and row deduplication; it does not assess
 biological specificity or recover matches excluded by the original GA cutoff.
 
+The exact-two-model graph additionally reconciles all pair counts with the
+multiplicity-2 total. Summed node degrees equal twice the number of nonzero
+pairs; summed node protein counts equal twice the number of proteins in those
+pairs. HTML inspection verified all 68 model nodes and 566 nonzero edges,
+including the zero-degree model. JavaScript passed `node --check`, and the PNG
+was visually inspected. Browser execution of the interactive controls was not
+tested. The figure preserves all nonzero pairs and uses logarithmic edge colors.
+
 # Full SRC–MGnify run-comparison checks
 
 Source: [test_src_mgnify_run_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_src_mgnify_run_comparison.py).

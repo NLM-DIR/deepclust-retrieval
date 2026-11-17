@@ -5397,6 +5397,381 @@
           }
         ],
         "validation": "Pair counts sum exactly to the independently counted multiplicity-2 class; unordered model pairs are unique; source model-set export checksum verified"
+      },
+      "exact_pair_graph": {
+        "models": [
+          {
+            "model": "cas1",
+            "partners": 9,
+            "proteins": 20
+          },
+          {
+            "model": "huh_y1",
+            "partners": 27,
+            "proteins": 1938
+          },
+          {
+            "model": "huh_y2",
+            "partners": 34,
+            "proteins": 7386
+          },
+          {
+            "model": "ser_ce",
+            "partners": 27,
+            "proteins": 10964
+          },
+          {
+            "model": "ser_lsr",
+            "partners": 28,
+            "proteins": 11939
+          },
+          {
+            "model": "ser_tn",
+            "partners": 10,
+            "proteins": 258
+          },
+          {
+            "model": "DDE_1",
+            "partners": 8,
+            "proteins": 105225
+          },
+          {
+            "model": "DDE_2",
+            "partners": 7,
+            "proteins": 19602
+          },
+          {
+            "model": "DDE_3",
+            "partners": 37,
+            "proteins": 188400
+          },
+          {
+            "model": "DDE_5",
+            "partners": 30,
+            "proteins": 595161
+          },
+          {
+            "model": "DDE_Tnp_1",
+            "partners": 35,
+            "proteins": 6635818
+          },
+          {
+            "model": "DDE_Tnp_1_2",
+            "partners": 29,
+            "proteins": 1230764
+          },
+          {
+            "model": "DDE_Tnp_1_3",
+            "partners": 25,
+            "proteins": 563135
+          },
+          {
+            "model": "DDE_Tnp_1_4",
+            "partners": 32,
+            "proteins": 1531975
+          },
+          {
+            "model": "DDE_Tnp_1_5",
+            "partners": 24,
+            "proteins": 180993
+          },
+          {
+            "model": "DDE_Tnp_1_6",
+            "partners": 30,
+            "proteins": 2146613
+          },
+          {
+            "model": "DDE_Tnp_1_7",
+            "partners": 12,
+            "proteins": 3425
+          },
+          {
+            "model": "DDE_Tnp_2",
+            "partners": 6,
+            "proteins": 95566
+          },
+          {
+            "model": "DDE_Tnp_4",
+            "partners": 26,
+            "proteins": 329553
+          },
+          {
+            "model": "DDE_Tnp_IS1",
+            "partners": 21,
+            "proteins": 49594
+          },
+          {
+            "model": "DDE_Tnp_IS1595",
+            "partners": 32,
+            "proteins": 1197
+          },
+          {
+            "model": "DDE_Tnp_IS240",
+            "partners": 28,
+            "proteins": 509502
+          },
+          {
+            "model": "DDE_Tnp_IS66",
+            "partners": 36,
+            "proteins": 243501
+          },
+          {
+            "model": "DDE_Tnp_ISAZ013",
+            "partners": 29,
+            "proteins": 58650
+          },
+          {
+            "model": "DDE_Tnp_ISL3",
+            "partners": 36,
+            "proteins": 39871
+          },
+          {
+            "model": "DDE_Tnp_Tn3",
+            "partners": 30,
+            "proteins": 853
+          },
+          {
+            "model": "DEDD_Tnp_IS110",
+            "partners": 34,
+            "proteins": 2647773
+          },
+          {
+            "model": "Gemini_AL1",
+            "partners": 7,
+            "proteins": 648
+          },
+          {
+            "model": "MobA_MobL",
+            "partners": 25,
+            "proteins": 2270
+          },
+          {
+            "model": "Mob_Pre",
+            "partners": 18,
+            "proteins": 2469
+          },
+          {
+            "model": "OrfB_IS605",
+            "partners": 22,
+            "proteins": 816
+          },
+          {
+            "model": "PDDEXK_2",
+            "partners": 18,
+            "proteins": 680
+          },
+          {
+            "model": "Phage_GPA",
+            "partners": 5,
+            "proteins": 22
+          },
+          {
+            "model": "Phage_integrase",
+            "partners": 62,
+            "proteins": 4800654
+          },
+          {
+            "model": "Relaxase",
+            "partners": 25,
+            "proteins": 4448
+          },
+          {
+            "model": "Rep_1",
+            "partners": 6,
+            "proteins": 11
+          },
+          {
+            "model": "Rep_2",
+            "partners": 5,
+            "proteins": 10
+          },
+          {
+            "model": "Rep_N",
+            "partners": 0,
+            "proteins": 0
+          },
+          {
+            "model": "rve",
+            "partners": 41,
+            "proteins": 4132026
+          },
+          {
+            "model": "rve_2",
+            "partners": 29,
+            "proteins": 738577
+          },
+          {
+            "model": "rve_3",
+            "partners": 32,
+            "proteins": 4554643
+          },
+          {
+            "model": "Tn7_Tnp_TnsA_N",
+            "partners": 4,
+            "proteins": 4737
+          },
+          {
+            "model": "Transposase_20",
+            "partners": 31,
+            "proteins": 2648210
+          },
+          {
+            "model": "Transposase_21",
+            "partners": 4,
+            "proteins": 58
+          },
+          {
+            "model": "Transposase_31",
+            "partners": 17,
+            "proteins": 666
+          },
+          {
+            "model": "Transposase_mut",
+            "partners": 37,
+            "proteins": 67920
+          },
+          {
+            "model": "TrwC",
+            "partners": 23,
+            "proteins": 2741
+          },
+          {
+            "model": "Viral_Rep",
+            "partners": 5,
+            "proteins": 625
+          },
+          {
+            "model": "Arch1",
+            "partners": 1,
+            "proteins": 2774
+          },
+          {
+            "model": "Arch2",
+            "partners": 2,
+            "proteins": 8329
+          },
+          {
+            "model": "Int_BPP-1",
+            "partners": 1,
+            "proteins": 22089
+          },
+          {
+            "model": "Int_Brujita",
+            "partners": 1,
+            "proteins": 9418
+          },
+          {
+            "model": "TnpR",
+            "partners": 2,
+            "proteins": 26476
+          },
+          {
+            "model": "Int_CTnDOT",
+            "partners": 7,
+            "proteins": 587856
+          },
+          {
+            "model": "Candidate",
+            "partners": 1,
+            "proteins": 9596
+          },
+          {
+            "model": "Cyan",
+            "partners": 2,
+            "proteins": 83620
+          },
+          {
+            "model": "Int_Des",
+            "partners": 1,
+            "proteins": 1367
+          },
+          {
+            "model": "IntKX",
+            "partners": 1,
+            "proteins": 5999
+          },
+          {
+            "model": "Integron",
+            "partners": 1,
+            "proteins": 386310
+          },
+          {
+            "model": "Myc",
+            "partners": 2,
+            "proteins": 40668
+          },
+          {
+            "model": "Int_P2",
+            "partners": 1,
+            "proteins": 208511
+          },
+          {
+            "model": "RitA",
+            "partners": 1,
+            "proteins": 195349
+          },
+          {
+            "model": "RitB",
+            "partners": 1,
+            "proteins": 175588
+          },
+          {
+            "model": "RitC",
+            "partners": 2,
+            "proteins": 195887
+          },
+          {
+            "model": "Int_SXT",
+            "partners": 1,
+            "proteins": 292882
+          },
+          {
+            "model": "Int_Tn916",
+            "partners": 3,
+            "proteins": 1110948
+          },
+          {
+            "model": "TnpA",
+            "partners": 1,
+            "proteins": 17063
+          },
+          {
+            "model": "Xer",
+            "partners": 2,
+            "proteins": 1412115
+          }
+        ],
+        "nonzero_pairs": 566,
+        "exact_two_model_proteins": 19482376,
+        "node_partner_sum": 1132,
+        "node_protein_sum": 38964752,
+        "png": "figures/hmm_exact_two_model_graph.png",
+        "html": "figures/hmm_exact_two_model_graph.html",
+        "all_nonzero_pairs_drawn": true,
+        "edge_scale": "logarithmic color and width",
+        "validation": {
+          "all_68_model_nodes_and_566_edges_present_in_HTML": true,
+          "javascript_syntax": "node --check passed",
+          "PNG": "visually inspected; labels and legend readable",
+          "interactive_browser_execution": "not tested in browser"
+        },
+        "artifacts": [
+          {
+            "path": "figures/hmm_exact_two_model_graph.png",
+            "bytes": 3594269,
+            "sha256": "47cbdc8dd31309955333d7f424d1cfd777e998e97b657ba2bb71f9913244740b"
+          },
+          {
+            "path": "figures/hmm_exact_two_model_graph.html",
+            "bytes": 286314,
+            "sha256": "81b7673e22c34d03f0aaca44c89496ee4f6ad31e4724429f95a21f48d9b604dc"
+          },
+          {
+            "path": "scripts/deepclust/plots/plot_hmm_exact_pair_graph.py",
+            "bytes": 10974,
+            "sha256": "e9c17e3e9033e1eb9b3bbef306ef4bcd1f2fe690f424f9f579c255ffea007414"
+          }
+        ]
       }
     },
     "IMG_missing_scaffold_projects_20261116": {
