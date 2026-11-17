@@ -2534,6 +2534,30 @@
           "TnpA",
           "Xer"
         ]
+      },
+      "seven_model_protein_example": {
+        "accession": "metaclust_all_UPI000612FC7A",
+        "models": [
+          "DDE_3",
+          "Phage_integrase",
+          "RitA",
+          "RitB",
+          "RitC",
+          "Int_Tn916",
+          "Xer"
+        ],
+        "length": 1295,
+        "source": "/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet/joined_with_index_RowGroupFinal.parquet",
+        "source_row_groups": [
+          116023
+        ],
+        "source_matching_rows": 1,
+        "clusters": [
+          "metaclust_all_UPI000612FC7A"
+        ],
+        "sequence_sha256": "16b620d35445801c1ee07a68a0a6316c9cc0944cfa4d481038d09a30a08939e2",
+        "sequence_modified": false,
+        "fasta": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/metaclust_all_UPI000612FC7A.faa"
       }
     },
     "IMG_missing_scaffold_projects_20261116": {
