@@ -1,0 +1,12 @@
+{
+  "contact_email": "you@example.org",
+  "max_parallel_providers": 1,
+  "progress_seconds": 60,
+  "full_record_kinds": ["full_nucleotide_record"],
+  "providers": {
+    "nr": {
+      "enabled": true,
+      "mapping_mode": "public_only"
+    }
+  }
+}

@@ -1,5 +1,8 @@
 # Installation and reusable workflow
 
+New users: start with the [Codex and repository quickstart](getting-started.md)
+for installation, skill setup, and a small public-NCBI retrieval example.
+
 ## Software and data are separate
 
 Install this repository's requirements, DIAMOND with BLAST support and BLAST+.
@@ -238,6 +241,9 @@ count and deletion of downloaded LOGAN inputs after validation. This does not
 authorize unspecified bulk file creation for future projects.
 
 ## Search and cluster expansion
+
+For a shell-only example, see [search representatives on the farm](search-representatives.md).
+Codex is optional; the scripts submit and merge jobs directly.
 
 1. Validate the representative database and query FASTA.
 2. Copy `config/shard-search.example.json` to an external job config and fill in

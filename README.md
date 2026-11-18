@@ -11,6 +11,8 @@ cache contents are external inputs.
 
 ## Start here
 
+- **[New user quickstart: Codex, installation, skills and your first retrieval](docs/getting-started.md)**
+- [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
 - [Installation and workflow](docs/workflow.md)
 - [IMG batch protein-to-scaffold mapping: current procedure](docs/img-scaffold-retrieval.md)
 - [Provider capabilities and limitations](docs/providers.md)
