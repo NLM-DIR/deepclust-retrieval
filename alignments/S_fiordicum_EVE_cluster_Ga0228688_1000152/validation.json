@@ -35,7 +35,7 @@
   "sha256": {
     "input.faa": "ba9506166cae4d753131df147389945779a1e3c7109d46397eb1ad75b5086119",
     "alignment.fasta": "47a20b81226bf5a76e859a8ed83c5eb4a01c1262be9b7cd2e30a26f45e4e2196",
-    "alignment.aln": "449b06e5e5cc22426d3eae16652e71b65104fa4219cb090f70a4aa00986bd36e",
+    "alignment.aln": "5a97d02415393989d814f0637f6c30cdf0e25b053f272a4f23d2cc409fe5ad56",
     "members.tsv": "63b7cbc7bb3910cc3ba35df8b874bff63e2e24bd8f27a87a3ba59107342abfd2"
   }
 }
