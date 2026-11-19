@@ -6,13 +6,12 @@ can read the procedures, configure jobs, run scripts and explain results. The
 scripts also work without Codex.
 
 **The Git repository contains code and documentation, not the multi-terabyte
-DeepClust databases or the original operator's caches and credentials.** Inside
+DeepClust databases, live caches or credentials.** Inside
 NCBI, connect directly to `cbbdev12`; outside NCBI, connect through the `ncbi`
 SSH gateway. Both cases use the same server, VAST databases and farm workflow.
 
-**Other users cannot write in Tolstoy's directories.** The database paths below
-are read-only inputs. Clone the repository into your own workspace and put all
-generated files there; do not run setup in the operator's checkout.
+**Use the installed databases read-only.** Clone the repository into your own
+writable workspace and put all generated files there.
 
 ## 0. Connect to cbbdev12
 
@@ -69,12 +68,12 @@ Use this separation throughout setup and execution:
 | Existing indexes when the reader supports read-only access | Results, logs, job receipts, temporary work files and new indexes |
 | Explicitly supported read-only cache lookups | Your writable provider caches, including SQLite journals/lock files |
 
-Do not point a writable cache argument at an operator-owned cache. Some cache
+Do not point a writable cache argument at a read-only shared cache. Some cache
 readers also update metadata or create lock/journal files. Check that access mode
 before reuse; if read-only reuse is unsupported, configure your own writable
 cache rather than changing permissions or copying a large cache automatically.
-Do not derive a writable directory by replacing `tolstoy` with your username:
-use the actual VAST allocation assigned to you.
+Use the actual VAST allocation assigned to you; do not infer its path from
+the database location.
 
 After installing Codex below, you can request:
 
@@ -82,7 +81,7 @@ After installing Codex below, you can request:
 I am working inside NCBI on cbbdev12. Set up this repository at [MY_CHECKOUT]
 using docs/codex-onboarding.md. Reuse the installed representative database
 listed in docs/getting-started.md and check my read access. Use [MY_VAST_DIRECTORY]
-for every generated file and writable cache. Treat all tolstoy paths as read-only.
+for every generated file and writable cache. Treat the installed database paths as read-only.
 Do not copy or download DeepClust. Check my farm tools; ask for any
 missing job settings. Setup only for now; do not submit a search.
 ```
@@ -178,7 +177,7 @@ hosts; it may require account/admin enablement. See [authentication](https://dev
 
 After installing and signing into Codex, start `codex` in your chosen working
 directory and paste this request. Replace `[CHECKOUT]` with an absolute path
-inside your own writable workspace, not the operator's checkout:
+inside your own writable workspace:
 
 ```text
 Set up https://github.com/tolstoy-cbb/deepclust-retrieval at [CHECKOUT].

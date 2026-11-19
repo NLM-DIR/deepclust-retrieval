@@ -18,14 +18,14 @@ cases use the same installed databases and farm workflow; the local Mac is a
 terminal/browser, not a separate data installation. Check the user's permissions
 and allocation in either case. Ask only if the connection context is unknown.
 
-For another user's setup, treat every `/home/tolstoy` and VAST `tolstoy` path as
-read-only. Use that user's own writable checkout, environment, skill links,
-configuration, results, logs, temporary work and caches. Never attempt setup in
-the operator's checkout, change its permissions, or use elevated privileges to
-write there. Ask for the user's actual allocated VAST path; do not infer it by
+Treat the installed database paths as read-only. Use the user's own writable
+checkout, environment, skill links, configuration, results, logs, temporary work
+and caches. Never attempt setup in
+a shared read-only checkout, change its permissions, or use elevated privileges
+to write there. Ask for the user's actual allocated VAST path; do not infer it by
 substituting their username. Check write/search access to each output parent
 and compute-node visibility before execution. Check configured cache access
-modes too: a lookup can require writes or SQLite journals. Use operator caches
+modes too: a lookup can require writes or SQLite journals. Use shared caches
 only through supported read-only routes; otherwise use the user's writable cache.
 Do not automatically copy a large database or cache to work around permissions.
 
@@ -111,8 +111,7 @@ not a dry run; use it only when the user requests the search.
 Report the checkout and commit, interpreter/environment, dependency-check result,
 skill links verified, and any unresolved prerequisites. Distinguish software
 setup from provider authentication and farm access. Use the new user's own
-identity and paths; the original operator's email, deployment paths and access
-permissions are not credentials for a new installation. Do not configure Git
+identity, allocated paths and access permissions. Do not configure Git
 identity merely to run the software.
 
 When the user requests a real task next, read the relevant provider skill or

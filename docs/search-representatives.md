@@ -15,8 +15,8 @@ SSH route. Set the job configuration's `database` field to:
 
 This representative alias lists 53 volumes. Reuse it in place, subject to your
 account's read permissions. Use your own writable VAST output directory and
-approved SGE resources. Run the launcher from your own checkout. Users cannot
-write in Tolstoy's directories: `database` is a read-only input, while
+approved SGE resources. Run the launcher from your own checkout.
+`database` is a read-only input, while
 `output_root` must be in your own allocation. Job logs, copied inputs/configs,
 receipts and merged results go under that output root. Configure any writable
 scratch separately in your own allocation or approved scheduler work area;
@@ -76,8 +76,8 @@ mkdir -p "$DEEPCLUST_SEARCH"
 cp config/shard-search.example.json "$DEEPCLUST_SEARCH/job.json"
 ```
 
-`DEEPCLUST_SEARCH` must be inside your own allocated writable storage, not any
-`tolstoy` directory. Edit your copied JSON before submission:
+`DEEPCLUST_SEARCH` must be inside your own allocated writable storage. Edit
+your copied JSON before submission:
 
 | Field | Supply |
 |---|---|
