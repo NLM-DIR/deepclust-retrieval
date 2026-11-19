@@ -32,11 +32,13 @@
   ],
   "sha256": {
     "query_anchored.a3m": "ecc57c04f5808f89d02f6736490200969db88d16632096ab15ecc0677ff70cf5",
-    "query_anchored.compact.tsv": "c74a230025b825f3e6ef296f949708bd6ae76ac396b93f57d6a8e5ae9b6ff891",
     "pairwise_alignments.tsv": "70a3a274239fead23c90dca06bb1b131602a72601252002b798cab48be10997c",
     "query_position_conservation.tsv": "8358c2d469f4d5f5d0009bee9f9b06d125d39c17ec8736405c152a3c967fc70f",
     "query_columns.conserved.txt": "be5208400cf65c1273f7c574b18ed4808a45886876eb3f6a09ee1a7296a04c3f",
-    "query_columns.conserved.png": "dc01f9237dad56231dab0fde1ed0673861a43adab099b1a8f1ccb6bef3a92d00"
+    "query_columns.conserved.png": "dc01f9237dad56231dab0fde1ed0673861a43adab099b1a8f1ccb6bef3a92d00",
+    "query_anchored.tree.nwk": "6f4f679c955e55b92797e86d523b2f3c9cb9f3cd53b5907621f52c87b8599cf7",
+    "query_anchored.tree.log": "c1d9e93cef4417f0ba6bf1cd6853005d5888df2a05efe6428d183a6f1b44a338",
+    "query_anchored.tree.png": "90d6278852af042b5dd0df3118436501235fdcc622803dec8b5a718b265597be"
   },
   "row_order": "Query first; proteins by descending bitscore, descending raw score, ascending E-value, then accession.",
   "conservation": {
@@ -61,6 +63,28 @@
     "png_pixels": [
       2640,
       6732
+    ]
+  },
+  "tree": {
+    "software": "FastTree 2.1.4 SSE3",
+    "parameters": [
+      "-nopr",
+      "-seed",
+      "42"
+    ],
+    "model": "JTT+CAT20",
+    "rooted": false,
+    "tips": 332,
+    "distinct_aligned_sequences": 197,
+    "columns": 186,
+    "lowercase_insertions_removed": true,
+    "all_input_tip_ids_preserved_exactly_once": true,
+    "unknown_X_treated_as_missing": 21,
+    "support": "SH-like local support, 1000 resamples",
+    "display": "Ladderized rectangular phylogram; arbitrary drawing origin; query red",
+    "png_pixels": [
+      3600,
+      8550
     ]
   }
 }
