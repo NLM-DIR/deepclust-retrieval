@@ -1,5 +1,13 @@
 # Project contract
 
+## Onboarding requests
+
+When a user asks Codex to install or configure this repository, follow
+[the agent setup procedure](docs/codex-onboarding.md). Perform the authorized
+setup and verification; do not just return commands for the user to run.
+Reuse existing installations and ask only for missing choices, access or required
+approvals. Setup alone does not authorize database downloads or farm submissions.
+
 ## First rule: user decisions and database storage
 
 The user explicitly requires: **Never decide anything without asking. Never guess.**

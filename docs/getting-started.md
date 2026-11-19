@@ -69,6 +69,35 @@ hosts; it may require account/admin enablement. See [authentication](https://dev
 
 ## 2. Clone and install the repository
 
+### Let Codex perform the setup
+
+After installing and signing into Codex, start `codex` in your chosen working
+directory and paste this request. Replace `[CHECKOUT]` with the absolute path
+where you want the repository installed:
+
+```text
+Set up https://github.com/tolstoy-cbb/deepclust-retrieval at [CHECKOUT].
+Clone it if absent; otherwise inspect and reuse the checkout without discarding
+changes. Read AGENTS.md and follow docs/codex-onboarding.md. Set up the Python
+environment, install the repository skills for this checkout, and verify the
+command-line entry points. Do the setup, not just explain the commands.
+Ask for missing access or choices. Do not download databases or submit jobs.
+```
+
+For an existing checkout, start Codex there and simply ask:
+
+```text
+Follow docs/codex-onboarding.md and set up this checkout for me.
+```
+
+Codex executes the [agent setup procedure](codex-onboarding.md), reports what
+passed, and explains any remaining access requirement. Browser sign-in remains
+your step; do not paste passwords or tokens into the request. A fresh Python
+environment can contain thousands of files, so the procedure includes the
+repository's required storage estimate and file-count approval before installation.
+
+### Manual alternative
+
 Run on the same machine as your data and tools. Authenticate Git with an account
 that has access to this private repository before cloning:
 
@@ -179,6 +208,25 @@ distinct nucleotide records. Reuse cached results when resuming.
 ```
 
 ## 5. Move to your real workflow
+
+Once setup is complete, you can ask Codex to run a search directly. Supply real
+paths and the resources allocated to you; the configuration file must contain
+the representative database prefix, executable paths and SGE settings:
+
+```text
+Use $deepclust-retrieval. Run my protein FASTA at [QUERY] against the existing
+DeepClust representative database on SGE using [CONFIG], with results in
+[OUTPUT]. Check the query, database, tools and configured resources first,
+then submit the DIAMOND jobs and their merge job. Preserve coverage columns.
+Report the submission and where to find the merged results. Ask if a required
+setting is missing; do not substitute another database or download one.
+```
+
+If you do not have a configuration yet, ask Codex to prepare one from
+`config/shard-search.example.json`, providing your query, database prefix,
+executable paths, output location and farm allocation. The
+[farm walkthrough](search-representatives.md) explains each setting. Installing
+Codex or this repository does not itself provide farm or database access.
 
 **Without Codex:** all commands above are ordinary shell commands. For a protein
 FASTA → representative hits on SGE, follow the [manual farm walkthrough](search-representatives.md):
