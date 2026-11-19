@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "query": "S_fiordicum_EVE",
+  "proteins": 331,
+  "rows_including_query": 332,
+  "match_columns_per_row": 186,
+  "selection": "Best member E-value <10, using full DeepClust database size",
+  "method": "Independent DIAMOND pairwise local alignments. No MSA algorithm. Best HSP for each protein; query positions are the sole shared coordinate system.",
+  "diamond_version": "2.2.8",
+  "full_database_letters": 3489288897912,
+  "search_parameters": {
+    "ultra_sensitive": true,
+    "swipe": true,
+    "reporting_evalue": 1e+20,
+    "no_ranking": true,
+    "max_target_seqs": 0,
+    "max_hsps": 0
+  },
+  "unaligned_sequence_policy": "Subject residues outside the selected HSP omitted. Query positions outside that HSP padded with gaps. No residues guessed or substituted.",
+  "best_HSP_selection": "Highest bitscore, then raw score, then smallest E-value, then longest alignment; identical to member scoring report.",
+  "retained_subject_length": {
+    "min": 28,
+    "median": 119,
+    "max": 169
+  },
+  "validation": [
+    "All 331 selected accessions present exactly once, plus the unchanged query.",
+    "All 17 prior score/coordinate/coverage fields reproduce exactly.",
+    "Every pairwise gapped sequence agrees with its original sequence and coordinates.",
+    "Every A3M row has 186 uppercase-or-gap match states.",
+    "Removing gaps and restoring uppercase reproduces the exact retained subject subsequence."
+  ],
+  "sha256": {
+    "query_anchored.a3m": "4b4f1bdfdad49f1db273cef4f0174b8ca3de4c8dbf2dc195d37d968ce6ea2a96",
+    "pairwise_alignments.tsv": "49bce233f0610dafb18d4a415815f79d5af19f185a869fceacdfa82014409116"
+  }
+}
