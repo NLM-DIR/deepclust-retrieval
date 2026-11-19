@@ -1,6 +1,6 @@
 # Query-anchored A3M from 331 independent pairwise alignments
 
-[View/download A3M](query_anchored.a3m) · [Pairwise scores, coordinates and gapped alignments](pairwise_alignments.tsv)
+[Compact view: sequence first, protein ID second](query_anchored.compact.tsv) · [View/download A3M](query_anchored.a3m) · [Pairwise scores, coordinates and gapped alignments](pairwise_alignments.tsv)
 
 **No multiple-sequence alignment algorithm was used.** Each of the 331 proteins
 was independently aligned to the original query `S_fiordicum_EVE` with DIAMOND.
@@ -29,3 +29,12 @@ converted by writing query-gap columns as lowercase insertions, query-residue
 columns as uppercase residues/deletions, and padding unaligned query positions
 with gaps. The reporting threshold was permissive for scoring; selection of these
 331 proteins still requires E-value <10. See [validation details](validation.json).
+
+## Compact display
+
+`query_anchored.compact.tsv` has no header row: column 1 is the aligned sequence
+and column 2 is the original protein ID, separated by a tab. Each protein occupies
+one line, with the query first. Sequence case, insertions and gaps are unchanged
+from the A3M; this is a display/export table, not an A3M file. Lowercase insertions
+retain their original variable lengths, so raw character positions are not
+necessarily query positions.
