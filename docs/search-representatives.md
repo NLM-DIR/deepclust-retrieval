@@ -15,7 +15,13 @@ SSH route. Set the job configuration's `database` field to:
 
 This representative alias lists 53 volumes. Reuse it in place, subject to your
 account's read permissions. Use your own writable VAST output directory and
-approved SGE resources. The [NCBI quickstart](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases)
+approved SGE resources. Run the launcher from your own checkout. Users cannot
+write in Tolstoy's directories: `database` is a read-only input, while
+`output_root` must be in your own allocation. Job logs, copied inputs/configs,
+receipts and merged results go under that output root. Configure any writable
+scratch separately in your own allocation or approved scheduler work area;
+never use the database directory as scratch.
+The [NCBI quickstart](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases)
 lists the separate full-database and Parquet paths; neither should replace this
 representative prefix for this example.
 
@@ -45,7 +51,7 @@ Use persistent shared storage for the database and results. Do not download the
 whole DeepClust collection just to run this example: use an existing installation
 or arrange the required representative assets first.
 
-From the repository root, with the Python environment active:
+From your own writable repository checkout, with your Python environment active:
 
 ```bash
 python search_diamond_shards.py --help
@@ -70,7 +76,8 @@ mkdir -p "$DEEPCLUST_SEARCH"
 cp config/shard-search.example.json "$DEEPCLUST_SEARCH/job.json"
 ```
 
-Edit that JSON before submission:
+`DEEPCLUST_SEARCH` must be inside your own allocated writable storage, not any
+`tolstoy` directory. Edit your copied JSON before submission:
 
 | Field | Supply |
 |---|---|

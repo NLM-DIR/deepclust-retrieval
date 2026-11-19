@@ -10,6 +10,10 @@ DeepClust databases or the original operator's caches and credentials.** Inside
 NCBI, connect directly to `cbbdev12`; outside NCBI, connect through the `ncbi`
 SSH gateway. Both cases use the same server, VAST databases and farm workflow.
 
+**Other users cannot write in Tolstoy's directories.** The database paths below
+are read-only inputs. Clone the repository into your own workspace and put all
+generated files there; do not run setup in the operator's checkout.
+
 ## 0. Connect to cbbdev12
 
 ### Case 1: inside the NCBI perimeter — cbbdev12 and existing databases
@@ -34,8 +38,7 @@ SGE access for farm searches. Repository membership alone grants none of these.
 | Representative BLAST database **prefix** | `/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps` | DIAMOND representative search; alias lists 53 volumes |
 | Full BLAST database **prefix** | `/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_all_blast/deepclust_all_master` | Direct search of the full BLAST collection, a different search scope |
 | Sequence Parquet directory | `/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet` | Cluster member/sequence retrieval; not a DIAMOND database |
-| Main data directory | `/netmnt/vast01/cbb01/tolstoy/deepclust` | Extracted data, indexes and existing analyses |
-| Existing operator checkout | `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval` | Reference installation; use your own checkout for changes |
+| Main data directory | `/netmnt/vast01/cbb01/tolstoy/deepclust` | Read-only source data and indexes; not your output directory |
 
 The representative database is **outside the main data directory**. For a
 representative search, put this exact value in your job JSON:
@@ -58,13 +61,29 @@ do not download or copy it for each user or query. Put results and new caches
 in your own explicitly allocated persistent VAST directory. Read access does
 not authorize changing shared databases or using another user's credentials.
 
+Use this separation throughout setup and execution:
+
+| Read from the existing installation | Write only in your own allocated workspace |
+|---|---|
+| Representative/full BLAST databases and sequence Parquet | Your Git checkout, `.venv`, skill links and edited configs |
+| Existing indexes when the reader supports read-only access | Results, logs, job receipts, temporary work files and new indexes |
+| Explicitly supported read-only cache lookups | Your writable provider caches, including SQLite journals/lock files |
+
+Do not point a writable cache argument at an operator-owned cache. Some cache
+readers also update metadata or create lock/journal files. Check that access mode
+before reuse; if read-only reuse is unsupported, configure your own writable
+cache rather than changing permissions or copying a large cache automatically.
+Do not derive a writable directory by replacing `tolstoy` with your username:
+use the actual VAST allocation assigned to you.
+
 After installing Codex below, you can request:
 
 ```text
 I am working inside NCBI on cbbdev12. Set up this repository at [MY_CHECKOUT]
 using docs/codex-onboarding.md. Reuse the installed representative database
 listed in docs/getting-started.md and check my read access. Use [MY_VAST_DIRECTORY]
-for my work. Do not copy or download DeepClust. Check my farm tools; ask for any
+for every generated file and writable cache. Treat all tolstoy paths as read-only.
+Do not copy or download DeepClust. Check my farm tools; ask for any
 missing job settings. Setup only for now; do not submit a search.
 ```
 
@@ -76,12 +95,6 @@ SSH gateway alias to the same internal server:
 ```bash
 ssh -J YOUR_NCBI_USERNAME@ncbi \
   YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
-```
-
-For the original operator, the complete command is:
-
-```bash
-ssh -J tolstoy@ncbi tolstoy@cbbdev12.be-md.ncbi.nlm.nih.gov
 ```
 
 `ncbi` is a local SSH gateway alias, not a public hostname to invent or expand.
@@ -164,8 +177,8 @@ hosts; it may require account/admin enablement. See [authentication](https://dev
 ### Let Codex perform the setup
 
 After installing and signing into Codex, start `codex` in your chosen working
-directory and paste this request. Replace `[CHECKOUT]` with the absolute path
-where you want the repository installed:
+directory and paste this request. Replace `[CHECKOUT]` with an absolute path
+inside your own writable workspace, not the operator's checkout:
 
 ```text
 Set up https://github.com/tolstoy-cbb/deepclust-retrieval at [CHECKOUT].
@@ -173,6 +186,7 @@ Clone it if absent; otherwise inspect and reuse the checkout without discarding
 changes. Read AGENTS.md and follow docs/codex-onboarding.md. Set up the Python
 environment, install the repository skills for this checkout, and verify the
 command-line entry points. Do the setup, not just explain the commands.
+Write only in my own workspace; use the installed DeepClust data read-only.
 Ask for missing access or choices. Do not download databases or submit jobs.
 ```
 
@@ -190,12 +204,23 @@ repository's required storage estimate and file-count approval before installati
 
 ### Manual alternative
 
-Run on the same machine as your data and tools. Authenticate Git with an account
-that has access to this private repository before cloning:
+Run on `cbbdev12` under your own account. Authenticate Git with an account that
+has access to this private repository. Replace the path below with your existing,
+writable, allocated VAST directory, accessible from farm nodes. The check must
+succeed before you clone or create files:
 
 ```bash
-git clone https://github.com/tolstoy-cbb/deepclust-retrieval.git
-cd deepclust-retrieval
+export DEEPCLUST_WORKSPACE=/absolute/path/to/your/allocated/vast/directory
+test -d "$DEEPCLUST_WORKSPACE" && test -w "$DEEPCLUST_WORKSPACE" \
+  && test -x "$DEEPCLUST_WORKSPACE" && echo 'Workspace is writable'
+```
+
+For a new checkout:
+
+```bash
+git clone https://github.com/tolstoy-cbb/deepclust-retrieval.git \
+  "$DEEPCLUST_WORKSPACE/deepclust-retrieval"
+cd "$DEEPCLUST_WORKSPACE/deepclust-retrieval"
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -211,7 +236,8 @@ Tell Codex your own account, email, storage paths and available resources.
 ## 3. Make the repository skills available to Codex
 
 Skills are procedures in `skills/*/SKILL.md`, with supporting provider memos.
-They do not install programs, databases, or credentials. From the repository root:
+They do not install programs, databases, or credentials. From the root of
+**your own checkout** (these commands write skill links and Git configuration):
 
 ```bash
 mkdir -p .agents/skills

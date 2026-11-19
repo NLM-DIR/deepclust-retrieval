@@ -18,6 +18,17 @@ cases use the same installed databases and farm workflow; the local Mac is a
 terminal/browser, not a separate data installation. Check the user's permissions
 and allocation in either case. Ask only if the connection context is unknown.
 
+For another user's setup, treat every `/home/tolstoy` and VAST `tolstoy` path as
+read-only. Use that user's own writable checkout, environment, skill links,
+configuration, results, logs, temporary work and caches. Never attempt setup in
+the operator's checkout, change its permissions, or use elevated privileges to
+write there. Ask for the user's actual allocated VAST path; do not infer it by
+substituting their username. Check write/search access to each output parent
+and compute-node visibility before execution. Check configured cache access
+modes too: a lookup can require writes or SQLite journals. Use operator caches
+only through supported read-only routes; otherwise use the user's writable cache.
+Do not automatically copy a large database or cache to work around permissions.
+
 1. Use the checkout path supplied by the user, or the current checkout when they
    request setup here. Ask if the destination is unspecified. Check Git access
    before cloning `https://github.com/tolstoy-cbb/deepclust-retrieval.git`.

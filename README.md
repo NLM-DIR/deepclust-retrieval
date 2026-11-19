@@ -36,6 +36,11 @@ ask the user before unspecified choices, assumptions or scope changes.
 
 ## Setup
 
+Use your own writable checkout and allocated VAST workspace. The documented
+DeepClust paths under `tolstoy` are read-only inputs for other users. Put your
+environment, skill links, configs, results, logs and writable caches in your
+own directories; see the [workspace instructions](docs/getting-started.md#manual-alternative).
+
 Python 3.11 is the tested interpreter. Install the recorded Python dependencies:
 
 ```bash

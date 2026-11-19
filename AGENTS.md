@@ -7,6 +7,11 @@ When a user asks Codex to install or configure this repository, follow
 setup and verification; do not just return commands for the user to run.
 Reuse existing installations and ask only for missing choices, access or required
 approvals. Setup alone does not authorize database downloads or farm submissions.
+For other users, operator-owned `tolstoy` paths are read-only inputs. Use their
+own writable checkout and explicitly supplied VAST allocation for environments,
+skill links, configs, outputs, logs, temporary work and writable caches. Do not
+change permissions or assume a writable cache supports read-only reuse. Follow
+the ownership checks in the onboarding procedure before executing setup or jobs.
 
 ## First rule: user decisions and database storage
 
