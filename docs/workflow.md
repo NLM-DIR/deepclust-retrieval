@@ -2,6 +2,10 @@
 
 New users: start with the [Codex and repository quickstart](getting-started.md)
 for installation, skill setup, and a small public-NCBI retrieval example.
+For work inside NCBI, start with
+[cbbdev12 and the installed database paths](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases);
+reuse those assets with your account's access. Outside NCBI, follow the
+[separate installation case](getting-started.md#case-2-outside-the-ncbi-perimeter--your-own-installation).
 
 ## Software and data are separate
 

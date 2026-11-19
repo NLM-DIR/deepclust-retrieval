@@ -12,6 +12,7 @@ cache contents are external inputs.
 ## Start here
 
 - **[New user quickstart: Codex, installation, skills and your first retrieval](docs/getting-started.md)**
+- [Inside NCBI: cbbdev12 and installed DeepClust database paths](docs/getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases) · [Outside NCBI](docs/getting-started.md#case-2-outside-the-ncbi-perimeter--your-own-installation)
 - [Already installed Codex? Ask it to set up and use this repository](docs/getting-started.md#let-codex-perform-the-setup)
 - [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
 - [Installation and workflow](docs/workflow.md)

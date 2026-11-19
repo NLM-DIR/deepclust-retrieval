@@ -4,6 +4,28 @@ This workflow runs directly from the shell. **Codex is not required.** It uses
 DIAMOND `blastp` against the existing representative BLAST database, with one SGE
 task per physical volume and a dependent merge job.
 
+## Inside NCBI: use the installed database on cbbdev12
+
+Connect to `cbbdev12.be-md.ncbi.nlm.nih.gov` with your own account and approved
+SSH route. Set the job configuration's `database` field to:
+
+```text
+/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps
+```
+
+This representative alias lists 53 volumes. Reuse it in place, subject to your
+account's read permissions. Use your own writable VAST output directory and
+approved SGE resources. The [NCBI quickstart](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases)
+lists the separate full-database and Parquet paths; neither should replace this
+representative prefix for this example.
+
+## Outside NCBI: supply your own installation
+
+NCBI paths are not portable. Use your own representative BLAST database, tools,
+shared storage and SGE allocation. See the
+[outside-NCBI setup](getting-started.md#case-2-outside-the-ncbi-perimeter--your-own-installation)
+before continuing. The steps below apply to both cases once those inputs exist.
+
 ## 1. Prepare the inputs and software
 
 You need an installed **representative** BLAST database, a protein FASTA with

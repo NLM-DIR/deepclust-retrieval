@@ -6,8 +6,88 @@ can read the procedures, configure jobs, run scripts and explain results. The
 scripts also work without Codex.
 
 **The Git repository contains code and documentation, not the multi-terabyte
-DeepClust databases or the original operator's caches and credentials.** Start
-with a small accession list; the example below does not need DeepClust installed.
+DeepClust databases or the original operator's caches and credentials.** Inside
+NCBI, an existing installation is available through `cbbdev12` and VAST; outside
+NCBI, you need your own data installation. Choose the applicable case below.
+
+## 0. Choose your environment
+
+### Case 1: inside the NCBI perimeter — cbbdev12 and existing databases
+
+Run the commands and Codex on **`cbbdev12.be-md.ncbi.nlm.nih.gov`**, with your own
+NCBI account. From a terminal with approved NCBI network access:
+
+```bash
+ssh YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+```
+
+Replace `YOUR_NCBI_USERNAME`; preserve any gateway options required by your
+normal SSH route. A Mac browser or terminal can be outside the perimeter while
+the actual work runs inside it on `cbbdev12`. This case requires host access,
+read permissions on the data, your own writable shared output location, and
+SGE access for farm searches. Repository membership alone grants none of these.
+
+**Installed data locations** (verified on this host on 2026-11-19):
+
+| Asset | Absolute location | Use |
+|---|---|---|
+| Representative BLAST database **prefix** | `/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps` | DIAMOND representative search; alias lists 53 volumes |
+| Full BLAST database **prefix** | `/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_all_blast/deepclust_all_master` | Direct search of the full BLAST collection, a different search scope |
+| Sequence Parquet directory | `/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet` | Cluster member/sequence retrieval; not a DIAMOND database |
+| Main data directory | `/netmnt/vast01/cbb01/tolstoy/deepclust` | Extracted data, indexes and existing analyses |
+| Existing operator checkout | `/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval` | Reference installation; use your own checkout for changes |
+
+The representative database is **outside the main data directory**. For a
+representative search, put this exact value in your job JSON:
+
+```json
+"database": "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps"
+```
+
+This is a field to insert into `config/shard-search.example.json`, not a complete
+job configuration. Do not append `.pal` and do not substitute the full database.
+Check readability under your own account before configuring the job:
+
+```bash
+test -r /netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps.pal \
+  && echo 'Representative alias is readable'
+```
+
+The launcher also checks the volumes. Reuse the installed database in place;
+do not download or copy it for each user or query. Put results and new caches
+in your own explicitly allocated persistent VAST directory. Read access does
+not authorize changing shared databases or using another user's credentials.
+
+After installing Codex below, you can request:
+
+```text
+I am working inside NCBI on cbbdev12. Set up this repository at [MY_CHECKOUT]
+using docs/codex-onboarding.md. Reuse the installed representative database
+listed in docs/getting-started.md and check my read access. Use [MY_VAST_DIRECTORY]
+for my work. Do not copy or download DeepClust. Check my farm tools; ask for any
+missing job settings. Setup only for now; do not submit a search.
+```
+
+### Case 2: outside the NCBI perimeter — your own installation
+
+If computation runs on a machine without NCBI/VAST access, the paths above and
+NCBI internal services are unavailable. Clone the code with an authorized GitHub
+account, install its dependencies, and supply your own persistent data paths.
+An SGE installation is required for this repository's farm launcher; another
+scheduler requires adaptation, not NCBI queue names copied into its config.
+
+For representative searches, obtain the representative BLAST assets from the
+[DeepClust publisher inventory](https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/index.html)
+or your institution's existing installation. Follow the
+[data installation procedure](workflow.md#software-and-data-are-separate),
+reviewing download size and storage before acquisition. Full-member search and
+cluster expansion need additional assets; they are not prerequisites for a
+representative-only search. No database download is part of automatic code setup.
+
+For a small first task without any DeepClust data, use the public-NCBI accession
+retrieval example in section 4. Select `public_only` for NR when internal ID
+services are unavailable. JGI/IMG and other providers still require their own
+credentials or metadata where specified; installing Codex does not grant access.
 
 ## 1. Install Codex on the machine where you will work
 
@@ -15,7 +95,7 @@ Use a Linux data host for large jobs; a Mac can be your terminal/browser. You
 need Git, Python 3.11, Node.js/npm, repository access, and writable persistent
 storage. GitHub access, Codex access, and source-database logins are separate.
 
-### NCBI Linux hosts
+### Inside NCBI: install on cbbdev12
 
 Follow the internal [Configuring Codex CLI and GitHub Copilot CLI at NCBI](https://confluence.ncbi.nlm.nih.gov/pages/viewpage.action?pageId=622602143)
 guide (source last reviewed October 2026). Codex uses the
@@ -41,8 +121,12 @@ npm install -g @openai/codex@latest
 codex --version
 ```
 
-Keep the `export PATH=...` line in your shell startup file. Outside NCBI, use
-your existing Node.js/npm installation and the same npm command, or another
+Keep the `export PATH=...` line in your shell startup file.
+
+### Outside NCBI
+
+Use your existing Node.js/npm installation and the same npm install command above,
+or another
 method in the [official Codex installation guide](https://github.com/openai/codex#quickstart).
 
 ### Sign in
@@ -57,11 +141,12 @@ For a remote host, leave login running. In a **second terminal on your Mac or
 other local workstation**, forward the callback port:
 
 ```bash
-# Replace the host and BOTH port numbers with your actual host/login port.
-ssh -N -L 1455:localhost:1455 your-user@your-dev-host
+# Inside NCBI: replace the username and BOTH ports with the actual login port.
+ssh -N -L 1455:localhost:1455 YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
 ```
 
-Preserve your normal gateway/SSH options. Open the URL printed by `codex login`
+Outside NCBI, substitute the host where you run Codex. For a local Codex process,
+no SSH tunnel is needed. Preserve your normal gateway/SSH options. Open the URL printed by `codex login`
 in your local browser. Keep the tunnel open until login completes. Then run
 `codex login status`; inside Codex, `/status` shows the active account.
 Where permitted, `codex login --device-auth` is an alternative for headless
