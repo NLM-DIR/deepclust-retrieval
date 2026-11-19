@@ -34,7 +34,9 @@ with gaps. The reporting threshold was permissive for scoring; selection of thes
 
 `query_anchored.compact.tsv` has no header row: column 1 is the aligned sequence
 and column 2 is the original protein ID, separated by a tab. Each protein occupies
-one line, with the query first. Sequence case, insertions and gaps are unchanged
+one line, with the query first and proteins sorted by descending DIAMOND bit
+score (ties: raw score descending, E-value ascending, accession). The A3M and
+score table use the same protein order. Sequence case, insertions and gaps are unchanged
 from the A3M; this is a display/export table, not an A3M file. Lowercase insertions
 retain their original variable lengths, so raw character positions are not
 necessarily query positions.

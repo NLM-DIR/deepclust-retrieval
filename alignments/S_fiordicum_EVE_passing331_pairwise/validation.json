@@ -31,7 +31,9 @@
     "Removing gaps and restoring uppercase reproduces the exact retained subject subsequence."
   ],
   "sha256": {
-    "query_anchored.a3m": "4b4f1bdfdad49f1db273cef4f0174b8ca3de4c8dbf2dc195d37d968ce6ea2a96",
-    "pairwise_alignments.tsv": "49bce233f0610dafb18d4a415815f79d5af19f185a869fceacdfa82014409116"
-  }
+    "query_anchored.a3m": "ecc57c04f5808f89d02f6736490200969db88d16632096ab15ecc0677ff70cf5",
+    "query_anchored.compact.tsv": "c74a230025b825f3e6ef296f949708bd6ae76ac396b93f57d6a8e5ae9b6ff891",
+    "pairwise_alignments.tsv": "70a3a274239fead23c90dca06bb1b131602a72601252002b798cab48be10997c"
+  },
+  "row_order": "Query first; proteins by descending bitscore, descending raw score, ascending E-value, then accession."
 }
