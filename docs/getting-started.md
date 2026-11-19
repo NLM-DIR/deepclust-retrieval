@@ -7,10 +7,10 @@ scripts also work without Codex.
 
 **The Git repository contains code and documentation, not the multi-terabyte
 DeepClust databases or the original operator's caches and credentials.** Inside
-NCBI, an existing installation is available through `cbbdev12` and VAST; outside
-NCBI, you need your own data installation. Choose the applicable case below.
+NCBI, connect directly to `cbbdev12`; outside NCBI, connect through the `ncbi`
+SSH gateway. Both cases use the same server, VAST databases and farm workflow.
 
-## 0. Choose your environment
+## 0. Connect to cbbdev12
 
 ### Case 1: inside the NCBI perimeter — cbbdev12 and existing databases
 
@@ -68,34 +68,39 @@ for my work. Do not copy or download DeepClust. Check my farm tools; ask for any
 missing job settings. Setup only for now; do not submit a search.
 ```
 
-### Case 2: outside the NCBI perimeter — your own installation
+### Case 2: outside the NCBI perimeter — connect through the ncbi gateway
 
-If computation runs on a machine without NCBI/VAST access, the paths above and
-NCBI internal services are unavailable. Clone the code with an authorized GitHub
-account, install its dependencies, and supply your own persistent data paths.
-An SGE installation is required for this repository's farm launcher; another
-scheduler requires adaptation, not NCBI queue names copied into its config.
+From your Mac or other local workstation, connect through the configured `ncbi`
+SSH gateway alias to the same internal server:
 
-For representative searches, obtain the representative BLAST assets from the
-[DeepClust publisher inventory](https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/index.html)
-or your institution's existing installation. Follow the
-[data installation procedure](workflow.md#software-and-data-are-separate),
-reviewing download size and storage before acquisition. Full-member search and
-cluster expansion need additional assets; they are not prerequisites for a
-representative-only search. No database download is part of automatic code setup.
+```bash
+ssh -J YOUR_NCBI_USERNAME@ncbi \
+  YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+```
 
-For a small first task without any DeepClust data, use the public-NCBI accession
-retrieval example in section 4. Select `public_only` for NR when internal ID
-services are unavailable. JGI/IMG and other providers still require their own
-credentials or metadata where specified; installing Codex does not grant access.
+For the original operator, the complete command is:
+
+```bash
+ssh -J tolstoy@ncbi tolstoy@cbbdev12.be-md.ncbi.nlm.nih.gov
+```
+
+`ncbi` is a local SSH gateway alias, not a public hostname to invent or expand.
+Use your approved local SSH configuration and your own username. If the alias
+is not configured, obtain the NCBI connection configuration before connecting.
+
+**Only the connection route differs.** After login, run Codex and the repository
+commands on `cbbdev12`, using the same database paths listed above and your
+account's permissions and farm allocation. Do not install a separate DeepClust
+copy on your Mac or replace the database paths. Continue with the same setup
+instructions below. The Codex browser-login tunnel must also use the gateway.
 
 ## 1. Install Codex on the machine where you will work
 
-Use a Linux data host for large jobs; a Mac can be your terminal/browser. You
-need Git, Python 3.11, Node.js/npm, repository access, and writable persistent
+In both connection cases, install and run Codex on `cbbdev12`; your Mac is the
+terminal/browser. You need Git, Python 3.11, Node.js/npm, repository access, and writable persistent
 storage. GitHub access, Codex access, and source-database logins are separate.
 
-### Inside NCBI: install on cbbdev12
+### Install on cbbdev12
 
 Follow the internal [Configuring Codex CLI and GitHub Copilot CLI at NCBI](https://confluence.ncbi.nlm.nih.gov/pages/viewpage.action?pageId=622602143)
 guide (source last reviewed October 2026). Codex uses the
@@ -123,12 +128,6 @@ codex --version
 
 Keep the `export PATH=...` line in your shell startup file.
 
-### Outside NCBI
-
-Use your existing Node.js/npm installation and the same npm install command above,
-or another
-method in the [official Codex installation guide](https://github.com/openai/codex#quickstart).
-
 ### Sign in
 
 On the machine running Codex:
@@ -145,8 +144,16 @@ other local workstation**, forward the callback port:
 ssh -N -L 1455:localhost:1455 YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
 ```
 
-Outside NCBI, substitute the host where you run Codex. For a local Codex process,
-no SSH tunnel is needed. Preserve your normal gateway/SSH options. Open the URL printed by `codex login`
+Outside NCBI, run the tunnel through the same gateway instead:
+
+```bash
+# Replace the username and BOTH ports with the actual login port.
+ssh -J YOUR_NCBI_USERNAME@ncbi -N -L 1455:localhost:1455 \
+  YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+```
+
+Both tunnels terminate at `cbbdev12`, where `codex login` is running.
+Open the URL printed by `codex login`
 in your local browser. Keep the tunnel open until login completes. Then run
 `codex login status`; inside Codex, `/status` shows the active account.
 Where permitted, `codex login --device-auth` is an alternative for headless

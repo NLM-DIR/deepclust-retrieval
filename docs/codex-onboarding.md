@@ -12,9 +12,11 @@ Establish where computation will run before choosing data paths. For users
 inside NCBI on `cbbdev12`, follow the
 [installed database locations](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases):
 check access under their account and reuse the representative database in place.
-For users outside NCBI, use their own installation and paths; never assume VAST,
-SGE or internal ID-service access. A remote Mac terminal connected to `cbbdev12`
-still runs computation inside NCBI. Ask only if this context is unknown.
+For users connecting from outside NCBI, preserve the `ncbi` SSH gateway route
+to the same `cbbdev12` host, including the browser-login callback tunnel. Both
+cases use the same installed databases and farm workflow; the local Mac is a
+terminal/browser, not a separate data installation. Check the user's permissions
+and allocation in either case. Ask only if the connection context is unknown.
 
 1. Use the checkout path supplied by the user, or the current checkout when they
    request setup here. Ask if the destination is unspecified. Check Git access

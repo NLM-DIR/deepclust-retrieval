@@ -19,12 +19,19 @@ approved SGE resources. The [NCBI quickstart](getting-started.md#case-1-inside-t
 lists the separate full-database and Parquet paths; neither should replace this
 representative prefix for this example.
 
-## Outside NCBI: supply your own installation
+## Outside NCBI: connect through the ncbi gateway
 
-NCBI paths are not portable. Use your own representative BLAST database, tools,
-shared storage and SGE allocation. See the
-[outside-NCBI setup](getting-started.md#case-2-outside-the-ncbi-perimeter--your-own-installation)
-before continuing. The steps below apply to both cases once those inputs exist.
+From your local terminal, connect to the same server:
+
+```bash
+ssh -J YOUR_NCBI_USERNAME@ncbi \
+  YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+```
+
+Use your configured `ncbi` gateway alias and own account. See the
+[outside-NCBI connection instructions](getting-started.md#case-2-outside-the-ncbi-perimeter--connect-through-the-ncbi-gateway).
+Then use the same database prefix, tools and farm procedure below on `cbbdev12`.
+Only the SSH route differs; no separate database installation is needed.
 
 ## 1. Prepare the inputs and software
 
