@@ -40,3 +40,19 @@ score table use the same protein order. Sequence case, insertions and gaps are u
 from the A3M; this is a display/export table, not an A3M file. Lowercase insertions
 retain their original variable lengths, so raw character positions are not
 necessarily query positions.
+
+## Conserved query-position columns
+
+[Monospaced coloured alignment](query_columns.conserved.png) · [Fixed-column text](query_columns.conserved.txt) · [Per-position counts](query_position_conservation.tsv)
+
+These views hide lowercase insertion residues so that all 186 query positions
+line up vertically. The A3M remains unchanged. All 331 proteins contribute equally;
+the query is excluded from the counts. Teal intensity measures the count of the
+most frequent standard amino acid divided by 331, so gaps and unknown residues
+cannot inflate conservation. Grey bars show coverage. Gold stripes and text
+carets mark the ten positions with the highest consensus counts (ties by position).
+The TSV also reports agreement among known residues and coverage separately.
+
+Query position 85 is G in 331/331 proteins. Position 91 is W in all 329 proteins
+covering that position, with two gaps. These are observations within this selected
+set of related sequences, without sequence weighting.
