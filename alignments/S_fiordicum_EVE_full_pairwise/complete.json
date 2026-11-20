@@ -27,23 +27,26 @@
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hits.tsv": "028d99e02bc87a8a986e2bcc41494ec2fd0081fc3cf29964a0b5566e72aa9b4f",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/protein_metadata.tsv": "0cc807a58842cf46f056a79b603c3475acf6f0d2466c44f6f9c645028c2b4c23",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/sequence_validation.json": "a7f74131dd4fec70022d8559bd7515ec05f50951b68df2d07f66c062d74636f5",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/add_clustered_nr.py": "2e627776a9795c48f12a0d8f0c59aefa3ad07751fe68d4c7a3d183a4ca7d96d4"
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/add_clustered_nr.py": "fd1866bd5ddc5afb45a5fbc09055dc67682650fecafafec965f82fb4d50e2ce0",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72"
   },
   "output_sha256": {
-    "query_anchored.a3m": "d92fa18ebaf795869238cf9140fbf55b1ec27a760d78839e7658878f24743d09",
+    "query_anchored.a3m": "6cb528215aeb12e736fcf65ec7d446c90c05592a40257382097f1f4338c2a48d",
     "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
-    "query_anchored.tree.png": "157e0ea2b370f7569e4b50ff3693a7bbfa8e048d4cb086e56234a795fb8142a0",
+    "query_anchored.tree.png": "7343d1c2c147481994cb5d6f43a23c40be51c2bc9f6a139ba5f04f83f1cc35bd",
     "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
     "expected_repr_missing_from_full.tsv": "f2103fac30a6da87365cde3323c3fb73c051afea5c4d83b5871c4b11267b895e",
-    "README.md": "5302f19521692d96132fcbfe308af847524f96a858f5aeff52d950f32bd357c1",
+    "README.md": "50f1a502a50fe3bfaf3832d31f414276059c91bc0b5f67f936e8e056fc34e83c",
     "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
     "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
-    "protein_source_membership.tsv": "9d4ba6aa7a11cbad7723d36a289d78860847c2892c9ee15ff363695489b8a992",
-    "nr_overlap_and_lineage.tsv": "d41667fcbd08b477599d73276fe138c131b450e998d09af0a22fa7fe1496f37a",
+    "protein_source_membership.tsv": "fd64eb7cdfd71126d80cc9ecafeee05281f2a6470bff19f9882c86e9270672d3",
+    "nr_overlap_and_lineage.tsv": "f97e088a4edc24f6697a5e46801f6fe6bf6bb897c533fd91a327d2ce3bf30bd3",
     "ncbi_search_alignments.tsv": "02bf7fb452ceadd5a35f8a540738a085e33667140ca24bba2cba13289ec3810e",
     "nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678",
     "source_intersections.json": "03fe9dc8bd52162b89794b5f6e221b2aba7539bf50e4c4fc363e5a95522128d0",
-    "deepclust_only_validation.json": "bc25fdfdf7ff1b2e89d60591b185cf8cc29b2612d5cb87a9060fc176b7c0b0fe"
+    "deepclust_only_validation.json": "bc25fdfdf7ff1b2e89d60591b185cf8cc29b2612d5cb87a9060fc176b7c0b0fe",
+    "ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72",
+    "ncbi_shared_sequence_validation.json": "10b1e85cecff05e6338fe3f27646fd32e0b96026bb83da6d98e86f909137414b"
   },
   "ncbi_union": {
     "set_sizes": {
@@ -76,7 +79,16 @@
     "Viruses"
   ],
   "plot_pixels": [
-    2484,
+    3538,
     60000
-  ]
+  ],
+  "query_tree_row": 604,
+  "taxonomy_display": {
+    "viral": "official family and subsequent lineage; unassigned family explicitly labelled",
+    "nonviral": "organism and broad group",
+    "one_line_per_protein": true,
+    "query": "yellow full-width row, red star, bold QUERY label",
+    "membership": "four aligned filled/outlined squares with legend",
+    "row_linkage": "continuous guide lines and alternating bands"
+  }
 }

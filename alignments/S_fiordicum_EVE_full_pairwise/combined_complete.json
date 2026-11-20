@@ -1,6 +1,6 @@
 {
   "status": "complete",
-  "receipt_sha256": "303213cdf1a1eba37d7eadb1b5e1f6ede6ce66abc533978bad23de40679d5dd3",
+  "receipt_sha256": "731a6d880a2e459efa09ce78c28f89784dbe0a0558d3325199bf438b6a6dad15",
   "intersection": {
     "set_sizes": {
       "R": 331,

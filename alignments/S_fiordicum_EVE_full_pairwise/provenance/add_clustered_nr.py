@@ -14,24 +14,34 @@ def rank(r):return (-float(r['bitscore']),-float(r['score']),float(r['evalue']),
 
 def draw_tree(tree,R,D,C,N,query_id,display,prefix,output):
  from matplotlib.lines import Line2D
+ from matplotlib.patches import Rectangle
  tree.ladderize();tips=tree.get_terminals();depth=tree.depths();maxx=max(depth.values());labelx=maxx*1.025
  labels={};ys={};y=0
  sets={'R':R,'D':D,'C':C,'N':N};palette={'R':'#009E73','D':'#0072B2','C':'#E69F00','N':'#CC79A7'}
  for t in tips:
-  if t.name==query_id:label=t.name+' [QUERY]'
+  if t.name==query_id:label='▶ QUERY: '+t.name+' ◀'
   else:label=('★ ' if t.name not in R else '')+t.name+('  [GenBank]' if t.name in C|N else '')
-  if t.name in display:label+='\n'+'\n'.join(textwrap.wrap(display[t.name],width=210,break_long_words=False,break_on_hyphens=False))
+  if t.name in display:label+=' — '+display[t.name]
   labels[t.name]=label;n=label.count('\n')+1;ys[t]=y+(n-1)/2;y+=n+.3
  for t in tree.get_nonterminals(order='postorder'):ys[t]=(ys[t.clades[0]]+ys[t.clades[-1]])/2
  height=max(12,y*.17+3.6);fig=plt.figure(figsize=(26,height));bottom=1/height;plotheight=1-4/height
  ax=fig.add_axes([.035,bottom,.25,plotheight]);marks=fig.add_axes([.30,bottom,.055,plotheight]);labels_ax=fig.add_axes([.37,bottom,.62,plotheight])
+ for axis in [ax,marks,labels_ax]:axis.set_facecolor('none')
+ for row_index,t in enumerate(tips):
+  center=bottom+plotheight*(y-ys[t])/(y+1);bandheight=plotheight*1.3/(y+1)
+  shade='#FFE680' if t.name==query_id else ('#EEF3F7' if row_index%2==0 else '#FFFFFF')
+  fig.add_artist(Rectangle((.035,center-bandheight/2),.955,bandheight,transform=fig.transFigure,facecolor=shade,edgecolor='none',zorder=-10))
+  start=.035+.25*(depth[t]+maxx*.015)/(labelx+maxx*.015)
+  fig.add_artist(Line2D([start,.367],[center,center],transform=fig.transFigure,color='#A7B3BC',linewidth=.45,zorder=-5))
+ query_tip=next(t for t in tips if t.name==query_id)
+ for axis in [ax,marks,labels_ax]:axis.axhspan(ys[query_tip]-.6,ys[query_tip]+.6,color='#FFE680',zorder=0)
  for t in tree.find_clades():
   if t.clades:
    ax.plot([depth[t]]*2,[ys[t.clades[0]],ys[t.clades[-1]]],color='#6c7880',lw=.65)
-   for child in t.clades:ax.plot([depth[t],depth[child]],[ys[child]]*2,color='#0072B2' if child.name==query_id else '#6c7880',lw=.75)
+   for child in t.clades:ax.plot([depth[t],depth[child]],[ys[child]]*2,color='#C5162E' if child.name==query_id else '#6c7880',lw=2 if child.name==query_id else .75)
  for t in tips:
-  ax.plot([depth[t],labelx],[ys[t]]*2,color='#d6dce0',lw=.35,ls=':')
-  labels_ax.text(0,ys[t],labels[t.name],va='center',ha='left',fontfamily='DejaVu Sans Mono',fontsize=8,color='#0072B2' if t.name==query_id else '#243440',clip_on=False,linespacing=1.3)
+  labels_ax.text(0,ys[t],labels[t.name],va='center',ha='left',fontfamily='DejaVu Sans Mono',fontsize=10.5 if t.name==query_id else 8,fontweight='bold' if t.name==query_id else 'normal',color='#A4001D' if t.name==query_id else '#243440',clip_on=False,linespacing=1.3)
+  if t.name==query_id:ax.scatter(depth[t],ys[t],s=130,marker='*',color='#C5162E',edgecolors='white',linewidths=.5,zorder=5)
   if t.name!=query_id:
    for i,(key,group) in enumerate(sets.items()):
     present=t.name in group
@@ -42,7 +52,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output):
  for tick,key in zip(marks.get_xticklabels(),sets):tick.set_color(palette[key]);tick.set_fontweight('bold')
  for spine in marks.spines.values():spine.set_visible(False)
  labels_ax.set_xlim(0,1);labels_ax.set_ylim(y,-1);labels_ax.axis('off')
- labels_ax.text(0,1.001,'ACCESSION / TAXONOMY',transform=labels_ax.transAxes,fontsize=10,color='#596b78',va='bottom')
+ labels_ax.annotate('ACCESSION / TAXONOMY',xy=(0,1),xycoords='axes fraction',xytext=(0,9),textcoords='offset points',fontsize=10,color='#596b78',va='bottom')
  fig.text(.035,1-.25/height,'S. fiordicum EVE — DeepClust, ClusteredNR and full NR',fontsize=19,weight='bold',va='top',color='#182c3b')
  fig.text(.035,1-.68/height,f'{len(R|D|C|N):,} unique proteins + query; R={len(R):,}, D={len(D):,}, C={len(C):,}, N={len(N):,}. Full NR ∩ full DeepClust: {len(N&D):,}.',fontsize=12,va='top',color='#425463')
  descriptions={'R':'R — representative-derived hits','D':'D — full DeepClust hits','C':'C — ClusteredNR hits','N':'N — full NR hits'}
@@ -50,8 +60,8 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output):
  handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='white',markeredgecolor='#b7c1c8',label='Outlined square — absent'))
  fig.legend(handles=handles,loc='upper left',bbox_to_anchor=(.03,1-1.05/height),ncol=5,frameon=False,fontsize=10,handletextpad=.55,columnspacing=2)
  fig.text(.035,1-1.57/height,'Filled square = present. Each row has four aligned membership cells. GenBank includes overlaps; ★ = outside R. Query has no membership cells.',fontsize=10,va='top',color='#425463')
- fig.text(.035,1-1.95/height,'Viral prefix omitted: '+('; '.join(prefix) or '(none)')+'. Nonviral labels: organism and broad group.',fontsize=10,va='top',color='#425463')
- fig.text(.035,1-2.33/height,'Unrooted exploratory tree; 186 query-position columns. No protein titles or taxon IDs in labels.',fontsize=10,va='top',color='#425463')
+ fig.text(.035,1-1.95/height,'Viral lineage starts at family; unassigned families are labelled explicitly. Nonviral labels: organism and broad group.',fontsize=10,va='top',color='#425463')
+ fig.text(.035,1-2.33/height,f'QUERY: yellow row and red star; row {tips.index(query_tip)+1:,} of {len(tips):,}, approximately {100*ys[query_tip]/y:.0f}% down. Unrooted; 186 query positions.',fontsize=10,va='top',color='#425463')
  dpi=min(150,60000/height);fig.savefig(output,dpi=dpi,facecolor='white');plt.close(fig)
  return dpi,height
 
@@ -96,9 +106,12 @@ def main(config):
   if len(set(levels))!=1:break
   prefix.append(levels[0])
  display={};new=set();records=[];accession_to_union={};chosen_rows=[]
+ family_file=o/'ncbi_family_lineages.tsv'
+ families={r['accession']:r['family_lineage'] for r in csv.DictReader(family_file.open(),delimiter='\t')}
+ inputs.append(family_file)
  for a,r in sorted(hits.items(),key=lambda x:(rank(x[1]),x[0])):
   m=metadata[a];lineage=[x.strip() for x in m['taxonomy_lineage'].split(';')];group=lineage[0]
-  if group=='Viruses':label='; '.join(lineage[len(prefix):]);broad='virus'
+  if group=='Viruses':label=families[a];broad='virus'
   else:
    broad='fungus' if 'Fungi' in lineage else ('animal' if 'Metazoa' in lineage else ('plant' if 'Viridiplantae' in lineage else ('bacteria' if group=='Bacteria' else ('synthetic construct' if 'artificial sequences' in lineage else group.lower()))))
    label=m['organism']+' — '+broad
@@ -140,11 +153,11 @@ def main(config):
 
 [Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
 
-Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **{len(union)} unique proteins plus the query**. Full NR and full DeepClust share **{len(N&D)} accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
+Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Every protein occupies one row: branch endpoint, four square columns, accession and taxonomy. Guide lines and alternating row bands make the correspondence explicit. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **{len(union)} unique proteins plus the query**. Full NR and full DeepClust share **{len(N&D)} accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
 
-All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query is blue. R-only proteins are displayed in the union but **never added to the original full-search results**.
+All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a yellow highlight across its row, a red star at its tip and a bold QUERY label; its location is stated in the header. R-only proteins are displayed in the union but **never added to the original full-search results**.
 
-Viral lineage is visible next to the accession, omitting the common prefix **{'; '.join(prefix)}**. Nonviral labels show organism and broad group only. Full lineages remain in the TSV; no protein titles or taxon IDs are included in displayed labels or lineage tables.
+Accession and taxonomy are displayed on one line. Viral lineage starts at the officially ranked family; records without an assigned family are labelled explicitly. Nonviral labels show organism and broad group only. Full lineages remain in the TSV; no protein titles or taxon IDs are included in displayed labels or lineage tables.
 
 The exact accession/version is compared after removing DeepClust's `NR_` prefix. Different versions remain distinct. Comparisons use primary BLAST subject accessions, not expansion of all alternate NR defline aliases, and do not deduplicate different accessions by sequence.
 
