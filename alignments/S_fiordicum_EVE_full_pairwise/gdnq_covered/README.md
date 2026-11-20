@@ -1,6 +1,6 @@
 # Gap-free GDNQ-region subset
 
-[Tree PNG](query_anchored.tree.png) · [Alignment PNG](query_columns.conserved.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Exact-GDNQ alignment](../gdnq_exact/README.md) · [Full results](../README.md)
+[Tree PNG](query_anchored.tree.png) · [Alignment PNG](query_columns.conserved.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [xD[DN]x alignment and tree](../gdnq_exact/README.md) · [Full results](../README.md)
 
 Retains **1,851 proteins plus S_fiordicum_EVE**, removing 127 of the original
 1,978 proteins. Every retained protein has a non-gap residue at each query
@@ -31,7 +31,7 @@ All full-set figures and source observations remain unchanged.
 | query_anchored.tree.png | New subset tree with family/source annotations and hit-strength bars. |
 | query_columns.conserved.png | Separate subset alignment, conserved residues highlighted, ordered by the new tree. |
 | query_position_conservation.tsv | Recomputed counts and frequencies for all 186 query positions. |
-| filter_decisions.tsv | Every original protein, source membership/name, its residues at 116–119, and gap-free/exact filter flags; also identifies every excluded protein. |
+| filter_decisions.tsv | Every original protein, source membership/name, its residues at 116–119, and gap-free/exact-GDNQ/xD[DN]x filter flags; also identifies every excluded protein. |
 | tree.log | FastTree model, likelihood and convergence diagnostics. |
 | plot_config.json | Explicit alignment-rendering paths and subset caption; external paths identify the original rendering location. |
 | complete.json | Counts, checksums, command, score scale and validation that retained rows and the full-set artifacts were unchanged. |

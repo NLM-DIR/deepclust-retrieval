@@ -6,38 +6,38 @@
     119
   ],
   "query_motif": "GDNQ",
-  "selection": "Filter: exactly GDNQ at query positions 116\u2013119. All 186 query columns retained.",
+  "selection": "Filter: xD[DN]x at query positions 116\u2013119; x = any non-gap residue. All 186 query columns retained.",
   "original_proteins": 1978,
-  "retained_proteins": 1732,
-  "removed_proteins": 246,
+  "retained_proteins": 1838,
+  "removed_proteins": 140,
   "query_retained": true,
   "sequences_and_headers_unchanged": true,
   "full_186_columns_retained": true,
   "lowercase_insertions_preserved_in_a3m": true,
   "alignment_validation": {
-    "proteins": 1732,
-    "rows": 1733,
-    "query_row": 437,
+    "proteins": 1838,
+    "rows": 1839,
+    "query_row": 492,
     "columns": 186,
     "tree_order_verified": true,
     "headers_and_sequences_unchanged": true,
     "top10_query_positions": [
+      58,
       82,
       84,
       85,
       88,
       89,
       91,
-      116,
       117,
       118,
       119
     ],
     "png_pixels": [
       3030,
-      43785
+      46435
     ],
-    "row_order_sha256": "09f9e95ede32ab5e24f978dae79cd4f1a925f2883bed3184f1995f8d0780f44e"
+    "row_order_sha256": "5c8d3e752ba4f0906dbc4b14dbfb90ed76a608494e3c17c69aeab437a7995838"
   },
   "source_input_sha256": {
     "query_anchored.a3m": "484677c3b2ec65fefbe3294dddec955a9af03bafa380bcb8d14ee0bef2f0f06e",
@@ -50,28 +50,28 @@
     "nr_overlap_and_lineage.tsv": "8c2a0942d454641cbd1ac8c7949a4fe43f221a8e5daa6d06502da7b81c2317ad",
     "ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72"
   },
-  "config_sha256": "7b44d9e4b5e77600b806999733780ebb697e9550c4c9ca50c92c6cdaa3be2f7c",
-  "script_sha256": "162843303db458f0e35f2047453300ba1d879702506a9ad353c482876f6cf8b1",
+  "config_sha256": "622e1925ca3ec81842412031bd5e29a43ba12fe30a1d295982a6e39c4353bf86",
+  "script_sha256": "29d9acb1213e9caf389364a0d839271acb22dc29ea33dd96d8be20427484148d",
   "plot_scripts_sha256": {
     "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/add_clustered_nr.py": "35ea3dba6afef39b49e5ee3ea55b35c95124eeb6c226e61fc6ca7220464721cb",
     "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/plot_alignment.py": "9f18dbceacb162577b5900fc0b2c1c43f9f4b53ea2c7d916979a36bc5719232f"
   },
   "source_memberships": {
-    "R": 201,
-    "D": 1427,
-    "C": 223,
-    "N": 1015
+    "R": 280,
+    "D": 1528,
+    "C": 228,
+    "N": 1019
   },
   "row_order": "Exact order of this subset\u2019s independently inferred tree",
   "output_sha256": {
-    "plot_config.json": "930ae76fabb95bf8c4ec52861210c895315a76748e4e32d1c4ce6b48704d457c",
-    "query_anchored.a3m": "a9f0e397e1b537ef62e2a092f083c8dbb5ab8d727c1781bdac9f6d61305d75de",
-    "query_columns.conserved.png": "91da4ba5cba17386e1b3dd7f6939e07c02d5bab6bd6d4e4941ab39503a6549ea",
-    "query_position_conservation.tsv": "2f1992f6a9575b3f5b4c019286e95fd192c13c56b8ad149f4512748b5e1ce337",
-    "README.md": "defc17771161bcff0c631de0d9b3b36cf0b7bf955cb02859c77a47b1d19d294d",
-    "query_anchored.tree.nwk": "726a87301e125b77c4e94420863367cf226ce484ada0cca57908c67ef53856a0",
-    "query_anchored.tree.png": "d96aba9aead369de4db7eb8f1421d6d56a06a8ae6d8f407ff961f5c9c94bd39d",
-    "tree.log": "b28fda416e02073c41040d4bbde675ea049512b8eb08bfa1989f2fe4e7e8d74f"
+    "plot_config.json": "90c58982359581868b8e2066066fc50380b97b72e8b2014d39888d0f5c112634",
+    "query_anchored.a3m": "5b98d6f376c8848791f53c71f92d8c4d156122c2880deea0e32e587a657da898",
+    "query_columns.conserved.png": "834f166fe6efbe7b7cdf2b198b0c2591eacf6dfe99f2e2a330ea2e860a9d189f",
+    "query_position_conservation.tsv": "2fed01f611c28eb20b162b7c2baad53d8cd712f381d3e7ac5623b6995cb980d8",
+    "README.md": "bcc2d76f62acc7a8a42c64cd1959401f694b83fb24789ecdf25f32ae7e4cd19d",
+    "query_anchored.tree.nwk": "141e81d3c09340d8ae7834430120037cc65c42a7ecd46dd89153bd814a59cffc",
+    "query_anchored.tree.png": "9b310b74c2f28cc57bcfcb871441008272d0fe520eb49b5ba578713356f50e90",
+    "tree.log": "36a76798bb4f361fea9a216c651029922dcf61aced9fb10153c2e9f3e53350a5"
   },
   "fasttree_command": [
     "/usr/local/fasttree/2.1.4/bin/FastTree",
@@ -81,10 +81,24 @@
   ],
   "fasttree_model": "JTT+CAT20",
   "tree_inferred_anew_not_pruned": true,
-  "tree_tips": 1733,
+  "tree_tips": 1839,
   "bit_score_range": [
     39.3,
     71.2
   ],
-  "query_strength": 1.0
+  "query_strength": 1.0,
+  "motif_pattern": "xD[DN]x",
+  "motif_regex": "[^-]D[DN][^-]",
+  "expansion_from_exact_GDNQ": {
+    "previous_proteins": 1732,
+    "previous_a3m_sha256": "a9f0e397e1b537ef62e2a092f083c8dbb5ab8d727c1781bdac9f6d61305d75de",
+    "added_proteins": 106,
+    "removed_proteins": 0,
+    "added_motif_counts": {
+      "ADNQ": 101,
+      "GDNH": 2,
+      "GDNI": 1,
+      "GDNV": 2
+    }
+  }
 }

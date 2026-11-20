@@ -39,8 +39,8 @@ publishing regenerated data, and update output hashes afterward.
 | [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the intersection PNG, full alignment and final tree as consecutive plates; validates and writes its scoped report outputs for review. |
 | [plot_alignment.py](plot_alignment.py) | Reorder A3M rows to the displayed Newick tree order without changing headers/residues; render the full monospaced alignment PNG and export per-position conservation counts. Explicit --config supplies paths and fonts. |
 | [plot_intersections.py](plot_intersections.py) | Recount the four source sets, verify the exclusive intersections and diagram geometry, and render source_intersections.png. Requires NumPy and matplotlib. |
-| [filter_gdnq.py](filter_gdnq.py) | One-time coverage filter for query positions 116–119: gap-free and exact-GDNQ A3Ms, a fresh FastTree inference for each subset, and separate PNGs using the existing renderers. Validates every retained sequence/header and preserves the full-set artifacts. |
-| [gdnq_filter.json](gdnq_filter.json) | Explicit motif positions, expected subset counts, source/output paths, renderer paths and FastTree settings for this filter. |
+| [filter_gdnq.py](filter_gdnq.py) | One-time coverage filter for query positions 116–119: gap-free and configured-motif A3Ms, a fresh FastTree inference for each subset, and separate PNGs using the existing renderers. Validates every retained sequence/header and preserves the full-set artifacts. |
+| [gdnq_filter.json](gdnq_filter.json) | Explicit motif positions, explicit xD[DN]x regex, expected subset counts, source/output paths, renderer paths and FastTree settings for this filter. |
 | [config.json](config.json) | Original external paths, executables, search/alignment settings and family-color palette. Copy and edit for another workspace; it is not a portable default configuration. |
 | [clustered_nr_search.json](clustered_nr_search.json) | Exact remote BLAST command, output schema, query fingerprint and database nr_cluster_seq for the completed ClusteredNR search. |
 | [full_nr_search.json](full_nr_search.json) | Equivalent command/schema/query provenance for the completed remote full-NR search against nr. |
@@ -90,7 +90,10 @@ Newick, A3M, source scores, memberships and row order after this display change.
 Run `filter_gdnq.py gdnq_filter.json` only with fresh output subdirectories.
 It strips lowercase insertions only to locate the 186 query-aligned positions;
 filtering uses positions 116–119. Gap-free allows any residue at all four
-positions; exact requires GDNQ in those four aligned columns. All columns,
+positions. The motif subset currently uses the configured regex `[^-]D[DN][^-]`
+for xD[DN]x, replacing the previous exact-GDNQ rule. It keeps the `gdnq_exact`
+directory name to preserve URLs. The full decision table retains exact-GDNQ
+flags alongside pattern matches and marks the 106 additions. All columns,
 original headers and lowercase insertion residues remain in each retained A3M
 row. FastTree is rerun independently on each subset with the original seed/model,
 not obtained by pruning the original tree. Each alignment follows its own

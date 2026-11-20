@@ -8,7 +8,7 @@ ClusteredNR (C) and full NR (N). The 331 R proteins remain in this combined
 alignment and in its membership table; a separate R-only tree is unnecessary.
 
 Additional GDNQ subsets preserve these full-set results: a gap-free coverage
-subset and an exact-GDNQ subset, each with its own newly inferred tree. The existing
+subset and an xD[DN]x motif subset, each with its own newly inferred tree. The existing
 scientific PDF describes the full set; subset methods and validation are in
 the linked subset directory guides.
 
@@ -16,7 +16,7 @@ the linked subset directory guides.
 |---|---|
 | [Final results](../alignments/S_fiordicum_EVE_full_pairwise/README.md) | Combined A3M, Newick, tree, full-alignment and intersection PNGs; per-protein memberships, scores, lineages and validation. Its README describes every immediate file. |
 | [Gap-free GDNQ subset](../alignments/S_fiordicum_EVE_full_pairwise/gdnq_covered/README.md) | 1,851 proteins plus query; new FastTree and separate alignment/tree PNGs. |
-| [Exact-GDNQ subset](../alignments/S_fiordicum_EVE_full_pairwise/gdnq_exact/README.md) | 1,732 proteins plus query; A3M plus independently inferred tree and alignment/tree PNGs. |
+| [xD[DN]x motif subset](../alignments/S_fiordicum_EVE_full_pairwise/gdnq_exact/README.md) | 1,838 proteins plus query; updated in place from exact GDNQ, adding 106 proteins, with its own alignment/tree PNGs. |
 | [Provenance](../alignments/S_fiordicum_EVE_full_pairwise/provenance/README.md) | Analysis, plotting and report scripts, explicit configuration and NCBI search/validation records. Its README describes every file, required external inputs and publication instructions. |
 
 ## Report files

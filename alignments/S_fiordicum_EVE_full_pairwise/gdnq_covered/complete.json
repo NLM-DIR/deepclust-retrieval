@@ -77,7 +77,7 @@
   ],
   "query_strength": 1.0,
   "output_sha256": {
-    "filter_decisions.tsv": "5670a2b4fbe87827d1ce7b8e8203a2ed1838dd202fb7e4b93c7917559a6e908e",
+    "filter_decisions.tsv": "d3b909965f8a299a2cb0bfed972c3da3b134b6aec6ee4d3b7bd7b8323c679204",
     "plot_config.json": "4c367bd0be04ea1b828f481773f44292707b579fb18b79656ecaba62ef7f98d0",
     "query_anchored.a3m": "3802b97fb3028c4048ca8757516960d514c03c796a71225df4f4e767460f7e7f",
     "query_anchored.tree.nwk": "3fcb3b2f7cdfdabd6ab5c3e75e1b932d49d1f115fc89a58eef06363a9f77a320",
@@ -85,6 +85,11 @@
     "query_columns.conserved.png": "806a0a54161beb60eaf2097abc88191743bcd95d9d9744fc8f976360eda6ead1",
     "query_position_conservation.tsv": "190da884e9474111876e5e96ba51197103ef89cfccd79c711a6b1a8cf695f2c3",
     "tree.log": "9f1b9f075b79d8060d151c4b014b079a38cb72eca4b7a318ea93cc97adf77e5a",
-    "README.md": "c1fdbcee8bb6f0e2adc99f4824cf6683cf2849881c5ae9eb5111f96c6ae1c9d7"
+    "README.md": "34e7226d09ee2466044cd862c586c42153deaedcfc403c623e1a1e5882e5b56c"
+  },
+  "additional_filter_decision_columns": {
+    "pattern": "xD[DN]x",
+    "matching_proteins": 1838,
+    "added_vs_exact_GDNQ": 106
   }
 }

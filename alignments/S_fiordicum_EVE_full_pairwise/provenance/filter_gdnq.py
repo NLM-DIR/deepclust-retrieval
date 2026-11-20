@@ -4,6 +4,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -69,24 +70,26 @@ def main(config_path):
         window = project(by_id[row['protein_id']])[start:end]
         decisions.append({**row, 'query_positions': f'{start+1}-{end}',
             'aligned_residues': window, 'gap_free': int('-' not in window),
-            'exact_motif': int(window == c['motif'])})
+            'exact_motif': int(window == c['motif']),
+            'pattern_match': int(re.fullmatch(c['pattern_regex'], window) is not None),
+            'added_by_pattern': int(re.fullmatch(c['pattern_regex'], window) is not None and window != c['motif'])})
     covered = {r['protein_id'] for r in decisions if r['gap_free']}
-    exact = {r['protein_id'] for r in decisions if r['exact_motif']}
-    assert exact <= covered
+    pattern = {r['protein_id'] for r in decisions if r['pattern_match']}
+    assert pattern <= covered
     assert len(covered) == c['expected_gap_free_proteins']
-    assert len(exact) == c['expected_exact_proteins']
+    assert len(pattern) == c['expected_pattern_proteins']
     folders = {key: output/key for key in ['gdnq_covered', 'gdnq_exact']}
     for folder in folders.values():
         folder.mkdir(exist_ok=False)
     with (folders['gdnq_covered']/'filter_decisions.tsv').open('w') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(decisions[0]), delimiter='\t', lineterminator='\n')
         writer.writeheader(); writer.writerows(decisions)
-    for key, selected in [('gdnq_covered', covered), ('gdnq_exact', exact)]:
+    for key, selected in [('gdnq_covered', covered), ('gdnq_exact', pattern)]:
         with (folders[key]/'query_anchored.a3m').open('w') as handle:
             for record in records:
                 if record.id == query or record.id in selected:
                     handle.write('>'+record.description+'\n'+str(record.seq)+'\n')
-    for key, selected in [('gdnq_covered', covered), ('gdnq_exact', exact)]:
+    for key, selected in [('gdnq_covered', covered), ('gdnq_exact', pattern)]:
         folder = folders[key]
         command, scores = infer_tree(c, source, folder, records, selected, members, c['tree_titles'][key])
         pc = {'repository': str(output), 'repository_result_path': key,
@@ -104,7 +107,7 @@ def main(config_path):
         for r in new_records:
             if r.id == query: continue
             window = project(r)[start:end]
-            assert ('-' not in window) if key == 'gdnq_covered' else (window == c['motif'])
+            assert ('-' not in window) if key == 'gdnq_covered' else (re.fullmatch(c['pattern_regex'], window) is not None)
         receipt = {'status':'complete', 'query_id':query, 'query_positions':[start+1,end],
             'query_motif':c['motif'], 'selection':c['captions'][key],
             'original_proteins':len(members), 'retained_proteins':len(selected),
