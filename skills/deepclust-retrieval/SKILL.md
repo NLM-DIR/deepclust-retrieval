@@ -214,6 +214,13 @@ missing mappings rather than inventing nucleotide sequences.
 
 ## Representative search database operations
 
+For the NCBI shell-only representative-search tutorial, use the external example
+configuration's `scheduler.project: unified`, `scheduler.queue: unified` and
+`scheduler.parallel_environment: multicore`. Preserve user overrides; do not
+embed these site defaults in launcher code. See the
+[NCBI SGE defaults and discovery memo](references/batch-protocol.md#ncbi-sge-search-defaults-and-discovery)
+for live option/access checks and the corresponding tutorial.
+
 For all centroids, distinguish `deepclust_reps_blast.tar.zst.000` through `.005` from `deepclust_all_blast.tar.zst.*`, which contains the much larger all-member database. The representative FASTA is split into `centroids.dedup.faa.zst.00` through `.04`. These are split streams: concatenate in numeric order before zstd decompression; an individual part is not an independently compressed database.
 
 Acquisition manifests and configured database roots:

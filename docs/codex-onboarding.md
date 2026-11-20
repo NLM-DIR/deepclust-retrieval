@@ -119,3 +119,10 @@ When the user requests a real task next, read the relevant provider skill or
 and configured resources, and execute within that scope. Ask only for information
 or approval still missing; do not make the user repeat manual setup steps that
 Codex has already completed.
+
+For the NCBI representative-search walkthrough, the example configuration uses
+`scheduler.project: unified`, `scheduler.queue: unified` and
+`scheduler.parallel_environment: multicore`. Preserve explicit user overrides.
+Inspect the live project/queue access rules and quotas using the
+[SGE options section](search-representatives.md#ncbi-sge-project-queue-and-alternatives)
+before submission; keep these site defaults in configuration rather than code.

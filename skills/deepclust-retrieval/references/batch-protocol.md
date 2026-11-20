@@ -33,6 +33,25 @@ Do not use a local-scratch database for a VAST performance comparison.
 
 Ask before turning a one-time task into reusable tooling. Use a one-time procedure unless reusable code is explicitly requested; remove disposable code after the requested result is verified when instructed.
 
+## NCBI SGE search defaults and discovery
+
+The shell-only representative-search walkthrough uses
+`config/shard-search.example.json`: default project `unified`, queue `unified`,
+and parallel environment `multicore`. These NCBI defaults are external settings,
+not launcher fallbacks. Preserve explicit account/task overrides. The `unified`
+queue accepts project `unified` and supports `multicore`; check the live farm
+before submission because access rules and availability can change.
+
+Use `qconf -sprjl`, `qconf -sql` and `qconf -spl` to discover project, queue and
+parallel-environment names. Inspect selected entries with `qconf -sprj NAME`,
+`qconf -sq NAME` and `qconf -sp NAME`; inspect named access lists with
+`qconf -su NAME`. Check accepted projects, access/exclusion lists, PE support
+and applicable limits using `qquota -u "$USER"`. Inventory membership is not
+proof of account permission, and quota headroom is not a free-slot guarantee.
+These checks do not submit jobs. The repository's `docs/search-representatives.md`
+explains the settings for users working without Codex; `docs/codex-onboarding.md`
+directs Codex to the same configuration and checks. Keep both routes consistent.
+
 ## First requirement: efficient batch processing
 
 The user's first implementation requirement is efficient batch processing of

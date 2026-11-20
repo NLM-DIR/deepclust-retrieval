@@ -86,7 +86,9 @@ your copied JSON before submission:
 | `diamond`, `python` | Absolute executable paths available on compute nodes |
 | `output_root`, `run_prefix` | Durable result parent directory and a descriptive run name |
 | `threads` | CPU slots per shard |
-| `scheduler.project`, `queue`, `parallel_environment` | Names valid for your SGE account |
+| `scheduler.project` | NCBI default: `unified` (`qsub -P unified`) |
+| `scheduler.queue` | NCBI default: `unified` (`qsub -q unified`) |
+| `scheduler.parallel_environment` | NCBI default: `multicore` (`qsub -pe multicore THREADS`) |
 | `scheduler.worker_resources`, `merge_resources` | Site-approved time and memory requests |
 | `scheduler.max_parallel_jobs` | Your allowed number of concurrent shards |
 | `resource_monitor` | Available timing command, such as `/usr/bin/time -v` |
@@ -101,6 +103,43 @@ universal allocation. Requested slots can reach `threads × max_parallel_jobs`,
 bounded by the number of volumes. Check account limits, memory, output size and
 file count before submitting. DIAMOND intermediate scratch follows each worker's
 `TMPDIR` when supplied by SGE; the reference database is read in place.
+
+### NCBI SGE project, queue and alternatives
+
+The copied template already sets `scheduler.project` and `scheduler.queue` to
+`unified`, with `parallel_environment` set to `multicore`. Keep these for this
+NCBI walkthrough unless your account or task requires a different allocation.
+The launcher passes the project and queue to both the worker array and merge
+job; the parallel environment applies to the threaded workers.
+
+A **project** identifies the scheduling/accounting allocation; a **queue**
+selects eligible execution resources. Their names are separate settings, even
+though both are `unified` here. The NCBI `unified` queue accepts the `unified`
+project and supports `multicore`.
+
+Inspect the farm's current options from `cbbdev12`:
+
+```bash
+qconf -sprjl             # List project names
+qconf -sql               # List queue names
+qconf -spl               # List parallel environments
+qconf -sprj unified      # Project configuration, including access lists
+qconf -sq unified        # Queue configuration, accepted projects and PEs
+qconf -sp multicore      # Parallel environment configuration
+qquota -u "$USER"        # Applicable resource-quota rules and current usage
+```
+
+To inspect another listed option, substitute its name in `qconf -sprj NAME` or
+`qconf -sq NAME`. Check project access lists (`acl`/`xacl`), queue access lists
+(`user_lists`/`xuser_lists`), accepted projects (`projects`/`xprojects`) and
+parallel environments (`pe_list`). Inspect a named access list with
+`qconf -su ACL_NAME`. A name appearing in the inventory does not establish that
+your account may use it, and quota output is not a guarantee of immediately
+available slots. Keep concurrency and resource requests within your allocation.
+
+These are read-only inspection commands. Other SGE installations may use
+different names; override them in your copied JSON. Scheduler defaults belong
+in configuration, not in the Python launcher.
 
 Validate JSON syntax:
 

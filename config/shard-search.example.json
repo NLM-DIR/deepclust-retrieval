@@ -21,8 +21,8 @@
   },
   "scheduler": {
     "qsub": "qsub",
-    "project": "your-project",
-    "queue": "your-queue",
+    "project": "unified",
+    "queue": "unified",
     "shell": "/bin/bash",
     "parallel_environment": "multicore",
     "worker_resources": "h_rt=04:00:00,h_vmem=4G,m_mem_free=2G",
