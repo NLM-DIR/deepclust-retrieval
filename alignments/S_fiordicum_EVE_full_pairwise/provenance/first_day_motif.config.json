@@ -1,0 +1,29 @@
+{
+  "source_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
+  "source_prefix": "combined_days_motif",
+  "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/first_day_motif",
+  "prefix": "first_day_motif",
+  "query1": "S_fiordicum_EVE",
+  "excluded_query": "I_unifasciatus_EVE",
+  "expected_proteins": 1836,
+  "expected_columns": 186,
+  "motif_regex": "[^-]D[DN][^-]",
+  "motif_start": 116,
+  "motif_end": 119,
+  "fasttree": "/usr/local/fasttree/2.1.4/bin/FastTree",
+  "seed": 42,
+  "tree_renderer": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/combined_days_plot_tree.py",
+  "family_colors": {
+    "Filoviridae": "#1565C0",
+    "Mymonaviridae": "#8E24AA",
+    "Rhabdoviridae": "#C45100",
+    "Lispiviridae": "#00796B",
+    "Xinmoviridae": "#B51C63",
+    "Paramyxoviridae": "#6D6411",
+    "Artoviridae": "#655044",
+    "Nyamiviridae": "#a68532"
+  },
+  "report_font_dir": "/usr/share/fonts/dejavu",
+  "figure_title": "First day only \u2014 S_fiordicum_EVE; xD[DN]x motif",
+  "render_dpi": 88.35327172165184
+}

@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "proteins": 1836,
+  "rows": 1837,
+  "query": "S_fiordicum_EVE",
+  "excluded_query": "I_unifasciatus_EVE",
+  "excluded_second_day_additions": 1214,
+  "motif_regex": "[^-]D[DN][^-]",
+  "motif_positions": [
+    116,
+    119
+  ],
+  "all_proteins_motif_verified": true,
+  "columns": 186,
+  "query_row": 486,
+  "fasttree_command": [
+    "/usr/local/fasttree/2.1.4/bin/FastTree",
+    "-nopr",
+    "-seed",
+    "42"
+  ],
+  "input_stream_sha256": "b4930f4883ab67ba56d91bd6df6be937381341b02d53917db709dd8da1fd0bfa",
+  "input_sha256": {
+    "a3m": "4ab88778c23936ffb856ae6be257b30e8c89d6d4b8f3277e72af956e8a45612a",
+    "membership.tsv": "cde30a1f118141e2cff76ba37359bb76a131bd0026b802582d71858909363e72",
+    "full_proteins.faa": "a351529fe117fabc87cf8e43ec94fd6e85cbce1a23463919aaeadf9f29d5e0f4",
+    "scores.tsv": "06e197cadc9ae2af3c1e12e95159ace7ba4b48fbefdfd15e8fe9b277319002c3",
+    "plot_data.json": "546f0f437c4aaede2ebe17a2a3b0346587b7e4bb942aa936b344b049035a6a7e"
+  },
+  "uniform_alignments_reused_unchanged": true,
+  "first_day_source_flags_preserved": true,
+  "original_inputs_unchanged": true,
+  "image_dimensions": [
+    4187,
+    36275
+  ],
+  "visual_review": "Header and query-row crops inspected; 1,837 tree and alignment rows match",
+  "output_sha256": {
+    "first_day_motif.a3m": "b852868e33c000a99410877064b344250b61cdf6fe56d6241d7efd9f6d3d6ec6",
+    "first_day_motif.conservation.tsv": "5614d0b10252561aae1224a5972be40e0d53ac1512e740814b9ca659c40e26bc",
+    "first_day_motif.full_proteins.faa": "e00537241eff641b5c8310e0cbe2bd54cb5c4576130afcc056d56212980ee21a",
+    "first_day_motif.membership.tsv": "6135abe27bd28686954fa7df98249a605840343d584c56c00b8bc2a98a56a1a4",
+    "first_day_motif.scores.tsv": "e094f44ccca9c431a744f30d5609184fa236925a030f2bd8bf8505febb319818",
+    "first_day_motif.tree.log": "c2c469daad332322fb3eba0d0493fdd7c3201b0cfb2408c3af277e13038cebd1",
+    "first_day_motif.tree.nwk": "f08388c8a692493ac4695408bf508fbce3201538185836790850880e84449d14",
+    "first_day_motif.tree.png": "5f06f4f468a75dd714fc6097794d86620349bc907d9f3b762ca0f569cb249d59",
+    "first_day_motif.plot_data.json": "93cf1aabc6fc2979cde9c7fda2183aaa54e489fe13ec1598ed22dae91fe09724",
+    "first_day_motif.README.md": "ab95ad5680f6beaa411a8514378638f28bd53fae795f8ff800a2c01adcc055fb"
+  },
+  "script_sha256": {
+    "first_day_motif_build.py": "b55118aacff05b449e0d20ce1ca6f7d22ada696c4b2017608b149cc701a137b1",
+    "combined_days_plot_tree.py": "227e7d0e3dd89afb9d23fac2cf9f2aac75a3cd08979e3ebf147d662e5b265dbf",
+    "combined_days_plot_alignment.py": "63b6a9d8980ff8a9eba52c86c3c06d74e880fa901e87233ee7cbed21302be349"
+  }
+}

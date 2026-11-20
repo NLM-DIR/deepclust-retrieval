@@ -19,13 +19,13 @@ def append_alignment(config, directory):
     order = [t.name for t in tree.get_terminals()]
     assert len(order) == len(by_id) == len(records) and set(order) == set(by_id)
     query = next(r.id for r in records if 'role=query' in r.description.split())
-    second = next(r.id for r in records if 'role=second_query' in r.description.split())
+    second = next((r.id for r in records if 'role=second_query' in r.description.split()), None)
     projected = {name: ''.join(c for c in str(by_id[name].seq) if not c.islower()) for name in order}
     columns = len(projected[query])
     assert all(len(s) == columns for s in projected.values())
     statistics = []
     standard = set('ACDEFGHIKLMNPQRSTVWY')
-    n = len(order)-2
+    n = len(order)-(2 if second is not None else 1)
     for j in range(columns):
         column = [projected[name][j] for name in order if name not in (query,second)]
         counts = collections.Counter(c for c in column if c in standard)
@@ -58,7 +58,7 @@ def append_alignment(config, directory):
         positions[name] = extent + (lines-1)/2
         extent += lines + .3
     height = max(12, extent*.17+4.6)
-    dpi = min(150, 60000/height)
+    dpi = config.get('render_dpi', min(150, 60000/height))
     pixel_height = int(height*dpi)
     centers = {name: pixel_height-dpi*(1+(height-5.6)*(extent-pos)/(extent+1)) for name,pos in positions.items()}
     row_height = dpi*(height-5.6)*1.3/(extent+1)
@@ -90,7 +90,7 @@ def append_alignment(config, directory):
     captions=[
         'Each row aligns with its tree label; all 186 reference positions are shown.',
         'Teal: consensus matches; gold: ten strongest conserved columns.',
-        'Both queries excluded from consensus. Lowercase insertions remain in A3M.',
+        ('Both queries excluded from consensus. Lowercase insertions remain in A3M.' if second is not None else 'Query excluded from consensus. Lowercase insertions remain in A3M.'),
         'Consensus dash: no standard amino acid observed in that column.',
         'Grey bars: coverage; teal bars: consensus frequency among all proteins.'
     ]
@@ -137,7 +137,7 @@ def append_alignment(config, directory):
     temporary=target.with_suffix('.pending.png')
     image.save(temporary,pnginfo=info,optimize=False)
     temporary.replace(target)
-    print(json.dumps({'output':str(target),'dimensions':[width,pixel_height],'rows':len(order),'columns':columns,'query_centers':{q:centers[q] for q in (query,second)},'tree_panel_width':base_width,'row_height':row_height},indent=2),flush=True)
+    print(json.dumps({'output':str(target),'dimensions':[width,pixel_height],'rows':len(order),'columns':columns,'query_centers':{q:centers[q] for q in (query,second) if q is not None},'tree_panel_width':base_width,'row_height':row_height},indent=2),flush=True)
 
 
 def main():
