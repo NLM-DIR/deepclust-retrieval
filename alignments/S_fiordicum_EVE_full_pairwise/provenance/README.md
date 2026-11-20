@@ -1,0 +1,43 @@
+# S_fiordicum_EVE analysis provenance
+
+[Parent: final combined results](../README.md) · [All result directories](../../../docs/S_fiordicum_EVE_results.md)
+
+These are the one-time analysis procedures for the reported query, not generic
+provider-retrieval commands. The numbered stages are `process_once.py`, then
+`add_clustered_nr.py`, then `build_report_once.py`. Each accepts an explicit
+configuration JSON path. No analysis should be rerun in the published directory.
+
+Stages 1 and 2 need the original query, completed search manifests/receipts,
+verified full hit proteins, the R flags in the retained membership table, completed NCBI search/sequence/metadata
+files and the ranked-family table. Those external inputs are identified by
+`config.json` and the result receipt; the repository alone is not a self-contained
+copy of the multi-terabyte databases or all run inputs. Dependencies include
+Python/Biopython, matplotlib, DIAMOND with BLAST support and FastTree. The report
+also needs Pillow, ReportLab and the repository renderer, plus pdfunite/pdfinfo.
+
+Stage 1 exports the DeepClust pairwise alignment only; stage 2 builds the final
+R/D/C/N union tree once. The R subset is read from the retained membership table,
+so neither deleted result directory is required. This one-time procedure verifies
+that all R IDs are in D and stops if that verified condition changes. For a styling-only change use `draw_tree` in
+`add_clustered_nr.py` with the existing Newick, memberships, taxonomy and explicit
+family palette; there is no reason to rerun a sequence search or tree inference.
+The source search output is never patched.
+
+The report builder writes the PDF/Markdown into the configured checkout but does
+not commit or push. Review the rendered pages, then publish the scoped changes.
+Other scripts write to the configured external output directory. Keep the curated directory READMEs when
+publishing regenerated data, and update output hashes afterward.
+
+## Files in this directory
+
+| File or directory | Contents and reason retained |
+|---|---|
+| [README.md](README.md) | Script order, external prerequisites, publication instructions and this inventory. |
+| [process_once.py](process_once.py) | Stage 1: validate/retrieve already selected full DeepClust hit sequences, export exhaustive DIAMOND tracebacks, construct the D-only A3M and receipt. It no longer renders an intermediate tree. |
+| [add_clustered_nr.py](add_clustered_nr.py) | Stage 2: union the D/R sets with completed C/N hits, validate sequence substrings, deduplicate exact accessions, infer the combined tree and render current family colors. Contains draw_tree for presentation-only updates. |
+| [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the final tree as consecutive plates; validates and writes its scoped report outputs for review. |
+| [config.json](config.json) | Original external paths, executables, search/alignment settings and family-color palette. Copy and edit for another workspace; it is not a portable default configuration. |
+| [clustered_nr_search.json](clustered_nr_search.json) | Exact remote BLAST command, output schema, query fingerprint and database nr_cluster_seq for the completed ClusteredNR search. |
+| [full_nr_search.json](full_nr_search.json) | Equivalent command/schema/query provenance for the completed remote full-NR search against nr. |
+| [clustered_nr_sequence_validation.json](clustered_nr_sequence_validation.json) | 249 ClusteredNR source-protein and retained-HSP checks, FASTA fingerprint, and PDB accession/chain representation note. |
+| [full_nr_sequence_validation.json](full_nr_sequence_validation.json) | 1,051 full-NR source-protein and retained-HSP checks and FASTA fingerprint. |

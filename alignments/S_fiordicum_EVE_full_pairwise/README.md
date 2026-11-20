@@ -1,10 +1,12 @@
+[Results directory guide](../../docs/S_fiordicum_EVE_results.md) · [Full report PDF](../../reports/S_fiordicum_EVE_report.pdf)
+
 # Query-anchored union alignment and tree
 
 [Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
 
 Each shaded row connects a branch endpoint, four square-marker columns, accession and taxonomy. Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **1978 unique proteins plus the query**. Full NR and full DeepClust share **760 accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
 
-All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a full-width yellow highlight, a red star and a bold QUERY label; it is row 604 of 1979 in the tree. R-only proteins are displayed in the union but **never added to the original full-search results**.
+All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a full-width yellow highlight, a red star and a bold QUERY label; it is row 604 of 1979 in the tree. All 331 R proteins are present in D. The combined visualization does not modify the original full-search output.
 
 Accession and taxonomy are displayed on one line. Viral lineages begin at the officially ranked family, obtained from NCBI Taxonomy; unassigned families are labelled explicitly. Nonviral labels show organism and broad group only. Full lineages remain in the TSV; no protein titles or taxon IDs are included in displayed labels or lineage tables.
 
@@ -15,3 +17,29 @@ DeepClust hits retain independent DIAMOND pairwise alignments; R-only records re
 FastTree 2.1.4, JTT+CAT20, seed 42, SH-like local supports; unrooted tree with arbitrary drawing origin. Short, partial local alignments limit evolutionary interpretation. See complete.json for checksums and validation.
 
 Family colors are keyed to the officially ranked NCBI family in `ncbi_family_lineages.tsv`. Accession/taxonomy labels, terminal branches and row guides use matching colors; the figure includes a family legend. Grey means family unassigned, unavailable or nonviral, not shared ancestry. Internal branches are neutral. R/D/C/N square colors retain their separate source meaning.
+
+## Files in this directory
+
+| File or directory | Contents and reason retained |
+|---|---|
+| [README.md](README.md) | Directory guide, interpretation of the combined tree, and this file inventory. |
+| [query_anchored.tree.png](query_anchored.tree.png) | Final combined tree. Family-colored labels/terminal branches, R/D/C/N membership squares, and highlighted query. |
+| [query_anchored.tree.nwk](query_anchored.tree.nwk) | Machine-readable topology, branch lengths and local support for the same 1,979 tips. Retained for tree software. |
+| [query_anchored.a3m](query_anchored.a3m) | 1,978 proteins plus the query, projected onto 186 query positions; lowercase insertions and source flags preserved. This is a local-alignment projection, not full protein FASTA. |
+| [protein_source_membership.tsv](protein_source_membership.tsv) | One row per union protein; exact ID, R/D/C/N presence, NCBI-source flag and display taxonomy. Convenient complete membership list. |
+| [protein_membership_and_scores.tsv](protein_membership_and_scores.tsv) | 1,638 DeepClust hits; original full-search columns plus independently recomputed pairwise traceback fields. Distinguishes search scores from alignment-export scores. |
+| [ncbi_search_alignments.tsv](ncbi_search_alignments.tsv) | All 1,300 retained native BLAST rows: 249 ClusteredNR and 1,051 full NR. Shared accessions can occur in both searches; source column distinguishes them. |
+| [nr_added_alignment_scores.tsv](nr_added_alignment_scores.tsv) | The 340 selected native HSPs used for NCBI-only additions to the union, with tree-tip IDs and subject coverage. Records the exact choice when both NCBI searches matched. |
+| [nr_overlap_and_lineage.tsv](nr_overlap_and_lineage.tsv) | 1,100 distinct NCBI-hit accessions, their tree-tip IDs, source membership, full/display lineages and search E-values. Includes overlaps with DeepClust. |
+| [ncbi_family_lineages.tsv](ncbi_family_lineages.tsv) | Official ranked family and family-onward lineage for 1,061 viral accessions. Empty family means unassigned; colors must not be inferred for other records. |
+| [source_intersections.json](source_intersections.json) | Compact source counts and all nine membership combinations. Deliberately retained as the directly linked, easy-to-read summary of the detailed receipt. |
+| [complete.json](complete.json) | Canonical scientific validation, input/output fingerprints, DeepClust comparison, combined-set counts and plot settings. External input paths identify the original run. |
+| [ncbi_shared_sequence_validation.json](ncbi_shared_sequence_validation.json) | Exact full-protein comparisons for 760 full-NR/DeepClust and 71 ClusteredNR/DeepClust shared accessions; no sequence conflicts. |
+| [commands.json](commands.json) | Recorded DIAMOND traceback and FastTree commands. These are alignment-export commands, not the original 896-shard search launcher. |
+| [tree.log](tree.log) | Final combined FastTree inference diagnostics, model and likelihood information; retained to audit the Newick, not as a progress report. |
+| [report_validation.json](report_validation.json) | PDF checksum and inclusion/coverage checks for the final tree figure. The source commit identifies the result version embedded in the PDF. |
+| [provenance/](provenance/README.md) | [Scripts, configuration and NCBI validation records](provenance/README.md); its README describes every contained file and execution limits. |
+
+## Scope of counts
+
+`full_proteins` and `deepclust_comparison` in the receipt refer to the 1,638 D hits. `rows_including_query` and `outside_repr_set` refer to the 1,978-protein union plus query: 1,647 union proteins are outside R, whereas 1,307 D proteins are outside R. These are different sets. The zero missing-R count is stored directly in the receipt.

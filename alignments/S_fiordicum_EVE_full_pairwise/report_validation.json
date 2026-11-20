@@ -1,29 +1,9 @@
 {
   "status": "complete",
-  "all_final_query_pngs_included": 3,
+  "all_final_query_pngs_included": 1,
   "figures": [
     {
       "figure": 1,
-      "path": "alignments/S_fiordicum_EVE_passing331_pairwise/query_columns.conserved.png",
-      "sha256": "dc01f9237dad56231dab0fde1ed0673861a43adab099b1a8f1ccb6bef3a92d00",
-      "width": 2640,
-      "height": 6732,
-      "pdf_plates": 6,
-      "first_pixel_row": 0,
-      "last_pixel_row": 6732
-    },
-    {
-      "figure": 2,
-      "path": "alignments/S_fiordicum_EVE_passing331_pairwise/query_anchored.tree.png",
-      "sha256": "90d6278852af042b5dd0df3118436501235fdcc622803dec8b5a718b265597be",
-      "width": 3600,
-      "height": 8550,
-      "pdf_plates": 6,
-      "first_pixel_row": 0,
-      "last_pixel_row": 8550
-    },
-    {
-      "figure": 3,
       "path": "alignments/S_fiordicum_EVE_full_pairwise/query_anchored.tree.png",
       "sha256": "e9b7b89c9a0ed70c31e01ebed15a2ea0922861715e99f4862e9ad67fc8dbb828",
       "width": 3529,
@@ -33,7 +13,7 @@
       "last_pixel_row": 60000
     }
   ],
-  "pdf_sha256": "7a7e1c8f96966752181c471b9aed2a6272ad89d62053e2ab7a426a6d0c8541bd",
+  "pdf_sha256": "7d2cc95cd401645b4d1ccaab391ad31cd3b7d0012ca2e0cc6ef98d6b2990012c",
   "source_result_commit": "7ce6088d69ca71fc4ce2a8e9f39225d12266c9b6",
-  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          54\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      29201682 bytes\nOptimized:      no\nPDF version:    1.4\n"
+  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          40\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      20353616 bytes\nOptimized:      no\nPDF version:    1.4\n"
 }

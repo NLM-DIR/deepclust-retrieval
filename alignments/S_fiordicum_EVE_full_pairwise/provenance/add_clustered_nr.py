@@ -81,8 +81,10 @@ def main(config):
  a3m=[(r.id,str(r.seq)) for r in SeqIO.parse(o/'query_anchored.a3m','fasta')]
  assert sha(o/'query_anchored.a3m')==original['output_sha256']['query_anchored.a3m']
  D={a for a,s in a3m if a!=query.id};assert len(D)==original['full_proteins']
- reference=[(r.id,str(r.seq)) for r in SeqIO.parse(c['reference_a3m'],'fasta') if r.id!=query.id];R={a for a,s in reference}
- a3m.extend((a,s) for a,s in reference if a not in D)
+ with Path(c['reference_membership']).open() as h:
+  R={r['protein_id'] for r in csv.DictReader(h,delimiter='\t') if r['R']=='1'}
+ assert R<=D, 'This completed-query procedure requires all R proteins in D; investigate missing IDs before making a union'
+ inputs_reference=Path(c['reference_membership'])
  base=D|R;accession_to_tip={a[3:]:a for a in base if a.startswith('NR_')}
  hits={};source_hits={};metadata={};sequences={};inputs=[];all_remote_rows=[]
  for source,folder in [('C',Path(c['clustered_nr'])),('N',nrfull)]:
@@ -141,7 +143,6 @@ def main(config):
  table(o/'protein_source_membership.tsv',[{'protein_id':a,'R':int(a in R),'D':int(a in D),'C':int(a in C),'N':int(a in N),'genbank_hit':int(a in C|N),'display_taxonomy':display.get(a,'')} for a in sorted(union)],['protein_id','R','D','C','N','genbank_hit','display_taxonomy'])
  table(o/'nr_overlap_and_lineage.tsv',records,['accession','tree_tip','action','in_repr','in_deepclust_full','in_clustered_nr','in_full_nr','broad_group','organism','full_lineage','display_lineage','clustered_nr_evalue','full_nr_evalue'])
  table(o/'nr_added_alignment_scores.tsv',chosen_rows,remote_columns+['tree_tip','scovhsp'])
- (o/'deepclust_only_validation.json').write_text(json.dumps(original,indent=2)+'\n')
  with (o/'query_anchored.a3m').open('w') as h:
   for a,s in a3m:
    info='role=query' if a==query.id else membership(a)+(' source=GenBank' if a in C|N else ' source=DeepClust')
@@ -162,19 +163,19 @@ def main(config):
 
 Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Every protein occupies one row: branch endpoint, four square columns, accession and taxonomy. Guide lines and alternating row bands make the correspondence explicit. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **{len(union)} unique proteins plus the query**. Full NR and full DeepClust share **{len(N&D)} accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
 
-All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a yellow highlight across its row, a red star at its tip and a bold QUERY label; its location is stated in the header. R-only proteins are displayed in the union but **never added to the original full-search results**.
+All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a yellow highlight across its row, a red star at its tip and a bold QUERY label; its location is stated in the header. The combined visualization never modifies the original full-search results.
 
 Accession and taxonomy are displayed on one line. Viral lineage starts at the officially ranked family; records without an assigned family are labelled explicitly. Nonviral labels show organism and broad group only. Full lineages remain in the TSV; no protein titles or taxon IDs are included in displayed labels or lineage tables.
 
 The exact accession/version is compared after removing DeepClust's `NR_` prefix. Different versions remain distinct. Comparisons use primary BLAST subject accessions, not expansion of all alternate NR defline aliases, and do not deduplicate different accessions by sequence.
 
-DeepClust hits retain independent DIAMOND pairwise alignments; R-only records retain their previously validated pairwise A3M rows. NCBI additions use the best native BLAST HSP at E-value strictly below 10. Every retained substring was checked against the full source protein. All rows project onto the same 186 query positions; no MSA algorithm was used. Unaligned flanks are omitted and lowercase insertions excluded from tree inference. Native E-values depend on engine and database size and are not interchangeable. [NCBI search rows](ncbi_search_alignments.tsv) preserve both searches separately; [DeepClust scores](protein_membership_and_scores.tsv) are unchanged.
+DeepClust hits retain independent DIAMOND pairwise alignments. All R records in this completed comparison are in D. NCBI additions use the best native BLAST HSP at E-value strictly below 10. Every retained substring was checked against the full source protein. All rows project onto the same 186 query positions; no MSA algorithm was used. Unaligned flanks are omitted and lowercase insertions excluded from tree inference. Native E-values depend on engine and database size and are not interchangeable. [NCBI search rows](ncbi_search_alignments.tsv) preserve both searches separately; [DeepClust scores](protein_membership_and_scores.tsv) are unchanged.
 
 FastTree 2.1.4, JTT+CAT20, seed {c['seed']}, SH-like local supports; unrooted tree with arbitrary drawing origin. Short, partial local alignments limit evolutionary interpretation. See complete.json for checksums and validation.
 ''')
- receipt=dict(original);receipt.update(rows_including_query=len(a3m),outside_repr_set=len(union-R),ncbi_union=intersection,viral_prefix_omitted=prefix,plot_pixels=[round(26*dpi),round(height*dpi)])
- receipt['input_sha256'].update({str(p):sha(p) for p in inputs+[Path(__file__)]})
- for name in list(receipt['output_sha256'])+['protein_source_membership.tsv','nr_overlap_and_lineage.tsv','ncbi_search_alignments.tsv','nr_added_alignment_scores.tsv','source_intersections.json','deepclust_only_validation.json']:receipt['output_sha256'][name]=sha(o/name)
- (o/'complete.json').write_text(json.dumps(receipt,indent=2)+'\n');(o/'combined_complete.json').write_text(json.dumps({'status':'complete','receipt_sha256':sha(o/'complete.json'),'intersection':intersection},indent=2)+'\n');print(json.dumps(intersection,indent=2),flush=True)
+ receipt=dict(original);receipt['deepclust_comparison']={k:original[k] for k in ['full_proteins','repr_set_proteins','common','outside_repr_set','expected_repr_missing_from_full','all_alignment_ids_preserved','all_retained_substrings_verified'] if k in original};receipt.update(all_tip_ids_preserved=True,rows_including_query=len(a3m),outside_repr_set=len(union-R),ncbi_union=intersection,viral_prefix_omitted=prefix,plot_pixels=[round(26*dpi),round(height*dpi)])
+ receipt['input_sha256'].update({str(p):sha(p) for p in inputs+[Path(__file__),inputs_reference]})
+ for name in list(receipt['output_sha256'])+['protein_source_membership.tsv','nr_overlap_and_lineage.tsv','ncbi_search_alignments.tsv','nr_added_alignment_scores.tsv','source_intersections.json','query_anchored.tree.nwk','query_anchored.tree.png','README.md','tree.log']:receipt['output_sha256'][name]=sha(o/name)
+ (o/'complete.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(intersection,indent=2),flush=True)
 
 if __name__=='__main__':main(Path(sys.argv[1]))

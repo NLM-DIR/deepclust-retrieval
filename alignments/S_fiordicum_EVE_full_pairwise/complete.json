@@ -16,7 +16,6 @@
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/summary.json": "563be0285df8d09a64090f3be9853ae8a3265b0a4019bc14046eadbedd06b8de",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/complete.json": "b9f008c330e0979898a23137609177ae95a3cfa862936e9121ede2bbe2414fb8",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa": "027cf51c7701c4b49b3ada35dca079e11c30de721d6337b5480a36a9cee81ede",
-    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_passing331_pairwise/query_anchored.a3m": "ecc57c04f5808f89d02f6736490200969db88d16632096ab15ecc0677ff70cf5",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/config.json": "764368625f875444089f35b807ac44109d6af1a33741c432f6cdc4856fc61d3f",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/complete.json": "84d8064a7164dc7a5069250f01f3d6a4af78f8e2e7ef896ff928687ee41b1583",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hits.tsv": "194443e2c9185b067df9dfd6f0dd104b3d00af94a363420f86525d495bc36e38",
@@ -35,8 +34,7 @@
     "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
     "query_anchored.tree.png": "e9b7b89c9a0ed70c31e01ebed15a2ea0922861715e99f4862e9ad67fc8dbb828",
     "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
-    "expected_repr_missing_from_full.tsv": "f2103fac30a6da87365cde3323c3fb73c051afea5c4d83b5871c4b11267b895e",
-    "README.md": "ca33631ea3ac3de75c06a1e4ec87bd76bd154f990b5a81884cb07576c586ba24",
+    "README.md": "61d2d4104af3b14004628899f84a7edd1ce19288f174c58d8c0394db32cde146",
     "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
     "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
     "protein_source_membership.tsv": "fd64eb7cdfd71126d80cc9ecafeee05281f2a6470bff19f9882c86e9270672d3",
@@ -44,7 +42,6 @@
     "ncbi_search_alignments.tsv": "02bf7fb452ceadd5a35f8a540738a085e33667140ca24bba2cba13289ec3810e",
     "nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678",
     "source_intersections.json": "03fe9dc8bd52162b89794b5f6e221b2aba7539bf50e4c4fc363e5a95522128d0",
-    "deepclust_only_validation.json": "bc25fdfdf7ff1b2e89d60591b185cf8cc29b2612d5cb87a9060fc176b7c0b0fe",
     "ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72",
     "ncbi_shared_sequence_validation.json": "10b1e85cecff05e6338fe3f27646fd32e0b96026bb83da6d98e86f909137414b"
   },
@@ -75,11 +72,8 @@
     },
     "matching": "Exact accession/version after removal of DeepClust NR_ source prefix; no sequence-based deduplication; primary BLAST subject accessions, not expansion of alternate defline aliases"
   },
-  "viral_prefix_omitted": [
-    "Viruses"
-  ],
   "plot_pixels": [
-    3530,
+    3529,
     60000
   ],
   "query_tree_row": 604,
@@ -99,5 +93,28 @@
       "Paramyxoviridae": "#6D6411",
       "Artoviridae": "#655044"
     }
+  },
+  "deepclust_comparison": {
+    "full_proteins": 1638,
+    "repr_set_proteins": 331,
+    "common": 331,
+    "outside_repr_set": 1307,
+    "expected_repr_missing_from_full": 0,
+    "all_tip_ids_preserved": true,
+    "all_retained_substrings_verified": true
+  },
+  "historical_input_sha256": {
+    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_passing331_pairwise/query_anchored.a3m": "ecc57c04f5808f89d02f6736490200969db88d16632096ab15ecc0677ff70cf5"
+  },
+  "historical_input_note": "Original standalone R alignment was removed from the current repository by request. Its fingerprint records the original analysis; current procedures read R from protein_source_membership.tsv. Git history retains the original input.",
+  "current_procedure_sha256": {
+    "provenance/process_once.py": "ff8ee5c7ee36958142225a696b33125352c8b9ede1560a3ff8373f59c4d2725f",
+    "provenance/add_clustered_nr.py": "f28642dc83d977a6412b0b1a1f922c3c9e158a67cf0acbd4fb05757c74534e04",
+    "provenance/config.json": "9a5004e2cb4dc5c57d14eaf7bdb6f57ea0fa7c93853e5fdda208783455d924e4",
+    "provenance/clustered_nr_search.json": "764368625f875444089f35b807ac44109d6af1a33741c432f6cdc4856fc61d3f",
+    "provenance/clustered_nr_sequence_validation.json": "53dfac99f89b0110e6ad9729c4e54f2900ae5d972b9c4b9bf60dce36382fd230",
+    "provenance/full_nr_search.json": "0554c590e6b01d9e31427a11258d9899ba1a5411d4ee062d176e2ef5fd0b3683",
+    "provenance/full_nr_sequence_validation.json": "a7f74131dd4fec70022d8559bd7515ec05f50951b68df2d07f66c062d74636f5",
+    "provenance/build_report_once.py": "a8af4f7a7b4af11b3bc2c9a7bdd5e2c6a3aea395ec51591172aa4fe400a749c6"
   }
 }

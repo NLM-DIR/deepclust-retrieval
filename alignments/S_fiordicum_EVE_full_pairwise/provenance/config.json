@@ -4,7 +4,6 @@
   "comparison": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison",
   "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
   "query": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/query.faa",
-  "reference_a3m": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_passing331_pairwise/query_anchored.a3m",
   "diamond": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_repr_ultra_e10_20261119_153852/diamond-blast",
   "fasttree": "/usr/local/fasttree/2.1.4/bin/FastTree",
   "python": "/opt/python-3.11/bin/python3",
@@ -31,5 +30,6 @@
     "Xinmoviridae": "#B51C63",
     "Paramyxoviridae": "#6D6411",
     "Artoviridae": "#655044"
-  }
+  },
+  "reference_membership": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv"
 }

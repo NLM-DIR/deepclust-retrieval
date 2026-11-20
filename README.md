@@ -25,6 +25,7 @@ cache contents are external inputs.
 - [Report directory and topic PDFs](reports/project_report.pdf)
 - [IMG retrieval tests and validation](reports/img-retrieval-validation.pdf) — test explanations, complete inventory and live checks.
 - [Full SRC–MGnify SRA run comparison](reports/src-mgnify-sra-comparison.pdf) — complete run lists, overlap, mapping coverage and reproducibility; [all run memberships](data/src-mgnify-sra-runs.tsv.gz).
+- [S. fiordicum EVE: results and recursive file guide](docs/S_fiordicum_EVE_results.md) · [Scientific report PDF](reports/S_fiordicum_EVE_report.pdf)
 - [Editable report source](docs/project-report.md) · [Supporting evidence and validation](data/project-evidence.json)
 - [Detailed procedures for each database](skills/deepclust-retrieval/references/databases.md)
 
