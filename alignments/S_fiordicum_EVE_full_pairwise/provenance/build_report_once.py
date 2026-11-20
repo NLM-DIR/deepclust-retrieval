@@ -1,6 +1,6 @@
 """Completed-results report for this query, including every final related PNG."""
 from pathlib import Path
-import csv,collections,datetime,hashlib,io,json,math,re,subprocess,sys,time
+import csv,collections,datetime,gc,hashlib,io,json,math,re,subprocess,sys,time
 from PIL import Image as PILImage
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
@@ -30,7 +30,7 @@ def main(config):
   p=full/folder;conf=load(p/'config.json');ids={r['saccver'] for r in csv.DictReader((p/'hits.tsv').open(),fieldnames=conf['columns'],delimiter='\t') if float(r['evalue'])<10};m={r['accession']:r for r in csv.DictReader((p/'protein_metadata.tsv').open(),delimiter='\t')};groups=collections.Counter(m[a]['taxonomy_lineage'].split(';')[0] for a in ids)
   taxonomy.append('| '+label+' | '+' | '.join(fmt(groups[k]) for k in ['Viruses','Bacteria','Eukaryota','other sequences'])+' |')
  recall=100*ac['common']/ac['full_hits'] if ac['full_hits'] else 0;support=100*ac['common']/ac['filtered_expansion_hits'] if ac['filtered_expansion_hits'] else 0
- figures=[('Search-hit intersections',repo/relative/'source_intersections.png','Exclusive counts for R, D, C and N; all 331 R hits are in D. Schematic regions are not area-proportional.'),('Full alignment in tree order: conserved query positions',repo/relative/'query_columns.conserved.png','All 1,979 rows in the same order as the tree. Query highlighted yellow; teal shows consensus matches, gold marks the ten strongest columns. Insertions are hidden only in this view.'),('Combined tree: DeepClust, ClusteredNR and full NR',repo/relative/'query_anchored.tree.png','One accession per row; family-colored labels and terminal branches, four source-membership squares, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.')]
+ figures=[('Search-hit intersections',repo/relative/'source_intersections.png','Exclusive counts for R, D, C and N; all 331 R hits are in D. Schematic regions are not area-proportional.'),('Full alignment in tree order: conserved query positions',repo/relative/'query_columns.conserved.png','All 1,979 rows in the same order as the tree. Query highlighted yellow; teal shows consensus matches, gold marks the ten strongest columns. Insertions are hidden only in this view.'),('Combined tree: DeepClust, ClusteredNR and full NR',repo/relative/'query_anchored.tree.png','One accession per row; family-colored labels and terminal branches, four source-membership squares, a normalized 0–1 bit-score bar, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.')]
  figure_md='\n\n'.join(f'### Figure {i}. {title}\n\n{caption}\n\n![{title}](../{p.relative_to(repo).as_posix()})' for i,(title,p,caption) in enumerate(figures,1))
  text=f'''---
 title: "S. fiordicum EVE: full-search comparison"
@@ -131,7 +131,7 @@ Lowercase insertions remain in A3M but are hidden in the PNG so query columns
 align vertically.
 
 In the tree figure, each shaded row links a branch to its four membership squares,
-accession, lineage and protein name. Family colors apply to labels and terminal branches;
+a horizontal hit-strength bar, accession, lineage and protein name. Family colors apply to labels and terminal branches;
 the R/D/C/N square colors encode sources independently. Viral lineage starts at
 the officially ranked family. Grey means family unassigned, unavailable or
 nonviral, not a shared taxonomic group. Nonviral labels show organism and broad
@@ -139,6 +139,13 @@ group. Official protein names follow the lineage on the same row, using cached
 NCBI product annotations or the record definition; names are not inferred for
 records without an annotation. The query has a yellow row and red star. “GenBank” is the requested NCBI
 source label and includes RefSeq/PDB records. Each accession occurs only once.
+
+Hit-strength bars use **(bit score − minimum) / (maximum − minimum)** across all
+1,978 non-query proteins, with one global 0–1 scale. The query is fixed at **1.0**
+as a reference, not a measured self-search score. D members use their recorded
+full-search DIAMOND bit score; NCBI-only additions use the native BLAST HSP
+selected for their alignment. The bars summarize native search scores, not
+probabilities or a separate common-engine rescoring. Tree row order is preserved.
 
 ## Data and reproducibility
 
@@ -175,13 +182,14 @@ additional tips.
  plate=canvas.Canvas(str(work/'figure_plates.pdf'),pagesize=(26*72,14*72),pageCompression=1);plate.setTitle('S. fiordicum EVE figure plates');checks=[]
  PILImage.MAX_IMAGE_PIXELS=None
  for index,(title,path,caption) in enumerate(figures,1):
-  image=PILImage.open(path).convert('RGB');w,h=image.size;scale=25*72/w;strip=max(1,int((12*72)/scale));overlap=min(35,strip//20);step=strip-overlap;starts=list(range(0,h,step));starts=[x for x in starts if x==0 or x<h-overlap]
+  image=PILImage.open(path);w,h=image.size;scale=25*72/w;strip=max(1,int((12*72)/scale));overlap=min(35,strip//20);step=strip-overlap;starts=list(range(0,h,step));starts=[x for x in starts if x==0 or x<h-overlap]
   for part,start in enumerate(starts,1):
-   stop=min(h,start+strip);tile=image.crop((0,start,w,stop));plate.setFont('Helvetica-Bold',14);plate.drawString(36,14*72-32,f'Figure {index}. {title} — part {part}/{len(starts)}')
-   plate.setFont('Helvetica',9);plate.drawString(36,14*72-49,'R: representative-derived · D: full DeepClust · C: ClusteredNR · N: full NR. Filled = present; outline = absent.' if path.name=='query_anchored.tree.png' else caption[:180])
+   stop=min(h,start+strip);tile=image.crop((0,start,w,stop)).convert('RGB');plate.setFont('Helvetica-Bold',14);plate.drawString(36,14*72-32,f'Figure {index}. {title} — part {part}/{len(starts)}')
+   plate.setFont('Helvetica',9);plate.drawString(36,14*72-49,'R: representative-derived · D: full DeepClust · C: ClusteredNR · N: full NR. Filled = present; outline = absent. Bar: bit score min–max normalized 0–1; query = 1.' if path.name=='query_anchored.tree.png' else caption[:180])
    dh=(stop-start)*scale;plate.drawImage(ImageReader(tile),36,14*72-65-dh,width=25*72,height=dh)
    plate.setFont('Helvetica',8);plate.setFillColor(HexColor('#53616c'));plate.drawString(36,18,f'Original PNG: {path.name} | pixel rows {start+1}–{stop} of {h} | small overlap between parts');plate.setFillColor(HexColor('#000000'));plate.showPage()
   checks.append({'figure':index,'path':str(path.relative_to(repo)),'sha256':digest(path),'width':w,'height':h,'pdf_plates':len(starts),'first_pixel_row':0,'last_pixel_row':h})
+  image.close();del image,tile;gc.collect()
  plate.save();pdf=work/'S_fiordicum_EVE_report.pdf'
  subprocess.run(['/usr/bin/pdfunite',str(work/'narrative.pdf'),str(work/'figure_plates.pdf'),str(pdf)],check=True)
  info=subprocess.check_output(['/usr/bin/pdfinfo',str(pdf)],text=True);assert 'Pages:' in info

@@ -97,7 +97,7 @@ Lowercase insertions remain in A3M but are hidden in the PNG so query columns
 align vertically.
 
 In the tree figure, each shaded row links a branch to its four membership squares,
-accession, lineage and protein name. Family colors apply to labels and terminal branches;
+a horizontal hit-strength bar, accession, lineage and protein name. Family colors apply to labels and terminal branches;
 the R/D/C/N square colors encode sources independently. Viral lineage starts at
 the officially ranked family. Grey means family unassigned, unavailable or
 nonviral, not a shared taxonomic group. Nonviral labels show organism and broad
@@ -105,6 +105,13 @@ group. Official protein names follow the lineage on the same row, using cached
 NCBI product annotations or the record definition; names are not inferred for
 records without an annotation. The query has a yellow row and red star. “GenBank” is the requested NCBI
 source label and includes RefSeq/PDB records. Each accession occurs only once.
+
+Hit-strength bars use **(bit score − minimum) / (maximum − minimum)** across all
+1,978 non-query proteins, with one global 0–1 scale. The query is fixed at **1.0**
+as a reference, not a measured self-search score. D members use their recorded
+full-search DIAMOND bit score; NCBI-only additions use the native BLAST HSP
+selected for their alignment. The bars summarize native search scores, not
+probabilities or a separate common-engine rescoring. Tree row order is preserved.
 
 # Data and reproducibility
 
@@ -145,6 +152,6 @@ All 1,979 rows in the same order as the tree. Query highlighted yellow; teal sho
 
 ## Figure 3. Combined tree: DeepClust, ClusteredNR and full NR
 
-One accession per row; family-colored labels and terminal branches, four source-membership squares, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.
+One accession per row; family-colored labels and terminal branches, four source-membership squares, a normalized 0–1 bit-score bar, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.
 
 ![Combined tree: DeepClust, ClusteredNR and full NR](../alignments/S_fiordicum_EVE_full_pairwise/query_anchored.tree.png)

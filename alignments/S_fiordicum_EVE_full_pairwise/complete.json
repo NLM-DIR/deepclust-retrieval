@@ -32,9 +32,9 @@
   "output_sha256": {
     "query_anchored.a3m": "484677c3b2ec65fefbe3294dddec955a9af03bafa380bcb8d14ee0bef2f0f06e",
     "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
-    "query_anchored.tree.png": "baa873c3324fd6a7ac5240fc7c584e6877d4fce96e0689341f1a6540a648aea5",
+    "query_anchored.tree.png": "ba6523626014dac39d573a6f5cc63f4a075347bb57cb12b65f367fe1346ba34d",
     "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
-    "README.md": "76aad052233bf913bb281740d15d360f3b95f4874cbc0eaf3c8387f300427ae7",
+    "README.md": "e5d75c8a02602798c8cfb50398c5ca7267f82801a25360da03a684009ba1b639",
     "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
     "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
     "protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
@@ -76,7 +76,7 @@
     "matching": "Exact accession/version after removal of DeepClust NR_ source prefix; no sequence-based deduplication; primary BLAST subject accessions, not expansion of alternate defline aliases"
   },
   "plot_pixels": [
-    3529,
+    3937,
     60000
   ],
   "query_tree_row": 604,
@@ -113,13 +113,13 @@
   "historical_input_note": "Original standalone R alignment was removed from the current repository by request. Its fingerprint records the original analysis; current procedures read R from protein_source_membership.tsv. Git history retains the original input.",
   "current_procedure_sha256": {
     "provenance/process_once.py": "ff8ee5c7ee36958142225a696b33125352c8b9ede1560a3ff8373f59c4d2725f",
-    "provenance/add_clustered_nr.py": "b619da9e018695048e6dabe325d8e1a73bd213e2de2d3d785fb05c89ecc845a1",
+    "provenance/add_clustered_nr.py": "e25499b5b91bdcdc129398a50ddd5293fdb8f81d102c9af0241ebeabe8f8acb8",
     "provenance/config.json": "9a5004e2cb4dc5c57d14eaf7bdb6f57ea0fa7c93853e5fdda208783455d924e4",
     "provenance/clustered_nr_search.json": "764368625f875444089f35b807ac44109d6af1a33741c432f6cdc4856fc61d3f",
     "provenance/clustered_nr_sequence_validation.json": "53dfac99f89b0110e6ad9729c4e54f2900ae5d972b9c4b9bf60dce36382fd230",
     "provenance/full_nr_search.json": "0554c590e6b01d9e31427a11258d9899ba1a5411d4ee062d176e2ef5fd0b3683",
     "provenance/full_nr_sequence_validation.json": "a7f74131dd4fec70022d8559bd7515ec05f50951b68df2d07f66c062d74636f5",
-    "provenance/build_report_once.py": "f76ac0db0a32269718df352217369b96b55af662eae133d5057fcb935d7d8e15",
+    "provenance/build_report_once.py": "6896a3108ceeb9b757c659f1c2453bf94ec5082fe8869be7abdc5c2c31420f46",
     "provenance/plot_intersections.py": "92fd80659c8ccf6425a6a07a23ece94870b9d189825521d0727b438d6e53409b",
     "provenance/plot_alignment.py": "7fcfdbaeff6ad8d9de0bca401d0219bbf40870f6b5cfcf1c4b49b53f506bb37e"
   },
@@ -175,6 +175,34 @@
     "source_sha256": {
       "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/protein_records.xml.gz": "4720d7bdf12f859d31becc4adc2a1f7b15ece531a21a868df43cc291a33e387d",
       "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/protein_records.xml.gz": "4bd855db97a1be5c1a15d2bc126f523c2a55f5df5573e89d7a10aed6f25bfe8e"
+    }
+  },
+  "hit_strength_display": {
+    "formula": "(bitscore - minimum)/(maximum - minimum)",
+    "proteins": 1978,
+    "minimum_bitscore": 38.1,
+    "maximum_bitscore": 71.2,
+    "query_strength": 1.0,
+    "query_value_is_reference_not_measured_self_score": true,
+    "score_sources": {
+      "D": "protein_membership_and_scores.tsv:bitscore",
+      "NCBI_only": "nr_added_alignment_scores.tsv:bitscore"
+    },
+    "normalized_range": [
+      0.0,
+      1.0
+    ],
+    "all_scores_finite": true,
+    "all_nonquery_tips_have_one_score": true,
+    "tree_row_order_unchanged": true,
+    "scientific_files_unchanged_sha256": {
+      "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
+      "query_anchored.a3m": "484677c3b2ec65fefbe3294dddec955a9af03bafa380bcb8d14ee0bef2f0f06e",
+      "protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
+      "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
+      "nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678",
+      "source_intersections.json": "03fe9dc8bd52162b89794b5f6e221b2aba7539bf50e4c4fc363e5a95522128d0",
+      "query_columns.conserved.png": "c47b1e1495f41b11ccff26743ee7fe81553a06556765fa53abb4f76be7590527"
     }
   }
 }

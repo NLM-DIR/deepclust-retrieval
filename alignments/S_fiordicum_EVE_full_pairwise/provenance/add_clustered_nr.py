@@ -1,6 +1,6 @@
 """One-time union tree and accession-based intersection of R, D, C and N hit sets."""
 from pathlib import Path
-import collections,csv,gzip,hashlib,json,subprocess,sys,textwrap,time
+import collections,csv,gzip,hashlib,json,math,subprocess,sys,textwrap,time
 import xml.etree.ElementTree as ET
 from Bio import SeqIO,Phylo
 import matplotlib
@@ -34,12 +34,28 @@ def ncbi_protein_names(config):
    names[accession]={'protein_name':' '.join(name.split()),'protein_definition':definition,'protein_name_source':key+':'+field}
  return names
 
-def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None):
+def hit_bit_scores(folder):
+ """Use the recorded full DeepClust hit, or the selected NCBI-only HSP."""
+ scores={}
+ for filename,id_field in [('protein_membership_and_scores.tsv','sseqid'),('nr_added_alignment_scores.tsv','tree_tip')]:
+  with (Path(folder)/filename).open() as handle:
+   for row in csv.DictReader(handle,delimiter='\t'):
+    key=row[id_field];value=float(row['bitscore'])
+    if key in scores:raise ValueError('Duplicate score ID: '+key)
+    if not math.isfinite(value):raise ValueError('Nonfinite bit score: '+key)
+    scores[key]=value
+ return scores
+
+def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None):
  from matplotlib.lines import Line2D
  from matplotlib.patches import Rectangle
  family_by_tip=family_by_tip or {};family_colors=family_colors or {};protein_names=protein_names or {}
  tip_color=lambda name: family_colors.get(family_by_tip.get(name,''),'#59636D')
  tree.ladderize();tips=tree.get_terminals();depth=tree.depths();maxx=max(depth.values());labelx=maxx*1.025
+ if bit_scores is None or set(bit_scores)!={t.name for t in tips if t.name!=query_id}:raise ValueError('Exactly one bit score required for each non-query tip')
+ score_min=min(bit_scores.values());score_max=max(bit_scores.values())
+ if score_max<=score_min:raise ValueError('Min-max normalization requires a nonzero score range')
+ strengths={key:(value-score_min)/(score_max-score_min) for key,value in bit_scores.items()}
  labels={};ys={};y=0
  sets={'R':R,'D':D,'C':C,'N':N};palette={'R':'#009E73','D':'#0072B2','C':'#E69F00','N':'#CC79A7'}
  for t in tips:
@@ -49,17 +65,17 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
   if protein_names.get(t.name):label+=' — '+protein_names[t.name]
   labels[t.name]=label;n=label.count('\n')+1;ys[t]=y+(n-1)/2;y+=n+.3
  for t in tree.get_nonterminals(order='postorder'):ys[t]=(ys[t.clades[0]]+ys[t.clades[-1]])/2
- height=max(12,y*.17+4.6);fig=plt.figure(figsize=(26,height));bottom=1/height;plotheight=1-5/height
- ax=fig.add_axes([.035,bottom,.25,plotheight]);marks=fig.add_axes([.30,bottom,.055,plotheight]);labels_ax=fig.add_axes([.37,bottom,.62,plotheight])
- for axis in [ax,marks,labels_ax]:axis.set_facecolor('none')
+ height=max(12,y*.17+4.6);fig=plt.figure(figsize=(29,height));bottom=1/height;plotheight=1-5.6/height
+ ax=fig.add_axes([.035,bottom,.225,plotheight]);marks=fig.add_axes([.275,bottom,.05,plotheight]);strength_ax=fig.add_axes([.345,bottom,.06,plotheight]);labels_ax=fig.add_axes([.42,bottom,.57,plotheight])
+ for axis in [ax,marks,strength_ax,labels_ax]:axis.set_facecolor('none')
  for row_index,t in enumerate(tips):
   center=bottom+plotheight*(y-ys[t])/(y+1);bandheight=plotheight*1.3/(y+1)
   shade='#FFE680' if t.name==query_id else ('#EEF3F7' if row_index%2==0 else '#FFFFFF')
   fig.add_artist(Rectangle((.035,center-bandheight/2),.955,bandheight,transform=fig.transFigure,facecolor=shade,edgecolor='none',zorder=-10))
-  start=.035+.25*(depth[t]+maxx*.015)/(labelx+maxx*.015)
-  fig.add_artist(Line2D([start,.367],[center,center],transform=fig.transFigure,color=tip_color(t.name),alpha=.5,linewidth=.45,zorder=-5))
+  start=.035+.225*(depth[t]+maxx*.015)/(labelx+maxx*.015)
+  fig.add_artist(Line2D([start,.332],[center,center],transform=fig.transFigure,color=tip_color(t.name),alpha=.5,linewidth=.45,zorder=-5))
  query_tip=next(t for t in tips if t.name==query_id)
- for axis in [ax,marks,labels_ax]:axis.axhspan(ys[query_tip]-.6,ys[query_tip]+.6,color='#FFE680',zorder=0)
+ for axis in [ax,marks,strength_ax,labels_ax]:axis.axhspan(ys[query_tip]-.6,ys[query_tip]+.6,color='#FFE680',zorder=0)
  for t in tree.find_clades():
   if t.clades:
    ax.plot([depth[t]]*2,[ys[t.clades[0]],ys[t.clades[-1]]],color='#6c7880',lw=.65)
@@ -67,6 +83,12 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  for t in tips:
   labels_ax.text(0,ys[t],labels[t.name],va='center',ha='left',fontfamily='DejaVu Sans Mono',fontsize=10.5 if t.name==query_id else 8,fontweight='bold' if t.name==query_id else 'normal',color='#A4001D' if t.name==query_id else tip_color(t.name),clip_on=False,linespacing=1.3)
   if t.name==query_id:ax.scatter(depth[t],ys[t],s=130,marker='*',color='#C5162E',edgecolors='white',linewidths=.5,zorder=5)
+  if t.name==query_id:
+   strength_ax.barh(ys[t],1,height=.70,color='#C5162E',edgecolor='none',zorder=2)
+  else:
+   strength_ax.barh(ys[t],1,height=.70,color='#DDE4EA',edgecolor='none',zorder=1)
+   strength_ax.barh(ys[t],strengths[t.name],height=.70,color='#355E7C',edgecolor='none',zorder=2)
+   strength_ax.plot([strengths[t.name]]*2,[ys[t]-.35,ys[t]+.35],color='#213C50',lw=.65,zorder=3)
   if t.name!=query_id:
    for i,(key,group) in enumerate(sets.items()):
     present=t.name in group
@@ -76,6 +98,10 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  marks.set_xlim(-.55,3.55);marks.set_ylim(y,-1);marks.set_xticks(range(4),list(sets));marks.xaxis.tick_top();marks.tick_params(axis='x',length=0,pad=9,labelsize=11);marks.set_yticks([])
  for tick,key in zip(marks.get_xticklabels(),sets):tick.set_color(palette[key]);tick.set_fontweight('bold')
  for spine in marks.spines.values():spine.set_visible(False)
+ strength_ax.set_xlim(0,1);strength_ax.set_ylim(y,-1);strength_ax.set_yticks([])
+ strength_ax.set_xticks([0,.5,1],['0','0.5','1']);strength_ax.xaxis.tick_top();strength_ax.tick_params(axis='x',length=0,pad=9,labelsize=9)
+ for spine in strength_ax.spines.values():spine.set_visible(False)
+ strength_ax.annotate('HIT STRENGTH',xy=(.5,1),xycoords='axes fraction',xytext=(0,25),textcoords='offset points',fontsize=9,ha='center',va='bottom',color='#355E7C')
  labels_ax.set_xlim(0,1);labels_ax.set_ylim(y,-1);labels_ax.axis('off')
  labels_ax.annotate('ACCESSION / LINEAGE / PROTEIN NAME',xy=(0,1),xycoords='axes fraction',xytext=(0,9),textcoords='offset points',fontsize=10,color='#596b78',va='bottom')
  fig.text(.035,1-.25/height,'S. fiordicum EVE — DeepClust, ClusteredNR and full NR',fontsize=19,weight='bold',va='top',color='#182c3b')
@@ -91,6 +117,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  family_handles.append(Line2D([],[],color='#59636D',lw=3,label='Family unassigned / unavailable / nonviral'))
  fig.legend(handles=family_handles,loc='upper left',bbox_to_anchor=(.03,1-2.75/height),ncol=4,frameon=False,fontsize=11,columnspacing=2)
  fig.text(.035,1-3.45/height,'Family colors: accession/taxonomy text, terminal branches and row guides. Grey does not imply a shared family. R/D/C/N colors encode sources only.',fontsize=10,va='top',color='#425463')
+ fig.text(.035,1-3.79/height,f'Hit strength = (bit score − {score_min:g}) / ({score_max:g} − {score_min:g}); 0 = weakest, 1 = strongest. One global scale; query fixed at 1.0 (reference).',fontsize=10,va='top',color='#355E7C')
  dpi=min(150,60000/height);fig.savefig(output,dpi=dpi,facecolor='white');plt.close(fig)
  return dpi,height
 
@@ -179,7 +206,7 @@ def main(config):
  (o/'query_anchored.tree.nwk').write_text(result.stdout);(o/'tree.log').write_text(result.stderr)
  tree=Phylo.read(o/'query_anchored.tree.nwk','newick');assert collections.Counter(t.name for t in tree.get_terminals())==collections.Counter(a for a,s in a3m)
  family_names={r['accession']:r['family'] for r in csv.DictReader(family_file.open(),delimiter='\t')}
- dpi,height=draw_tree(tree,R,D,C,N,query.id,display,prefix,o/'query_anchored.tree.png',{r['tree_tip']:family_names.get(r['accession'],'') for r in records},c['family_colors'],{r['tree_tip']:r['protein_name'] for r in records})
+ dpi,height=draw_tree(tree,R,D,C,N,query.id,display,prefix,o/'query_anchored.tree.png',{r['tree_tip']:family_names.get(r['accession'],'') for r in records},c['family_colors'],{r['tree_tip']:r['protein_name'] for r in records},hit_bit_scores(o))
  aligned_records={r.id:r for r in SeqIO.parse(o/'query_anchored.a3m','fasta')}
  with (o/'query_anchored.a3m').open('w') as h:
   for tip in tree.get_terminals():
@@ -191,7 +218,7 @@ def main(config):
 
 [Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
 
-Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Every protein occupies one row: branch endpoint, four square columns, accession and taxonomy. Guide lines and alternating row bands make the correspondence explicit. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **{len(union)} unique proteins plus the query**. Full NR and full DeepClust share **{len(N&D)} accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
+Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Every protein occupies one row: branch endpoint, four square columns, a 0–1 hit-strength bar, accession and taxonomy. Guide lines and alternating row bands make the correspondence explicit. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **{len(union)} unique proteins plus the query**. Full NR and full DeepClust share **{len(N&D)} accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
 
 All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a yellow highlight across its row, a red star at its tip and a bold QUERY label; its location is stated in the header. The combined visualization never modifies the original full-search results.
 
@@ -199,11 +226,11 @@ Accession and taxonomy are displayed on one line. Viral lineage starts at the of
 
 The exact accession/version is compared after removing DeepClust's `NR_` prefix. Different versions remain distinct. Comparisons use primary BLAST subject accessions, not expansion of all alternate NR defline aliases, and do not deduplicate different accessions by sequence.
 
-DeepClust hits retain independent DIAMOND pairwise alignments. All R records in this completed comparison are in D. NCBI additions use the best native BLAST HSP at E-value strictly below 10. Every retained substring was checked against the full source protein. All rows project onto the same 186 query positions; no MSA algorithm was used. Unaligned flanks are omitted and lowercase insertions excluded from tree inference. Native E-values depend on engine and database size and are not interchangeable. [NCBI search rows](ncbi_search_alignments.tsv) preserve both searches separately; [DeepClust scores](protein_membership_and_scores.tsv) are unchanged.
+DeepClust hits retain independent DIAMOND pairwise alignments. All R records in this completed comparison are in D. NCBI additions use the best native BLAST HSP at E-value strictly below 10. Every retained substring was checked against the full source protein. All rows project onto the same 186 query positions; no MSA algorithm was used. Unaligned flanks are omitted and lowercase insertions excluded from tree inference. Hit-strength bars use (bit score − minimum) / (maximum − minimum) across all non-query proteins; the query is fixed at 1.0 as a reference. Scores come from the full DeepClust search for D members and the selected native BLAST HSP for NCBI-only additions. Native E-values depend on engine and database size and are not interchangeable. [NCBI search rows](ncbi_search_alignments.tsv) preserve both searches separately; [DeepClust scores](protein_membership_and_scores.tsv) are unchanged.
 
 FastTree 2.1.4, JTT+CAT20, seed {c['seed']}, SH-like local supports; unrooted tree with arbitrary drawing origin. Short, partial local alignments limit evolutionary interpretation. See complete.json for checksums and validation.
 ''')
- receipt=dict(original);receipt['deepclust_comparison']={k:original[k] for k in ['full_proteins','repr_set_proteins','common','outside_repr_set','expected_repr_missing_from_full','all_alignment_ids_preserved','all_retained_substrings_verified'] if k in original};receipt.update(all_tip_ids_preserved=True,rows_including_query=len(a3m),outside_repr_set=len(union-R),ncbi_union=intersection,viral_prefix_omitted=prefix,plot_pixels=[round(26*dpi),round(height*dpi)])
+ receipt=dict(original);receipt['deepclust_comparison']={k:original[k] for k in ['full_proteins','repr_set_proteins','common','outside_repr_set','expected_repr_missing_from_full','all_alignment_ids_preserved','all_retained_substrings_verified'] if k in original};receipt.update(all_tip_ids_preserved=True,rows_including_query=len(a3m),outside_repr_set=len(union-R),ncbi_union=intersection,viral_prefix_omitted=prefix,plot_pixels=[round(29*dpi),round(height*dpi)])
  receipt['input_sha256'].update({str(p):sha(p) for p in inputs+[Path(__file__),inputs_reference]})
  for name in list(receipt['output_sha256'])+['protein_source_membership.tsv','nr_overlap_and_lineage.tsv','ncbi_search_alignments.tsv','nr_added_alignment_scores.tsv','source_intersections.json','query_anchored.tree.nwk','query_anchored.tree.png','README.md','tree.log']:receipt['output_sha256'][name]=sha(o/name)
  (o/'complete.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(intersection,indent=2),flush=True)

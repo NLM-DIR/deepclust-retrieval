@@ -72,3 +72,13 @@ is present. Only an exact trailing organism suffix is removed from a fallback
 definition. The full-NR record takes precedence for shared accessions. The raw
 definition and annotation source remain in `nr_overlap_and_lineage.tsv`.
 `draw_tree` appends the verified name after the lineage, on the same row.
+
+## Hit-strength column
+
+`hit_bit_scores` reads original `bitscore` from `protein_membership_and_scores.tsv`
+for D members and `nr_added_alignment_scores.tsv` for NCBI-only additions.
+`draw_tree` requires exactly one finite score per non-query tip and a nonzero
+range. Bars use one global `(score − min)/(max − min)` scale. The query is fixed
+at 1.0 by request. Zero has an endpoint marker on the pale full-scale track.
+The completion receipt records the measured range and validates unchanged
+Newick, A3M, source scores, memberships and row order after this display change.

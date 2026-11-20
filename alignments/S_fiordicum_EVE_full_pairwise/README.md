@@ -4,7 +4,7 @@
 
 [Alignment PNG](query_columns.conserved.png) · [Intersection PNG](source_intersections.png) · [Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
 
-Each shaded row connects a branch endpoint, four square-marker columns, accession, taxonomy and protein name. Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **1978 unique proteins plus the query**. Full NR and full DeepClust share **760 accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
+Each shaded row connects a branch endpoint, four square-marker columns, a 0–1 hit-strength bar, accession, taxonomy and protein name. Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **1978 unique proteins plus the query**. Full NR and full DeepClust share **760 accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
 
 All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a full-width yellow highlight, a red star and a bold QUERY label; it is row 604 of 1979 in the tree. All 331 R proteins are present in D. The combined visualization does not modify the original full-search output.
 
@@ -18,12 +18,19 @@ FastTree 2.1.4, JTT+CAT20, seed 42, SH-like local supports; unrooted tree with a
 
 Family colors are keyed to the officially ranked NCBI family in `ncbi_family_lineages.tsv`. Accession/taxonomy labels, terminal branches and row guides use matching colors; the figure includes a family legend. Grey means family unassigned, unavailable or nonviral, not shared ancestry. Internal branches are neutral. R/D/C/N square colors retain their separate source meaning.
 
+Hit-strength bars use `(bit score − minimum) / (maximum − minimum)` across all
+1,978 non-query proteins. The query is fixed at **1.0** as a reference, not a
+measured self-search score. D members use their recorded full-search DIAMOND bit
+score; NCBI-only additions use the native BLAST HSP selected for their alignment.
+One global scale preserves the existing tree order. These are native search
+scores, not probabilities or common-engine rescoring.
+
 ## Files in this directory
 
 | File or directory | Contents and reason retained |
 |---|---|
 | [README.md](README.md) | Directory guide, interpretation of the combined tree, and this file inventory. |
-| [query_anchored.tree.png](query_anchored.tree.png) | Final combined tree. Family-colored labels/terminal branches, R/D/C/N membership squares, and highlighted query. |
+| [query_anchored.tree.png](query_anchored.tree.png) | Final combined tree. Family-colored labels/terminal branches, R/D/C/N membership squares, normalized bit-score bars, and highlighted query. |
 | [query_anchored.tree.nwk](query_anchored.tree.nwk) | Machine-readable topology, branch lengths and local support for the same 1,979 tips. Retained for tree software. |
 | [query_columns.conserved.png](query_columns.conserved.png) | Full monospaced query-position alignment in the exact tree row order, with accessions on the right. Teal consensus-match shading, gold top-ten columns, and the query highlighted at row 604. |
 | [query_position_conservation.tsv](query_position_conservation.tsv) | Per-position consensus, coverage, gaps, unknown counts and top-ten flags across all 1,978 proteins, excluding the query. |
