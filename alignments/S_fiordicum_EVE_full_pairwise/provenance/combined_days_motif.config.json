@@ -1,0 +1,41 @@
+{
+  "first_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
+  "second_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise",
+  "first_query": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/query.faa",
+  "second_query": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/query.faa",
+  "first_protein_fastas": [
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hit_proteins.faa",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hit_proteins.faa"
+  ],
+  "second_protein_fasta": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa",
+  "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/combined_days_motif",
+  "prefix": "combined_days_motif",
+  "publish_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
+  "diamond": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_repr_ultra_e10_20261119_153852/diamond-blast",
+  "fasttree": "/usr/local/fasttree/2.1.4/bin/FastTree",
+  "threads": 8,
+  "seed": 42,
+  "evalue": 1e+20,
+  "block_size": 0.5,
+  "index_chunks": 4,
+  "full_database_letters": 3489288897912,
+  "motif_start": 116,
+  "motif_end": 119,
+  "expected_query_motif": "GDNQ",
+  "pattern_regex": "[^-]D[DN][^-]",
+  "report_font_dir": "/usr/share/fonts/dejavu",
+  "expected_first": 1978,
+  "expected_second": 1973,
+  "family_colors": {
+    "Filoviridae": "#1565C0",
+    "Mymonaviridae": "#8E24AA",
+    "Rhabdoviridae": "#C45100",
+    "Lispiviridae": "#00796B",
+    "Xinmoviridae": "#B51C63",
+    "Paramyxoviridae": "#6D6411",
+    "Artoviridae": "#655044",
+    "Nyamiviridae": "#a68532"
+  },
+  "alignment_filter_caption": "xD[DN]x at first-query positions 116\u2013119; both queries exempt. [NEW] marks second-day additions."
+}

@@ -105,3 +105,35 @@ new tree order.
 requires exact tree/alignment membership. In subset mode every alignment ID
 must exist in the ordering tree; filtering its terminal order cannot introduce
 or reorder other IDs. Conservation is recalculated for each subset.
+
+
+## Combined-days motif analysis
+
+[Combined results and file guide](../combined_days_motif.README.md) use new
+`combined_days_motif.*` files in the first-day directory. All previous result
+files remain unchanged. New second-day proteins have a separate NEW marker;
+R/D/C/N flags come from day one for original/shared proteins and day two for
+new proteins. Both queries are explicitly retained.
+
+- `combined_days_build.py`: read both sets, verify shared complete sequences,
+  align every protein and query two against query one with one uniform DIAMOND
+  command, apply the motif after alignment, and infer a new FastTree.
+- `combined_days_plot_tree.py`: render the new tree with separate NEW/source
+  columns, both query highlights, family colors and first-query score bars.
+- `combined_days_plot_alignment.py`: render all first-query columns in the exact
+  tree order, mark NEW proteins and both queries, and calculate conservation
+  excluding both queries.
+- `combined_days_motif.config.json`: explicit input/output paths, first/second
+  query paths, executable settings, motif positions, palette and font paths.
+
+The build and tree renderer take the configuration as a positional argument;
+the alignment renderer takes `--config CONFIG`. Run the build only in a fresh
+external output directory. The plot metadata file records exactly the inputs
+needed by the tree renderer; the build generates it in the configured output.
+The retained final complete receipt documents the original command comparison,
+full-sequence/subsequence checks and exact filtering scope. No alignment is
+stopped at the motif: positions 116–119 are consulted only after traceback.
+All targets use the same DIAMOND settings, including original full-database
+E-value scaling. The historical mix of native BLAST/DIAMOND projections is not
+reused in this new uniform analysis. The comparison to the earlier motif subset
+is documented in the result guide.

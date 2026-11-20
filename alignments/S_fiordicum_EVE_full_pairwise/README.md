@@ -68,3 +68,14 @@ subsets retain original A3M residues and insertions; conservation is recalculate
 ## Scope of counts
 
 `full_proteins` and `deepclust_comparison` in the receipt refer to the 1,638 D hits. `rows_including_query` and `outside_repr_set` refer to the 1,978-protein union plus query: 1,647 union proteins are outside R, whereas 1,307 D proteins are outside R. These are different sets. The zero missing-R count is stored directly in the receipt.
+
+
+## Combined first- and second-day proteins
+
+[New combined tree](combined_days_motif.tree.png) · [New alignment](combined_days_motif.alignment.png) · [Methods, counts and file guide](combined_days_motif.README.md)
+
+This separate analysis contains 3,050 motif-passing proteins plus both queries,
+including 1,214 NEW second-day proteins. It uses the first query as the alignment
+reference, one uniform DIAMOND parameter set, and xD[DN]x filtering afterward.
+Both queries are retained regardless of motif. Existing results above remain
+unchanged. Every `combined_days_motif.*` file is described in its linked guide.

@@ -186136,5 +186136,52 @@
       "commands.json": "417275b01be23bdf33df45862b43c04688419c17066873d998faceacc018dc0b",
       "tree.log": "1f83c352922a96f8ad124c6db2e3f72b2464e4d574645a5a830bdd5731e1f027"
     }
+  },
+  "Combined_days_first_query_motif_20261120": {
+    "status": "complete",
+    "first_proteins": 1978,
+    "second_proteins": 1973,
+    "shared_accessions": 666,
+    "new_day2_input": 1307,
+    "union_proteins": 3285,
+    "retained_proteins": 3050,
+    "retained_day1": 1836,
+    "retained_new_day2": 1214,
+    "excluded_proteins": 235,
+    "query1": "S_fiordicum_EVE",
+    "query2": "I_unifasciatus_EVE",
+    "query2_aligned_motif": "----",
+    "both_queries_retained": true,
+    "tree_tips": 3052,
+    "query_length": 186,
+    "motif_positions": [
+      116,
+      119
+    ],
+    "pattern": "[^-]D[DN][^-]",
+    "query_rows": {
+      "S_fiordicum_EVE": 715,
+      "I_unifasciatus_EVE": 716
+    },
+    "source_membership_policy": "First-day flags for original/shared proteins; second-day flags for new proteins",
+    "score_policy": "All bars use first-query exhaustive DIAMOND pairwise bit scores; first query fixed at 1.0",
+    "result_guide": "alignments/S_fiordicum_EVE_full_pairwise/combined_days_motif.README.md",
+    "uniform_parameters_verified": true,
+    "receipt_sha256": "c04c6afb0923ec57e9e15348d0e14be930259040388d307069799b68b500bed6",
+    "output_sha256": {
+      "combined_days_motif.a3m": "4ab88778c23936ffb856ae6be257b30e8c89d6d4b8f3277e72af956e8a45612a",
+      "combined_days_motif.tree.nwk": "244420d067ac0bd3958e466ae751c0e5f7bb37879383817ba8dcfbb8522394ec",
+      "combined_days_motif.full_proteins.faa": "a351529fe117fabc87cf8e43ec94fd6e85cbce1a23463919aaeadf9f29d5e0f4",
+      "combined_days_motif.membership.tsv": "cde30a1f118141e2cff76ba37359bb76a131bd0026b802582d71858909363e72",
+      "combined_days_motif.filter_decisions.tsv": "76241186d5a74b5eb7220486a108bf26e688adced9f2b1ba15be807eee8246ea",
+      "combined_days_motif.scores.tsv": "06e197cadc9ae2af3c1e12e95159ace7ba4b48fbefdfd15e8fe9b277319002c3",
+      "combined_days_motif.conservation.tsv": "edec3fd2c32ef675fc9bc0b4d80dd48456874265edfd9bc54fa4c288d7fd9be8",
+      "combined_days_motif.commands.json": "0b5c3c2d8d34baa5cac9f0ea6245baef03ec6f7be7a4eef2a91f2c5aa1d61666",
+      "combined_days_motif.tree.log": "a8841384a4dde3047c2a07510efe668fe0fcc1de9e8cf865f9f9ae5e5d4b07cc",
+      "combined_days_motif.README.md": "8571ad286928c8ea8a48c12e2409b6dd4a679928775c5ef1105e97fcbb4f56f5",
+      "combined_days_motif.plot_data.json": "546f0f437c4aaede2ebe17a2a3b0346587b7e4bb942aa936b344b049035a6a7e",
+      "combined_days_motif.tree.png": "3e71f57d3ebbe98cd30e5a241f9d6a9cba07e07970078f5fafd7374c8af6aca1",
+      "combined_days_motif.alignment.png": "8546e85bd582b8b95f36ed761e6bef2ce202ff1935652c4253b751962aada71a"
+    }
   }
 }
