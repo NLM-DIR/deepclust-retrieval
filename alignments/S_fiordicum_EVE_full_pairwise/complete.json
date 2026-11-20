@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "full_proteins": 1638,
+  "rows_including_query": 1979,
+  "repr_set_proteins": 331,
+  "common": 331,
+  "outside_repr_set": 1647,
+  "expected_repr_missing_from_full": 0,
+  "discrepancy_requires_investigation": false,
+  "columns": 186,
+  "all_tip_ids_preserved": true,
+  "all_retained_substrings_verified": true,
+  "input_sha256": {
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/config.json": "2ff1509a214db01a1eacfff9e701d306973d73bed85203f0dbc6dd072cbf9422",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/manifest.json": "f62febbb5cccb0d102036ac9068266b4f6a70f912409740631e2878428a0c0d7",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/summary.json": "563be0285df8d09a64090f3be9853ae8a3265b0a4019bc14046eadbedd06b8de",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/complete.json": "b9f008c330e0979898a23137609177ae95a3cfa862936e9121ede2bbe2414fb8",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa": "027cf51c7701c4b49b3ada35dca079e11c30de721d6337b5480a36a9cee81ede",
+    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_passing331_pairwise/query_anchored.a3m": "ecc57c04f5808f89d02f6736490200969db88d16632096ab15ecc0677ff70cf5",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/config.json": "764368625f875444089f35b807ac44109d6af1a33741c432f6cdc4856fc61d3f",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/complete.json": "84d8064a7164dc7a5069250f01f3d6a4af78f8e2e7ef896ff928687ee41b1583",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hits.tsv": "194443e2c9185b067df9dfd6f0dd104b3d00af94a363420f86525d495bc36e38",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/protein_metadata.tsv": "ca377cdc579aac7b09e71958c3f9ed7b64aad5e189437ef7fe57bc1f708c45dd",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/sequence_validation.json": "53dfac99f89b0110e6ad9729c4e54f2900ae5d972b9c4b9bf60dce36382fd230",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/config.json": "0554c590e6b01d9e31427a11258d9899ba1a5411d4ee062d176e2ef5fd0b3683",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/complete.json": "edc6674549ccd01e489c7396230fa11870acc7d900a334b204e739ab2794cf17",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hits.tsv": "028d99e02bc87a8a986e2bcc41494ec2fd0081fc3cf29964a0b5566e72aa9b4f",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/protein_metadata.tsv": "0cc807a58842cf46f056a79b603c3475acf6f0d2466c44f6f9c645028c2b4c23",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/sequence_validation.json": "a7f74131dd4fec70022d8559bd7515ec05f50951b68df2d07f66c062d74636f5",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/add_clustered_nr.py": "2e627776a9795c48f12a0d8f0c59aefa3ad07751fe68d4c7a3d183a4ca7d96d4"
+  },
+  "output_sha256": {
+    "query_anchored.a3m": "d92fa18ebaf795869238cf9140fbf55b1ec27a760d78839e7658878f24743d09",
+    "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
+    "query_anchored.tree.png": "157e0ea2b370f7569e4b50ff3693a7bbfa8e048d4cb086e56234a795fb8142a0",
+    "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
+    "expected_repr_missing_from_full.tsv": "f2103fac30a6da87365cde3323c3fb73c051afea5c4d83b5871c4b11267b895e",
+    "README.md": "5302f19521692d96132fcbfe308af847524f96a858f5aeff52d950f32bd357c1",
+    "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
+    "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
+    "protein_source_membership.tsv": "9d4ba6aa7a11cbad7723d36a289d78860847c2892c9ee15ff363695489b8a992",
+    "nr_overlap_and_lineage.tsv": "d41667fcbd08b477599d73276fe138c131b450e998d09af0a22fa7fe1496f37a",
+    "ncbi_search_alignments.tsv": "02bf7fb452ceadd5a35f8a540738a085e33667140ca24bba2cba13289ec3810e",
+    "nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678",
+    "source_intersections.json": "03fe9dc8bd52162b89794b5f6e221b2aba7539bf50e4c4fc363e5a95522128d0",
+    "deepclust_only_validation.json": "bc25fdfdf7ff1b2e89d60591b185cf8cc29b2612d5cb87a9060fc176b7c0b0fe"
+  },
+  "ncbi_union": {
+    "set_sizes": {
+      "R": 331,
+      "D": 1638,
+      "C": 249,
+      "N": 1051
+    },
+    "union_proteins": 1978,
+    "full_nr_common_with_full_deepclust": 760,
+    "full_nr_only_vs_deepclust": 291,
+    "deepclust_only_vs_full_nr": 878,
+    "full_nr_common_with_repr": 24,
+    "clustered_nr_common_with_full_deepclust": 71,
+    "clustered_nr_common_with_repr": 18,
+    "membership_histogram_RDCN": {
+      "0001": 162,
+      "0010": 49,
+      "0011": 129,
+      "0100": 571,
+      "0101": 683,
+      "0111": 53,
+      "1100": 307,
+      "1101": 6,
+      "1111": 18
+    },
+    "matching": "Exact accession/version after removal of DeepClust NR_ source prefix; no sequence-based deduplication; primary BLAST subject accessions, not expansion of alternate defline aliases"
+  },
+  "viral_prefix_omitted": [
+    "Viruses"
+  ],
+  "plot_pixels": [
+    2484,
+    60000
+  ]
+}

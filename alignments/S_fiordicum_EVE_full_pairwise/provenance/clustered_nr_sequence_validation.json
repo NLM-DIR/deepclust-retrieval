@@ -1,0 +1,7 @@
+{
+  "status": "complete",
+  "proteins": 249,
+  "all_hit_substrings_verified": true,
+  "pdb_identifier_representation": "BLAST 9IP2_A corresponds to FASTA pdb|9IP2|A; accession and chain preserved",
+  "fasta_sha256": "ddcb98897db234e562beeeeec9149bd3fc67ade67811b7f6d1e8ba3dde90b988"
+}

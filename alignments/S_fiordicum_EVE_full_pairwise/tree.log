@@ -1,0 +1,26 @@
+FastTree Version 2.1.4 SSE3
+Alignment: standard input
+Amino acid distances: BLOSUM45 Joins: balanced Support: SH-like 1000
+Search: Normal +NNI +SPR (2 rounds range 10) +ML-NNI opt-each=1
+TopHits: 1.00*sqrtN close=default refresh=0.80
+ML Model: Jones-Taylor-Thorton, CAT approximation with 20 rate categories
+Ignored unknown character B (seen 1 times)
+Ignored unknown character X (seen 199 times)
+Initial topology in 0.29 seconds
+Refining topology: 37 rounds ME-NNIs, 2 rounds ME-SPRs, 18 rounds ML-NNIs
+Total branch-length 98.980 after 1.57 sec
+ML-NNI round 1: LogLk = -62980.328 NNIs 157 max delta 45.04 Time 3.42
+Switched to using 20 rate categories (CAT approximation)
+Rate categories were divided by 1.074 so that average rate = 1.0
+CAT-based log-likelihoods may not be comparable across runs
+Use -gamma for approximate but comparable Gamma(20) log-likelihoods
+ML-NNI round 2: LogLk = -59755.420 NNIs 106 max delta 18.02 Time 5.95
+ML-NNI round 3: LogLk = -59740.500 NNIs 59 max delta 2.53 Time 7.23
+ML-NNI round 4: LogLk = -59727.019 NNIs 49 max delta 1.96 Time 8.10
+ML-NNI round 5: LogLk = -59723.690 NNIs 36 max delta 2.13 Time 8.66
+ML-NNI round 6: LogLk = -59723.327 NNIs 31 max delta 0.14 Time 8.98
+ML-NNI round 7: LogLk = -59723.171 NNIs 30 max delta 0.01 Time 9.26
+Turning off heuristics for final round of ML NNIs (converged)
+ML-NNI round 8: LogLk = -59706.130 NNIs 40 max delta 2.76 Time 11.44 (final)
+Optimize all lengths: LogLk = -59705.727 Time 11.99
+Total time: 13.76 seconds Unique: 584/1979 Bad splits: 0/581

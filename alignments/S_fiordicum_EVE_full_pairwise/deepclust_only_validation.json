@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "full_proteins": 1638,
+  "rows_including_query": 1639,
+  "repr_set_proteins": 331,
+  "common": 331,
+  "outside_repr_set": 1307,
+  "expected_repr_missing_from_full": 0,
+  "discrepancy_requires_investigation": false,
+  "columns": 186,
+  "all_tip_ids_preserved": true,
+  "all_retained_substrings_verified": true,
+  "input_sha256": {
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/config.json": "2ff1509a214db01a1eacfff9e701d306973d73bed85203f0dbc6dd072cbf9422",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/manifest.json": "f62febbb5cccb0d102036ac9068266b4f6a70f912409740631e2878428a0c0d7",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/summary.json": "563be0285df8d09a64090f3be9853ae8a3265b0a4019bc14046eadbedd06b8de",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/complete.json": "b9f008c330e0979898a23137609177ae95a3cfa862936e9121ede2bbe2414fb8",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa": "027cf51c7701c4b49b3ada35dca079e11c30de721d6337b5480a36a9cee81ede",
+    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_passing331_pairwise/query_anchored.a3m": "ecc57c04f5808f89d02f6736490200969db88d16632096ab15ecc0677ff70cf5"
+  },
+  "output_sha256": {
+    "query_anchored.a3m": "1fa885b68cb1ef30daa7dce0d6fd8d878977016ce7c70cfbfd0672d6944de59b",
+    "query_anchored.tree.nwk": "a3fdfb2e39b44ddc5189f8529f6cf2b5d693b23f5dc4e633618a8a4c1aaa9cd7",
+    "query_anchored.tree.png": "30e5526dedc2ba2c0ab360327f9b5bb346265b3e1894c15b34b27162399a5e2d",
+    "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
+    "expected_repr_missing_from_full.tsv": "f2103fac30a6da87365cde3323c3fb73c051afea5c4d83b5871c4b11267b895e",
+    "README.md": "83fa86c30127a3e9fc37f155797623005547f507ed773d33284c5465b13b6bda",
+    "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
+    "tree.log": "3cef6ee4aac77712715d47887650a50121ba8d6d024667edeed68b611c3206e5"
+  }
+}
