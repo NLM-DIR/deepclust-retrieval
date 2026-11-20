@@ -12,9 +12,11 @@ def table(p,rows,fields):
   w=csv.DictWriter(h,fieldnames=fields,delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(rows)
 def rank(r):return (-float(r['bitscore']),-float(r['score']),float(r['evalue']),-int(r['length']))
 
-def draw_tree(tree,R,D,C,N,query_id,display,prefix,output):
+def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None):
  from matplotlib.lines import Line2D
  from matplotlib.patches import Rectangle
+ family_by_tip=family_by_tip or {};family_colors=family_colors or {}
+ tip_color=lambda name: family_colors.get(family_by_tip.get(name,''),'#59636D')
  tree.ladderize();tips=tree.get_terminals();depth=tree.depths();maxx=max(depth.values());labelx=maxx*1.025
  labels={};ys={};y=0
  sets={'R':R,'D':D,'C':C,'N':N};palette={'R':'#009E73','D':'#0072B2','C':'#E69F00','N':'#CC79A7'}
@@ -24,7 +26,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output):
   if t.name in display:label+=' — '+display[t.name]
   labels[t.name]=label;n=label.count('\n')+1;ys[t]=y+(n-1)/2;y+=n+.3
  for t in tree.get_nonterminals(order='postorder'):ys[t]=(ys[t.clades[0]]+ys[t.clades[-1]])/2
- height=max(12,y*.17+3.6);fig=plt.figure(figsize=(26,height));bottom=1/height;plotheight=1-4/height
+ height=max(12,y*.17+4.6);fig=plt.figure(figsize=(26,height));bottom=1/height;plotheight=1-5/height
  ax=fig.add_axes([.035,bottom,.25,plotheight]);marks=fig.add_axes([.30,bottom,.055,plotheight]);labels_ax=fig.add_axes([.37,bottom,.62,plotheight])
  for axis in [ax,marks,labels_ax]:axis.set_facecolor('none')
  for row_index,t in enumerate(tips):
@@ -32,15 +34,15 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output):
   shade='#FFE680' if t.name==query_id else ('#EEF3F7' if row_index%2==0 else '#FFFFFF')
   fig.add_artist(Rectangle((.035,center-bandheight/2),.955,bandheight,transform=fig.transFigure,facecolor=shade,edgecolor='none',zorder=-10))
   start=.035+.25*(depth[t]+maxx*.015)/(labelx+maxx*.015)
-  fig.add_artist(Line2D([start,.367],[center,center],transform=fig.transFigure,color='#A7B3BC',linewidth=.45,zorder=-5))
+  fig.add_artist(Line2D([start,.367],[center,center],transform=fig.transFigure,color=tip_color(t.name),alpha=.5,linewidth=.45,zorder=-5))
  query_tip=next(t for t in tips if t.name==query_id)
  for axis in [ax,marks,labels_ax]:axis.axhspan(ys[query_tip]-.6,ys[query_tip]+.6,color='#FFE680',zorder=0)
  for t in tree.find_clades():
   if t.clades:
    ax.plot([depth[t]]*2,[ys[t.clades[0]],ys[t.clades[-1]]],color='#6c7880',lw=.65)
-   for child in t.clades:ax.plot([depth[t],depth[child]],[ys[child]]*2,color='#C5162E' if child.name==query_id else '#6c7880',lw=2 if child.name==query_id else .75)
+   for child in t.clades:ax.plot([depth[t],depth[child]],[ys[child]]*2,color='#C5162E' if child.name==query_id else (tip_color(child.name) if child.is_terminal() else '#6c7880'),lw=2 if child.name==query_id else .75)
  for t in tips:
-  labels_ax.text(0,ys[t],labels[t.name],va='center',ha='left',fontfamily='DejaVu Sans Mono',fontsize=10.5 if t.name==query_id else 8,fontweight='bold' if t.name==query_id else 'normal',color='#A4001D' if t.name==query_id else '#243440',clip_on=False,linespacing=1.3)
+  labels_ax.text(0,ys[t],labels[t.name],va='center',ha='left',fontfamily='DejaVu Sans Mono',fontsize=10.5 if t.name==query_id else 8,fontweight='bold' if t.name==query_id else 'normal',color='#A4001D' if t.name==query_id else tip_color(t.name),clip_on=False,linespacing=1.3)
   if t.name==query_id:ax.scatter(depth[t],ys[t],s=130,marker='*',color='#C5162E',edgecolors='white',linewidths=.5,zorder=5)
   if t.name!=query_id:
    for i,(key,group) in enumerate(sets.items()):
@@ -62,6 +64,10 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output):
  fig.text(.035,1-1.57/height,'Filled square = present. Each row has four aligned membership cells. GenBank includes overlaps; ★ = outside R. Query has no membership cells.',fontsize=10,va='top',color='#425463')
  fig.text(.035,1-1.95/height,'Viral lineage starts at family; unassigned families are labelled explicitly. Nonviral labels: organism and broad group.',fontsize=10,va='top',color='#425463')
  fig.text(.035,1-2.33/height,f'QUERY: yellow row and red star; row {tips.index(query_tip)+1:,} of {len(tips):,}, approximately {100*ys[query_tip]/y:.0f}% down. Unrooted; 186 query positions.',fontsize=10,va='top',color='#425463')
+ family_handles=[Line2D([],[],color=color,lw=3,label=family) for family,color in family_colors.items()]
+ family_handles.append(Line2D([],[],color='#59636D',lw=3,label='Family unassigned / unavailable / nonviral'))
+ fig.legend(handles=family_handles,loc='upper left',bbox_to_anchor=(.03,1-2.75/height),ncol=4,frameon=False,fontsize=11,columnspacing=2)
+ fig.text(.035,1-3.45/height,'Family colors: accession/taxonomy text, terminal branches and row guides. Grey does not imply a shared family. R/D/C/N colors encode sources only.',fontsize=10,va='top',color='#425463')
  dpi=min(150,60000/height);fig.savefig(output,dpi=dpi,facecolor='white');plt.close(fig)
  return dpi,height
 
@@ -145,7 +151,8 @@ def main(config):
  cmd=[c['fasttree'],'-nopr','-seed',str(c['seed'])];result=subprocess.run(cmd,input=stream,text=True,capture_output=True,check=True)
  (o/'query_anchored.tree.nwk').write_text(result.stdout);(o/'tree.log').write_text(result.stderr)
  tree=Phylo.read(o/'query_anchored.tree.nwk','newick');assert collections.Counter(t.name for t in tree.get_terminals())==collections.Counter(a for a,s in a3m)
- dpi,height=draw_tree(tree,R,D,C,N,query.id,display,prefix,o/'query_anchored.tree.png')
+ family_names={r['accession']:r['family'] for r in csv.DictReader(family_file.open(),delimiter='\t')}
+ dpi,height=draw_tree(tree,R,D,C,N,query.id,display,prefix,o/'query_anchored.tree.png',{r['tree_tip']:family_names.get(r['accession'],'') for r in records},c['family_colors'])
  counts=collections.Counter(''.join('1' if a in sets[k] else '0' for k in 'RDCN') for a in union)
  intersection={'set_sizes':{k:len(v) for k,v in sets.items()},'union_proteins':len(union),'full_nr_common_with_full_deepclust':len(N&D),'full_nr_only_vs_deepclust':len(N-D),'deepclust_only_vs_full_nr':len(D-N),'full_nr_common_with_repr':len(N&R),'clustered_nr_common_with_full_deepclust':len(C&D),'clustered_nr_common_with_repr':len(C&R),'membership_histogram_RDCN':dict(sorted(counts.items())),'matching':'Exact accession/version after removal of DeepClust NR_ source prefix; no sequence-based deduplication; primary BLAST subject accessions, not expansion of alternate defline aliases'}
  (o/'source_intersections.json').write_text(json.dumps(intersection,indent=2)+'\n')

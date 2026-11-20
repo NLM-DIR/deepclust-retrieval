@@ -22,5 +22,14 @@
   "repository_result_path": "alignments/S_fiordicum_EVE_full_pairwise",
   "publication_wait_seconds": 86400,
   "publication_poll_seconds": 60,
-  "report_font_dir": "/usr/share/fonts/dejavu"
+  "report_font_dir": "/usr/share/fonts/dejavu",
+  "family_colors": {
+    "Filoviridae": "#1565C0",
+    "Mymonaviridae": "#8E24AA",
+    "Rhabdoviridae": "#C45100",
+    "Lispiviridae": "#00796B",
+    "Xinmoviridae": "#B51C63",
+    "Paramyxoviridae": "#6D6411",
+    "Artoviridae": "#655044"
+  }
 }
