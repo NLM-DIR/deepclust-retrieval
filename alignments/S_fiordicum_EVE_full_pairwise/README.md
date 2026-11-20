@@ -79,3 +79,11 @@ including 1,214 NEW second-day proteins. It uses the first query as the alignmen
 reference, one uniform DIAMOND parameter set, and xD[DN]x filtering afterward.
 Both queries are retained regardless of motif. Existing results above remain
 unchanged. Every `combined_days_motif.*` file is described in its linked guide.
+
+## Full-hit protein-to-contig table
+
+[Table, FASTA and mapping details](protein_contigs.README.md) cover all 1978 proteins with E-value ≤10, without motif filtering.
+
+## First-day-only motif figure
+
+[Joined tree + alignment](first_day_motif.tree.png) · [Methods and files](first_day_motif.README.md). Contains 1,836 proteins plus S_fiordicum_EVE, with no second-day-only additions or second query.

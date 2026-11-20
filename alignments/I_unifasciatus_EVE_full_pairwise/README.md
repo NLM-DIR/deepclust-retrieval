@@ -76,3 +76,7 @@ accession retains `NR_`; an NCBI-only addition uses `GenBank_`. The external
 retrieval export preserves the combined retrieval list's `NR_` identifiers.
 Raw NCBI XML, taxonomy responses, full source databases and diagnostic plots
 remain in external analysis storage, referenced by the configuration/receipts.
+
+## Full-hit protein-to-contig table
+
+[Table, FASTA and mapping details](protein_contigs.README.md) cover all 1973 proteins with E-value ≤10, without motif filtering.

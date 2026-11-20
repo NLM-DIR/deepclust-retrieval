@@ -41,7 +41,7 @@
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/taxonomy_once.py": "b0ea14178a58856bcf49075ed04946381c540761d7d628906fbfd4df2eca1ac7"
   },
   "output_sha256": {
-    "README.md": "7c6df528b46593d51c0ac7aac1d279874019dbb1812338e00e9c1932c9988949",
+    "README.md": "33213aa6d2603208eda832517e940f246e532e44179c5150e4c55c17f255eed9",
     "query_anchored.tree.png": "aa0cf678dae50c3bec95942637c97fab884a80266c803f189461f6902ed7a807",
     "query_columns.conserved.png": "d9b53faaa428c8c34dc57747ab6866be10b38db8d8176b4781f47501c0fa4b90",
     "query_anchored.a3m": "9ba040e643e8285fa2fb010ffb90d0c13be2e413022460cab078b1777288fd59",

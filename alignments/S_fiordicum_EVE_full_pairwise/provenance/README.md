@@ -151,3 +151,16 @@ The script restores the original input order, runs the approved options, checks
 exact tip membership, and compares unrooted edge sides for the specified groups.
 Completed results and all output files are described in
 [../fasttree_parameters/README.md](../fasttree_parameters/README.md).
+
+## First-day rerun and per-day mapping tables
+
+`first_day_motif_build.py` with `first_day_motif.config.json` selects first-day
+members from the uniform cached projections and reruns baseline FastTree.
+The existing plotters support its single query and join the alignment to the
+tree at identical row centers. See [the result guide](../first_day_motif.README.md).
+
+`export_day_contig_tables.py` with `export_day_contig_tables.config.json` exports
+both full E-value ≤10 hit sets, their three-column contig tables, mapping notes
+and matching full protein FASTAs. All paths/settings are external. It validates
+saved search scores, exact accession/version joins, sequence equality and record
+lengths. See [the table guide](../protein_contigs.README.md).
