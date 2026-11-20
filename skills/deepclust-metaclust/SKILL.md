@@ -1,6 +1,6 @@
 ---
 name: deepclust-metaclust
-description: "Retrieve source nucleotide records from Metaclust protein accessions in DeepClust workflows; use for Metaclust mapping, cache, download, or source-availability questions."
+description: "Retrieve source nucleotide records from Metaclust proteins and UniParc UPI accessions, including official GenBank and historical source references; use for mapping, cache, download, or source-availability questions."
 ---
 
 # Metaclust retrieval
@@ -63,6 +63,24 @@ to this repository, and keep installed source memos synchronized.
 
 Read [the Metaclust procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
+
+## UniParc UPI to full nucleotide records
+
+For UPI accessions, follow the maintained
+[UPI retrieval procedure](references/memo.md#upi-retrieval-procedure).
+A UPI identifies a protein sequence, not a nucleotide accession. Check the
+permanent caches, then the exact UniParc entry and its complete source-reference
+stream, including inactive references. Use the existing GenBank/IPG/BV-BRC bridge;
+follow historical WormBase or patent/publication references when it has no link.
+The mapping-only driver has no live Metaclust adapter: its
+`metadata_only_adapter_unavailable` result requires this follow-up, not an
+absence claim. When nucleotide retrieval is requested, enable `genbank_bridge`
+in the full retrieval configuration and omit `--mapping-only`.
+
+Preserve the supplied protein ID, original scaffold ID, release/project context,
+all recovered relationships, and complete nucleotide records. Store verified
+results in the common sequence and metadata caches and refresh the requested
+report from those caches. Do not stop after producing a batch-local FASTA.
 
 Current implementation boundary: Implemented INSDC, UniParc/GenBank/IPG and PATRIC mapping, original JGI scaffold acquisition, and OM-RGC/Tara retrieval. Some source IDs remain unresolved; check live receipts.
 

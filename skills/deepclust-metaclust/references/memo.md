@@ -46,6 +46,95 @@ legacy source classifier; do not assume IMG/VR IDs are automatically routed by i
 
 Use source-verified embedded INSDC nucleotide accessions or a supplied protein-to-contig mapping and original assembly FASTA. Do not treat a sample/run ID, arbitrary numeric suffix or assembly accession as a contig accession.
 
+## UPI retrieval procedure
+
+Use this procedure for a list of UniParc IDs, including `metaclust_all_UPI...`
+members. Preserve the exact submitted IDs in outputs; strip the source prefix
+only for the UniParc request. Do not submit a UPI to nuccore or infer nucleotide
+accessions from a protein identifier.
+
+1. Check `${COMMON_CACHE}/protein_nucleotide.sqlite` and
+   `${COMMON_CACHE}/protein_metadata.sqlite`. Reuse verified records with their
+   source/release evidence. A cache miss requires source lookup. Check the live
+   service response and distinguish connectivity/schema errors from no match.
+2. Read both `https://rest.uniprot.org/uniparc/{UPI}.json` and
+   `https://rest.uniprot.org/uniparc/{UPI}/databases/stream?format=json`.
+   Verify the returned UPI; preserve the complete reference inventory, versions,
+   active flags and protein sequence. Do not limit references to active entries
+   or RefSeq/EMBL: inactive WormBase, PRF and patent references can resolve.
+3. Use the existing full retrieval entry point for automated routes. Copy the
+   repository's `config/protein-id-retrieval.example.json`, set the explicit
+   contact/cache/provider settings, and enable
+   `providers.metaclust.genbank_bridge: true`. For prefixed Metaclust IDs:
+
+   ```bash
+   "${PYTHON}" "${REPOSITORY}/retrieve_nucleotides.py" \
+     --input "${PROTEIN_IDS}" --output "${OUTPUT}" \
+     --cache "${COMMON_CACHE}" --config "${CONFIG}"
+   ```
+
+   The bridge's task selection currently expects `metaclust_all_UPI...`;
+   `--provider metaclust` alone does not enable bare UPI inputs. For bare IDs,
+   follow the same source API procedure while preserving those IDs in results;
+   do not silently rename them or claim the CLI supports them.
+   `--mapping-only` does not invoke this bridge.
+   The lower-level helper is
+   `scripts/deepclust/providers/metaclust/metaclust_genbank.py`; it expects an
+   existing provider task root and explicit `--root` and `--cache`, not an ID
+   file directly. Inspect `--plan` before running unfamiliar configurations.
+4. The bridge queries public IPG first, then protein `coded_by`, preserving
+   their union. It accepts versioned NCBI-readable RefSeq/EMBL/USPTO references
+   and PRF IDs. Reject IPG nucleotide placeholders such as `N/A`. Retrieve whole
+   nucleotide records, not CDS slices. Preserve all returned parent links and
+   identify gene-only records, transcripts and full genomic records accurately.
+   PATRIC/SEED references use the exact BV-BRC feature and parent scaffold route
+   described below. Existing annotated-AA checks do not translate nucleotides.
+5. If automated links are absent, follow the actual remaining source references:
+   - **WormBase/Ensembl:** use the exact referenced gene/transcript ID in the
+     corresponding release GFF, follow its declared parent scaffold, and extract
+     that full FASTA record from the same assembly/release. Reuse local GFF and
+     annotated protein files first. Do not substitute a current assembly by
+     guessing renamed IDs. Where a current reference is also supplied, retain it
+     as a distinct verified occurrence with its own assembly context.
+   - **PRF/patents:** inspect the original protein record, cited paper or patent
+     sequence listing and its deposited INSDC references. Patent topic alone
+     does not identify the organism of every comparison sequence. Follow the
+     detailed verified investigation below; this is not a general automatic
+     patent resolver. Small source disagreements need explicit user acceptance
+     and must remain labelled as variants rather than exact mappings.
+6. Stream the source genomic FASTA once per release/project for all requested
+   scaffolds. Keep complete matching records, not a complete decompressed
+   assembly. Preserve native scaffold names plus release/project provenance;
+   names such as `scaffold9` are not globally unique. Verify exact requested
+   headers, lengths, nucleotide validity and saved content fingerprints. Do not
+   translate DNA or alter its symbols. Record any annotated-AA comparison as
+   such, separately from the authoritative identifier relationship.
+7. Publish via the existing `Cache` API in `retrieve_nucleotides.py` and `Store`
+   API in `scripts/deepclust/retrieval/metadata_mapping.py`, including the
+   appropriate provider/configuration scope. Store original protein and
+   nucleotide IDs, full lengths, context kind, source URL, release/project,
+   mapping evidence and full sequence. Mark an outcome complete only for the
+   verified retrieval scope. Refresh consolidated tables/FASTA from the caches
+   after active writers finish; do not overwrite a live worker's exports.
+8. Report unmapped proteins separately from mapped records whose sequence
+   retrieval failed. `metadata_only_adapter_unavailable` is an implementation
+   gap, not a provider no-match. An inactive UniParc source reference is not proof
+   that its historical nucleotide sequence is unavailable. State occurrence
+   coverage explicitly; one recovered parent does not prove all releases checked.
+
+Verified historical WormBase source template:
+
+```text
+https://ftp.ebi.ac.uk/pub/databases/wormbase/parasite/releases/{RELEASE}/species/{SPECIES}/{PROJECT}/{SPECIES}.{PROJECT}.{RELEASE}.annotations.gff3.gz
+https://ftp.ebi.ac.uk/pub/databases/wormbase/parasite/releases/{RELEASE}/species/{SPECIES}/{PROJECT}/{SPECIES}.{PROJECT}.{RELEASE}.protein.fa.gz
+https://ftp.ebi.ac.uk/pub/databases/wormbase/parasite/releases/{RELEASE}/species/{SPECIES}/{PROJECT}/{SPECIES}.{PROJECT}.{RELEASE}.genomic.fa.gz
+```
+
+The verified Trichuris muris historical combination is `WBPS8`,
+`trichuris_muris`, `PRJEB126`. These are evidence for that source, not defaults
+for other UPI IDs. Discover the appropriate release from the actual reference
+and source inventory. Historical findings and concrete accessions follow below.
+
 ## Verified investigation, failures and limits
 
 Accession family: `Metaclust_…`.
@@ -81,9 +170,9 @@ Metaclust. Do not classify UPI IDs as nucleotide accessions.
 
 `metaclust_genbank.py --root /path/to/run/nucleotide_by_db` validates each UPI
 accession sequence against the supplied AA, retrieves the full official UniParc
-cross-reference stream, collects versioned RefSeq/EMBL protein accessions, and
-queries NCBI protein EFetch in batches of 20. It follows `coded_by`; records without
-that relation use batch IPG. Only exact versioned protein rows from IPG are
+cross-reference stream, collects NCBI-readable protein references, and
+queries public IPG before protein EFetch in batches of 20. It preserves the union
+of IPG and `coded_by` links. Only exact versioned protein rows from IPG are
 accepted. Retrieve full nuccore records and preserve all supported links; never
 slice CDS. RNA/genomic record kind must not be assumed from a protein ID alone.
 The first pass resolved 70 of 112 UPI proteins through this route, with no UniParc
@@ -242,3 +331,84 @@ all historical Metaclust source routes as automatically acquired by this driver.
 When provider tests are added or changed, update the shared validation description
 and rebuild its PDF in the same change. Follow the test documentation and PDF
 updates section in the shared batch contract; describe actual checks and their limits.
+
+
+## UniParc references outside INSDC (verified 2026-11-20)
+
+Do not infer absence of nucleotide sequence from absence of RefSeq/EMBL
+cross-references. Read both the exact UniParc entry and its complete paginated or
+streamed source-reference list (`/uniparc/{UPI}/databases/stream?format=json`).
+Preserve inactive references, versions and original protein IDs. The earlier
+one-time RefSeq/EMBL-only filter missed WormBase/Ensembl, PRF and patent routes.
+
+For WormBase ParaSite references, follow the exact gene/transcript ID to its
+release's GFF and the original full genomic FASTA. Historical releases remain
+under `https://ftp.ebi.ac.uk/pub/databases/wormbase/parasite/releases/`.
+WBPS8 contains the four original Trichuris muris IDs in this investigation;
+WBPS19/Ensembl also contain three exact protein occurrences on TMUE_LG2.
+Retain both release contexts. Names such as scaffold61 are assembly-scoped:
+keep the original scaffold name, and namespace the FASTA export ID by release
+and project. Do not infer a replacement ID from a historical name.
+
+Ensembl `/lookup/id/{id}?expand=1;content-type=application/json` provides the
+parent region and coordinates. `/sequence/id/{id}?type=protein` supplies the
+annotated AA for comparison. These checks do not translate nucleotide sequence.
+Stream the official genomic FASTA to retain full requested scaffolds only.
+An NCBI assembly's display name can differ from WormBase's assembly label;
+discover its FTP directory instead of constructing a path from that label.
+
+For PRF, fetch the NCBI protein record and follow its cited paper to deposited
+nucleotide records. For patents, EBI dbfetch's `epo_prt`, `kipo_prt`, and NCBI
+patent-protein records expose patent number and sequence-listing number.
+Read the figure/sequence-listing context and cited INSDC accessions. A patent
+about one virus can contain comparison fragments from other viruses. An IPG
+row whose nucleotide field is `N/A` is not a nucleotide link. Never infer a
+nucleotide accession from the patent protein accession itself.
+
+Compare the supplied AA with the provider's annotated protein, retaining the
+fragment interval and every disagreement. The user explicitly accepted the two
+small disagreements in this eight-record investigation: one I/L substitution
+and two substitutions in the PRF record. Store them as accepted source variants,
+not exact mappings; this is not an unrestricted identity threshold for future
+requests. Preserve all nucleotide symbols unchanged. A complete deposited
+L-gene record is still not a complete viral genome.
+
+All eight inspected records now have nucleotide records: six exact source
+relationships and two user-accepted source variants. Seven have full scaffold
+or viral genomic context; UPI0000601522 has the original 7,818-nt L-gene record.
+Full accessions, lengths, evidence, source URLs, and sequence checks are in
+`S_fiordicum_UPI_investigation_20261120` in consolidated project evidence.
+Common metadata and nucleotide caches retain these observations independently
+of the batch. The specialized historical/patent investigation remains a recorded
+one-time procedure, not an automatically implemented general patent resolver.
+
+The reusable bridge now retains the complete source-reference inventory, includes
+NCBI-readable USPTO/PRF protein references, ignores IPG N/A placeholders, and
+unions public IPG with coded_by relationships. Twenty selected Metaclust and
+ID-entry-point regression tests passed. The ID-only driver accepts the
+persistent follow-up cache's retrieved outcome and preserves accepted-variant
+reasons in exports. New unlinked patent/historical cases still require source
+investigation; no general patent-to-genome inference was added.
+
+
+## Five additional UniParc records (verified 2026-11-20)
+
+The I_unifasciatus follow-up resolved all five UPI entries left by mapping-only
+mode. That mode has no live Metaclust adapter: `metadata_only_adapter_unavailable`
+is a workflow limitation, not a provider absence result. For UPI IDs, invoke the
+existing full retrieval entry point with `genbank_bridge: true`, then follow any
+remaining historical source references using this memo.
+
+UPI0001F25A76 maps through ADQ43756.1 to HQ530153.1 (15,474 nt).
+UPI00065EB2D4 maps through AKO90683.1/YP_009179212.1 to KT215610.1 and
+NC_028362.1 (15,618 nt each). All are complete viral genome records.
+The cached WBPS8 PRJEB126 protein annotations exactly match three more UniParc
+sequences, and the release GFF establishes their original scaffolds:
+UPI0005FEF9AA / TMUE_s0041003400 / scaffold41 (501,668 nt);
+UPI000600BB1B / TMUE_s0109001000 / scaffold109 (262,113 nt);
+UPI00060AA41A / TMUE_s0009016400 / scaffold9 (1,039,618 nt). The last has only
+inactive source references, but the historical scaffold remains retrievable.
+Stream the official WBPS8 genomic FASTA and retain complete requested records.
+All six nucleotide records and five protein mappings were saved in the shared
+sequence and metadata caches; no nucleotide translation was performed.
+The result covers these verified source occurrences, not every release.
