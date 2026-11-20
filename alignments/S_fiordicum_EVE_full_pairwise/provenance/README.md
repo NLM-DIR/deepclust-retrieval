@@ -35,9 +35,18 @@ publishing regenerated data, and update output hashes afterward.
 | [README.md](README.md) | Script order, external prerequisites, publication instructions and this inventory. |
 | [process_once.py](process_once.py) | Stage 1: validate/retrieve already selected full DeepClust hit sequences, export exhaustive DIAMOND tracebacks, construct the D-only A3M and receipt. It no longer renders an intermediate tree. |
 | [add_clustered_nr.py](add_clustered_nr.py) | Stage 2: union the D/R sets with completed C/N hits, validate sequence substrings, deduplicate exact accessions, infer the combined tree and render current family colors. Contains draw_tree for presentation-only updates. |
-| [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the final tree as consecutive plates; validates and writes its scoped report outputs for review. |
+| [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the intersection PNG and the final tree as consecutive plates; validates and writes its scoped report outputs for review. |
+| [plot_intersections.py](plot_intersections.py) | Recount the four source sets, verify the exclusive intersections and diagram geometry, and render source_intersections.png. Requires NumPy and matplotlib. |
 | [config.json](config.json) | Original external paths, executables, search/alignment settings and family-color palette. Copy and edit for another workspace; it is not a portable default configuration. |
 | [clustered_nr_search.json](clustered_nr_search.json) | Exact remote BLAST command, output schema, query fingerprint and database nr_cluster_seq for the completed ClusteredNR search. |
 | [full_nr_search.json](full_nr_search.json) | Equivalent command/schema/query provenance for the completed remote full-NR search against nr. |
 | [clustered_nr_sequence_validation.json](clustered_nr_sequence_validation.json) | 249 ClusteredNR source-protein and retained-HSP checks, FASTA fingerprint, and PDB accession/chain representation note. |
 | [full_nr_sequence_validation.json](full_nr_sequence_validation.json) | 1,051 full-NR source-protein and retained-HSP checks and FASTA fingerprint. |
+
+## Intersection figure
+
+`plot_intersections.py` accepts explicit `--membership`, `--summary` and `--output`
+paths. It counts unique IDs and every R/D/C/N membership combination, verifies
+these against `source_intersections.json`, verifies R is contained in D, and
+checks that each plotted label lies in its exact set-membership region. Every
+observed region must be represented. Areas are schematic, not proportional.

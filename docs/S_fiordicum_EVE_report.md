@@ -68,17 +68,8 @@ hit list does not establish absence from the entire database.
 The four source flags describe search membership: **R** representative-derived
 DeepClust, **D** direct full DeepClust, **C** ClusteredNR, **N** full NR.
 
-| R | D | C | N | Proteins |
-|---|---|---|---|---:|
-| No | No | No | Yes | 162 |
-| No | No | Yes | No | 49 |
-| No | No | Yes | Yes | 129 |
-| No | Yes | No | No | 571 |
-| No | Yes | No | Yes | 683 |
-| No | Yes | Yes | Yes | 53 |
-| Yes | Yes | No | No | 307 |
-| Yes | Yes | No | Yes | 6 |
-| Yes | Yes | Yes | Yes | 18 |
+The intersection diagram shows the exclusive count in each overlap region.
+Those counts sum to 1,978 distinct identifiers; R is entirely contained in D.
 
 # Search and tree interpretation
 
@@ -125,12 +116,19 @@ Sources: [NCBI ClusteredNR](https://blast.ncbi.nlm.nih.gov/doc/blast-news/2023-B
 [Price et al., 2010](https://doi.org/10.1371/journal.pone.0009490).
 NCBI sequence and ranked-family records were retrieved through EFetch.
 
-# Final tree
+# Figures
 
-Only the combined tree is retained. In the PDF it spans consecutive readable
-plates; a small overlap at page boundaries does not represent additional tips.
+The intersection diagram summarizes source membership. The combined tree spans
+consecutive readable plates; a small overlap at page boundaries does not represent
+additional tips.
 
-## Figure 1. Combined tree: DeepClust, ClusteredNR and full NR
+## Figure 1. Search-hit intersections
+
+Exclusive counts for R, D, C and N; all 331 R hits are in D. Schematic regions are not area-proportional.
+
+![Search-hit intersections](../alignments/S_fiordicum_EVE_full_pairwise/source_intersections.png)
+
+## Figure 2. Combined tree: DeepClust, ClusteredNR and full NR
 
 One accession per row; family-colored labels and terminal branches, four source-membership squares, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.
 

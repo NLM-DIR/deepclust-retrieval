@@ -34,7 +34,7 @@
     "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
     "query_anchored.tree.png": "e9b7b89c9a0ed70c31e01ebed15a2ea0922861715e99f4862e9ad67fc8dbb828",
     "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
-    "README.md": "61d2d4104af3b14004628899f84a7edd1ce19288f174c58d8c0394db32cde146",
+    "README.md": "4ad4c421482012e0fd27c30b78fa34dd889c2cb2e8a2893f352589801b0dfec5",
     "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
     "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
     "protein_source_membership.tsv": "fd64eb7cdfd71126d80cc9ecafeee05281f2a6470bff19f9882c86e9270672d3",
@@ -43,7 +43,8 @@
     "nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678",
     "source_intersections.json": "03fe9dc8bd52162b89794b5f6e221b2aba7539bf50e4c4fc363e5a95522128d0",
     "ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72",
-    "ncbi_shared_sequence_validation.json": "10b1e85cecff05e6338fe3f27646fd32e0b96026bb83da6d98e86f909137414b"
+    "ncbi_shared_sequence_validation.json": "10b1e85cecff05e6338fe3f27646fd32e0b96026bb83da6d98e86f909137414b",
+    "source_intersections.png": "157c26fcf4c9a55025ab7d4cadf3571c564f2d21e69a7d7253e8e7262dd58617"
   },
   "ncbi_union": {
     "set_sizes": {
@@ -115,6 +116,17 @@
     "provenance/clustered_nr_sequence_validation.json": "53dfac99f89b0110e6ad9729c4e54f2900ae5d972b9c4b9bf60dce36382fd230",
     "provenance/full_nr_search.json": "0554c590e6b01d9e31427a11258d9899ba1a5411d4ee062d176e2ef5fd0b3683",
     "provenance/full_nr_sequence_validation.json": "a7f74131dd4fec70022d8559bd7515ec05f50951b68df2d07f66c062d74636f5",
-    "provenance/build_report_once.py": "a8af4f7a7b4af11b3bc2c9a7bdd5e2c6a3aea395ec51591172aa4fe400a749c6"
+    "provenance/build_report_once.py": "430d4a31fc6e3513fade9c844feb6f2bc73384bcbec9adefd4b8d6e73cbe1f94",
+    "provenance/plot_intersections.py": "92fd80659c8ccf6425a6a07a23ece94870b9d189825521d0727b438d6e53409b"
+  },
+  "intersection_figure_validation": {
+    "counted_from": "protein_source_membership.tsv",
+    "compared_to": "source_intersections.json",
+    "unique_ids": 1978,
+    "exclusive_region_total": 1978,
+    "R_subset_D": true,
+    "all_observed_regions_drawn": true,
+    "label_region_memberships_verified": true,
+    "area_proportional": false
   }
 }

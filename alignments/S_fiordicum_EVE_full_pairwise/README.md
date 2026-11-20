@@ -2,7 +2,7 @@
 
 # Query-anchored union alignment and tree
 
-[Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
+[Intersection PNG](source_intersections.png) · [Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
 
 Each shaded row connects a branch endpoint, four square-marker columns, accession and taxonomy. Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **1978 unique proteins plus the query**. Full NR and full DeepClust share **760 accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
 
@@ -32,12 +32,13 @@ Family colors are keyed to the officially ranked NCBI family in `ncbi_family_lin
 | [nr_added_alignment_scores.tsv](nr_added_alignment_scores.tsv) | The 340 selected native HSPs used for NCBI-only additions to the union, with tree-tip IDs and subject coverage. Records the exact choice when both NCBI searches matched. |
 | [nr_overlap_and_lineage.tsv](nr_overlap_and_lineage.tsv) | 1,100 distinct NCBI-hit accessions, their tree-tip IDs, source membership, full/display lineages and search E-values. Includes overlaps with DeepClust. |
 | [ncbi_family_lineages.tsv](ncbi_family_lineages.tsv) | Official ranked family and family-onward lineage for 1,061 viral accessions. Empty family means unassigned; colors must not be inferred for other records. |
+| [source_intersections.png](source_intersections.png) | Four-set Venn/Euler diagram. Numbers are exclusive region counts; R is nested in D. All counts are checked against the per-protein memberships; areas are schematic. |
 | [source_intersections.json](source_intersections.json) | Compact source counts and all nine membership combinations. Deliberately retained as the directly linked, easy-to-read summary of the detailed receipt. |
 | [complete.json](complete.json) | Canonical scientific validation, input/output fingerprints, DeepClust comparison, combined-set counts and plot settings. External input paths identify the original run. |
 | [ncbi_shared_sequence_validation.json](ncbi_shared_sequence_validation.json) | Exact full-protein comparisons for 760 full-NR/DeepClust and 71 ClusteredNR/DeepClust shared accessions; no sequence conflicts. |
 | [commands.json](commands.json) | Recorded DIAMOND traceback and FastTree commands. These are alignment-export commands, not the original 896-shard search launcher. |
 | [tree.log](tree.log) | Final combined FastTree inference diagnostics, model and likelihood information; retained to audit the Newick, not as a progress report. |
-| [report_validation.json](report_validation.json) | PDF checksum and inclusion/coverage checks for the final tree figure. The source commit identifies the result version embedded in the PDF. |
+| [report_validation.json](report_validation.json) | PDF checksum and inclusion/coverage checks for the intersection diagram and final tree. The source commit identifies the result version embedded in the PDF. |
 | [provenance/](provenance/README.md) | [Scripts, configuration and NCBI validation records](provenance/README.md); its README describes every contained file and execution limits. |
 
 ## Scope of counts

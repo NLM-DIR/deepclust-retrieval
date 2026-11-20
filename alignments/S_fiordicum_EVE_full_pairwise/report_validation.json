@@ -1,9 +1,19 @@
 {
   "status": "complete",
-  "all_final_query_pngs_included": 1,
+  "all_final_query_pngs_included": 2,
   "figures": [
     {
       "figure": 1,
+      "path": "alignments/S_fiordicum_EVE_full_pairwise/source_intersections.png",
+      "sha256": "157c26fcf4c9a55025ab7d4cadf3571c564f2d21e69a7d7253e8e7262dd58617",
+      "width": 3200,
+      "height": 1440,
+      "pdf_plates": 1,
+      "first_pixel_row": 0,
+      "last_pixel_row": 1440
+    },
+    {
+      "figure": 2,
       "path": "alignments/S_fiordicum_EVE_full_pairwise/query_anchored.tree.png",
       "sha256": "e9b7b89c9a0ed70c31e01ebed15a2ea0922861715e99f4862e9ad67fc8dbb828",
       "width": 3529,
@@ -13,7 +23,7 @@
       "last_pixel_row": 60000
     }
   ],
-  "pdf_sha256": "7d2cc95cd401645b4d1ccaab391ad31cd3b7d0012ca2e0cc6ef98d6b2990012c",
+  "pdf_sha256": "00b67b62cea2575101b0f03c3f73d365e314f86f893e5e64e5556aea6daee76d",
   "source_result_commit": "7ce6088d69ca71fc4ce2a8e9f39225d12266c9b6",
-  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          40\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      20353616 bytes\nOptimized:      no\nPDF version:    1.4\n"
+  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          41\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      20683352 bytes\nOptimized:      no\nPDF version:    1.4\n"
 }

@@ -30,7 +30,7 @@ def main(config):
   p=full/folder;conf=load(p/'config.json');ids={r['saccver'] for r in csv.DictReader((p/'hits.tsv').open(),fieldnames=conf['columns'],delimiter='\t') if float(r['evalue'])<10};m={r['accession']:r for r in csv.DictReader((p/'protein_metadata.tsv').open(),delimiter='\t')};groups=collections.Counter(m[a]['taxonomy_lineage'].split(';')[0] for a in ids)
   taxonomy.append('| '+label+' | '+' | '.join(fmt(groups[k]) for k in ['Viruses','Bacteria','Eukaryota','other sequences'])+' |')
  recall=100*ac['common']/ac['full_hits'] if ac['full_hits'] else 0;support=100*ac['common']/ac['filtered_expansion_hits'] if ac['filtered_expansion_hits'] else 0
- figures=[('Combined tree: DeepClust, ClusteredNR and full NR',repo/relative/'query_anchored.tree.png','One accession per row; family-colored labels and terminal branches, four source-membership squares, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.')]
+ figures=[('Search-hit intersections',repo/relative/'source_intersections.png','Exclusive counts for R, D, C and N; all 331 R hits are in D. Schematic regions are not area-proportional.'),('Combined tree: DeepClust, ClusteredNR and full NR',repo/relative/'query_anchored.tree.png','One accession per row; family-colored labels and terminal branches, four source-membership squares, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.')]
  figure_md='\n\n'.join(f'### Figure {i}. {title}\n\n{caption}\n\n![{title}](../{p.relative_to(repo).as_posix()})' for i,(title,p,caption) in enumerate(figures,1))
  text=f'''---
 title: "S. fiordicum EVE: full-search comparison"
@@ -102,9 +102,8 @@ hit list does not establish absence from the entire database.
 The four source flags describe search membership: **R** representative-derived
 DeepClust, **D** direct full DeepClust, **C** ClusteredNR, **N** full NR.
 
-| R | D | C | N | Proteins |
-|---|---|---|---|---:|
-{chr(10).join(overlap_rows)}
+The intersection diagram shows the exclusive count in each overlap region.
+Those counts sum to 1,978 distinct identifiers; R is entirely contained in D.
 
 ## Search and tree interpretation
 
@@ -151,10 +150,11 @@ Sources: [NCBI ClusteredNR](https://blast.ncbi.nlm.nih.gov/doc/blast-news/2023-B
 [Price et al., 2010](https://doi.org/10.1371/journal.pone.0009490).
 NCBI sequence and ranked-family records were retrieved through EFetch.
 
-## Final tree
+## Figures
 
-Only the combined tree is retained. In the PDF it spans consecutive readable
-plates; a small overlap at page boundaries does not represent additional tips.
+The intersection diagram summarizes source membership. The combined tree spans
+consecutive readable plates; a small overlap at page boundaries does not represent
+additional tips.
 
 {figure_md}
 '''
