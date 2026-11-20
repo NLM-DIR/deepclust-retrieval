@@ -604,3 +604,7 @@ completed full hit table once, maps the combined requested protein list with
 `retrieve_nucleotides.py --mapping-only`, reuses permanent caches, and counts each
 unique protein/scaffold relationship per model. Reuse the MGnify plotting style;
 project-wide and hit-selected distributions have different denominators.
+
+## Verified browser credential activation
+
+A newly supplied Copy-as-cURL request may be newer than the private Netscape cookie jar. Check both file modification times without printing credentials. The client reads the jar only when constructing a session; it does not ingest the copied request. In the verified one-time activation, copied Cookie values were parsed as data, restricted to the IMG HTTPS host, saved with mode 0600, and checked using a fresh ImgWeb client. Never execute copied request text. The renewed session then completed all 407 requested IMG scaffold mappings. A Data Portal token cannot renew this browser route. This administrative activation is not an installed reusable importer or an expiry-duration guarantee.

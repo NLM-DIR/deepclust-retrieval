@@ -1,7 +1,7 @@
 ---
 title: "S. fiordicum EVE: full-search comparison"
 author: "DeepClust retrieval project"
-date: "2026-11-19"
+date: "2026-11-20"
 ---
 
 # Main result
@@ -112,6 +112,14 @@ as a reference, not a measured self-search score. D members use their recorded
 full-search DIAMOND bit score; NCBI-only additions use the native BLAST HSP
 selected for their alignment. The bars summarize native search scores, not
 probabilities or a separate common-engine rescoring. Tree row order is preserved.
+
+# Nucleotide retrieval
+
+All 1,943 proteins with verified nucleotide mappings were recovered: 4,417 distinct full nucleotide records across 6,902 protein–record relationships. This includes 1,123 NR/GenBank proteins, 407 IMG proteins, 403 Metaclust proteins, seven MGnify proteins and three AGNOSTOS proteins. Every mapped parent in this request was retrieved; this is not a census of every possible occurrence in the source databases.
+
+Same-run LOGAN TBLASTN searches at E-value 0.01 recovered 405 additional full candidate contigs for four MERC proteins and one SRC protein. These are similarity-supported candidates, not authoritative original catalogue parents. Thus 1,948 of the 1,978 input proteins have nucleotide records or candidates, while 30 remain unresolved. The combined export contains 4,822 distinct records; each relationship distinguishes official retrieval from LOGAN candidates.
+
+Exact sequence identifiers, all available full lengths and nucleotide alphabets were checked. The internal NCBI fetch logged chunk warnings; all 925 returned records containing N were independently retrieved from public NCBI and matched exactly. No nucleotide translation, trimming or replacement of sequence symbols was performed. Persistent IMG and common nucleotide caches retain verified records; LOGAN retains validated BLAST databases and removes its owned downloaded assembly files after construction. Configurations, input fingerprints, output checksums and unresolved accession lists are referenced by `S_fiordicum_full_nucleotide_retrieval_20261120` in the consolidated evidence.
 
 # Data and reproducibility
 

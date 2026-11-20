@@ -261,3 +261,10 @@ and commit/push the test code, documentation and PDF together. Update the releva
 provider memo and synchronize installed skills. If the change also affects the
 main report, rebuild its affected topic PDFs and master directory. Keep transient
 job IDs and machine-specific run paths out of reusable test descriptions.
+
+## Seeded versus exhaustive short-query DIAMOND checks
+
+A no-ranking ultra-sensitive search is still seeded. When expanded-member --swipe results are absent from a full scan, verify exact full-volume sequence identity before diagnosing search heuristics. The I_unifasciatus_EVE case reproduced two misses in a two-protein database and recovered them with a five-position seed on their complete original volumes. The single short seed also lost eight other hits; always compare both additions and losses. DIAMOND requires uniform seed weight and cannot combine the default seven-position and custom five-position patterns directly. Do not replace production settings or patch a full result based on recovery of selected targets. Keep custom-seed trials and their scope explicit in the DIAMOND PDF and consolidated evidence.
+
+
+Follow-up on the same two short-query source shards: 60 derived weight-five patterns retained all 49 original hits and gained both targets, with identical shared HSP rows. Runtime was 20.7 and 25.6 minutes. This bounded result does not justify silently changing production settings or patching the full result.

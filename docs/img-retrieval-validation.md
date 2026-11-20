@@ -1,7 +1,7 @@
 ---
 title: "DeepClust: tests and validation"
 author: "DeepClust retrieval project"
-date: "16 November 2026"
+date: "20 November 2026"
 ---
 
 # Scope and outcome
@@ -829,3 +829,19 @@ correct per-model totals, singleton model sets retained, and no accession gzip
 created. The full recount reproduces every earlier multihit model-set count and
 accounts for all 144 repeated protein/model hit rows. These checks validate
 set counting and graph construction, not biological ancestry or protein function.
+
+# Short-query DIAMOND seed diagnostic and IMG session renewal
+
+For I_unifasciatus_EVE, the complete full-search merge contained 375 accession hits and recovered 161 of 163 exhaustive member-scoring hits. Both absent accessions were located in physical BLAST volumes and their full sequences compared directly with Parquet output. A two-protein BLAST database reproduced their absence in seeded ultra-sensitive DIAMOND and recovery with exhaustive --swipe. Contiguous seed patterns 11111 and 1111 each recovered both at unchanged scores and E-values. Separate masking, gapped-filter, ungapped-threshold and indexing controls did not recover them. These are measured diagnostic outcomes, not a guarantee of whole-database custom-seed performance. Exact commands, source volume/OID, sequence hashes and original receipts are referenced by I_unifasciatus_two_seed_misses_20261120 in the consolidated evidence. No full-search output was patched.
+
+The IMG browser check detected a redirect to sign-in despite a newly saved copied request. Activating the replacement Cookie values into the private Netscape jar and constructing a fresh client restored authenticated access. The copied request was parsed as data and never executed. Existing cached mappings were preserved. This validates that credential activation and a fresh session are necessary; it does not establish a fixed session lifetime or complete scaffold coverage.
+
+The subsequent complete-shard five-position-seed replays recovered both target proteins with unchanged HSP statistics. Comparison against the original two shards found 41 original hits retained, 8 original hits lost and 2 gained. This check prevents presenting recovery of selected misses as equivalent whole-result sensitivity. A mixed-weight pattern library was rejected by DIAMOND. No original full-search result was modified.
+
+
+A second complete-shard diagnostic used 60 distinct five-position patterns derived from the default ultra-sensitive patterns by retaining the first five required positions of each. It retained all 49 original hits across the two source shards and recovered the two missing proteins, giving 51 hits; every shared HSP row was unchanged. The two runs took 20.7 and 25.6 minutes. This demonstrates a settings-based recovery without patching in these two volumes, but is not a measured whole-database rerun or a general sensitivity guarantee. Full subject sets and all 16 HSP columns were compared in both directions.
+
+
+# S_fiordicum mapped nucleotide retrieval validation
+
+The frozen mapping table was checked against every retrieved exact nucleotide identifier and every known full length. All 4,003 NCBI accessions, 407 IMG scaffolds and 7 MGnify contigs were recovered. An independent public-NCBI comparison reproduced all 925 N-containing internal records exactly despite chunk warnings in the internal log. The final combined FASTA has no duplicate identifiers, and every retrieved mapping refers to an exported record. All four LOGAN run databases passed full blastdbcheck before source-download removal; extracted full contigs were checked against the search subject lengths and saved checksums. LOGAN similarities remain candidate evidence. No nucleotide translation was tested or requested.

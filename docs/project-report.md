@@ -1,7 +1,7 @@
 ---
 title: "DeepClust project: installation, capabilities, results and retrieval problems"
 author: "Prepared for tolstoy@nih.gov"
-date: "Updated 2026-11-16"
+date: "Updated 2026-11-20"
 geometry: margin=0.8in
 fontsize: 10pt
 colorlinks: true
@@ -737,6 +737,25 @@ The 14,500-row classification export retains all 16 original DIAMOND fields,
 cluster/row-group mappings where present and explicit absence reasons. The full
 670-cluster ranking and the calculation script are retained. Evidence and artifact
 checksums: `DeepClust_accession_cluster_index_20261111.direct_only_lookup`.
+
+### Short-query seed misses: I_unifasciatus_EVE
+
+The 87-residue I_unifasciatus_EVE query produced 20 representative hits. Expanding all 20 clusters retrieved 2,382 original proteins; exhaustive DIAMOND member scoring accepted 163 at E-value < 10. The independent, uniformly configured 896-shard full search returned 375 proteins and included 161 of those 163. Both searches used DIAMOND 2.2.8; member acceptance and full-search E-values used the same 3,489,288,897,912-residue database size. All coverage columns were retained, with no coverage filter.
+
+| Protein | Measured alignment |
+|:--|:--|
+| Environmental_JGI_NON_Aquatic_Ga0315856_1756451 | 106 aa; bit score 42.7; E-value 0.31; query coverage 89.7% |
+| Environmental_JGI_NON_Aquatic_Ga0456175_150945_1_402 | 134 aa; bit score 41.6; E-value 1.32; query coverage 90.8% |
+
+Exact title lookup located both proteins in their original full-database volumes. Complete amino-acid strings matched the Parquet-derived proteins exactly, excluding missing records, altered sequences and database-size scaling as explanations.
+
+A two-protein diagnostic reproduced the difference: standard ultra-sensitive seeded search returned neither protein, whereas exhaustive `--swipe` recovered both with the scores above. Disabling masking or the gapped filter, relaxing the ungapped thresholds, or selecting either indexed seed algorithm individually did not recover them. Replacing the default seed patterns with the contiguous pattern `--shape-mask 11111` recovered both without changing their scores, E-values or acceptance cutoff. Pattern `1111` also recovered both in this small diagnostic.
+
+The contiguous five-position pattern also recovered both proteins when searching their two complete original BLAST volumes. The respective runs took 68.9 and 137.8 seconds. However, the first shard retained 21 of its 22 original hits and the second retained 20 of its 27 original hits: together the replacement gained the two target proteins but lost eight other original hits. All 41 shared HSP rows were identical. It is therefore not an equivalent replacement for the default search. DIAMOND rejects mixing seven-position and five-position seed weights in one pattern library.
+
+A second complete-shard diagnostic used 60 distinct five-position patterns derived from the default ultra-sensitive patterns by retaining the first five required positions of each. It retained all 49 original hits across the two source shards and recovered the two missing proteins, giving 51 hits; every shared HSP row was unchanged. The two runs took 20.7 and 25.6 minutes. This demonstrates a settings-based recovery without patching in these two volumes, but is not a measured whole-database rerun or a general sensitivity guarantee.
+
+The measured failure is sensitive to seed selection, before final alignment acceptance; it is not repaired simply by disabling ranking. The specific seed/filter interaction has not been instrumented. Recovery in the two complete source shards does not establish complete recovery or runtime across all 896 shards. Custom-seed diagnostic results remain separate from the original full search; they are not patched into it. A new full result requires a uniform rerun if its search settings change. See [DIAMOND 2.2.8 option definitions](https://github.com/bbuchfink/diamond/blob/v2.2.8/src/basic/config.cpp) and the consolidated evidence entry `I_unifasciatus_two_seed_misses_20261120`.
 
 ## Profile-HMM searches against the existing BLAST database
 
@@ -1824,6 +1843,9 @@ login instead of terminating. Interactive login is still required when JGI
 expires the underlying session; stopped retrieval jobs still require resumption.
 The implementation passed 11 focused tests. Operational paths and invocation
 are documented in the IMG restoration-diagnostics skill reference.
+
+Browser-session renewal was verified by an expired-session response followed by a successful authenticated request after activating replacement Cookie values. A newly saved copied request does **not** update the cookie jar automatically, and a running process retains its old in-memory cookies. Activate the replacement in the private jar, check authenticated page content with a fresh client, then resume the same mappings from the permanent cache. The login URL is https://img.jgi.doe.gov/cgi-bin/mer/main.cgi. JGI Data Portal tokens do not authorize this browser route. Never execute copied cURL text or publish cookies. This activation was a one-time administrative step, not a newly installed automatic importer.
+
 
 
 The reusable recovery driver uses the exact inventory file ID/MD5/size and
