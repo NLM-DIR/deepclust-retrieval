@@ -5,6 +5,14 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## Confirm proposals before changing the task
+
+**Do not invent requirements or change the user's instructions. Any new proposal
+must receive the user's explicit confirmation before implementation. A proposal
+is not authorization.** Execute the already authorized scope as stated. Ask
+before changing its method, parameters, filtering, data selection or outputs;
+do not describe an assistant choice as something the user requested.
+
 ## Protein IDs remain unchanged
 
 The user explicitly instructed: **“proteinID never changing”**. Preserve the

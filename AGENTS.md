@@ -1,5 +1,13 @@
 # Project contract
 
+## Confirm proposals before changing the task
+
+**Do not invent requirements or change the user's instructions. Any new proposal
+must receive the user's explicit confirmation before implementation. A proposal
+is not authorization.** Execute the already authorized scope as stated. Ask
+before changing its method, parameters, filtering, data selection or outputs;
+do not describe an assistant choice as something the user requested.
+
 ## Onboarding requests
 
 When a user asks Codex to install or configure this repository, follow

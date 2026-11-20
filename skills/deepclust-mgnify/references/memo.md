@@ -1,5 +1,13 @@
 # MGnify: current retrieval procedure
 
+## Confirm proposals before changing the task
+
+**Do not invent requirements or change the user's instructions. Any new proposal
+must receive the user's explicit confirmation before implementation. A proposal
+is not authorization.** Execute the already authorized scope as stated. Ask
+before changing its method, parameters, filtering, data selection or outputs;
+do not describe an assistant choice as something the user requested.
+
 ## Protein IDs remain unchanged
 
 The user explicitly instructed: **“proteinID never changing”**. Preserve the
@@ -188,3 +196,23 @@ Never interpret these records as mapped contigs or infer a contig length.
 Do not redownload an archive retired after full table/source validation; reuse
 the table. The download URL, checksum, schema, deletion gate and batch commands
 are in [the database structure document](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md#historical-protein-to-assembly-table).
+
+
+## Missing SQLite completion receipt: targeted recovery
+
+A `FileNotFoundError` from `SQLiteIndex` can mean the required `complete.json`
+is absent while `mgnify.sqlite` is present. Check the exact missing path before
+claiming a missing database or protein. The existing publication-validation
+requirement remains in force; do not fabricate a receipt or mark integrity
+validation complete. A separately labelled read-only diagnostic lookup can be
+cross-checked against the live exact-protein API, assembly analysis inventory
+and exact full-contig endpoint. Cache the verified live relationship and full
+sequence, with diagnostic provenance, then refresh the batch export. This does
+not validate the entire SQLite database.
+
+Verified example: MGYP003328993609 maps to ERZ2439941, pipeline 5.0 analysis
+MGYA00585774, contig ERZ2439941.57633-NODE-57638-length-972-cov-3.035754.
+The local diagnostic took 0.04 seconds; the live protein and contig endpoints
+both returned HTTP 200, and the complete sequence contained 972 nt. The mapping
+and nucleotide record are now in the common metadata/sequence caches. No
+nucleotide translation was performed.
