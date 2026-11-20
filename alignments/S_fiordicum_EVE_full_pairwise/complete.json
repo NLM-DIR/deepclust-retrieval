@@ -34,7 +34,7 @@
     "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
     "query_anchored.tree.png": "ba6523626014dac39d573a6f5cc63f4a075347bb57cb12b65f367fe1346ba34d",
     "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
-    "README.md": "9723b50e6e5e059e14b548655b683d1a9c9d705e0d16a1b9a356d30ac782de86",
+    "README.md": "708555f4002c78af37fe8105acb0d25135209297366063c3b95ea9950679d2d2",
     "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
     "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
     "protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
@@ -122,8 +122,8 @@
     "provenance/build_report_once.py": "6896a3108ceeb9b757c659f1c2453bf94ec5082fe8869be7abdc5c2c31420f46",
     "provenance/plot_intersections.py": "92fd80659c8ccf6425a6a07a23ece94870b9d189825521d0727b438d6e53409b",
     "provenance/plot_alignment.py": "9f18dbceacb162577b5900fc0b2c1c43f9f4b53ea2c7d916979a36bc5719232f",
-    "provenance/filter_gdnq.py": "0efc5c80393ba62c58607f4d5ccf87bd490d9a69df50849cba9aa0777953005d",
-    "provenance/gdnq_filter.json": "250b8f4ea761ad053591157734499a930bf160e125815233b07c40fc60c2d3af"
+    "provenance/filter_gdnq.py": "162843303db458f0e35f2047453300ba1d879702506a9ad353c482876f6cf8b1",
+    "provenance/gdnq_filter.json": "7b44d9e4b5e77600b806999733780ebb697e9550c4c9ca50c92c6cdaa3be2f7c"
   },
   "intersection_figure_validation": {
     "counted_from": "protein_source_membership.tsv",
@@ -214,7 +214,7 @@
     },
     "gdnq_exact": {
       "receipt": "gdnq_exact/complete.json",
-      "sha256": "39b60a1862b7f85eb4b241ef4a69cfa04297351e67c10161379b05731cc93c8e"
+      "sha256": "a9adf8913d594faeeb3cfc73187bed5837020959219df0de2af58618e05f54ec"
     }
   }
 }

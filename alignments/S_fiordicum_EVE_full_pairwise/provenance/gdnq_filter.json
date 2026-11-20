@@ -25,5 +25,9 @@
   "captions": {
     "gdnq_covered": "Filter: no gaps at query positions 116\u2013119 (GDNQ); substitutions allowed. All 186 query columns retained.",
     "gdnq_exact": "Filter: exactly GDNQ at query positions 116\u2013119. All 186 query columns retained."
+  },
+  "tree_titles": {
+    "gdnq_covered": "S. fiordicum EVE \u2014 no gaps at GDNQ query positions 116\u2013119",
+    "gdnq_exact": "S. fiordicum EVE \u2014 exactly GDNQ at query positions 116\u2013119"
   }
 }

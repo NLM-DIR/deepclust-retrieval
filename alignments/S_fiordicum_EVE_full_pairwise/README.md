@@ -32,9 +32,9 @@ with no gaps at positions 116–119, allowing substitutions. FastTree was rerun
 on all 186 query columns. Separate alignment and tree PNGs preserve the full-set
 figures above.
 
-[Exact GDNQ alignment](gdnq_exact/README.md): 1,732 proteins plus the query,
-requiring GDNQ in those four aligned columns. Its alignment PNG follows the
-relative row order in the gap-free subset tree. Both subsets retain original
+[Exact GDNQ alignment and tree](gdnq_exact/README.md): 1,732 proteins plus the query,
+requiring GDNQ in those four aligned columns. FastTree was independently rerun
+for this subset, and its alignment PNG follows its own tree order. Both subsets retain original
 A3M residues and lowercase insertions; conservation is recalculated.
 
 ## Files in this directory
@@ -61,7 +61,7 @@ A3M residues and lowercase insertions; conservation is recalculated.
 | [tree.log](tree.log) | Final combined FastTree inference diagnostics, model and likelihood information; retained to audit the Newick, not as a progress report. |
 | [report_validation.json](report_validation.json) | PDF checksum and inclusion/coverage checks for the intersection diagram, full alignment and final tree. The source commit identifies the result version embedded in the PDF. |
 | [gdnq_covered/](gdnq_covered/README.md) | Gap-free motif coverage subset, new FastTree, alignment/tree PNGs and per-protein filter decisions. |
-| [gdnq_exact/](gdnq_exact/README.md) | Exact-GDNQ alignment and PNG, ordered by the new gap-free subset tree. |
+| [gdnq_exact/](gdnq_exact/README.md) | Exact-GDNQ alignment and independently inferred tree, with separate PNGs. |
 | [provenance/](provenance/README.md) | [Scripts, configuration and NCBI validation records](provenance/README.md); its README describes every contained file and execution limits. |
 
 ## Scope of counts
