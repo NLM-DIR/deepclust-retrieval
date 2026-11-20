@@ -1,6 +1,6 @@
 # Combined days: first-query alignment with the motif filter
 
-[Tree PNG](combined_days_motif.tree.png) · [Alignment PNG](combined_days_motif.alignment.png) · [A3M](combined_days_motif.a3m) · [Full sequences](combined_days_motif.full_proteins.faa) · [Newick](combined_days_motif.tree.nwk)
+[Tree + alignment PNG](combined_days_motif.tree.png) · [A3M](combined_days_motif.a3m) · [Full sequences](combined_days_motif.full_proteins.faa) · [Newick](combined_days_motif.tree.nwk)
 
 **3,050 proteins plus both queries** are included: **1,836 original first-day
 proteins and 1,214 new second-day proteins**. Every ordinary protein has
@@ -15,6 +15,9 @@ The motif filter excludes 235 proteins: 142 original and 93 newly added.
 The complete decision table retains every inclusion/exclusion and its motif.
 
 ## Display
+
+The tree PNG includes the alignment as its last column, with identical row
+centers throughout. The separate alignment PNG has been removed.
 
 - **NEW column and [NEW] label:** proteins absent from the entire first-day set.
 - **R/D/C/N squares:** original first-day flags for original/shared proteins;
@@ -48,7 +51,11 @@ columns are retained in the tree input and PNG. A3M preserves lowercase
 insertions; the PNG/tree omit those insertion columns and unaligned flanks.
 This is a set of independent query projections, not a multiple-sequence
 alignment. Alignment rows exactly follow the new tree's order. Conserved-column
-statistics exclude both queries; gaps count against conservation.
+statistics exclude both queries; gaps count against conservation. A consensus
+dash means no standard amino acid is observed in that column. Positions
+174–186 contain first-query residues, but none of the 3,050 protein alignments
+covers them; the consensus therefore ends with 13 dashes. These are not
+deletions in the first query or evidence that the source proteins end there.
 
 Query 2 aligns to first-query positions 6–87, with 63.2 bits, 34.1% identity and
 94.3% query-2 coverage. Its motif window is `----`; it is deliberately retained.
@@ -70,8 +77,7 @@ previously documented, explicitly authorized two-hit DeepClust amendment.
 
 | File | Contents |
 |---|---|
-| `combined_days_motif.tree.png` | Rebuilt combined tree with NEW/source columns, two highlighted queries and scores. |
-| `combined_days_motif.alignment.png` | Tree-ordered query-column alignment, NEW labels and conservation highlighting. |
+| `combined_days_motif.tree.png` | Combined tree, NEW/source columns, query highlights, scores and the conserved-residue alignment as the last column. |
 | `combined_days_motif.a3m` | All retained pairwise projections, lowercase insertions and source flags. |
 | `combined_days_motif.tree.nwk` | New topology, branch lengths and local support. |
 | `combined_days_motif.full_proteins.faa` | Complete retained protein sequences and both complete query sequences. |

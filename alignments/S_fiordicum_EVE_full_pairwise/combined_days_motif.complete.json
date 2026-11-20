@@ -131,17 +131,13 @@
   },
   "script_sha256": {
     "build_combined.py": "c578313ffa5650569fd20c616b0026e09e98b1c2abed177609463ed978aff110",
-    "plot_combined_tree.py": "05ae7ca37810938fa6f0d13146338e30c7ca8420b9a280cd09c6bf4deafe1be2",
-    "plot_combined_alignment.py": "8cc909488156567d9f8c389a634130cc5afa2dace81d55a98191ad348609a933"
+    "plot_combined_tree.py": "0e64eba1850121a131896739ab0f009aa3a3edb895c04b5cb4b378809fcfb7b9",
+    "plot_combined_alignment.py": "4e5c390970e3b2ae704379c468f7598adc3c88b723b1c7410d31a794588c482b"
   },
   "image_dimensions": {
     "tree.png": [
-      2562,
+      4187,
       60000
-    ],
-    "alignment.png": [
-      2412,
-      58448
     ]
   },
   "output_sha256": {
@@ -154,9 +150,23 @@
     "combined_days_motif.conservation.tsv": "edec3fd2c32ef675fc9bc0b4d80dd48456874265edfd9bc54fa4c288d7fd9be8",
     "combined_days_motif.commands.json": "0b5c3c2d8d34baa5cac9f0ea6245baef03ec6f7be7a4eef2a91f2c5aa1d61666",
     "combined_days_motif.tree.log": "a8841384a4dde3047c2a07510efe668fe0fcc1de9e8cf865f9f9ae5e5d4b07cc",
-    "combined_days_motif.README.md": "8571ad286928c8ea8a48c12e2409b6dd4a679928775c5ef1105e97fcbb4f56f5",
+    "combined_days_motif.README.md": "3d691fcc204e37f823017d8f4c2c5bd27e064886413cc778881f017869a26e68",
     "combined_days_motif.plot_data.json": "546f0f437c4aaede2ebe17a2a3b0346587b7e4bb942aa936b344b049035a6a7e",
-    "combined_days_motif.tree.png": "3e71f57d3ebbe98cd30e5a241f9d6a9cba07e07970078f5fafd7374c8af6aca1",
-    "combined_days_motif.alignment.png": "8546e85bd582b8b95f36ed761e6bef2ce202ff1935652c4253b751962aada71a"
+    "combined_days_motif.tree.png": "687ee9895fe2201ed817989de936cb4e3f245938566b3ef8b3b90cfa0abaaac2"
+  },
+  "combined_figure_validation": {
+    "rows": 3052,
+    "alignment_columns": 186,
+    "original_tree_panel_pixels_unchanged": true,
+    "alignment_row_centers_match_tree": true,
+    "repeated_render_identical_geometry": true,
+    "existing_conservation_values_recomputed_and_verified": true,
+    "separate_alignment_png_removed": true,
+    "visual_review": "Header and both query rows checked at matching row centers",
+    "consensus_terminal_missing_positions": [
+      174,
+      186
+    ],
+    "consensus_excludes_both_queries": true
   }
 }

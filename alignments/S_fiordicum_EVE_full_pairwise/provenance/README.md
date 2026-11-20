@@ -119,15 +119,20 @@ new proteins. Both queries are explicitly retained.
   align every protein and query two against query one with one uniform DIAMOND
   command, apply the motif after alignment, and infer a new FastTree.
 - `combined_days_plot_tree.py`: render the new tree with separate NEW/source
-  columns, both query highlights, family colors and first-query score bars.
-- `combined_days_plot_alignment.py`: render all first-query columns in the exact
-  tree order, mark NEW proteins and both queries, and calculate conservation
-  excluding both queries.
+  columns, both query highlights, family colors and first-query score bars; then
+  append the alignment as the last column of the same PNG.
+- `combined_days_plot_alignment.py`: append all first-query columns at exactly
+  the tree tip row centers, preserve query highlights, and calculate conservation
+  excluding both queries. Existing tree pixels are preserved. The output replaces
+  the tree PNG; no separate alignment PNG is generated.
 - `combined_days_motif.config.json`: explicit input/output paths, first/second
   query paths, executable settings, motif positions, palette and font paths.
 
 The build and tree renderer take the configuration as a positional argument;
-the alignment renderer takes `--config CONFIG`. Run the build only in a fresh
+the alignment renderer takes `--config CONFIG --directory RESULT_DIRECTORY`.
+The tree renderer invokes it automatically. It can also extend an existing
+plain tree PNG; rerunning replaces the alignment panel rather than appending
+a duplicate panel. Run the build only in a fresh
 external output directory. The plot metadata file records exactly the inputs
 needed by the tree renderer; the build generates it in the configured output.
 The retained final complete receipt documents the original command comparison,

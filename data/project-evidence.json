@@ -186167,7 +186167,7 @@
     "score_policy": "All bars use first-query exhaustive DIAMOND pairwise bit scores; first query fixed at 1.0",
     "result_guide": "alignments/S_fiordicum_EVE_full_pairwise/combined_days_motif.README.md",
     "uniform_parameters_verified": true,
-    "receipt_sha256": "c04c6afb0923ec57e9e15348d0e14be930259040388d307069799b68b500bed6",
+    "receipt_sha256": "a9f074ba64ec21ac4c534fc5403210bebaab8ca3d40813c8feb49e738c8fee15",
     "output_sha256": {
       "combined_days_motif.a3m": "4ab88778c23936ffb856ae6be257b30e8c89d6d4b8f3277e72af956e8a45612a",
       "combined_days_motif.tree.nwk": "244420d067ac0bd3958e466ae751c0e5f7bb37879383817ba8dcfbb8522394ec",
@@ -186178,10 +186178,30 @@
       "combined_days_motif.conservation.tsv": "edec3fd2c32ef675fc9bc0b4d80dd48456874265edfd9bc54fa4c288d7fd9be8",
       "combined_days_motif.commands.json": "0b5c3c2d8d34baa5cac9f0ea6245baef03ec6f7be7a4eef2a91f2c5aa1d61666",
       "combined_days_motif.tree.log": "a8841384a4dde3047c2a07510efe668fe0fcc1de9e8cf865f9f9ae5e5d4b07cc",
-      "combined_days_motif.README.md": "8571ad286928c8ea8a48c12e2409b6dd4a679928775c5ef1105e97fcbb4f56f5",
+      "combined_days_motif.README.md": "3d691fcc204e37f823017d8f4c2c5bd27e064886413cc778881f017869a26e68",
       "combined_days_motif.plot_data.json": "546f0f437c4aaede2ebe17a2a3b0346587b7e4bb942aa936b344b049035a6a7e",
-      "combined_days_motif.tree.png": "3e71f57d3ebbe98cd30e5a241f9d6a9cba07e07970078f5fafd7374c8af6aca1",
-      "combined_days_motif.alignment.png": "8546e85bd582b8b95f36ed761e6bef2ce202ff1935652c4253b751962aada71a"
+      "combined_days_motif.tree.png": "687ee9895fe2201ed817989de936cb4e3f245938566b3ef8b3b90cfa0abaaac2"
+    },
+    "combined_figure_validation": {
+      "rows": 3052,
+      "alignment_columns": 186,
+      "original_tree_panel_pixels_unchanged": true,
+      "alignment_row_centers_match_tree": true,
+      "repeated_render_identical_geometry": true,
+      "existing_conservation_values_recomputed_and_verified": true,
+      "separate_alignment_png_removed": true,
+      "visual_review": "Header and both query rows checked at matching row centers",
+      "consensus_terminal_missing_positions": [
+        174,
+        186
+      ],
+      "consensus_excludes_both_queries": true
+    },
+    "image_dimensions": {
+      "tree.png": [
+        4187,
+        60000
+      ]
     }
   }
 }

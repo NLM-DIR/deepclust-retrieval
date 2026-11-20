@@ -72,7 +72,7 @@ subsets retain original A3M residues and insertions; conservation is recalculate
 
 ## Combined first- and second-day proteins
 
-[New combined tree](combined_days_motif.tree.png) · [New alignment](combined_days_motif.alignment.png) · [Methods, counts and file guide](combined_days_motif.README.md)
+[New combined tree + alignment](combined_days_motif.tree.png) · [Methods, counts and file guide](combined_days_motif.README.md)
 
 This separate analysis contains 3,050 motif-passing proteins plus both queries,
 including 1,214 NEW second-day proteins. It uses the first query as the alignment

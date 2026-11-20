@@ -131,4 +131,6 @@ def main(config):
  groups={k:{r['protein_id'] for r in rows if r['role']=='protein' and r[k]=='1'} for k in 'RDCN'}
  tree=Phylo.read(o/(p+'.tree.nwk'),'newick')
  draw_tree(tree,*(groups[k] for k in 'RDCN'),data['query1'],{r['protein_id']:r['display_taxonomy'] for r in rows if r['display_taxonomy']},[],o/(p+'.tree.png'),data['families'],c['family_colors'],{r['protein_id']:r['protein_name'] for r in rows if r['protein_name']},data['scores'],figure_title='Combined days — first-query alignment; xD[DN]x, both queries retained',query_length=data['query_length'],second_query=data['query2'],new_ids={r['protein_id'] for r in rows if r['new_day2']})
+ from combined_days_plot_alignment import append_alignment
+ append_alignment(c,o)
 if __name__=='__main__':main(sys.argv[1])
