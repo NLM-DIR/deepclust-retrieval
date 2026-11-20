@@ -35,7 +35,7 @@ publishing regenerated data, and update output hashes afterward.
 |---|---|
 | [README.md](README.md) | Script order, external prerequisites, publication instructions and this inventory. |
 | [process_once.py](process_once.py) | Stage 1: validate/retrieve already selected full DeepClust hit sequences, export exhaustive DIAMOND tracebacks, construct the D-only A3M and receipt. It no longer renders an intermediate tree. |
-| [add_clustered_nr.py](add_clustered_nr.py) | Stage 2: union the D/R sets with completed C/N hits, validate sequence substrings, deduplicate exact accessions, infer the combined tree and render current family colors. Contains draw_tree for presentation-only updates. |
+| [add_clustered_nr.py](add_clustered_nr.py) | Stage 2: union the D/R sets with completed C/N hits, validate sequence substrings, deduplicate exact accessions, infer the combined tree and render current family colors and official protein names. Contains draw_tree for presentation-only updates. |
 | [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the intersection PNG, full alignment and final tree as consecutive plates; validates and writes its scoped report outputs for review. |
 | [plot_alignment.py](plot_alignment.py) | Reorder A3M rows to the displayed Newick tree order without changing headers/residues; render the full monospaced alignment PNG and export per-position conservation counts. Explicit --config supplies paths and fonts. |
 | [plot_intersections.py](plot_intersections.py) | Recount the four source sets, verify the exclusive intersections and diagram geometry, and render source_intersections.png. Requires NumPy and matplotlib. |
@@ -62,3 +62,13 @@ row order. Query identity is read from `role=query`, so it need not be the first
 row. Consensus counts exclude the query and all nonstandard residues; their
 denominator is every non-query protein, including gaps. Top-ten ties are broken
 by query position. The PNG hides lowercase insertions while the A3M retains them.
+
+## Protein names on tree labels
+
+`ncbi_protein_names` reads the cached `protein_records.xml.gz` files identified
+by the ClusteredNR and full-NR paths in the explicit configuration. It uses the
+Protein feature's product annotation, or the record definition when no product
+is present. Only an exact trailing organism suffix is removed from a fallback
+definition. The full-NR record takes precedence for shared accessions. The raw
+definition and annotation source remain in `nr_overlap_and_lineage.tsv`.
+`draw_tree` appends the verified name after the lineage, on the same row.

@@ -131,11 +131,13 @@ Lowercase insertions remain in A3M but are hidden in the PNG so query columns
 align vertically.
 
 In the tree figure, each shaded row links a branch to its four membership squares,
-accession and lineage. Family colors apply to labels and terminal branches;
+accession, lineage and protein name. Family colors apply to labels and terminal branches;
 the R/D/C/N square colors encode sources independently. Viral lineage starts at
 the officially ranked family. Grey means family unassigned, unavailable or
 nonviral, not a shared taxonomic group. Nonviral labels show organism and broad
-group. The query has a yellow row and red star. “GenBank” is the requested NCBI
+group. Official protein names follow the lineage on the same row, using cached
+NCBI product annotations or the record definition; names are not inferred for
+records without an annotation. The query has a yellow row and red star. “GenBank” is the requested NCBI
 source label and includes RefSeq/PDB records. Each accession occurs only once.
 
 ## Data and reproducibility

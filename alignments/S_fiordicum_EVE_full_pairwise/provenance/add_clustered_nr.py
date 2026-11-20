@@ -1,6 +1,7 @@
 """One-time union tree and accession-based intersection of R, D, C and N hit sets."""
 from pathlib import Path
-import collections,csv,hashlib,json,subprocess,sys,textwrap,time
+import collections,csv,gzip,hashlib,json,subprocess,sys,textwrap,time
+import xml.etree.ElementTree as ET
 from Bio import SeqIO,Phylo
 import matplotlib
 matplotlib.use('Agg')
@@ -12,10 +13,31 @@ def table(p,rows,fields):
   w=csv.DictWriter(h,fieldnames=fields,delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(rows)
 def rank(r):return (-float(r['bitscore']),-float(r['score']),float(r['evalue']),-int(r['length']))
 
-def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None):
+def ncbi_protein_names(config):
+ """Read official names from cached GenPept XML, preferring the full-NR record."""
+ names={}
+ for key in ['clustered_nr','full_nr']:
+  source=Path(config[key])/'protein_records.xml.gz'
+  with gzip.open(source,'rb') as handle:
+   root=ET.parse(handle).getroot()
+  for record in root:
+   accession=record.findtext('GBSeq_accession-version')
+   products=[q.findtext('GBQualifier_value') for feature in record.findall('./GBSeq_feature-table/GBFeature') if feature.findtext('GBFeature_key')=='Protein' for q in feature.findall('./GBFeature_quals/GBQualifier') if q.findtext('GBQualifier_name')=='product' and q.findtext('GBQualifier_value')]
+   definition=record.findtext('GBSeq_definition') or ''
+   organism=record.findtext('GBSeq_organism') or ''
+   if products:
+    name=products[0];field='Protein/product'
+   else:
+    name=definition;field='GBSeq_definition'
+    suffix=' ['+organism+']'
+    if name.endswith(suffix):name=name[:-len(suffix)]
+   names[accession]={'protein_name':' '.join(name.split()),'protein_definition':definition,'protein_name_source':key+':'+field}
+ return names
+
+def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None):
  from matplotlib.lines import Line2D
  from matplotlib.patches import Rectangle
- family_by_tip=family_by_tip or {};family_colors=family_colors or {}
+ family_by_tip=family_by_tip or {};family_colors=family_colors or {};protein_names=protein_names or {}
  tip_color=lambda name: family_colors.get(family_by_tip.get(name,''),'#59636D')
  tree.ladderize();tips=tree.get_terminals();depth=tree.depths();maxx=max(depth.values());labelx=maxx*1.025
  labels={};ys={};y=0
@@ -24,6 +46,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
   if t.name==query_id:label='▶ QUERY: '+t.name+' ◀'
   else:label=('★ ' if t.name not in R else '')+t.name+('  [GenBank]' if t.name in C|N else '')
   if t.name in display:label+=' — '+display[t.name]
+  if protein_names.get(t.name):label+=' — '+protein_names[t.name]
   labels[t.name]=label;n=label.count('\n')+1;ys[t]=y+(n-1)/2;y+=n+.3
  for t in tree.get_nonterminals(order='postorder'):ys[t]=(ys[t.clades[0]]+ys[t.clades[-1]])/2
  height=max(12,y*.17+4.6);fig=plt.figure(figsize=(26,height));bottom=1/height;plotheight=1-5/height
@@ -54,7 +77,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  for tick,key in zip(marks.get_xticklabels(),sets):tick.set_color(palette[key]);tick.set_fontweight('bold')
  for spine in marks.spines.values():spine.set_visible(False)
  labels_ax.set_xlim(0,1);labels_ax.set_ylim(y,-1);labels_ax.axis('off')
- labels_ax.annotate('ACCESSION / TAXONOMY',xy=(0,1),xycoords='axes fraction',xytext=(0,9),textcoords='offset points',fontsize=10,color='#596b78',va='bottom')
+ labels_ax.annotate('ACCESSION / LINEAGE / PROTEIN NAME',xy=(0,1),xycoords='axes fraction',xytext=(0,9),textcoords='offset points',fontsize=10,color='#596b78',va='bottom')
  fig.text(.035,1-.25/height,'S. fiordicum EVE — DeepClust, ClusteredNR and full NR',fontsize=19,weight='bold',va='top',color='#182c3b')
  fig.text(.035,1-.68/height,f'{len(R|D|C|N):,} unique proteins + query; R={len(R):,}, D={len(D):,}, C={len(C):,}, N={len(N):,}. Full NR ∩ full DeepClust: {len(N&D):,}.',fontsize=12,va='top',color='#425463')
  descriptions={'R':'R — representative-derived hits','D':'D — full DeepClust hits','C':'C — ClusteredNR hits','N':'N — full NR hits'}
@@ -62,7 +85,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='white',markeredgecolor='#b7c1c8',label='Outlined square — absent'))
  fig.legend(handles=handles,loc='upper left',bbox_to_anchor=(.03,1-1.05/height),ncol=5,frameon=False,fontsize=10,handletextpad=.55,columnspacing=2)
  fig.text(.035,1-1.57/height,'Filled square = present. Each row has four aligned membership cells. GenBank includes overlaps; ★ = outside R. Query has no membership cells.',fontsize=10,va='top',color='#425463')
- fig.text(.035,1-1.95/height,'Viral lineage starts at family; unassigned families are labelled explicitly. Nonviral labels: organism and broad group.',fontsize=10,va='top',color='#425463')
+ fig.text(.035,1-1.95/height,'Viral lineage starts at family; nonviral labels show organism and broad group. Cached NCBI protein names follow the lineage.',fontsize=10,va='top',color='#425463')
  fig.text(.035,1-2.33/height,f'QUERY: yellow row and red star; row {tips.index(query_tip)+1:,} of {len(tips):,}, approximately {100*ys[query_tip]/y:.0f}% down. Unrooted; 186 query positions.',fontsize=10,va='top',color='#425463')
  family_handles=[Line2D([],[],color=color,lw=3,label=family) for family,color in family_colors.items()]
  family_handles.append(Line2D([],[],color='#59636D',lw=3,label='Family unassigned / unavailable / nonviral'))
@@ -114,6 +137,8 @@ def main(config):
   if len(set(levels))!=1:break
   prefix.append(levels[0])
  display={};new=set();records=[];accession_to_union={};chosen_rows=[]
+ protein_metadata=ncbi_protein_names(c)
+ inputs.extend(Path(c[key])/'protein_records.xml.gz' for key in ['clustered_nr','full_nr'])
  family_file=o/'ncbi_family_lineages.tsv'
  families={r['accession']:r['family_lineage'] for r in csv.DictReader(family_file.open(),delimiter='\t')}
  inputs.append(family_file)
@@ -136,12 +161,13 @@ def main(config):
    a3m.append((tip,projected))
    chosen_rows.append({**{k:v for k,v in r.items() if k!='stitle'},'tree_tip':tip,'scovhsp':100*(se-ss+1)/int(r['slen'])})
   accession_to_union[a]=tip;display[tip]=label
-  records.append({'accession':a,'tree_tip':tip,'action':action,'in_repr':int(tip in R),'in_deepclust_full':int(tip in D),'in_clustered_nr':int(a in source_hits['C']),'in_full_nr':int(a in source_hits['N']),'broad_group':broad,'organism':m['organism'],'full_lineage':m['taxonomy_lineage'],'display_lineage':label,'clustered_nr_evalue':source_hits['C'].get(a,{}).get('evalue',''),'full_nr_evalue':source_hits['N'].get(a,{}).get('evalue','')})
+  records.append({'accession':a,'tree_tip':tip,'action':action,'in_repr':int(tip in R),'in_deepclust_full':int(tip in D),'in_clustered_nr':int(a in source_hits['C']),'in_full_nr':int(a in source_hits['N']),'broad_group':broad,'organism':m['organism'],'full_lineage':m['taxonomy_lineage'],'display_lineage':label,**protein_metadata[a],'clustered_nr_evalue':source_hits['C'].get(a,{}).get('evalue',''),'full_nr_evalue':source_hits['N'].get(a,{}).get('evalue','')})
  C={accession_to_union[a] for a in source_hits['C']};N={accession_to_union[a] for a in source_hits['N']};sets={'R':R,'D':D,'C':C,'N':N};union=base|C|N
  assert len(a3m)==len(union)+1 and len({a for a,s in a3m})==len(a3m)
+ name_by_tip={r['tree_tip']:r['protein_name'] for r in records}
  membership=lambda a:' '.join(k+('+' if a in v else '-') for k,v in sets.items())
- table(o/'protein_source_membership.tsv',[{'protein_id':a,'R':int(a in R),'D':int(a in D),'C':int(a in C),'N':int(a in N),'genbank_hit':int(a in C|N),'display_taxonomy':display.get(a,'')} for a in sorted(union)],['protein_id','R','D','C','N','genbank_hit','display_taxonomy'])
- table(o/'nr_overlap_and_lineage.tsv',records,['accession','tree_tip','action','in_repr','in_deepclust_full','in_clustered_nr','in_full_nr','broad_group','organism','full_lineage','display_lineage','clustered_nr_evalue','full_nr_evalue'])
+ table(o/'protein_source_membership.tsv',[{'protein_id':a,'R':int(a in R),'D':int(a in D),'C':int(a in C),'N':int(a in N),'genbank_hit':int(a in C|N),'display_taxonomy':display.get(a,''),'protein_name':name_by_tip.get(a,'')} for a in sorted(union)],['protein_id','R','D','C','N','genbank_hit','display_taxonomy','protein_name'])
+ table(o/'nr_overlap_and_lineage.tsv',records,['accession','tree_tip','action','in_repr','in_deepclust_full','in_clustered_nr','in_full_nr','broad_group','organism','full_lineage','display_lineage','protein_name','protein_definition','protein_name_source','clustered_nr_evalue','full_nr_evalue'])
  table(o/'nr_added_alignment_scores.tsv',chosen_rows,remote_columns+['tree_tip','scovhsp'])
  with (o/'query_anchored.a3m').open('w') as h:
   for a,s in a3m:
@@ -153,7 +179,7 @@ def main(config):
  (o/'query_anchored.tree.nwk').write_text(result.stdout);(o/'tree.log').write_text(result.stderr)
  tree=Phylo.read(o/'query_anchored.tree.nwk','newick');assert collections.Counter(t.name for t in tree.get_terminals())==collections.Counter(a for a,s in a3m)
  family_names={r['accession']:r['family'] for r in csv.DictReader(family_file.open(),delimiter='\t')}
- dpi,height=draw_tree(tree,R,D,C,N,query.id,display,prefix,o/'query_anchored.tree.png',{r['tree_tip']:family_names.get(r['accession'],'') for r in records},c['family_colors'])
+ dpi,height=draw_tree(tree,R,D,C,N,query.id,display,prefix,o/'query_anchored.tree.png',{r['tree_tip']:family_names.get(r['accession'],'') for r in records},c['family_colors'],{r['tree_tip']:r['protein_name'] for r in records})
  aligned_records={r.id:r for r in SeqIO.parse(o/'query_anchored.a3m','fasta')}
  with (o/'query_anchored.a3m').open('w') as h:
   for tip in tree.get_terminals():
@@ -169,7 +195,7 @@ Every tip has four aligned square-marker columns: **R** representative-derived p
 
 All NCBI search hits, including those already present in DeepClust, are labelled **GenBank**; their C/N squares show their NCBI search membership. This user-requested source label also includes NCBI RefSeq and PDB records. An accession present in several sets appears once with all membership flags. DeepClust-only full hits have D filled and the other relevant columns outlined; R-only discrepancies have R filled and D outlined. A star marks proteins outside R. The query has a yellow highlight across its row, a red star at its tip and a bold QUERY label; its location is stated in the header. The combined visualization never modifies the original full-search results.
 
-Accession and taxonomy are displayed on one line. Viral lineage starts at the officially ranked family; records without an assigned family are labelled explicitly. Nonviral labels show organism and broad group only. Full lineages remain in the TSV; no protein titles or taxon IDs are included in displayed labels or lineage tables.
+Accession and taxonomy are displayed on one line. Viral lineage starts at the officially ranked family; records without an assigned family are labelled explicitly. Nonviral labels show organism and broad group only. Full lineages remain in the TSV; official protein names follow the lineage on the same row; taxon IDs are not displayed. Names use the cached NCBI Protein/product annotation, falling back to the record definition. The lineage table retains the raw definition and name source.
 
 The exact accession/version is compared after removing DeepClust's `NR_` prefix. Different versions remain distinct. Comparisons use primary BLAST subject accessions, not expansion of all alternate NR defline aliases, and do not deduplicate different accessions by sequence.
 
