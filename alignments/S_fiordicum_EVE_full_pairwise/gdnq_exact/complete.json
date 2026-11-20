@@ -1,0 +1,75 @@
+{
+  "status": "complete",
+  "query_id": "S_fiordicum_EVE",
+  "query_positions": [
+    116,
+    119
+  ],
+  "query_motif": "GDNQ",
+  "selection": "Filter: exactly GDNQ at query positions 116\u2013119. All 186 query columns retained.",
+  "original_proteins": 1978,
+  "retained_proteins": 1732,
+  "removed_proteins": 246,
+  "query_retained": true,
+  "sequences_and_headers_unchanged": true,
+  "full_186_columns_retained": true,
+  "lowercase_insertions_preserved_in_a3m": true,
+  "alignment_validation": {
+    "proteins": 1732,
+    "rows": 1733,
+    "query_row": 460,
+    "columns": 186,
+    "tree_order_verified": true,
+    "headers_and_sequences_unchanged": true,
+    "top10_query_positions": [
+      82,
+      84,
+      85,
+      88,
+      89,
+      91,
+      116,
+      117,
+      118,
+      119
+    ],
+    "png_pixels": [
+      3030,
+      43785
+    ],
+    "row_order_sha256": "59f41700cb80dfc2a600136e9ba3feec3038e99e207620817d90f188b21ed802"
+  },
+  "source_input_sha256": {
+    "query_anchored.a3m": "484677c3b2ec65fefbe3294dddec955a9af03bafa380bcb8d14ee0bef2f0f06e",
+    "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
+    "query_anchored.tree.png": "ba6523626014dac39d573a6f5cc63f4a075347bb57cb12b65f367fe1346ba34d",
+    "query_columns.conserved.png": "c47b1e1495f41b11ccff26743ee7fe81553a06556765fa53abb4f76be7590527",
+    "protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
+    "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
+    "nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678",
+    "nr_overlap_and_lineage.tsv": "8c2a0942d454641cbd1ac8c7949a4fe43f221a8e5daa6d06502da7b81c2317ad",
+    "ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72"
+  },
+  "config_sha256": "250b8f4ea761ad053591157734499a930bf160e125815233b07c40fc60c2d3af",
+  "script_sha256": "0efc5c80393ba62c58607f4d5ccf87bd490d9a69df50849cba9aa0777953005d",
+  "plot_scripts_sha256": {
+    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/add_clustered_nr.py": "35ea3dba6afef39b49e5ee3ea55b35c95124eeb6c226e61fc6ca7220464721cb",
+    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/plot_alignment.py": "9f18dbceacb162577b5900fc0b2c1c43f9f4b53ea2c7d916979a36bc5719232f"
+  },
+  "source_memberships": {
+    "R": 201,
+    "D": 1427,
+    "C": 223,
+    "N": 1015
+  },
+  "tree_inference": "Not requested for this alignment-only subset",
+  "row_order": "Relative order in the freshly inferred gap-free GDNQ tree",
+  "ordering_tree_sha256": "3fcb3b2f7cdfdabd6ab5c3e75e1b932d49d1f115fc89a58eef06363a9f77a320",
+  "output_sha256": {
+    "plot_config.json": "da0aecd6670ea01694ce92f0d4c1e30d94230d99d8176b95c9d9af3621327e85",
+    "query_anchored.a3m": "6d11197a60f0a82f6e0764ae50235f558033616b2e7c324297d082752825876b",
+    "query_columns.conserved.png": "2507a2cee865288f29a326870eb6e318b2fb121ccf000a209a70e20574b6b4d0",
+    "query_position_conservation.tsv": "2f1992f6a9575b3f5b4c019286e95fd192c13c56b8ad149f4512748b5e1ce337",
+    "README.md": "03ad06aff263d8c1064e62d2b3cf5bc8a6ceeed2625b365a43204f8b88e73ef3"
+  }
+}

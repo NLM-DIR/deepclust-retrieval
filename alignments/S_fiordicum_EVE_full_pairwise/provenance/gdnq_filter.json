@@ -1,0 +1,29 @@
+{
+  "source_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
+  "output_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
+  "query_id": "S_fiordicum_EVE",
+  "query_start": 116,
+  "query_end": 119,
+  "motif": "GDNQ",
+  "expected_gap_free_proteins": 1851,
+  "expected_exact_proteins": 1732,
+  "fasttree": "/usr/local/fasttree/2.1.4/bin/FastTree",
+  "seed": 42,
+  "python": "/opt/python-3.11/bin/python3",
+  "report_font_dir": "/usr/share/fonts/dejavu",
+  "family_colors": {
+    "Filoviridae": "#1565C0",
+    "Mymonaviridae": "#8E24AA",
+    "Rhabdoviridae": "#C45100",
+    "Lispiviridae": "#00796B",
+    "Xinmoviridae": "#B51C63",
+    "Paramyxoviridae": "#6D6411",
+    "Artoviridae": "#655044"
+  },
+  "tree_plot_script": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/add_clustered_nr.py",
+  "alignment_plot_script": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/plot_alignment.py",
+  "captions": {
+    "gdnq_covered": "Filter: no gaps at query positions 116\u2013119 (GDNQ); substitutions allowed. All 186 query columns retained.",
+    "gdnq_exact": "Filter: exactly GDNQ at query positions 116\u2013119. All 186 query columns retained."
+  }
+}

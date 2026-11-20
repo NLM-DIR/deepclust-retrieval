@@ -23,9 +23,12 @@ def main():
     queries = [r.id for r in records if 'role=query' in r.description]
     assert len(queries) == 1
     query = queries[0]
-    tree = Phylo.read(directory / 'query_anchored.tree.nwk', 'newick')
+    tree = Phylo.read(config.get('alignment_tree_path', str(directory / 'query_anchored.tree.nwk')), 'newick')
     tree.ladderize()  # Exactly the operation used by the tree PNG renderer.
     order = [t.name for t in tree.get_terminals()]
+    if config.get('alignment_allow_tree_subset', False):
+        assert set(by_id) <= set(order), 'Alignment contains IDs absent from the ordering tree'
+        order = [name for name in order if name in by_id]
     assert len(order) == len(set(order)) == len(records) and set(order) == set(by_id)
     original = {r.id: (r.description, str(r.seq)) for r in records}
     with path.open('w') as handle:
@@ -68,10 +71,13 @@ def main():
     image = Image.new('RGB', (pixels_w, pixels_h), 'white'); draw = ImageDraw.Draw(image)
     dark = '#243440'; teal = '#007F78'; gold = '#FFF0B5'
     draw.text((left, 22), f'{n:,} pairwise alignments — tree-ordered conserved positions', font=title, fill='#17334A')
-    captions = [f'Rows match the displayed tree exactly. Query: row {order.index(query)+1:,} of {len(order):,} (yellow).',
+    order_caption = 'Rows retain their relative order in the gap-free GDNQ tree.' if config.get('alignment_allow_tree_subset', False) else 'Rows match the displayed tree exactly.'
+    captions = [f'{order_caption} Query: row {order.index(query)+1:,} of {len(order):,} (yellow).',
         'Teal: consensus matches, shaded by frequency among all proteins. Gold: ten strongest columns.',
         f'Query excluded from counts. Gaps and unknown symbols reduce conservation. Lowercase insertions hidden only in PNG.']
     for j, text in enumerate(captions):draw.text((left, 68+j*27), text, font=regular, fill=dark)
+    if config.get('alignment_filter_caption'):
+        draw.text((left, 150), config['alignment_filter_caption'], font=regular, fill='#8E001A')
     chart_top, chart_bottom = 174, 278
     for fraction in [0, .5, 1]:
         yy = chart_bottom-(chart_bottom-chart_top)*fraction

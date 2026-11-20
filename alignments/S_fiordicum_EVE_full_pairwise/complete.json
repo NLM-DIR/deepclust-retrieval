@@ -34,7 +34,7 @@
     "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
     "query_anchored.tree.png": "ba6523626014dac39d573a6f5cc63f4a075347bb57cb12b65f367fe1346ba34d",
     "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
-    "README.md": "e5d75c8a02602798c8cfb50398c5ca7267f82801a25360da03a684009ba1b639",
+    "README.md": "9723b50e6e5e059e14b548655b683d1a9c9d705e0d16a1b9a356d30ac782de86",
     "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
     "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
     "protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
@@ -113,7 +113,7 @@
   "historical_input_note": "Original standalone R alignment was removed from the current repository by request. Its fingerprint records the original analysis; current procedures read R from protein_source_membership.tsv. Git history retains the original input.",
   "current_procedure_sha256": {
     "provenance/process_once.py": "ff8ee5c7ee36958142225a696b33125352c8b9ede1560a3ff8373f59c4d2725f",
-    "provenance/add_clustered_nr.py": "e25499b5b91bdcdc129398a50ddd5293fdb8f81d102c9af0241ebeabe8f8acb8",
+    "provenance/add_clustered_nr.py": "35ea3dba6afef39b49e5ee3ea55b35c95124eeb6c226e61fc6ca7220464721cb",
     "provenance/config.json": "9a5004e2cb4dc5c57d14eaf7bdb6f57ea0fa7c93853e5fdda208783455d924e4",
     "provenance/clustered_nr_search.json": "764368625f875444089f35b807ac44109d6af1a33741c432f6cdc4856fc61d3f",
     "provenance/clustered_nr_sequence_validation.json": "53dfac99f89b0110e6ad9729c4e54f2900ae5d972b9c4b9bf60dce36382fd230",
@@ -121,7 +121,9 @@
     "provenance/full_nr_sequence_validation.json": "a7f74131dd4fec70022d8559bd7515ec05f50951b68df2d07f66c062d74636f5",
     "provenance/build_report_once.py": "6896a3108ceeb9b757c659f1c2453bf94ec5082fe8869be7abdc5c2c31420f46",
     "provenance/plot_intersections.py": "92fd80659c8ccf6425a6a07a23ece94870b9d189825521d0727b438d6e53409b",
-    "provenance/plot_alignment.py": "7fcfdbaeff6ad8d9de0bca401d0219bbf40870f6b5cfcf1c4b49b53f506bb37e"
+    "provenance/plot_alignment.py": "9f18dbceacb162577b5900fc0b2c1c43f9f4b53ea2c7d916979a36bc5719232f",
+    "provenance/filter_gdnq.py": "0efc5c80393ba62c58607f4d5ccf87bd490d9a69df50849cba9aa0777953005d",
+    "provenance/gdnq_filter.json": "250b8f4ea761ad053591157734499a930bf160e125815233b07c40fc60c2d3af"
   },
   "intersection_figure_validation": {
     "counted_from": "protein_source_membership.tsv",
@@ -203,6 +205,16 @@
       "nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678",
       "source_intersections.json": "03fe9dc8bd52162b89794b5f6e221b2aba7539bf50e4c4fc363e5a95522128d0",
       "query_columns.conserved.png": "c47b1e1495f41b11ccff26743ee7fe81553a06556765fa53abb4f76be7590527"
+    }
+  },
+  "gdnq_subsets": {
+    "gdnq_covered": {
+      "receipt": "gdnq_covered/complete.json",
+      "sha256": "2fd200b2b775ff4788ddcc5d7cc0670829998deb79912e73394db15a8b845348"
+    },
+    "gdnq_exact": {
+      "receipt": "gdnq_exact/complete.json",
+      "sha256": "39b60a1862b7f85eb4b241ef4a69cfa04297351e67c10161379b05731cc93c8e"
     }
   }
 }

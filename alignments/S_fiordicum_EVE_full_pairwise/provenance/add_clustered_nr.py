@@ -46,7 +46,7 @@ def hit_bit_scores(folder):
     scores[key]=value
  return scores
 
-def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None):
+def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None,figure_title=None):
  from matplotlib.lines import Line2D
  from matplotlib.patches import Rectangle
  family_by_tip=family_by_tip or {};family_colors=family_colors or {};protein_names=protein_names or {}
@@ -104,7 +104,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  strength_ax.annotate('HIT STRENGTH',xy=(.5,1),xycoords='axes fraction',xytext=(0,25),textcoords='offset points',fontsize=9,ha='center',va='bottom',color='#355E7C')
  labels_ax.set_xlim(0,1);labels_ax.set_ylim(y,-1);labels_ax.axis('off')
  labels_ax.annotate('ACCESSION / LINEAGE / PROTEIN NAME',xy=(0,1),xycoords='axes fraction',xytext=(0,9),textcoords='offset points',fontsize=10,color='#596b78',va='bottom')
- fig.text(.035,1-.25/height,'S. fiordicum EVE — DeepClust, ClusteredNR and full NR',fontsize=19,weight='bold',va='top',color='#182c3b')
+ fig.text(.035,1-.25/height,figure_title or 'S. fiordicum EVE — DeepClust, ClusteredNR and full NR',fontsize=19,weight='bold',va='top',color='#182c3b')
  fig.text(.035,1-.68/height,f'{len(R|D|C|N):,} unique proteins + query; R={len(R):,}, D={len(D):,}, C={len(C):,}, N={len(N):,}. Full NR ∩ full DeepClust: {len(N&D):,}.',fontsize=12,va='top',color='#425463')
  descriptions={'R':'R — representative-derived hits','D':'D — full DeepClust hits','C':'C — ClusteredNR hits','N':'N — full NR hits'}
  handles=[Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor=palette[k],markeredgecolor=palette[k],label=descriptions[k]) for k in sets]

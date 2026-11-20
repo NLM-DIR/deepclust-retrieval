@@ -2,14 +2,21 @@
 
 [Alignment PNG](../alignments/S_fiordicum_EVE_full_pairwise/query_columns.conserved.png) · [Intersection PNG](../alignments/S_fiordicum_EVE_full_pairwise/source_intersections.png) · [Final tree PNG](../alignments/S_fiordicum_EVE_full_pairwise/query_anchored.tree.png) · [Scientific report PDF](../reports/S_fiordicum_EVE_report.pdf)
 
-Only the final combined tree is retained. It includes the query and all selected
+The full-set combined tree includes the query and all selected
 proteins from representative-expanded DeepClust (R), full DeepClust (D),
 ClusteredNR (C) and full NR (N). The 331 R proteins remain in this combined
 alignment and in its membership table; a separate R-only tree is unnecessary.
 
+Additional GDNQ subsets preserve these full-set results: a gap-free coverage
+subset with a newly inferred tree, and an exact-GDNQ alignment. The existing
+scientific PDF describes the full set; subset methods and validation are in
+the linked subset directory guides.
+
 | Directory | Contents |
 |---|---|
 | [Final results](../alignments/S_fiordicum_EVE_full_pairwise/README.md) | Combined A3M, Newick, tree, full-alignment and intersection PNGs; per-protein memberships, scores, lineages and validation. Its README describes every immediate file. |
+| [Gap-free GDNQ subset](../alignments/S_fiordicum_EVE_full_pairwise/gdnq_covered/README.md) | 1,851 proteins plus query; new FastTree and separate alignment/tree PNGs. |
+| [Exact-GDNQ alignment](../alignments/S_fiordicum_EVE_full_pairwise/gdnq_exact/README.md) | 1,732 proteins plus query; A3M and PNG in relative gap-free-tree order. |
 | [Provenance](../alignments/S_fiordicum_EVE_full_pairwise/provenance/README.md) | Analysis, plotting and report scripts, explicit configuration and NCBI search/validation records. Its README describes every file, required external inputs and publication instructions. |
 
 ## Report files

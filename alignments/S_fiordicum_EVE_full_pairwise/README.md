@@ -25,6 +25,18 @@ score; NCBI-only additions use the native BLAST HSP selected for their alignment
 One global scale preserves the existing tree order. These are native search
 scores, not probabilities or common-engine rescoring.
 
+## GDNQ-filtered results
+
+[Gap-free GDNQ subset](gdnq_covered/README.md): 1,851 proteins plus the query,
+with no gaps at positions 116–119, allowing substitutions. FastTree was rerun
+on all 186 query columns. Separate alignment and tree PNGs preserve the full-set
+figures above.
+
+[Exact GDNQ alignment](gdnq_exact/README.md): 1,732 proteins plus the query,
+requiring GDNQ in those four aligned columns. Its alignment PNG follows the
+relative row order in the gap-free subset tree. Both subsets retain original
+A3M residues and lowercase insertions; conservation is recalculated.
+
 ## Files in this directory
 
 | File or directory | Contents and reason retained |
@@ -48,6 +60,8 @@ scores, not probabilities or common-engine rescoring.
 | [commands.json](commands.json) | Recorded DIAMOND traceback and FastTree commands. These are alignment-export commands, not the original 896-shard search launcher. |
 | [tree.log](tree.log) | Final combined FastTree inference diagnostics, model and likelihood information; retained to audit the Newick, not as a progress report. |
 | [report_validation.json](report_validation.json) | PDF checksum and inclusion/coverage checks for the intersection diagram, full alignment and final tree. The source commit identifies the result version embedded in the PDF. |
+| [gdnq_covered/](gdnq_covered/README.md) | Gap-free motif coverage subset, new FastTree, alignment/tree PNGs and per-protein filter decisions. |
+| [gdnq_exact/](gdnq_exact/README.md) | Exact-GDNQ alignment and PNG, ordered by the new gap-free subset tree. |
 | [provenance/](provenance/README.md) | [Scripts, configuration and NCBI validation records](provenance/README.md); its README describes every contained file and execution limits. |
 
 ## Scope of counts

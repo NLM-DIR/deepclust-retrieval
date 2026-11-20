@@ -1,0 +1,8 @@
+{
+  "repository": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
+  "repository_result_path": "gdnq_covered",
+  "report_font_dir": "/usr/share/fonts/dejavu",
+  "alignment_tree_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/gdnq_covered/query_anchored.tree.nwk",
+  "alignment_allow_tree_subset": false,
+  "alignment_filter_caption": "Filter: no gaps at query positions 116\u2013119 (GDNQ); substitutions allowed. All 186 query columns retained."
+}
