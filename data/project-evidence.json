@@ -186093,5 +186093,48 @@
         ["6447","WSSedL1B2DRAFT","1","0","","","","","","","","","","","","","","","","","","","","unresolved","False","False","no_exact_project_mapping","2026-11-06T22:51:48.656436-05:00",""]
       ]
     }
+  },
+  "I_unifasciatus_all_hit_alignment_tree_20261120": {
+    "status": "complete",
+    "result_directory": "alignments/I_unifasciatus_EVE_full_pairwise",
+    "query": "I_unifasciatus_EVE",
+    "query_length": 87,
+    "proteins": 1973,
+    "tips_including_query": 1974,
+    "motif_filter": false,
+    "query_row": 414,
+    "source_counts": {
+      "R": 163,
+      "D": 377,
+      "C": 200,
+      "N": 1553
+    },
+    "full_nr_and_deepclust_shared_accessions": 27,
+    "all_requested_ids_preserved": true,
+    "tree_order_matches_alignment": true,
+    "search_provenance": "D includes the explicitly user-authorized two-hit amendment; 375 original + 2 diagnostic recoveries",
+    "methods": "Independent DIAMOND/native BLAST query projections, FastTree 2.1.4 JTT+CAT20 seed 42; no MSA; no motif filtering",
+    "receipt_sha256": "4094705bb693a7e7741e458f492fb509328db43c7cf94d22da1e5dade8b15842",
+    "outputs": {
+      "README.md": "7c6df528b46593d51c0ac7aac1d279874019dbb1812338e00e9c1932c9988949",
+      "query_anchored.tree.png": "aa0cf678dae50c3bec95942637c97fab884a80266c803f189461f6902ed7a807",
+      "query_columns.conserved.png": "d9b53faaa428c8c34dc57747ab6866be10b38db8d8176b4781f47501c0fa4b90",
+      "query_anchored.a3m": "9ba040e643e8285fa2fb010ffb90d0c13be2e413022460cab078b1777288fd59",
+      "query_anchored.tree.nwk": "2efd5fac89c44d588fea7d86d3d210e35c879a5f80b415ceffab4cffdbb74e60",
+      "full_proteins.faa": "bca598535f82452c69e50e995f3eed727825a18d89b385dc523870f0b34ae162",
+      "query.faa": "3b3fcee6340dad3c5e5bcb7a5f3329e0707b9939509ac2bca6ac8caefe753919",
+      "protein_source_membership.tsv": "7a71ca47f62dbf46a85e439ca2c7cadd0bd24b2a78b379ed985ab6eac8dbd260",
+      "protein_membership_and_scores.tsv": "4759c539d839d4d36650e97a5abd08b106d182c8124f9c4217959404a5c700b7",
+      "ncbi_search_alignments.tsv": "55776d99a2d90656ab84b63292919792270c7715aaab34942800457b96cab1b7",
+      "nr_added_alignment_scores.tsv": "57a8cf599c3e82d679a7bea65334e575e4b2f5eb7e435d89c7dd53982f052f51",
+      "nr_overlap_and_lineage.tsv": "06857a498ef6de6841ffacbbf6db73561cfe2e31d181443a4185eabb26f0f1f4",
+      "ncbi_family_lineages.tsv": "fd47e1271e79e0a0653fb19fe141961bf06c86ad0286e1355ae740e24bdc055a",
+      "query_position_conservation.tsv": "7e0e86415d38831dbad98986e48d9b0a155069276f143ef25620146b4592e7e1",
+      "source_intersections.json": "d8f75f0c2e3638f8e157c83b1e9c46efbbd6a5b3a8128d38f59876dc3ad9d2a3",
+      "ncbi_shared_sequence_validation.json": "b5b1680953086faf6bb61dfa086c83aac3d3c493fb8e71d30b8aa74d95e053fe",
+      "search_amendment.json": "f6f3a48985943adb854234da1d08f75c461965135552cfb7aac5322797640665",
+      "commands.json": "417275b01be23bdf33df45862b43c04688419c17066873d998faceacc018dc0b",
+      "tree.log": "1f83c352922a96f8ad124c6db2e3f72b2464e4d574645a5a830bdd5731e1f027"
+    }
   }
 }

@@ -1,0 +1,127 @@
+{
+  "status": "complete",
+  "full_proteins": 377,
+  "rows_including_query": 1974,
+  "repr_set_proteins": 163,
+  "common": 163,
+  "outside_repr_set": 1810,
+  "expected_repr_missing_from_full": 0,
+  "discrepancy_requires_investigation": false,
+  "columns": 87,
+  "all_alignment_ids_preserved": true,
+  "all_retained_substrings_verified": true,
+  "input_sha256": {
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/config.json": "3c3dcff448510408d9454a86fa66cea5941b34d0c0b1586e0dfba3524db7dee5",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/deepclust_full_ultra_e10_20261120_093006/manifest.json": "dc2cbe10bf59f863c280ca8ccb9946c6172bdd82d6951107af2035916fc13e3e",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/deepclust_full_ultra_e10_20261120_093006/summary.json": "de0effa15911f8359a68112d981ca21132a1f3a9f3b144d557b7341f44f0c3b6",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/sequence_extraction.json": "006a0064ff73f7f32ba99071b9b0b65e770152bb83d4299b91f8abcb7ec3949f",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/deepclust_proteins.faa": "cad32b738a24baf251b6c05a86585fbee27c1105c1df111683a6657af1b0c2c6",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/source_membership.tsv": "e7a7b33438cfae8b13edb4fff9fd1cc5f20e44e3e0a3b9f4d4a37bd420e6c58f",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/config.json": "8b5964b66f058e64f0b3d2868758298b9f391814232b757772ad11313937cf7c",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/complete.json": "4da9535722bd95068fbf84e143a2497169ad11352a80689566236a58c9e64ffc",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/hits.tsv": "7ae4eb9d19f4ac490ca490e6a382e6d43f64c2b4cbcab97544db70175d6e66e2",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/protein_metadata.tsv": "7cca27a85871ac1133c6aa0b8ea8eeccc03b7864e65404909c53b660ac8ddd27",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/sequence_validation.json": "49e6dfa2d67f9b67fb1d299d71ff1a37e5d22a7c5a7251050a79841c89f6b5f3",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr/config.json": "07db3eebdb8e7cb9960e41e7582994e29c3a3fd2f613d1cb848b10ca959d96bb",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr/complete.json": "8f093d94346e4888957fb1287ab63a337cd8dc1be2809120a46171d1a2228be9",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr/hits.tsv": "93a5ca70f1bb38d23a9d7edfd0f0d8ff0cee180b191f19a08f2ecf395843a8bc",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr/protein_metadata.tsv": "31520396177d904047896385493b40d5fd965a0fa6a7a864048e345bf4d4f0e9",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr/sequence_validation.json": "b302037831d31b2dff05250dbcb0b0f836919259de924f659853c2c7db4bf91f",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/protein_records.xml.gz": "d9f226e244080424b33f6519d304466a3a47adc995817d5dce9f240526f80cef",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr/protein_records.xml.gz": "487f4e2b3e68562a956afc05fe33984706c5fdbeeccdc849b586ac8734893396",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/ncbi_family_lineages.tsv": "fd47e1271e79e0a0653fb19fe141961bf06c86ad0286e1355ae740e24bdc055a",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/add_clustered_nr.py": "ee586efd6cec63e1ef2ed953dde9e6cb7e81d02d4c78571053579879c486ad87",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/README.md": "2979a50aa9c811d0f8df29604bdc7887625e91cc417ebbcebea4d86a7fba0b58",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/extract_deepclust.py": "a243b8cf0d87de77c907864a614beb3f15a72eada799bd3e214f81ab9a94a67a",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/metadata_remote_nr.json": "862d1054167ac7dca24bfab7a995696f472c97bbc3884dfc1048d3db85687e8c",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/metadata_remote_nr_clustered.json": "05fcea37e75786926ef70bf8995e0e85f85e7eb7e9db7615918bebee14d76a28",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/plot_alignment.py": "e981a7cb12743c0803f25e052b7010aacbe02d4eb3f8b2007a5b9e08046d13c3",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/prepare_metadata.py": "2c68f5e9713eb909ebe363972d9a6c4b49056b0ccc42cdf7b68cf8e7174da083",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/process_once.py": "027e1d289564946063686540e0d5ba497315ea2157b603d0a7ede5c608c83024",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/provenance/taxonomy_once.py": "b0ea14178a58856bcf49075ed04946381c540761d7d628906fbfd4df2eca1ac7"
+  },
+  "output_sha256": {
+    "README.md": "7c6df528b46593d51c0ac7aac1d279874019dbb1812338e00e9c1932c9988949",
+    "query_anchored.tree.png": "aa0cf678dae50c3bec95942637c97fab884a80266c803f189461f6902ed7a807",
+    "query_columns.conserved.png": "d9b53faaa428c8c34dc57747ab6866be10b38db8d8176b4781f47501c0fa4b90",
+    "query_anchored.a3m": "9ba040e643e8285fa2fb010ffb90d0c13be2e413022460cab078b1777288fd59",
+    "query_anchored.tree.nwk": "2efd5fac89c44d588fea7d86d3d210e35c879a5f80b415ceffab4cffdbb74e60",
+    "full_proteins.faa": "bca598535f82452c69e50e995f3eed727825a18d89b385dc523870f0b34ae162",
+    "query.faa": "3b3fcee6340dad3c5e5bcb7a5f3329e0707b9939509ac2bca6ac8caefe753919",
+    "protein_source_membership.tsv": "7a71ca47f62dbf46a85e439ca2c7cadd0bd24b2a78b379ed985ab6eac8dbd260",
+    "protein_membership_and_scores.tsv": "4759c539d839d4d36650e97a5abd08b106d182c8124f9c4217959404a5c700b7",
+    "ncbi_search_alignments.tsv": "55776d99a2d90656ab84b63292919792270c7715aaab34942800457b96cab1b7",
+    "nr_added_alignment_scores.tsv": "57a8cf599c3e82d679a7bea65334e575e4b2f5eb7e435d89c7dd53982f052f51",
+    "nr_overlap_and_lineage.tsv": "06857a498ef6de6841ffacbbf6db73561cfe2e31d181443a4185eabb26f0f1f4",
+    "ncbi_family_lineages.tsv": "fd47e1271e79e0a0653fb19fe141961bf06c86ad0286e1355ae740e24bdc055a",
+    "query_position_conservation.tsv": "7e0e86415d38831dbad98986e48d9b0a155069276f143ef25620146b4592e7e1",
+    "source_intersections.json": "d8f75f0c2e3638f8e157c83b1e9c46efbbd6a5b3a8128d38f59876dc3ad9d2a3",
+    "ncbi_shared_sequence_validation.json": "b5b1680953086faf6bb61dfa086c83aac3d3c493fb8e71d30b8aa74d95e053fe",
+    "search_amendment.json": "f6f3a48985943adb854234da1d08f75c461965135552cfb7aac5322797640665",
+    "commands.json": "417275b01be23bdf33df45862b43c04688419c17066873d998faceacc018dc0b",
+    "tree.log": "1f83c352922a96f8ad124c6db2e3f72b2464e4d574645a5a830bdd5731e1f027"
+  },
+  "deepclust_comparison": {
+    "full_proteins": 377,
+    "repr_set_proteins": 163,
+    "common": 163,
+    "outside_repr_set": 214,
+    "expected_repr_missing_from_full": 0,
+    "all_alignment_ids_preserved": true,
+    "all_retained_substrings_verified": true
+  },
+  "all_tip_ids_preserved": true,
+  "ncbi_union": {
+    "set_sizes": {
+      "R": 163,
+      "D": 377,
+      "C": 200,
+      "N": 1553
+    },
+    "union_proteins": 1973,
+    "full_nr_common_with_full_deepclust": 27,
+    "full_nr_only_vs_deepclust": 1526,
+    "deepclust_only_vs_full_nr": 350,
+    "full_nr_common_with_repr": 15,
+    "clustered_nr_common_with_full_deepclust": 10,
+    "clustered_nr_common_with_repr": 5,
+    "membership_histogram_RDCN": {
+      "0001": 1406,
+      "0010": 70,
+      "0011": 120,
+      "0100": 202,
+      "0101": 7,
+      "0111": 5,
+      "1100": 148,
+      "1101": 10,
+      "1111": 5
+    },
+    "matching": "Exact accession/version after removal of DeepClust NR_ source prefix; no sequence-based deduplication; primary BLAST subject accessions, not expansion of alternate defline aliases"
+  },
+  "viral_prefix_omitted": [
+    "Viruses",
+    "Riboviria"
+  ],
+  "plot_pixels": [
+    3947,
+    60000
+  ],
+  "query_id": "I_unifasciatus_EVE",
+  "motif_filter": false,
+  "all_1973_requested_proteins_present": true,
+  "alignment_tree_order_identical": true,
+  "query_row": 414,
+  "sequence_source_validation": "Shared full proteins exact; every retained pairwise/native HSP substring checked",
+  "search_result_provenance": "User-authorized two-hit amended DeepClust result; original search retained",
+  "full_protein_fasta": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/full_hits_pairwise/full_proteins.faa",
+  "image_dimensions": {
+    "query_anchored.tree.png": [
+      3946,
+      60000
+    ],
+    "query_columns.conserved.png": [
+      1957,
+      49810
+    ]
+  }
+}

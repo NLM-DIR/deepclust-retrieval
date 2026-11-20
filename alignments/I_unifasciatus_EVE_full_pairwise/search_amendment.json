@@ -1,0 +1,128 @@
+{
+  "completed": "2026-11-20T15:07:55.625897-05:00",
+  "authorization": "User explicitly instructed: patch it",
+  "original_summary": {
+    "status": "complete",
+    "shards": 896,
+    "alignment_rows": 375,
+    "run_protocol": "uniform-v1",
+    "search_settings": {
+      "sensitivity": "ultra-sensitive",
+      "evalue": 10,
+      "max_target_seqs": 0,
+      "max_hsps": 0,
+      "block_size": 0.5,
+      "index_chunks": 4,
+      "no_ranking": true
+    },
+    "distinct_subjects": 375,
+    "sha256": "2a8816a3bc39d58b55f268cf1cda0cffd44fbc8cdaa05aad8afd00d136af4dae",
+    "columns": [
+      "qseqid",
+      "sseqid",
+      "pident",
+      "length",
+      "mismatch",
+      "gapopen",
+      "qstart",
+      "qend",
+      "sstart",
+      "send",
+      "evalue",
+      "bitscore",
+      "qlen",
+      "slen",
+      "qcovhsp",
+      "scovhsp"
+    ],
+    "coverage": {
+      "counting_unit": "reported alignment/HSP; every retained row counted once",
+      "query": {
+        "count": 375,
+        "min_percent": 31.0,
+        "median_percent": 95.4,
+        "max_percent": 100.0
+      },
+      "subject": {
+        "count": 375,
+        "min_percent": 3.6,
+        "median_percent": 13.1,
+        "max_percent": 95.3
+      },
+      "full_coordinate_coverage": {
+        "query_hsps": 49,
+        "subject_hsps": 0,
+        "both_hsps": 0
+      },
+      "definition": "qcovhsp/scovhsp are native DIAMOND percentages; full-coordinate counts require endpoints 1 through full sequence length and avoid rounding-based full-coverage claims"
+    },
+    "merge_started": "2026-11-20T13:19:09.255094-05:00",
+    "finished": "2026-11-20T13:19:10.693334-05:00",
+    "compute_span_seconds": 13729.615984,
+    "total_worker_seconds": 1179511.660195241,
+    "wall_seconds_including_queue": 13744.14556
+  },
+  "original_rows_preserved": true,
+  "added_rows": [
+    {
+      "qseqid": "I_unifasciatus_EVE",
+      "sseqid": "Environmental_JGI_NON_Aquatic_Ga0315856_1756451",
+      "pident": "29.5",
+      "length": "78",
+      "mismatch": "52",
+      "gapopen": "1",
+      "qstart": "2",
+      "qend": "79",
+      "sstart": "31",
+      "send": "105",
+      "evalue": "3.10e-01",
+      "bitscore": "42.7",
+      "qlen": "87",
+      "slen": "106",
+      "qcovhsp": "89.7",
+      "scovhsp": "70.8"
+    },
+    {
+      "qseqid": "I_unifasciatus_EVE",
+      "sseqid": "Environmental_JGI_NON_Aquatic_Ga0456175_150945_1_402",
+      "pident": "26.6",
+      "length": "79",
+      "mismatch": "55",
+      "gapopen": "1",
+      "qstart": "5",
+      "qend": "83",
+      "sstart": "59",
+      "send": "134",
+      "evalue": "1.32e+00",
+      "bitscore": "41.6",
+      "qlen": "87",
+      "slen": "134",
+      "qcovhsp": "90.8",
+      "scovhsp": "56.7"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/two_missing_diagnostic/full_shard_439_weight5_patterns.tsv",
+      "sha256": "5ce2dc37d4e70dde2a105be3aa6719c9595dbf59605e0fb5057ef093a740ea96"
+    },
+    {
+      "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/two_missing_diagnostic/full_shard_492_weight5_patterns.tsv",
+      "sha256": "be98bc2773fb41f9c428b525701c11549ed89ffcb78ced828002e187198b0496"
+    }
+  ],
+  "comparison": {
+    "full_proteins": 377,
+    "representative_passing": 163,
+    "shared": 163,
+    "full_only": 214,
+    "representative_only": []
+  },
+  "same_dbsize": true,
+  "uniform_whole_database_rerun": false,
+  "outputs": {
+    "diamond.tsv": "a959c95ea66235321a89a983296fd7a33cd56f065fc21288b3b009da0efd0803",
+    "diamond.with_headers.tsv": "6b6c39bf0472691edc4a64994cfd92071317395136e3ee19c6aa1535d42acbea",
+    "diamond.subject_ids.txt": "b04a0071754df713c624d26e096ceda4690f6d78536149aaddc061a5200ebcf9"
+  }
+}

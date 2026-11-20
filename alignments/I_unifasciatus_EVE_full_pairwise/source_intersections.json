@@ -1,0 +1,27 @@
+{
+  "set_sizes": {
+    "R": 163,
+    "D": 377,
+    "C": 200,
+    "N": 1553
+  },
+  "union_proteins": 1973,
+  "full_nr_common_with_full_deepclust": 27,
+  "full_nr_only_vs_deepclust": 1526,
+  "deepclust_only_vs_full_nr": 350,
+  "full_nr_common_with_repr": 15,
+  "clustered_nr_common_with_full_deepclust": 10,
+  "clustered_nr_common_with_repr": 5,
+  "membership_histogram_RDCN": {
+    "0001": 1406,
+    "0010": 70,
+    "0011": 120,
+    "0100": 202,
+    "0101": 7,
+    "0111": 5,
+    "1100": 148,
+    "1101": 10,
+    "1111": 5
+  },
+  "matching": "Exact accession/version after removal of DeepClust NR_ source prefix; no sequence-based deduplication; primary BLAST subject accessions, not expansion of alternate defline aliases"
+}
