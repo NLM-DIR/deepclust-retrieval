@@ -117,7 +117,7 @@ Deduplication compares exact primary accession/version, removing only DeepClust'
 | ClusteredNR | 227 | 12 | 7 | 3 |
 | Full NR | 1,021 | 21 | 6 | 3 |
 
-The tree displays each accession and its taxonomy on one line. Viral lineages start at the officially ranked family, using NCBI Taxonomy records; proteins without an assigned family are explicitly labelled. Nonviral labels contain organism name and broad group, such as fungus or bacteria. Full lineages are retained in the accompanying table. Protein names and taxon IDs are omitted from displayed labels. All NCBI sequence segments were checked against retrieved source protein sequences.
+The tree displays each accession and its taxonomy on one line. Labels, terminal branches and row guides are colored by the officially ranked viral family, with a separate family legend. Grey denotes an unassigned or unavailable family or a nonviral record; it does not group these records taxonomically. Internal branches remain neutral. Source-membership square colors are independent of family colors. Viral lineages start at the officially ranked family, using NCBI Taxonomy records; proteins without an assigned family are explicitly labelled. Nonviral labels contain organism name and broad group, such as fungus or bacteria. Full lineages are retained in the accompanying table. Protein names and taxon IDs are omitted from displayed labels. All NCBI sequence segments were checked against retrieved source protein sequences.
 
 # Reclustering and the illustrative long-protein cluster
 
@@ -137,7 +137,7 @@ Trees were inferred with FastTree 2.1.4, JTT + CAT20, seed 42. They are unrooted
 
 All 42 representative clusters were recovered and every expanded accession was individually scored. The direct search is a validated merge of all 896 shards under one parameter set; no selectively replayed hits were patched into it. Accession and exact-sequence accounting are separate. Every alignment row has 186 match columns and every tree tip is checked against its input identifier exactly once. Source and output fingerprints accompany the results.
 
-Canonical result commit: `0adbc91934524df22332f840623fac45d58fbeac`. Query fingerprint is given above. Full-search TSV SHA-256: `70e4752c29aefdd9b43627f6066a44057b1fd09a89bbead26d6bf7f784149084`. Representative-search TSV SHA-256: `977925b90b598494fc09c9b74dc972f9d86bcdc8cea5c4168dcbb796a63a890d`. Union evidence SHA-256: `731a6d880a2e459efa09ce78c28f89784dbe0a0558d3325199bf438b6a6dad15`.
+Canonical result commit: `7ce6088d69ca71fc4ce2a8e9f39225d12266c9b6`. Query fingerprint is given above. Full-search TSV SHA-256: `70e4752c29aefdd9b43627f6066a44057b1fd09a89bbead26d6bf7f784149084`. Representative-search TSV SHA-256: `977925b90b598494fc09c9b74dc972f9d86bcdc8cea5c4168dcbb796a63a890d`. Union evidence SHA-256: `951949ec47f89e1e553c31d1baddab9473188af8be1a8712328c755ce9d91085`.
 
 [Result directory](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/) · [Per-protein source membership](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv) · [NR lineage table](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/nr_overlap_and_lineage.tsv) · [Evidence and hashes](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/complete.json) · [Full-cluster example](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_cluster_Ga0228688_1000152/README.md)
 
@@ -161,6 +161,6 @@ The original representative-derived tree. All 332 tips retained, including ident
 
 ## Figure 3. Union tree with membership columns and visible taxonomy
 
-The final R/D/C/N union. Filled squares mean present and outlined squares absent. R green; D blue; C orange; N purple. Each accession occurs once, with every source membership visible.
+The final R/D/C/N union. Filled squares mean present and outlined squares absent. R green; D blue; C orange; N purple. Each accession occurs once, with every source membership visible. Label and terminal-branch colors denote verified viral families; a separate family legend explains them.
 
 ![Union tree with membership columns and visible taxonomy](../alignments/S_fiordicum_EVE_full_pairwise/query_anchored.tree.png)

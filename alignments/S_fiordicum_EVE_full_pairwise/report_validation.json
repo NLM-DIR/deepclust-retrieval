@@ -25,15 +25,15 @@
     {
       "figure": 3,
       "path": "alignments/S_fiordicum_EVE_full_pairwise/query_anchored.tree.png",
-      "sha256": "7343d1c2c147481994cb5d6f43a23c40be51c2bc9f6a139ba5f04f83f1cc35bd",
-      "width": 3537,
+      "sha256": "e9b7b89c9a0ed70c31e01ebed15a2ea0922861715e99f4862e9ad67fc8dbb828",
+      "width": 3529,
       "height": 60000,
       "pdf_plates": 37,
       "first_pixel_row": 0,
       "last_pixel_row": 60000
     }
   ],
-  "pdf_sha256": "3bc56216f3f428dc385eab369bb3ca7c95ad4ed1c619685cccfcafd03fa20e64",
-  "source_result_commit": "0adbc91934524df22332f840623fac45d58fbeac",
-  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          54\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      29555615 bytes\nOptimized:      no\nPDF version:    1.4\n"
+  "pdf_sha256": "7a7e1c8f96966752181c471b9aed2a6272ad89d62053e2ab7a426a6d0c8541bd",
+  "source_result_commit": "7ce6088d69ca71fc4ce2a8e9f39225d12266c9b6",
+  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          54\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      29201682 bytes\nOptimized:      no\nPDF version:    1.4\n"
 }
