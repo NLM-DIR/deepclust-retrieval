@@ -89,7 +89,14 @@ were checked against source sequences. FastTree 2.1.4 used JTT+CAT20 and seed 42
 The tree is unrooted, with an arbitrary drawing origin; short partial alignments
 limit evolutionary interpretation.
 
-In the figure, each shaded row links a branch to its four membership squares,
+The alignment PNG and A3M use the exact displayed tree row order. Teal marks
+consensus residues, with intensity proportional to their count among all 1,978
+proteins; the query is excluded. Gaps and unknown symbols reduce this frequency.
+Gold marks the ten strongest positions, with ties resolved by query position.
+Lowercase insertions remain in A3M but are hidden in the PNG so query columns
+align vertically.
+
+In the tree figure, each shaded row links a branch to its four membership squares,
 accession and lineage. Family colors apply to labels and terminal branches;
 the R/D/C/N square colors encode sources independently. Viral lineage starts at
 the officially ranked family. Grey means family unassigned, unavailable or
@@ -118,8 +125,8 @@ NCBI sequence and ranked-family records were retrieved through EFetch.
 
 # Figures
 
-The intersection diagram summarizes source membership. The combined tree spans
-consecutive readable plates; a small overlap at page boundaries does not represent
+The intersection diagram summarizes source membership. The full alignment and
+combined tree span consecutive readable plates; a small overlap at page boundaries does not represent
 additional tips.
 
 ## Figure 1. Search-hit intersections
@@ -128,7 +135,13 @@ Exclusive counts for R, D, C and N; all 331 R hits are in D. Schematic regions a
 
 ![Search-hit intersections](../alignments/S_fiordicum_EVE_full_pairwise/source_intersections.png)
 
-## Figure 2. Combined tree: DeepClust, ClusteredNR and full NR
+## Figure 2. Full alignment in tree order: conserved query positions
+
+All 1,979 rows in the same order as the tree. Query highlighted yellow; teal shows consensus matches, gold marks the ten strongest columns. Insertions are hidden only in this view.
+
+![Full alignment in tree order: conserved query positions](../alignments/S_fiordicum_EVE_full_pairwise/query_columns.conserved.png)
+
+## Figure 3. Combined tree: DeepClust, ClusteredNR and full NR
 
 One accession per row; family-colored labels and terminal branches, four source-membership squares, and query highlighted in yellow/red. Filled squares mean present; outlined squares mean absent.
 

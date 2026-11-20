@@ -4,8 +4,9 @@
 
 These are the one-time analysis procedures for the reported query, not generic
 provider-retrieval commands. The numbered stages are `process_once.py`, then
-`add_clustered_nr.py`, then `build_report_once.py`. Each accepts an explicit
-configuration JSON path. No analysis should be rerun in the published directory.
+`add_clustered_nr.py`, then the two plotting scripts, then `build_report_once.py`.
+The analysis/report stages and alignment plot accept an explicit configuration
+JSON path; the intersection plot takes explicit input/output paths as described below. No analysis should be rerun in the published directory.
 
 Stages 1 and 2 need the original query, completed search manifests/receipts,
 verified full hit proteins, the R flags in the retained membership table, completed NCBI search/sequence/metadata
@@ -35,7 +36,8 @@ publishing regenerated data, and update output hashes afterward.
 | [README.md](README.md) | Script order, external prerequisites, publication instructions and this inventory. |
 | [process_once.py](process_once.py) | Stage 1: validate/retrieve already selected full DeepClust hit sequences, export exhaustive DIAMOND tracebacks, construct the D-only A3M and receipt. It no longer renders an intermediate tree. |
 | [add_clustered_nr.py](add_clustered_nr.py) | Stage 2: union the D/R sets with completed C/N hits, validate sequence substrings, deduplicate exact accessions, infer the combined tree and render current family colors. Contains draw_tree for presentation-only updates. |
-| [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the intersection PNG and the final tree as consecutive plates; validates and writes its scoped report outputs for review. |
+| [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the intersection PNG, full alignment and final tree as consecutive plates; validates and writes its scoped report outputs for review. |
+| [plot_alignment.py](plot_alignment.py) | Reorder A3M rows to the displayed Newick tree order without changing headers/residues; render the full monospaced alignment PNG and export per-position conservation counts. Explicit --config supplies paths and fonts. |
 | [plot_intersections.py](plot_intersections.py) | Recount the four source sets, verify the exclusive intersections and diagram geometry, and render source_intersections.png. Requires NumPy and matplotlib. |
 | [config.json](config.json) | Original external paths, executables, search/alignment settings and family-color palette. Copy and edit for another workspace; it is not a portable default configuration. |
 | [clustered_nr_search.json](clustered_nr_search.json) | Exact remote BLAST command, output schema, query fingerprint and database nr_cluster_seq for the completed ClusteredNR search. |
@@ -50,3 +52,13 @@ paths. It counts unique IDs and every R/D/C/N membership combination, verifies
 these against `source_intersections.json`, verifies R is contained in D, and
 checks that each plotted label lies in its exact set-membership region. Every
 observed region must be represented. Areas are schematic, not proportional.
+
+## Alignment display
+
+Run `plot_alignment.py --config CONFIG.json` after the combined tree exists.
+The script checks exact one-to-one tip/sequence membership, applies the same
+ladderization as the tree renderer, and verifies that rewriting A3M changes only
+row order. Query identity is read from `role=query`, so it need not be the first
+row. Consensus counts exclude the query and all nonstandard residues; their
+denominator is every non-query protein, including gaps. Top-ten ties are broken
+by query position. The PNG hides lowercase insertions while the A3M retains them.

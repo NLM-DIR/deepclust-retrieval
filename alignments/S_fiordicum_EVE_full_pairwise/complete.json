@@ -30,11 +30,11 @@
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72"
   },
   "output_sha256": {
-    "query_anchored.a3m": "6cb528215aeb12e736fcf65ec7d446c90c05592a40257382097f1f4338c2a48d",
+    "query_anchored.a3m": "484677c3b2ec65fefbe3294dddec955a9af03bafa380bcb8d14ee0bef2f0f06e",
     "query_anchored.tree.nwk": "8a0f49565e28980578450aec9a11e8bd0df83734a4b48a07115922e345270d53",
     "query_anchored.tree.png": "e9b7b89c9a0ed70c31e01ebed15a2ea0922861715e99f4862e9ad67fc8dbb828",
     "protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
-    "README.md": "4ad4c421482012e0fd27c30b78fa34dd889c2cb2e8a2893f352589801b0dfec5",
+    "README.md": "fea9e7097ec285f9178dd27c458bad429a92d7d0e8b76291d6a223214082eaac",
     "commands.json": "973e21af753f48448c0225b6ba2906d8e87ed69484b4546f61428352df62c615",
     "tree.log": "c046e6c2334e8a8c5e684e0d10ddfecb6136d7883f15f79cb611e72bf9447d4f",
     "protein_source_membership.tsv": "fd64eb7cdfd71126d80cc9ecafeee05281f2a6470bff19f9882c86e9270672d3",
@@ -44,7 +44,9 @@
     "source_intersections.json": "03fe9dc8bd52162b89794b5f6e221b2aba7539bf50e4c4fc363e5a95522128d0",
     "ncbi_family_lineages.tsv": "3e5fe532e60dae17b5300bd375c6f1b66f254e673dab7cdb70650257612ebe72",
     "ncbi_shared_sequence_validation.json": "10b1e85cecff05e6338fe3f27646fd32e0b96026bb83da6d98e86f909137414b",
-    "source_intersections.png": "157c26fcf4c9a55025ab7d4cadf3571c564f2d21e69a7d7253e8e7262dd58617"
+    "source_intersections.png": "157c26fcf4c9a55025ab7d4cadf3571c564f2d21e69a7d7253e8e7262dd58617",
+    "query_columns.conserved.png": "c47b1e1495f41b11ccff26743ee7fe81553a06556765fa53abb4f76be7590527",
+    "query_position_conservation.tsv": "4f22ef82f86240a6d2821846ce62b6224f4bcc6b4e9608ff2658269bdabae91f"
   },
   "ncbi_union": {
     "set_sizes": {
@@ -110,14 +112,15 @@
   "historical_input_note": "Original standalone R alignment was removed from the current repository by request. Its fingerprint records the original analysis; current procedures read R from protein_source_membership.tsv. Git history retains the original input.",
   "current_procedure_sha256": {
     "provenance/process_once.py": "ff8ee5c7ee36958142225a696b33125352c8b9ede1560a3ff8373f59c4d2725f",
-    "provenance/add_clustered_nr.py": "f28642dc83d977a6412b0b1a1f922c3c9e158a67cf0acbd4fb05757c74534e04",
+    "provenance/add_clustered_nr.py": "6dd7f94e08b7d488f3a40872ec25203fbb4becbe53e8e6d6f5186bf97e49efe8",
     "provenance/config.json": "9a5004e2cb4dc5c57d14eaf7bdb6f57ea0fa7c93853e5fdda208783455d924e4",
     "provenance/clustered_nr_search.json": "764368625f875444089f35b807ac44109d6af1a33741c432f6cdc4856fc61d3f",
     "provenance/clustered_nr_sequence_validation.json": "53dfac99f89b0110e6ad9729c4e54f2900ae5d972b9c4b9bf60dce36382fd230",
     "provenance/full_nr_search.json": "0554c590e6b01d9e31427a11258d9899ba1a5411d4ee062d176e2ef5fd0b3683",
     "provenance/full_nr_sequence_validation.json": "a7f74131dd4fec70022d8559bd7515ec05f50951b68df2d07f66c062d74636f5",
-    "provenance/build_report_once.py": "430d4a31fc6e3513fade9c844feb6f2bc73384bcbec9adefd4b8d6e73cbe1f94",
-    "provenance/plot_intersections.py": "92fd80659c8ccf6425a6a07a23ece94870b9d189825521d0727b438d6e53409b"
+    "provenance/build_report_once.py": "76e3944a4036bd8754357e1018ccc88aa4d9a9d6ad0d7eb672b10f8b11d0aa5c",
+    "provenance/plot_intersections.py": "92fd80659c8ccf6425a6a07a23ece94870b9d189825521d0727b438d6e53409b",
+    "provenance/plot_alignment.py": "7fcfdbaeff6ad8d9de0bca401d0219bbf40870f6b5cfcf1c4b49b53f506bb37e"
   },
   "intersection_figure_validation": {
     "counted_from": "protein_source_membership.tsv",
@@ -128,5 +131,34 @@
     "all_observed_regions_drawn": true,
     "label_region_memberships_verified": true,
     "area_proportional": false
+  },
+  "alignment_display": {
+    "rows": 1979,
+    "proteins": 1978,
+    "columns": 186,
+    "row_order": "Exact terminal order after the same ladderize() operation used by the tree renderer",
+    "query_row": 604,
+    "row_order_sha256": "b4d181d9a5587511d7624bfbb7245f989b3529985d137f8e65215b4df2ccd584",
+    "header_and_sequence_content_unchanged": true,
+    "lowercase_insertions_preserved_in_A3M": true,
+    "conservation_denominator": 1978,
+    "query_excluded": true,
+    "unknown_residues_excluded_from_consensus": true,
+    "highlighted_top10": [
+      58,
+      82,
+      84,
+      85,
+      88,
+      89,
+      91,
+      117,
+      118,
+      119
+    ],
+    "png_pixels": [
+      3030,
+      49935
+    ]
   }
 }

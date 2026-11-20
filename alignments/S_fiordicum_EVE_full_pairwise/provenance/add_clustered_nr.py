@@ -154,6 +154,10 @@ def main(config):
  tree=Phylo.read(o/'query_anchored.tree.nwk','newick');assert collections.Counter(t.name for t in tree.get_terminals())==collections.Counter(a for a,s in a3m)
  family_names={r['accession']:r['family'] for r in csv.DictReader(family_file.open(),delimiter='\t')}
  dpi,height=draw_tree(tree,R,D,C,N,query.id,display,prefix,o/'query_anchored.tree.png',{r['tree_tip']:family_names.get(r['accession'],'') for r in records},c['family_colors'])
+ aligned_records={r.id:r for r in SeqIO.parse(o/'query_anchored.a3m','fasta')}
+ with (o/'query_anchored.a3m').open('w') as h:
+  for tip in tree.get_terminals():
+   record=aligned_records[tip.name];h.write('>'+record.description+'\n'+str(record.seq)+'\n')
  counts=collections.Counter(''.join('1' if a in sets[k] else '0' for k in 'RDCN') for a in union)
  intersection={'set_sizes':{k:len(v) for k,v in sets.items()},'union_proteins':len(union),'full_nr_common_with_full_deepclust':len(N&D),'full_nr_only_vs_deepclust':len(N-D),'deepclust_only_vs_full_nr':len(D-N),'full_nr_common_with_repr':len(N&R),'clustered_nr_common_with_full_deepclust':len(C&D),'clustered_nr_common_with_repr':len(C&R),'membership_histogram_RDCN':dict(sorted(counts.items())),'matching':'Exact accession/version after removal of DeepClust NR_ source prefix; no sequence-based deduplication; primary BLAST subject accessions, not expansion of alternate defline aliases'}
  (o/'source_intersections.json').write_text(json.dumps(intersection,indent=2)+'\n')

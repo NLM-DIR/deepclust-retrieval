@@ -2,7 +2,7 @@
 
 # Query-anchored union alignment and tree
 
-[Intersection PNG](source_intersections.png) · [Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
+[Alignment PNG](query_columns.conserved.png) · [Intersection PNG](source_intersections.png) · [Tree PNG](query_anchored.tree.png) · [A3M](query_anchored.a3m) · [Newick](query_anchored.tree.nwk) · [Every protein's source membership](protein_source_membership.tsv) · [NR lineages and overlap](nr_overlap_and_lineage.tsv) · [Intersection counts](source_intersections.json)
 
 Each shaded row connects a branch endpoint, four square-marker columns, accession and taxonomy. Every tip has four aligned square-marker columns: **R** representative-derived passing proteins, **D** full DeepClust search, **C** ClusteredNR, **N** full NR. Filled squares mean present; outlined squares mean absent. R is green, D blue, C orange and N purple; the figure includes a full legend. A3M headers retain explicit plus/minus flags. The tree contains **1978 unique proteins plus the query**. Full NR and full DeepClust share **760 accession/version identifiers**. Counts and all membership combinations are in the intersection JSON.
 
@@ -25,7 +25,9 @@ Family colors are keyed to the officially ranked NCBI family in `ncbi_family_lin
 | [README.md](README.md) | Directory guide, interpretation of the combined tree, and this file inventory. |
 | [query_anchored.tree.png](query_anchored.tree.png) | Final combined tree. Family-colored labels/terminal branches, R/D/C/N membership squares, and highlighted query. |
 | [query_anchored.tree.nwk](query_anchored.tree.nwk) | Machine-readable topology, branch lengths and local support for the same 1,979 tips. Retained for tree software. |
-| [query_anchored.a3m](query_anchored.a3m) | 1,978 proteins plus the query, projected onto 186 query positions; lowercase insertions and source flags preserved. This is a local-alignment projection, not full protein FASTA. |
+| [query_columns.conserved.png](query_columns.conserved.png) | Full monospaced query-position alignment in the exact tree row order, with accessions on the right. Teal consensus-match shading, gold top-ten columns, and the query highlighted at row 604. |
+| [query_position_conservation.tsv](query_position_conservation.tsv) | Per-position consensus, coverage, gaps, unknown counts and top-ten flags across all 1,978 proteins, excluding the query. |
+| [query_anchored.a3m](query_anchored.a3m) | 1,978 proteins plus the query, projected onto 186 query positions; lowercase insertions and source flags preserved; rows follow the displayed tree order. This is a local-alignment projection, not full protein FASTA. |
 | [protein_source_membership.tsv](protein_source_membership.tsv) | One row per union protein; exact ID, R/D/C/N presence, NCBI-source flag and display taxonomy. Convenient complete membership list. |
 | [protein_membership_and_scores.tsv](protein_membership_and_scores.tsv) | 1,638 DeepClust hits; original full-search columns plus independently recomputed pairwise traceback fields. Distinguishes search scores from alignment-export scores. |
 | [ncbi_search_alignments.tsv](ncbi_search_alignments.tsv) | All 1,300 retained native BLAST rows: 249 ClusteredNR and 1,051 full NR. Shared accessions can occur in both searches; source column distinguishes them. |
@@ -38,7 +40,7 @@ Family colors are keyed to the officially ranked NCBI family in `ncbi_family_lin
 | [ncbi_shared_sequence_validation.json](ncbi_shared_sequence_validation.json) | Exact full-protein comparisons for 760 full-NR/DeepClust and 71 ClusteredNR/DeepClust shared accessions; no sequence conflicts. |
 | [commands.json](commands.json) | Recorded DIAMOND traceback and FastTree commands. These are alignment-export commands, not the original 896-shard search launcher. |
 | [tree.log](tree.log) | Final combined FastTree inference diagnostics, model and likelihood information; retained to audit the Newick, not as a progress report. |
-| [report_validation.json](report_validation.json) | PDF checksum and inclusion/coverage checks for the intersection diagram and final tree. The source commit identifies the result version embedded in the PDF. |
+| [report_validation.json](report_validation.json) | PDF checksum and inclusion/coverage checks for the intersection diagram, full alignment and final tree. The source commit identifies the result version embedded in the PDF. |
 | [provenance/](provenance/README.md) | [Scripts, configuration and NCBI validation records](provenance/README.md); its README describes every contained file and execution limits. |
 
 ## Scope of counts
