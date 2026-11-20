@@ -142,3 +142,12 @@ All targets use the same DIAMOND settings, including original full-database
 E-value scaling. The historical mix of native BLAST/DIAMOND projections is not
 reused in this new uniform analysis. The comparison to the earlier motif subset
 is documented in the result guide.
+
+## FastTree parameter check
+
+`fasttree_parameter_check.py` and `fasttree_parameter_check.config.json` preserve
+the one-time four-variant experiment on the unchanged combined-day alignment.
+The script restores the original input order, runs the approved options, checks
+exact tip membership, and compares unrooted edge sides for the specified groups.
+Completed results and all output files are described in
+[../fasttree_parameters/README.md](../fasttree_parameters/README.md).

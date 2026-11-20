@@ -92,3 +92,9 @@ previously documented, explicitly authorized two-hit DeepClust amendment.
 | `combined_days_motif.README.md` | This guide. |
 
 The scoped scripts and explicit configuration are in [provenance](provenance/README.md#combined-days-motif-analysis).
+
+## FastTree parameter check
+
+Four approved alternatives (pseudocounts, WAG, both, and a more thorough search)
+preserved the separated filovirus group. None reunited all labeled Filoviridae.
+The current tree is unchanged. See the [comparison, supports and alternative trees](fasttree_parameters/README.md).

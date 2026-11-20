@@ -1,0 +1,66 @@
+{
+  "alignment": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/combined_days_motif.a3m",
+  "baseline_tree": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/combined_days_motif.tree.nwk",
+  "baseline_log": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/combined_days_motif.tree.log",
+  "plot_data": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/combined_days_motif.plot_data.json",
+  "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/combined_days_motif/fasttree_parameters",
+  "fasttree": "/usr/local/fasttree/2.1.4/bin/FastTree",
+  "query1": "S_fiordicum_EVE",
+  "query2": "I_unifasciatus_EVE",
+  "expected_rows": 3052,
+  "expected_columns": 186,
+  "seed": 42,
+  "parallel_runs": 4,
+  "groups": {
+    "separated_filovirus_group": [
+      "GenBank_WBV79890.1",
+      "GenBank_XEQ84345.1",
+      "GenBank_YP_010800200.1",
+      "NR_QGM12362.2",
+      "NR_YP_010085051.1",
+      "GenBank_YP_010800910.1",
+      "NR_UCU83241.1",
+      "GenBank_XBP46488.1",
+      "GenBank_YP_010800193.1",
+      "NR_QGM12359.2"
+    ],
+    "query_group": [
+      "S_fiordicum_EVE",
+      "I_unifasciatus_EVE",
+      "metaclust_all_UPI000600BB1B"
+    ]
+  },
+  "variants": [
+    {
+      "name": "pseudo",
+      "parameters": [
+        "-pseudo"
+      ]
+    },
+    {
+      "name": "wag",
+      "parameters": [
+        "-wag"
+      ]
+    },
+    {
+      "name": "wag_pseudo",
+      "parameters": [
+        "-wag",
+        "-pseudo"
+      ]
+    },
+    {
+      "name": "thorough",
+      "parameters": [
+        "-mlacc",
+        "3",
+        "-slownni",
+        "-spr",
+        "4",
+        "-mlnni",
+        "20"
+      ]
+    }
+  ]
+}

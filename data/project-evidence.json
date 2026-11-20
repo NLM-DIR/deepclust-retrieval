@@ -186167,7 +186167,7 @@
     "score_policy": "All bars use first-query exhaustive DIAMOND pairwise bit scores; first query fixed at 1.0",
     "result_guide": "alignments/S_fiordicum_EVE_full_pairwise/combined_days_motif.README.md",
     "uniform_parameters_verified": true,
-    "receipt_sha256": "a9f074ba64ec21ac4c534fc5403210bebaab8ca3d40813c8feb49e738c8fee15",
+    "receipt_sha256": "38f3a453097dda6091fdd5ce1970fe8524df8b83c3d53d612a1243d70296e21e",
     "output_sha256": {
       "combined_days_motif.a3m": "4ab88778c23936ffb856ae6be257b30e8c89d6d4b8f3277e72af956e8a45612a",
       "combined_days_motif.tree.nwk": "244420d067ac0bd3958e466ae751c0e5f7bb37879383817ba8dcfbb8522394ec",
@@ -186178,7 +186178,7 @@
       "combined_days_motif.conservation.tsv": "edec3fd2c32ef675fc9bc0b4d80dd48456874265edfd9bc54fa4c288d7fd9be8",
       "combined_days_motif.commands.json": "0b5c3c2d8d34baa5cac9f0ea6245baef03ec6f7be7a4eef2a91f2c5aa1d61666",
       "combined_days_motif.tree.log": "a8841384a4dde3047c2a07510efe668fe0fcc1de9e8cf865f9f9ae5e5d4b07cc",
-      "combined_days_motif.README.md": "3d691fcc204e37f823017d8f4c2c5bd27e064886413cc778881f017869a26e68",
+      "combined_days_motif.README.md": "82dcc38989d63d879a0146587c81779d68752036c3bf601577d3e7a1861c5a63",
       "combined_days_motif.plot_data.json": "546f0f437c4aaede2ebe17a2a3b0346587b7e4bb942aa936b344b049035a6a7e",
       "combined_days_motif.tree.png": "687ee9895fe2201ed817989de936cb4e3f245938566b3ef8b3b90cfa0abaaac2"
     },
@@ -186202,6 +186202,252 @@
         4187,
         60000
       ]
+    },
+    "fasttree_parameter_check": {
+      "report": "alignments/S_fiordicum_EVE_full_pairwise/fasttree_parameters/README.md",
+      "receipt": "alignments/S_fiordicum_EVE_full_pairwise/fasttree_parameters/comparison.json",
+      "receipt_sha256": "40738e79be2d0941055e039422dbbab6dc88000d57f0fa44236e491fb2df5dbb",
+      "rows": 3052,
+      "columns": 186,
+      "all_four_completed": true,
+      "filoviridae_reunited_in_any_test": false,
+      "original_published_tree_unchanged": true,
+      "results": {
+        "baseline": {
+          "parameters": [
+            "-nopr",
+            "-seed",
+            "42"
+          ],
+          "groups": {
+            "separated_filovirus_group": {
+              "requested": 10,
+              "smallest_enclosing_edge_side": 10,
+              "exclusive_split": true,
+              "support": 0.999,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "query_group": {
+              "requested": 3,
+              "smallest_enclosing_edge_side": 3,
+              "exclusive_split": true,
+              "support": 0.94,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "all_labelled_filoviridae": {
+              "requested": 847,
+              "smallest_enclosing_edge_side": 1966,
+              "exclusive_split": false,
+              "support": 0.921,
+              "extra_family_counts": {
+                "unassigned": 924,
+                "Lispiviridae": 45,
+                "Mymonaviridae": 83,
+                "Rhabdoviridae": 43,
+                "Xinmoviridae": 22,
+                "Artoviridae": 1,
+                "Nyamiviridae": 1
+              },
+              "extra_ids": null
+            }
+          }
+        },
+        "pseudo": {
+          "command": [
+            "/usr/local/fasttree/2.1.4/bin/FastTree",
+            "-nopr",
+            "-seed",
+            "42",
+            "-pseudo"
+          ],
+          "elapsed_seconds": 13.699,
+          "tree_sha256": "05950949062bc94c6763596a407c39bbceb17112edd4a11d77f5b35952daa2fd",
+          "log_sha256": "bafefaab78b6465814c5dbfbe83325a1aaacfc4e5634d5abd62dcd922a29970a",
+          "groups": {
+            "separated_filovirus_group": {
+              "requested": 10,
+              "smallest_enclosing_edge_side": 10,
+              "exclusive_split": true,
+              "support": 1.0,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "query_group": {
+              "requested": 3,
+              "smallest_enclosing_edge_side": 3,
+              "exclusive_split": true,
+              "support": 0.939,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "all_labelled_filoviridae": {
+              "requested": 847,
+              "smallest_enclosing_edge_side": 1968,
+              "exclusive_split": false,
+              "support": 0.922,
+              "extra_family_counts": {
+                "unassigned": 924,
+                "Lispiviridae": 45,
+                "Mymonaviridae": 83,
+                "Rhabdoviridae": 43,
+                "Xinmoviridae": 22,
+                "Paramyxoviridae": 2,
+                "Artoviridae": 1,
+                "Nyamiviridae": 1
+              },
+              "extra_ids": null
+            }
+          }
+        },
+        "wag": {
+          "command": [
+            "/usr/local/fasttree/2.1.4/bin/FastTree",
+            "-nopr",
+            "-seed",
+            "42",
+            "-wag"
+          ],
+          "elapsed_seconds": 14.497,
+          "tree_sha256": "9d1bbfb0f5478471e739ff982be3ee2e5b64ad499cc9b035389bda493c665021",
+          "log_sha256": "1bcd77b9d3b0c78a12baf1c5e9f4ebac46c0aed74d9b4ac59f4e87a29dac7622",
+          "groups": {
+            "separated_filovirus_group": {
+              "requested": 10,
+              "smallest_enclosing_edge_side": 10,
+              "exclusive_split": true,
+              "support": 0.999,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "query_group": {
+              "requested": 3,
+              "smallest_enclosing_edge_side": 3,
+              "exclusive_split": true,
+              "support": 0.952,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "all_labelled_filoviridae": {
+              "requested": 847,
+              "smallest_enclosing_edge_side": 1966,
+              "exclusive_split": false,
+              "support": 0.959,
+              "extra_family_counts": {
+                "unassigned": 924,
+                "Lispiviridae": 45,
+                "Mymonaviridae": 83,
+                "Rhabdoviridae": 43,
+                "Xinmoviridae": 22,
+                "Artoviridae": 1,
+                "Nyamiviridae": 1
+              },
+              "extra_ids": null
+            }
+          }
+        },
+        "wag_pseudo": {
+          "command": [
+            "/usr/local/fasttree/2.1.4/bin/FastTree",
+            "-nopr",
+            "-seed",
+            "42",
+            "-wag",
+            "-pseudo"
+          ],
+          "elapsed_seconds": 14.444,
+          "tree_sha256": "72ca1e63246b780577cccf031949074304d9667154ce4d63e9686bf31aebebff",
+          "log_sha256": "dfd11678159927c1c88b1115e6134076ea70990fab3d8cd075e05366801dcc42",
+          "groups": {
+            "separated_filovirus_group": {
+              "requested": 10,
+              "smallest_enclosing_edge_side": 10,
+              "exclusive_split": true,
+              "support": 0.998,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "query_group": {
+              "requested": 3,
+              "smallest_enclosing_edge_side": 3,
+              "exclusive_split": true,
+              "support": 0.909,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "all_labelled_filoviridae": {
+              "requested": 847,
+              "smallest_enclosing_edge_side": 1968,
+              "exclusive_split": false,
+              "support": 0.952,
+              "extra_family_counts": {
+                "unassigned": 924,
+                "Lispiviridae": 45,
+                "Mymonaviridae": 83,
+                "Rhabdoviridae": 43,
+                "Xinmoviridae": 22,
+                "Paramyxoviridae": 2,
+                "Artoviridae": 1,
+                "Nyamiviridae": 1
+              },
+              "extra_ids": null
+            }
+          }
+        },
+        "thorough": {
+          "command": [
+            "/usr/local/fasttree/2.1.4/bin/FastTree",
+            "-nopr",
+            "-seed",
+            "42",
+            "-mlacc",
+            "3",
+            "-slownni",
+            "-spr",
+            "4",
+            "-mlnni",
+            "20"
+          ],
+          "elapsed_seconds": 49.424,
+          "tree_sha256": "0adec2d5db5242280c7a9c75dbeb6c997b560536b1daa2823ce72464d2eccabf",
+          "log_sha256": "bbaf8a43d7c3e0fb8b87b15fdcc7f09f857622da8bf81c16a8031b7498fee0ae",
+          "groups": {
+            "separated_filovirus_group": {
+              "requested": 10,
+              "smallest_enclosing_edge_side": 10,
+              "exclusive_split": true,
+              "support": 0.999,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "query_group": {
+              "requested": 3,
+              "smallest_enclosing_edge_side": 3,
+              "exclusive_split": true,
+              "support": 0.936,
+              "extra_family_counts": {},
+              "extra_ids": []
+            },
+            "all_labelled_filoviridae": {
+              "requested": 847,
+              "smallest_enclosing_edge_side": 1966,
+              "exclusive_split": false,
+              "support": 0.941,
+              "extra_family_counts": {
+                "unassigned": 924,
+                "Lispiviridae": 45,
+                "Mymonaviridae": 83,
+                "Rhabdoviridae": 43,
+                "Xinmoviridae": 22,
+                "Artoviridae": 1,
+                "Nyamiviridae": 1
+              },
+              "extra_ids": null
+            }
+          }
+        }
+      }
     }
   }
 }
