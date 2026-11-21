@@ -2349,6 +2349,23 @@ All **4,923 requested proteins** have published gene-to-contig-to-sample mapping
 
 GOS recoveries are original Sanger reads, not assembly contigs. Tara uses original sample assembly tables and their published uncompressed MD5s. GTDB recovery repaired 35 contig-name failures (29 full contigs) through exact-version NCBI assembly reports and their declared UBA isolate prefixes, plus 14 archive-reader failures (13 full contigs). The reader had attempted seeking on streaming tar members and skipped the .fsa FASTA extension. Saved complete-record lengths and sequence SHA256 values passed; no translation or sequence matching was performed in these recoveries.
 
+### Tara SMAGs metadata and AGNOSTOS IDs
+
+The official [SMAGs v1 catalogue](https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/) provides GFF annotations and full contigs for its 713 listed genomes. Its combined GFF archive is cached intact (570,260,653 bytes); its MD5 matches the publisher's `e1511dc15a843002e7dfd6fc5457386a`. Streaming the 5,602,028,450-byte GFF into SQLite produced 10,207,450 exact mRNA-to-contig relationships in a 1,068,679,168-byte index. These are annotation relationships, not a count of distinct protein sequences. No decompressed GFF is retained.
+
+The AGNOSTOS metadata adapter recognizes `AGNOSTOS_mRNA.TARA_…_assembled_CDS`, preserves that input ID, and queries the exact `mRNA.TARA_…` GFF ID. All returned contig relationships are retained in mapping-only mode. GFF feature coordinates are not full scaffold lengths: lengths remain unknown until a verified full record is available in the sequence cache. The full-record route checks the official contig inventory and requires an exact FASTA identifier. No translation or similarity remapping is performed.
+
+For the separate S_fiordicum_EVE full-hit set, all four previously unresolved AGNOSTOS Tara proteins now have retrieved full original contigs:
+
+| Contig ID | Full length (nt) |
+|:--|--:|
+| TARA_AON_82_MAG_00304_000000004430 | 3,833 |
+| TARA_AON_82_MAG_00316_000000001261 | 2,938 |
+| TARA_ARC_108_MAG_00279_000000005415 | 3,423 |
+| TARA_ARC_108_MAG_00317_000000006042 | 18,016 |
+
+The first-day nucleotide export now covers 1,960 of 1,978 proteins, including the separately labelled five LOGAN candidates and two accepted source variants; 18 remain unresolved. This does not add recoveries to the older 4,923-protein AGNOSTOS example above. Direct SMAGs-prefixed inputs and generic SAG gene IDs are outside this new AGNOSTOS identifier adapter's supported grammar. If one exact gene maps to multiple contigs, metadata mode preserves the alternatives; the older full-record exporter flags that protein rather than choosing one.
+
 ### What is cached from AGNOSTOS
 
 The verified **4,115,594,219-byte original-data archive** contains exactly six compressed tables, with four identifier fields per row: source, sample/genome, contig and gene. It supplied all requested mappings; it contains no nucleotide FASTA. The [published release](https://doi.org/10.6084/m9.figshare.12459056.v24) has **35 files / 295,038,812,044 bytes**. Its README describes protein sequence/cluster databases, HMM profiles, annotations and contextual metadata. All 35 release files have now been downloaded, checksum-verified and inspected, with no errors or unclassified components. Retained metadata, protein headers and text indexes comprise 67 files / 120,694,445,596 bytes. No source nucleotide assemblies were found. The 34 newly downloaded raw files were removed after successful retention; the pre-existing original-data metadata archive was preserved. Therefore the full AGNOSTOS release does not replace source assembly retrieval.

@@ -164,3 +164,5 @@ both full E-value ≤10 hit sets, their three-column contig tables, mapping note
 and matching full protein FASTAs. All paths/settings are external. It validates
 saved search scores, exact accession/version joins, sequence equality and record
 lengths. See [the table guide](../protein_contigs.README.md).
+
+`publish_smags_once.py` incorporates the four exact SMAGs GFF/FASTA recoveries into the first-day nucleotide export, verifies sequence hashes, preserves previous records and refreshes unresolved IDs and counts. Inputs and destinations are explicit command-line arguments.

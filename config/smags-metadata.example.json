@@ -1,0 +1,13 @@
+{
+  "cache": "/ABS/VAST/AGNOSTOS_cache",
+  "index": "/ABS/VAST/AGNOSTOS_cache/catalogue/SMAGs-v1/protein_contig.sqlite",
+  "archive_url": "https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/SMAGs_v1_concat.gff.tar.gz",
+  "archive_bytes": 570260653,
+  "archive_md5": "e1511dc15a843002e7dfd6fc5457386a",
+  "archive_member": "SMAGs_v1_concat.gff",
+  "gff_bytes": 5602028450,
+  "contigs_url": "https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/Contigs/",
+  "batch_rows": 50000,
+  "sqlite_cache_kib": 65536,
+  "progress_seconds": 60
+}

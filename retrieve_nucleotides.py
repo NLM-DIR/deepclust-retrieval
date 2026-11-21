@@ -197,6 +197,7 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
         result['commands'].append(generic)
     elif provider=='agnostos' and settings.get('prepare_metadata'):
         args=['--cache',directory,'--root',root]
+        if settings.get('smags_index'):args.extend(['--smags-index',settings['smags_index']])
         if settings.get('metadata'):args.extend(['--local-archive',Path(settings['metadata']).resolve()])
         source_args=['--cache',directory,'--root',root]
         if settings.get('source_manifest'):source_args.extend(['--source-manifest',Path(settings['source_manifest']).resolve()])

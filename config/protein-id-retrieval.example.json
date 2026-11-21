@@ -39,7 +39,9 @@
     },
     "agnostos": {
       "enabled": true,
-      "prepare_metadata": true
+      "prepare_metadata": true,
+      "smags_index": null,
+      "sequence_cache": null
     },
     "metaeuk": {
       "enabled": true,

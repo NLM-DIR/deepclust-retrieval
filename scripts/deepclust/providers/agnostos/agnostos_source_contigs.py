@@ -145,6 +145,13 @@ def choose_source(client, rows, overrides):
     supplied=overrides.get((source,sample))
     if supplied:
         return supplied
+    if source=='smags':
+        base=source_setting(__file__, 'SMAGS')
+        name=sample+'.fa'
+        links=[unquote(x) for x in re.findall(r'href="([^"]+)"',client.text(base))]
+        if name not in links:
+            raise ValueError('Exact SMAGs assembly absent from official contig inventory: '+sample)
+        return dict(url=base+quote(name,safe=''),format='fasta')
     if source=='tara':
         name=sample+'.assembly.tsv.gz'
         links=[unquote(x) for x in re.findall(r'href="([^"]+)"',client.text(TARA))]
@@ -228,6 +235,7 @@ def extract_records(path, asset, rows):
         names={contig,sample+'_'+contig,sample+'-'+contig}
         for separator in ['_','-']:
             if contig.startswith(sample+separator):names.add(contig[len(sample)+1:])
+        if row['source'].lower()=='smags':names={contig}
         for name in names:aliases[name].append(row)
     found={}
     for header,sequence,member in source_records(path,asset):
@@ -249,7 +257,7 @@ def extract_records(path, asset, rows):
                         source_alias_id=mapped_id,alias_source_url=asset.get('alias_source_url'),
                         alias_rule='report_declared_UBA_isolate_prefix' if mapped_id not in aliases else 'exact_submitter_name',
                         sample_id=row['sample_id'],metadata_contig_id=row['contig_id'],
-                        evidence='AGNOSTOS_published_exact_gene_contig_mapping',
+                        evidence='SMAGs_v1_exact_GFF_mRNA_ID' if row['source'].lower()=='smags' else 'AGNOSTOS_published_exact_gene_contig_mapping',
                         sequence_kind='full_original_sanger_read' if row['source'].lower()=='gos' else 'full_source_assembly_contig')
             if row['protein_id'] in found and found[row['protein_id']]['sequence']!=sequence:
                 raise ValueError('Ambiguous source record: '+row['protein_id'])

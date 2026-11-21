@@ -11,13 +11,13 @@ No motif filter is applied. The query itself is not a hit and is excluded.
 | Item | Count |
 |---|---:|
 | Proteins | 1,978 |
-| Proteins with a nucleotide/contig ID | 1,956 |
-| Unresolved proteins | 22 |
-| Distinct protein–contig pairs | 7,516 |
+| Proteins with a nucleotide/contig ID | 1,960 |
+| Unresolved proteins | 18 |
+| Distinct protein–contig pairs | 7,520 |
 | Table rows, including unresolved entries | 7,538 |
 
 `protein_contigs.tsv` has exactly `protein_id`, `contig_id`, `contig_length`
-(tab-separated). Length is the reported full nucleotide-record length in bases,
+(tab-separated), sorted by contig length descending with unresolved rows last. Length is the reported full nucleotide-record length in bases,
 not protein length or a CDS span. Multiple parents remain separate rows.
 Unresolved proteins remain as rows with blank contig ID and length.
 
@@ -32,7 +32,7 @@ IMG nucleotide FASTA headers may be `taxon|scaffold`, while the main table's
 `contig_id` is the source scaffold ID. A mapped nucleotide record may be a
 transcript or another source record, not necessarily a genomic scaffold.
 
-Of the proteins with records, 1,949 have retrieved official source relationships,
+Of the proteins with records, 1,953 have retrieved official source relationships,
 five have LOGAN sequence-search candidate contigs, and two use explicitly accepted
 source-sequence variants. The candidate rows are not authoritative protein-to-contig
 identifications; their status is preserved in the notes. All recorded candidate

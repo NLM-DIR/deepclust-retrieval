@@ -10,6 +10,7 @@ if __package__ in (None, ""):
 from scripts.deepclust.common.script_config import ArgumentParser, default_value, source_setting
 import argparse
 import csv
+from contextlib import nullcontext
 import fcntl
 import gzip
 import hashlib
@@ -74,7 +75,7 @@ def acquire(cache):
     return final
 
 
-def map_archive(cache, archive, proteins_path):
+def map_archive(cache, archive, proteins_path, initial=None, mapping_errors=None):
     variants = {}
     requested = set()
     with proteins_path.open() as handle:
@@ -88,11 +89,11 @@ def map_archive(cache, archive, proteins_path):
                 for origin in {prefix, prefix.lower(), prefix.upper()}:
                     variants[(origin + '|' + rest).encode()] = protein
             variants[('GTDB|' + native).encode()] = protein
-    found = {}
+    found = dict(initial or {})
     tables = []
     started = time.monotonic()
     last = 0
-    with tarfile.open(archive, 'r|gz') as tar:
+    with tarfile.open(archive, 'r|gz') if archive else nullcontext([]) as tar:
         for member in tar:
             if not member.isfile() or not member.name.endswith('.tsv.gz'):
                 continue
@@ -118,13 +119,14 @@ def map_archive(cache, archive, proteins_path):
                                elapsed_seconds=time.monotonic()-started)
                         last = time.monotonic()
     destination = proteins_path.parent / 'bulk_source_mapping.tsv'
-    columns = ['protein_id','mapping_status','source','sample_id','contig_id','original_gene_id','archive_member']
+    columns = ['protein_id','mapping_status','source','sample_id','contig_id','original_gene_id','archive_member','mapping_reason']
     with Path(str(destination)+'.partial').open('w') as out:
         writer = csv.DictWriter(out, fieldnames=columns, delimiter='\t', lineterminator='\n')
         writer.writeheader()
         for protein in sorted(requested):
             writer.writerow(dict(found.get(protein, dict(protein_id=protein)),
-                                 mapping_status='mapped' if protein in found else 'not_found_in_metadata'))
+                                 mapping_status='mapped' if protein in found else 'not_found_in_metadata',
+                                 mapping_reason=(mapping_errors or {}).get(protein,'')))
     Path(str(destination)+'.partial').replace(destination)
     # Preserve every original hit field and its complete protein sequence.
     hits = proteins_path.parent / 'hits.tsv'
@@ -141,7 +143,8 @@ def map_archive(cache, archive, proteins_path):
                                 ['mapped' if record else 'not_found_in_metadata'] + [record.get(x,'') for x in extra[1:]])
         Path(str(output)+'.partial').replace(output)
     receipt = dict(requested=len(requested), found=len(found), not_found=len(requested)-len(found),
-                   tables=tables, source_url=URL, archive_md5=MD5, completed=now())
+                   tables=tables, source_url=URL if archive else None, archive_md5=MD5 if archive else None,
+                   additional_sources=sorted({r['archive_member'] for r in (initial or {}).values()}), completed=now())
     write_json(proteins_path.parent/'bulk_source_mapping.complete.json', receipt)
     report(cache, stage='mapping_complete', **receipt)
     print('AGNOSTOS proteins found in metadata: %d / %d' % (len(found),len(requested)), flush=True)
@@ -153,13 +156,31 @@ def main():
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--local-archive', type=Path)
+    parser.add_argument('--smags-index', type=Path, help='Completed original SMAGs GFF index')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     with (args.cache/'metadata.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
-            archive = args.local_archive or acquire(args.cache)
-            map_archive(args.cache, archive, args.root/'agnostos/proteins.tsv')
+            proteins_path = args.root/'agnostos/proteins.tsv'
+            initial = {}
+            mapping_errors = {}
+            only_smags = False
+            if args.smags_index:
+                from scripts.deepclust.providers.agnostos.smags_metadata import lookup, native_id
+                with proteins_path.open() as handle:
+                    proteins = [r['protein_id'] for r in csv.DictReader(handle, delimiter='\t')]
+                only_smags = bool(proteins) and all(native_id(p) for p in proteins)
+                for protein, rows in lookup(proteins, args.smags_index).items():
+                    if len(rows) > 1:
+                        mapping_errors[protein]='multiple_SMAGs_contigs_require_occurrence_aware_full_export'
+                        continue
+                    if rows:
+                        r = rows[0]
+                        initial[protein] = dict(protein_id=protein, source='smags', sample_id=r['assembly'],
+                            contig_id=r['contig_id'], original_gene_id=r['gene_id'], archive_member=r['source_url'])
+            archive = None if only_smags else (args.local_archive or acquire(args.cache))
+            map_archive(args.cache, archive, proteins_path, initial, mapping_errors)
         except Exception as error:
             report(args.cache, stage='error', error=repr(error))
             raise

@@ -14,7 +14,8 @@
   "agnostos_source_contigs.py": {
     "TARA": "https://ocean-microbiome.embl.de/data/TARA243.AssemblyGenePrediction/",
     "GTDB": "https://data.gtdb.ecogenomic.org/releases/release86/86.0/",
-    "GOS": "https://data.cyverse.org/dav-anon/iplant/home/shared/imicrobe/projects/26/"
+    "GOS": "https://data.cyverse.org/dav-anon/iplant/home/shared/imicrobe/projects/26/",
+    "SMAGS": "https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/Contigs/"
   },
   "img_vr_cache.py": {
     "ENDPOINT": "https://files-download.jgi.doe.gov/download_files/"

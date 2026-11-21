@@ -232,3 +232,13 @@ reassembly, external email or speculative parent replacement was performed.
 When provider tests are added or changed, update the shared validation description
 and rebuild its PDF in the same change. Follow the test documentation and PDF
 updates section in the shared batch contract; describe actual checks and their limits.
+
+## SMAGs-v1 exact metadata adapter
+
+Use `scripts/deepclust/providers/agnostos/smags_metadata.py --config CONFIG` with `config/smags-metadata.example.json` to cache and index the official combined GFF. The compressed archive remains under the configured AGNOSTOS cache's `assets/`; the SQLite index is configured under `catalogue/SMAGs-v1/`. It stores exact mRNA IDs, contig IDs, feature start/end and strand, with a completion marker and resumable committed line checkpoint. Do not unpack the complete GFF to disk or treat a feature end as contig length. Source URL, release, size and published MD5 are external configuration; provenance and completion receipts identify actual files.
+
+For AGNOSTOS `mRNA.TARA_…_assembled_CDS` IDs, set `providers.agnostos.smags_index` in the main `retrieve_nucleotides.py` configuration. Mapping-only mode reads the index in batches. Set `providers.agnostos.sequence_cache` to the permanent `protein_nucleotide.sqlite` when verified full lengths are required from prior retrievals. Without a cached record, a valid contig relationship is returned with `length_unresolved`, not a false source-absence claim.
+
+Full retrieval also requires `prepare_metadata: true` and the explicit provider cache. It passes `--smags-index` to `agnostos_metadata.py`, skips the unrelated original-data archive for an all-SMAGs request, and retrieves exact full FASTA records through the existing source-contig exporter. Requested mappings and sequences persist in the common caches. Mapping mode preserves multiple contigs for one gene; the legacy full exporter flags ambiguous parents for that protein instead of choosing. The original AGNOSTOS GTDB and other source routes remain available. The new ID grammar does not yet handle direct `SMAGs_` labels or generic SAG gene names.
+
+Official files: https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/ (combined GFF, `Genes/GFF/`, `Contigs/`). The four first-day Tara AGNOSTOS proteins were mapped and their full contigs recovered. See the canonical report and consolidated `SMAGs_GFF_retrieval_20261120` evidence for measured counts, lengths and fingerprints. Do not relabel an unavailable adapter as a deleted protein or unavailable source assembly.

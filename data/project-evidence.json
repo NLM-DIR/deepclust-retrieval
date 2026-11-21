@@ -186547,5 +186547,379 @@
         "ncbi_wrapper_note": "NR_ and GenBank_ are local source labels; accession/version identity is matched exactly and published per-day protein IDs are preserved."
       }
     }
+  },
+  "SMAGs_GFF_retrieval_20261120": {
+    "index": {
+      "status": "complete",
+      "input_mrna_rows": 10207450,
+      "unique_relationships": 10207450,
+      "duplicate_rows": 0,
+      "lines": 41399423,
+      "archive": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/assets/d92f219e27334913b5c9dc9fdd4c4ef286cead2183c703fb0199f2caeaec74fb",
+      "config": {
+        "cache": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+        "index": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/SMAGs-v1/protein_contig.sqlite",
+        "archive_url": "https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/SMAGs_v1_concat.gff.tar.gz",
+        "archive_bytes": 570260653,
+        "archive_member": "SMAGs_v1_concat.gff",
+        "gff_bytes": 5602028450,
+        "contigs_url": "https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/Contigs/",
+        "batch_rows": 50000,
+        "sqlite_cache_kib": 65536,
+        "progress_seconds": 60
+      },
+      "index_bytes": 1068679168,
+      "completed": "2026-11-20T20:18:39.591713-05:00",
+      "translation_performed": false
+    },
+    "source_verification": {
+      "source_page": "https://www.genoscope.cns.fr/tara/",
+      "archive_url": "https://www.genoscope.cns.fr/tara/localdata/data/SMAGs-v1/SMAGs_v1_concat.gff.tar.gz",
+      "published_md5": "e1511dc15a843002e7dfd6fc5457386a",
+      "observed_md5": "e1511dc15a843002e7dfd6fc5457386a",
+      "matches": true,
+      "archive_bytes": 570260653
+    },
+    "retrieval": {
+      "input_rows": 4,
+      "unique_proteins": 4,
+      "mapping_rows": 4,
+      "unique_nucleotide_records": 4,
+      "providers": {
+        "agnostos": {
+          "requested": 4,
+          "recovered": 4,
+          "unresolved": 0,
+          "full_record": 4,
+          "without_full_record": 0,
+          "incomplete": 0
+        }
+      },
+      "output_sha256": {
+        "protein_to_nucleotide.tsv": "c631cb4bfc8c21660ae77807b336eec771dc0fe095a98a45cfaafe6ff082ef14",
+        "nucleotides.fna": "71e558a2a637eb370998e55f149579367aafea245ba31032ddd6a7bdc29764a3",
+        "unresolved.tsv": "984fd340404fc7e6623279119ba3275ed6feea8097d55da22439c84bae911ab0"
+      },
+      "translation_performed": false,
+      "occurrence_scope": "All records returned by configured adapters; not a guarantee of every official occurrence",
+      "started": "2026-11-20T20:21:21.838704-05:00",
+      "finished": "2026-11-20T20:21:59.473435-05:00",
+      "input_sha256": "d4530efdc8cca19e3c041de1360aa7dee986946fbde3d68b5ce2e07b41553a2c",
+      "configuration": {
+        "contact_email": "tolstoy@nih.gov",
+        "max_parallel_providers": 1,
+        "progress_seconds": 60,
+        "sources_file": null,
+        "defaults_file": null,
+        "mapping_only": {
+          "batch_size": 1000,
+          "cache_timeout_seconds": 60
+        },
+        "providers": {
+          "agnostos": {
+            "enabled": true,
+            "smags_index": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/SMAGs-v1/protein_contig.sqlite",
+            "cache": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+            "prepare_metadata": true
+          }
+        },
+        "full_record_kinds": [
+          "full_source_assembly_contig"
+        ]
+      },
+      "provider_runs": {
+        "agnostos": {
+          "status": "finished",
+          "reason": "",
+          "steps": [
+            {
+              "command": [
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+                "-u",
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/agnostos/agnostos_metadata.py",
+                "--cache",
+                "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+                "--root",
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work",
+                "--smags-index",
+                "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache/catalogue/SMAGs-v1/protein_contig.sqlite",
+                "--sources-file",
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work/source_settings.json",
+                "--defaults-file",
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/runtime_defaults.json"
+              ],
+              "started": "2026-11-20T20:21:21.932859-05:00",
+              "finished": "2026-11-20T20:21:24.722355-05:00",
+              "returncode": 0,
+              "log": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work/agnostos/step-1.log"
+            },
+            {
+              "command": [
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+                "-u",
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/agnostos/retrieve_agnostos_contigs.py",
+                "--root",
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work",
+                "--accessions-only",
+                "--retry-unresolved",
+                "--http-cache",
+                "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+                "--sources-file",
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work/source_settings.json",
+                "--defaults-file",
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/runtime_defaults.json"
+              ],
+              "started": "2026-11-20T20:21:24.722438-05:00",
+              "finished": "2026-11-20T20:21:27.459294-05:00",
+              "returncode": 0,
+              "log": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work/agnostos/step-2.log"
+            },
+            {
+              "command": [
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
+                "-u",
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/agnostos/agnostos_source_contigs.py",
+                "--cache",
+                "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+                "--root",
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work",
+                "--sources-file",
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work/source_settings.json",
+                "--defaults-file",
+                "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/runtime_defaults.json"
+              ],
+              "started": "2026-11-20T20:21:27.459380-05:00",
+              "finished": "2026-11-20T20:21:59.175520-05:00",
+              "returncode": 0,
+              "log": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/work/agnostos/step-3.log"
+            }
+          ]
+        }
+      },
+      "script_sha256": "4faf4e77299d39f7fd25270c6653d8efa623fd54732a1efa9286c72874cc78d6",
+      "config_sha256": "d67609cfee6dc5431e24a7b7d7f6ec3d33a3a7096f704d71457c2b3bfb0d9405",
+      "runtime_defaults_sha256": "f6879ce7dbc9ea32206eb129e93811e8b0200e9460c1082fd430108d04f84622",
+      "source_overrides_sha256": "fe7040a68e3b711196bb4c8f4614c4c5f09b1c0c51338e62a4ff1f20a12809c1",
+      "bundled_source_releases_sha256": "78f0a8bd8713308d07a23de0583ebe502faf8db8aeea48058932c66ebce223c2",
+      "bundled_runtime_defaults_sha256": "f6879ce7dbc9ea32206eb129e93811e8b0200e9460c1082fd430108d04f84622",
+      "provider_script_sha256": {
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/agnostos/agnostos_metadata.py": "3bb37ef8d27a1da34b8c88b4cb16801db5a291878365c36b2db1c90c4b8347e9",
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/agnostos/retrieve_agnostos_contigs.py": "3889b9d2aa6b2a4927eea92b24b96a3cc3f0b0d92d5c5004b1ea433a3ea50332",
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/agnostos/agnostos_source_contigs.py": "30e0a88bbe01048cbcb67b86fbd035bdadfde1261e777a6915fb5399538ce8fe"
+      },
+      "status": "complete"
+    },
+    "cached_length_lookup": {
+      "input_rows": 4,
+      "unique_proteins": 4,
+      "mapping_rows": 4,
+      "providers": {
+        "agnostos": {
+          "proteins": 4,
+          "mapped_with_length": 4
+        }
+      },
+      "nucleotide_sequences_downloaded": 0,
+      "translation_performed": false,
+      "output_sha256": {
+        "protein_to_nucleotide.tsv": "6a248eccb212f2fa727020e551edc5bd99d75d7b6727a1e71017b3158e02338c",
+        "unresolved.tsv": "fbaca73b8f484fd177c5702909e98029389f340a23995144eb0edceb88dc9741"
+      },
+      "occurrence_scope": "All returned metadata parents; API, cache and release scopes retained per row; not a global occurrence census",
+      "finished": "2026-11-20T20:27:23.611986-05:00",
+      "input_sha256": "d4530efdc8cca19e3c041de1360aa7dee986946fbde3d68b5ce2e07b41553a2c",
+      "config_sha256": "29e41df6a3df462705f9830d868e946016c63b2eb13fdda17fffc8887bf608cf",
+      "code_sha256": "8c003aa6288ecebff8eae9ba2cecfb93d983575a13a00ea441f4b2c9ac1ebbfd",
+      "policy": "metadata_only_v1",
+      "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_metadata.sqlite",
+      "status": "complete"
+    },
+    "first_day_completion": {
+      "completed": "2026-11-20T20:27:06.523919-05:00",
+      "input_proteins": 1978,
+      "officially_retrieved_proteins": 1953,
+      "official_full_records": 4427,
+      "logan_candidate_proteins": 5,
+      "logan_candidate_full_contigs": 405,
+      "proteins_with_any_nucleotides": 1960,
+      "unresolved_proteins": 18,
+      "distinct_full_records": 4832,
+      "bases": 411718545,
+      "official": {
+        "completed": "2026-11-20T14:30:09.534912-05:00",
+        "input_proteins": 1978,
+        "mapped_proteins": 1943,
+        "proteins_with_nucleotides": 1943,
+        "distinct_full_records": 4417,
+        "bases": 374018169,
+        "relationships": 6902,
+        "providers": {
+          "agnostos": {
+            "input": 7,
+            "recovered": 3,
+            "unresolved": 4
+          },
+          "jgi": {
+            "input": 407,
+            "recovered": 407,
+            "unresolved": 0
+          },
+          "merc": {
+            "input": 4,
+            "recovered": 0,
+            "unresolved": 4
+          },
+          "metaclust": {
+            "input": 417,
+            "recovered": 403,
+            "unresolved": 14
+          },
+          "mgnify": {
+            "input": 7,
+            "recovered": 7,
+            "unresolved": 0
+          },
+          "nr": {
+            "input": 1126,
+            "recovered": 1123,
+            "unresolved": 3
+          },
+          "src": {
+            "input": 1,
+            "recovered": 0,
+            "unresolved": 1
+          },
+          "topaz": {
+            "input": 5,
+            "recovered": 0,
+            "unresolved": 5
+          },
+          "unknown": {
+            "input": 4,
+            "recovered": 0,
+            "unresolved": 4
+          }
+        },
+        "all_mapped_parents_retrieved": true,
+        "cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_nucleotide.sqlite",
+        "translation_performed": false,
+        "scope": "Frozen original mapping export before the separately recorded UPI and SMAGs follow-ups",
+        "checks": {
+          "exact_identifier": true,
+          "known_full_lengths": true,
+          "nucleotide_alphabet": true,
+          "sequence_integrity": true
+        },
+        "input_sha256": "89e54693bfe76ca48a5c0b8f314395c27b67a71585bf2a7399a2ac1498741711"
+      },
+      "logan": {
+        "updated": "2026-11-20T14:30:39-0500",
+        "runs": {
+          "complete": 4
+        },
+        "proteins": {
+          "candidate_found": 5
+        },
+        "job": "fd9db6182bddb5bd24f991c4610bc5629fc94fad014b3efdbbbf9dd853e9289a",
+        "output_sha256": {
+          "proteins.tsv": "90c2599e76d60642098917dd376b8eb16af629e12b02d7724883178d8e865edd",
+          "unresolved.tsv": "0b8a68e207dfd1f539e5ad36ba4a86a2a7ad555d073d60a0ab3b4f1595c9b311",
+          "hits.tsv": "11a86cca339ac77d55b8ad10e97b0679cd603344a1a175500e2106bba8ae2fb0",
+          "matching_full_contigs.fna": "fca8ebe863efb2c74e4960df0835961561046dcac83677d0390d372fc79aa08c"
+        },
+        "duplicate_input_rows": 0,
+        "candidate_not_authoritative": true,
+        "matching_full_contigs": 405,
+        "status": "complete_with_per_protein_outcomes"
+      },
+      "public_N_validation": {
+        "updated": "2026-11-20T14:27:12.674263-05:00",
+        "requested": 925,
+        "checked": 925,
+        "identical": 925,
+        "different": [],
+        "failed": {},
+        "completed": true
+      },
+      "outputs": {
+        "full_nucleotides.fna": {
+          "bytes": 417384532,
+          "sha256": "f1c195bf27f434b3ca6bb97af7e6785cb4be293561f2c70b3fe6d68cc9174338"
+        },
+        "protein_to_nucleotide.tsv": {
+          "bytes": 21329495,
+          "sha256": "cbb5d39d9f5d9741092911c2a97b834c82d0d05e9f09dad77ddbb8c99ea60755"
+        },
+        "protein_status.tsv": {
+          "bytes": 117894,
+          "sha256": "06b65b252d1fc9ec92b710fba8339fa436c863e029e514c6c978642452db6341"
+        },
+        "unresolved.tsv": {
+          "bytes": 3216,
+          "sha256": "f2315a0ba74aaf2029e7838984bd097069bf81f2b0cd10398b721b2bf71b374e"
+        },
+        "missing_proteins.txt": {
+          "bytes": 966,
+          "sha256": "cc3805400d50687ba95fc7db03b69b43c264e65cb88041684640c98c7bd8f529"
+        }
+      },
+      "previous_completion": "2026-11-20T14:56:51.352600-05:00",
+      "upi_followup": "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/upi_investigation_20261120/completion.json",
+      "accepted_source_variant_proteins": 2,
+      "smags_followup": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/agnostos_smags_retrieval/report.json"
+    },
+    "first_day_contig_table": {
+      "day": "S_fiordicum_EVE",
+      "scope": "All original per-day hits, no motif filter; query sequence excluded",
+      "table_order": "contig_length descending; unresolved last; ties by protein_id and contig_id",
+      "maximum_evalue_allowed": 10,
+      "largest_best_hit_evalue": 9.9,
+      "protein_count": 1978,
+      "proteins_with_contigs": 1960,
+      "unresolved_proteins": 18,
+      "distinct_protein_contig_pairs": 7520,
+      "table_rows": 7538,
+      "mapping_status_protein_counts": {
+        "retrieved": 1953,
+        "accepted_source_variant": 2,
+        "alignment_candidate": 5
+      },
+      "unresolved_reasons": {
+        "no_coded_by_ipg_or_elink_mapping": 3,
+        "provider_not_configured_or_disabled": 4,
+        "metadata_only_adapter_unavailable": 11
+      },
+      "input_sha256": {
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/protein_to_nucleotide.tsv": "cbb5d39d9f5d9741092911c2a97b834c82d0d05e9f09dad77ddbb8c99ea60755",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa": "027cf51c7701c4b49b3ada35dca079e11c30de721d6337b5480a36a9cee81ede",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hit_proteins.faa": "ddcb98897db234e562beeeeec9149bd3fc67ade67811b7f6d1e8ba3dde90b988",
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hit_proteins.faa": "bd71311882b2a1e6dc2dc905e258d3da6ff0eb94b4be763eaf144a07c8089305",
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_membership_and_scores.tsv": "1504cdeae979aeec0d54410728ce2c785a15dd5a37418ef718d3ae4aa6426a6e",
+        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/nr_added_alignment_scores.tsv": "cefb7769926c7f428a8250a9c83da27512dacb00fa20854456b759e9ed05c678"
+      },
+      "output_sha256": {
+        "full_proteins.faa": "b63d53498534193ff044e5401bd3bee40caf440562797f1efad27b33da1e6863",
+        "protein_contigs.tsv": "72a81c62917560677ef119d526f31feb15f77a6f8433e3bbbbb499790c00fbeb",
+        "protein_contigs.notes.tsv": "c00b94a6195d700869d6b42f2ca168ecfa66ab525dd1cff80b4f926444eb2a05"
+      },
+      "protein_fasta_path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/full_proteins.faa",
+      "nucleotide_fasta_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/full_nucleotides.fna",
+      "validation": {
+        "all_protein_ids_match_fasta": true,
+        "every_protein_has_qualifying_hit": true,
+        "all_mapped_lengths_positive": true,
+        "no_conflicting_lengths": true,
+        "all_source_mapping_rows_accounted_for": true
+      },
+      "ncbi_wrapper_note": "NR_ and GenBank_ are local source labels; accession/version identity is matched exactly and published per-day protein IDs are preserved."
+    },
+    "tests": {
+      "smags_metadata": 4,
+      "metadata_mapping_regression": 13,
+      "agnostos_and_entrypoint": 15,
+      "passed": true
+    },
+    "nucleotide_translation": false
   }
 }

@@ -1,27 +1,27 @@
 {
   "day": "S_fiordicum_EVE",
   "scope": "All original per-day hits, no motif filter; query sequence excluded",
+  "table_order": "contig_length descending; unresolved last; ties by protein_id and contig_id",
   "maximum_evalue_allowed": 10,
   "largest_best_hit_evalue": 9.9,
   "protein_count": 1978,
-  "proteins_with_contigs": 1956,
-  "unresolved_proteins": 22,
-  "distinct_protein_contig_pairs": 7516,
+  "proteins_with_contigs": 1960,
+  "unresolved_proteins": 18,
+  "distinct_protein_contig_pairs": 7520,
   "table_rows": 7538,
   "mapping_status_protein_counts": {
-    "retrieved": 1949,
-    "alignment_candidate": 5,
-    "accepted_source_variant": 2
+    "retrieved": 1953,
+    "accepted_source_variant": 2,
+    "alignment_candidate": 5
   },
   "unresolved_reasons": {
-    "AGNOSTOS_source_metadata_adapter_required": 4,
     "no_coded_by_ipg_or_elink_mapping": 3,
     "provider_not_configured_or_disabled": 4,
     "metadata_only_adapter_unavailable": 11
   },
   "input_sha256": {
     "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/protein_to_nucleotide.tsv": "bd2d640c4b5515156a6e5232dfc9d925ecaa5add657665263dc4c64b40b98f50",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/protein_to_nucleotide.tsv": "cbb5d39d9f5d9741092911c2a97b834c82d0d05e9f09dad77ddbb8c99ea60755",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa": "027cf51c7701c4b49b3ada35dca079e11c30de721d6337b5480a36a9cee81ede",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hit_proteins.faa": "ddcb98897db234e562beeeeec9149bd3fc67ade67811b7f6d1e8ba3dde90b988",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hit_proteins.faa": "bd71311882b2a1e6dc2dc905e258d3da6ff0eb94b4be763eaf144a07c8089305",
@@ -30,8 +30,8 @@
   },
   "output_sha256": {
     "full_proteins.faa": "b63d53498534193ff044e5401bd3bee40caf440562797f1efad27b33da1e6863",
-    "protein_contigs.tsv": "d815cd8fafe81059a4884f14afc436f7bbceaca8bb2109659a9165109588c016",
-    "protein_contigs.notes.tsv": "12ce8e55aad0d3d6429ae7011a46ada01b4a1812a381ab87641b7e6372444b96"
+    "protein_contigs.tsv": "72a81c62917560677ef119d526f31feb15f77a6f8433e3bbbbb499790c00fbeb",
+    "protein_contigs.notes.tsv": "c00b94a6195d700869d6b42f2ca168ecfa66ab525dd1cff80b4f926444eb2a05"
   },
   "protein_fasta_path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/full_proteins.faa",
   "nucleotide_fasta_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/full_nucleotides.fna",

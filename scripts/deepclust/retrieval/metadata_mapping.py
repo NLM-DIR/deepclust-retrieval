@@ -153,8 +153,29 @@ def ncbi_summaries(client, ids, sources, email, batch_size):
 
 
 def agnostos(proteins, settings, client, cfg, sources):
+    from scripts.deepclust.providers.agnostos.smags_metadata import native_id, lookup, cached_lengths
     ids, results = {}, {}
+    smags = [p for p in proteins if native_id(p)]
+    if smags:
+        index = settings.get('smags_index')
+        if index:
+            try:
+                mapped = lookup(smags, index)
+                lengths = cached_lengths(smags, settings['sequence_cache']) if settings.get('sequence_cache') else {}
+                for p in smags:
+                    rows = [record(r['contig_id'], lengths.get((p,r['contig_id'],r['assembly'])), 'genomic_scaffold',
+                                   dict(method='SMAGs_v1_exact_GFF_mRNA_ID', **r), assembly=r['assembly'])
+                            for r in mapped[p]]
+                    complete = bool(rows) and all(r['nucleotide_length'] for r in rows)
+                    results[p] = outcome(rows, '' if complete else 'full_contig_length_not_in_GFF' if rows else
+                                         'exact_gene_id_absent_from_SMAGs_GFF', complete=complete)
+            except Exception as error:
+                results.update({p: outcome(reason='SMAGs_index:'+failure(error), complete=False) for p in smags})
+        else:
+            results.update({p: outcome(reason='SMAGs_metadata_index_not_configured', complete=False) for p in smags})
     for protein in proteins:
+        if protein in results:
+            continue
         match = re.fullmatch(r'AGNOSTOS_(?:RS|GB)_GC[AF]_\d+\.\d+_(.+)_\d+_[+-]_\d+_\d+_orf-.+', protein)
         if match and re.fullmatch(r'[A-Z][A-Z_]{0,10}\d{5,12}\.\d+', match[1]):
             ids[protein] = match[1]
