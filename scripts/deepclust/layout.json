@@ -80,6 +80,7 @@
   "merc_logan_tblastn.py": "providers/logan/merc_logan_tblastn.py",
   "merge_img_catalogues.py": "providers/img/merge_img_catalogues.py",
   "metaclust_genbank.py": "providers/metaclust/metaclust_genbank.py",
+  "metaclust_img_mapping.py": "providers/metaclust/metaclust_img_mapping.py",
   "metaclust_jgi.py": "providers/metaclust/metaclust_jgi.py",
   "metaclust_omrgc_contigs.py": "providers/metaclust/metaclust_omrgc_contigs.py",
   "metaclust_omrgc_metadata.py": "providers/metaclust/metaclust_omrgc_metadata.py",

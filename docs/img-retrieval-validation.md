@@ -846,8 +846,75 @@ A second complete-shard diagnostic used 60 distinct five-position patterns deriv
 
 The frozen mapping table was checked against every retrieved exact nucleotide identifier and every known full length. All 4,003 NCBI accessions, 407 IMG scaffolds and 7 MGnify contigs were recovered. An independent public-NCBI comparison reproduced all 925 N-containing internal records exactly despite chunk warnings in the internal log. The final combined FASTA has no duplicate identifiers, and every retrieved mapping refers to an exported record. All four LOGAN run databases passed full blastdbcheck before source-download removal; extracted full contigs were checked against the search subject lengths and saved checksums. LOGAN similarities remain candidate evidence. No nucleotide translation was tested or requested.
 
+# UniParc source inventory and permanent-cache reuse
+
+Fixtures in `test_metaclust_retrieval.py` verify that patent IPG placeholders
+(N/A, NA and dash) are not nucleotide accessions, PRF/USPTO protein references
+are recognized, and inactive WormBase plus patent references survive an
+unsuccessful automatic mapping. The full provider inventory remains in the
+receipt and unresolved reason; absence of an INSDC link is not reported as
+absence of nucleotide sequence.
+
+The ID-only entry-point fixture seeds two permanent-cache records with the
+follow-up retrieval status, including one explicitly accepted source variant.
+It requires both to export without calling a provider, checks zero incomplete
+results, and verifies that the disagreement reason and residue evidence remain
+in the output. Existing fixtures continue to test full-contig retention,
+checksums, both-strand BV-BRC retrieval and multiple parent relationships.
+
+Live source investigation recovered all eight previously unresolved UPI records.
+Six have exact source relationships; two retain user-accepted differences.
+Seven have full scaffold/genomic context, while one has an original L-gene
+record. Protein comparisons use provider annotations; no nucleotide translation
+was performed. This does not validate a general automatic patent resolver.
+All 20 selected Metaclust and ID-entry-point regression tests passed. The completion receipts and checks are in `S_fiordicum_UPI_investigation_20261120`.
+
 ## SMAGs GFF metadata and exact full-contig retrieval
 
 `tests/test_smags_metadata.py` contains four tests. A 1,001-protein fixture verifies batch lookup, exact input-ID preservation, retention of alternative contigs, duplicate annotation handling, missing-ID reporting and bounded file creation. It also verifies that a GFF feature end is never used as full contig length, and that a completed index is reused without acquisition. Additional cases reject malformed mRNA annotations and unsupported ID suffixes, interrupt an index build and resume its committed checkpoint without publishing an incomplete index, and exercise the full metadata-to-FASTA route. The latter checks the official inventory, extracts the entire exact-ID contig including flanks, rejects shortened-header substitutions, and obtains the full length from a verified sequence-cache observation.
 
 All four tests passed. The existing 13 metadata-mapping regression tests also passed. Live validation checked the publisher's combined-archive MD5, completed the full GFF index, and mapped all four supplied AGNOSTOS Tara IDs. The main retrieval entry point recovered four complete contigs; a subsequent metadata-only call returned all four lengths from the permanent sequence cache with zero nucleotide downloads. These checks establish exact annotation and source-record relationships; no translation or global recovery guarantee is claimed. The first-day consolidated FASTA and descending-length table include the four recoveries.
+
+## Metaclust project protein hashes and original-scaffold verification
+
+`tests/test_metaclust_img_mapping.py` checks five behaviors. A streamed FASTA
+fixture crosses chunk boundaries, preserves all accessions with the same AA
+hash, and keeps case and stop symbols significant. Its source checksum failure
+leaves the index incomplete. A second test supplies an identical-protein
+candidate on the wrong original scaffold and requires rejection; the matching
+original identifier succeeds, while a conflicting taxon fails. A third checks
+that direct export selects only the requested full scaffold and that the next
+request reuses its shared sequence cache. Another rejects conflicting supplied
+protein sequences and unsupported identifier grammars. The final test builds
+an index, queries it with a different protein carrying the same sequence, and
+requires a local lookup with no second network request or retained protein FASTA.
+
+All five fixtures passed. Test databases were created on configured VAST storage.
+Live verification recovered the complete 537-nt transcript contig
+`Ga0008092_10243599` for the exact 179-aa protein `Ga0008092_102435991` from
+project AmaraimetP72IA01. Its official original scaffold identifier matches the
+one embedded in the requested Metaclust accession. This verifies the source
+relationship and full-record length; it does not involve nucleotide translation.
+
+The 13 metadata-mapping and 12 protein-ID entry-point regression tests also passed.
+
+The seven-project validation streamed 12,833,854 source protein records and
+retained 827,449,344 bytes of accession/hash SQLite indexes, instead of the
+1,542,536,985-byte protein FASTAs. Full transcript contigs were retrieved for
+AmaraimetP72IA01 (537 nt), SwirhirootsSR2 (702 nt), SwirhirootsSR3 (353 nt), and
+SwirhisoilCB2 (7,372 nt). All three DeepDOM inputs remain absent from their
+checked annotated protein files. Independent publisher Metaclust records confirm
+those three supplied AA sequences exactly. This is a release/source discrepancy,
+not evidence that the original proteins or nucleotides never existed.
+
+A separate DIAMOND ultra-sensitive experiment streamed all 1,239,557
+Dee2metaT_5 proteins against the supplied 78-aa protein as the single reference,
+with E-value ≤10 and no coverage cutoff. It returned 25 hits in 100.75 seconds.
+The strongest, Ga0073956_108926191, has 39.3% identity over 61 residues, bit score
+53.9 and E-value 2.05e-14; it covers 78.2% of the supplied fragment and 8.3% of
+the 733-aa project protein. E-values use a one-protein reference database and
+are not directly comparable to the full DeepClust search. Similarity hits were
+not inserted into the verified protein/scaffold map. DIAMOND 2.1.0 requires
+`--query -` for this stdin stream; `/dev/stdin` failed a tiny positive control.
+The complete source stream passed its published size/MD5 check. No full protein
+FASTA was retained.

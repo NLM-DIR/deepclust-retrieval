@@ -20,7 +20,7 @@ from urllib.parse import urlencode, urlsplit, parse_qsl, urlunsplit
 from scripts.deepclust.common import nucleotide_common as common
 from scripts.deepclust.common.script_config import _load
 
-SUPPORTED = {'jgi', 'agnostos', 'nr', 'mgnify'}
+SUPPORTED = {'jgi', 'agnostos', 'nr', 'mgnify', 'metaclust'}
 POLICY = 'metadata_only_v1'
 FIELDS = ['input_row', 'protein_id', 'provider', 'nucleotide_id', 'nucleotide_length',
           'taxon', 'assembly', 'sequence_kind', 'status', 'reason', 'evidence_json']
@@ -404,7 +404,9 @@ def mgnify(proteins, settings, client, cfg, sources):
     return mgnify_assembly_fallback(results,settings,client)
 
 
-ADAPTERS = dict(agnostos=agnostos, nr=nr, jgi=img, mgnify=mgnify)
+from scripts.deepclust.providers.metaclust.metaclust_img_mapping import map_batch as metaclust_img
+
+ADAPTERS = dict(agnostos=agnostos, nr=nr, jgi=img, mgnify=mgnify, metaclust=metaclust_img)
 
 
 def scope_for(provider, cfg, sources):
@@ -414,7 +416,7 @@ def scope_for(provider, cfg, sources):
         # Refresh exported metadata after introducing transcript classification;
         # permanent taxon/scaffold relationships remain reusable without HTTP.
         files['mapping_metadata_policy'] = 'GOLD_project_type_v1'
-    for key in ('config', 'internal_config'):
+    for key in ('config', 'internal_config', 'img_mapping_config'):
         if settings.get(key):
             try: files[key] = file_sha(settings[key])
             except OSError as error: files[key] = dict(unavailable=type(error).__name__)

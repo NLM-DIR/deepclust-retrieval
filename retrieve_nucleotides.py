@@ -207,6 +207,8 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
         result['commands']=[command('metaeuk_source_contigs.py','--root',root,'--cache',directory)]
     elif provider=='metaclust':
         result['commands']=[generic]
+        if settings.get('img_mapping_config'):
+            result['commands'].append(command('metaclust_img_mapping.py','--root',root,'--config',settings['img_mapping_config']))
         if settings.get('genbank_bridge'):
             result['commands'].append(command('metaclust_genbank.py','--root',root,'--cache',directory))
     else:
@@ -323,7 +325,7 @@ def export(rows, cache, outcomes, runs, output, full_kinds):
             input_rows+=1;records=cache.get(provider,protein)
             state=outcomes.get((provider,protein),dict(status='unresolved',reason=runs.get(provider,{}).get('reason') or 'no_provider_result'))
             full=any(r['sequence_kind'] in full_kinds for r in records)
-            incomplete=bool(records) and (not full or state['status'] not in ('downloaded','recovered'))
+            incomplete=bool(records) and (not full or state['status'] not in ('downloaded','recovered','retrieved'))
             if (provider,protein) not in seen:
                 for key in ['requested','recovered','unresolved','full_record','without_full_record','incomplete']:counts[provider][key]+=0
                 counts[provider]['requested']+=1
@@ -339,7 +341,7 @@ def export(rows, cache, outcomes, runs, output, full_kinds):
                 # unrelated provenance merely because their sequences coincide.
                 identity=(provider,r['nucleotide_id'],r['sha256'])
                 fasta_id=provider+'_'+hashlib.sha256(json.dumps(identity).encode()).hexdigest()
-                row=dict(input_row=index,protein_id=protein,provider=provider,status='recovered',reason='',
+                row=dict(input_row=index,protein_id=protein,provider=provider,status='recovered',reason=state.get('reason',''),
                     nucleotide_id=r['nucleotide_id'],fasta_id=fasta_id,length=r['length'],
                     sequence_kind=r['sequence_kind'],sha256=r['sha256'],evidence=json.dumps(r['evidence'],sort_keys=True))
                 writer.writerow(row);links+=1
@@ -406,7 +408,7 @@ def main(argv=None):
                 for protein in proteins:
                     records=cache.get(provider,protein)
                     complete=(any(r['sequence_kind'] in cfg['full_record_kinds'] for r in records)
-                              and outcomes.get((provider,protein),{}).get('status') in ('downloaded','recovered'))
+                              and outcomes.get((provider,protein),{}).get('status') in ('downloaded','recovered','retrieved'))
                     if provider=='nr' and cfg['providers']['nr'].get('mapping_mode')=='public_then_internal':
                         complete=complete and any(r['evidence'].get('mapping_policy')=='public_IPG_then_internal_ID_union_v1'
                                                   and r['evidence'].get('mapping_complete') for r in records)

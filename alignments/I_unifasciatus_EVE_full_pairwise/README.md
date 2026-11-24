@@ -80,3 +80,7 @@ remain in external analysis storage, referenced by the configuration/receipts.
 ## Full-hit protein-to-contig table
 
 [Table, FASTA and mapping details](protein_contigs.README.md) cover all 1973 proteins with E-value ≤10, without motif filtering.
+
+## Retrieved nucleotide records
+
+[Nucleotide FASTA path and complete failure report](nucleotide_retrieval.README.md): 1,970 proteins recovered, three unmapped, zero mapped-record sequence failures.

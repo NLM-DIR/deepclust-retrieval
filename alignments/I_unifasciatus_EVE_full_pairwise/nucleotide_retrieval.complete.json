@@ -2,13 +2,13 @@
   "status": "complete_with_unresolved",
   "completed": "2026-11-20T19:39:50.269325-05:00",
   "input_proteins": 1973,
-  "mapped_proteins": 1966,
-  "proteins_with_nucleotides": 1966,
-  "mapping_unresolved_proteins": 7,
+  "mapped_proteins": 1970,
+  "proteins_with_nucleotides": 1970,
+  "mapping_unresolved_proteins": 3,
   "sequence_unretrievable_rows": 0,
-  "distinct_full_records": 4245,
-  "bases": 133130699,
-  "retrieved_relationships": 4293,
+  "distinct_full_records": 4249,
+  "bases": 133139663,
+  "retrieved_relationships": 4297,
   "all_mapped_parents_retrieved": true,
   "providers": {
     "jgi": {
@@ -18,8 +18,8 @@
     },
     "metaclust": {
       "input_proteins": 17,
-      "retrieved_proteins": 13,
-      "unresolved_proteins": 4
+      "retrieved_proteins": 17,
+      "unresolved_proteins": 0
     },
     "mgnify": {
       "input_proteins": 1,
@@ -40,10 +40,10 @@
     "failed": {}
   },
   "output_sha256": {
-    "full_nucleotides.fna": "9cb104b040fb7d682166a33aa28b0f880f97bb4fc93c62ec6d4a14f4bb789d70",
-    "protein_to_nucleotide.tsv": "23ccf6023bb022c87cbcaa88bcc9e49da3afe8db183a6b06e2836e07514dca83",
-    "unresolved.tsv": "00d1504c8106d4d4c275ae8902d9b0aab2f30eee5291309256592fc84b349cdb",
-    "mapping_unresolved.tsv": "00d1504c8106d4d4c275ae8902d9b0aab2f30eee5291309256592fc84b349cdb",
+    "full_nucleotides.fna": "43cc760de8153aad2093a196e601d2ac9bce708b8b3abd8c09791244cf89f5a0",
+    "protein_to_nucleotide.tsv": "18433378dfc3c25dba587a6dee40b2c4ef68d735a8fe227d7b41cbf6e3c389de",
+    "unresolved.tsv": "1508d21c527dba3f329fb6a62c8aac86d67803edbb27a3a3e8ff2722e54fd789",
+    "mapping_unresolved.tsv": "1508d21c527dba3f329fb6a62c8aac86d67803edbb27a3a3e8ff2722e54fd789",
     "sequence_unretrievable.tsv": "8d48804c247aa10824714aa583c6d3366cf9e5c9f4fbc6be5787248e0a17cbeb",
     "protein_status.tsv": "0f9979d4adf20e1b9bc754ffe3edf087717dc9699ae60d92f32a99b72485a952"
   },
@@ -52,15 +52,16 @@
   "nucleotide_fasta": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
   "occurrence_scope": "All mapped records returned by the saved source relationships, not every possible official occurrence",
   "metaclust_project_followup": {
-    "evidence": "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/exact_accession_scan_20261123/both_days_project_mapping.json",
-    "proteins_with_verified_project": [
+    "report": "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/exact_accession_scan_20261123/exact_AA_retrieval/report.json",
+    "recovered_proteins": [
       "metaclust_all_AmaraimetP72IA01_FD_contig_31_299584_length_537_multi_19_in_0_out_0_1",
       "metaclust_all_SwirhirootsSR2_FD_contig_31_8519505_length_702_multi_2_in_0_out_0_1",
       "metaclust_all_SwirhirootsSR3_FD_contig_31_27930099_length_353_multi_1_in_0_out_0_1",
       "metaclust_all_SwirhisoilCB2_FD_contig_41_6092037_length_7372_multi_5_in_0_out_0_4"
     ],
-    "additional_nucleotides_retrieved": 0,
-    "exact_contigs_verified": 0,
-    "blocker": "Data Portal HTTP 401; source assembly PURGED; restoration not submitted"
+    "unresolved_proteins": [],
+    "method": "project_AA_SHA256_then_official_original_scaffold_ID_and_direct_full_export",
+    "full_project_protein_FASTA_retained": false,
+    "translation_performed": false
   }
 }

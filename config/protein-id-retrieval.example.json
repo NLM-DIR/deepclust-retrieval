@@ -12,7 +12,8 @@
     "full_catalogue_nucleotide_record",
     "full_source_contig",
     "full_mapped_contig",
-    "full_viral_contig"
+    "full_viral_contig",
+    "full_transcript_contig"
   ],
   "providers": {
     "nr": {
@@ -55,7 +56,8 @@
     },
     "metaclust": {
       "enabled": true,
-      "genbank_bridge": true
+      "genbank_bridge": true,
+      "img_mapping_config": null
     },
     "src": {
       "enabled": true

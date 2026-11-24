@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from scripts.deepclust.providers.metaclust.metaclust_genbank import parse_ipg, parse_protein_links, verify_patric_scaffold
+from scripts.deepclust.providers.metaclust.metaclust_genbank import parse_ipg, parse_protein_links, verify_patric_scaffold, ncbi_protein_references, resolve
 from scripts.deepclust.providers.metaclust.metaclust_jgi import parse_id, extract_file
 from scripts.deepclust.providers.metaclust.metaclust_omrgc_contigs import parse_gene, run as run_omrgc
 from scripts.deepclust.providers.metaclust.metaclust_omrgc_metadata import MD5 as OMRGC_MD5
@@ -19,6 +19,34 @@ from scripts.deepclust.common.nucleotide_common import direct_accessions, Unreso
 
 
 class MetaclustRetrievalTests(unittest.TestCase):
+    def test_patent_ipg_placeholders_and_additional_protein_sources(self):
+        text='Protein\tNucleotide Accession\nPAT1\tN/A\nPAT2\tna\nPAT3\t-\nABC12345.1\tAB123456.1\n'
+        self.assertEqual(set(parse_ipg(text)),{'ABC12345.1'})
+        refs=[dict(database='USPTO',id='AAE43545',version=1),
+              dict(database='PRF',id='1907330A'),
+              dict(database='WBParaSite',id='old_gene',active=False)]
+        self.assertEqual(set(ncbi_protein_references(refs)),{'AAE43545.1','1907330A'})
+        self.assertEqual(len(refs),3)
+
+    def test_complete_source_inventory_survives_missing_automatic_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);folder=root/'run/metaclust';folder.mkdir(parents=True)
+            p='metaclust_all_UPI0000000001'
+            (folder/'proteins.tsv').write_text('protein_id\tsequence\tpriority\n'+p+'\tMK\t1\n')
+            refs=[dict(database='WBParaSite',id='old_gene',active=False),dict(database='EPO',id='AX123456')]
+            class FakeClient:
+                def __init__(self,*args):self.session=SimpleNamespace(close=lambda:None)
+                def json(self,url):
+                    return dict(results=refs) if '/databases/stream' in url else dict(uniParcId='UPI0000000001',sequence=dict(value='MK'))
+                def text(self,url):raise AssertionError('Non-NCBI reference submitted to NCBI')
+            with patch('scripts.deepclust.providers.metaclust.metaclust_genbank.Client',FakeClient):
+                resolve(SimpleNamespace(root=root/'run',cache=root/'cache'))
+            db=sqlite3.connect(folder/'state.sqlite');status,detail=db.execute('SELECT status,detail FROM tasks').fetchone();db.close()
+            self.assertEqual(status,'needs_verified_source_mapping')
+            self.assertEqual(json.loads(detail)['source_references'],refs)
+            receipt=json.loads((root/'cache/uniparc_genbank_mapping.json').read_text())
+            self.assertEqual(receipt['evidence'][p]['source_references'],refs)
+
     def test_omrgc_original_contig_and_full_table_checksum(self):
         for bad_checksum in [False,True]:
             with self.subTest(bad_checksum=bad_checksum),tempfile.TemporaryDirectory() as directory:

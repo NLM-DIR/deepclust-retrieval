@@ -1,8 +1,8 @@
 # Second-day nucleotide FASTA: completed retrieval
 
-**1,966 of 1,973 proteins have retrieved nucleotide records: 4,245 distinct full
-records, 133,130,699 bases and 4,293 protein–nucleotide relationships.**
-All mapped parents were retrieved. Seven proteins remain unmapped; there are
+**1,970 of 1,973 proteins have retrieved nucleotide records: 4,249 distinct full
+records, 133,139,663 bases and 4,297 protein–nucleotide relationships.**
+All mapped parents were retrieved. Three proteins remain unmapped; there are
 **zero mapped-record sequence failures**. No translation was performed.
 
 The scope is the full second-day hit set with E-value ≤10, without a motif filter.
@@ -31,9 +31,9 @@ IMG FASTA IDs are `taxon|scaffold`; the mapping notes retain that exact identifi
 |---|---:|---:|---:|
 | IMG/M | 317 | 317 | 0 |
 | MGnify | 1 | 1 | 0 |
-| Metaclust | 17 | 13 | 4 |
+| Metaclust | 17 | 17 | 0 |
 | NR | 1,638 | 1,635 | 3 |
-| Total | 1,973 | 1,966 | 7 |
+| Total | 1,973 | 1,970 | 3 |
 
 ## All unresolved proteins
 
@@ -46,18 +46,10 @@ This is an unresolved relationship, not proof that no source nucleotide exists.
 - `GenBank_9IP3_A`
 - `GenBank_ZLNZP3`
 
-All four legacy Metaclust project prefixes resolve through the documented JGI
-legacy portal redirects: AmaraimetP72IA01 → 1036162, SwirhirootsSR2 → 1049132,
-SwirhirootsSR3 → 1049136 and SwirhisoilCB2 → 1049144. Their original
-`final.contigs.fa` metatranscriptome assemblies are listed as PURGED. The saved
-Data Portal credential returned HTTP 401 on November 23; restoration was not
-submitted. Exact contig headers and sequences remain unverified. Earlier plain
-project-label searches missed these projects; they were not evidence of deletion.
-
-- `metaclust_all_AmaraimetP72IA01_FD_contig_31_299584_length_537_multi_19_in_0_out_0_1`
-- `metaclust_all_SwirhirootsSR2_FD_contig_31_8519505_length_702_multi_2_in_0_out_0_1`
-- `metaclust_all_SwirhirootsSR3_FD_contig_31_27930099_length_353_multi_1_in_0_out_0_1`
-- `metaclust_all_SwirhisoilCB2_FD_contig_41_6092037_length_7372_multi_5_in_0_out_0_4`
+All four former Metaclust failures are resolved. Project protein hash matches,
+official IMG gene-to-scaffold links and exact original scaffold IDs established
+four complete transcript contigs (537, 702, 353 and 7,372 nt). Direct scaffold
+exports recovered them without restoring or downloading full assemblies.
 
 ## Retrieval and validation
 
@@ -65,7 +57,7 @@ Existing validated common-cache sequences were reused by exact nucleotide
 accession/version and full length. Internal ID2/idfetch bulk retrieval supplied
 1,674 missing NR records in one FASTA. The maintained IMG batch driver recovered
 all 317 scaffolds, reusing 162 and downloading 155 through direct exports.
-All mapped MGnify and Metaclust records were already in the common sequence cache.
+Previously mapped MGnify and Metaclust records were reused from the common cache; the four additional Metaclust transcript contigs were obtained by direct IMG exports.
 New verified sequences and relationships were saved in that persistent cache.
 
 The internal NR fetch logged chunk warnings. All 222 downloaded records containing
@@ -81,7 +73,7 @@ protein-to-record relationship separately.
 |---|---|
 | `protein_contigs.tsv` | Requested three-column table, sorted by contig length descending; unresolved entries last. |
 | `protein_contigs.notes.tsv` | Retrieval status, context, nucleotide FASTA IDs and unresolved reasons. |
-| `nucleotide_mapping_unresolved.tsv` | All seven unmapped proteins and their reasons. |
+| `nucleotide_mapping_unresolved.tsv` | All three unmapped proteins and their reasons. |
 | `nucleotide_sequence_unretrievable.tsv` | Header-only file: no mapped-record sequence failures. |
 | `nucleotide_retrieval.complete.json` | Counts, exact acquisition commands, input/output fingerprints and validation. |
 | `nucleotide_retrieval.README.md` | This completed-results report and server FASTA paths. |

@@ -16,6 +16,31 @@ entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
 
 
 class ProteinIdEntrypointTests(unittest.TestCase):
+    def test_followup_cache_is_reused_without_network_and_keeps_variant_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);ids=root/'ids.txt';ids.write_text('metaclust_all_UPI0000000001\nmetaclust_all_UPI0000000002\n')
+            cfg=root/'config.json';cfg.write_text(json.dumps(dict(contact_email='fixture@example.org',
+                max_parallel_providers=1,progress_seconds=1,full_record_kinds=['full_nucleotide_record'],
+                providers=dict(metaclust=dict(genbank_bridge=True)))))
+            cache=entry.Cache(root/'cache/protein_nucleotide.sqlite')
+            for p in ids.read_text().splitlines():
+                variant=p.endswith('2');dna='ACGT'
+                cache.put('metaclust',p,dict(nucleotide_id='AB123456.1',length=4,
+                    sha256=hashlib.sha256(dna.encode()).hexdigest(),sequence_kind='full_nucleotide_record',
+                    evidence=dict(substitutions=[dict(upi='I',source='L')] if variant else [])),dna)
+                cache.save_outcome('metaclust',p,dict(status='retrieved',
+                    reason='user_accepted_source_annotation_disagreement' if variant else ''))
+            cache.close()
+            with patch.object(entry,'run_provider',side_effect=AssertionError('Cached proteins must not be resubmitted')):
+                code=entry.main(['--input',str(ids),'--config',str(cfg),'--cache',str(root/'cache'),'--output',str(root/'out')])
+            self.assertEqual(code,0)
+            result=json.loads((root/'out/report.json').read_text())
+            self.assertEqual(result['provider_runs']['metaclust']['status'],'cached')
+            self.assertEqual(result['providers']['metaclust']['incomplete'],0)
+            with (root/'out/protein_to_nucleotide.tsv').open() as f:rows=list(csv.DictReader(f,delimiter='\t'))
+            self.assertEqual(rows[1]['reason'],'user_accepted_source_annotation_disagreement')
+            self.assertEqual(json.loads(rows[1]['evidence'])['evidence']['substitutions'],[dict(upi='I',source='L')])
+
     def test_provider_cache_override_reuses_existing_metadata_location(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)

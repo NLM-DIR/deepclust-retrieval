@@ -80,7 +80,7 @@ A UPI identifies a protein sequence, not a nucleotide accession. Check the
 permanent caches, then the exact UniParc entry and its complete source-reference
 stream, including inactive references. Use the existing GenBank/IPG/BV-BRC bridge;
 follow historical WormBase or patent/publication references when it has no link.
-The mapping-only driver has no live Metaclust adapter: its
+The mapping-only driver has no live UniParc adapter: its
 `metadata_only_adapter_unavailable` result requires this follow-up, not an
 absence claim. When nucleotide retrieval is requested, enable `genbank_bridge`
 in the full retrieval configuration and omit `--mapping-only`.
@@ -98,6 +98,17 @@ contigs with CDS or sequence-remapped newer assemblies. Record new verified step
 failed approaches in this source's memo and synchronize the installed and repository copies.
 
 Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.
+
+## Project protein hashes for difficult JGI FD accessions
+
+For `metaclust_all_<portal>_FD_contig_...` IDs, use the maintained
+`metaclust_img_mapping.py` adapter and the [FD hash-index procedure](references/memo.md#fd-protein-sequence-hash-to-official-scaffold).
+Stream the project protein FASTA once, retaining only accession/SHA-256 pairs
+and provenance in the per-project cache, never the full protein file. Reuse
+that index for future proteins. Preserve all duplicate-sequence accessions;
+verify the official original-scaffold ID before retrieving full scaffold DNA.
+Supply input AA sequences explicitly. No approximate matching, translation,
+implicit sequence normalization or full nucleotide assembly download is authorized.
 
 ## Keep test descriptions and PDF current
 

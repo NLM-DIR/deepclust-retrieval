@@ -106,6 +106,18 @@ requires exact tree/alignment membership. In subset mode every alignment ID
 must exist in the ordering tree; filtering its terminal order cannot introduce
 or reorder other IDs. Conservation is recalculated for each subset.
 
+## UniParc source follow-up
+
+`publish_upi_once.py` publishes the eight inspected source relationships from
+saved provider responses to the permanent metadata/nucleotide caches and the
+combined retrieval export. It requires explicit repository, evidence, output,
+cache and mapping-configuration paths. It refuses a completed second publication,
+checks annotated protein equality or the two explicitly accepted discrepancies,
+preserves source nucleotide sequences, and records full-scaffold versus gene-only
+context. It is a one-time provenance procedure, not a general patent resolver.
+Source URLs, saved responses and completion evidence are referenced in the
+consolidated `S_fiordicum_UPI_investigation_20261120` record.
+
 
 ## Combined-days motif analysis
 
@@ -166,3 +178,19 @@ saved search scores, exact accession/version joins, sequence equality and record
 lengths. See [the table guide](../protein_contigs.README.md).
 
 `publish_smags_once.py` incorporates the four exact SMAGs GFF/FASTA recoveries into the first-day nucleotide export, verifies sequence hashes, preserves previous records and refreshes unresolved IDs and counts. Inputs and destinations are explicit command-line arguments.
+
+`publish_metaclust_projects.py --config export_day_contig_tables.config.json --followup RETRIEVAL_DIRECTORY`
+merges the completed Metaclust retrieval into both days' nucleotide FASTAs and
+mapping exports, validates the new source records and refreshes unresolved IDs
+and counts. It preserves the original protein IDs and nucleotide records.
+Run `export_day_contig_tables.py` afterward to validate unchanged protein FASTAs
+and refresh the published descending-length tables and mapping notes.
+
+`metaclust_similarity_experiment.py --config CONFIG` is the one-time Dee2metaT_5
+similarity check. Its external configuration specifies the 78-aa input FASTA,
+source-file URL/size/MD5, private token path, DIAMOND executable, threads,
+sensitivity, cutoff, output fields and VAST scratch/output directory. The source
+protein FASTA is streamed to DIAMOND stdin; the reference contains only the
+supplied protein. `metaclust_similarity_hits.tsv` contains all 25 hits, sorted
+by bit score, including full matched protein sequences and both coverages.
+These are diagnostic similarities, not accepted original-scaffold mappings.

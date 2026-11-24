@@ -1,0 +1,30 @@
+{
+  "base_url": "https://img.jgi.doe.gov/cgi-bin/mer/main.cgi",
+  "cookie_file": "/ABS/COOKIE_FILE",
+  "portal_url": "https://genome.jgi.doe.gov/portal/pages/dynamicOrganismDownload.jsf",
+  "inventory_url": "https://files.jgi.doe.gov/search/",
+  "project_metadata_cache": "/ABS/METACLUST_CACHE/img_projects.sqlite",
+  "timeout": [
+    15,
+    120
+  ],
+  "max_hops": 3,
+  "request_interval": 1,
+  "retry_delays_seconds": [
+    5,
+    15,
+    30
+  ],
+  "workers": 3,
+  "protein_fastas": [
+    "/ABS/INPUT_PROTEINS.faa"
+  ],
+  "token_file": "/ABS/TOKEN_FILE",
+  "protein_download_url": "https://files-download.jgi.doe.gov/download_files/{file_id}/",
+  "sequence_database": "/ABS/SEQUENCE_DATABASE",
+  "sequence_objects": "/ABS/SEQUENCE_OBJECTS",
+  "cache_timeout_seconds": 60,
+  "protein_hash_cache": "/ABS/METACLUST_CACHE/project_protein_hashes",
+  "hash_insert_batch_size": 10000,
+  "hash_cache_kib": 524288
+}

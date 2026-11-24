@@ -5,12 +5,12 @@
   "maximum_evalue_allowed": 10,
   "largest_best_hit_evalue": 9.9,
   "protein_count": 1978,
-  "proteins_with_contigs": 1960,
-  "unresolved_proteins": 18,
-  "distinct_protein_contig_pairs": 7520,
+  "proteins_with_contigs": 1963,
+  "unresolved_proteins": 15,
+  "distinct_protein_contig_pairs": 7523,
   "table_rows": 7538,
   "mapping_status_protein_counts": {
-    "retrieved": 1953,
+    "retrieved": 1956,
     "accepted_source_variant": 2,
     "alignment_candidate": 5
   },
@@ -18,16 +18,11 @@
     "no_coded_by_ipg_or_elink_mapping": 3,
     "provider_not_configured_or_disabled": 4,
     "metadata_only_adapter_unavailable": 5,
-    "JGI_project_identified:1036162; original_metatranscriptome_assembly_PURGED; Data_Portal_authentication_HTTP_401; restoration_not_submitted; exact_contig_not_yet_verified": 1,
-    "JGI_project_identified:1066403; original_metatranscriptome_assembly_PURGED; Data_Portal_authentication_HTTP_401; restoration_not_submitted; exact_contig_not_yet_verified": 1,
-    "JGI_project_identified:1066401; original_metatranscriptome_assembly_PURGED; Data_Portal_authentication_HTTP_401; restoration_not_submitted; exact_contig_not_yet_verified": 1,
-    "JGI_project_identified:1066409; original_metatranscriptome_assembly_PURGED; Data_Portal_authentication_HTTP_401; restoration_not_submitted; exact_contig_not_yet_verified": 1,
-    "JGI_project_identified:1049136; original_metatranscriptome_assembly_PURGED; Data_Portal_authentication_HTTP_401; restoration_not_submitted; exact_contig_not_yet_verified": 1,
-    "JGI_project_identified:1049144; original_metatranscriptome_assembly_PURGED; Data_Portal_authentication_HTTP_401; restoration_not_submitted; exact_contig_not_yet_verified": 1
+    "exact_protein_sequence_not_in_project_FASTA": 3
   },
   "input_sha256": {
     "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv": "275a1eabe3a28dc112571e06f1c4e4704269d4790ac5a43f44f5f4ca2dc15022",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/protein_to_nucleotide.tsv": "2306c1b81e51249fc18e7330cb32f1298203be2cd6d4a8637a44e11a2bdbca0e",
+    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/protein_to_nucleotide.tsv": "8791873732b58409466b8b4198f0ae93b04c8e0e92d0d56ee7ee164313967c2f",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa": "027cf51c7701c4b49b3ada35dca079e11c30de721d6337b5480a36a9cee81ede",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hit_proteins.faa": "ddcb98897db234e562beeeeec9149bd3fc67ade67811b7f6d1e8ba3dde90b988",
     "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hit_proteins.faa": "bd71311882b2a1e6dc2dc905e258d3da6ff0eb94b4be763eaf144a07c8089305",
@@ -36,8 +31,8 @@
   },
   "output_sha256": {
     "full_proteins.faa": "b63d53498534193ff044e5401bd3bee40caf440562797f1efad27b33da1e6863",
-    "protein_contigs.tsv": "72a81c62917560677ef119d526f31feb15f77a6f8433e3bbbbb499790c00fbeb",
-    "protein_contigs.notes.tsv": "c5bff772807d2ed4d65ffa257069ae228a74adb00e8bd64d759366c5ce585788"
+    "protein_contigs.tsv": "20d9bc9966da6efcfb37c381d3ee91f56e5ef5fe1e612324a064f91296168e1f",
+    "protein_contigs.notes.tsv": "058cf73d38b29b38f1122588f0cb1457b0e156de9838620311006c2ab63b71b1"
   },
   "protein_fasta_path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/full_proteins.faa",
   "nucleotide_fasta_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/full_nucleotides.fna",

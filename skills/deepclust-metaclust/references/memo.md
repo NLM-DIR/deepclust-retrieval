@@ -440,12 +440,61 @@ aliases are now stored permanently in IMG_cache. A candidate contig substring
 or encoded length is not a verified FASTA record; do not publish it as recovered.
 The source context is assembled transcripts, not demonstrated genomic scaffolds.
 
-The current download credential failed a live `/whoami/` check with HTTP 401.
-No restoration POST was made. Renew Data Portal credentials at
-https://data.jgi.doe.gov/; IMG browser cookies are separate. The exact file IDs,
-MD5s, source inventories and prepared-but-unsubmitted plan are under
-`${METACLUST_CACHE}/exact_accession_scan_20261123/`. The original Metaclust FASTA
-stream scan is independent and does not establish nucleotide retrieval.
+Data Portal credentials and IMG browser cookies are separate. The renewed
+credentials successfully retrieved an annotated protein file and the selected
+scaffold. Source nucleotide assemblies being PURGED does not prevent direct
+scaffold export. Do not request or download full assemblies for this route.
+
+### FD protein sequence hash to official scaffold
+
+Use `metaclust_img_mapping.py`, dispatched by the single
+`retrieve_nucleotides.py` entry point when the Metaclust provider has
+`img_mapping_config` set. See `config/metaclust-img-mapping.example.json`.
+Supply the actual protein FASTAs, private token/cookie paths, shared hash and
+mapping cache paths, and request/concurrency settings explicitly.
+
+1. Resolve the portal to its exact JGI project and IMG taxon. Select the unique
+   `.assembled.faa` from the official inventory; ambiguous selections are reported.
+2. Stream the annotated protein FASTA, without retaining that file. Store every
+   `(SHA-256, accession)` pair in a release-specific per-project SQLite index on
+   VAST. The hash covers the unmodified amino-acid string after joining FASTA
+   lines: retain case, X and terminal/internal stops. Do not apply NR hash
+   normalization implicitly. Binary hashes occupy 32 bytes. The `proteins` table
+   has composite primary key `(sha256, accession)` and `WITHOUT ROWID`, preserving
+   multiple accessions with the same sequence. The `receipt` table records the
+   project, source file ID, size, MD5, hash convention and record count.
+3. Publish index completion only after the full source stream passes its official
+   size and MD5 checks. An interrupted index is incomplete and cannot produce a
+   reliable absence claim. A completed index answers future sequence-hash queries
+   without another protein-file download. No full annotated protein FASTA needs
+   to remain in the cache.
+4. Hash each requested protein and retrieve all matching accessions. For each,
+   check the official IMG gene-detail identity and taxon, follow its scaffold
+   link, and verify that the scaffold's **Original Scaffold ID** exactly equals
+   the original contig encoded in the supplied Metaclust ID. Also check its
+   observed full length. Sequence identity alone is insufficient when duplicate
+   proteins exist on different scaffolds. Do not infer a scaffold by removing a
+   digit from the IMG gene ID.
+5. Preserve the original Metaclust ID and the verified mapping in the permanent
+   project metadata database, independently of the job directory. Mapping-only
+   mode performs no nucleotide export; initial hash-index construction streams
+   proteins, so it is not a network-metadata-only operation.
+6. In full retrieval mode, export only the selected complete scaffold using the
+   existing IMG direct-export action. Do not populate/read the cart, download a
+   project assembly, trim to CDS, or translate DNA. Reuse the shared IMG scaffold
+   sequence cache and the universal protein/nucleotide cache.
+
+The verified example is AmaraimetP72IA01 protein with original contig
+`contig_31_299584_length_537_multi_19_in_0_out_0`. An exact 179-aa match in
+`61123.assembled.faa` identifies `Ga0008092_102435991`; the official gene link and
+original-ID check identify scaffold `Ga0008092_10243599`, 537 nt. Direct export
+retrieved this complete **transcript contig**, not a demonstrated genomic contig.
+
+No-match means absent from the checked annotated protein-file release. It does
+not establish deletion from IMG or absence of nucleotide sequence. Preserve the
+source receipt, report the failure and continue other proteins. Do not substitute
+similar sequences or another assembly. Original-ID scaffold search produced
+false negatives for verified controls and is not the primary resolver.
 
 The Zenodo OM-RGC TSV at https://zenodo.org/records/24029786 matches the already
 indexed EMBL copy: 8,346,093,229 bytes, MD5
@@ -453,3 +502,24 @@ indexed EMBL copy: 8,346,093,229 bytes, MD5
 indexed source GeneIDs found no Amaraimet, Dee2metaT or Swirhi labels. No duplicate
 8-GB download is required. The original Metaclust release/source manifest is not
 a complete substitute for checking current JGI portal redirects.
+
+The seven-project validation streamed 12,833,854 source protein records and
+retained 827,449,344 bytes of accession/hash SQLite indexes, instead of the
+1,542,536,985-byte protein FASTAs. Full transcript contigs were retrieved for
+AmaraimetP72IA01 (537 nt), SwirhirootsSR2 (702 nt), SwirhirootsSR3 (353 nt), and
+SwirhisoilCB2 (7,372 nt). All three DeepDOM inputs remain absent from their
+checked annotated protein files. Independent publisher Metaclust records confirm
+those three supplied AA sequences exactly. This is a release/source discrepancy,
+not evidence that the original proteins or nucleotides never existed.
+
+A separate DIAMOND ultra-sensitive experiment streamed all 1,239,557
+Dee2metaT_5 proteins against the supplied 78-aa protein as the single reference,
+with E-value ≤10 and no coverage cutoff. It returned 25 hits in 100.75 seconds.
+The strongest, Ga0073956_108926191, has 39.3% identity over 61 residues, bit score
+53.9 and E-value 2.05e-14; it covers 78.2% of the supplied fragment and 8.3% of
+the 733-aa project protein. E-values use a one-protein reference database and
+are not directly comparable to the full DeepClust search. Similarity hits were
+not inserted into the verified protein/scaffold map. DIAMOND 2.1.0 requires
+`--query -` for this stdin stream; `/dev/stdin` failed a tiny positive control.
+The complete source stream passed its published size/MD5 check. No full protein
+FASTA was retained.

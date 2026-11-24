@@ -11,9 +11,9 @@ No motif filter is applied. The query itself is not a hit and is excluded.
 | Item | Count |
 |---|---:|
 | Proteins | 1,973 |
-| Proteins with a nucleotide/contig ID | 1,966 |
-| Unresolved proteins | 7 |
-| Distinct protein–contig pairs | 4,293 |
+| Proteins with a nucleotide/contig ID | 1,970 |
+| Unresolved proteins | 3 |
+| Distinct protein–contig pairs | 4,297 |
 | Table rows, including unresolved entries | 4,300 |
 
 `protein_contigs.tsv` has exactly `protein_id`, `contig_id`, `contig_length`
@@ -32,9 +32,9 @@ IMG nucleotide FASTA headers may be `taxon|scaffold`, while the main table's
 `contig_id` is the source scaffold ID. A mapped nucleotide record may be a
 transcript or another source record, not necessarily a genomic scaffold.
 
-All 1,966 mapped proteins now have retrieved nucleotide records. All 4,293
-mapped relationships were retrieved, yielding 4,245 distinct full records.
-Seven proteins remain unmapped, with no mapped-record sequence failures.
+All 1,970 mapped proteins now have retrieved nucleotide records. All 4,297
+mapped relationships were retrieved, yielding 4,249 distinct full records.
+Three proteins remain unmapped, with no mapped-record sequence failures.
 See [the nucleotide retrieval report](nucleotide_retrieval.README.md) for the
 server FASTA path and every unresolved accession.
 
@@ -72,12 +72,8 @@ and conflicting protein–contig lengths before publishing the tables.
 
 [Other day’s table and FASTA](../S_fiordicum_EVE_full_pairwise/protein_contigs.README.md).
 
-## Metaclust source-project verification (November 23)
+## Metaclust source recovery
 
-The 4 unresolved Metaclust proteins now have verified JGI project identities.
-Their original assembly files are listed as PURGED. Data Portal authentication
-returned HTTP 401, so restoration was not submitted and no new DNA was added.
-The notes table records the project IDs and blocker. Contig IDs and lengths stay
-blank until the exact original FASTA records are retrieved and verified.
-Protein FASTA membership is unchanged; every existing nucleotide FASTA header
-and sequence length was checked against the updated mapping export.
+All four previously unresolved Metaclust proteins now have verified full transcript contigs. Only the three NR accessions listed in the nucleotide retrieval report remain unmapped.
+
+The route is project portal → annotated-protein SHA-256 index → matching IMG gene → official scaffold link → verified original scaffold ID → direct full-scaffold export. No full nucleotide assembly was downloaded. Protein FASTA membership and sequences are unchanged; the updated nucleotide FASTAs and descending-length mapping tables contain the new records.

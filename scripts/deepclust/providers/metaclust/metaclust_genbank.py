@@ -58,9 +58,29 @@ def parse_ipg(text):
     for row in reader:
         accession = row.get('Nucleotide Accession','').strip()
         protein = row.get('Protein','').strip()
-        if accession and protein:
+        # Patent IPG rows can exist without a nucleotide relationship.
+        if accession and accession.upper() not in {'N/A', 'NA', '-', 'NONE', 'NULL'} and protein:
             result.setdefault(protein, {})[accession] = row
     return result
+
+
+def ncbi_protein_references(refs):
+    """NCBI-readable references; callers must also retain the complete source list."""
+    accepted = {}
+    for ref in refs:
+        database = ref['database']; accession = ref['id']
+        if database == 'PRF':
+            if not re.fullmatch(r'\d+[A-Z]+', accession):
+                continue
+        elif database in {'RefSeq', 'EMBL', 'EMBLWGS', 'EMBL WGS', 'USPTO'}:
+            if not re.fullmatch(r'(?:[A-Z]{1,6}_?)\d+(?:\.\d+)?', accession):
+                continue
+            if '.' not in accession and ref.get('version'):
+                accession += '.' + str(ref['version'])
+        else:
+            continue
+        accepted[accession] = ref
+    return accepted
 
 
 def export_hits(runner):
@@ -188,18 +208,10 @@ def resolve(args):
             # Streaming cross-references avoids truncating entries with many links.
             refs_url = 'https://rest.uniprot.org/uniparc/'+upi+'/databases/stream?format=json'
             refs = client.json(refs_url)['results']
-            accepted = {}
-            for ref in refs:
-                if ref['database'] in ['RefSeq','EMBL','EMBLWGS','EMBL WGS']:
-                    accession = ref['id']
-                    if not re.fullmatch(r'(?:[A-Z]{1,6}_?)\d+(?:\.\d+)?',accession):
-                        continue
-                    if '.' not in accession and ref.get('version'):
-                        accession += '.'+str(ref['version'])
-                    accepted[accession] = ref
+            accepted = ncbi_protein_references(refs)
             mappings[protein] = sorted(accepted)
             evidence[protein] = dict(uniparc_url=url,cross_references_url=refs_url,
-                                      cross_references=accepted,expected=expected)
+                                      cross_references=accepted,source_references=refs,expected=expected)
         except Exception as error:
             issues[protein] = dict(stage='uniparc_cross_references',error=type(error).__name__,detail=str(error))
         if index%10==0 or index==len(requested):
@@ -208,6 +220,16 @@ def resolve(args):
     links = {}
     ipg = {}
     errors = []
+    # Public IPG first, then coded_by; retain the union of both routes.
+    for offset in range(0,len(proteins),20):
+        batch = proteins[offset:offset+20]
+        try:
+            found = parse_ipg(client.text(fetch_url(batch,'ipg')))
+            for protein in batch:
+                if protein in found:
+                    ipg[protein] = found[protein]
+        except Exception as error:
+            errors.append(dict(stage='genbank_ipg',accessions=batch,error=repr(error)))
     for offset in range(0,len(proteins),20):
         batch = proteins[offset:offset+20]
         try:
@@ -215,18 +237,6 @@ def resolve(args):
         except Exception as error:
             errors.append(dict(stage='genbank_protein',accessions=batch,error=repr(error)))
         print(now(),'GenBank protein records queried',min(offset+20,len(proteins)),'/',len(proteins),flush=True)
-    need_ipg = [p for p in proteins if not links.get(p,{}).get('nucleotide_ids')]
-    for offset in range(0,len(need_ipg),20):
-        batch = need_ipg[offset:offset+20]
-        try:
-            found = parse_ipg(client.text(fetch_url(batch,'ipg')))
-            # EFetch can include an entire identical group; accept only the
-            # exact versioned protein accessions supplied by UniParc.
-            for protein in batch:
-                if protein in found:
-                    ipg[protein] = found[protein]
-        except Exception as error:
-            errors.append(dict(stage='genbank_ipg',accessions=batch,error=repr(error)))
     for index,(protein,expected) in enumerate(requested,1):
         records = {}
         expected=accession_sequences.get(protein,expected)
@@ -236,11 +246,12 @@ def resolve(args):
             if expected is not None and link.get('sequence') and link['sequence'].rstrip('*')!=expected.rstrip('*'):
                 row_errors.append(dict(protein_accession=accession,error='GenBank sequence version mismatch'))
                 continue
-            nucleotide_ids = link.get('nucleotide_ids',[]) or sorted(ipg.get(accession,{}))
+            nucleotide_ids = sorted(set(link.get('nucleotide_ids',[])) | set(ipg.get(accession,{})))
             for nucleotide_id in nucleotide_ids:
                 try:
                     record = nucleotide_accession(client,nucleotide_id)
-                    record.update(evidence='UniParc_official_protein_xref_NCBI_'+('coded_by' if link.get('nucleotide_ids') else 'IPG'),
+                    methods = (["IPG"] if nucleotide_id in ipg.get(accession,{}) else []) + (["coded_by"] if nucleotide_id in link.get('nucleotide_ids',[]) else [])
+                    record.update(evidence='UniParc_official_protein_xref_NCBI_'+'_and_'.join(methods),
                                   protein_accession=accession,uniparc_id=protein.removeprefix('metaclust_all_'),
                                   protein_record_url=fetch_url([accession],'xml'),
                                   uniparc_cross_reference=evidence[protein]['cross_references'][accession])
@@ -254,7 +265,10 @@ def resolve(args):
                               (status,detail,json.dumps(list(records.values())),protein))
         else:
             status = 'needs_verified_source_mapping' if protein in mappings else 'source_mapping_error'
-            detail = json.dumps(dict(issue=issues.get(protein),cross_references=mappings.get(protein,[]),errors=row_errors))
+            refs = evidence.get(protein,{}).get('source_references',[])
+            detail = json.dumps(dict(issue=issues.get(protein),cross_references=mappings.get(protein,[]),
+                source_references=refs,source_databases=sorted({r['database'] for r in refs}),
+                reason='No automatic nucleotide link; preserved source references require follow-up',errors=row_errors))
             runner.db.execute('UPDATE tasks SET status=?,detail=?,records=? WHERE protein=?',(status,detail,'[]',protein))
         runner.db.commit()
         if index%5==0 or index==len(requested):
@@ -265,6 +279,8 @@ def resolve(args):
     runner.export()
     export_hits(runner)
     runner.snapshot(running=False)
+    runner.db.close()
+    client.session.close()
 
 
 def main():
