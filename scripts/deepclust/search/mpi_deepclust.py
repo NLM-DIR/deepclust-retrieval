@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submit selected complete proteins to MPI Toolkit DIAMOND-DeepClust."""
+"""Submit every protein in a FASTA to MPI Toolkit DIAMOND-DeepClust."""
 import argparse
 import hashlib
 import json
@@ -21,8 +21,6 @@ def get(url, timeout):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--fasta', type=Path, required=True, help='Full protein FASTA')
-    p.add_argument('--selection-a3m', type=Path, required=True, help='Selected IDs; query ID excluded')
-    p.add_argument('--query-id', required=True)
     p.add_argument('--resume-job', help='Resume a previously recorded job ID; do not submit again')
     p.add_argument('--identity', type=int, required=True)
     p.add_argument('--coverage', type=int, required=True)
@@ -34,16 +32,12 @@ def main():
     a = p.parse_args()
     if min(a.http_timeout, a.poll_seconds, a.max_wait_seconds) <= 0:
         p.error('timeouts and poll interval must be positive')
-    selected = [r.id for r in SeqIO.parse(a.selection_a3m, 'fasta') if r.id != a.query_id]
-    if not selected or len(set(selected)) != len(selected):
-        raise ValueError('selection is empty or contains duplicate identifiers')
-    wanted = set(selected)
-    records = [r for r in SeqIO.parse(a.fasta, 'fasta') if r.id in wanted]
-    if len(records) != len(wanted) or {r.id for r in records} != wanted:
-        raise ValueError('full FASTA does not contain exactly one record per selected ID')
-    sequences = [str(r.seq) for r in records]
-    if len(set(sequences)) != len(sequences):
-        raise ValueError('selected full protein sequences are not unique')
+    records = list(SeqIO.parse(a.fasta, 'fasta'))
+    if not records:
+        raise ValueError('input FASTA contains no proteins')
+    wanted = {r.id for r in records}
+    if len(wanted) != len(records):
+        raise ValueError('input FASTA contains duplicate protein IDs')
     a.output_prefix.parent.mkdir(parents=True, exist_ok=True)
     paths = {k: Path(str(a.output_prefix)+suffix) for k, suffix in {
         'input': '.input.faa', 'job': '.job.json', 'clusters': '.clusters.tsv',
@@ -77,7 +71,7 @@ def main():
         paths['input'].write_text(fasta)
         body = json.dumps({'alignment': fasta, 'diamond_min_seqid': str(a.identity),
                            'diamond_min_aln_cov': str(a.coverage)}).encode()
-        print(f'Submitting {len(records)} complete, distinct proteins; identity={a.identity}%, coverage={a.coverage}%.', flush=True)
+        print(f'Submitting {len(records)} proteins; identity={a.identity}%, coverage={a.coverage}%.', flush=True)
         req = Request(base+'/api/jobs/?'+urlencode({'toolName': 'diamond_deepclust'}), data=body,
                       headers={'Content-Type': 'application/json'}, method='POST')
         # Do not retry a submission: a network failure may occur after job creation.
@@ -117,7 +111,7 @@ def main():
         # The first two non-tab lines are service counts; subsequent lines are rep/member pairs.
         pairs = [line.split('\t') for line in clusters.decode().splitlines() if '\t' in line]
         if any(len(x) != 2 for x in pairs) or {x[1] for x in pairs} != wanted or len(pairs) != len(wanted):
-            raise ValueError('Cluster assignments do not account for every selected protein exactly once')
+            raise ValueError('Cluster assignments do not account for every input protein exactly once')
         if not {x[0] for x in pairs} <= set(rep_ids):
             raise ValueError('Assignments refer to representatives missing from the result FASTA')
         paths['clusters'].write_bytes(clusters)
