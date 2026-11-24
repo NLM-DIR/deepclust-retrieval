@@ -77,6 +77,18 @@ legacy source classifier; do not assume IMG/VR IDs are automatically routed by i
 
 With --fasta, strip TOPAZ_ and the terminal _gene… suffix using the existing parser, then require an exact source FASTA header. Use a verified explicit mapping TSV for any other grammar.
 
+Use the shared `catalogue/osf_mag_files.json` inventory and
+`mappings/protein_contigs.json` annotation relationships to locate each MAG
+and original OSF FASTA. Retain compressed genome FASTA files under
+`assemblies/`, named for the source MAG; validate size and the published MD5
+and SHA-256 before use. Stream each gzip and require the exact GFF scaffold ID,
+then preserve the original full sequence and mapping evidence in the common
+`protein_nucleotide.sqlite` cache with provider `topaz`. Do not create
+search-specific cache directories, retain decompressed genomes, or create links.
+The five NAX1_E003, SAD1_E032, SAS1_E004, SPS1_E025 and SPS1_E047 genomes were
+verified this way; all five requested contigs were present. These observations
+establish the stated GFF-to-scaffold relationships, not AA translation validation.
+
 ## Verified investigation, failures and limits
 
 Accession family: `TOPAZ_…`.

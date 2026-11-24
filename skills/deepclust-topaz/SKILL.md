@@ -91,7 +91,9 @@ to this repository, and keep installed source memos synchronized.
 Read [the TOPAZ procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: original public OSF MAG files are accessible; both current hits were resolved by exact original GFF IDs and verified FAA sequences. General automatic source-MAG discovery remains unimplemented. See the dated memo and TOPAZ_cache receipts.
+Current implementation boundary: original public OSF MAG files and exact GFF
+mappings can be used to recover full source scaffolds. General automatic
+source-MAG discovery remains incomplete; consult the memo and cache receipts.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source

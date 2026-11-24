@@ -5160,11 +5160,11 @@ SRC_SRR3954462_4847268	SRR3954462_2872393	376	SRR3954462_2872393		alignment_cand
 SRC_SRR3954462_4847268	SRR3954462_4480618	200	SRR3954462_4480618		alignment_candidate	full_LOGAN_candidate_contig	same_run_similarity_not_official_original_parent
 SRC_SRR3954462_4847268	SRR3954462_539304	257	SRR3954462_539304		alignment_candidate	full_LOGAN_candidate_contig	same_run_similarity_not_official_original_parent
 SRC_SRR3954462_4847268	SRR3954462_561031	260	SRR3954462_561031		alignment_candidate	full_LOGAN_candidate_contig	same_run_similarity_not_official_original_parent
-TOPAZ_NAO-all-MIX-0-8-5-00_k119_10454937_gene8922					unresolved		metadata_only_adapter_unavailable
-TOPAZ_SAO-all-DCM-0-8-5-00_k119_16580824_gene180					unresolved		metadata_only_adapter_unavailable
-TOPAZ_SAO-all-SRF-0-8-5-00_k119_24581352_gene7538					unresolved		metadata_only_adapter_unavailable
-TOPAZ_SPO-SPSG-SRF-0-8-5-00_k119_31855627_gene5656					unresolved		metadata_only_adapter_unavailable
-TOPAZ_SPO-all-SRF-0-8-5-00_k119_23817108_gene4666					unresolved		metadata_only_adapter_unavailable
+TOPAZ_NAO-all-MIX-0-8-5-00_k119_10454937_gene8922	NAO-all-MIX-0-8-5-00_k119_10454937	3279	NAO-all-MIX-0-8-5-00_k119_10454937		retrieved	full_original_source_scaffold	
+TOPAZ_SAO-all-DCM-0-8-5-00_k119_16580824_gene180	SAO-all-DCM-0-8-5-00_k119_16580824	5085	SAO-all-DCM-0-8-5-00_k119_16580824		retrieved	full_original_source_scaffold	
+TOPAZ_SAO-all-SRF-0-8-5-00_k119_24581352_gene7538	SAO-all-SRF-0-8-5-00_k119_24581352	3989	SAO-all-SRF-0-8-5-00_k119_24581352		retrieved	full_original_source_scaffold	
+TOPAZ_SPO-SPSG-SRF-0-8-5-00_k119_31855627_gene5656	SPO-SPSG-SRF-0-8-5-00_k119_31855627	3759	SPO-SPSG-SRF-0-8-5-00_k119_31855627		retrieved	full_original_source_scaffold	
+TOPAZ_SPO-all-SRF-0-8-5-00_k119_23817108_gene4666	SPO-all-SRF-0-8-5-00_k119_23817108	4122	SPO-all-SRF-0-8-5-00_k119_23817108		retrieved	full_original_source_scaffold	
 metaclust_all_AmaraimetP72IA01_FD_contig_31_299584_length_537_multi_19_in_0_out_0_1	Ga0008092_10243599	537	metaclust_3ef78f443b495e72be27aa113413c43b35f9c69fd10095af6b87ba547fccb1dc	3300004629	retrieved	full_transcript_contig	downloaded
 metaclust_all_Dee2metaT_27_FD_contig_31_1786009_length_334_multi_1_in_0_out_0_1					unresolved		exact_protein_sequence_not_in_project_FASTA
 metaclust_all_Dee2metaT_5_FD_contig_21_3823896_length_234_multi_4_in_0_out_0_1					unresolved		exact_protein_sequence_not_in_project_FASTA

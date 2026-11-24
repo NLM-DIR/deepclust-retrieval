@@ -11,9 +11,9 @@ No motif filter is applied. The query itself is not a hit and is excluded.
 | Item | Count |
 |---|---:|
 | Proteins | 1,978 |
-| Proteins with a nucleotide/contig ID | 1,967 |
-| Unresolved proteins | 11 |
-| Distinct protein–contig pairs | 7,527 |
+| Proteins with a nucleotide/contig ID | 1,972 |
+| Unresolved proteins | 6 |
+| Distinct protein–contig pairs | 7,532 |
 | Table rows, including unresolved entries | 7,538 |
 
 `protein_contigs.tsv` has exactly `protein_id`, `contig_id`, `contig_length`
@@ -32,7 +32,7 @@ IMG nucleotide FASTA headers may be `taxon|scaffold`, while the main table's
 `contig_id` is the source scaffold ID. A mapped nucleotide record may be a
 transcript or another source record, not necessarily a genomic scaffold.
 
-Of the proteins with records, 1,960 have retrieved official source relationships,
+Of the proteins with records, 1,965 have retrieved official source relationships,
 five have LOGAN sequence-search candidate contigs, and two use explicitly accepted
 source-sequence variants. The candidate rows are not authoritative protein-to-contig
 identifications; their status is preserved in the notes. All recorded candidate
@@ -86,3 +86,11 @@ FASTA files and added to the nucleotide FASTA and the shared sequence cache.
 The recovered lengths are 3,833, 2,938, 3,423 and 18,016 bases. The saved
 manifest records the GFF relationship, source URLs, coordinates and SHA-256.
 No protein translation or sequence-similarity mapping was performed.
+
+## TOPAZ records
+
+Five TOPAZ proteins were mapped by their exact published GFF annotations and
+their full original scaffolds extracted from checksum-verified OSF genome FASTA
+archives. The reusable compressed archives are retained in the shared TOPAZ
+cache; mappings and full sequences are also stored in the shared nucleotide
+cache. The original protein IDs are preserved.
