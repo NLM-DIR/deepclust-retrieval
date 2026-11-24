@@ -61,7 +61,11 @@ Conditional local-assembly adapter; bulk source discovery and mapping metadata n
 
 ## Local implementation and cache
 
-Cache: `Example per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/topaz/`.
+Use the explicitly configured shared `${TOPAZ_CACHE}` for source inventories,
+annotations and verified mappings. Keep each request's scan receipt in its
+configured search output. Concurrent mapping updates merge under a cache lock;
+inventory updates merge under their own lock, and annotation downloads use
+per-source-file locks. No links are created in caches.
 
 Scripts:
 - `scripts/deepclust/providers/catalogues/retrieve_topaz_contigs.py`

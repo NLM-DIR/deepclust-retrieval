@@ -62,9 +62,9 @@ location, outside the persistent provider cache. Operational cache-maintenance
 logs may use stable names under the shared `logs/` directory. Keep executable
 procedures in the repository, not embedded in a cache directory.
 
-Example: TOPAZ MAG inventories belong in `TOPAZ_cache/catalogue/osf_mag_files.json`
-and the shared refresh log in `TOPAZ_cache/logs/osf_inventory.log`; neither path
-includes the search day. Before moving existing cache data, update its readers
+Example: TOPAZ MAG inventories belong in `TOPAZ_cache/catalogue/osf_mag_files.json`;
+request-specific inventory configurations, scan receipts and logs belong in the
+configured search output. Before moving existing cache data, update its readers
 and writers safely, preserve the data, and avoid unnecessary re-downloads.
 
 ## One-time work and reusable tooling

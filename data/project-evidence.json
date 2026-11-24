@@ -94545,7 +94545,7 @@
         "source_index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test",
         "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07",
         "scratch": "/tmp/tolstoy_mgnify_sqlite_build",
-        "binary": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify_sqlite",
+        "binary": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/mgnify_sqlite",
         "binary_sha256": "98413182c2d5a16b1c5e1e26d4cd594a128d9797d8f0e71e9b9b6c79ac225ca2",
         "minimum_id": 9379,
         "maximum_id": 4530943981,

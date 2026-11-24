@@ -3,7 +3,7 @@ if __package__ in (None,''):
     import sys
     from pathlib import Path
     sys.path.insert(0,str(Path(__file__).resolve().parents[4]))
-import argparse,gzip,hashlib,json,time,threading
+import argparse,fcntl,gzip,hashlib,json,time,threading
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 from urllib.parse import unquote
@@ -16,6 +16,24 @@ def save(path,value):
     part=path.with_suffix(path.suffix+'.partial');part.write_text(json.dumps(value,indent=2)+'\n');part.replace(path)
 
 
+def validate_cache_scope(cfg):
+    cache=Path(cfg['cache_root']).resolve()
+    receipt=Path(cfg['scan_receipt']).resolve()
+    if receipt == cache or cache in receipt.parents:
+        raise ValueError('TOPAZ request scan receipt must be outside the shared cache')
+
+
+def merge_mappings(path, rows):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    with Path(str(path)+'.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        mappings=json.loads(path.read_text()) if path.exists() else {}
+        for row in rows:
+            mappings.setdefault(row['protein_id'],{})[row['mag']+':'+row['annotation_file_id']]=row
+        if rows:save(path,mappings)
+        return mappings
+
+
 def check_bytes(data,entry):
     attr=entry['attributes'];hashes=attr['extra']['hashes']
     if len(data)!=attr['size']:raise ValueError('OSF size mismatch')
@@ -26,6 +44,13 @@ def check_bytes(data,entry):
 
 def get(entry,cfg,stop):
     name=entry['attributes']['name'];path=Path(cfg['annotations_cache'])/name
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with Path(str(path)+'.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        return get_locked(entry,cfg,stop,path)
+
+
+def get_locked(entry,cfg,stop,path):
     if path.exists():
         data=path.read_bytes();check_bytes(data,entry);return data,True
     for attempt,delay in enumerate([0]+cfg['retry_delays_seconds']):
@@ -67,9 +92,10 @@ def scan(mag,inventory,proteins,cfg,stop):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--config',type=Path,required=True)
-    args=parser.parse_args();cfg=json.loads(args.config.read_text());inventories=json.loads(Path(cfg['inventory']).read_text())
+    args=parser.parse_args();cfg=json.loads(args.config.read_text());validate_cache_scope(cfg)
+    inventories=json.loads(Path(cfg['inventory']).read_text())
     with Path(cfg['protein_fasta']).open() as f:proteins={h.split()[0]:s for h,s in fasta_records(f)}
-    mapping_path=Path(cfg['mapping_cache']);mapped=json.loads(mapping_path.read_text()) if mapping_path.exists() else {}
+    mapping_path=Path(cfg['mapping_cache']);mapped=merge_mappings(mapping_path,[])
     receipt_path=Path(cfg['scan_receipt']);old=json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
     wanted_key=hashlib.sha256('\n'.join(sorted(proteins)).encode()).hexdigest()
     receipts=old.get('checked',{}) if old.get('requested_sha256')==wanted_key else {}
@@ -81,13 +107,13 @@ def main():
             try:
                 result=future.result();receipts[name]=result
                 for row in result['matches']:
-                    mapped.setdefault(row['protein_id'],{})[name+':'+row['annotation_file_id']]=row
                     print(json.dumps(row),flush=True)
-                save(mapping_path,mapped)
+                mapped=merge_mappings(mapping_path,result['matches'])
             except Exception as e:errors[name]=str(e);print(json.dumps(dict(mag=name,error=str(e))),flush=True)
             save(receipt_path,dict(requested_sha256=wanted_key,requested=list(proteins),checked=receipts,errors=errors,
                 inventories_available=len(inventories),complete_available_inventories=len(receipts)==len(inventories)))
             if len(receipts)%10==0:print('Annotation files checked',len(receipts),'/',len(inventories),flush=True)
+    mapped=merge_mappings(mapping_path,[])
     print(json.dumps(dict(proteins=len(proteins),mapped=sum(bool(mapped.get(p)) for p in proteins),
         missing=[p for p in proteins if not mapped.get(p)],errors=errors)),flush=True)
 

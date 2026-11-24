@@ -24,6 +24,10 @@ The two-test taxonomy suite also passed with separate source and category
 directories, including a fresh build and resume against synthetic taxonomy data.
 An MGV fixture also checks that an adopted FASTA and index are independent
 files with one link each, and that SQLite records the actual object path.
+Seven TOPAZ, MGV and NovelFams fixture tests passed. TOPAZ fixtures verify that
+request receipts stay outside the shared cache, concurrent mapping updates are
+merged, concurrent inventory updates are retained, and concurrent requests for
+one annotation use one download.
 
 This document describes IMG retrieval, metadata-only batch mapping, the compact MGnify index, and checkpoint-aware HMM reporting tests. Each section distinguishes synthetic fixtures from live validation and explains what passing establishes. The opening sections describe IMG taxon discovery; later sections cover the subsequent additions. HMM reporting tests verify file selection and counting, not the scientific accuracy of model assignments.
 
