@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -33,8 +34,21 @@ def main(tool):
     input_text = args.input.read_text()
     if not input_text.strip():
         raise ValueError('input is empty')
+    if tool == 'hhpred':
+        lines = input_text.splitlines()
+        headers = [line for line in lines if line.lstrip().startswith('>')]
+        if len(headers) > 1:
+            raise ValueError('HHpred headerless input requires a single FASTA record')
+        input_text = '\n'.join(line for line in lines if not line.lstrip().startswith('>'))
+        if not input_text.strip():
+            raise ValueError('HHpred input contains no sequence')
+        print('HHpred: submitting sequence without a FASTA header.', flush=True)
     config = json.loads(fetch(f'{base}/api/tools/{tool}/', args.http_timeout))
     params = {p['name']: p for section in config['sections'] for p in section.get('parameters', [])}
+    if tool == 'hhpred' and 'hhsuitedb' in params:
+        selector = params['hhsuitedb']
+        if selector.get('nameProteomes'):
+            params[selector['nameProteomes']] = {'default': '', 'options': selector.get('optionsProteomes', [])}
     chosen = {name: p['default'] for name, p in params.items() if name != 'alignment' and p.get('default') is not None}
     for item in args.parameter:
         if '=' not in item:
@@ -43,7 +57,7 @@ def main(tool):
         if name not in params or name == 'alignment':
             raise ValueError(f'unknown or reserved parameter: {name}')
         options = params[name].get('options', [])
-        if options and value not in {str(x['value']) for x in options}:
+        if options and value != '' and value not in {str(x['value']) for x in options}:
             raise ValueError(f'{name}: value is not offered by the service: {value}')
         chosen[name] = value
     fingerprint = hashlib.sha256(input_text.encode()).hexdigest()
@@ -70,7 +84,7 @@ def main(tool):
         # A failed POST may still create a job. Never retry it silently.
         with urlopen(request, timeout=args.http_timeout) as response:
             reply = json.load(response)
-        if not reply.get('successful') or not str(reply.get('jobID', '')).isdigit():
+        if not reply.get('successful') or not re.fullmatch(r'[A-Za-z0-9_-]+', str(reply.get('jobID', ''))):
             raise RuntimeError('submission rejected: '+json.dumps(reply))
         job_id = str(reply['jobID'])
         receipt = {'tool': tool, 'job_id': job_id, 'base_url': base, 'parameters': chosen,
@@ -78,10 +92,16 @@ def main(tool):
         receipt_path.write_text(json.dumps(receipt, indent=2)+'\n')
         print(f'Submitted {tool} job {job_id}; receipt: {receipt_path}', flush=True)
     deadline = time.monotonic() + args.max_wait_seconds
+    pending_started = False
     while time.monotonic() < deadline:
         info = json.loads(fetch(f'{base}/api/jobs/{job_id}', args.http_timeout))
         status = info.get('status')
         print(f'{tool} job {job_id}: status {status}', flush=True)
+        if status == 7 and not pending_started:
+            print(f'MPI reports a pending job; requesting start for {job_id}.', flush=True)
+            start_response = json.loads(fetch(f'{base}/api/jobs/{job_id}/start', args.http_timeout))
+            print('MPI start response:', json.dumps(start_response), flush=True)
+            pending_started = True
         if status == 4:
             raise RuntimeError(f'MPI reported an error for {tool} job {job_id}; inspect {base}/jobs/{job_id}')
         if status == 8:
