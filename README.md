@@ -91,6 +91,7 @@ files. See [configuration, provider coverage and cache reuse](docs/workflow.md#p
 | Download and verify the complete published DeepClust inventory | `download_deepclust.py` |
 | Search existing BLAST volumes as separate SGE jobs and merge | `search_diamond_shards.py` |
 | Cluster every protein in a FASTA using MPI DIAMOND-DeepClust | [`mpi_deepclust.py`](scripts/deepclust/search/mpi_deepclust.py); [usage guide](docs/mpi-deepclust.md) |
+| Run MPI HHpred, HHblits, HMMER or PSI-BLAST | [MPI sequence search guide](docs/mpi-search-tools.md) |
 | Expand all members of hit clusters | `scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py` |
 | Split expanded hits by original source | `scripts/deepclust/retrieval/prepare_nucleotide_jobs.py` |
 | Retrieve source nucleotide records | Source-specific `retrieve_*` and provider helpers |
