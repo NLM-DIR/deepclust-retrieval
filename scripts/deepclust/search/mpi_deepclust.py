@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Submit every protein in a FASTA to MPI Toolkit DIAMOND-DeepClust."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 import sys
@@ -36,8 +37,7 @@ def main():
     if not records:
         raise ValueError('input FASTA contains no proteins')
     wanted = {r.id for r in records}
-    if len(wanted) != len(records):
-        raise ValueError('input FASTA contains duplicate protein IDs')
+    input_counts = Counter(r.id for r in records)
     a.output_prefix.parent.mkdir(parents=True, exist_ok=True)
     paths = {k: Path(str(a.output_prefix)+suffix) for k, suffix in {
         'input': '.input.faa', 'job': '.job.json', 'clusters': '.clusters.tsv',
@@ -110,7 +110,7 @@ def main():
             raise ValueError('Representative FASTA contains missing, duplicate, or unexpected IDs')
         # The first two non-tab lines are service counts; subsequent lines are rep/member pairs.
         pairs = [line.split('\t') for line in clusters.decode().splitlines() if '\t' in line]
-        if any(len(x) != 2 for x in pairs) or {x[1] for x in pairs} != wanted or len(pairs) != len(wanted):
+        if any(len(x) != 2 for x in pairs) or Counter(x[1] for x in pairs) != input_counts:
             raise ValueError('Cluster assignments do not account for every input protein exactly once')
         if not {x[0] for x in pairs} <= set(rep_ids):
             raise ValueError('Assignments refer to representatives missing from the result FASTA')
