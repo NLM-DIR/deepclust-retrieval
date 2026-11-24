@@ -123,9 +123,13 @@ and catalogues live under `CACHE/PROVIDER/`; IMG uses the shared caches specifie
 in its configuration. Recovered full records can be reused in a new output
 directory without the earlier job's files. Distinct observed locations of the
 same protein on the same nucleotide record are retained separately. When opened,
-an older cache is backfilled into the occurrence-aware table. The cache retains verified historical
-relationships; changing release settings does not erase previous evidence. Use
-a separate cache for a strictly isolated release comparison.
+an older cache is backfilled into the occurrence-aware table. Cached MGnify
+completion is scoped to the configured metadata release. The cache retains
+verified historical relationships; changing release settings does not erase
+previous evidence. Use a separate cache for a strictly isolated release
+comparison. Shared cache files are stored at their actual paths; neither
+symbolic links nor hard links are used. Request-specific logs, status and
+queues belong in the output directory, outside provider caches.
 When a new list mixes cached and new proteins, only missing/incomplete proteins
 are submitted to providers. HTTP host pacing is shared across these subprocesses
 through `CACHE/rate_limits/`, even when provider data caches are separate.
