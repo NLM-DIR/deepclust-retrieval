@@ -278,7 +278,7 @@ def main():
         state=args.cache/'metadata_status.json'
         if state.exists() and json.loads(state.read_text()).get('stage')=='error':
             raise RuntimeError('Metadata worker failed; inspect its log')
-        report(args.cache,stage='waiting_for_metadata')
+        report(args.root/'agnostos',stage='waiting_for_metadata')
         time.sleep(60)
     overrides={}
     if args.source_manifest:
@@ -312,7 +312,7 @@ def main():
             try:
                 asset=choose_source(client,rows,overrides)
                 entry.update(asset)
-                report(args.cache,stage='retrieving_source',**entry)
+                report(args.root/'agnostos',stage='retrieving_source',**entry)
                 path=fetch(args.cache,asset['url'],asset.get('md5'),asset.get('expected_bytes'))
                 found=extract_records(path,asset,rows)
                 if key==('gtdb','UBA_bundle') and len(found)<len(rows):
@@ -346,7 +346,7 @@ def main():
                 runner.export();last_export=time.monotonic()
             runner.snapshot()
         runner.export();runner.snapshot(running=False)
-        report(args.cache,stage='finished_contig_pass',groups=len(groups),
+        report(args.root/'agnostos',stage='finished_contig_pass',groups=len(groups),
                counts=dict(runner.db.execute('SELECT status,COUNT(*) FROM tasks GROUP BY status')))
 
 

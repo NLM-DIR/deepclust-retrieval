@@ -66,7 +66,7 @@ the requested scope and storage before starting a bulk run.
 | NR | Public NCBI `coded_by`, official single-accession IPG group and ELink routes, followed by complete nucleotide-record retrieval. NIH internal tools are not required. Suppressed/unlinked proteins can remain unresolved; the separate internal workflow remains available on the NIH network. |
 | IMG/M | Set `providers.jgi.config` to an edited `config/img-retrieval-batch.example.json`. Supply its shared mapping/sequence/project caches, project catalogue, browser cookies and mapping/download settings. The driver overrides only the job input, output and protein-column fields. It uses current direct mapping/export, without scaffold-cart operation or automatic whole-project acquisition. |
 | IMG/VR | Optional `providers.jgi.imgvr` object points to completed protein/nucleotide indexes. Exact unambiguous relationships are exported; legacy or taxon/contig-ambiguous candidates are excluded. Whole original viral contigs can feed IMG/M's shared cache before its pass. Viral regions remain labeled and do not count as full scaffolds. |
-| MGnify | `prepare_metadata` prepares the pinned complete occurrence metadata, optionally from `metadata` (a local file). The adapter uses pipeline-specific full-contig routes and persistent assembly caches. Historical metadata recovery is still a separate procedure; this entry point does not silently merge historical candidate results. |
+| MGnify | `prepare_metadata` prepares the pinned complete occurrence metadata, optionally from `metadata_parquet` (a local file). The adapter uses pipeline-specific full-contig routes and persistent assembly caches. Historical metadata recovery is still a separate procedure; this entry point does not silently merge historical candidate results. |
 | AGNOSTOS | `prepare_metadata` resolves original source IDs from the pinned archive, optionally local `metadata`; `source_manifest` may supply verified source assets. The source adapter then retrieves available original records. Inaccessible historical assemblies remain unresolved; GOS original reads remain typed as reads. |
 | MetaEuk | `published_catalogue` enables the verified original nucleotide-catalogue route. |
 | MGV / GPD | Published nucleotide catalogues and their official protein/parent naming relationships. |
@@ -121,7 +121,9 @@ The common durable cache is `CACHE/protein_nucleotide.sqlite`, with compressed
 DNA, mapping evidence and per-protein outcomes. Provider metadata, HTTP responses
 and catalogues live under `CACHE/PROVIDER/`; IMG uses the shared caches specified
 in its configuration. Recovered full records can be reused in a new output
-directory without the earlier job's files. The cache retains verified historical
+directory without the earlier job's files. Distinct observed locations of the
+same protein on the same nucleotide record are retained separately. When opened,
+an older cache is backfilled into the occurrence-aware table. The cache retains verified historical
 relationships; changing release settings does not erase previous evidence. Use
 a separate cache for a strictly isolated release comparison.
 When a new list mixes cached and new proteins, only missing/incomplete proteins

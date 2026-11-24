@@ -45,7 +45,7 @@ def run(args):
     index = args.cache/'omrgc_v1.sqlite'
     deadline = time.monotonic()+args.max_wait_hours*3600
     while not index.exists():
-        report(args.cache,stage='waiting_for_verified_omrgc_index')
+        report(args.root/'metaclust',stage='waiting_for_verified_omrgc_index')
         if time.monotonic()>deadline:
             raise TimeoutError('OM-RGC metadata index wait limit exceeded')
         time.sleep(60)
@@ -85,7 +85,7 @@ def run(args):
             if not checksum:
                 raise ValueError('Original Tara assembly absent from published checksum list')
             asset = dict(url=TARA+urllib.parse.quote(name,safe=''),format='tara_tsv.gz',uncompressed_md5=checksum)
-            report(args.cache,stage='retrieving_original_tara_assembly',sample=sample,proteins=len(rows),source_url=asset['url'])
+            report(args.root/'metaclust',stage='retrieving_original_tara_assembly',sample=sample,proteins=len(rows),source_url=asset['url'])
             key=hashlib.sha256(asset['url'].encode()).hexdigest()
             source_cache = args.tara_cache if (args.tara_cache/'assets'/key).exists() else args.cache
             path = fetch(source_cache,asset['url'])
@@ -124,7 +124,7 @@ def run(args):
             plans.append(dict(sample=sample,proteins=len(rows),found=sum(r['contig_id'] in found for r in rows),state='processed',**asset))
         except Exception as error:
             plans.append(dict(sample=sample,proteins=len(rows),state='unresolved_original_source',error=repr(error),**asset))
-            report(args.cache,stage='source_unresolved',sample=sample,error=repr(error))
+            report(args.root/'metaclust',stage='source_unresolved',sample=sample,error=repr(error))
         write_json(args.root/'metaclust/omrgc_source_download_plan.json',dict(updated=now(),groups=plans,total_groups=len(groups)))
     with (args.root/'metaclust/worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
@@ -133,7 +133,7 @@ def run(args):
         export_hits(runner)
         result = runner.snapshot(running=False)
         runner.db.close()
-    report(args.cache,stage='original_source_pass_finished',mapped_proteins=sum(len(r) for r in groups.values()),
+    report(args.root/'metaclust',stage='original_source_pass_finished',mapped_proteins=sum(len(r) for r in groups.values()),
            groups=len(groups),counts=result['counts'])
 
 

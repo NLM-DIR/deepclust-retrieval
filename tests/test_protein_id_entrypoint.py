@@ -16,6 +16,86 @@ entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
 
 
 class ProteinIdEntrypointTests(unittest.TestCase):
+    def test_mgnify_cache_completeness_is_pinned_to_metadata_release(self):
+        records=[dict(evidence=dict(metadata_release='2026_07'),sequence_kind='full')]
+        self.assertTrue(entry.mgnify_release_compatible(records,'2026_07',{'full'}))
+        self.assertFalse(entry.mgnify_release_compatible(records,'2027_01',{'full'}))
+        self.assertFalse(entry.mgnify_release_compatible([dict(evidence={},sequence_kind='full')],'2026_07',{'full'}))
+        records.append(dict(evidence=dict(metadata_release='2027_01'),sequence_kind='partial'))
+        self.assertFalse(entry.mgnify_release_compatible(records,'2027_01',{'full'}))
+        with tempfile.TemporaryDirectory() as tmp:
+            cache=entry.Cache(Path(tmp)/'shared.sqlite')
+            cache.save_outcome('mgnify','protein',dict(status='downloaded',reason=''),scope='2026_07')
+            self.assertEqual(cache.outcome('mgnify','protein',scope='2026_07')['status'],'downloaded')
+            self.assertIsNone(cache.outcome('mgnify','protein',scope='2027_01'))
+            cache.close()
+
+    def test_mgnify_report_does_not_combine_releases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);cache=entry.Cache(root/'cache.sqlite');sequence='ACGT'
+            for release,kind in [('old','full'),('current','partial')]:
+                cache.put('mgnify','P',dict(nucleotide_id=release,length=4,
+                    sha256=hashlib.sha256(sequence.encode()).hexdigest(),
+                    sequence_kind=kind,metadata_release=release),sequence)
+            states={('mgnify','P'):dict(status='downloaded',reason='')}
+            summary=entry.export([('P','mgnify')],cache,states,{},root,{'full'},'current')
+            self.assertEqual(summary['providers']['mgnify']['full_record'],0)
+            self.assertEqual(summary['providers']['mgnify']['incomplete'],1)
+            with (root/'unresolved.tsv').open() as stream:
+                row=next(csv.DictReader(stream,delimiter='\t'))
+            self.assertIn('configured MGnify metadata release',row['reason'])
+            cache.close()
+
+    def test_mgnify_cached_snapshot_is_reused_only_for_matching_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);protein='Mgnify_MGYP000000000001';ids=root/'ids.txt';ids.write_text(protein+'\n')
+            sources=root/'sources.json';sources.write_text(json.dumps({'mgnify_bulk_mapping.py':{'RELEASE':'fixture_release'}}))
+            config=root/'config.json';config.write_text(json.dumps(dict(contact_email='fixture@example.org',
+                max_parallel_providers=1,progress_seconds=1,full_record_kinds=['full_assembly_contig'],
+                sources_file=str(sources),providers={'mgnify':{}})))
+            cache=entry.Cache(root/'cache/protein_nucleotide.sqlite');sequence='ACGT'
+            record=dict(nucleotide_id='contig',length=4,sha256=hashlib.sha256(sequence.encode()).hexdigest(),
+                        sequence_kind='full_assembly_contig',metadata_release='fixture_release')
+            cache.put('mgnify',protein,record,sequence)
+            cache.save_outcome('mgnify',protein,dict(status='downloaded',reason=''),scope='fixture_release');cache.close()
+            args=['--input',str(ids),'--config',str(config),'--cache',str(root/'cache'),'--output',str(root/'first')]
+            with patch.object(entry,'run_provider',side_effect=AssertionError('Matching release must use cache')):
+                self.assertEqual(entry.main(args),0)
+            sources.write_text(json.dumps({'mgnify_bulk_mapping.py':{'RELEASE':'different_release'}}))
+            args[-1]=str(root/'second')
+            with patch.object(entry,'run_provider',return_value=dict(status='blocked',reason='fixture',steps=[])) as worker:
+                self.assertEqual(entry.main(args),0)
+            self.assertEqual(worker.call_count,1)
+            report=json.loads((root/'second/report.json').read_text())
+            self.assertEqual(report['providers']['mgnify']['incomplete'],1)
+
+    def test_distinct_occurrences_on_same_contig_survive_cache_reuse(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'shared.sqlite';sequence='ACGT';digest=hashlib.sha256(sequence.encode()).hexdigest()
+            cache=entry.Cache(path)
+            base=dict(nucleotide_id='contig',length=4,sha256=digest,sequence_kind='full_assembly_contig')
+            cache.put('mgnify','protein',dict(base,location=dict(start=1,end=2),path='/job/a'),sequence)
+            cache.put('mgnify','protein',dict(base,location=dict(start=1,end=2),path='/job/b'),sequence)
+            cache.put('mgnify','protein',dict(base,location=dict(start=3,end=4),path='/job/c'),sequence)
+            cache.close();cache=entry.Cache(path)
+            records=cache.get('mgnify','protein')
+            self.assertEqual(len(records),2)
+            self.assertEqual({r['evidence']['location']['start'] for r in records},{1,3})
+            cache.close()
+
+    def test_legacy_mappings_are_migrated_before_new_occurrence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'shared.sqlite';sequence='ACGT';digest=hashlib.sha256(sequence.encode()).hexdigest()
+            db=sqlite3.connect(path)
+            db.executescript('CREATE TABLE sequences(digest TEXT PRIMARY KEY,length INTEGER,dna BLOB);'
+                'CREATE TABLE mappings(provider TEXT,protein TEXT,nucleotide TEXT,digest TEXT,kind TEXT,evidence TEXT,checked TEXT,PRIMARY KEY(provider,protein,nucleotide,digest,kind));')
+            import zlib
+            db.execute('INSERT INTO sequences VALUES (?,?,?)',(digest,4,zlib.compress(sequence.encode())))
+            old=dict(nucleotide_id='contig',length=4,sha256=digest,sequence_kind='full_assembly_contig',location=dict(start=1))
+            db.execute('INSERT INTO mappings VALUES (?,?,?,?,?,?,?)',('mgnify','protein','contig',digest,'full_assembly_contig',json.dumps(old),'fixture'));db.commit();db.close()
+            cache=entry.Cache(path);cache.put('mgnify','protein',dict(old,location=dict(start=2)),sequence)
+            self.assertEqual({r['evidence']['location']['start'] for r in cache.get('mgnify','protein')},{1,2});cache.close()
+
     def test_followup_cache_is_reused_without_network_and_keeps_variant_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);ids=root/'ids.txt';ids.write_text('metaclust_all_UPI0000000001\nmetaclust_all_UPI0000000002\n')
@@ -178,7 +258,7 @@ class ProteinIdEntrypointTests(unittest.TestCase):
             self.assertEqual(states['P1']['status'],'partially_downloaded')
             cache.put('jgi','P2',dict(nucleotide_id='V1',length=4,sha256=digest,sequence_kind='proviral_region'),dna)
             states={('jgi',p):s for p,s in states.items()};states[('jgi','P2')]=dict(status='recovered',reason='')
-            summary=entry.export([('P1','jgi'),('P2','jgi')],cache,states,{},root,{'full_original_source_scaffold'})
+            summary=entry.export([('P1','jgi'),('P2','jgi')],cache,states,{},root,{'full_original_source_scaffold'},'fixture_release')
             self.assertEqual(summary['providers']['jgi']['incomplete'],2)
             with (root/'unresolved.tsv').open() as f:missing=list(csv.DictReader(f,delimiter='\t'))
             self.assertEqual({r['status'] for r in missing},{'partially_downloaded','full_record_unavailable'})

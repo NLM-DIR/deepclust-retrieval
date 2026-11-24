@@ -12,13 +12,25 @@ import unittest
 from unittest.mock import patch
 
 from scripts.deepclust.providers.metaclust.metaclust_genbank import parse_ipg, parse_protein_links, verify_patric_scaffold, ncbi_protein_references, resolve
-from scripts.deepclust.providers.metaclust.metaclust_jgi import parse_id, extract_file
+from scripts.deepclust.providers.metaclust.metaclust_jgi import audit, parse_id, extract_file
 from scripts.deepclust.providers.metaclust.metaclust_omrgc_contigs import parse_gene, run as run_omrgc
 from scripts.deepclust.providers.metaclust.metaclust_omrgc_metadata import MD5 as OMRGC_MD5
 from scripts.deepclust.common.nucleotide_common import direct_accessions, Unresolved, Runner
 
 
 class MetaclustRetrievalTests(unittest.TestCase):
+    def test_jgi_request_queue_and_status_are_job_local(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);job=root/'job';source=job/'metaclust';source.mkdir(parents=True)
+            (source/'proteins.tsv').write_text('protein_id\tsequence\tpriority\n')
+            cache=root/'cache';cache.mkdir()
+            audit(SimpleNamespace(root=job,cache=cache,project_cache=root/'projects'))
+            self.assertTrue((source/'jgi_queue/download_plan.json').is_file())
+            self.assertTrue((source/'jgi_audit.complete.json').is_file())
+            self.assertTrue((source/'jgi_status.json').is_file())
+            self.assertFalse((cache/'jgi_queue').exists())
+            self.assertFalse((cache/'jgi_status.json').exists())
+
     def test_patent_ipg_placeholders_and_additional_protein_sources(self):
         text='Protein\tNucleotide Accession\nPAT1\tN/A\nPAT2\tna\nPAT3\t-\nABC12345.1\tAB123456.1\n'
         self.assertEqual(set(parse_ipg(text)),{'ABC12345.1'})

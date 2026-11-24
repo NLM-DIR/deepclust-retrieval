@@ -73,6 +73,29 @@ class Cache:
           CREATE TABLE IF NOT EXISTS outcomes(provider TEXT,protein TEXT,status TEXT,reason TEXT,
             PRIMARY KEY(provider,protein));
         ''')
+        self.db.execute('''CREATE TABLE IF NOT EXISTS mapping_observations(
+            provider TEXT,protein TEXT,nucleotide TEXT,digest TEXT,kind TEXT,
+            observation TEXT,evidence TEXT,checked TEXT,
+            PRIMARY KEY(provider,protein,nucleotide,digest,kind,observation))''')
+        self.db.execute('CREATE TABLE IF NOT EXISTS cache_metadata(key TEXT PRIMARY KEY,value TEXT)')
+        self.db.execute('''CREATE TABLE IF NOT EXISTS scoped_outcomes(
+            provider TEXT,protein TEXT,scope TEXT,status TEXT,reason TEXT,
+            PRIMARY KEY(provider,protein,scope))''')
+        # Preserve legacy observations before any later update can replace them.
+        with self.db:
+            if not self.db.execute("SELECT 1 FROM cache_metadata WHERE key='observations_backfilled'").fetchone():
+                for provider,protein,nucleotide,digest,kind,evidence,checked in self.db.execute(
+                        'SELECT provider,protein,nucleotide,digest,kind,evidence,checked FROM mappings').fetchall():
+                    observation=self.observation(json.loads(evidence))
+                    self.db.execute('INSERT OR IGNORE INTO mapping_observations VALUES (?,?,?,?,?,?,?,?)',
+                        (provider,protein,nucleotide,digest,kind,observation,evidence,checked))
+                self.db.execute("INSERT OR IGNORE INTO cache_metadata VALUES ('observations_backfilled','1')")
+
+    @staticmethod
+    def observation(record):
+        # Search-specific local paths are not part of the biological occurrence.
+        stable={key:value for key,value in record.items() if key not in ('path','source_table')}
+        return hashlib.sha256(json.dumps(stable,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
     def put(self, provider, protein, record, sequence):
         sequence = sequence.upper(); validate_nucleotide(sequence)
@@ -85,13 +108,16 @@ class Cache:
             self.db.execute('INSERT OR REPLACE INTO mappings VALUES (?,?,?,?,?,?,?)',
                             (provider, protein, record['nucleotide_id'], digest,
                              record['sequence_kind'], json.dumps(record, sort_keys=True), now()))
+            self.db.execute('INSERT OR REPLACE INTO mapping_observations VALUES (?,?,?,?,?,?,?,?)',
+                            (provider,protein,record['nucleotide_id'],digest,record['sequence_kind'],
+                             self.observation(record),json.dumps(record,sort_keys=True),now()))
 
     def get(self, provider, protein):
         result = []
         for identifier, digest, kind, evidence, length, dna in self.db.execute(
-                'SELECT m.nucleotide,m.digest,m.kind,m.evidence,s.length,s.dna FROM mappings m '
+                'SELECT m.nucleotide,m.digest,m.kind,m.evidence,s.length,s.dna FROM mapping_observations m '
                 'JOIN sequences s ON s.digest=m.digest WHERE provider=? AND protein=? '
-                'ORDER BY m.nucleotide,m.digest,m.kind', (provider, protein)):
+                'ORDER BY m.nucleotide,m.digest,m.kind,m.observation', (provider, protein)):
             sequence = zlib.decompress(dna).decode(); validate_nucleotide(sequence)
             if len(sequence) != length or hashlib.sha256(sequence.encode()).hexdigest() != digest:
                 raise ValueError('Persistent sequence cache checksum failed')
@@ -102,13 +128,21 @@ class Cache:
     def close(self):
         self.db.close()
 
-    def outcome(self, provider, protein):
-        row=self.db.execute('SELECT status,reason FROM outcomes WHERE provider=? AND protein=?',(provider,protein)).fetchone()
+    def outcome(self, provider, protein, scope=None):
+        if scope is None:
+            row=self.db.execute('SELECT status,reason FROM outcomes WHERE provider=? AND protein=?',(provider,protein)).fetchone()
+        else:
+            row=self.db.execute('SELECT status,reason FROM scoped_outcomes WHERE provider=? AND protein=? AND scope=?',(provider,protein,scope)).fetchone()
         return dict(status=row[0],reason=row[1]) if row else None
 
-    def save_outcome(self, provider, protein, outcome):
-        with self.db:self.db.execute('INSERT OR REPLACE INTO outcomes VALUES (?,?,?,?)',
-            (provider,protein,outcome['status'],outcome['reason']))
+    def save_outcome(self, provider, protein, outcome, scope=None):
+        with self.db:
+            if scope is None:
+                self.db.execute('INSERT OR REPLACE INTO outcomes VALUES (?,?,?,?)',
+                    (provider,protein,outcome['status'],outcome['reason']))
+            else:
+                self.db.execute('INSERT OR REPLACE INTO scoped_outcomes VALUES (?,?,?,?,?)',
+                    (provider,protein,scope,outcome['status'],outcome['reason']))
 
 
 def prepare(root, grouped, identity):
@@ -127,6 +161,11 @@ def prepare(root, grouped, identity):
             writer=csv.writer(out,delimiter='\t');writer.writerow(['sseqid','bitscore','member_id','member_sequence'])
             for protein in proteins:writer.writerow([protein,0,protein,''])
     write_json(receipt,identity)
+
+
+def mgnify_release_compatible(records, release, full_kinds):
+    return any(r['evidence'].get('metadata_release') == release and
+               r['sequence_kind'] in full_kinds for r in records)
 
 
 def make_plan(provider, cfg, root, cache, sources, defaults):
@@ -305,6 +344,8 @@ def collect(provider, proteins, plan, root, cache):
             if protein not in proteins:raise ValueError('Provider state contains an unrequested protein')
             outcomes[protein]=dict(status=status,reason=detail or status)
             for record in json.loads(payload):
+                if provider=='mgnify':
+                    record=dict(record,metadata_release=plan['mgnify_release'])
                 if db.execute('SELECT sha256,length FROM contigs WHERE id=?',(record['nucleotide_id'],)).fetchone()!=(record['sha256'],record['length']):
                     raise ValueError('Provider task/contig receipt mismatch: '+protein)
                 with Path(record['path']).open() as stream:records=list(fasta_records(stream))
@@ -314,7 +355,7 @@ def collect(provider, proteins, plan, root, cache):
     return outcomes
 
 
-def export(rows, cache, outcomes, runs, output, full_kinds):
+def export(rows, cache, outcomes, runs, output, full_kinds, mgnify_release):
     fields=['input_row','protein_id','provider','status','reason','nucleotide_id',
             'fasta_id','length','sequence_kind','sha256','evidence']
     outputs=['protein_to_nucleotide.tsv','nucleotides.fna','unresolved.tsv']
@@ -326,6 +367,7 @@ def export(rows, cache, outcomes, runs, output, full_kinds):
             input_rows+=1;records=cache.get(provider,protein)
             state=outcomes.get((provider,protein),dict(status='unresolved',reason=runs.get(provider,{}).get('reason') or 'no_provider_result'))
             full=any(r['sequence_kind'] in full_kinds for r in records)
+            if provider=='mgnify':full=mgnify_release_compatible(records,mgnify_release,full_kinds)
             incomplete=bool(records) and (not full or state['status'] not in ('downloaded','recovered','retrieved'))
             if (provider,protein) not in seen:
                 for key in ['requested','recovered','unresolved','full_record','without_full_record','incomplete']:counts[provider][key]+=0
@@ -352,7 +394,9 @@ def export(rows, cache, outcomes, runs, output, full_kinds):
                     for start in range(0,len(sequence),80):fasta.write(sequence[start:start+80]+'\n')
                     emitted.add(identity)
             if incomplete:
-                missing_state=state if full else dict(status='full_record_unavailable',reason='Only '+', '.join(sorted({r['sequence_kind'] for r in records}))+' recovered; '+state['reason'])
+                reason=('No full record for configured MGnify metadata release; cached records may include other releases; '
+                        if provider=='mgnify' else 'Only '+', '.join(sorted({r['sequence_kind'] for r in records}))+' recovered; ')
+                missing_state=state if full else dict(status='full_record_unavailable',reason=reason+state['reason'])
                 failures.writerow(dict(input_row=index,protein_id=protein,provider=provider,**missing_state))
     for name in outputs:(output/(name+'.partial')).replace(output/name)
     return dict(input_rows=input_rows,unique_proteins=len(seen),mapping_rows=links,
@@ -393,6 +437,10 @@ def main(argv=None):
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         source_data=json.loads(Path(cfg['sources_file']).read_text()) if cfg.get('sources_file') else {}
         source_data.setdefault('nucleotide_common.py',{})['CONTACT_EMAIL']=cfg['contact_email']
+        bundled_sources=json.loads((SCRIPTS/'source_releases.json').read_text())
+        mgnify_release=source_data.get('mgnify_bulk_mapping.py',{}).get('RELEASE',
+            bundled_sources['mgnify_bulk_mapping.py']['RELEASE'])
+        if 'mgnify' in plans:plans['mgnify']['mgnify_release']=mgnify_release
         identity=dict(input_sha256=sha(args.input),config=cfg,provider=args.provider,
                       defaults_sha256=sha(defaults),source_overrides=source_data)
         for provider in grouped:
@@ -403,13 +451,14 @@ def main(argv=None):
             pending={};needed={}
             for provider,proteins in grouped.items():
                 for p in proteins:
-                    saved=cache.outcome(provider,p)
+                    saved=cache.outcome(provider,p,mgnify_release if provider=='mgnify' else None)
                     if saved:outcomes[(provider,p)]=saved
                 needed[provider]=[]
                 for protein in proteins:
                     records=cache.get(provider,protein)
                     complete=(any(r['sequence_kind'] in cfg['full_record_kinds'] for r in records)
                               and outcomes.get((provider,protein),{}).get('status') in ('downloaded','recovered','retrieved'))
+                    if provider=='mgnify':complete=complete and mgnify_release_compatible(records,mgnify_release,cfg['full_record_kinds'])
                     if provider=='nr' and cfg['providers']['nr'].get('mapping_mode')=='public_then_internal':
                         complete=complete and any(r['evidence'].get('mapping_policy')=='public_IPG_then_internal_ID_union_v1'
                                                   and r['evidence'].get('mapping_complete') for r in records)
@@ -428,13 +477,13 @@ def main(argv=None):
                     except Exception as error:runs[provider]=dict(status='failed',reason=type(error).__name__,steps=[])
                     try:
                         found=collect(provider,set(grouped[provider]),plans[provider],root,cache)
-                        for p,value in found.items():cache.save_outcome(provider,p,value)
+                        for p,value in found.items():cache.save_outcome(provider,p,value,mgnify_release if provider=='mgnify' else None)
                         outcomes.update({(provider,p):v for p,v in found.items()})
                     except Exception as error:
                         runs[provider].update(status='validation_failed',reason=type(error).__name__+': '+str(error))
                     write_json(output/'status.json',dict(updated=now(),providers=runs))
                     print(json.dumps(dict(provider=provider,status=runs[provider]['status'])),flush=True)
-            result=export(rows,cache,outcomes,runs,output,set(cfg['full_record_kinds']))
+            result=export(rows,cache,outcomes,runs,output,set(cfg['full_record_kinds']),mgnify_release)
             result.update(started=started,finished=now(),input_sha256=identity['input_sha256'],
                           configuration=cfg,provider_runs=runs,script_sha256=sha(__file__),
                           config_sha256=sha(args.config),runtime_defaults_sha256=sha(defaults),

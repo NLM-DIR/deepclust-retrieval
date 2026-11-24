@@ -53,9 +53,9 @@ def export_original_hits(runner):
 
 def run(args):
     cache=ProjectCache(args.cache);project=cache.project('MetaEuk_'+RELEASE,metadata=dict(release=RELEASE,source_url=BASE))
-    write_json(args.cache/'status.json',dict(updated=now(),stage='downloading_verified_original_scaffolds',source_url=BASE+NAME,bytes=SIZE))
+    write_json(args.root/'metaeuk/source_status.json',dict(updated=now(),stage='downloading_verified_original_scaffolds',source_url=BASE+NAME,bytes=SIZE))
     version,path,reused=cache.fetch(project,BASE+NAME,BASE+NAME,NAME,'nucleotide',SIZE,MD5)
-    write_json(args.cache/'status.json',dict(updated=now(),stage='extracting_original_scaffolds',source_version=version,reused=reused))
+    write_json(args.root/'metaeuk/source_status.json',dict(updated=now(),stage='extracting_original_scaffolds',source_version=version,reused=reused))
     runner=Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache),'metaeuk');runner.seed()
     rows=runner.db.execute('SELECT protein FROM tasks ORDER BY priority').fetchall()
     wanted={};unparsed=[]
@@ -81,7 +81,7 @@ def run(args):
     for protein in unparsed:
         runner.db.execute('UPDATE tasks SET status=?,detail=? WHERE protein=?',('target_contig_id_not_parsed',protein,protein))
     runner.db.commit();runner.export();export_original_hits(runner);result=runner.snapshot(running=False)
-    write_json(args.cache/'status.json',dict(updated=now(),stage='source_pass_finished',result=result,source_version=version))
+    write_json(args.root/'metaeuk/source_status.json',dict(updated=now(),stage='source_pass_finished',result=result,source_version=version))
     runner.db.close();cache.db.close()
 
 

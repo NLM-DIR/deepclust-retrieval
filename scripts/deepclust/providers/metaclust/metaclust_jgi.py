@@ -108,13 +108,13 @@ def audit(args):
         except Exception as error:
             results.append(dict(portal=portal,assembly_number=number,status='unresolved_original_file',
                                 proteins=len(proteins),error=repr(error)))
-        report(args.cache,stage='auditing_original_projects',projects_checked=index,projects_total=len(groups),
+        report(args.root/'metaclust',stage='auditing_original_projects',projects_checked=index,projects_total=len(groups),
                verified_files=len(files),uncompressed_bytes=sum(f['bytes'] for f in files.values()))
-    queue = args.cache/'jgi_queue'
+    queue = args.root/'metaclust/jgi_queue'
     queue.mkdir(exist_ok=True)
     write_json(queue/'download_plan.json',dict(files=list(files.values()),projects=results,updated=now()))
-    write_json(args.cache/'jgi_audit.complete.json',dict(projects=results,files=list(files.values()),updated=now()))
-    report(args.cache,stage='audit_complete',projects=len(groups),files=len(files),
+    write_json(args.root/'metaclust/jgi_audit.complete.json',dict(projects=results,files=list(files.values()),updated=now()))
+    report(args.root/'metaclust',stage='audit_complete',projects=len(groups),files=len(files),
            uncompressed_bytes=sum(f['bytes'] for f in files.values()),
            ready_bytes=sum(f['bytes'] for f in files.values() if f['file_status']=='RESTORED'))
     cache.db.close()
@@ -131,9 +131,9 @@ def cache_file(args, cache, file):
         except requests.HTTPError as error:
             if error.response.status_code not in [401,403,429,500,502,503,504]:
                 raise
-            report(args.cache,stage='waiting_for_token_or_service',file=file['file_name'],http=error.response.status_code)
+            report(args.root/'metaclust',stage='waiting_for_token_or_service',file=file['file_name'],http=error.response.status_code)
         except (requests.ConnectionError,requests.Timeout):
-            report(args.cache,stage='waiting_for_network',file=file['file_name'])
+            report(args.root/'metaclust',stage='waiting_for_network',file=file['file_name'])
         if time.monotonic()>=deadline:
             raise TimeoutError('JGI token/network wait limit exceeded')
         time.sleep(60)
@@ -174,7 +174,7 @@ def extract_file(args, file, path, version):
 
 
 def retrieve(args):
-    queue_root = args.cache/'jgi_queue'
+    queue_root = args.root/'metaclust/jgi_queue'
     # The common restoration manager persists intent/request IDs before POST,
     # polls only registered requests, and reloads the protected credential.
     cmd = [sys.executable,'-u',str(script_path('manage_img_restoration.py')),
@@ -198,13 +198,15 @@ def retrieve(args):
     while time.monotonic()<deadline:
         for identifier,metadata,state,version in queue.execute("SELECT file_id,metadata,state,version FROM files WHERE state IN ('ready','cached')").fetchall():
             file = json.loads(metadata)
-            done = args.cache/'jgi_inventories'/(identifier+'.extracted.json')
+            done_dir = args.root/'metaclust/jgi_extracted'
+            done_dir.mkdir(exist_ok=True)
+            done = done_dir/(identifier+'.extracted.json')
             # The same cached source can serve multiple future hit files.
             request_key = hashlib.sha256(json.dumps(file['proteins'],sort_keys=True).encode()).hexdigest()
             if done.exists() and json.loads(done.read_text()).get('request_key')==request_key:
                 continue
             try:
-                report(args.cache,stage='downloading_original_scaffolds',file=file['file_name'],bytes=file['bytes'])
+                report(args.root/'metaclust',stage='downloading_original_scaffolds',file=file['file_name'],bytes=file['bytes'])
                 version,path,reused = cache_file(args,cache,file)
                 queue.execute("UPDATE files SET state='cached',version=?,updated=? WHERE file_id=?",(version,time.time(),identifier))
                 queue.commit()
@@ -215,9 +217,9 @@ def retrieve(args):
                 queue.execute("UPDATE files SET state='download_error',error=?,updated=? WHERE file_id=?",(repr(error),time.time(),identifier))
                 queue.commit()
         counts = dict(queue.execute('SELECT state,COUNT(*) FROM files GROUP BY state'))
-        report(args.cache,stage='waiting_for_restoration',files=counts)
+        report(args.root/'metaclust',stage='waiting_for_restoration',files=counts)
         if counts and not any(counts.get(x,0) for x in ['ready','awaiting_restoration']):
-            report(args.cache,stage='source_pass_finished',files=counts)
+            report(args.root/'metaclust',stage='source_pass_finished',files=counts)
             return
         time.sleep(60)
 

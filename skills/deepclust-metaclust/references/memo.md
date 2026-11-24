@@ -221,8 +221,9 @@ API RQL delimiters must remain literal: use
 `?eq(patric_id,fig%7C1384063.4.peg.3649)&limit(2)&http_accept=application/json`.
 URL-encoding the entire RQL key made Solr treat the comma as part of a field name
 and return HTTP400. Keep evidence in `uniparc_genbank_mapping.json`, URL cache
-receipts, and per-contig task metadata. Worker launch/log files are under the
-permanent cache (`genbank_worker.*`, `patric_worker.*`).
+receipts, and per-contig task metadata. Historical worker launch and log files
+are in the cache-layout audit, not in the shared provider cache. New
+request-specific logs belong with the corresponding run output.
 
 ### Original JGI assemblies and tape requests
 

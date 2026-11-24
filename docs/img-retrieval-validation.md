@@ -28,6 +28,13 @@ Seven TOPAZ, MGV and NovelFams fixture tests passed. TOPAZ fixtures verify that
 request receipts stay outside the shared cache, concurrent mapping updates are
 merged, concurrent inventory updates are retained, and concurrent requests for
 one annotation use one download.
+Twenty-two Metaclust, AGNOSTOS, MetaEuk and TOPAZ fixture tests passed after
+moving request queues and status files to job outputs. The JGI fixture checks
+that its queue and report are job-local while source caches remain separate.
+The common-cache fixtures check that legacy mappings are retained, distinct
+locations on the same contig remain separate, job-local paths do not create
+duplicate occurrences, and MGnify cache completion is reused only for the
+matching pinned metadata release. These checks use synthetic records.
 
 This document describes IMG retrieval, metadata-only batch mapping, the compact MGnify index, and checkpoint-aware HMM reporting tests. Each section distinguishes synthetic fixtures from live validation and explains what passing establishes. The opening sections describe IMG taxon discovery; later sections cover the subsequent additions. HMM reporting tests verify file selection and counting, not the scientific accuracy of model assignments.
 
@@ -920,6 +927,17 @@ one embedded in the requested Metaclust accession. This verifies the source
 relationship and full-record length; it does not involve nucleotide translation.
 
 The 13 metadata-mapping and 12 protein-ID entry-point regression tests also passed.
+
+## Shared retrieval cache validation
+
+The protein-ID entry-point fixtures check preservation of distinct occurrences
+on one contig, migration of older cache records, and reuse of a cached MGnify
+record only when its metadata release and full-record type both match the
+configured request. They also check that a full record from an older release
+does not make a partial record from the current release appear complete.
+Provider fixtures check that request-specific status and queue files remain
+with the request and that concurrent TOPAZ inventory and mapping updates do
+not overwrite unrelated entries. Test databases are created on VAST storage.
 
 The seven-project validation streamed 12,833,854 source protein records and
 retained 827,449,344 bytes of accession/hash SQLite indexes, instead of the
