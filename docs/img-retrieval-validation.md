@@ -13,6 +13,15 @@ MGnify audit and retry SQLite connections close after use. Fixtures use syntheti
 records and mocked services; they do not establish current provider availability.
 An additional 27-test regression run passed, including a fixture verifying that
 the configured MGnify metadata Parquet path reaches the bulk mapping command.
+Fourteen IMG fixture tests passed after removing project-file symlink creation.
+The new fixture checks that project membership is recorded in SQLite and the
+complete object remains retrievable without a filesystem link. It does not test
+live provider access or validate every existing cache object.
+The follow-up link-free provider and taxonomy run passed 12 fixture tests; a
+separate two-test NovelFams run verifies its saved object path without links.
+Taxonomy source files and the derived category lookup use explicit directories.
+The two-test taxonomy suite also passed with separate source and category
+directories, including a fresh build and resume against synthetic taxonomy data.
 
 This document describes IMG retrieval, metadata-only batch mapping, the compact MGnify index, and checkpoint-aware HMM reporting tests. Each section distinguishes synthetic fixtures from live validation and explains what passing establishes. The opening sections describe IMG taxon discovery; later sections cover the subsequent additions. HMM reporting tests verify file selection and counting, not the scientific accuracy of model assignments.
 

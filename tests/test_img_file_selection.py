@@ -7,6 +7,16 @@ def entry(name,role,status='RESTORED',size=10):
     return dict(file_id=name,file_name=name,role=role,file_status=status,bytes=size)
 
 class FileSelectionTests(unittest.TestCase):
+    def test_project_membership_uses_object_without_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);cache=ProjectCache(root/'cache');project=cache.project('Ga1')
+            source=root/'source.fna';source.write_text('>contig\nACGT\n')
+            version,path,_=cache.fetch(project,'fixture',source.as_uri(),source.name,'nucleotide',source.stat().st_size)
+            self.assertEqual(path.read_bytes(),source.read_bytes())
+            self.assertEqual(cache.db.execute('SELECT object_path FROM files WHERE version_key=?',(version,)).fetchone()[0],str(path))
+            self.assertEqual(cache.db.execute('SELECT count(*) FROM project_files WHERE project_key=?',(project,)).fetchone()[0],1)
+            self.assertFalse(any(item.is_symlink() for item in (root/'cache').rglob('*')))
+            cache.db.close()
     def test_archived_complete_annotation_beats_ready_rna_track(self):
         rows=[entry('Ga1_rfam_rrna.gff','gff'),entry('Ga1_functional_annotation.gff','gff','PURGED',1000),entry('Ga1_contigs.fna','nucleotide')]
         self.assertEqual(select_project_files(rows)[0]['file_name'],'Ga1_functional_annotation.gff')

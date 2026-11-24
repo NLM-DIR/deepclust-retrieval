@@ -33465,7 +33465,7 @@
       },
       "legacy_rows_excluding_composite": 470438620,
       "legacy_and_composite_rows": 481535427,
-      "source_inventory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all",
+      "source_inventory": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/genome_comparison_20261106/deepclust_all",
       "source_status_sha256": "7c50434f03eb814ac4eabb8ab9f8232e2fd392e0d2cad96da17475fb7401b24f",
       "classification": "Aggregate native project labels: exact Ga digits, JGI digits J digits, Ga digits J digits, numeric, other named; loc from dedicated full-scan count"
     },
@@ -33763,7 +33763,7 @@
       "source": "IMG TaxonDetail and MetaDetail seqLengthScaffoldDist",
       "scope": "All assembled scaffolds; native provider bins, no within-bin interpolation",
       "plot_configuration": {
-        "statistics": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/project_length_comparison/validated_statistics.json",
+        "statistics": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/project_length_comparison/validated_statistics.json",
         "taxon_order": [
           "3300003330",
           "3300002523",
@@ -33791,8 +33791,8 @@
         "sequence_downloads": 0
       },
       "inputs": {
-        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/project_length_comparison/validated_statistics.json": "69b060b6d23e55f95dc01ca68e677d0c189b58a58c60ea4d9e1da808b976633e",
-        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/project_length_comparison/plot.config.json": "f2c3aff9f0ac16a8cdd9e7dfd8c40f2728993256c61a6a121d9d11200a18d67c",
+        "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/project_length_comparison/validated_statistics.json": "69b060b6d23e55f95dc01ca68e677d0c189b58a58c60ea4d9e1da808b976633e",
+        "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/project_length_comparison/plot.config.json": "f2c3aff9f0ac16a8cdd9e7dfd8c40f2728993256c61a6a121d9d11200a18d67c",
         "scripts/deepclust/providers/img/img_project_statistics.py": "d23ee4a8a5d9794f95e05e64bf5cddcd283fed4f9c7ed22c1b48f4dcf1d5c89a",
         "scripts/deepclust/plots/plot_img_project_lengths.py": "7adbdad163b2e5637a13fdbe578e6893a473f6abff272f2ec1f2c25484516268",
         "tests/test_img_length_reports.py": "ca637a5507c8d3b201f28030ef54b10c64db8b903789a8e8d14b279637438872",
@@ -33897,9 +33897,9 @@
         "candidate_policy": "Composite Ga/J base IDs are candidate associations, excluded from exact-project totals; validate requested genes against IMG before mapping."
       },
       "input_fingerprints": {
-        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all/identified_GOLD_projects.tsv": "85b29c922909f630f4d615722268aaa4b086a3f5678dcff3b11765a4f3dd7d37",
-        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all/unresolved_legacy_labels.tsv": "d00823adef06565ddc7e7ba70207c06d7971c5460d6acb3ba19af3d478a688df",
-        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/genome_comparison_20261106/deepclust_all/status.json": "7c50434f03eb814ac4eabb8ab9f8232e2fd392e0d2cad96da17475fb7401b24f"
+        "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/genome_comparison_20261106/deepclust_all/identified_GOLD_projects.tsv": "85b29c922909f630f4d615722268aaa4b086a3f5678dcff3b11765a4f3dd7d37",
+        "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/genome_comparison_20261106/deepclust_all/unresolved_legacy_labels.tsv": "d00823adef06565ddc7e7ba70207c06d7971c5460d6acb3ba19af3d478a688df",
+        "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/genome_comparison_20261106/deepclust_all/status.json": "7c50434f03eb814ac4eabb8ab9f8232e2fd392e0d2cad96da17475fb7401b24f"
       },
       "validation": {
         "targeted_tests": 37,
@@ -97104,15 +97104,15 @@
         "warm_seconds": 1.9043715163134038,
         "warm_http_requests": 0,
         "request_log_sha256": {
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/arch1_SL_5KL_010_20261114/automation_final_run/mapping_requests.jsonl": "5d267a82518cfbf874dbde27ba3fa5fd165a30e95c5a1662254834ddccd93fa4"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/arch1_SL_5KL_010_20261114/automation_final_run/mapping_requests.jsonl": "5d267a82518cfbf874dbde27ba3fa5fd165a30e95c5a1662254834ddccd93fa4"
         },
-        "config": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/arch1_SL_5KL_010_20261114/automation_final.config.json",
+        "config": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/arch1_SL_5KL_010_20261114/automation_final.config.json",
         "config_sha256": "b0fbd71fab8fe92b34c529202c213f23db12cf87a5e0f6bbadfa57c68f5b64e1",
         "cold_mapping_cache_initially_absent": true,
         "sequence_cache_reused": true,
         "outputs_identical": true
       },
-      "live_receipt": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/arch1_SL_5KL_010_20261114/automation_final_validation.json",
+      "live_receipt": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/arch1_SL_5KL_010_20261114/automation_final_validation.json",
       "protein": "Environmental_JGI_Aquatic_SL_5KL_010_BRINEDRAFT_100359702",
       "taxon": "3300000350",
       "scaffold": "SL_5KL_010_BRINEDRAFT_10035970",
@@ -130993,7 +130993,7 @@
         "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/recombinase_hmm_reps_20261113/": [
           "skills/deepclust-retrieval/references/hmm-library-scans.md"
         ],
-        "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111": [
+        "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111": [
           "skills/deepclust-img/references/memo.md"
         ],
         "/netmnt/vast01/gp/home/tolstoy/IMG_cache/credentials/jgi_login_response.json": [
@@ -131088,7 +131088,7 @@
         "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/logan_presence_20261106/": [
           "skills/deepclust-src/references/memo.md"
         ],
-        "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/": [
+        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/": [
           "skills/deepclust-src/references/memo.md"
         ],
         "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/": [
@@ -132657,14 +132657,14 @@
       ],
       "seconds": 3.997793023008853,
       "probe_sha256": "398cfb6fee93bd729fae32cc67f0e66dea13c43a8fe711550a150b10ec7f42a7",
-      "probe_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_protein_name_probe_20261113/probe.json",
+      "probe_path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_protein_name_probe_20261113/probe.json",
       "current_parser": "img_batch_mapping.validated_links retains scaffold, length and url; GeneName is not retained",
       "scope": "Read-only live inspection; no bulk backfill or production parser change"
     },
     "SRC_LOGAN_best_contig_evalues_20261113": {
-      "input": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/proteins.tsv",
+      "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/proteins.tsv",
       "input_sha256": "a0a4460df85087598b92dc76f77ed8c81556bdfd549cc35cc44663df0ab189be",
-      "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/summary.json",
+      "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/summary.json",
       "completion_receipt_sha256": "46222d85178d81baf8db96d4a47666281de24172dd24681deee41e8ce555949d",
       "protein_outcomes": {
         "candidate_found": 603,
@@ -132856,11 +132856,11 @@
       "output_tsv": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/src-best-contig-evalues.tsv",
       "tsv_sha256": "fb899c5de8787a840d342f9f564f8bed5306df1153e741ce30b9cdfaeb9f6e5a",
       "configuration": {
-        "input": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/proteins.tsv",
-        "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/summary.json",
+        "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/proteins.tsv",
+        "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/summary.json",
         "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/SRC_best_contig_evalue_distribution.png",
         "output_tsv": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/src-best-contig-evalues.tsv",
-        "receipt": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/best_contig_evalue_plot.receipt.json",
+        "receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/best_contig_evalue_plot.receipt.json",
         "search_evalue": 1e-05,
         "minus_log10_bin_edges": [
           0,
@@ -132978,7 +132978,7 @@
         "qseq": "NDKFNRQMHIWVSYYRANPHRFAKEFLGLNLHLFQAILLWGMMHHNIFMFIASRGIGKSFLSAIYLVTRCVLYPESKIVIAAGQKGQAINVLLKIQDELLPKTNLLAREISE--IKTSQQNPIIRFHNGSWIRVVAANDGA--RSARANILLVDEFRMVDKTIVDTVLKPFLTSQRKPGFTQKPEYKDYNEPNKQMYLSSAWYKNHWSFDAMMAYTKKMVEGAKYFVAHVPYQVG-----IKEGIYDKQRIIDEMTEDSFNEISWMMEYEAMWFGESEKAYFKFQDLESNRKEPDAFYPKETLEMVNGLENPKKKPNEIRILSADIAMTGGAENDASVFSLLQLKPNGNRYERFVNYMETQEGQHTDIQAIRIRQLMNDFDVDYLVIDSMGVGVAIIDALMTPLYDEERGDKYEPINVMNDDIMAERCSYVDAEPVIFVIKATKELNMEIA",
         "sseq": "DDEFYDYIGQMIEFYREHPVEAAYDILGMSLSEYQKVTLENAWFKTSVYLCQSRGSGKSFIMALISVLTAILYSHQSILMLGPSYRQSLMLYDKIINDVYNKSFSVRHEIPKNGMKKGTMDASITFFSSSAIKFLPIGDGSSIRGERATFIMLDEHAQHDETMINRVIVPMAAAN----LDYDPENPEDDYEAKFLYATSAYFQFNHSYKTFQNHLHRMTFDDDYYAAVVPYSLPRDAKLTNESFIEMQR--REMTNDDFE-----MEMNCKWISGNDSSFINIQTWDKYIRYDDGLEP-----LFEG------RLDRDYVLFADIAREEGGDNASLKLAEIQGNKLAIVRQKALNGLSYQEIRD------EIRRLLINFNVVDLWMDKLGGGTAVRDLLDEDWLDYNTGMIHPP-------ILEKESSRSDGIKVLTLITADNAFNHRIG"
       },
-      "source_output": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112",
+      "source_output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112",
       "files": [
         {
           "path": "data/src-logan-longest-example/contig.fna",
@@ -133040,32 +133040,32 @@
       },
       "manifest": [
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/config.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/config.json",
           "bytes": 199,
           "sha256": "79c8d4af00bc7c7793117498ad7d3f2e2ef849ac9600b73a6d4a16bd7611e06a"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/launch.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/launch.json",
           "bytes": 813,
           "sha256": "7f878f172c1c874de0c7e9ea322bade53cb6501bf49ffdd7449b58c54be8ccf9"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/restart_provenance.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/restart_provenance.json",
           "bytes": 331,
           "sha256": "35b72b27f30fc53df81165f29b8fb02770c839be1cd09a1b370ee7c7d3757f23"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/assembly/request.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/assembly/request.json",
           "bytes": 2742,
           "sha256": "798a5f1cb90174dbcb7f028b483c3ce352f71f9f7e2a3afe6070e82b70e0b776"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/assembly/summary.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/assembly/summary.json",
           "bytes": 1397,
           "sha256": "ba9e97ccd8b88e488deab4ebf383691cf6ee096a6d881f5194a24b76303e9572"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/assembly/saute.log",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SAUTE_SRC_ERR1700690_515029_20261112_16threads_8B/assembly/saute.log",
           "bytes": 4066,
           "sha256": "1542f86522e9872a986506df916c6f408dfbcab14a455d5ae2ddac9a6da0269b"
         }
@@ -133144,19 +133144,19 @@
       "scope": "Only this query; bulk run cutoff unchanged",
       "manifest": [
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/request.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_ERR1700690_515029_evalue001_20261112_210442/request.json",
           "sha256": "a2a15557da74fa2374d107dd6b506c506a96287390d18619b8466d4656466f03"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/query.faa",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_ERR1700690_515029_evalue001_20261112_210442/query.faa",
           "sha256": "a23fbd95ebecb1450fc2234639b0d36c80b4dc15790b27952eb0ea3bccbe739a"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/hits.tsv",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_ERR1700690_515029_evalue001_20261112_210442/hits.tsv",
           "sha256": "5f099847378a67ee8eccc27b61ff8f54a724981e919e33be7218eea17b380119"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_ERR1700690_515029_evalue001_20261112_210442/summary.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_ERR1700690_515029_evalue001_20261112_210442/summary.json",
           "sha256": "1f9aa664115f17978dbe7b67985bc9e8bb115711b1b8c2b635e97b3d12a387d8"
         }
       ]
@@ -133200,14 +133200,14 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/search_logan_proteins.py",
           "run",
           "--config",
-          "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/config.json"
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/config.json"
         ],
         "started": "2026-11-12T20:51:14-0500",
         "workers": 10,
         "threads_per_worker": 4,
         "selection": "E-value < 0.01 in either search",
         "selected_proteins": 645,
-        "output": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112"
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112"
       },
       "status": "launch_snapshot_not_completion",
       "review_table": {
@@ -133222,27 +133222,27 @@
       },
       "manifest": [
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/config.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/config.json",
           "sha256": "b899a7bee92a3fc6e0bfe49e13b3b0cda13039f8d35cad84da67e8f9e254f0db"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/request.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/request.json",
           "sha256": "f51089e23ed327c33a82558f6749f0d1266529c02e2750906ba4ece07e0bfdc5"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/selection_audit.tsv",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/selection_audit.tsv",
           "sha256": "7186a97624c9cb35baebad1e036ecd71b7d28c775ffb64cb343b826aaca87f5e"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/selected_proteins.tsv",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/selected_proteins.tsv",
           "sha256": "7a2c76f3e3efe013494dd99299891dbca610485e5c1b52c7f2a4ae9199ab238f"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/sequence_input_provenance.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/sequence_input_provenance.json",
           "sha256": "702cfb28ccc485cb31ad282fa24693d538b2856d83b3edcc4e67bcf21bc7a238"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_union_20261112/launch.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_union_20261112/launch.json",
           "sha256": "b047fa63e8ef5f2dd97c282f9201b3ed36480f6605149b1aa76117281511690a"
         }
       ]
@@ -133281,16 +133281,16 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/search_logan_proteins.py",
           "run",
           "--config",
-          "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/config.json"
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_filtered_20261112/config.json"
         ],
         "started": "2026-11-12T20:45:10-0500",
-        "output": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112",
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_filtered_20261112",
         "workers": 10,
         "threads_per_worker": 4,
         "selected_proteins": 625,
         "evalue_selection": 0.01
       },
-      "initial_wrong_scope_job_stopped": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_all_20261112/stopped_wrong_scope.json",
+      "initial_wrong_scope_job_stopped": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_all_20261112/stopped_wrong_scope.json",
       "status": "superseded_by_union_selection",
       "validation": {
         "batch_fixture_tests_passed": 3,
@@ -133299,23 +133299,23 @@
       },
       "manifest": [
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/config.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_filtered_20261112/config.json",
           "sha256": "1d1d2353f14fa1aafd8268b39e6809e1f9719e2d0939f8020572802be5025eab"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/request.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_filtered_20261112/request.json",
           "sha256": "e4ed470e8e71dbc37e3c58e50b6aa18c0d309f21f5a675359325cd52ee2b3edc"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/selection_audit.tsv",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_filtered_20261112/selection_audit.tsv",
           "sha256": "69c30192bd22c084c12019748db2693db0e141f7726e5324eccc6f9793998222"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/selected_proteins.tsv",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_filtered_20261112/selected_proteins.tsv",
           "sha256": "390d09cc06745543c14fdd67f9ebd3cb2dfcb189d149940d26325e5f7cbf842b"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_filtered_20261112/launch.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_filtered_20261112/launch.json",
           "sha256": "d9f1106e0ade185339830161e8e188ea8a9c90ff7540fa1c69b67101da722510"
         }
       ],
@@ -133354,27 +133354,27 @@
       "validation": "All 63 complete FASTA records checked; best record ID and 2401-nt length agree with BLAST; cached BLAST database files rehashed before reuse",
       "manifest": [
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/request.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_SRR5574344_352795_20261112_202521/request.json",
           "sha256": "ebc26ef00576b05c703ff50eefa64aa1e05eb1fbb91d5057535cd7de00062d19"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/query.faa",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_SRR5574344_352795_20261112_202521/query.faa",
           "sha256": "b4554d06e2e2285b1c9123fd6eca1103f2a71b8d532336794bf14828f2c94f52"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/hits.tsv",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_SRR5574344_352795_20261112_202521/hits.tsv",
           "sha256": "98056adc475df855efaa2428978a8bd4c75f6316616523a2d085a1a7c13810ae"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/matching_full_contigs.fna",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_SRR5574344_352795_20261112_202521/matching_full_contigs.fna",
           "sha256": "15067ac42753dc94a4bae0f6b2dcbbfb68fbc5298de26a1c0d7cfd06322f021c"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/best_contig.fna",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_SRR5574344_352795_20261112_202521/best_contig.fna",
           "sha256": "f87cc83ed1af4664b59a42b5597c5779c5efadca32bf80e96605128bff71af67"
         },
         {
-          "path": "/netmnt/vast01/cbb01/tolstoy/LOGAN_cache/searches/SRC_SRR5574344_352795_20261112_202521/summary.json",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/logan/SRC_SRR5574344_352795_20261112_202521/summary.json",
           "sha256": "4d9178b7c421f2dac2860d1989059e4258dbb295b1eef10cdf945041a1ca01a7"
         }
       ]
@@ -133441,19 +133441,19 @@
       "daily_disk_remaining": 10995116277760,
       "manifest": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/result/completion.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/result/completion.json",
           "sha256": "9576ce43941496bd6a1a8535334ca3fd970fda227cb9e7e38de397385268a807"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/individual_page_messages.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/individual_page_messages.json",
           "sha256": "5f56b5a331bb8aa1a89bb7de11dceced475a55356e58ff4c8f3f503242cff240"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/gff_direct_retry_result.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/gff_direct_retry_result.json",
           "sha256": "70ed846312993cc0964461f14a1e7bfee06a0e004d27b67bea34006706e312d3"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/gff_direct_retry_diagnostics.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/gff_direct_retry_diagnostics.json",
           "sha256": "d7214db0c18694707e37e70613197a21de0c813a611817f0c31fe2aa5f18cf4f"
         }
       ]
@@ -133503,23 +133503,23 @@
       "interpretation": "GFF is a fallback, not a prerequisite for direct mapping. Earlier authenticated responses had missing/invalid scaffold identifiers.",
       "manifest": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/config.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/config.json",
           "sha256": "6f87b015ddc4c41ac6c0e4b81ee78e0d85f9adcf4e11800c0f48c3730ec9ea29"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/proteins.tsv",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/proteins.tsv",
           "sha256": "3c984020c04d9307805c9bb4988558793a294ab831853ae50aa2a201897e5c84"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/result/status.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/result/status.json",
           "sha256": "7a85d643d632f7d8694089290a606a846377efbcd54e649108ccb126a21c4f0b"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/request_events.jsonl",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/request_events.jsonl",
           "sha256": "84b7a8b502914e62b49549cc7f38ab98b2c940f8b084a7542dec905e243d13a2"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/previous_mapping_failures.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/direct_mapping_five/previous_mapping_failures.json",
           "sha256": "7c0bde227ae838ac8e9349395ed7aed20b50200f10d8d7e9e292e7b00720e082"
         }
       ]
@@ -133546,7 +133546,7 @@
         "full_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/summary.json",
         "full_manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/manifest.json",
         "provider_root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db",
-        "img_export": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/protein_to_contig.tsv",
+        "img_export": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/all_img_proteins_20261111/protein_to_contig.tsv",
         "imgvr_export": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/protein_to_nucleotide.tsv",
         "imgvr_exact_classes": [
           "Ga",
@@ -133573,7 +133573,7 @@
           "sequence_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/sequences.sqlite"
         },
         "img_diagnostic_tables": [
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv"
         ],
         "missing_proteins": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/data/missing-scaffolds.tsv.gz"
       },
@@ -133985,7 +133985,7 @@
         },
         "img_diagnostics": [
           {
-            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv",
+            "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv",
             "sha256": "1c939a91a6a8a2ecab3d1e5c50aebc0d04f9d7d294858c667eeb2b2d4f0ab18b"
           }
         ]
@@ -133994,7 +133994,7 @@
       "missing_proteins_sha256": "e07ee7f83a7e3a313d53625092acbdd370bba8dcfebf10aeef1511c93e14ec5c"
     },
     "IMG_requested_annotation_followup_20261112": {
-      "workdir": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112",
+      "workdir": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112",
       "scope": "14 known-taxon mapping failures within 54,316 shared search hits",
       "result": {
         "updated": "2026-11-12T17:11:45.844901-05:00",
@@ -134029,57 +134029,57 @@
       "remaining_shared_IMG_unresolved": 2087,
       "manifest": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/config.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/config.json",
           "bytes": 609,
           "sha256": "28006120fde9ca0437724914e3760677881a7619401fc10e3555af4ecb663724"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/repair_plan.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/repair_plan.json",
           "bytes": 2266,
           "sha256": "e93348684bed6139c9ed63831146c3c176137bc92d60935394da83b1c414ef22"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/requested_hits.tsv",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/requested_hits.tsv",
           "bytes": 7702,
           "sha256": "7755b751cd10cbd23d9ca7143f08277536abd3fea271951a14f39c8fe08a5e56"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/restoration_capacity.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/restoration_capacity.json",
           "bytes": 259,
           "sha256": "f023b4523163311b3aef2abc9a0ada9a82c4164feadd29a563b5d1d24762c38b"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/status.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/ready_check/status.json",
           "bytes": 2519,
           "sha256": "a82c396201bbd2b9be482fb9bf6a0625a2c2c697bb209957bc7fb25a0c00a57a"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/summary.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/summary.json",
           "bytes": 408,
           "sha256": "77333aaf3a8284ce185c90cf12f0b8c0244b8e63c8fd7dd1629a494e76dc30fb"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/source_relationships.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/source_relationships.json",
           "bytes": 3640,
           "sha256": "bf2cb673a182380c26062848b1acaa1b1ae7120011aa64e690f0c8e62bd371fe"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/protein_to_contig.tsv",
           "bytes": 14582,
           "sha256": "1c939a91a6a8a2ecab3d1e5c50aebc0d04f9d7d294858c667eeb2b2d4f0ab18b"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/full_contigs.fna",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/ready_check/retrieved/full_contigs.fna",
           "bytes": 14030,
           "sha256": "a19ae3e6193a799b54a3bcba20d508a60fcba481b8d98c9ee6e9d82f8e443a6d"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/cache_import_config.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/cache_import_config.json",
           "bytes": 1233,
           "sha256": "fa208992d863f75ed220507f01b0ecbebdeecee2bc32653add9270dfe7758b75"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/img14_annotation_check_20261112/cache_import_validation.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/img14_annotation_check_20261112/cache_import_validation.json",
           "bytes": 119,
           "sha256": "3dad68faa79eeea78dfb69ee8f9e993a4d65a3aabfea02037c617290ca2028bc"
         }
@@ -134450,7 +134450,7 @@
         "full_summary": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/summary.json",
         "full_manifest": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_full896_no_ranking_20261112_105130/manifest.json",
         "provider_root": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db",
-        "img_export": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/protein_to_contig.tsv",
+        "img_export": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/all_img_proteins_20261111/protein_to_contig.tsv",
         "imgvr_export": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/protein_to_nucleotide.tsv",
         "imgvr_exact_classes": [
           "Ga",
@@ -135041,7 +135041,7 @@
           "full_contigs.fna": "5db22c3a7183c7321ff1077f34447f5af56235ae595beb111ced9e3988dd2559"
         }
       },
-      "img_completion_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/completion.json",
+      "img_completion_path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/all_img_proteins_20261111/completion.json",
       "img_output_checksums_verified": {
         "protein_to_contig.tsv": true,
         "unresolved.tsv": true,
@@ -162337,17 +162337,17 @@
         "translation": false
       },
       "recovered": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/recovered_scaffolds.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/missing21_project_fna_recovery_20261111/recovered_scaffolds.json",
         "sha256": "e45e52a3e7479b9aec00f2369bd654c77882daaae8fadd248ed7dec05473469c",
         "bytes": 14378
       },
       "fasta": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/recovered_full_scaffolds.fna",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/missing21_project_fna_recovery_20261111/recovered_full_scaffolds.fna",
         "sha256": "5a9886d93c0137ddab9eceea52f56c446dc79a4255b159bce25e3badb975fd70",
         "bytes": 18055
       },
       "config": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/job.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/missing21_project_fna_recovery_20261111/job.json",
         "sha256": "b20e35bd712faa51477bd00bc9c288172070a2cf42c1ef6b3d9e16dca25f1020",
         "bytes": 13505
       },
@@ -162531,12 +162531,12 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/retrieve_img_batch.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/all_img_proteins_20261111/job.json"
         ],
         "source_sha256": "9eefd4cdc04f869529ee39f5880f89880e5f80909dc59cc6c4cf27f04ec75a4c"
       },
       "config": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/job.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/all_img_proteins_20261111/job.json",
         "sha256": "cd9d3a93a9012c01ce0072d2768e48a5eb8f9fcb4ed73a7fb4f5192d0254e567",
         "bytes": 17014
       },
@@ -162563,7 +162563,7 @@
             "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
             "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/retrieve_img_batch.py",
             "--config",
-            "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/all_img_proteins_20261111/job.json"
+            "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/all_img_proteins_20261111/job.json"
           ],
           "source_sha256": "a935d6f9cea3a09a942d981adbd135dac29f0135f99494ca567b4cfa57e0156d",
           "reason": "Grouped durable import commits; same inputs and configuration"
@@ -162585,19 +162585,19 @@
         "failure": "HTTPError",
         "http_status": 401
       },
-      "job": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111",
+      "job": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/missing21_project_fna_recovery_20261111",
       "config": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/job.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/missing21_project_fna_recovery_20261111/job.json",
         "bytes": 13505,
         "sha256": "b20e35bd712faa51477bd00bc9c288172070a2cf42c1ef6b3d9e16dca25f1020"
       },
       "original_request": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/request.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/missing21_project_fna_recovery_20261111/request.json",
         "bytes": 14172,
         "sha256": "646abbb233d51c4ac7b85563886da9b26a349a31e293f52242542b604c50e76b"
       },
       "metadata_receipt": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/missing21_project_fna_recovery_20261111/official_scaffold_aliases.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/missing21_project_fna_recovery_20261111/official_scaffold_aliases.json",
         "bytes": 7655,
         "sha256": "7a692aaaf882eaf0c67408ecca238944ad9fce495d82524462887c5ccb62b074"
       },
@@ -163731,7 +163731,7 @@
     },
     "IMG_direct10x3_completed_20261111": {
       "checked": "2026-11-11T15:25:14.208579-05:00",
-      "merged_fasta": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/full_scaffolds.fna",
+      "merged_fasta": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/full_scaffolds.fna",
       "merged_fasta_sha256": "bb99d1424749d3a7533195b07c7c835b2d0bb02e0706e63c1e200220a1cce7df",
       "new_scaffolds": 49404,
       "new_nucleotides": 42271733,
@@ -164041,7 +164041,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_mapped_downloads.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/job.json"
         ],
         "reason": "Resume the frozen direct job using tested cart-free code",
         "unchanged_config_sha256": "3395a5c77abe8d9bbcc94bb115b494dcdd072ea84f19cbab0054aaf03905a695",
@@ -164056,7 +164056,7 @@
       "validation": {
         "tests": 89,
         "result": "passed",
-        "log": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/validation_cart_free_20261111/img-tests.log",
+        "log": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/validation_cart_free_20261111/img-tests.log",
         "log_sha256": "51630a46210bc30acbc8763535e745fe89d0fb4a53d5ed069d7fe38c080135d9"
       },
       "root_status": {
@@ -164073,7 +164073,7 @@
         "updated": "2026-11-11T12:36:14.855185-05:00",
         "active_batch": 3,
         "active_batch_scaffolds": 1000,
-        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/003/download/status.json"
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/003/download/status.json"
       },
       "active_transfer": {
         "started": "2026-11-11T12:35:58.533659-05:00",
@@ -164106,7 +164106,7 @@
         "http_scaffolds_per_request": 10,
         "parallel_requests": 3,
         "complete_batch": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/002/worker.log",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/002/worker.log",
           "scaffolds": 1000,
           "elapsed_seconds": 181.440723,
           "scaffolds_per_minute": 330.6865129720631,
@@ -164135,7 +164135,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_mapped_downloads.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/job.json"
         ],
         "http_export_scaffolds": 10,
         "parallel_requests": 3,
@@ -164151,7 +164151,7 @@
         "cache_exclusion_method": "Exact taxon, scaffold and official full length in the permanent sequence-cache catalogue; objects were validated on publication. No translation. No new cache-object rehash during this catalogue exclusion.",
         "cache_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/sequences.sqlite",
         "original_mapping_manifest": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/requested_scaffolds.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart1000_20261111/requested_scaffolds.json",
           "sha256": "9a3c9ed410dfa2c25944278ad8d3b8e9733f240206af441a30a727096b9cd1f7"
         },
         "pending_sha256": "be4baca92470ffc0f70025ede1eab1eb30ab78a6102c181721e61dffc7970130",
@@ -164171,15 +164171,15 @@
         "updated": "2026-11-11T12:29:25.216853-05:00",
         "active_batch": 1,
         "active_batch_scaffolds": 1000,
-        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/001/download/status.json"
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct10x3_remaining_20261111/batches/001/download/status.json"
       }
     },
     "IMG_cart1000_transition_20261111": {
       "config": {
-        "previous_job": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110",
-        "job_config": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/job.json",
-        "source_snapshot": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/005/snapshot.json",
-        "output": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/transition",
+        "previous_job": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110",
+        "job_config": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart1000_20261111/job.json",
+        "source_snapshot": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/005/snapshot.json",
+        "output": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart1000_20261111/transition",
         "request_deadline_seconds": 600,
         "source_requested": 72081,
         "previously_reported_unavailable": 21,
@@ -164190,9 +164190,9 @@
         "pid": 1025843,
         "command": [
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/transition_cart.py",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart1000_20261111/transition_cart.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart1000_20261111/transition.json",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart1000_20261111/transition.json",
           "--scripts",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust"
         ]
@@ -164216,7 +164216,7 @@
       "cart_capacity": 5000,
       "probe": {
         "started": "2026-11-11T11:19:49.274639-05:00",
-        "requested_file": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/004/upload_scaffolds_5000.txt",
+        "requested_file": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/004/upload_scaffolds_5000.txt",
         "file_sha256": "8a373386278fcecdae61146a440a3246064067178d022e8014f89570d08e5d6c",
         "file_rows": 5000,
         "cart_capacity": 5000,
@@ -164230,7 +164230,7 @@
         "verified_scaffolds": 2900,
         "complete": false
       },
-      "receipt_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/004/bulk_upload_receipt.json",
+      "receipt_path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/004/bulk_upload_receipt.json",
       "receipt_sha256": "9182a131e11a182ea9860861ec374af97cab66edcafe84b1144270e870361208",
       "interpretation": "Full-file submission unconfirmed; immediate exact membership remained 2900. Reconcile before retry; do not infer acceptance from HTTP 200.",
       "followup": "Fresh cart GET exceeded its configured 90-second deadline. The detached controller resumed with exact membership reconciliation and bounded retries.",
@@ -164241,7 +164241,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
         ],
         "script_sha256": "094d541f18fada7b08e6fb380515deede32705f7812dcb6ab5d1d8eafed990f5",
         "cart_upload_size": 5000,
@@ -164266,7 +164266,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
         ],
         "script_sha256": "868d3ecf24b583a5d98ac33b53b2ff8277aff47a8ab8d79c2abe2705685bc1b1",
         "reason": "User requested checking connection and retrying stopped batch 2; existing verified DNA and cart snapshot reused"
@@ -164278,7 +164278,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
         ],
         "script_sha256": "094d541f18fada7b08e6fb380515deede32705f7812dcb6ab5d1d8eafed990f5",
         "source_settings_sha256": "f90d730ecf210781179a06847167ab9759e61225fa5bd4fb3a8815a18ecb047c",
@@ -164411,7 +164411,7 @@
         "updated": "2026-11-11T10:13:57.122451-05:00",
         "active_cart_batch": 3,
         "active_batch_scaffolds": 5000,
-        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/003/download/status.json",
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/003/download/status.json",
         "cart_entries_present": 1200,
         "cart_entries_to_add": 5000
       },
@@ -164631,62 +164631,62 @@
       "validation": "101 IMG fixture tests passed (including protection against older observations overwriting newer dated missing-source records), including mixed/all-missing exports, exact-message-only classification, mismatched identity/invalid nucleotide rejection, real isolated-worker result serialization, missing-report durability before cleanup, no-refetch resume, deduplicated common list, and valid/missing counts through cart rotation and final aggregation. Live batch 2 passed the former failure point, completed 4979 valid and 21 unavailable outcomes, cleared 5000 selections and began filling batch 3.",
       "artifacts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/connection_check_20261111.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/connection_check_20261111.json",
           "bytes": 162,
           "sha256": "3720c13181bb210356e80ac2ec9d6e132064c211370cf1b64f6e5fcfe03514dc"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/resume_launch_20261111.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/resume_launch_20261111.json",
           "bytes": 618,
           "sha256": "ed991a81c68b4a3ba83615cbaf944d33bc12e7ed8b28785e5a63ba1b9894bcf0"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/resume_skip_missing_20261111.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/resume_skip_missing_20261111.json",
           "bytes": 800,
           "sha256": "0a3ff3d0e893465624168fb24fc111492364b78bc63d37eea5b5a07f718bee7e"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json",
           "bytes": 5695,
           "sha256": "df41318c51505531d3012040fd25f6c1d56f9203878544694e1d68695ce30b69"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/validation_20261111/provider-tests.log",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/validation_20261111/provider-tests.log",
           "bytes": 57737,
           "sha256": "cbcb55b3f6d4c7d7229d6ea57863df50ccfb904bb9ec0d21d16c197497ee4867"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/validation_20261111/missing-fasta-tests.log",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/validation_20261111/missing-fasta-tests.log",
           "bytes": 8750,
           "sha256": "271ce466956ed97d1f6d570e73cf0564abf6269d59e11aa61ef17bb03acb75f0"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/invalid_export_probe_20261111/classified_result.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/invalid_export_probe_20261111/classified_result.json",
           "bytes": 3158,
           "sha256": "084e74a919fe6ff3f36665f3ccc42fa8726b3780b63410504748c176d1a3e4bf"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/download_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/download_verified.json",
           "bytes": 499,
           "sha256": "65e085127cc2066a177fbd7ee8a04930df5c3ff152d7590ad048bf0b1396a266"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/cart_cleanup_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/cart_cleanup_verified.json",
           "bytes": 217,
           "sha256": "261eb8f81300d17b956d931f23edeae5e3fcd6a3fce683e05e9e7ff924c5f17e"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/unavailable_scaffolds.tsv",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/002/download/unavailable_scaffolds.tsv",
           "bytes": 3958,
           "sha256": "25b92d9dbb2de814833f0fb1b3933c1fb83fec66c07a7d9aa55eac316e7d5398"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_fasta_policy_20261111/fasta_not_found.snapshot.tsv",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_fasta_policy_20261111/fasta_not_found.snapshot.tsv",
           "bytes": 3958,
           "sha256": "25b92d9dbb2de814833f0fb1b3933c1fb83fec66c07a7d9aa55eac316e7d5398"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_fasta_policy_20261111/progress_snapshot.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_fasta_policy_20261111/progress_snapshot.json",
           "bytes": 981,
           "sha256": "8688320b8bc24aa78ce431535241a97df2d1341b15e6cc347c4dc1fe51941778"
         },
@@ -165613,7 +165613,7 @@
         "updated": "2026-11-10T23:13:55.274622-05:00",
         "active_batch": 1,
         "active_batch_scaffolds": 5000,
-        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_direct5000_20261110/batches/001/download/status.json",
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_direct5000_20261110/batches/001/download/status.json",
         "reason": "User requested clearing the cart, loading 5000 scaffolds and downloading through the cart; cached DNA retained"
       },
       "counting_note": "550 verified trial contigs = ten shared-cache records from initial probe + 540 new HTTP exports; do not add the ten probe records again. Cache before trial was 1707 requested scaffolds; updated requested-scaffold cache is 2257.",
@@ -165641,17 +165641,17 @@
       "validation": "Every returned FASTA ID, full length and nucleotide alphabet checked. No translation/AA validation performed. Optional runner validates official manifest SHA256 and selected tuples before any request; fixture asserts no cart GET or mutation.",
       "artifacts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/result.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/result.json",
           "bytes": 270,
           "sha256": "df3410c2e9e0d258c6da9853899bc09f16ff618c1440626646f6886bd8f178f5"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/full_scaffolds.fna",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/full_scaffolds.fna",
           "bytes": 12347,
           "sha256": "dadd55bf1df0334c56bdd93ce5ad072bcbd2dc8b45049b0df6c4d713bc25bb5d"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/request.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/transfers/all_current_cart_20261110/direct_export_probe/request.json",
           "bytes": 4131,
           "sha256": "292b0bfb874ca64cc781f11213ff7387d529a1c9f43da3b6db3127794834c1f2"
         },
@@ -165696,8 +165696,8 @@
         "reused_project_sources": 0
       },
       "current_job_config": {
-        "output": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110",
-        "entries": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
+        "output": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110",
+        "entries": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
         "mapping_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_contig_mappings.sqlite",
         "project_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/cache.sqlite",
         "cached_result_fastas": [
@@ -165719,10 +165719,10 @@
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261106/full_contigs.fna",
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261107/full_contigs.fna",
           "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/host_scaffolds/full_contigs.fna",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/full_contigs.fna",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_download_20261109/download/full_scaffolds.fna",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/cart5000_20261110/full_scaffolds.fna"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/result/full_contigs.fna",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_download_20261109/download/full_scaffolds.fna",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/transfers/cart5000_20261110/full_scaffolds.fna"
         ],
         "cached_imgvr_fastas": [
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261109/viral_records.fna"
@@ -165753,7 +165753,7 @@
             60,
             120
           ],
-          "request_log": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/request_events.jsonl",
+          "request_log": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/request_events.jsonl",
           "scaffold_cache_database": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/sequences.sqlite",
           "scaffold_cache_objects": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/objects",
           "cache_timeout_seconds": 30,
@@ -165770,7 +165770,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json"
         ],
         "script_sha256": "868d3ecf24b583a5d98ac33b53b2ff8277aff47a8ab8d79c2abe2705685bc1b1",
         "cart_capacity": 5000,
@@ -165798,7 +165798,7 @@
         "updated": "2026-11-10T23:25:56.843727-05:00",
         "active_cart_batch": 1,
         "active_batch_scaffolds": 5000,
-        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/001/download/status.json",
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cart_batches/001/download/status.json",
         "cart_entries_present": 400,
         "cart_entries_to_add": 5000
       },
@@ -165868,37 +165868,37 @@
       "globus_finding": "No documented arbitrary Scaffold Cart-to-Globus route found. Data Portal Globus staging takes stored file IDs; absence of documentation does not prove an internal integration cannot exist.",
       "artifacts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/queue_plan.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/queue_plan.json",
           "bytes": 450,
           "sha256": "cbd67850d0b014a74b538f9e323d8c7c25db5addead48f78a6cbbe29d6cd1f12"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/job.json",
           "bytes": 5561,
           "sha256": "3bbbff20fe0dde36db024404e325d6be58c71c04a02a5ec2b20c66ff9f2cecca"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_scaffolds.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/missing_scaffolds.json",
           "bytes": 12156925,
           "sha256": "99e124de3a4fe11c7ed481cd191eccc07fe861dcfce3d3afc1430455e42c907a"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/empty_cart_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/empty_cart_verified.json",
           "bytes": 173,
           "sha256": "29b37387315fb53b3d9408eb04828a317f0d209193b5a273e8fb00a8bc61068a"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cleanup_chunk_results.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/cleanup_chunk_results.json",
           "bytes": 1196,
           "sha256": "d4b0bf13d0fd99f7976ba095081484a00bb6b54ee02ba79c81f4e5b9bdc1f779"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/launch.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/launch.json",
           "bytes": 592,
           "sha256": "31f6a623ec58496628286daa3cb847472a1ec4a5aa0f5cad046ac4fd02153101"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/initial_filling_progress.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_cart5000_restart_20261110/initial_filling_progress.json",
           "bytes": 914,
           "sha256": "36305a54aa28e1c7be973ce4ab4cc46b584558af9b6b01ee9a3ae314908ce427"
         },
@@ -165925,7 +165925,7 @@
       "scope": "Full official scaffold lengths for the completed known-taxon 73420-protein mapping input; deduplicate by exact taxon/scaffold, include cached and pending DNA records",
       "mapping_length_field": "ScaffoldLength from the official expanded IMG table, validated as a positive integer and retained as length in the permanent relationship cache and frozen scaffold queue",
       "receipt": {
-        "input": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
+        "input": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
         "input_sha256": "8c19389930a55dee049d9326ee535811836d37ef4ed0d49d61c5785675655561",
         "counting_unit": "Distinct (taxon, scaffold) pair, deduplicated; full official nucleotide length",
         "stats": {
@@ -166072,9 +166072,9 @@
         "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/IMG_mapped_scaffold_lengths.png",
         "output_sha256": "150017220d0d69642f496f57474666a74fa6442f6b7d97a8919cee391d2ee595",
         "config": {
-          "input": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
+          "input": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
           "output_png": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/figures/IMG_mapped_scaffold_lengths.png",
-          "receipt": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/analysis/length_histogram/receipt.json",
+          "receipt": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/analysis/length_histogram/receipt.json",
           "histogram_bins": 60,
           "count_scale": "log",
           "percentiles": [
@@ -166154,7 +166154,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/run_img_scaffold_downloads.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/job.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/job.json"
         ],
         "script_sha256": "868d3ecf24b583a5d98ac33b53b2ff8277aff47a8ab8d79c2abe2705685bc1b1",
         "reason": "Apply total 90-second request deadline, bounded retries, and truncated-page rejection"
@@ -166180,7 +166180,7 @@
         "updated": "2026-11-10T20:01:59.753223-05:00",
         "active_cart_batch": 1,
         "active_batch_scaffolds": 25000,
-        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/cart_batches/001/download/status.json",
+        "transfer_status": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/cart_batches/001/download/status.json",
         "cart_entries_present": 1300,
         "cart_entries_to_add": 23800
       },
@@ -166207,42 +166207,42 @@
       },
       "artifacts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/all_mapped_scaffolds.json",
           "bytes": 12551465,
           "sha256": "8c19389930a55dee049d9326ee535811836d37ef4ed0d49d61c5785675655561"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/missing_scaffolds.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/missing_scaffolds.json",
           "bytes": 12252687,
           "sha256": "e61dadbe1927e2fba376ea95874fdcc71d37d76689861a31bb6235189d111887"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/input_summary.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/input_summary.json",
           "bytes": 927,
           "sha256": "7f2a9dd97b63d6cd70451f7b2a9ed7a00c8105817ba3899a4a34abc1f40d6d04"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/queue_plan.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/queue_plan.json",
           "bytes": 452,
           "sha256": "c314cbbc5b62524d7da12e08f7c2fe397ebcb374821383e5c3884ed08c8a0f28"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/request.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/request.json",
           "bytes": 5730,
           "sha256": "ee3c948cfcedcaddd7c61c4c7d5d261f58df1a46aaa90494be68dab51ffd984e"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/job.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/job.json",
           "bytes": 5528,
           "sha256": "cd5805e33fa28a203d9f37d15d1d4992abd8b4a9e2d4db8683ccfbd810e26a82"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/launch.current.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/launch.current.json",
           "bytes": 576,
           "sha256": "da6f27cb82cfbfda93b1b3400d7cf583bc9041d7d9b401fd7d70033fa0da090d"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/jobs/mapped_73420_20261110/first_cart_progress.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/jobs/mapped_73420_20261110/first_cart_progress.json",
           "bytes": 902,
           "sha256": "586181460b038c5bd540d7023a8d442d09c67a511f13a0a78ee51a20347cdbe6"
         },
@@ -166361,11 +166361,11 @@
       "note": "A completed full-scaffold acquisition, separate from the later 73420-protein mapping pass.",
       "receipts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/cart5000_20261110/download_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/transfers/cart5000_20261110/download_verified.json",
           "sha256": "864a4e55af4468f7a13b748bfd30c542475994a8371846f8f7d51683ba908385"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffolds/transfers/cart5000_20261110/cart_cleanup_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffolds/transfers/cart5000_20261110/cart_cleanup_verified.json",
           "sha256": "c48884430e35b32675936f818bd60ae2e9f17d10af6afcf4c276b18715078474"
         }
       ]
@@ -168611,12 +168611,12 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/map_img_requested_proteins.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/job.skip_unmapped.json",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/job.skip_unmapped.json",
           "--resume"
         ],
         "launched": "2026-11-10T16:20:17.965502-05:00",
         "continued_from_processed_proteins": 7416,
-        "unmapped_output": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/result/unmapped_proteins.tsv"
+        "unmapped_output": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/result/unmapped_proteins.tsv"
       },
       "behavior": "Missing/unverifiable per-protein scaffold mappings are reported and skipped; authentication, exhausted transport retries, missing table/schema and persistence failures remain fatal.",
       "tests": "4 batch-mapping tests, 2 checkpoint/report-resume tests and 3 permanent-cache tests passed",
@@ -168797,7 +168797,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/map_img_requested_proteins.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/job.parallel3x50.json",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/job.parallel3x50.json",
           "--resume"
         ],
         "launched": "2026-11-10T15:54:37.467348-05:00",
@@ -168809,15 +168809,15 @@
       "validation_tests": "4 batch mapping tests and 1 checkpoint/resume test passed",
       "receipts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/parallel_3x50_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/parallel_3x50_verified.json",
           "sha256": "1935dea859e4944e9505c3e414bb3685427f3bd7227c15513afd9acfbceae12c"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/launch.parallel3x50.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/launch.parallel3x50.json",
           "sha256": "baf4d01161b376be25aadc91ff9d6941e4cd72c8d80130da6880bc9937474f25"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/single_batch_final_checkpoint.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/single_batch_final_checkpoint.json",
           "sha256": "f28ada144ed3e2a4ef27189b7009569d51f3ad68c143f9b61fa498b1ea77d9ed"
         }
       ]
@@ -168838,7 +168838,7 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/map_img_requested_proteins.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/job.optimized.json",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/job.optimized.json",
           "--resume"
         ],
         "launched": "2026-11-10T15:49:20.651227-05:00",
@@ -168849,15 +168849,15 @@
       "tests": "3 batch-mapping tests, 1 checkpoint/resume upgrade test, 3 existing permanent-mapping tests passed",
       "receipts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/batch_mapper_50_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/batch_mapper_50_verified.json",
           "sha256": "c6c7dfc794b2b0a1848eed091c28863b1b1b32198db9d63dc8fce9a89c2c0e8f"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/launch.optimized.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/launch.optimized.json",
           "sha256": "d510e791f4465a7132c66d3b54ebd7e3e0645b9d2aa5132ca1f9514b2c894ca5"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/map_known_taxon_73420_20261110/individual_detail_final_checkpoint.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/map_known_taxon_73420_20261110/individual_detail_final_checkpoint.json",
           "sha256": "7fc5b4204e8d9c3d051e8ae05903db097496a6c2d21f92fd9dec97fe1820d6d2"
         }
       ]
@@ -168878,27 +168878,27 @@
       "scope": "Previously mapped requested proteins; no production switch; no cart mutation",
       "receipts": {
         "expanded_table_request.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_request.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/expanded_table_request.json",
           "sha256": "e1b8d3323a09b21f39ded8ac87085b7054d017ff89f4c2f810d1b94130ca855c"
         },
         "expanded_table_response.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_response.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/expanded_table_response.json",
           "sha256": "ed649ceacc3bd4e6c3203161310a02a4ac228b00efb4c69699e2d449e3050f0a"
         },
         "expanded_table_three_records.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_three_records.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/expanded_table_three_records.json",
           "sha256": "8b9a739f269967b8a5dbc4e14d5105209fa8358b44506eb3953abcbbeb63599a"
         },
         "expanded_table_24_request.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_24_request.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/expanded_table_24_request.json",
           "sha256": "5af8f499b3f27fcb1c2aecd02cfa9337e069546a421aa217bd8f7c6fc0da1e22"
         },
         "expanded_table_24_records.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_24_records.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/expanded_table_24_records.json",
           "sha256": "eb4d78ee0ea0c0fec6cf16bcdec6b74a6ee486fd90d1de9d96823fb867fd3137"
         },
         "expanded_table_24_verified.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/IMG_core_requests_20261110/expanded_table_24_verified.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/IMG_core_requests_20261110/expanded_table_24_verified.json",
           "sha256": "5ef63f143bc4df70a63e0918112c0f90b2fbbdccd7302952da6a3153cea39776"
         }
       }
@@ -168971,7 +168971,7 @@
             "resolved_rows": 2382
           },
           {
-            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/protein_to_contig.jsonl",
+            "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/result/protein_to_contig.jsonl",
             "sha256": "bca4bb70d7657ee81a87dcc26d39a7f0c6e67cd0cb4eaeb6eb22cc882baafc39",
             "rows_read": 2000,
             "resolved_rows": 2000
@@ -169049,7 +169049,7 @@
             "resolved_rows": 1
           },
           {
-            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/result/protein_to_scaffold.jsonl",
+            "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/result/protein_to_scaffold.jsonl",
             "sha256": "2504bf805550d2c9514129d251d934ff0d8d685b800c4d0ba68cc58597b1b499",
             "rows_read": 3477,
             "resolved_rows": 3477
@@ -169245,13 +169245,13 @@
           "test_img_gene_cart.py:5"
         ]
       },
-      "request_log_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/request_events.jsonl",
+      "request_log_path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/request_events.jsonl",
       "config": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/job.retry_20261110_111914.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/job.retry_20261110_111914.json",
         "sha256": "065a202f6b5f7919bff477b431d0c5529970c18afed6ae9c010a9cb7f7429a97"
       },
       "resume_checkpoint": {
-        "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/resume_checkpoint_20261110_111914.json",
+        "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/resume_checkpoint_20261110_111914.json",
         "sha256": "5349a720674b86787925b36aa5546bcb39a83b99f3cbc988326f274cd44d13fe"
       }
     },
@@ -169281,15 +169281,15 @@
       "cart_modified": false,
       "receipts": {
         "request.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/request.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/request.json",
           "sha256": "060c39fbc601cf37e9d4ace39207968759572f0bfea3ef83fb6f41e144f09287"
         },
         "results.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/results.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/results.json",
           "sha256": "a3513039f66a48b2d54e804f85a36c3852a69d0174d5531ec357f051e26d2666"
         },
         "parallel_results.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/parallel_results.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/diagnostics/network_error_20261110_111339/parallel_results.json",
           "sha256": "30b2ff37ed1d9e2d054bb6f01df87e6cd125ac8598905f120e4592fdb4cd4284"
         }
       }
@@ -169382,7 +169382,7 @@
       "still_missing": 0,
       "reupload_needed": false,
       "provider_side_root_cause_established": false,
-      "receipt": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/cart_reconcile_before_retry.json"
+      "receipt": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/cart_reconcile_before_retry.json"
     },
     "IMG_mapping_concurrency_benchmark_20261110": {
       "initial": {
@@ -169485,56 +169485,56 @@
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/.venv/bin/python",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/prepare_img_scaffold_cart.py",
           "--config",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/job.parallel.json"
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/job.parallel.json"
         ],
         "mapping_workers": 24,
         "script_sha256": "3a0b22266a9d41c7fd10ad69744527c2e9d0c3b572311ccfd7f522172c3befb5",
         "mapper_sha256": "b39a8177b86bb705e180d6e707ae5eea5ca9cadc6d6b2b7ba6f1889ec16623b0",
-        "resume_checkpoint": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_upgrade_checkpoint.json"
+        "resume_checkpoint": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_upgrade_checkpoint.json"
       },
       "artifacts": {
         "parallel_benchmark/job.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark/job.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_benchmark/job.json",
           "bytes": 1235,
           "sha256": "e9db7d84b6fa6f26bc5c9a912d5e6399e642ad16212d4b96024483418561b884"
         },
         "parallel_benchmark/samples.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark/samples.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_benchmark/samples.json",
           "bytes": 9390,
           "sha256": "b02628f7e73ae2f3b73722cad6e8c784d0ad24bf40e21cdf2e1ed2ddc34b653d"
         },
         "parallel_benchmark/completion.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark/completion.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_benchmark/completion.json",
           "bytes": 1467,
           "sha256": "2dcaf611ad3b39dafc6e43ed3e338c8cfd5b006258197a69855df21aab78e8db"
         },
         "parallel_benchmark_sustained/job.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/job.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/job.json",
           "bytes": 1242,
           "sha256": "3d63ac30ec0a9e117676efdcd5bf4abc4e86005a8acfeaeb6d614e767d6dcd55"
         },
         "parallel_benchmark_sustained/samples.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/samples.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/samples.json",
           "bytes": 37572,
           "sha256": "4f8cc8d96b522a78b5d41a9b89adc4bd244bc0f90ba97500dce96d8152fdb068"
         },
         "parallel_benchmark_sustained/completion.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/completion.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_benchmark_sustained/completion.json",
           "bytes": 946,
           "sha256": "da4a4a4a3e48062a138bf0e9f5877f6e597c61ddff873a40a871b234aca50922"
         },
         "parallel_upgrade_checkpoint.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/parallel_upgrade_checkpoint.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/parallel_upgrade_checkpoint.json",
           "bytes": 339,
           "sha256": "c0c9f22ae82ae81f7aad79202b69a1d8587961a077fae1a6f87035a5c299da36"
         },
         "job.parallel.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/job.parallel.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/job.parallel.json",
           "bytes": 1079,
           "sha256": "753bf07384a5bcda46a36f2084a7b117436712209b4f3ff363a3268b29572334"
         },
         "launch.parallel.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/scaffold_cart_next5000_20261110/launch.parallel.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_next5000_20261110/launch.parallel.json",
           "bytes": 670,
           "sha256": "3ccf28bc8d605966a3760a9b5dbefd94d8cc7d4f2280ec91a85d787673acd378"
         }
@@ -169592,7 +169592,7 @@
         "nucleotides": 5491740,
         "reused_already_downloaded_contigs": 1217,
         "new_downloads": 0,
-        "fasta": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
+        "fasta": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
         "fasta_sha256": "ab7c7a7e4437fd0feea2fa3315713caa07e748f4875717f91733723dcca8a396",
         "cart_modified": false
       },
@@ -169603,57 +169603,57 @@
       },
       "artifacts": {
         "proteins.tsv": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/proteins.tsv",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/proteins.tsv",
           "bytes": 251571,
           "sha256": "b9544d99462f305f5fb8f79073b028f74d28c4761ddccc4868f733049a7c12de"
         },
         "job.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/job.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/job.json",
           "bytes": 806,
           "sha256": "6e57ecfd93634c4d3cf795f2bb22a9317255cdd5978971256e678034d056c0e5"
         },
         "launch.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/launch.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/launch.json",
           "bytes": 416,
           "sha256": "e2b24c3a2b91eeb4fdcbdcc3243c14d3229608e626ab04b8d77edf80720c87be"
         },
         "result/request.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/request.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/result/request.json",
           "bytes": 944,
           "sha256": "47949a10bcdadc17b2cd47a53dd978694a9c084100bc436e0fced80cb1a48215"
         },
         "result/completion.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/completion.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/result/completion.json",
           "bytes": 676,
           "sha256": "e53a841cfdcbd7cd816de2eb212683380f29da1401a4789adb26ba4381a91a19"
         },
         "result/full_contigs.fna": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/full_contigs.fna",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/result/full_contigs.fna",
           "bytes": 8171614,
           "sha256": "f08207c671e9fcb7dda6f88ef88b86c9c9a50d5b286bbd8487f4d101bdba2095"
         },
         "result/protein_to_contig.jsonl": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/result/protein_to_contig.jsonl",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/result/protein_to_contig.jsonl",
           "bytes": 1736939,
           "sha256": "bca4bb70d7657ee81a87dcc26d39a7f0c6e67cd0cb4eaeb6eb22cc882baafc39"
         },
         "current_cart_download/cart_snapshot.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/cart_snapshot.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/current_cart_download/cart_snapshot.json",
           "bytes": 184474,
           "sha256": "8d170a39eee006049c610eb2ff4105d1fec48e05cc2283be35df25d9eb0d49da"
         },
         "current_cart_download/full_contigs.fna": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
           "bytes": 5598153,
           "sha256": "ab7c7a7e4437fd0feea2fa3315713caa07e748f4875717f91733723dcca8a396"
         },
         "current_cart_download/verification.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/verification.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/current_cart_download/verification.json",
           "bytes": 439,
           "sha256": "59f27d56261b335b3648d3f81dffd6c74072c59be46d6f39a3559e8f25d6db87"
         },
         "current_cart_download/cart_cleanup.json": {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/protein_2000_contigs_20261110/current_cart_download/cart_cleanup.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/current_cart_download/cart_cleanup.json",
           "bytes": 111,
           "sha256": "c07eebf150e9703bc4039b010226fcb8828ff999576b997d8ad64d30388c4abd"
         }
@@ -170486,7 +170486,7 @@
         }
       ],
       "mapping_file": {
-        "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107/matches.parquet",
+        "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership/matches.parquet",
         "bytes": 1065708926,
         "rows": 46522214,
         "sha256": "23dab8f2bd61fe1e27ffd3ff7ecd0e25e2820d2d9c0c5f002c620c76a7cea237"
@@ -170682,7 +170682,7 @@
             "release": "IMG_VR_2022-12-19_7",
             "include_candidates": true,
             "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
-            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
+            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership",
             "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
             "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
             "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
@@ -170781,7 +170781,7 @@
             "release": "IMG_VR_2022-12-19_7",
             "include_candidates": true,
             "nucleotide_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/indexes/IMG_VR_2022-12-19_7",
-            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107",
+            "protein_index": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership",
             "nucleotide_receipt_sha256": "f9dfe6d096926dcba5df1562b259c6902eecff5e3c17b7dd9cbc40c270a004ff",
             "protein_receipt_sha256": "7f9a4425d9e3223a157c82a92d4513242875a87d09ee2d5fb2ed1d60ee1ee991",
             "img_cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache"
@@ -175220,7 +175220,7 @@
               },
               {
                 "role": "protein index receipt",
-                "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership_20261107/protein_index_ready.json",
+                "path": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache/catalogue/deepclust_membership/protein_index_ready.json",
                 "compute_sha256": true,
                 "state": "present",
                 "bytes": 522,

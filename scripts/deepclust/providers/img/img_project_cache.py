@@ -205,12 +205,10 @@ class ProjectCache:
             return version, object_path, False
 
     def link(self,project,version,path,name,role):
+        # The files table retains the actual object path; project membership is
+        # represented in SQLite without a second filesystem path or link.
         self.db.execute('INSERT OR IGNORE INTO project_files VALUES (?,?,?)',(project,version,role))
         self.db.commit()
-        directory=self.root/'projects'/project/'files'
-        directory.mkdir(parents=True,exist_ok=True)
-        target=directory/(version[:12]+'__'+Path(name).name)
-        if not target.exists():target.symlink_to(path)
 
     def cached_source_pair(self, alias):
         """Return a compatible cached annotation/assembly pair, without indexing.

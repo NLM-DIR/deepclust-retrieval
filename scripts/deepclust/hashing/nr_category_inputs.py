@@ -26,15 +26,16 @@ ROOT=Path(__file__).resolve().parents[3]
 
 def prepare_taxonomy(config):
     settings=config['taxonomy'];cache=Path(settings['cache_dir']);cache.mkdir(parents=True,exist_ok=True)
+    source=Path(settings['source_dir']);source.mkdir(parents=True,exist_ok=True)
     lock=(cache/'.prepare.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX)
-    identity={k:v for k,v in settings.items() if k!='cache_dir'}
+    identity={k:v for k,v in settings.items() if k not in ('cache_dir','source_dir')}
     ready=cache/'ready.json'
     if ready.exists():
         saved=json.loads(ready.read_text())
         if saved['settings']!=identity:raise ValueError('Taxonomy rules changed; use a separate cache')
         if fingerprint(cache/'taxid_category.uint8')!=saved['lookup']:raise ValueError('Taxonomy lookup changed')
         return saved
-    archive=cache/'taxdump.tar.gz';download=cache/'download.json'
+    archive=source/'taxdump.tar.gz';download=source/'download.json'
     if not download.exists():
         checksum=requests.get(settings['md5_url'],timeout=config['request_timeout']);checksum.raise_for_status()
         expected=checksum.text.split()[0]
@@ -55,23 +56,23 @@ def prepare_taxonomy(config):
     receipt=json.loads(download.read_text())
     if hashlib.file_digest(archive.open('rb'),'md5').hexdigest()!=receipt['md5']:raise ValueError('Cached taxonomy archive corrupt')
     wanted={'nodes.dmp','names.dmp','merged.dmp','delnodes.dmp'}
-    with tarfile.open(archive,'r:gz') as source:
-        for member in source:
+    with tarfile.open(archive,'r:gz') as tar:
+        for member in tar:
             if member.name not in wanted:continue
             if not member.isfile():raise ValueError('Taxonomy member is not a regular file')
-            if not (cache/member.name).exists():
-                target=cache/member.name;partial=target.with_name(target.name+'.partial')
-                with source.extractfile(member) as stream,partial.open('wb') as out:shutil.copyfileobj(stream,out)
+            if not (source/member.name).exists():
+                target=source/member.name;partial=target.with_name(target.name+'.partial')
+                with tar.extractfile(member) as stream,partial.open('wb') as out:shutil.copyfileobj(stream,out)
                 partial.replace(target)
     for name in wanted:
-        if not (cache/name).exists():raise ValueError('Missing taxonomy member '+name)
+        if not (source/name).exists():raise ValueError('Missing taxonomy member '+name)
     maximum=0
     for name in ['nodes.dmp','merged.dmp']:
-        with (cache/name).open('rb') as stream:
+        with (source/name).open('rb') as stream:
             for line in stream:maximum=max(maximum,int(line.split(b'|',1)[0]))
     if maximum>settings['max_taxid']:raise ValueError('Taxonomy ID limit exceeded')
     parents=array('I',[0])*(maximum+1);present=bytearray(maximum+1)
-    with (cache/'nodes.dmp').open('rb') as stream:
+    with (source/'nodes.dmp').open('rb') as stream:
         for line in stream:
             fields=line.split(b'|');taxid=int(fields[0]);parent=int(fields[1]);parents[taxid]=parent;present[taxid]=1
     anchors={int(t):int(v['category']) for t,v in settings['anchors'].items()}
@@ -83,7 +84,7 @@ def prepare_taxonomy(config):
             if cursor==parents[cursor]:break
             cursor=parents[cursor]
     names={};excluded=set()
-    with (cache/'names.dmp').open('rb') as stream:
+    with (source/'names.dmp').open('rb') as stream:
         for line in stream:
             fields=[x.strip() for x in line.split(b'|')]
             if fields[3]!=b'scientific name':continue
@@ -109,7 +110,7 @@ def prepare_taxonomy(config):
     for taxid in ambiguous:
         if taxid not in anchors or taxid==settings['eukaryota_taxid']:classes[taxid]=0
     merged={}
-    with (cache/'merged.dmp').open('rb') as stream:
+    with (source/'merged.dmp').open('rb') as stream:
         for line in stream:
             fields=line.split(b'|');merged[int(fields[0])]=int(fields[1])
     for old,new in merged.items():

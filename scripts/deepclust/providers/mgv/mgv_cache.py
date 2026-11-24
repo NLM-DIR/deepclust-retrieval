@@ -35,15 +35,13 @@ def report(root,**values):
 
 
 def adopt(cache,project,source,url,name,index=None):
-    """Keep an independent hard link to already downloaded, verified-source bytes."""
+    """Copy already downloaded, verified-source bytes into the object cache."""
     source=Path(source);size=source.stat().st_size;sha=digest_file(source)
     target=cache.root/'objects'/sha
     if not target.exists():
-        try:os.link(source,target)
-        except OSError:
-            temp=Path(str(target)+'.partial');shutil.copyfile(source,temp)
-            if digest_file(temp)!=sha:raise ValueError('Local catalogue adoption checksum mismatch')
-            temp.replace(target)
+        temp=Path(str(target)+'.partial');shutil.copyfile(source,temp)
+        if digest_file(temp)!=sha:raise ValueError('Local catalogue adoption checksum mismatch')
+        temp.replace(target)
     elif digest_file(target)!=sha:raise ValueError('Existing catalogue object is corrupt')
     version=hashlib.sha256((url+'::'+str(size)).encode()).hexdigest()
     cache.db.execute('INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -52,8 +50,7 @@ def adopt(cache,project,source,url,name,index=None):
     if index:
         destination=Path(str(target)+'.index.sqlite')
         if not destination.exists():
-            try:os.link(index,destination)
-            except OSError:shutil.copyfile(index,destination)
+            shutil.copyfile(index,destination)
     return version,target
 
 
@@ -95,12 +92,10 @@ def build_database(root,paths):
 def prepare(args):
     args.cache.mkdir(parents=True,exist_ok=True)
     cache=ProjectCache(args.cache);project=cache.project(RELEASE,metadata=dict(release=RELEASE,source_url=MGV_BASE))
-    catalogue=args.cache/'catalogue';catalogue.mkdir(exist_ok=True);paths={}
+    paths={}
     for name,size in FILES.items():
         report(args.cache,stage='downloading_metadata',file=name,expected_bytes=size)
         version,path,reused=cache.fetch(project,MGV_BASE+name,MGV_BASE+name,name,'metadata',size)
-        link=catalogue/name
-        if not link.exists():link.symlink_to(path)
         paths[name]=path
     url=MGV_BASE+'mgv_contigs.fna';report(args.cache,stage='preparing_nucleotide_catalogue')
     if args.adopt_fasta:

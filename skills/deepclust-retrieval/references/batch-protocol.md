@@ -43,6 +43,9 @@ Do not use a local-scratch database for a VAST performance comparison.
 
 ## Cache directory names
 
+The user requires no symbolic links or hard links in caches. Update consumers to use the
+actual location when relocating data; do not add compatibility links.
+
 Before creating a cache path, check its name and scope against this rule.
 Persistent caches are shared by database/provider and data type, never by a
 particular search, query, model, batch, experiment, or relative day. Do not create

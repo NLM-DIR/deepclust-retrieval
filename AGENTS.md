@@ -2,6 +2,9 @@
 
 ## Explicit actions; no silent changes
 
+The user requires no symbolic links or hard links in caches. When relocating cache data,
+update its consumers to use the actual location instead of creating links.
+
 The user explicitly requires: **“nothing silent - everything should be explicit.”**
 Before acting, state the concrete change, affected files/data/paths and reason.
 Use authorization already given; ask before an unspecified choice or any new

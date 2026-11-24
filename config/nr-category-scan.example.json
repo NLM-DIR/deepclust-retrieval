@@ -37,6 +37,7 @@
     "url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz",
     "md5_url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz.md5",
     "cache_dir": "/path/to/pinned_taxonomy_cache/all_archaeplastida",
+    "source_dir": "/path/to/pinned_taxonomy_cache",
     "max_taxid": 100000000,
     "max_lineage_depth": 1000,
     "eukaryota_taxid": 2759,

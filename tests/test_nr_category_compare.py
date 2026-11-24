@@ -37,17 +37,17 @@ class NRCategoryTest(unittest.TestCase):
 
     def test_two_volume_scan_and_resume(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);cache=root/'taxonomy';cache.mkdir();output=root/'output'
+            root=Path(tmp);cache=root/'taxonomy';cache.mkdir();source=root/'taxonomy_source';source.mkdir();output=root/'output'
             parents={1:1,2:1,2157:1,2759:1,33208:2759,33090:2759,4751:2759,10239:1,99999:2759,99998:2759}
             names={1:'root',2:'Bacteria',2157:'Archaea',2759:'Eukaryota',33208:'Metazoa',33090:'Viridiplantae',4751:'Fungi',10239:'Viruses',99999:'fixture protist',99998:'unclassified eukaryotes'}
             members={'nodes.dmp':''.join(f'{i}\t|\t{p}\t|\tno rank\t|\n' for i,p in parents.items()),
                      'names.dmp':''.join(f'{i}\t|\t{name}\t|\t\t|\tscientific name\t|\n' for i,name in names.items()),
                      'merged.dmp':'99997\t|\t99999\t|\n','delnodes.dmp':''}
-            archive=cache/'taxdump.tar.gz'
+            archive=source/'taxdump.tar.gz'
             with tarfile.open(archive,'w:gz') as tar:
                 for name,text in members.items():
                     body=text.encode();info=tarfile.TarInfo(name);info.size=len(body);tar.addfile(info,io.BytesIO(body))
-            (cache/'download.json').write_text(json.dumps(dict(md5=hashlib.md5(archive.read_bytes()).hexdigest(),url='fixture')))
+            (source/'download.json').write_text(json.dumps(dict(md5=hashlib.md5(archive.read_bytes()).hexdigest(),url='fixture')))
             entries=[ [('AAA00003.1','AAA',2),('AAA00009.1','CCC',33208),('AAA00007.1','DDD',99999),('AAA00002.1','DDD',33090)],
                       [('AAA00001.1','AAA',2157),('AAA00005.1','DDD',99997),('AAA00006.1','DDD',4751),('AAA00010.1','EEE',10239),('AAA00004.1','FFF',99998),('AAA00012.1','AAA*',2157),('AAA00013.1','GGG*HHH*',10239)] ]
             for i,records in enumerate(entries):
@@ -62,7 +62,7 @@ class NRCategoryTest(unittest.TestCase):
             input_receipt=root/'input.json';input_receipt.write_text(json.dumps(dict(status='complete',input=dict(query=dict(input=dict(alphabet=20))),output=dict(path=str(hashes),bytes=s.st_size,mtime_ns=s.st_mtime_ns),output_lines=3,output_text_sha256=hashlib.sha256(data).hexdigest())))
             labels=['Unclassified','Animals','Plants','Fungi','Protists','Bacteria','Archaea','Viruses']
             anchors={str(t):dict(category=c,name=names[t]) for t,c in [(33208,1),(33090,2),(4751,3),(2759,4),(2,5),(2157,6),(10239,7)]}
-            config=dict(output_dir=str(output),db_prefix=str(root/'nr'),blastdbcmd=shutil.which('blastdbcmd'),input_receipt=str(input_receipt),cxx=shutil.which('g++'),decoder_command=[shutil.which('gzip'),'-dc','{input}'],prefix_bits=8,workers=2,progress_every=1,heartbeat_seconds=0.1,metadata_timeout=30,request_timeout=30,download_attempts=1,retry_seconds=0,duckdb_memory_limit='256MB',duckdb_threads=2,duckdb_temp_directory=str(root/'ducktmp'),output_format='parquet',categories=labels,taxonomy=dict(cache_dir=str(cache),url='fixture',md5_url='fixture',max_taxid=1000000,max_lineage_depth=100,eukaryota_taxid=2759,major_eukaryote_taxids=[33208,33090,4751],unresolved_name_tokens=['unclassified','uncultured','unidentified','environmental'],anchors=anchors))
+            config=dict(output_dir=str(output),db_prefix=str(root/'nr'),blastdbcmd=shutil.which('blastdbcmd'),input_receipt=str(input_receipt),cxx=shutil.which('g++'),decoder_command=[shutil.which('gzip'),'-dc','{input}'],prefix_bits=8,workers=2,progress_every=1,heartbeat_seconds=0.1,metadata_timeout=30,request_timeout=30,download_attempts=1,retry_seconds=0,duckdb_memory_limit='256MB',duckdb_threads=2,duckdb_temp_directory=str(root/'ducktmp'),output_format='parquet',categories=labels,taxonomy=dict(cache_dir=str(cache),source_dir=str(source),url='fixture',md5_url='fixture',max_taxid=1000000,max_lineage_depth=100,eukaryota_taxid=2759,major_eukaryote_taxids=[33208,33090,4751],unresolved_name_tokens=['unclassified','uncultured','unidentified','environmental'],anchors=anchors))
             cfg=root/'job.json';cfg.write_text(json.dumps(config));command=[sys.executable,str(ROOT/'scripts/deepclust/hashing/nr_category_compare.py'),'--config',str(cfg)]
             run=subprocess.run(command,capture_output=True,timeout=90)
             self.assertEqual(run.returncode,0,run.stderr.decode()+'\n'+run.stdout.decode())

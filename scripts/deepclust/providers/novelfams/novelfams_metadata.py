@@ -42,15 +42,11 @@ def run(args):
         write_json(plan,identity)
         # Initialize SQLite once before independent downloader connections start.
         cache=ProjectCache(args.cache);project=cache.project('NovelFams_'+args.record);cache.db.close()
-        assets=args.cache/'assets';assets.mkdir(exist_ok=True);complete=[]
+        complete=[]
         def fetch(item):
             cache=ProjectCache(args.cache)
             try:
                 version,path,reused=cache.fetch(project,args.record+':'+item['name'],item['url'],item['name'],'metadata',item['bytes'],item['md5'])
-                link=assets/item['name']
-                if link.exists():
-                    if link.resolve()!=path.resolve():raise ValueError('Named asset points to different source')
-                else:link.symlink_to(path.resolve())
                 return dict(**item,version=version,path=str(path),reused=reused)
             finally:cache.db.close()
         def report(stage):

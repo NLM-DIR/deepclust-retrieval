@@ -177,8 +177,8 @@ The eight selected assets completed: 3,148,388,377 bytes,
 verified against inventory size and published MD5. This supersedes earlier
 statements that no bulk metadata URL/cache had been verified. The cache is
 `${NOVELFAMS_CACHE}/`; `metadata_ready.json` records
-immutable object paths/checksums, `catalogue/metadata_plan.json` pins selection,
-and `assets/` gives original-name symlinks into checksum-addressed `objects/`.
+immutable object paths/checksums and `catalogue/metadata_plan.json` pins selection.
+Use the object path in `metadata_ready.json`; there are no named asset links.
 All selected files: FESNov_families.fasta.tar.gz,
 FESNov_families.trees.tar.gz, FESNov_fams_stats.tab,
 genome2taxonomy.r202.tab, pLDDT_values.tab,
