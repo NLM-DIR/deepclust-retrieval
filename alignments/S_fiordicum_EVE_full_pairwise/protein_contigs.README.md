@@ -11,9 +11,9 @@ No motif filter is applied. The query itself is not a hit and is excluded.
 | Item | Count |
 |---|---:|
 | Proteins | 1,978 |
-| Proteins with a nucleotide/contig ID | 1,963 |
-| Unresolved proteins | 15 |
-| Distinct protein–contig pairs | 7,523 |
+| Proteins with a nucleotide/contig ID | 1,967 |
+| Unresolved proteins | 11 |
+| Distinct protein–contig pairs | 7,527 |
 | Table rows, including unresolved entries | 7,538 |
 
 `protein_contigs.tsv` has exactly `protein_id`, `contig_id`, `contig_length`
@@ -32,7 +32,7 @@ IMG nucleotide FASTA headers may be `taxon|scaffold`, while the main table's
 `contig_id` is the source scaffold ID. A mapped nucleotide record may be a
 transcript or another source record, not necessarily a genomic scaffold.
 
-Of the proteins with records, 1,956 have retrieved official source relationships,
+Of the proteins with records, 1,960 have retrieved official source relationships,
 five have LOGAN sequence-search candidate contigs, and two use explicitly accepted
 source-sequence variants. The candidate rows are not authoritative protein-to-contig
 identifications; their status is preserved in the notes. All recorded candidate
@@ -77,3 +77,12 @@ and conflicting protein–contig lengths before publishing the tables.
 Three of the six previously unresolved Metaclust proteins now have verified full transcript contigs. The three DeepDOM proteins remain absent from their checked project protein-file releases. Their original Metaclust records were found independently and exactly match the supplied DeepClust sequences.
 
 The route is project portal → annotated-protein SHA-256 index → matching IMG gene → official scaffold link → verified original scaffold ID → direct full-scaffold export. No full nucleotide assembly was downloaded. Protein FASTA membership and sequences are unchanged; the updated nucleotide FASTAs and descending-length mapping tables contain the new records.
+
+## Direct SMAGs records
+
+Four direct SMAGs proteins were matched to their exact publisher GFF mRNA IDs.
+Their complete original scaffolds were streamed from the four SMAGs genome
+FASTA files and added to the nucleotide FASTA and the shared sequence cache.
+The recovered lengths are 3,833, 2,938, 3,423 and 18,016 bases. The saved
+manifest records the GFF relationship, source URLs, coordinates and SHA-256.
+No protein translation or sequence-similarity mapping was performed.

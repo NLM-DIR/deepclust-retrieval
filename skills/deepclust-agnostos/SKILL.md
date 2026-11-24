@@ -93,6 +93,10 @@ Use the shared [batch retrieval contract](../deepclust-retrieval/references/batc
 
 Current implementation boundary: Published gene/contig mapping implemented; source nucleotide recovery remains conditional for HMP, OSD and Malaspina.
 
+For direct DeepClust `SMAGs_TARA_...` IDs, use the exact publisher GFF
+identifier and full-scaffold retrieval procedure in the memo. The current
+automated AGNOSTOS parser does not yet accept that direct-ID format.
+
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source
 contigs with CDS or sequence-remapped newer assemblies. Record new verified steps and
