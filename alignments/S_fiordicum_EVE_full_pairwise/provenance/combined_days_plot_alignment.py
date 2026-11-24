@@ -79,14 +79,27 @@ def append_alignment(config, directory):
         image = Image.new('RGB', (width, pixel_height), 'white')
         image.paste(source.crop((0,0,base_width,pixel_height)), (0,0))
     draw = ImageDraw.Draw(image)
+    # When reusing a completed tree panel, keep the configured count label
+    # consistent with the A3M's ID/accession counting unit.
+    if config.get('subject_summary'):
+        summary_font = ImageFont.truetype(str(font_dir/'DejaVuSans.ttf'), round(12*dpi/72))
+        summary_x = round(.035*base_width)
+        draw.rectangle((summary_x-2,round(.63*dpi),base_width-15,round(.98*dpi)),fill='white')
+        draw.text((summary_x,round(.68*dpi)),config['subject_summary'],font=summary_font,fill='#425463')
     first = centers[order[0]]-row_height/2
     last = centers[order[-1]]+row_height/2
+    # The tree panel scales its DPI to keep very tall images below 60,000 px.
+    # Scale the fixed-pixel alignment header to the space above its first row.
+    header_scale = min(1.0, (first-20)/390)
+    if header_scale < .7:
+        raise ValueError('Insufficient space for the alignment header')
+    header_y = lambda value: round(value*header_scale)
     top = {int(r['query_position']) for r in statistics if int(r['highlighted_top10'])}
     for j in range(columns):
         if j+1 in top:
             draw.rectangle((left+int(j*cell),first,left+int((j+1)*cell)-1,last),fill='#FFF0B5')
     draw.line((base_width+10,20,base_width+10,last),fill='#CED9DF',width=1)
-    draw.text((left,22),'ALIGNMENT — FIRST-QUERY POSITIONS',font=title,fill='#17334A')
+    draw.text((left,header_y(22)),'ALIGNMENT — FIRST-QUERY POSITIONS',font=title,fill='#17334A')
     captions=[
         'Each row aligns with its tree label; all 186 reference positions are shown.',
         'Teal: consensus matches; gold: ten strongest conserved columns.',
@@ -95,22 +108,22 @@ def append_alignment(config, directory):
         'Grey bars: coverage; teal bars: consensus frequency among all proteins.'
     ]
     for i,text in enumerate(captions):
-        draw.text((left,60+i*23),text,font=regular,fill='#243440')
-    chart_top,chart_bottom=190,270
+        draw.text((left,header_y(60+i*23)),text,font=regular,fill='#243440')
+    chart_top,chart_bottom=header_y(190),header_y(270)
     for fraction in (0,.5,1):
         yy=chart_bottom-(chart_bottom-chart_top)*fraction
         draw.line((left,yy,left+columns*cell,yy),fill='#CED9DF')
     for j,r in enumerate(statistics):
         n=int(r['proteins_total']); x0=left+int(j*cell);x1=left+int((j+1)*cell)-1
-        draw.rectangle((x0,chart_bottom-80*int(r['covered_proteins'])/n,x1,chart_bottom),fill='#D5DEE3')
+        draw.rectangle((x0,chart_bottom-(chart_bottom-chart_top)*int(r['covered_proteins'])/n,x1,chart_bottom),fill='#D5DEE3')
         freq=int(r['consensus_count'])/n
-        if freq:draw.rectangle((x0+2,chart_bottom-80*freq,max(x0+2,x1-2),chart_bottom),fill='#299A92')
+        if freq:draw.rectangle((x0+2,chart_bottom-(chart_bottom-chart_top)*freq,max(x0+2,x1-2),chart_bottom),fill='#299A92')
     for level in range(3):
         digits=''.join(str(j).rjust(3)[level] for j in range(1,columns+1))
-        draw.text((left,284+level*20),digits,font=regular,fill='#536574')
-    draw.text((left,345),''.join('^' if j in top else ' ' for j in range(1,columns+1)),font=bold,fill='#956500')
-    draw.text((left,370),''.join(r['consensus_residue'] for r in statistics),font=bold,fill='#007F78')
-    assert first > 390, first
+        draw.text((left,header_y(284+level*20)),digits,font=regular,fill='#536574')
+    draw.text((left,header_y(345)),''.join('^' if j in top else ' ' for j in range(1,columns+1)),font=bold,fill='#956500')
+    draw.text((left,header_y(370)),''.join(r['consensus_residue'] for r in statistics),font=bold,fill='#007F78')
+    assert first > header_y(390), first
     standard=set('ACDEFGHIKLMNPQRSTVWY')
     glyph_bbox=regular.getbbox('M')
     text_offset=(glyph_bbox[1]+glyph_bbox[3])/2
