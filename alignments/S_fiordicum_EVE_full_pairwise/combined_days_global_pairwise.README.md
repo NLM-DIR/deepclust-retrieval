@@ -1,6 +1,6 @@
 # Combined-day query-based MMseqs2 alignment and tree
 
-[Tree with alignment](combined_days_global_pairwise.tree.png) · [Full A3M](combined_days_global_pairwise.a3m) · [Motif-filtered A3M](combined_days_global_pairwise.motif.a3m) · [Motif decisions](combined_days_global_pairwise.motif_decisions.tsv) · [Protein ID groups](combined_days_global_pairwise.protein_id_groups.tsv) · [Newick tree](combined_days_global_pairwise.tree.nwk)
+[Tree with alignment](combined_days_global_pairwise.tree.png) · [Full A3M](combined_days_global_pairwise.a3m) · [Motif-filtered A3M](combined_days_global_pairwise.motif.a3m) · [MPI representative tree A3M](combined_days_global_pairwise.mpi_representatives.a3m) · [Motif decisions](combined_days_global_pairwise.motif_decisions.tsv) · [Protein ID groups](combined_days_global_pairwise.protein_id_groups.tsv) · [Newick tree](combined_days_global_pairwise.tree.nwk)
 
 The filenames retain `global_pairwise` for compatibility with the previous links. Their current contents are **MMseqs2 local alignments**, replacing the earlier Needle global alignments.
 
@@ -24,17 +24,21 @@ mmseqs unpackdb alignedDB a3m_out --unpack-name-mode 0 --unpack-suffix .a3m
 
 `result2msa` produces the A3M directly from the MMseqs2 pairwise alignments. It contains one query row and one row per protein: uppercase residues and `-` occupy query columns, while lowercase residues are internal insertions relative to the query. Unaligned subject flanks are not shown. All 2,836 target IDs were verified against the input; every aligned target segment was checked against its original sequence, and every row has 186 query columns. The source full sequences are preserved separately.
 
-## Motif selection, tree and figure
+## Motif selection, MPI clustering and tree
 
-The tree and PNG use the same `xD[DN]x` motif rule previously applied to the DIAMOND alignments, checked at first-query positions 116–119 in the MMseqs2 alignment. Each `x` must be a non-gap residue. The query is retained. Of 2,836 unique proteins, 2,637 pass and 199 are excluded from the figure; the motif-decision table records the four aligned characters and decision for every protein. The full A3M remains available separately.
+The `xD[DN]x` motif rule, checked at first-query positions 116–119 in the MMseqs2 alignment, retains 2,637 of the 2,836 unique proteins. Each `x` must be a non-gap residue. The full A3M, motif-filtered A3M, and decisions for all 2,836 proteins remain available.
 
-FastTree 2.1.4 inferred the unrooted tree from the 186 query columns of the motif-filtered A3M after excluding lowercase insertions (`-nopr -seed 42`, JTT+CAT20, SH-like local support). The 2,638 tips have 632 distinct projected patterns, limiting resolution. FastTree treats `B`, `X`, and `*` as unknown states during inference; the A3M preserves aligned residues. The PNG displays the motif-filtered alignment in tree-tip order, with the most conserved columns highlighted. Family colors and source flags describe the grouped proteins. Hit-strength bars are the earlier first-query DIAMOND bit scores, not MMseqs2 scores.
+The 2,637 complete proteins were submitted to MPI Toolkit DIAMOND-DeepClust using 80% minimum approximate identity and 80% member coverage. The service returned **260 representatives** and assigned all 2,637 input proteins. The service describes these cutoffs as heuristic; they are not guaranteed for every cluster pair. See the [submission script](../../scripts/deepclust/search/mpi_deepclust.py). The tree uses the representative sequences returned by MPI and both queries. Query 2 is explicitly retained regardless of its motif.
 
-The filtered A3M and `fasttree_input.faa` were created by applying the motif rule to the full MMseqs2 A3M and projecting its retained rows onto query positions. The existing figure renderer and explicit motif `plot_config.json` were used:
+MMseqs2 independently aligned the 260 returned representatives and query 2 to query 1 using `--prefilter-mode 2`, `-e 1e100`, `-a 1`, `--max-seqs 261` and A3M `--filter-msa 0`. The permissive threshold retains every input for display and does not establish homology. Every aligned target segment was checked against its input sequence.
+
+FastTree 2.1.4 inferred the unrooted tree from the 186 query columns of this representative A3M after removing lowercase insertions (`-nopr -seed 42`, JTT+CAT20, SH-like local support). The 262 tips have 262 distinct projected patterns. FastTree treats `B`, `X`, and `*` as unknown states during inference. The PNG displays the same representative alignment in tree-tip order with the most conserved columns highlighted. The R/D/C/N source flags belong to the displayed representative IDs. Hit-strength bars use the previous first-query DIAMOND bit scores, not MMseqs2 scores.
+
+The tree and figure used the explicit `plot_config.json` in the `motif/mpi_representative_tree` working directory and the repository renderer:
 
 ```bash
 FastTree -nopr -seed 42 fasttree_input.faa > combined_days_global_pairwise.tree.nwk
-python alignments/S_fiordicum_EVE_full_pairwise/provenance/combined_days_plot_tree.py /netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/global_pairwise/deduplicated/mmseqs/motif/plot_config.json
+python alignments/S_fiordicum_EVE_full_pairwise/provenance/combined_days_plot_tree.py /netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/global_pairwise/deduplicated/mmseqs/motif/mpi_representative_tree/plot_config.json
 ```
 
 The MMseqs2 inputs, result database, local alignments with coordinates and working files are on the server:
