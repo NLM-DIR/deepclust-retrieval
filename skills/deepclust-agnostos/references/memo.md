@@ -1,5 +1,9 @@
 # AGNOSTOS: current retrieval procedure and source limits
 
+Place reusable source BLAST databases in the shared provider cache, grouped by
+source sample; keep experiment inputs and results in the configured search output.
+Do not create symbolic links or hard links in caches.
+
 ## Explicit actions; no silent changes
 
 The user explicitly requires: **“nothing silent - everything should be explicit.”**

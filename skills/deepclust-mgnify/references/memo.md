@@ -1,5 +1,9 @@
 # MGnify: current retrieval procedure
 
+Use one explicitly configured shared MGnify cache for metadata, objects and
+indexes. Search outputs and pilot builds belong outside that cache. Do not create
+symbolic links or hard links in caches.
+
 ## Explicit actions; no silent changes
 
 The user explicitly requires: **“nothing silent - everything should be explicit.”**

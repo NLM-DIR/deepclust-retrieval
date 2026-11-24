@@ -1,5 +1,9 @@
 # IMG/M: current batch mapping and full-contig retrieval
 
+Shared project objects are addressed through `cache.sqlite` and `project_files`;
+project-file links are not created. Job inputs, plans, transfer results and logs
+live in the configured search output. Do not create links in the cache.
+
 ## Explicit actions; no silent changes
 
 The user explicitly requires: **“nothing silent - everything should be explicit.”**

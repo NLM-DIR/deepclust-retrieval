@@ -94542,7 +94542,7 @@
       "status": "running",
       "updated": "2026-11-14T23:03:09.573065-05:00",
       "configuration": {
-        "source_index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test",
+        "source_index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test",
         "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07",
         "scratch": "/tmp/tolstoy_mgnify_sqlite_build",
         "binary": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify_sqlite",
@@ -94597,7 +94597,7 @@
         "completed": "2026-11-14T22:58:31.527794-05:00",
         "configuration": {
           "source_index": "/tmp/tolstoy_mgnify_sqlite_pilot/parquet_sample",
-          "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07_pilot",
+          "index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/sqlite_index_2026_07_pilot",
           "scratch": "/tmp/tolstoy_mgnify_sqlite_pilot/sqlite_build",
           "binary": "/tmp/tolstoy_mgnify_sqlite_pilot/mgnify_sqlite",
           "binary_sha256": "98413182c2d5a16b1c5e1e26d4cd594a128d9797d8f0e71e9b9b6c79ac225ca2",
@@ -94620,7 +94620,7 @@
           "delete_source_parquet": false
         },
         "database": {
-          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07_pilot/mgnify.sqlite",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/sqlite_index_2026_07_pilot/mgnify.sqlite",
           "bytes": 192741376,
           "mtime_ns": 1794715110661871173,
           "sha256": "1285c2a74d8288c254f8334281345d02e791625168495bf5f23174ac6cbb90fb"
@@ -94761,8 +94761,8 @@
       "retirement": {
         "status": "pending_validation",
         "paths": [
-          "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/scaffolds.parquet",
-          "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/links.parquet"
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/scaffolds.parquet",
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/links.parquet"
         ],
         "bytes": 96950690819,
         "original_release_retained": true
@@ -94816,7 +94816,7 @@
             "contig_length"
           ],
           "sqlite": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/sqlite_index_2026_07/mgnify.sqlite",
-          "parquet": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test",
+          "parquet": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test",
           "measurements": [
             {
               "backend": "sqlite",
@@ -95180,13 +95180,13 @@
         },
         "tables": {
           "links": {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/links.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded/links.parquet",
             "bytes": 27835574,
             "mtime_ns": 1794689087316490412,
             "footer_sha256": "a3bca04927e53bb72aef8ed71d23b65b4fbb7976bbf0059ee86e3650879db107"
           },
           "scaffolds": {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/scaffolds.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded/scaffolds.parquet",
             "bytes": 105407983,
             "mtime_ns": 1794689097962752000,
             "footer_sha256": "27058d79dc0e64f5085ed7e49f2983fd1f06ba97355cc06af1ead37d6d483652"
@@ -95199,8 +95199,8 @@
         "source_rows": 4826151,
         "configuration": {
           "metadata_file": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/mgy_proteins_metadata.2026_07.parquet",
-          "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded",
-          "temporary_directory": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded_scratch",
+          "index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded",
+          "temporary_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded_scratch",
           "memory_limit": "512MB",
           "threads": 4,
           "max_temp_directory_size": "4GB",
@@ -95358,13 +95358,13 @@
         },
         "tables": {
           "links": {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot/links.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot/links.parquet",
             "bytes": 48199155,
             "mtime_ns": 1794688744539206244,
             "footer_sha256": "8d410d6c48dc3d3bea9ccb689600300170e4fb016a77af0cd0d506f065a8b52d"
           },
           "scaffolds": {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot/scaffolds.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot/scaffolds.parquet",
             "bytes": 122721635,
             "mtime_ns": 1794688752732124070,
             "footer_sha256": "21d59e4d8bf74d40fe3a43adef20cf573b31ff4a9837b2f30273d1585b30baf8"
@@ -95466,24 +95466,24 @@
               "bytes": 122844471
             },
             {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot/links.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot/links.parquet",
               "bytes": 48199155
             },
             {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot/scaffolds.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot/scaffolds.parquet",
               "bytes": 122721635
             },
             {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_frequency/links.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_frequency/links.parquet",
               "bytes": 48199155
             },
             {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_frequency/scaffolds.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_frequency/scaffolds.parquet",
               "bytes": 122717391
             }
           ],
           "total_bytes": 575223292,
-          "retained_pilot": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded"
+          "retained_pilot": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded"
         },
         {
           "time": "2026-11-14T15:55:18.623824-05:00",
@@ -95646,22 +95646,22 @@
             "mtime_ns": 1794687453213739974
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/metadata.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/metadata.parquet",
             "bytes": 160676004,
             "mtime_ns": 1794685262277970197
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_locations.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_locations.parquet",
             "bytes": 13519970,
             "mtime_ns": 1794685722319825823
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/links.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded/links.parquet",
             "bytes": 27835574,
             "mtime_ns": 1794689087316490412
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/scaffolds.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded/scaffolds.parquet",
             "bytes": 105407983,
             "mtime_ns": 1794689097962752000
           }
@@ -95979,13 +95979,13 @@
         "schema": "mgnify_protein_block_locations_v1",
         "status": "complete",
         "source": {
-          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/metadata.parquet",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/metadata.parquet",
           "bytes": 160676004,
           "mtime_ns": 1794685262277970197,
           "footer_sha256": "719a966a6c1d5f901cd46ea9daf5ee62f4b78b66bd303c2064c02dd948dada04"
         },
         "index": {
-          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_locations.parquet",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_locations.parquet",
           "bytes": 13519970,
           "mtime_ns": 1794685722319825823,
           "footer_sha256": "e8e823daea249eb398db9aa7c84fee25d16dc76cb3c60ef42f5c9b1ae0ed7f0e"
@@ -95999,9 +95999,9 @@
         "seconds": 0.9758991519920528,
         "peak_temporary_files": 0,
         "configuration": {
-          "metadata_file": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/metadata.parquet",
-          "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_locations.parquet",
-          "temporary_directory": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/scratch",
+          "metadata_file": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/metadata.parquet",
+          "index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_locations.parquet",
+          "temporary_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/scratch",
           "memory_limit": "512MB",
           "threads": 4,
           "max_temp_directory_size": "20GB",
@@ -96182,23 +96182,23 @@
             "bytes": 0
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_parent_length.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_parent_length.parquet",
             "bytes": 170022962
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_parent_length.parquet.request.json",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_parent_length.parquet.request.json",
             "bytes": 908
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_parent_length.parquet.complete.json",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_parent_length.parquet.complete.json",
             "bytes": 1539
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_parent_length.parquet.status.json",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_parent_length.parquet.status.json",
             "bytes": 1539
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_parent_length.parquet.lock",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_parent_length.parquet.lock",
             "bytes": 0
           }
         ]
@@ -96237,22 +96237,22 @@
             "mtime_ns": 1794687453213739974
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/metadata.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/metadata.parquet",
             "bytes": 160676004,
             "mtime_ns": 1794685262277970197
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/pilot/protein_locations.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/global_index_pilot/protein_locations.parquet",
             "bytes": 13519970,
             "mtime_ns": 1794685722319825823
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/links.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded/links.parquet",
             "bytes": 27835574,
             "mtime_ns": 1794689087316490412
           },
           {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/normalized_pilot_encoded/scaffolds.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/normalized_pilot_encoded/scaffolds.parquet",
             "bytes": 105407983,
             "mtime_ns": 1794689097962752000
           }
@@ -132601,7 +132601,7 @@
       "request_interval_seconds_per_worker": 5,
       "wave_pause_seconds": 5,
       "missing_taxon_policy": "skip and report; never guess taxon or store its annotation",
-      "job_directory": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/protein_names_backfill_20261113",
+      "job_directory": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/catalogue_work/protein_names_backfill_20261113",
       "changes": "Annotations only; no parent mapping or nucleotide changes",
       "validated": "Four annotation/backfill tests passed; live exact-ID name responses verified"
     },
@@ -165718,7 +165718,7 @@
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/scaffold_retrieval_20261106/sequential_probe_20261106/protein_10/full_contigs.fna",
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261106/full_contigs.fna",
           "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/jgi/shared_cache_extract_20261107/full_contigs.fna",
-          "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/host_scaffolds/full_contigs.fna",
+          "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/host_scaffolds/full_contigs.fna",
           "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/current_cart_download/full_contigs.fna",
           "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/protein_2000_contigs_20261110/result/full_contigs.fna",
           "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/scaffold_cart_download_20261109/download/full_scaffolds.fna",
@@ -169079,7 +169079,7 @@
             "resolved_rows": 1
           },
           {
-            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/host_scaffolds/protein_to_contig.tsv",
+            "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/host_scaffolds/protein_to_contig.tsv",
             "sha256": "13b5776ae2bc601fb9e51fc52ed318d47e5240c4bd707c84b7ac9ec2f1ac4620",
             "rows_read": 28,
             "resolved_rows": 14
@@ -169300,7 +169300,7 @@
         "schemas": [
           {
             "url": "https://files.jgi.doe.gov/apidoc/?format=openapi",
-            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/interface_reference_20261110/files_openapi.json",
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/portal_api_reference/files_openapi.json",
             "sha256": "2dda55aa299d15394f0925e8dd02ff8b4a2368d81879616653b4494008a1f0b9",
             "bytes": 91659,
             "paths": {
@@ -169344,7 +169344,7 @@
           },
           {
             "url": "https://files-download.jgi.doe.gov/apidoc/?format=openapi",
-            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/interface_reference_20261110/downloads_openapi.json",
+            "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/portal_api_reference/downloads_openapi.json",
             "sha256": "44bfc8f1427cc0ae96d9347460bdb53cea4dce4d5f72f78ff96904d7a3280553",
             "bytes": 10446,
             "paths": {
@@ -169358,7 +169358,7 @@
           }
         ]
       },
-      "manifest_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/interface_reference_20261110/manifest.json",
+      "manifest_path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/catalogue/portal_api_reference/manifest.json",
       "manifest_sha256": "a25cded23061ffeb1657684197e9062598e32f1a95302486f23212f6d5f8254d",
       "scope": "Project-used, inspected and configured IMG/MER browser calls and JGI metadata/restoration/download interfaces; not all functions of the IMG website",
       "browser_sources": [
@@ -176218,7 +176218,7 @@
     },
     "imgvr_parent_project_acquisition": {
       "scope": "28 exact-ID IMG/VR proteins with only proviral regions; acquire whole IMG/M parents",
-      "batch_root": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109",
+      "batch_root": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109",
       "job_configuration": {
         "input": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/imgvr/resolved_20261107/unresolved_original_scaffolds.tsv",
         "identifier_classes": [
@@ -176227,7 +176227,7 @@
         ],
         "cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
         "token_file": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/jgi.token",
-        "workdir": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109",
+        "workdir": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109",
         "inventory_url": "https://files.jgi.doe.gov/img_file_list/",
         "download_base_url": "https://files-download.jgi.doe.gov/download_files/",
         "inventory_timeout": [
@@ -177588,7 +177588,7 @@
       },
       "conclusion": "Reported staging capacity is a confirmed submission blocker. Generic HTML500 does not disclose its precise backend exception; physical disk fullness versus capacity-reporting fault is not established.",
       "cache_policy": "No local cache cleanup or pruning; existing authorized downloads continue",
-      "artifacts_root": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/retry_diagnostics",
+      "artifacts_root": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/retry_diagnostics",
       "checks": "6 capacity tests, 3 existing restoration/download tests, 8 parent-acquisition tests passed; IMG and IMG/VR skill validation passed"
     },
     "jgi_globus_diagnostics": {
@@ -177655,47 +177655,47 @@
       "interpretation": "Globus receiving data path works. JGI resolves the identity and serves ordinary downloads. Its Globus staging branch fails with generic HTTP 500 even for a restored file. Zero reported staging capacity is an independent observation, not proof of the exact server exception. No new JGI staging registration was confirmed.",
       "artifacts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/initial.receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/initial.receipt.json",
           "bytes": 178,
           "sha256": "9195a46e6bb80457968923f0be45d4d77a108cf3e66c380cd89cdf4a67f69d4c"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/documented.receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/documented.receipt.json",
           "bytes": 182,
           "sha256": "5f10d37c2123cbd9114ebcc6be3747b92aba62f4927c12d7547d52a9dc37d90a"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/ready_control.receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/ready_control.receipt.json",
           "bytes": 283,
           "sha256": "e55820f86e2949686a7ddd7f9b80a1174610a34a7f2105d80be53747ba7ae442"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/identity_lookup.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/identity_lookup.json",
           "bytes": 153,
           "sha256": "a3a4f792c7291098be25590e8d367bf6b334c7c40935bd92f2c02466b6daba15"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/final_checks.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/final_checks.json",
           "bytes": 761,
           "sha256": "3c2b39f21fb4d319a1e8f682f88e27a5e07ed8c6ae4f72714b6dd450f1120e60"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/tutorial_transfer.receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/tutorial_transfer.receipt.json",
           "bytes": 2187,
           "sha256": "3263cd5e008734fe087a024dbb64d13712d5d3cec2551d7e75889e7bf1ceb4d9"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/retry_20261109_1105/ordinary_ready.receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/retry_20261109_1105/ordinary_ready.receipt.json",
           "bytes": 145,
           "sha256": "a4fa916592c5f4b0baaeeb90b0c9949bff83b92f9884565bded4fb1875b68ea9"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/retry_20261109_1105/globus_ready.receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/retry_20261109_1105/globus_ready.receipt.json",
           "bytes": 206,
           "sha256": "2d3a3e70ca45c829f1ddef35e1f8ab79a4f5df75f9052005bbee37a358967dbe"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/retry_20261109_1105/history.after.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/retry_20261109_1105/history.after.json",
           "bytes": 3918,
           "sha256": "d4ac6da95e1d569a18852943d833e830ff96c754a04f300ab6f8051d79979784"
         }
@@ -177807,27 +177807,27 @@
       "interpretation": "Updated token identifies the intended NIH account; generic staging HTTP500 and no new request persist. The historical account mismatch is not a sufficient explanation. Archive warnings are not acceptance.",
       "artifacts": [
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/profile.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/profile.json",
           "bytes": 111,
           "sha256": "76c9bc8795fc61311f8f8f15cb931847288bb4f4581edca067e32c1894dc9963"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/request.receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/request.receipt.json",
           "bytes": 211,
           "sha256": "7c2dfa1fbea32408900e1d4696c8c66ce873713469926cacaddf42ca11a26410"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/history.after.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/token_update_20261109_1141/history.after.json",
           "bytes": 3918,
           "sha256": "d4ac6da95e1d569a18852943d833e830ff96c754a04f300ab6f8051d79979784"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/support_mail/send_receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/support_mail/send_receipt.json",
           "bytes": 338,
           "sha256": "44575cc51b32c841ee4db41010e9267e44f66934e36ddd4adca0c1a9bcc103b1"
         },
         {
-          "path": "/netmnt/vast01/gp/home/tolstoy/IMG_cache/imgvr_parent_projects_20261109/globus/support_mail/copy_receipt.json",
+          "path": "/netmnt/vast01/gp/home/tolstoy/deepclust/searches/img/imgvr_parent_projects_20261109/globus/support_mail/copy_receipt.json",
           "bytes": 313,
           "sha256": "d5695b429c75b4ed78172edb16084a65622cfb65b7a6be55d571ab348fa10514"
         }
@@ -179103,8 +179103,8 @@
         "progress_seconds": 10,
         "source_group_limit": 0,
         "expected_rows": 8548176522,
-        "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test",
-        "binary": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/mgnify_first_scaffolds",
+        "index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test",
+        "binary": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/mgnify_first_scaffolds",
         "binary_sha256": "a1a94e2d043160c56763dff972261e7c3577e34bc5785b8c01f8729ee128e81c",
         "cpp_sha256": "fd9a35f0a4009db02ad3545efde56726bc3dee240f33e75b06eb436907cfade4",
         "pipeline_sha256": "311e102f283191193966fd481421e95de7ca947f1cdff7e106056820eeee949a",
@@ -179120,12 +179120,12 @@
           "-u",
           "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/mgnify/mgnify_first_scaffolds.py",
           "--config",
-          "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/config.json"
+          "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/config.json"
         ]
       },
-      "progress_file": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/scan.status.json",
-      "pipeline_status": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/status.json",
-      "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/complete.json",
+      "progress_file": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/scan.status.json",
+      "pipeline_status": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/status.json",
+      "completion_receipt": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/complete.json",
       "pilot": {
         "result": {
           "state": "complete",
@@ -179139,7 +179139,7 @@
           "seconds": 17.458344
         },
         "output_identity": {
-          "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/pilot.parquet",
+          "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/pilot.parquet",
           "bytes": 282956545,
           "mtime_ns": 1794702349441357205,
           "footer_sha256": "204f99844f1903187f5d810d1e642fc9b25067c7cc44e3570a4a070401693f84"
@@ -179174,8 +179174,8 @@
       },
       "benchmark_config": {
         "index_kind": "normalized",
-        "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test",
-        "output": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/benchmark.json",
+        "index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test",
+        "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/benchmark.json",
         "sample_ids_file": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/global_index_2026_07/benchmark.json",
         "batch_sizes": [
           1,
@@ -179185,7 +179185,7 @@
         "repeats": 2,
         "poll_seconds": 30,
         "wait_timeout_seconds": 86400,
-        "builder_lock_file": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/pipeline.lock"
+        "builder_lock_file": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/pipeline.lock"
       },
       "storage": {
         "bitmap_bytes": 566366832,
@@ -179194,7 +179194,7 @@
         "first_attempt_replaced_for_same_scan_links": {
           "removed": [
             {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/scaffolds.first.parquet.partial",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/scaffolds.first.parquet.partial",
               "bytes": 1850361807
             }
           ]
@@ -179239,7 +179239,7 @@
                 "-u",
                 "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/mgnify/mgnify_first_scaffolds.py",
                 "--config",
-                "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/config.json"
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/config.json"
               ]
             },
             {
@@ -179249,7 +179249,7 @@
                 "-u",
                 "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/scripts/deepclust/providers/mgnify/benchmark_mgnify_index.py",
                 "--config",
-                "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/benchmark.config.json"
+                "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/benchmark.config.json"
               ],
               "started": "2026-11-15T00:37:31.986425+00:00"
             }
@@ -179258,11 +179258,11 @@
         "cleanup": {
           "removed": [
             {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/scaffolds.first.parquet.partial",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/scaffolds.first.parquet.partial",
               "bytes": 3599007698
             },
             {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/links.first.parquet.partial",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/links.first.parquet.partial",
               "bytes": 1708102041
             }
           ]
@@ -179332,8 +179332,8 @@
           "progress_seconds": 10,
           "source_group_limit": 0,
           "expected_rows": 8548176522,
-          "index": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test",
-          "binary": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/mgnify_first_scaffolds",
+          "index": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test",
+          "binary": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/mgnify_first_scaffolds",
           "binary_sha256": "a1a94e2d043160c56763dff972261e7c3577e34bc5785b8c01f8729ee128e81c",
           "cpp_sha256": "fd9a35f0a4009db02ad3545efde56726bc3dee240f33e75b06eb436907cfade4",
           "pipeline_sha256": "311e102f283191193966fd481421e95de7ca947f1cdff7e106056820eeee949a",
@@ -179347,13 +179347,13 @@
         },
         "tables": {
           "scaffolds": {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/scaffolds.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/scaffolds.parquet",
             "bytes": 57895796036,
             "mtime_ns": 1794712583850871585,
             "footer_sha256": "1fcf0c7d5270fe93ca3513a50f92a3d305c016a6ef366df9ddef460d16d841b9"
           },
           "links": {
-            "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/links.parquet",
+            "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/links.parquet",
             "bytes": 39054894783,
             "mtime_ns": 1794711482524289116,
             "footer_sha256": "58cb19cc2d1410bad426e3486367fcc44e360ada94d49fb56ee3f3d8dff4a73c"
@@ -179363,13 +179363,13 @@
           "scaffolds": {
             "status": "complete",
             "input": {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/scaffolds.first.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/scaffolds.first.parquet",
               "bytes": 76377124477,
               "mtime_ns": 1794709670922150251,
               "footer_sha256": "1f1c9a5317932992a731ab7ec0c341226bba4b2b4b6e3f4f382c51c90194d5f9"
             },
             "index": {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/scaffolds.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/scaffolds.parquet",
               "bytes": 57895796036,
               "mtime_ns": 1794712583850871585,
               "footer_sha256": "1fcf0c7d5270fe93ca3513a50f92a3d305c016a6ef366df9ddef460d16d841b9"
@@ -179384,13 +179384,13 @@
           "links": {
             "status": "complete",
             "input": {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/links.first.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/links.first.parquet",
               "bytes": 70148342924,
               "mtime_ns": 1794709675371792917,
               "footer_sha256": "f21d5076df1899ac3db78be4ed20daf0233b584f65efaa55df45255844317807"
             },
             "index": {
-              "path": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache/scaffold_index_2026_07/first_scaffold_test/links.parquet",
+              "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/audits/cache_layout/mgnify_experiments/first_scaffold_test/links.parquet",
               "bytes": 39054894783,
               "mtime_ns": 1794711482524289116,
               "footer_sha256": "58cb19cc2d1410bad426e3486367fcc44e360ada94d49fb56ee3f3d8dff4a73c"

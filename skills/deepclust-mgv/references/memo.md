@@ -87,7 +87,7 @@ Add `--headerless` for standard outfmt6 and `--require-original-scaffold` to rej
 
 ## Verified investigation, failures and limits
 
-Release MGV_v1.0_2021_07_08. Prepared 2026-11-06: 11837198 proteins and 189680 viral records; mgv_contigs.fna 8809657814 B, SHA256 1243a0359e9a2ab92c2960b49e0b2fbd0f23cab21fe83c0602b1328edcd149ef. Existing FASTA and byte index were hardlinked from the example run cache, avoiding duplicate download.
+Release MGV_v1.0_2021_07_08. Prepared 2026-11-06: 11837198 proteins and 189680 viral records; mgv_contigs.fna 8809657814 B, SHA256 1243a0359e9a2ab92c2960b49e0b2fbd0f23cab21fe83c0602b1328edcd149ef. The original hard-linked FASTA and index were replaced by independently stored, byte-verified files. New adoptions use independent copies and do not create cache links.
 
 Metadata sizes: contig22236480 B, sample23664005 B, host17288606 B, PC281336520 B. `catalogue.sqlite` contains exact protein membership and metadata, `cache.sqlite` records source objects, `objects/<sha256>` retains content, and `ready.json` pins the release and indexes. The first PC parse hit Python's default CSV field-size limit; comma-separated gene lists require `csv.field_size_limit(2**30)`, now implemented. Temporary DB publication validates final protein/record counts.
 

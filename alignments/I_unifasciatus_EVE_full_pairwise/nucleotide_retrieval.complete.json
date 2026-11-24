@@ -41,7 +41,7 @@
   },
   "output_sha256": {
     "full_nucleotides.fna": "43cc760de8153aad2093a196e601d2ac9bce708b8b3abd8c09791244cf89f5a0",
-    "protein_to_nucleotide.tsv": "18433378dfc3c25dba587a6dee40b2c4ef68d735a8fe227d7b41cbf6e3c389de",
+    "protein_to_nucleotide.tsv": "22bcf8a018126920f9d06ff53ce9ff111d5bd07aa9b13908b1e00caeb868728f",
     "unresolved.tsv": "1508d21c527dba3f329fb6a62c8aac86d67803edbb27a3a3e8ff2722e54fd789",
     "mapping_unresolved.tsv": "1508d21c527dba3f329fb6a62c8aac86d67803edbb27a3a3e8ff2722e54fd789",
     "sequence_unretrievable.tsv": "8d48804c247aa10824714aa583c6d3366cf9e5c9f4fbc6be5787248e0a17cbeb",

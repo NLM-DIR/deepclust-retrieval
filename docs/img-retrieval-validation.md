@@ -22,6 +22,8 @@ separate two-test NovelFams run verifies its saved object path without links.
 Taxonomy source files and the derived category lookup use explicit directories.
 The two-test taxonomy suite also passed with separate source and category
 directories, including a fresh build and resume against synthetic taxonomy data.
+An MGV fixture also checks that an adopted FASTA and index are independent
+files with one link each, and that SQLite records the actual object path.
 
 This document describes IMG retrieval, metadata-only batch mapping, the compact MGnify index, and checkpoint-aware HMM reporting tests. Each section distinguishes synthetic fixtures from live validation and explains what passing establishes. The opening sections describe IMG taxon discovery; later sections cover the subsequent additions. HMM reporting tests verify file selection and counting, not the scientific accuracy of model assignments.
 
