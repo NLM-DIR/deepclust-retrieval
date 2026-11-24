@@ -420,3 +420,36 @@ Stream the official WBPS8 genomic FASTA and retain complete requested records.
 All six nucleotide records and five protein mappings were saved in the shared
 sequence and metadata caches; no nucleotide translation was performed.
 The result covers these verified source occurrences, not every release.
+
+## FD contig project resolution: November 23, 2026
+
+Do not equate an empty free-text JGI project-label search with a missing project.
+For `metaclust_all_<portal>_FD_contig_..._<protein_suffix>`, the documented
+`https://genome.jgi.doe.gov/portal/pages/dynamicOrganismDownload.jsf?organism=<portal>`
+redirect identifies the JGI project. Read the returned exact `JGI_ID` query and
+use the Data Portal advanced inventory query (`api_version=2`, `x=50`; x=100
+returned HTTP 400). The existing `metaclust_jgi.py` parser accepts the separate
+`.scaffolds.fasta` grammar only; it does not yet implement this FD route.
+
+Verified redirects: AmaraimetP72IA01 → 1036162; Dee2metaT_27 → 1066403;
+Dee2metaT_5 → 1066401; Dee2metaT_6 → 1066409; SwirhirootsSR2 → 1049132;
+SwirhirootsSR3 → 1049136; SwirhisoilCB2 → 1049144. All seven inventories contain
+one `final.contigs.fa` metatranscriptome assembly, totaling 4,994,461,668 bytes.
+All were PURGED and absent from the local project cache. Project inventories and
+aliases are now stored permanently in IMG_cache. A candidate contig substring
+or encoded length is not a verified FASTA record; do not publish it as recovered.
+The source context is assembled transcripts, not demonstrated genomic scaffolds.
+
+The current download credential failed a live `/whoami/` check with HTTP 401.
+No restoration POST was made. Renew Data Portal credentials at
+https://data.jgi.doe.gov/; IMG browser cookies are separate. The exact file IDs,
+MD5s, source inventories and prepared-but-unsubmitted plan are under
+`${METACLUST_CACHE}/exact_accession_scan_20261123/`. The original Metaclust FASTA
+stream scan is independent and does not establish nucleotide retrieval.
+
+The Zenodo OM-RGC TSV at https://zenodo.org/records/24029786 matches the already
+indexed EMBL copy: 8,346,093,229 bytes, MD5
+`74cb7a263ba785df918210b2ec4560fe`, 40,154,822 relationships. A full scan of its
+indexed source GeneIDs found no Amaraimet, Dee2metaT or Swirhi labels. No duplicate
+8-GB download is required. The original Metaclust release/source manifest is not
+a complete substitute for checking current JGI portal redirects.

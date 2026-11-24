@@ -71,3 +71,13 @@ It checks all IDs, qualifying scores, full sequence availability, positive lengt
 and conflicting protein–contig lengths before publishing the tables.
 
 [Other day’s table and FASTA](../I_unifasciatus_EVE_full_pairwise/protein_contigs.README.md).
+
+## Metaclust source-project verification (November 23)
+
+The 6 unresolved Metaclust proteins now have verified JGI project identities.
+Their original assembly files are listed as PURGED. Data Portal authentication
+returned HTTP 401, so restoration was not submitted and no new DNA was added.
+The notes table records the project IDs and blocker. Contig IDs and lengths stay
+blank until the exact original FASTA records are retrieved and verified.
+Protein FASTA membership is unchanged; every existing nucleotide FASTA header
+and sequence length was checked against the updated mapping export.

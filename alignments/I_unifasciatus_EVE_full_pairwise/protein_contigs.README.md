@@ -17,7 +17,7 @@ No motif filter is applied. The query itself is not a hit and is excluded.
 | Table rows, including unresolved entries | 4,300 |
 
 `protein_contigs.tsv` has exactly `protein_id`, `contig_id`, `contig_length`
-(tab-separated). Length is the reported full nucleotide-record length in bases,
+(tab-separated), sorted by contig length descending with unresolved rows last. Length is the reported full nucleotide-record length in bases,
 not protein length or a CDS span. Multiple parents remain separate rows.
 Unresolved proteins remain as rows with blank contig ID and length.
 
@@ -32,10 +32,11 @@ IMG nucleotide FASTA headers may be `taxon|scaffold`, while the main table's
 `contig_id` is the source scaffold ID. A mapped nucleotide record may be a
 transcript or another source record, not necessarily a genomic scaffold.
 
-The 1,966 resolved proteins have saved metadata relationships with lengths.
-This is a mapping export, not confirmation that all second-day nucleotide
-sequences have been downloaded. A consolidated second-day nucleotide FASTA has
-not yet been exported; the protein FASTA is complete.
+All 1,966 mapped proteins now have retrieved nucleotide records. All 4,293
+mapped relationships were retrieved, yielding 4,245 distinct full records.
+Seven proteins remain unmapped, with no mapped-record sequence failures.
+See [the nucleotide retrieval report](nucleotide_retrieval.README.md) for the
+server FASTA path and every unresolved accession.
 
 ## FASTA paths
 
@@ -43,6 +44,12 @@ Full protein FASTA (all hits, no query):
 
 ```text
 /home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa
+```
+
+Existing retrieved nucleotide FASTA on VAST:
+
+```text
+/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna
 ```
 
 ## Files and reproducibility
@@ -64,3 +71,13 @@ It checks all IDs, qualifying scores, full sequence availability, positive lengt
 and conflicting protein–contig lengths before publishing the tables.
 
 [Other day’s table and FASTA](../S_fiordicum_EVE_full_pairwise/protein_contigs.README.md).
+
+## Metaclust source-project verification (November 23)
+
+The 4 unresolved Metaclust proteins now have verified JGI project identities.
+Their original assembly files are listed as PURGED. Data Portal authentication
+returned HTTP 401, so restoration was not submitted and no new DNA was added.
+The notes table records the project IDs and blocker. Contig IDs and lengths stay
+blank until the exact original FASTA records are retrieved and verified.
+Protein FASTA membership is unchanged; every existing nucleotide FASTA header
+and sequence length was checked against the updated mapping export.
