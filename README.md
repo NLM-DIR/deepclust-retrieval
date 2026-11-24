@@ -90,6 +90,7 @@ files. See [configuration, provider coverage and cache reuse](docs/workflow.md#p
 | Assemble nucleotide candidates from raw reads using protein targets | `assemble_sra_protein.py --protein-fasta FILE --sra-accession RUN --genetic-code CODE --config FILE --output DIR`; [SAUTE procedure](docs/workflow.md#protein-guided-assembly-from-raw-sra-reads) |
 | Download and verify the complete published DeepClust inventory | `download_deepclust.py` |
 | Search existing BLAST volumes as separate SGE jobs and merge | `search_diamond_shards.py` |
+| Cluster every protein in a FASTA using MPI DIAMOND-DeepClust | [`mpi_deepclust.py`](scripts/deepclust/search/mpi_deepclust.py); [usage guide](docs/mpi-deepclust.md) |
 | Expand all members of hit clusters | `scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py` |
 | Split expanded hits by original source | `scripts/deepclust/retrieval/prepare_nucleotide_jobs.py` |
 | Retrieve source nucleotide records | Source-specific `retrieve_*` and provider helpers |
