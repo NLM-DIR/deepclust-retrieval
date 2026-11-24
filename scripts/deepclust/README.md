@@ -377,17 +377,6 @@ Allow 64 bytes per input row for the binary pair (1.24 TB for 19.388 billion
 rows), plus compressed final files and external-sort scratch. Alphabets sort
 sequentially to bound scratch and memory use.
 
-To add A10 while a sequential controller is actively sorting A20, use
-`parallel_hash_sort.py --config /absolute/path/to/job.json --original-pid PID`.
-Check available RAM/scratch first: each sort uses its configured buffer.
-The helper validates every completed hash chunk and the original process identity,
-sorts A10 in an isolated directory, and waits for A20's atomic completion receipt.
-It then stops the original controller/process group before its queued A10 can
-duplicate work, promotes A10's verified output and resumes the standard driver.
-Both original hash chunks and the completed A20 result are preserved. Follow
-`parallel_sort_status.json` and `parallel_A10/sort_status.json`. The handoff is
-covered by an end-to-end fixture test.
-
 If cancelling a queued comparison requires retiring the controller, an existing
 comparison worker can continue independently under `finish_hash_comparison.py`.
 Pass the output directory, alphabet, worker PID, Linux process start ticks and
@@ -481,23 +470,23 @@ Results record alignment identity/coverage and per-stage wall timings; similar
 candidates are distinguished from full-length exact protein matches.
 
 
-[agnostos_metadata.py](agnostos_metadata.py) caches and checksum-verifies the
+[agnostos_metadata.py](providers/agnostos/agnostos_metadata.py) caches and checksum-verifies the
 published AGNOSTOS gene/contig/sample tables, filters requested proteins and
 preserves all original hit columns in mapping exports.
-[agnostos_source_contigs.py](agnostos_source_contigs.py) consumes those mappings,
+[agnostos_source_contigs.py](providers/agnostos/agnostos_source_contigs.py) consumes those mappings,
 retrieves and caches original Tara assembly tables, NCBI genomic FASTAs, GTDB UBA
 genomes and GOS reads, and saves complete nucleotide records. Unsupported original
 source URLs and mismatched/reassembled contig IDs remain explicit unresolved
 records. Persistent cache: `${AGNOSTOS_CACHE}/`.
 
-[mgnify_bulk_mapping.py](mgnify_bulk_mapping.py) downloads the MGnify 2026_07
+[mgnify_bulk_mapping.py](providers/mgnify/mgnify_bulk_mapping.py) downloads the MGnify 2026_07
 occurrence metadata with resumable parallel HTTP ranges, indexes requested MGYP
 proteins, preserves full hit rows in occurrence exports, and can hand off to
 full-contig retrieval. Persistent metadata and assemblies live under
 `${MGNIFY_CACHE}/`. See
 [workflow](../../docs/workflow.md) and [MGnify procedure](../../skills/deepclust-mgnify/references/memo.md) for launch, cache and status details.
 
-[LOGAN.inspect_deepclust.py](LOGAN.inspect_deepclust.py) validates a downloaded gzip/HTTP checksum, reads its complete eight-column TSV strictly, and reports exact identifier counts, annotation coverage, representative source prefixes, examples and annotation summaries. Its temporary DuckDB database and spill files are removed after analysis; the compressed source and small reports remain on VAST.
+[LOGAN.inspect_deepclust.py](acquisition/LOGAN.inspect_deepclust.py) validates a downloaded gzip/HTTP checksum, reads its complete eight-column TSV strictly, and reports exact identifier counts, annotation coverage, representative source prefixes, examples and annotation summaries. Its temporary DuckDB database and spill files are removed after analysis; the compressed source and small reports remain on VAST.
 
 Run from the repository root using the isolated Python environment. Supply `--output-dir`, `--scratch-dir`, and optionally `--http-headers`; existing summaries are never overwritten.
 
@@ -505,12 +494,12 @@ The upstream retrieval tool is installed at `${UPSTREAM_RETRIEVAL}`, with launch
 
 ## Representative databases
 
-- [LOGAN.download_centroids.py](LOGAN.download_centroids.py): Resume and verify all five published centroid FASTA zstd parts against the publisher's MD5 list.
-- [LOGAN.verify_centroid_fasta.py](LOGAN.verify_centroid_fasta.py): Stream the five parts through decompression, check the complete original FASTA MD5, and count proteins without retaining an uncompressed copy.
-- [LOGAN.download_blast_representatives.py](LOGAN.download_blast_representatives.py): Download the six `deepclust_reps_blast.tar.zst.*` parts and verify publisher MD5 metadata plus local SHA-256 digests.
-- [LOGAN.reconstruct_blast_representatives.py](LOGAN.reconstruct_blast_representatives.py): Wait for verified parts, reconstruct the BLAST database, validate BLAST/DIAMOND metadata, and publish its prefix. `--discard-archive-parts` removes verified compressed parts only after the decompressor consumes them.
-- [LOGAN.search_representatives.py](LOGAN.search_representatives.py): Wait for validated reconstruction, search a supplied protein FASTA with DIAMOND using 24 threads by default, E-value ≤0.01 and unlimited targets/HSPs, and retain the command, log, all hit rows and counts in a new output directory.
-- [LOGAN.hash_centroids.py](LOGAN.hash_centroids.py): Stream the split Zstandard FASTA into sorted unique A10/A15/A20 SHA-256 gzip lists with exactly the NR normalization and alphabet mappings. Processes alphabets sequentially (one decompression pass each) to limit simultaneous sort scratch. Uses GNU sort and a compiled streaming helper, retains counts/provenance/logs, removes temporary files, and refuses existing outputs. Requires `zstd`, `g++`, OpenSSL development headers, GNU `sort`, and gzip (uses `pigz` if installed). It does not build binary indexes or run reference comparisons.
+- [LOGAN.download_centroids.py](acquisition/LOGAN.download_centroids.py): Resume and verify all five published centroid FASTA zstd parts against the publisher's MD5 list.
+- [LOGAN.verify_centroid_fasta.py](acquisition/LOGAN.verify_centroid_fasta.py): Stream the five parts through decompression, check the complete original FASTA MD5, and count proteins without retaining an uncompressed copy.
+- [LOGAN.download_blast_representatives.py](acquisition/LOGAN.download_blast_representatives.py): Download the six `deepclust_reps_blast.tar.zst.*` parts and verify publisher MD5 metadata plus local SHA-256 digests.
+- [LOGAN.reconstruct_blast_representatives.py](acquisition/LOGAN.reconstruct_blast_representatives.py): Wait for verified parts, reconstruct the BLAST database, validate BLAST/DIAMOND metadata, and publish its prefix. `--discard-archive-parts` removes verified compressed parts only after the decompressor consumes them.
+- [LOGAN.search_representatives.py](search/LOGAN.search_representatives.py): Wait for validated reconstruction, search a supplied protein FASTA with DIAMOND using 24 threads by default, E-value ≤0.01 and unlimited targets/HSPs, and retain the command, log, all hit rows and counts in a new output directory.
+- [LOGAN.hash_centroids.py](hashing/LOGAN.hash_centroids.py): Stream the split Zstandard FASTA into sorted unique A10/A15/A20 SHA-256 gzip lists with exactly the NR normalization and alphabet mappings. Processes alphabets sequentially (one decompression pass each) to limit simultaneous sort scratch. Uses GNU sort and a compiled streaming helper, retains counts/provenance/logs, removes temporary files, and refuses existing outputs. Requires `zstd`, `g++`, OpenSSL development headers, GNU `sort`, and gzip (uses `pigz` if installed). It does not build binary indexes or run reference comparisons.
 
 Generate comparison-ready lists using VAST for outputs and sort scratch:
 

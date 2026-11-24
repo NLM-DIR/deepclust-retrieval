@@ -18,6 +18,13 @@ class LayoutTests(unittest.TestCase):
         self.assertTrue(all((ROOT/path).is_file() for path in LOCATIONS.values()))
         with self.assertRaises(ValueError):script_path('retrieve_jgi_contigs.py')
 
+    def test_all_thematic_python_helpers_have_unique_registered_paths(self):
+        helpers=[p for p in ROOT.rglob('*.py') if p.name!='__init__.py']
+        self.assertEqual(len(helpers),len({p.name for p in helpers}))
+        self.assertEqual({p.relative_to(ROOT).as_posix() for p in helpers},set(LOCATIONS.values()))
+        for path in helpers:
+            self.assertEqual(script_path(path.name),path)
+
     def test_direct_commands_work_outside_checkout(self):
         with tempfile.TemporaryDirectory() as directory:
             for name in ('report_hmm_progress.py','retrieve_img_batch.py','nr_internal_id.py',

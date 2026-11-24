@@ -113,6 +113,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [audit_report_evidence.py](../scripts/deepclust/audit/audit_report_evidence.py) | Read saved DeepClust receipts and reconcile report counting units; no downloads. |
 | [audit_shared_hit_retrieval.py](../scripts/deepclust/audit/audit_shared_hit_retrieval.py) | Audit cached nucleotide recovery for exact-accession shared search hits. |
 | [build_result_manifest.py](../scripts/deepclust/audit/build_result_manifest.py) | Fingerprint explicitly configured result artifacts; never infer missing validation. |
+| [compare_src_mgnify_runs.py](../scripts/deepclust/audit/compare_src_mgnify_runs.py) | One comparison of full DeepClust SRC run provenance with a pinned MGnify mapping. |
 | [retrieval_live_status.py](../scripts/deepclust/audit/retrieval_live_status.py) | Read current IMG queue/index and MGnify retrieval totals without changing state. |
 
 ### common
@@ -123,6 +124,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [cache_release_files.py](../scripts/deepclust/common/cache_release_files.py) | Download an explicit checksum-pinned release manifest with resumable ranges. |
 | [inspect_release_cache.py](../scripts/deepclust/common/inspect_release_cache.py) | Retain explicitly classified release metadata/DNA; inventory discarded assets. |
 | [nucleotide_common.py](../scripts/deepclust/common/nucleotide_common.py) | Shared persistence and exact-record retrieval for per-source contig scripts. |
+| [paths.py](../scripts/deepclust/paths.py) | Resolve maintained helper paths without depending on their directory theme. |
 | [script_config.py](../scripts/deepclust/common/script_config.py) | External CLI defaults and source-release metadata for DeepClust tools. |
 
 ### hashing
@@ -135,7 +137,6 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [hash_all_deepclust.py](../scripts/deepclust/hashing/hash_all_deepclust.py) | Resume dual SHA-256 hashing of every Parquet protein, then external sort. |
 | [nr_category_compare.py](../scripts/deepclust/hashing/nr_category_compare.py) | Scan a pinned NR BLAST database against the explicit missing-IPG20 hash list. |
 | [nr_category_inputs.py](../scripts/deepclust/hashing/nr_category_inputs.py) | Prepare a pinned taxonomy classifier and the supplied missing-hash index. |
-| [parallel_hash_sort.py](../scripts/deepclust/hashing/parallel_hash_sort.py) | Add A10 sorting to a running sequential job, preserving the active A20 sort. |
 | [protein_alphabets.py](../scripts/deepclust/hashing/protein_alphabets.py) | BLAST-compatible protein hash alphabets, shared with the original NR workflow. |
 | [publish_nr_statistics.py](../scripts/deepclust/hashing/publish_nr_statistics.py) | Publish completed NR results into the repository's one consolidated stats file. |
 
@@ -143,9 +144,10 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 
 | Helper | Purpose |
 |---|---|
-| [plan_hmm_cluster_members.py](../scripts/deepclust/hmm/plan_hmm_cluster_members.py) | Count and independently audit cluster sizes, test streaming one cluster, and prepare the post-representative member scan. |
+| [analyze_model_pair_regions.py](../scripts/deepclust/hmm/analyze_model_pair_regions.py) | Batch analysis of exact model pairs using all reported HMM domain regions. |
 | [benchmark_hmmscan.py](../scripts/deepclust/hmm/benchmark_hmmscan.py) | Bounded farm benchmark of hmmscan threading and model placement, without FASTA files. |
 | [compare_hmm_run_progress.py](../scripts/deepclust/hmm/compare_hmm_run_progress.py) | Compare independent HMM runs by verified last-hit positions over one interval. |
+| [plan_hmm_cluster_members.py](../scripts/deepclust/hmm/plan_hmm_cluster_members.py) | Count and independently audit cluster sizes, test streaming one cluster, and prepare the post-representative member scan. |
 | [prepare_hmm_accession_suffix.py](../scripts/deepclust/hmm/prepare_hmm_accession_suffix.py) | Prepare an independent optimized hmmscan suffix run from an exact accession. |
 | [report_hmm_progress.py](../scripts/deepclust/hmm/report_hmm_progress.py) | Snapshot HMM shard progress and compare with the previous requested report. |
 | [sample_hmm_input.py](../scripts/deepclust/hmm/sample_hmm_input.py) | Briefly observe HMMER stdin reads; detach tracer without signalling HMMER. |
@@ -163,16 +165,22 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 
 | Helper | Purpose |
 |---|---|
+| [fit_mgnify_scaffold_length_tail.py](../scripts/deepclust/plots/fit_mgnify_scaffold_length_tail.py) | Fit and draw the declining tails of saved MGnify length histograms without repeating database queries. |
 | [plot_cluster_member_scores.py](../scripts/deepclust/plots/plot_cluster_member_scores.py) | Extract an entire indexed cluster, score all members exhaustively, and plot best-HSP scores. |
 | [plot_hit_distributions.py](../scripts/deepclust/plots/plot_hit_distributions.py) | Plot original search-hit distributions from an explicit external configuration. |
+| [plot_hmm_exact_pair_graph.py](../scripts/deepclust/plots/plot_hmm_exact_pair_graph.py) | Plot the exact-two-model groups already counted in consolidated evidence. |
 | [plot_hmm_model_scores.py](../scripts/deepclust/plots/plot_hmm_model_scores.py) | Plot per-model sequence bit scores from live hmmscan or validated merged hits. |
+| [plot_hmm_model_trees.py](../scripts/deepclust/plots/plot_hmm_model_trees.py) | Actual-model containment forest and Jaccard maximum spanning tree. |
+| [plot_img_model_lengths.py](../scripts/deepclust/plots/plot_img_model_lengths.py) | Select IMG model hits, batch-map their union, and plot full scaffold lengths. |
+| [plot_img_project_lengths.py](../scripts/deepclust/plots/plot_img_project_lengths.py) | Plot complete project counts from IMG's native scaffold-length statistics. |
 | [plot_img_scaffold_lengths.py](../scripts/deepclust/plots/plot_img_scaffold_lengths.py) | Plot saved official full-scaffold lengths using an explicit configuration. |
+| [plot_mgnify_all_model_lengths.py](../scripts/deepclust/plots/plot_mgnify_all_model_lengths.py) | Batch full-hit MGnify scaffold lengths across models, with shared contig reads. |
 | [plot_phage_integrase_scaffold_lengths.py](../scripts/deepclust/plots/plot_phage_integrase_scaffold_lengths.py) | One-time MGnify representative-hit analysis: load the model's complete protein list into an in-memory request table, query SQLite once, and save a log-log scaffold-length histogram counting each protein–scaffold link. |
-| [fit_mgnify_scaffold_length_tail.py](../scripts/deepclust/plots/fit_mgnify_scaffold_length_tail.py) | Fit and draw the declining tails of saved MGnify length histograms without repeating database queries. |
 | [plot_query_coverage_distribution.py](../scripts/deepclust/plots/plot_query_coverage_distribution.py) | Plot all HSP query-coverage percentages from a verified DIAMOND result. |
 | [plot_query_hit_pileups.py](../scripts/deepclust/plots/plot_query_hit_pileups.py) | Compare hit coverage cutoffs and query-span significance using saved hits. |
 | [plot_representative_cutoff_recovery.py](../scripts/deepclust/plots/plot_representative_cutoff_recovery.py) | Measure representative-only recovery across configured E-value cutoffs and plot it. |
 | [plot_src_best_contig_evalues.py](../scripts/deepclust/plots/plot_src_best_contig_evalues.py) | Plot best-HSP E-values with query-coverage stacks and a separate zero category. |
+| [prepare_model_mgnify_requests.py](../scripts/deepclust/plots/prepare_model_mgnify_requests.py) | Select the requested full-hit model batches in one pass; no database query. |
 
 ### providers/agnostos
 
@@ -181,6 +189,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [agnostos_metadata.py](../scripts/deepclust/providers/agnostos/agnostos_metadata.py) | Cache the published AGNOSTOS original-data tables and map requested proteins. |
 | [agnostos_source_contigs.py](../scripts/deepclust/providers/agnostos/agnostos_source_contigs.py) | Retrieve complete AGNOSTOS source records using published original-data links. |
 | [retrieve_agnostos_contigs.py](../scripts/deepclust/providers/agnostos/retrieve_agnostos_contigs.py) | Retrieve full agnostos nucleotide records for the source-specific hit list. |
+| [smags_metadata.py](../scripts/deepclust/providers/agnostos/smags_metadata.py) | Exact SMAGs GFF relationships for AGNOSTOS Tara protein IDs. |
 
 ### providers/catalogues
 
@@ -188,6 +197,8 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 |---|---|
 | [retrieve_gpd_contigs.py](../scripts/deepclust/providers/catalogues/retrieve_gpd_contigs.py) | Retrieve full gpd nucleotide records for the source-specific hit list. |
 | [retrieve_topaz_contigs.py](../scripts/deepclust/providers/catalogues/retrieve_topaz_contigs.py) | Retrieve full topaz nucleotide records for the source-specific hit list. |
+| [topaz_osf_inventory.py](../scripts/deepclust/providers/catalogues/topaz_osf_inventory.py) | Refresh a shared TOPAZ MAG-file inventory using observed OSF folder links. |
+| [topaz_osf_resolve.py](../scripts/deepclust/providers/catalogues/topaz_osf_resolve.py) | Check requested TOPAZ IDs against original OSF annotations; retain shared evidence. |
 
 ### providers/img
 
@@ -216,6 +227,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [img_missing_fasta.py](../scripts/deepclust/providers/img/img_missing_fasta.py) | Durable reports for explicit per-scaffold missing-FASTA provider responses. |
 | [img_parallel_mapping.py](../scripts/deepclust/providers/img/img_parallel_mapping.py) | Bounded read-only IMG mapping with independent HTTP sessions per thread. |
 | [img_project_cache.py](../scripts/deepclust/providers/img/img_project_cache.py) | Persistent IMG project/file cache; downloaded content is checksum-addressed. |
+| [img_project_statistics.py](../scripts/deepclust/providers/img/img_project_statistics.py) | Read and validate project-wide IMG scaffold counts and native length bins. |
 | [img_request_retry.py](../scripts/deepclust/providers/img/img_request_retry.py) | External IMG retry settings and sanitized request-event logging. |
 | [img_scaffold_cache.py](../scripts/deepclust/providers/img/img_scaffold_cache.py) | Release- and taxon-scoped cache of selected, validated full IMG scaffolds. |
 | [img_scaffold_export.py](../scripts/deepclust/providers/img/img_scaffold_export.py) | Validate full-scaffold DNA exports and explicit missing-file responses. |
@@ -264,6 +276,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | Helper | Purpose |
 |---|---|
 | [metaclust_genbank.py](../scripts/deepclust/providers/metaclust/metaclust_genbank.py) | Resolve Metaclust UniParc accessions through official GenBank protein links. |
+| [metaclust_img_mapping.py](../scripts/deepclust/providers/metaclust/metaclust_img_mapping.py) | Exact Metaclust AA -> project protein FASTA -> verified IMG original scaffold. |
 | [metaclust_jgi.py](../scripts/deepclust/providers/metaclust/metaclust_jgi.py) | Resolve legacy Metaclust JGI scaffold IDs to their original assembly files. |
 | [metaclust_omrgc_contigs.py](../scripts/deepclust/providers/metaclust/metaclust_omrgc_contigs.py) | Retrieve original Tara scaffolds through the published OM-RGC v1 crosswalk. |
 | [metaclust_omrgc_metadata.py](../scripts/deepclust/providers/metaclust/metaclust_omrgc_metadata.py) | Cache the original OM-RGC v1 identifier crosswalk for Metaclust retrieval. |

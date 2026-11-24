@@ -96,6 +96,20 @@
       "decision": "deleted",
       "reason": "Superseded generic IMG entry point; retrieve_img_batch.py and retrieve_img_requested_contigs.py implement maintained batch and cache routes.",
       "sha256": "ddf6aa2e6b0c07596b1bb600b74996a310f71e07b903f8615a97f02c49838f73"
+    },
+    {
+      "path": "scripts/deepclust/hashing/parallel_hash_sort.py",
+      "decision": "deleted",
+      "reason": "One-off A10 parallel handoff for a cancelled run; the user requested removal of obsolete scripts.",
+      "sha256": "2b382974ce1b31cf5c977c02c216e56c72f0a2ef874594bdf4e094006659dfb3",
+      "last_commit_with_script": "76897d7c222e96ff5aeb6832fe67334c62d30a34"
+    },
+    {
+      "path": "scripts/deepclust/hmm/shard19_suffix_experiment.py",
+      "decision": "deleted",
+      "reason": "Completed one-off shard-19 performance probe; results and input fingerprints remain in consolidated evidence.",
+      "sha256": "0a3f4d0666eb04d9523fb85cf7c29eea7dd1444799256bdb079cc0419a9c98f0",
+      "last_commit_with_script": "76897d7c222e96ff5aeb6832fe67334c62d30a34"
     }
   ],
   "reviewed_at": "2026-11-14",
@@ -261,5 +275,23 @@
     "scripts/deepclust/search_img_metadata.py": "scripts/deepclust/providers/img/search_img_metadata.py",
     "scripts/deepclust/summarize_search_context.py": "scripts/deepclust/search/summarize_search_context.py",
     "scripts/deepclust/retrieve_nr_contigs.py": "scripts/deepclust/providers/ncbi/retrieve_nr_contigs.py"
+  },
+  "latest_review": {
+    "date": "2026-11-24",
+    "scope": "All tracked Python, shell, Perl and R scripts, including tests and result provenance; source-layout and dependency checks, with focused manual review of retirement candidates.",
+    "tracked_scripts_before": 326,
+    "retired_script_count": 2,
+    "retained_registered_python_helpers": 165,
+    "checks": [
+      "Python AST syntax",
+      "shell syntax",
+      "duplicate basenames and identical content",
+      "registered path existence and coverage",
+      "direct internal Python imports",
+      "active job and process check",
+      "script guide local links"
+    ],
+    "retained_provenance": "Same-named alignment scripts differ and remain with their respective results.",
+    "validation": "Focused layout and hashing fixture suites on VAST; historical evidence remains in Git and the consolidated evidence record."
   }
 }

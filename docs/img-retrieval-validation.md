@@ -737,7 +737,7 @@ protein-sequence or biological-sample overlap.
 
 # Parquet suffix speed experiment
 
-The [one-time probe](../scripts/deepclust/hmm/shard19_suffix_experiment.py) streamed
+The one-time probe streamed
 10,000 proteins from a verified last-hit accession and filtered Parquet row,
 using the original host, model fingerprints, HMMER settings and length rule.
 No FASTA was written. It completed in 76.54 seconds (130.66 proteins/s); all
@@ -938,6 +938,18 @@ does not make a partial record from the current release appear complete.
 Provider fixtures check that request-specific status and queue files remain
 with the request and that concurrent TOPAZ inventory and mapping updates do
 not overwrite unrelated entries. Test databases are created on VAST storage.
+
+## Script layout validation
+
+`tests/test_code_layout.py` checks that every maintained thematic Python helper
+has a unique basename and exactly one registered path, that registered paths
+exist, and that retired entry points are rejected. It also runs representative
+command help outside the checkout and verifies the dependencies frozen for an
+HMM Parquet worker. These are structural and fixture checks, not live farm or
+provider tests. The retired A10 handoff's test was removed with that one-off
+helper; the independent hash, sorting and restart fixtures remain.
+The native hashing fixture runs the library checks in a child process that exits
+before its VAST fixture directory is removed, avoiding an NFS open-file cleanup failure.
 
 The seven-project validation streamed 12,833,854 source protein records and
 retained 827,449,344 bytes of accession/hash SQLite indexes, instead of the

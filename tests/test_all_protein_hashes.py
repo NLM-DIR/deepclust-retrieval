@@ -1,5 +1,4 @@
 """Independent hash encodings, original-row coverage, sorting and restart safety."""
-import ctypes
 import gzip
 import hashlib
 import importlib.util
@@ -10,7 +9,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import textwrap
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -23,61 +21,32 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class AllHashesTest(unittest.TestCase):
-    def test_parallel_controller_handoff(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);output=root/'out';source=root/'proteins.parquet'
-            pq.write_table(pa.table({'f1':['ACDIKV','ACEIKV','W','ACDIKV']}),source,row_group_size=1)
-            config=dict(parquet=str(source),output_dir=str(output),sequence_column='f1',
-                        workers=2,rowgroups_per_chunk=2,batch_size=2,heartbeat_seconds=0.1,
-                        sort_final=False,sort_threads=2,sort_memory='1M',compression_threads=2,
-                        gzip_level=1,scratch_dir=str(root/'scratch'),compare_references={})
-            for key,command in [('cxx','g++'),('cat','cat'),('sort','sort'),('pigz','pigz'),('zstd','zstd')]:
-                config[key]=shutil.which(command)
-            cfg=root/'job.json';cfg.write_text(json.dumps(config))
-            subprocess.run([sys.executable,str(SCRIPT),'--config',str(cfg)],check=True,capture_output=True)
-            config['sort_final']=True;cfg.write_text(json.dumps(config))
-            controller=root/'hash_all_deepclust.py'
-            controller.write_text(textwrap.dedent('''\
-                import sys,json,threading,signal
-                from pathlib import Path
-                sys.path.insert(0,sys.argv[3])
-                from scripts.deepclust.hashing.hash_all_deepclust import sort_final
-                config=json.loads(Path(sys.argv[2]).read_text());out=Path(config['output_dir'])
-                shards=[json.loads(p.read_text()) for p in sorted((out/'chunks').glob('*.json'))]
-                sort_final(config,out,20,shards,out/'bin/binary_to_hex',threading.Event())
-                signal.pause()
-                '''))
-            child=subprocess.Popen([sys.executable,str(controller),'--config',str(cfg),str(ROOT)],
-                                   start_new_session=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            try:
-                result=subprocess.run([sys.executable,str(SCRIPT.with_name('parallel_hash_sort.py')),
-                                       '--config',str(cfg),'--original-pid',str(child.pid)],
-                                      capture_output=True,timeout=40)
-                self.assertEqual(result.returncode,0,result.stderr.decode())
-                for a in (20,10):
-                    receipt=json.loads((output/f'deepclust.all.A{a}.sha256.sorted.json').read_text())
-                    self.assertEqual(receipt['input']['sequences'],4)
-                self.assertEqual(json.loads((output/'status.json').read_text())['status'],'complete')
-                self.assertIsNotNone(child.poll())
-            finally:
-                if child.poll() is None:child.kill()
-                child.wait()
-
     def test_native_offsets_and_invalid_sequences(self):
         with tempfile.TemporaryDirectory() as tmp:
             libpath=Path(tmp)/'hash.so'
             subprocess.run(['g++','-shared','-fPIC','-O2','-static-libstdc++','-static-libgcc',str(ROOT/'src/deepclust/parquet_sha256.cpp'),
                             '-lcrypto','-o',str(libpath)],check=True)
-            lib=module.load_native(libpath)
-            table=ctypes.create_string_buffer(module.translation_table(10))
-            for dtype in (pa.string(),pa.large_string()):
-                array=pa.array(['ignored','acdiKV*','BZJOUX**','ACEIKV','ignored'],type=dtype).slice(1,3)
-                h20,h10=module.hashes(lib,array,table)
-                self.assertEqual(h20,b''.join(hashlib.sha256(x).digest() for x in [b'ACDIKV',b'BZJOUX*',b'ACEIKV']))
-                self.assertEqual(h10,b''.join(hashlib.sha256(x).digest() for x in [b'ACBIKI',b'BBIXXXX',b'ACBIKI']))
-            for bad in ('','*','A C','é'):
-                with self.assertRaises(ValueError):module.hashes(lib,pa.array([bad]),table)
-            with self.assertRaises(ValueError):module.hashes(lib,pa.array([None],type=pa.string()),table)
+            # Run the native checks in a child so its loaded library is closed
+            # before the parent removes the VAST/NFS fixture directory.
+            code='''
+import ctypes, hashlib, importlib.util, sys
+import pyarrow as pa
+spec=importlib.util.spec_from_file_location("all_hashes_child",sys.argv[1])
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+lib=module.load_native(sys.argv[2]);table=ctypes.create_string_buffer(module.translation_table(10))
+for dtype in (pa.string(),pa.large_string()):
+    array=pa.array(["ignored","acdiKV*","BZJOUX**","ACEIKV","ignored"],type=dtype).slice(1,3)
+    h20,h10=module.hashes(lib,array,table)
+    assert h20==b"".join(hashlib.sha256(x).digest() for x in [b"ACDIKV",b"BZJOUX*",b"ACEIKV"])
+    assert h10==b"".join(hashlib.sha256(x).digest() for x in [b"ACBIKI",b"BBIXXXX",b"ACBIKI"])
+for bad in ("","*","A C","é",None):
+    try:module.hashes(lib,pa.array([bad],type=pa.string()),table)
+    except ValueError:continue
+    raise AssertionError("Invalid sequence was accepted: "+repr(bad))
+'''
+            result=subprocess.run([sys.executable,'-c',code,str(SCRIPT),str(libpath)],
+                                  capture_output=True,text=True,timeout=30)
+            self.assertEqual(result.returncode,0,result.stderr)
 
     def test_all_rows_sort_resume_and_truncation(self):
         with tempfile.TemporaryDirectory() as tmp:
