@@ -52,7 +52,7 @@
   "nucleotide_fasta": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
   "occurrence_scope": "All mapped records returned by the saved source relationships, not every possible official occurrence",
   "metaclust_project_followup": {
-    "report": "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache/exact_accession_scan_20261123/exact_AA_retrieval/report.json",
+    "report": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/metaclust_exact_accessions/exact_AA_retrieval/report.json",
     "recovered_proteins": [
       "metaclust_all_AmaraimetP72IA01_FD_contig_31_299584_length_537_multi_19_in_0_out_0_1",
       "metaclust_all_SwirhirootsSR2_FD_contig_31_8519505_length_702_multi_2_in_0_out_0_1",
