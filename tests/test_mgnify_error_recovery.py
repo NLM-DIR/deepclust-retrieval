@@ -157,10 +157,10 @@ class ErrorRecoveryTests(unittest.TestCase):
     def test_audit_finds_hidden_missing_occurrence_under_downloaded_status(self):
         with tempfile.TemporaryDirectory() as tmp:
             state=Path(tmp)/'state.sqlite';occ=Path(tmp)/'occ.sqlite'
-            with sqlite3.connect(state) as db:
+            with contextlib.closing(sqlite3.connect(state)) as db, db:
                 db.execute('CREATE TABLE tasks(protein,status,records)')
                 db.execute('INSERT INTO tasks VALUES (?,?,?)',('Mgnify_MGYP000000000001','downloaded','[]'))
-            with sqlite3.connect(occ) as db:
+            with contextlib.closing(sqlite3.connect(occ)) as db, db:
                 db.executescript('CREATE TABLE occurrences(protein_id,payload);CREATE TABLE searched(protein_id,occurrences);')
                 payload=dict(assembly_accession='ERZ1',contig_name='c',start_position=1,end_position=3,strand=-1,pipeline_version=5.0,contig_length=4)
                 db.execute('INSERT INTO searched VALUES (1,1)');db.execute('INSERT INTO occurrences VALUES (1,?)',(json.dumps(payload),))
@@ -184,15 +184,15 @@ class ErrorRecoveryTests(unittest.TestCase):
             state=Path(tmp)/'state.sqlite';occ=Path(tmp)/'occ.sqlite';fasta=Path(tmp)/'contig.fna';fasta.write_text('>c\nACGT\n')
             loc=dict(assembly_accession='ERZ1',contig_name='c',start=1,end=3,strand=-1,pipeline_version=5.0)
             record=dict(nucleotide_id='c',header='c',location=loc,path=str(fasta),length=4,sha256=hashlib.sha256(b'ACGT').hexdigest())
-            with sqlite3.connect(state) as db:
+            with contextlib.closing(sqlite3.connect(state)) as db, db:
                 db.execute('CREATE TABLE tasks(protein,status,records)')
                 db.executemany('INSERT INTO tasks VALUES (?,?,?)',[('Mgnify_MGYP000000000001','downloaded',json.dumps([record])),('Mgnify_MGYP000000000002','absent','[]')])
-            with sqlite3.connect(occ) as db:
+            with contextlib.closing(sqlite3.connect(occ)) as db, db:
                 db.executescript('CREATE TABLE occurrences(protein_id,payload);CREATE TABLE searched(protein_id,occurrences);')
                 payload=dict(loc,start_position=1,end_position=3,contig_length=4)
                 db.executemany('INSERT INTO searched VALUES (?,?)',[(1,1),(2,0)]);db.execute('INSERT INTO occurrences VALUES (1,?)',(json.dumps(payload),))
             def reading(handle):
-                with sqlite3.connect(state,timeout=0.1) as writer:writer.execute("UPDATE tasks SET status='updated' WHERE protein='Mgnify_MGYP000000000002'")
+                with contextlib.closing(sqlite3.connect(state,timeout=0.1)) as writer, writer:writer.execute("UPDATE tasks SET status='updated' WHERE protein='Mgnify_MGYP000000000002'")
                 return common.fasta_records(handle)
             with patch('scripts.deepclust.providers.mgnify.audit_mgnify_occurrences.fasta_records',side_effect=reading):result=audit(state,occ,verify_files=True,aggregate_fasta=fasta)
             self.assertEqual(result['verified_contig_files'],1);self.assertEqual(result['verified_aggregate_contigs'],1);self.assertEqual(result['missing_occurrences'],0)

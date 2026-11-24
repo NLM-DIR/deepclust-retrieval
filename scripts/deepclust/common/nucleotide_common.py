@@ -600,6 +600,18 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
     return MgnifyResults(results,unresolved)
 
 
+def persistent_http_cache(args):
+    """Require an explicit shared cache; job output is never a cache fallback."""
+    value = getattr(args, 'http_cache', None)
+    if value is None:
+        raise ValueError('An explicit shared --http-cache is required')
+    path = Path(value).resolve()
+    output = Path(args.root).resolve()
+    if path == output or output in path.parents:
+        raise ValueError('Shared --http-cache must be outside the job output directory')
+    return path
+
+
 def parallel_mgnify_results(rows, args, workers):
     """Resolve concurrently; return results to the sole SQLite-writing thread."""
     local = threading.local()
@@ -607,7 +619,7 @@ def parallel_mgnify_results(rows, args, workers):
     clients_lock = threading.Lock()
     def resolve(row):
         if not hasattr(local, 'client'):
-            local.client = Client(getattr(args,'http_cache',None) or args.root)
+            local.client = Client(persistent_http_cache(args))
             with clients_lock:
                 clients.append(local.client)
         return resolve_mgnify(local.client, row[0], row[1], args.mgnify_cache)
@@ -642,9 +654,10 @@ def parallel_mgnify_results(rows, args, workers):
 class Runner:
     def __init__(self, args, source):
         self.args, self.source = args, source
+        cache_path = persistent_http_cache(args)
         self.directory = args.root / source
         self.directory.mkdir(parents=True, exist_ok=True)
-        self.client = Client(getattr(args,'http_cache',None) or args.root)
+        self.client = Client(cache_path)
         self.db = sqlite3.connect(self.directory / 'state.sqlite',
                                  timeout=default_value(__file__, 'state_sqlite_timeout_seconds'))
         self.db.execute('CREATE TABLE IF NOT EXISTS tasks(protein TEXT PRIMARY KEY, expected TEXT, priority INTEGER, status TEXT, detail TEXT, records TEXT)')
@@ -881,7 +894,7 @@ def main(source):
     parser.add_argument('--limit', type=int, default=default_value(__file__, 'limit'), help='0 processes all proteins, in best-hit order')
     parser.add_argument('--retry-unresolved', action='store_true')
     parser.add_argument('--accessions-only', action='store_true',help='Map exact official IDs without a supplied amino-acid sequence; no translation validation')
-    parser.add_argument('--http-cache',type=Path,help='Persistent HTTP/catalogue cache shared across jobs')
+    parser.add_argument('--http-cache',type=Path,required=True,help='Persistent HTTP/catalogue cache shared across jobs')
     parser.add_argument('--mgnify-workers',type=int,default=default_value(__file__,'mgnify_workers'),
                         help='Concurrent MGnify retrievals; shared host pacing and assembly cache locks remain active')
     args = parser.parse_args()

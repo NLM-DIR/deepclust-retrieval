@@ -379,7 +379,8 @@ def main():
                 with worker_lock.open('a') as worker:
                     fcntl.flock(worker, fcntl.LOCK_EX)
                 command = [os.sys.executable, '-u', str(Path(__file__).with_name('retrieve_mgnify_contigs.py')),
-                           '--root', str(args.root), '--mgnify-cache', str(args.cache), '--retry-unresolved']
+                           '--root', str(args.root), '--mgnify-cache', str(args.cache),
+                           '--http-cache', str(args.cache), '--retry-unresolved']
                 command.extend(configuration_arguments(args))
                 progress(args.cache, stage='retrieving_contigs', command=command)
                 log = (args.root / 'mgnify/worker.log').open('a')

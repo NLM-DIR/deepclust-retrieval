@@ -2320,18 +2320,37 @@ in [project-evidence.json](https://github.com/tolstoy-cbb/deepclust-retrieval/bl
 
 ## Metaclust: accession systems and exact original sources
 
-The 2,318 requested proteins comprise 1,067 embedded nucleotide accession cases, 588 legacy JGI cases, 530 OM-RGC cases, 112 UniParc cases and 21 other source IDs.
+In the original terminase example (separate from the S_fiordicum follow-up below), the 2,318 requested proteins comprise 1,067 embedded nucleotide accession cases, 588 legacy JGI cases, 530 OM-RGC cases, 112 UniParc cases and 21 other source IDs.
 
 - **Direct nucleotide accessions:** retrieve complete versioned records. Arbitrary numeric identifiers and UniParc UPI IDs must not be sent to nuccore as nucleotide accessions.
 - **UniParc:** retrieve official cross-references, validate the supplied amino-acid sequence, then follow GenBank `coded_by`, IPG, or verified BV-BRC mappings. The recorded passes resolved 70 proteins through GenBank/IPG and 25 more through BV-BRC, leaving 17 UPI cases unresolved. Some archived accessions have no current mapping.
 - **Legacy JGI:** exact original assembly filenames matter. The audit found 175 unambiguous files across 178 projects, totaling about 121.05 GB.
 
 Many required tape restoration. One old portal redirected to the wrong project; an exact filename search recovered the correct source for 198 proteins. Another source has two different-content files with the same original filename and remains ambiguous.
+
 - **OM-RGC/Tara:** the original 8.346-GB crosswalk was acquired and indexed with 40,154,822 exact ID links. Join OM-RGC to original Tara GeneID, then to the exact full contig in the sample assembly table. The gene nucleotide column is not a full-contig substitute. Not every requested ID was resolved by the initial mapping pass.
 
 The recorded outcome is 1,720 proteins / 1,678 records, with 580 assembly/contig mappings, 17 source mappings and one error unresolved. These are workflow outcomes, not proof of absent DNA. Previously recovered contigs remain cached, including 206 JGI-derived proteins retained through the earlier cleanup. The Metaclust JGI bridge has its own plan/request ledger; main IMG queue activity alone does not establish its progress. Record kind distinguishes genomic DNA from transcripts.
 
 Cache: `${METACLUST_CACHE}/`. JGI sources reuse the persistent full-project IMG cache; already cached Tara metadata/assets are reused across sources. Historical whole-project JGI file inventories are provenance records, not current downloads.
+
+### UniParc follow-up in the S_fiordicum query
+
+The eight remaining UPI cases were investigated beyond RefSeq/EMBL references.
+Four resolved through exact WormBase/Ensembl relationships, including historical
+WBPS8 annotations; two patent comparison fragments resolved to their cited
+viral nucleotide records. Two further source records were accepted by the user
+with explicitly retained AA disagreements (one and two substitutions).
+Seven proteins have full scaffold or viral genomic context. The PRF case has
+its original 7,818-nt L-gene record, not a complete viral genome. No nucleotide
+translation or sequence alteration was performed.
+
+The earlier absence of an INSDC cross-reference was a workflow limitation,
+not evidence that nucleotide sequence did not exist. Full identifiers and
+source evidence are in `S_fiordicum_UPI_investigation_20261120`; the
+[query report](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/S_fiordicum_EVE_report.md#nucleotide-retrieval)
+contains the eight-record table. Historical and current assembly occurrences
+remain separately identified in the common caches.
 
 ## AGNOSTOS: source mapping and original-assembly availability
 

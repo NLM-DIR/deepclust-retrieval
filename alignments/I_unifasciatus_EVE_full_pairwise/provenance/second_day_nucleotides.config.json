@@ -1,0 +1,22 @@
+{
+  "repository": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval",
+  "input_mapping": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/mapping/results/protein_to_nucleotide.tsv",
+  "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides",
+  "sequence_cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_nucleotide.sqlite",
+  "protein_membership": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_source_membership.tsv",
+  "protein_fasta": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa",
+  "idfetch": "/netopt/ncbi_tools64/bin/idfetch",
+  "idfetch_config": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/id_database_20261106/internal_id2.ini",
+  "ncbi_chunk_size": 100,
+  "contact_email": "tolstoy@nih.gov",
+  "public_batch_size": 50,
+  "public_timeout_seconds": 120,
+  "public_retry_delays": [
+    5,
+    15,
+    30
+  ],
+  "public_request_interval": 0.4,
+  "http_cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/nucleotide_batch_http",
+  "efetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+}

@@ -245,7 +245,7 @@ def run(args):
     accessions=list(dict.fromkeys(x.strip().removeprefix('NR_') for x in args.accessions.read_text().splitlines() if x.strip()))
     if not accessions:raise ValueError('No accessions supplied')
     if any(not re.fullmatch(r'[A-Z][A-Z_]*\d+\.\d+',a) for a in accessions):raise ValueError('Expected versioned protein accessions')
-    runner=Runner(SimpleNamespace(root=args.root,mapping=None,accessions_only=getattr(args,'accessions_only',False)),'nr');runner.seed()
+    runner=Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.public_cache,accessions_only=getattr(args,'accessions_only',False)),'nr');runner.seed()
     expected={};input_ids={}
     for protein,sequence in runner.db.execute('SELECT protein,expected FROM tasks'):
         accession=protein.removeprefix('NR_')

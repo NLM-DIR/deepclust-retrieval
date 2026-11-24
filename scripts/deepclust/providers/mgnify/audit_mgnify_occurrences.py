@@ -6,6 +6,7 @@ if __package__ in (None, ""):
     import sys as _sys
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
+from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ from scripts.deepclust.common.script_config import ArgumentParser
 
 def audit(state,occurrences,verify_files=False,aggregate_fasta=None):
     expected=set();stored=set();missing_proteins=[];status_counts={};links=0;versions={};expected_lengths={};checked_files={};missing_pipeline_provenance=0;aggregate_targets={}
-    with sqlite3.connect(state.resolve().as_uri()+'?mode=ro',uri=True) as db,sqlite3.connect(occurrences.resolve().as_uri()+'?mode=ro',uri=True) as metadata:
+    with closing(sqlite3.connect(state.resolve().as_uri()+'?mode=ro',uri=True)) as db, closing(sqlite3.connect(occurrences.resolve().as_uri()+'?mode=ro',uri=True)) as metadata:
         # Release the SQLite read cursor before slow FASTA verification so the
         # audit cannot block a concurrent retrieval writer for its full duration.
         tasks=db.execute('SELECT protein,status,records FROM tasks').fetchall()

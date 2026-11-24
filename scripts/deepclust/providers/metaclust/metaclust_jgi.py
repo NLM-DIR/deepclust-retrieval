@@ -145,7 +145,7 @@ def extract_file(args, file, path, version):
         # Coordinate with the GenBank worker only while publishing task updates.
         with (args.root/'metaclust/worker.lock').open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
-            runner = Runner(SimpleNamespace(root=args.root,mapping=None),'metaclust')
+            runner = Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache),'metaclust')
             runner.seed()
             for protein in file['proteins']:
                 accession = protein['protein_id']

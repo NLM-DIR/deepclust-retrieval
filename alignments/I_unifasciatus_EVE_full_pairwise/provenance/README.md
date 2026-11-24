@@ -32,3 +32,7 @@ result: 375 original hits plus two diagnostic seed-pattern recoveries.
 perform no further amendments. Scores remain native source-search scores;
 DIAMOND traceback scores are retained separately. Output publication, directory
 guides and final checksum refresh are separate from analysis execution.
+
+## Second-day nucleotide export
+
+`validate_nucleotide_downloads.py` checks downloaded N-containing NR records against public NCBI and revisits the unmapped NR IDs. `publish_nucleotide_fasta.py` joins validated shared-cache records with the bulk NR and IMG exports, persists recovered relationships, and publishes one full FASTA plus separate mapping and sequence-failure reports. Both use `second_day_nucleotides.config.json` via `--config`. See [the completed-results guide](../nucleotide_retrieval.README.md).

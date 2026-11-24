@@ -33,9 +33,11 @@
       "last_pixel_row": 60000
     }
   ],
-  "pdf_sha256": "5e97d3059e2e50a70474f794024514cab57d2e78b073f32dbdbf4085b2d91446",
+  "pdf_sha256": "18968f5b3edab0e65948888ee1f4604c8aa162928dae687c802d40eafa62512d",
   "source_result_commit": "7ce6088d69ca71fc4ce2a8e9f39225d12266c9b6",
-  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          73\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      65395244 bytes\nOptimized:      no\nPDF version:    1.4\n",
+  "pdfinfo": "Tagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          74\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      75830089 bytes\nOptimized:      no\nPDF version:    1.4\n",
   "nucleotide_result": "S_fiordicum_full_nucleotide_retrieval_20261120",
-  "figure_plates_reused_unchanged": true
+  "figure_plates_reused_unchanged": true,
+  "upi_result": "S_fiordicum_UPI_investigation_20261120",
+  "narrative_pages": 4
 }

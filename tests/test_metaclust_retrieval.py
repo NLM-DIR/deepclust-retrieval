@@ -44,7 +44,7 @@ class MetaclustRetrievalTests(unittest.TestCase):
             db=sqlite3.connect(folder/'state.sqlite');status,detail=db.execute('SELECT status,detail FROM tasks').fetchone();db.close()
             self.assertEqual(status,'needs_verified_source_mapping')
             self.assertEqual(json.loads(detail)['source_references'],refs)
-            receipt=json.loads((root/'cache/uniparc_genbank_mapping.json').read_text())
+            receipt=json.loads((root/'run/metaclust/uniparc_genbank_mapping.json').read_text())
             self.assertEqual(receipt['evidence'][p]['source_references'],refs)
 
     def test_omrgc_original_contig_and_full_table_checksum(self):
@@ -54,7 +54,7 @@ class MetaclustRetrievalTests(unittest.TestCase):
                 protein='metaclust_all_OM-RGC.v1.000000001';gene='TARA_037_MES_0.1-0.22_scaffold11745_1_gene12232'
                 parsed=parse_gene(gene);self.assertEqual(parsed['sample_id'],'TARA_037_MES_0.1-0.22')
                 (out/'proteins.tsv').write_text('protein_id\tsequence\tpriority\n'+protein+'\tAA\t1\n')
-                runner=Runner(SimpleNamespace(root=run,mapping=None),'metaclust');runner.seed();runner.db.close()
+                runner=Runner(SimpleNamespace(root=run,mapping=None,http_cache=cache),'metaclust');runner.seed();runner.db.close()
                 db=sqlite3.connect(cache/'omrgc_v1.sqlite');db.execute('CREATE TABLE genes(catalogue_id TEXT,source_gene_id TEXT)');db.execute('INSERT INTO genes VALUES (?,?)',('OM-RGC.v1.000000001',gene));db.execute('CREATE TABLE receipt(payload TEXT)');db.execute('INSERT INTO receipt VALUES (?)',(json.dumps(dict(md5=OMRGC_MD5)),));db.commit();db.close()
                 data=('ContigID\tSequence\n'+parsed['contig_id']+'\tACGTACGTACGT\n').encode();source=root/'source.tsv.gz';source.write_bytes(gzip.compress(data))
                 checksum='0'*32 if bad_checksum else hashlib.md5(data).hexdigest()

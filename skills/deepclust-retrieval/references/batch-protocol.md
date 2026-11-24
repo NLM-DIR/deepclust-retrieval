@@ -1,5 +1,17 @@
 # Shared batch retrieval contract
 
+## Explicit actions; no silent changes
+
+The user explicitly requires: **“nothing silent - everything should be explicit.”**
+Before acting, state the concrete change, affected files/data/paths and reason.
+Use authorization already given; ask before an unspecified choice or any new
+proposal, scope, method, parameter, storage location, deletion or fallback.
+Announcing a proposal is not approval. Pass inputs, cache/output paths and
+settings explicitly; if required configuration is missing, report it rather
+than silently selecting a location or behavior. Explain failures and any change
+in approach. Afterward, report what actually changed, the checks performed and
+what remains unresolved. Never claim a fix based only on updated documentation.
+
 ## Confirm proposals before changing the task
 
 **Do not invent requirements or change the user's instructions. Any new proposal
@@ -28,6 +40,29 @@ built or tested. Use the explicitly configured VAST location. Ask before choosin
 any other non-temporary location. This applies to database files and indexes of
 any size. Configure database-test temporary paths explicitly on VAST as well.
 Do not use a local-scratch database for a VAST performance comparison.
+
+## Cache directory names
+
+Before creating a cache path, check its name and scope against this rule.
+Persistent caches are shared by database/provider and data type, never by a
+particular search, query, model, batch, experiment, or relative day. Do not create
+cache directories named `first_day`, `second_day`, `today`, or their variants.
+Use stable directories such as `catalogue/`, `annotations/`, `mappings/`,
+`sequences/`, `project_protein_hashes/`, and `logs/` under the configured provider
+cache. Provider project IDs and genuine source-release identifiers may identify
+source assets; an analysis date must not masquerade as a database release.
+
+Store shared mappings and inventories in these common locations and reuse them
+across requests. Put request-specific input lists, plans, reports, diagnostic
+logs and temporary analysis outputs in the explicitly configured search/output
+location, outside the persistent provider cache. Operational cache-maintenance
+logs may use stable names under the shared `logs/` directory. Keep executable
+procedures in the repository, not embedded in a cache directory.
+
+Example: TOPAZ MAG inventories belong in `TOPAZ_cache/catalogue/osf_mag_files.json`
+and the shared refresh log in `TOPAZ_cache/logs/osf_inventory.log`; neither path
+includes the search day. Before moving existing cache data, update its readers
+and writers safely, preserve the data, and avoid unnecessary re-downloads.
 
 ## One-time work and reusable tooling
 

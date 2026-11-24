@@ -115,11 +115,34 @@ probabilities or a separate common-engine rescoring. Tree row order is preserved
 
 # Nucleotide retrieval
 
-Verified source relationships provide nucleotide records for **1,953 proteins**. Five additional MERC/SRC proteins have same-run LOGAN candidates, and two Metaclust source variants were explicitly accepted despite small amino-acid annotation disagreements. Thus **1,960 of 1,978 proteins** have nucleotide records or candidates; **18 remain unresolved**. The consolidated FASTA contains **4,832 distinct records**. These context and evidence classes remain explicit in the mapping table; retrieval is not a census of every possible official occurrence.
+Nucleotide records were recovered through verified source relationships for **1,953 proteins**, including 409 Metaclust proteins. Two additional Metaclust source records were accepted by the user despite small amino-acid annotation disagreements. Five MERC/SRC proteins have same-run LOGAN candidates. Thus **1,960 of 1,978 input proteins** have nucleotide records or candidates; **18 remain unresolved**. The export contains **4,832 distinct records**, with provenance retained for each relationship.
 
-The four AGNOSTOS Tara proteins now map through exact mRNA IDs in the original SMAGs v1 GFF. Their full source contigs are **3,833, 2,938, 3,423 and 18,016 nt**, retrieved from the original per-genome FASTAs. GFF feature coordinates were not used as contig lengths. The remaining entries comprise three NR records, four SMAGs-prefixed inputs, five TOPAZ proteins and six legacy Metaclust proteins; incomplete adapters do not establish deletion at the source.
+LOGAN's 405 candidate contigs were found by TBLASTN at E-value 0.01. They remain similarity-supported candidates rather than authoritative original catalogue parents. Recovery means at least one documented record; this is not a census of every possible occurrence.
 
-All 411 UPI-linked proteins have records, including the two accepted variants. Sequence identifiers, full lengths and nucleotide alphabets were checked. All 925 original NCBI records containing N matched independently fetched public records. No nucleotide translation, trimming or replacement of sequence symbols was performed. The shared caches retain verified relationships and full sequences. See `SMAGs_GFF_retrieval_20261120` and the preceding retrieval evidence in the consolidated evidence file for input fingerprints, source receipts and output checksums.
+## UniParc follow-up
+
+All **411 UPI-linked proteins** in this query now have nucleotide records: 409 retrieved mappings and two explicitly accepted source variants. The eight previously unresolved records needed references outside the original RefSeq/EMBL-only route:
+
+| UniParc ID | Recovered nucleotide record | Length (nt) | Evidence/context |
+|---|---|---:|---|
+| UPI000004E7E2 | NC_001796.2 | 15,462 | Patent-cited human parainfluenza virus 3 genome; fragment has one I/L disagreement, accepted by user |
+| UPI000014D586 | Z12132.1 | 19,104 | Patent comparison fragment, exactly matching Marburg polymerase residues 450–938 |
+| UPI0000601522 | M92834.1 | 7,818 | PRF paper's original L-gene record; two substitutions accepted; not a complete viral genome |
+| UPI000187FCCD | NC_001796.2 | 15,462 | Patent-cited genome; exact polymerase fragment, residues 653–876 |
+| UPI0006017176 | scaffold90 (WBPS8) | 315,787 | Exact historical WormBase protein and GFF relationship |
+| UPI000602A2EA | scaffold133 (WBPS8) | 201,528 | Exact historical WormBase protein and GFF relationship |
+| UPI000607B61A | scaffold61 (WBPS8) | 390,655 | Inactive protein reference recovered from archived annotation |
+| UPI00060A698A | scaffold261 (WBPS8) | 67,140 | Exact historical WormBase protein and GFF relationship |
+
+The three proteins other than UPI000607B61A also have exact current Ensembl protein occurrences on **TMUE_LG2 (36,441,705 nt)**, recovered from WBPS19. Both historical and current release contexts are preserved. Original scaffold names remain unchanged; exported FASTA identifiers include release/project to avoid name collisions.
+
+For UPI000004E7E2, protein position 198 is I, while the cited genome's annotation has L (polymerase position 850). For UPI0000601522, positions 869 and 1117 are N/E in PRF and M/R in the original deposited protein annotation. These differences are retained, not repaired. Seven of the eight proteins have full scaffold or viral genomic context; the PRF case has a complete submitted gene record only. The separate complete Marburg genome has additional annotation differences and was not silently substituted for that PRF source.
+
+Evidence follows the [UniParc source references](https://www.uniprot.org/help/uniparc), [WormBase release archive](https://ftp.ebi.ac.uk/pub/databases/wormbase/parasite/releases/), [parainfluenza patent source](https://patents.google.com/patent/US8715922B2/en), [Marburg comparison in the Borna patent](https://patents.google.com/patent/US6113905A/en), and [original PRF-linked paper](https://pubmed.ncbi.nlm.nih.gov/1546452/). A patent's subject virus does not necessarily identify every comparison sequence it contains.
+
+Exact sequence identifiers, available full lengths and nucleotide alphabets were checked. All 925 original NCBI records containing N matched independently fetched public records. Provider-annotated amino-acid sequences were compared for the UPI investigation; **no nucleotide translation, trimming, or replacement of sequence symbols** was performed. Common metadata and nucleotide caches retain the results independently of the batch.
+
+Configurations, input fingerprints, output checksums and unresolved IDs are retained in `S_fiordicum_full_nucleotide_retrieval_20261120` and `S_fiordicum_UPI_investigation_20261120` in consolidated evidence. Source-specific patent/historical investigation is documented separately from automated routes.
 
 # Data and reproducibility
 

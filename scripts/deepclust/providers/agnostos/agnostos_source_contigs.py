@@ -288,7 +288,7 @@ def main():
     client=Client(args.cache)
     with (args.root/'agnostos/worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        runner=Runner(SimpleNamespace(root=args.root,mapping=None),'agnostos')
+        runner=Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache),'agnostos')
         runner.seed()
         groups=defaultdict(list)
         with mapping.open() as handle:
@@ -341,7 +341,7 @@ def main():
                                       (repr(error),row['protein_id']))
                 runner.db.commit()
             plans.append(entry)
-            write_json(args.cache/'source_download_plan.json',dict(updated=now(),groups=plans,total_groups=len(groups)))
+            write_json(args.root/'agnostos/source_download_plan.json',dict(updated=now(),groups=plans,total_groups=len(groups)))
             if time.monotonic()-last_export>=300:
                 runner.export();last_export=time.monotonic()
             runner.snapshot()

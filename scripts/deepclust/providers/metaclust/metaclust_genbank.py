@@ -189,7 +189,7 @@ def patric_links(runner,client):
 def resolve(args):
     args.cache.mkdir(parents=True,exist_ok=True)
     client = Client(args.cache)
-    runner = Runner(SimpleNamespace(root=args.root,mapping=None), 'metaclust')
+    runner = Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache), 'metaclust')
     runner.seed()
     requested = runner.db.execute("SELECT protein,expected FROM tasks WHERE protein LIKE 'metaclust_all_UPI%' AND status!='downloaded' ORDER BY priority").fetchall()
     mappings = {}
@@ -273,7 +273,7 @@ def resolve(args):
         runner.db.commit()
         if index%5==0 or index==len(requested):
             runner.snapshot()
-    write_json(args.cache/'uniparc_genbank_mapping.json',dict(updated=now(),input_root=str(args.root),
+    write_json(args.root/'metaclust/uniparc_genbank_mapping.json',dict(updated=now(),input_root=str(args.root),
         mappings=mappings,evidence=evidence,issues=issues,genbank_batch_errors=errors))
     patric_links(runner,client)
     runner.export()
@@ -292,7 +292,7 @@ def main():
     with (args.root/'metaclust/worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if args.patric_only:
-            runner = Runner(SimpleNamespace(root=args.root,mapping=None),'metaclust')
+            runner = Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache),'metaclust')
             patric_links(runner,Client(args.cache))
             runner.export()
             export_hits(runner)

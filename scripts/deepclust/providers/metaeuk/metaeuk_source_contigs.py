@@ -56,7 +56,7 @@ def run(args):
     write_json(args.cache/'status.json',dict(updated=now(),stage='downloading_verified_original_scaffolds',source_url=BASE+NAME,bytes=SIZE))
     version,path,reused=cache.fetch(project,BASE+NAME,BASE+NAME,NAME,'nucleotide',SIZE,MD5)
     write_json(args.cache/'status.json',dict(updated=now(),stage='extracting_original_scaffolds',source_version=version,reused=reused))
-    runner=Runner(SimpleNamespace(root=args.root,mapping=None),'metaeuk');runner.seed()
+    runner=Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache),'metaeuk');runner.seed()
     rows=runner.db.execute('SELECT protein FROM tasks ORDER BY priority').fetchall()
     wanted={};unparsed=[]
     for (protein,) in rows:

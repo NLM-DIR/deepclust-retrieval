@@ -140,6 +140,7 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
     if not settings.get('enabled',True):
         result['blocked_reason']='provider_disabled';return result
     directory=Path(settings.get('cache') or cache/provider).resolve()
+    result['http_cache']=str(directory)
     def command(script,*args):
         return [sys.executable,'-u',str(script_path(script)),*map(str,args),
                 '--sources-file',str(sources),'--defaults-file',str(defaults)]
@@ -192,7 +193,7 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
         generic.extend(['--mgnify-cache',str(directory)])
         if settings.get('prepare_metadata'):
             args=['--cache',directory,'--root',root]
-            if settings.get('metadata'):args.extend(['--local-metadata',Path(settings['metadata']).resolve()])
+            if settings.get('metadata_parquet'):args.extend(['--local-metadata',Path(settings['metadata_parquet']).resolve()])
             result['commands'].append(command('mgnify_bulk_mapping.py',*args))
         result['commands'].append(generic)
     elif provider=='agnostos' and settings.get('prepare_metadata'):
@@ -208,7 +209,7 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
     elif provider=='metaclust':
         result['commands']=[generic]
         if settings.get('img_mapping_config'):
-            result['commands'].append(command('metaclust_img_mapping.py','--root',root,'--config',settings['img_mapping_config']))
+            result['commands'].append(command('metaclust_img_mapping.py','--root',root,'--config',settings['img_mapping_config'],'--http-cache',directory))
         if settings.get('genbank_bridge'):
             result['commands'].append(command('metaclust_genbank.py','--root',root,'--cache',directory))
     else:

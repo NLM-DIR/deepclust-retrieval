@@ -6,6 +6,14 @@ date: "20 November 2026"
 
 # Scope and outcome
 
+The shared-cache and MGnify recovery regression run passed 44 fixture tests.
+It checks that separate jobs reuse an explicitly supplied HTTP cache, that a
+missing or job-local cache path is rejected before creating job files, and that
+MGnify audit and retry SQLite connections close after use. Fixtures use synthetic
+records and mocked services; they do not establish current provider availability.
+An additional 27-test regression run passed, including a fixture verifying that
+the configured MGnify metadata Parquet path reaches the bulk mapping command.
+
 This document describes IMG retrieval, metadata-only batch mapping, the compact MGnify index, and checkpoint-aware HMM reporting tests. Each section distinguishes synthetic fixtures from live validation and explains what passing establishes. The opening sections describe IMG taxon discovery; later sections cover the subsequent additions. HMM reporting tests verify file selection and counting, not the scientific accuracy of model assignments.
 
 **All 110 IMG regression tests passed.** A live run starting with an absent test mapping database discovered the correct taxon, mapped the protein to its original scaffold, and exported its full 1,787-nucleotide sequence. Repeating the run used the caches, made zero IMG requests, and produced identical output hashes.

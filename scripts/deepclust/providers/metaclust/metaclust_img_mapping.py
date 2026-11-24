@@ -325,8 +325,9 @@ def main():
     parser=ArgumentParser(source_id=__file__,description=__doc__)
     parser.add_argument('--root',type=Path,required=True)
     parser.add_argument('--config',type=Path,required=True)
+    parser.add_argument('--http-cache',type=Path,required=True)
     args=parser.parse_args();cfg=json.loads(args.config.read_text())
-    runner=Runner(SimpleNamespace(root=args.root,mapping=None,accessions_only=True),'metaclust')
+    runner=Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.http_cache,accessions_only=True),'metaclust')
     runner.seed()
     proteins=[r[0] for r in runner.db.execute("SELECT protein FROM tasks WHERE status!='downloaded'") if parse_fd(r[0])]
     mapped=map_batch(proteins,dict(img_mapping_config=str(args.config)),runner.client)

@@ -7,6 +7,7 @@ if __package__ in (None, ""):
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
 from concurrent.futures import ThreadPoolExecutor,as_completed
+from contextlib import closing
 import csv
 import fcntl
 import hashlib
@@ -76,7 +77,7 @@ def run(args):
         if capture_status and not protein_list:raise ValueError('Explicit protein-list required for capture-status')
         if getattr(args,'capture_errors',False) or capture_status:
             if args.snapshot.exists():raise FileExistsError('Refusing to overwrite the error snapshot')
-            with sqlite3.connect(database.resolve().as_uri()+'?mode=ro',uri=True) as source:
+            with closing(sqlite3.connect(database.resolve().as_uri()+'?mode=ro',uri=True)) as source:
                 source.row_factory=sqlite3.Row
                 statuses=set(capture_status or ['error'])
                 if not statuses<=RECOVERABLE:raise ValueError('Unsupported recovery status')
@@ -90,7 +91,7 @@ def run(args):
         trace_lock=threading.Lock();results=[]
         db=sqlite3.connect(database.resolve().as_uri()+'?mode=rw',uri=True,timeout=default_value('nucleotide_common.py','state_sqlite_timeout_seconds'))
         def resolve(row):
-            client=Client(args.root);get=client.session.get;trace=[]
+            client=Client(args.mgnify_cache);get=client.session.get;trace=[]
             def traced(url,**kwargs):
                 try:
                     response=get(url,**kwargs)

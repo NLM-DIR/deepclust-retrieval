@@ -9,10 +9,38 @@ import threading
 import time
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 import scripts.deepclust.common.nucleotide_common as common
 class MgnifyParallelTests(unittest.TestCase):
+    def test_separate_jobs_reuse_one_explicit_http_cache(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base=Path(temporary); shared=base/'shared'; url='https://fixture/source'
+            body=MagicMock(headers={'Content-Length':'4'},url=url)
+            body.iter_content.return_value=iter([b'ACGT'])
+            first=common.Runner(SimpleNamespace(root=base/'one',mapping=None,http_cache=shared),'topaz')
+            second=common.Runner(SimpleNamespace(root=base/'two',mapping=None,http_cache=shared),'topaz')
+            try:
+                with patch.object(first.client,'request',return_value=body) as request:
+                    path=first.client.download(url)
+                with patch.object(second.client,'request',side_effect=AssertionError('Must reuse shared object')):
+                    self.assertEqual(second.client.download(url),path)
+                self.assertEqual(path.read_bytes(),b'ACGT')
+                self.assertEqual(request.call_count,1)
+                self.assertFalse((base/'one/cache').exists())
+                self.assertFalse((base/'two/cache').exists())
+            finally:
+                for runner in (first,second):runner.db.close();runner.client.session.close()
+
+    def test_missing_or_job_local_http_cache_fails_before_creating_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base=Path(temporary); output=base/'run'
+            for cache in (None,output,output/'cache'):
+                with self.subTest(cache=cache):
+                    with self.assertRaisesRegex(ValueError,'http-cache'):
+                        common.Runner(SimpleNamespace(root=output,mapping=None,http_cache=cache),'topaz')
+                    self.assertFalse(output.exists())
+
     def test_two_workers_share_one_decompression_and_validated_fasta_index(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);compressed=root/'assembly.gz'
@@ -32,10 +60,10 @@ class MgnifyParallelTests(unittest.TestCase):
 
     def test_parallel_results_commit_links_on_main_thread_and_keep_failures(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);folder=root/'mgnify';folder.mkdir()
+            root=Path(temporary)/'run';folder=root/'mgnify';folder.mkdir(parents=True)
             (folder/'proteins.tsv').write_text('protein_id\tsequence\tpriority\n'
                 +'\n'.join(f'Mgnify_MGYP{i:012d}\tMPEP\t{i}' for i in range(4))+'\n')
-            args=SimpleNamespace(root=root,mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',
+            args=SimpleNamespace(root=root,http_cache=root.parent/'shared',mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',
                                  retry_unresolved=False,limit=0,mgnify_workers=2)
             counters=dict(active=0,peak=0);lock=threading.Lock()
             def resolve(client,protein,expected,cache):
@@ -63,9 +91,9 @@ class MgnifyParallelTests(unittest.TestCase):
 
     def test_partial_occurrences_are_exported_and_remain_unresolved(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);folder=root/'mgnify';folder.mkdir()
+            root=Path(tmp)/'run';folder=root/'mgnify';folder.mkdir(parents=True)
             (folder/'proteins.tsv').write_text('protein_id\tsequence\tpriority\np\tM\t1\n')
-            args=SimpleNamespace(root=root,mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',retry_unresolved=False,limit=0,mgnify_workers=1)
+            args=SimpleNamespace(root=root,http_cache=root.parent/'shared',mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',retry_unresolved=False,limit=0,mgnify_workers=1)
             runner=common.Runner(args,'mgnify')
             records=common.MgnifyResults([dict(nucleotide_id='contig',header='contig',sequence='ACGT',source_url='fixture',evidence='official')],[dict(reason='request_error',location={'contig_name':'other'})])
             with patch.object(runner,'resolve',return_value=records):runner.run()
@@ -76,9 +104,9 @@ class MgnifyParallelTests(unittest.TestCase):
 
     def test_main_worker_retry_keeps_prior_links_when_every_new_request_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);folder=root/'mgnify';folder.mkdir()
+            root=Path(tmp)/'run';folder=root/'mgnify';folder.mkdir(parents=True)
             (folder/'proteins.tsv').write_text('protein_id\tsequence\tpriority\np\tM\t1\n')
-            args=SimpleNamespace(root=root,mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',retry_unresolved=False,limit=0,mgnify_workers=1)
+            args=SimpleNamespace(root=root,http_cache=root.parent/'shared',mapping=None,gff=None,fasta=None,mgnify_cache=root/'assemblies',retry_unresolved=False,limit=0,mgnify_workers=1)
             runner=common.Runner(args,'mgnify');runner.seed()
             stored=runner.store(dict(nucleotide_id='saved',header='saved',sequence='ACGT',source_url='fixture',evidence='official'))
             import json

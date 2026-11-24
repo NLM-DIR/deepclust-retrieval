@@ -52,6 +52,15 @@ class ProteinIdEntrypointTests(unittest.TestCase):
                 self.assertNotIn(str(root/'new_cache/mgnify'),command)
             self.assertFalse(shared.exists())
 
+    def test_mgnify_metadata_parquet_is_passed_to_bulk_mapping(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            metadata=root/'metadata.parquet'
+            cfg=dict(providers={'mgnify':dict(prepare_metadata=True,metadata_parquet=str(metadata))})
+            plan=entry.make_plan('mgnify',cfg,root/'run',root/'cache',root/'sources.json',root/'defaults.json')
+            command=plan['commands'][0]
+            self.assertEqual(command[command.index('--local-metadata')+1],str(metadata))
+
     def test_nr_requires_explicit_capability_and_uses_combined_route(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);internal=root/'internal.json'

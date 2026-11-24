@@ -5,6 +5,18 @@ description: "Retrieve source nucleotide records from MGnify protein accessions 
 
 # MGnify retrieval
 
+## Explicit actions; no silent changes
+
+The user explicitly requires: **“nothing silent - everything should be explicit.”**
+Before acting, state the concrete change, affected files/data/paths and reason.
+Use authorization already given; ask before an unspecified choice or any new
+proposal, scope, method, parameter, storage location, deletion or fallback.
+Announcing a proposal is not approval. Pass inputs, cache/output paths and
+settings explicitly; if required configuration is missing, report it rather
+than silently selecting a location or behavior. Explain failures and any change
+in approach. Afterward, report what actually changed, the checks performed and
+what remains unresolved. Never claim a fix based only on updated documentation.
+
 ## Confirm proposals before changing the task
 
 **Do not invent requirements or change the user's instructions. Any new proposal
@@ -60,6 +72,13 @@ and whether a design with fewer files is available. General approval to perform
 a task does not authorize an undisclosed large file count. If file creation
 unexpectedly grows into thousands, stop the affected producer and ask before
 continuing; do not silently allow uncontrolled proliferation.
+
+## Cache naming: check before creating directories
+
+Cache paths must be shared by provider and data type, never named after a search
+day, query, model or batch. Put request-specific artifacts in the configured
+search output, not the persistent cache. Follow the [cache directory naming
+rule](../deepclust-retrieval/references/batch-protocol.md#cache-directory-names) before creating or moving a directory.
 
 ## Source-controlled workspace
 

@@ -69,7 +69,7 @@ def run(args):
             groups.setdefault(parsed['sample_id'],[]).append(item)
         mappings.append(item)
     database.close()
-    write_json(args.cache/'omrgc_hit_mapping.json',dict(updated=now(),input_root=str(args.root),mappings=mappings))
+    write_json(args.root/'metaclust/omrgc_hit_mapping.json',dict(updated=now(),input_root=str(args.root),mappings=mappings))
     with (args.root/'metaclust/omrgc_source_mapping.tsv').open('w') as out:
         fields=['protein_id','omrgc_id','source_gene_id','sample_id','contig_id','status']
         writer=csv.DictWriter(out,fieldnames=fields,delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(mappings)
@@ -100,7 +100,7 @@ def run(args):
                     found[header]=sequence
             with (args.root/'metaclust/worker.lock').open('a') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX)
-                runner = Runner(SimpleNamespace(root=args.root,mapping=None),'metaclust')
+                runner = Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache),'metaclust')
                 for row in rows:
                     old = runner.db.execute('SELECT status FROM tasks WHERE protein=?',(row['protein_id'],)).fetchone()
                     if old and old[0]=='downloaded':
@@ -125,10 +125,10 @@ def run(args):
         except Exception as error:
             plans.append(dict(sample=sample,proteins=len(rows),state='unresolved_original_source',error=repr(error),**asset))
             report(args.cache,stage='source_unresolved',sample=sample,error=repr(error))
-        write_json(args.cache/'omrgc_source_download_plan.json',dict(updated=now(),groups=plans,total_groups=len(groups)))
+        write_json(args.root/'metaclust/omrgc_source_download_plan.json',dict(updated=now(),groups=plans,total_groups=len(groups)))
     with (args.root/'metaclust/worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        runner = Runner(SimpleNamespace(root=args.root,mapping=None),'metaclust')
+        runner = Runner(SimpleNamespace(root=args.root,mapping=None,http_cache=args.cache),'metaclust')
         runner.export()
         export_hits(runner)
         result = runner.snapshot(running=False)
