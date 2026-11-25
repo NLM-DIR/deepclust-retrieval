@@ -34,7 +34,7 @@ The output prefix produces:
 - `.representatives.faa`: the representative sequences returned by the service.
 - `.result.json`: validated record counts and checksums of the returned files.
 
-The script checks that the cluster table accounts for every input record. It does not modify or silently substitute the service’s results. Existing outputs prevent an accidental new submission.
+The script checks that the cluster table accounts for every input record. It does not modify or silently substitute the service’s results. Existing outputs prevent an accidental new submission unless `--overwrite` is supplied. To rerun at the same prefix and replace its previous output files, add `--overwrite` to the command. The script prints each file it replaces and refuses to replace the input FASTA.
 
 If polling stops before the result is available, rerun the same command with `--resume-job JOB_ID`, using the job ID in `.job.json`. The script checks the input checksum and parameters against the receipt and does not resubmit the job. It will refuse to overwrite an already validated result. If a network error occurs during submission before a job ID is received, check the service before submitting again: the server may have accepted the request.
 

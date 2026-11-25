@@ -26,7 +26,9 @@ def main(tool):
     parser.add_argument('--http-timeout', type=float, required=True)
     parser.add_argument('--poll-seconds', type=float, required=True)
     parser.add_argument('--max-wait-seconds', type=float, required=True)
-    parser.add_argument('--resume-job', help='Poll a previously submitted job without submitting again')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--resume-job', help='Poll a previously submitted job without submitting again')
+    mode.add_argument('--overwrite', action='store_true', help='Replace existing results in the output directory and submit a new job')
     args = parser.parse_args()
     if min(args.http_timeout, args.poll_seconds, args.max_wait_seconds) <= 0:
         parser.error('timeouts and polling interval must be positive')
@@ -75,8 +77,26 @@ def main(tool):
         print(f'Resuming {tool} job {job_id}', flush=True)
     else:
         args.output_dir.mkdir(parents=True, exist_ok=True)
-        if any(args.output_dir.iterdir()):
-            raise FileExistsError(f'output directory is not empty: {args.output_dir}')
+        existing = list(args.output_dir.iterdir())
+        if existing and not args.overwrite:
+            raise FileExistsError(f'output directory is not empty: {args.output_dir}; use --overwrite to replace prior results')
+        if existing:
+            known = {'job.json', 'result.json', 'service_results.json'}
+            if manifest_path.is_file():
+                manifest = json.loads(manifest_path.read_text())
+                for name in manifest.get('results', {}):
+                    if Path(name).name != name:
+                        raise ValueError(f'unsafe result filename in manifest: {name}')
+                    known.add(name)
+            unknown = [path.name for path in existing if path.name not in known or not path.is_file()]
+            if unknown:
+                raise ValueError(f'output directory contains files not identified as prior results: {unknown}')
+            for path in existing:
+                if path.resolve() == args.input.resolve():
+                    raise ValueError(f'input file is also an output file: {path}')
+            for path in existing:
+                print('Replacing existing output:', path, flush=True)
+                path.unlink()
         print('Parameters:', json.dumps(chosen, sort_keys=True), flush=True)
         payload = dict(chosen, alignment=input_text)
         request = Request(f'{base}/api/jobs/?'+urlencode({'toolName': tool}),

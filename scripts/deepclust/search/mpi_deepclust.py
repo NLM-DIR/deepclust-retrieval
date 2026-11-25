@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -22,7 +23,9 @@ def get(url, timeout):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--fasta', type=Path, required=True, help='Full protein FASTA')
-    p.add_argument('--resume-job', help='Resume a previously recorded job ID; do not submit again')
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--resume-job', help='Resume a previously recorded job ID; do not submit again')
+    mode.add_argument('--overwrite', action='store_true', help='Replace existing files for this output prefix and submit a new job')
     p.add_argument('--identity', type=int, required=True)
     p.add_argument('--coverage', type=int, required=True)
     p.add_argument('--base-url', required=True)
@@ -43,7 +46,7 @@ def main():
         'input': '.input.faa', 'job': '.job.json', 'clusters': '.clusters.tsv',
         'representatives': '.representatives.faa', 'result': '.result.json'}.items()}
     existing = [str(x) for x in paths.values() if x.exists()]
-    if existing and not a.resume_job:
+    if existing and not a.resume_job and not a.overwrite:
         raise FileExistsError('Output already exists; refusing to submit again: '+', '.join(existing))
     if a.resume_job and paths['result'].exists():
         raise FileExistsError('Validated result already exists: '+str(paths['result']))
@@ -68,6 +71,14 @@ def main():
             raise ValueError('Resume options or input differ from the saved job receipt')
         print('Resuming existing job:', job, flush=True)
     else:
+        if a.overwrite:
+            for path in paths.values():
+                if path.exists() and path.resolve() == a.fasta.resolve():
+                    raise ValueError(f'input FASTA is also an output file: {path}')
+            for path in paths.values():
+                if path.exists():
+                    print('Replacing existing output:', path, flush=True)
+                    path.unlink()
         paths['input'].write_text(fasta)
         body = json.dumps({'alignment': fasta, 'diamond_min_seqid': str(a.identity),
                            'diamond_min_aln_cov': str(a.coverage)}).encode()
@@ -77,7 +88,7 @@ def main():
         # Do not retry a submission: a network failure may occur after job creation.
         with urlopen(req, timeout=a.http_timeout) as response:
             reply = json.load(response)
-        if not reply.get('successful') or not str(reply.get('jobID', '')).isdigit():
+        if not reply.get('successful') or not re.fullmatch(r'[A-Za-z0-9_-]+', str(reply.get('jobID', ''))):
             raise RuntimeError('Submission rejected: '+json.dumps(reply))
         job = str(reply['jobID'])
         receipt = {'job_id': job, 'service': base, 'identity_percent': a.identity,
@@ -86,10 +97,21 @@ def main():
         paths['job'].write_text(json.dumps(receipt, indent=2)+'\n')
         print('Submitted job:', job, '; receipt:', paths['job'], flush=True)
     deadline = time.monotonic()+a.max_wait_seconds
+    pending_started = False
     while time.monotonic() < deadline:
         info = json.loads(get(f'{base}/api/jobs/{job}', a.http_timeout))
         print('Service status:', info.get('status'), flush=True)
-        if info.get('status') != 5:
+        status = info.get('status')
+        if status == 7 and not pending_started:
+            print(f'MPI reports a pending job; requesting start for {job}.', flush=True)
+            start_reply = json.loads(get(f'{base}/api/jobs/{job}/start', a.http_timeout))
+            print('MPI start response:', json.dumps(start_reply), flush=True)
+            pending_started = True
+        if status == 4:
+            raise RuntimeError(f'MPI reported an error for job {job}; inspect {base}/jobs/{job}')
+        if status == 8:
+            raise RuntimeError(f'MPI reported a submission limit for job {job}')
+        if status != 5:
             time.sleep(min(a.poll_seconds, max(0, deadline-time.monotonic())))
             continue
         try:
