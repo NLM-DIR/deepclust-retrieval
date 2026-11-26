@@ -7,9 +7,9 @@
   "metric": "precomputed",
   "proteins": 2940,
   "distance": "retained links: global score min/max; excluded pairs: shortest sums",
-  "scaled_normalized_stress": 0.4525439055600402,
-  "pearson": 0.31082279535351487,
-  "spearman": 0.32626623645557495,
-  "nearest_neighbor_matches": 497,
-  "elapsed_seconds": 24.26
+  "scaled_normalized_stress": 0.5228345234195011,
+  "pearson": 0.10162754370762898,
+  "spearman": 0.11181192568650777,
+  "nearest_neighbor_matches": 1400,
+  "elapsed_seconds": 29.49
 }

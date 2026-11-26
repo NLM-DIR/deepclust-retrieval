@@ -13,9 +13,10 @@ Clicking a heatmap cell selects its row and column proteins and shows a path
 between them. The clicked cell stays marked in magenta. Each step shows its
 organism and compact taxonomy; expand a step to see its
 protein name and full lineage. When a direct pair has an averaged score of at
-least 37 bits, its distance is `1 - (score - 37)/(2310 - 37)`. For other
+least 37 bits, its distance is `1 - (min(score, 813) - 37)/(813 - 37)`;
+scores above 813 bits are capped at 813 (the 99th percentile of retained links). For other
 pairs, distance is the smallest sum of retained-link distances. The sum can
-exceed 1; the maximum observed here is 3.870. Self-scores are not used and the
+exceed 1; the maximum observed here is 3.575. Self-scores are not used and the
 diagonal is zero. Because retained direct distances are preserved even when an
 indirect path is shorter, this mixed matrix need not satisfy the triangle
 inequality. Paths and cells are highlighted in orange and the selected cell in
@@ -74,10 +75,10 @@ as the heatmap and the original directional scores, rather than distances in
 UMAP. Download the HTML and open it in a recent browser.
 
 UMAP 0.6.0 used the same direct-and-path distance matrix, 15 neighbors,
-minimum distance 0.1 and random seed 42. The 2D plot is approximate: 497 of
-2,940 points (16.9%) have a nearest neighbor that is also a nearest neighbor
+minimum distance 0.1 and random seed 42. The 2D plot is approximate: 1,400 of
+2,940 points (47.6%) have a nearest neighbor that is also a nearest neighbor
 in the input distances, including ties. The Pearson correlation across pairwise
-distances is 0.311. See `umap_coordinates.tsv` for coordinates and
+distances is 0.102. See `umap_coordinates.tsv` for coordinates and
 `umap_quality.json` for the recorded parameters and fidelity statistics. These
 coordinates do not establish evolutionary distances or orthology.
 
@@ -89,5 +90,5 @@ the generated HTML does not need Python or a server.
 
 `cog1061_score_distribution.png` shows the full distribution of scores averaged
 across both directions for the 4,320,330 distinct protein pairs. It marks the
-37-bit graph cutoff and the 2,310-bit maximum among the retained pairs. The
-histogram excludes self-comparisons; its vertical axis is logarithmic. The heatmap and UMAP use these bounds and do not use self-score normalization.
+37-bit graph cutoff and the 813-bit normalization maximum. The maximum observed score among retained pairs is 2,310 bits. The
+histogram excludes self-comparisons; its vertical axis is logarithmic. The heatmap and UMAP use the 37-bit minimum and cap scores at 813 bits; they do not use self-score normalization.

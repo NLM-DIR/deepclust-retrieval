@@ -1,10 +1,10 @@
 {
   "proteins": 2940,
   "score_min": 37.0,
-  "score_max": 2310.0,
+  "score_max": 813.0,
   "retained_pairs": 1736066,
   "minimum_degree": 3,
-  "maximum_distance": 3.869775626924769,
-  "description": "Direct links use 1 - (mean directional bit score - min)/(max - min); excluded pairs use shortest sum of retained link distances; diagonal zero",
-  "seconds": 133.77
+  "maximum_distance": 3.5753865979381443,
+  "description": "Direct links cap mean directional bit scores at max, then use 1 - (score - min)/(max - min); excluded pairs use shortest sum of retained link distances; diagonal zero",
+  "seconds": 128.43
 }
