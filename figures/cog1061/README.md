@@ -8,7 +8,8 @@ and select a legend category or lineage taxon to highlight its rows and columns.
 for the original directional scores, and search by accession.
 The square heatmap starts at 2× in both directions, and can extend beyond the
 viewport. Scroll the page or drag to move around it; Fit shows the entire
-matrix. Use the mouse wheel and drag to zoom and pan further.
+matrix. Use the mouse wheel and drag to zoom and pan further. Panning is bounded by the matrix edges,
+so it cannot leave an empty margin past the upper-left corner.
 Clicking a heatmap cell selects its row and column proteins and shows a path
 between them. The clicked cell stays marked in magenta. Each step shows its
 organism and compact taxonomy; expand a step to see its
