@@ -21,10 +21,11 @@ def main():
     parser.add_argument('--matplotlib-cache', type=Path, required=True)
     parser.add_argument('--length-bins', type=int, required=True)
     parser.add_argument('--score-bin-width', type=float, required=True)
+    parser.add_argument('--plot-evalue-cutoff', type=float, required=True, help='Keep alignments with E-value strictly below this value')
     parser.add_argument('--output-name', default='rps_alignment_distributions.png')
     parser.add_argument('--overwrite', action='store_true')
     args = parser.parse_args()
-    if args.length_bins < 1 or args.score_bin_width <= 0:
+    if args.length_bins < 1 or args.score_bin_width <= 0 or args.plot_evalue_cutoff <= 0:
         parser.error('bin settings must be positive')
     if args.partial_dir:
         if not args.config or args.input or args.summary:
@@ -45,6 +46,7 @@ def main():
         sources = [args.input]
     counts = {m: {x: collections.Counter() for x in ('protein_length', 'alignment_length', 'bitscore', 'evalue')} for m in models}
     total = collections.Counter()
+    unfiltered_total = collections.Counter()
     zeros = collections.Counter()
     def rows():
         for path in sources:
@@ -73,6 +75,11 @@ def main():
             evalue = float(row['evalue'])
             if qlen <= 0 or alen <= 0 or not math.isfinite(score) or score < 0:
                 raise ValueError('invalid alignment values')
+            if not math.isfinite(evalue) or evalue < 0:
+                raise ValueError('invalid E-value')
+            unfiltered_total[mid] += 1
+            if evalue >= args.plot_evalue_cutoff:
+                continue
             counts[mid]['protein_length'][qlen] += 1
             counts[mid]['alignment_length'][alen] += 1
             counts[mid]['bitscore'][math.floor(score / args.score_bin_width)] += 1
@@ -84,7 +91,7 @@ def main():
                 raise ValueError('invalid E-value')
             total[mid] += 1
     for mid, name in models.items():
-        if summary is not None and total[mid] != summary['models'][name]['domain_alignments']:
+        if summary is not None and unfiltered_total[mid] != summary['models'][name]['domain_alignments']:
             raise ValueError('alignment count differs from completed merge: ' + name)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     args.matplotlib_cache.mkdir(parents=True, exist_ok=True)
@@ -122,7 +129,7 @@ def main():
             ax.set_yscale('log')
             ax.grid(axis='y', alpha=.25)
     label = 'Partial snapshot ' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC') if summary is None else 'Completed scan'
-    fig.suptitle(f'{label}: RPS-BLAST hits; E-value ≤ 10; each alignment counted')
+    fig.suptitle(f'{label}: RPS-BLAST hits; E-value < {args.plot_evalue_cutoff:g}; each alignment counted')
     fig.savefig(path, dpi=180)
     plt.close(fig)
     print('Wrote', path, flush=True)
