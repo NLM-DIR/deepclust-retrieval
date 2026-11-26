@@ -8,10 +8,11 @@ its own query-to-target direction. Phylum colors appear on both axes; selecting
 a phylum in the legend or a taxon from a selected protein's lineage highlights
 its rows and columns. Zoom, pan, hover for pairwise scores, and search by
 accession. All 2,940 proteins and 8,643,600 directed scores are included.
-The heatmap is shown at roughly twice its original width and height; use its
-scrollbars to reach the rest of the matrix.
+The complete heatmap fits in the initial view; use the mouse wheel and drag
+to zoom and pan.
 Clicking a heatmap cell selects its row and column proteins and shows a path
-between them, with names and full lineages. The path maximizes its weakest
+between them, with organisms and compact taxonomy; expand a step to see its
+protein name and full lineage. The path maximizes its weakest
 link, using the lower of the two directional self-normalized scores; among
 equally optimal paths, the fewest-link path is shown. No E-value or other
 threshold is imposed. Path proteins' rows and columns are highlighted and
