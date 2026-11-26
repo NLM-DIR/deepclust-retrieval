@@ -8,7 +8,7 @@ its own query-to-target direction. Phylum colors appear on both axes; selecting
 a phylum in the legend or a taxon from a selected protein's lineage highlights
 its rows and columns. Zoom, pan, hover for pairwise scores, and search by
 accession. All 2,940 proteins and 8,643,600 directed scores are included.
-The heatmap starts at 2× size; use its scrollbars or drag to move around it.
+The square heatmap starts at 2× size; use its scrollbars or drag to move around it.
 The Fit button shows the full matrix, and the 2× button restores the enlarged
 view. Use the mouse wheel and drag to zoom and pan further.
 Clicking a heatmap cell selects its row and column proteins and shows a path
