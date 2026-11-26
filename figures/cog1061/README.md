@@ -1,5 +1,22 @@
 # COG1061 visualizations
 
+`cog1061_heatmap.html` is a self-contained interactive pairwise similarity
+heatmap. Download it and open it in a recent browser. The rows and columns use
+the same average-linkage order, calculated from one minus the average of the
+two directional self-normalized MMseqs2 bit scores. Each displayed cell keeps
+its own query-to-target direction. Phylum colors appear on both axes; selecting
+a phylum in the legend or a taxon from a selected protein's lineage highlights
+its rows and columns. Zoom, pan, hover for pairwise scores, and search by
+accession. All 2,940 proteins and 8,643,600 directed scores are included.
+The scores come from the unrestricted search, so many are weak; the dendrogram
+is a similarity clustering, not a phylogenetic tree or original COG link graph.
+
+The matrix preparation, clustering and HTML builder are respectively
+`scripts/deepclust/plots/prepare_cog1061_similarity_matrix.py`,
+`scripts/deepclust/plots/cluster_cog1061_similarity.py`, and
+`scripts/deepclust/plots/build_cog1061_heatmap_html.py`. The HTML template is
+`scripts/deepclust/plots/cog1061_heatmap_template.html`.
+
 `cog1061_graph.html` is a self-contained interactive explorer. Download the
 file and open it in a recent browser; GitHub's file view shows its source and
 does not run it. Search for a protein accession, select it, then click any rank
