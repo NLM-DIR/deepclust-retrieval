@@ -107,8 +107,9 @@ button does not submit an alignment automatically.
 
 `path_alignment.png` shows a MAFFT multiple alignment of the path
 `WP_211331434.1 → WP_013899298.1 → WP_149568004.1 → WP_084221535.1 → UJG43765.1`.
-Green line segments mark identical residues in neighboring proteins at the same
-alignment column; gaps are excluded. The alignment is one continuous block. The count and percentage beside each
+Blue tracks show residues, with gaps blank; green segments mark identical
+residues in neighboring proteins at the same alignment column. The alignment
+is one compact, continuous block. The count and percentage beside each
 comparison refer to the entire alignment, and the denominator is the number of
 columns where both proteins have residues. Proteins were retrieved from NCBI
 and aligned in this order with MAFFT 7.525 using `--inputorder`. The separate
