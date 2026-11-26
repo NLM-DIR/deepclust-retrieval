@@ -10,6 +10,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('matrix','proteins','clustering','template','output'):
         p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--overwrite',action='store_true')
     a=p.parse_args()
     nodes=json.loads(a.proteins.read_text());cluster=json.loads(a.clustering.read_text());n=len(nodes)
     if sorted(cluster['leaf_order'])!=list(range(n)) or len(cluster['linkage'])!=n-1:
@@ -23,7 +24,10 @@ def main():
     for marker,value in entries.items():
         if template.count(marker)!=1:raise ValueError('invalid template marker '+marker)
         template=template.replace(marker,value)
-    with a.output.open('x') as f:f.write(template)
+    if a.output.exists() and not a.overwrite:raise FileExistsError(a.output)
+    pending=a.output.with_name(a.output.name+'.partial')
+    with pending.open('x') as f:f.write(template)
+    pending.replace(a.output)
     print('Wrote',a.output,'proteins',n,'cells',n*n,'bytes',a.output.stat().st_size,flush=True)
 
 if __name__=='__main__':main()

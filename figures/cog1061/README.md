@@ -8,7 +8,9 @@ its own query-to-target direction. Phylum colors appear on both axes; selecting
 a phylum in the legend or a taxon from a selected protein's lineage highlights
 its rows and columns. Zoom, pan, hover for pairwise scores, and search by
 accession. All 2,940 proteins and 8,643,600 directed scores are included.
-The scores come from the unrestricted search, so many are weak; the dendrogram
+The heatmap is shown at roughly twice its original width and height; use its
+scrollbars to reach the rest of the matrix.
+The scores come from the unrestricted search, so many are weak; the ordering
 is a similarity clustering, not a phylogenetic tree or original COG link graph.
 
 The matrix preparation, clustering and HTML builder are respectively
