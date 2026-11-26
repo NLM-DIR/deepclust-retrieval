@@ -123,3 +123,17 @@ alignment for `WP_114983294.1`, `WP_172429958.1`, `WP_014415426.1`,
 adjacent proteins. Full recorded NCBI taxonomic lineages follow the alignment.
 Percentages use the full alignment and count positions where both proteins
 have a residue.
+
+`cog1061_tsne.html` shows the same 2,940 proteins using scikit-learn t-SNE
+with precomputed distances, perplexity 30, random initialization, and seed 42.
+The view supports the same taxonomy selection, path selection, and COBALT link
+as the UMAP view. Download and open it locally in a recent browser.
+
+For the current distance matrix, the t-SNE plot has 2,155 of 2,940 nearest
+neighbors matching an input nearest neighbor, counting ties, versus 1,400 for
+UMAP. Trustworthiness at 15 neighbors is 0.985 for t-SNE and 0.977 for UMAP;
+these are local-neighborhood measures, not proof of evolutionary structure.
+The input has zero-distance ties caused by score capping. Global distance
+correlations are low (Pearson 0.267 for t-SNE, 0.102 for UMAP). See
+`tsne_coordinates.tsv` and `tsne_quality.json`; the calculation script is
+`scripts/deepclust/plots/run_cog1061_tsne.py`.
