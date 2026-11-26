@@ -16,6 +16,7 @@ def main():
     p.add_argument('--taxonomy', type=Path, required=True)
     p.add_argument('--template', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--overwrite', action='store_true')
     a = p.parse_args()
     with a.nodes.open() as f:
         nodes = list(csv.DictReader(f, delimiter='\t'))
@@ -51,8 +52,12 @@ def main():
     node_json = json.dumps(payload, ensure_ascii=True, separators=(',',':')).replace('</','<\\/')
     edge64 = base64.b64encode(gzip.compress(edgebytes, compresslevel=6, mtime=0)).decode('ascii')
     html = template.replace('__NODE_DATA__',node_json).replace('__EDGE_DATA__',edge64)
-    with a.output.open('x') as f:
+    if a.output.exists() and not a.overwrite:
+        raise FileExistsError(a.output)
+    pending = a.output.with_name(a.output.name + '.partial')
+    with pending.open('x') as f:
         f.write(html)
+    pending.replace(a.output)
     print('HTML:',a.output,'nodes:',len(nodes),'edges:',count,'bytes:',a.output.stat().st_size)
 
 if __name__ == '__main__':

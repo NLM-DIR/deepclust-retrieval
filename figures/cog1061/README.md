@@ -7,6 +7,12 @@ in the displayed NCBI lineage to highlight proteins in that taxon. The file
 contains all 2,940 nodes and 1,243,093 edges. The “draw all links” control can
 be slow; by default, the selected protein's links are drawn.
 
+The colored outer ring displays the distribution of NCBI phyla; segment lengths
+are proportional to the number of proteins. A clickable legend lists each
+phylum's count and percentage and highlights that phylum in the graph. The
+current dataset has 70 categories including proteins without an assigned
+phylum.
+
 Nodes are arranged around a circle in taxonomy order to make taxa easy to find;
 the position is not a phylogenetic or sequence-similarity distance. The edges
 are reconstructed reciprocal highest reported bit-score matches per genome
