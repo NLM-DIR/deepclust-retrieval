@@ -115,3 +115,10 @@ columns where both proteins have residues. Proteins were retrieved from NCBI
 and aligned in this order with MAFFT 7.525 using `--inputorder`. The separate
 `scripts/deepclust/search/path_msa.py` takes an accession-list file, retrieves
 FASTA, and runs MAFFT; figure creation is a separate step.
+
+`path_alignment_WP_114983294_WP_008591684.png` shows the ordered MAFFT
+alignment for `WP_114983294.1`, `WP_172429958.1`, `WP_014415426.1`,
+`QQG46296.1`, `WP_012062992.1`, `WP_128425682.1`, `WP_094245853.1` and
+`WP_008591684.1`. Green lines mark identical non-gap residues between
+adjacent proteins. Percentages use the full alignment and count positions
+where both proteins have a residue.
