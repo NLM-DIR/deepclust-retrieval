@@ -89,3 +89,10 @@ The build scripts are `scripts/deepclust/plots/run_cog1061_umap.py` and
 `cog1061_heatmap_template.html`. Both scripts take their input and output paths
 explicitly. UMAP and its dependencies are required to compute new coordinates;
 the generated HTML does not need Python or a server.
+
+`cog1061_score_distribution.png` shows the full distribution of scores averaged
+across both directions for the 4,320,330 distinct protein pairs. It marks the
+37-bit graph cutoff and the 2,310-bit maximum among the retained pairs. The
+histogram excludes self-comparisons; its vertical axis is logarithmic. These
+selected bounds are an analysis of the score matrix; the heatmap and UMAP above
+still use the previously documented self-score normalization.
