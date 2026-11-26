@@ -66,3 +66,24 @@ The graph construction and HTML builder are in
 `scripts/deepclust/plots/build_reciprocal_genome_graph.py` and
 `scripts/deepclust/plots/build_cog1061_graph_html.py`; the HTML template is
 `scripts/deepclust/plots/cog1061_graph_template.html`.
+
+`cog1061_umap.html` is a separate self-contained interactive 2D view of the
+same proteins. Points are colored by phylum. Select two points or search for
+accessions to show the best path and its taxonomic transitions; select a phylum
+or a lineage taxon to highlight its proteins. The path uses the same algorithm
+as the heatmap and the original directional scores, rather than distances in
+UMAP. Download the HTML and open it in a recent browser.
+
+UMAP 0.6.0 used the precomputed symmetric dissimilarity, 15 neighbors,
+minimum distance 0.1 and random seed 42. The 2D plot is approximate: 457 of
+2,940 points (15.5%) have a nearest neighbor that is also a nearest neighbor
+in the input distances, including ties. The Pearson correlation across pairwise
+distances is 0.242. See `umap_coordinates.tsv` for coordinates and
+`umap_quality.json` for the recorded parameters and fidelity statistics. These
+coordinates do not establish evolutionary distances or orthology.
+
+The build scripts are `scripts/deepclust/plots/run_cog1061_umap.py` and
+`build_cog1061_umap_html.py`; the HTML builder reuses the path functions from
+`cog1061_heatmap_template.html`. Both scripts take their input and output paths
+explicitly. UMAP and its dependencies are required to compute new coordinates;
+the generated HTML does not need Python or a server.
