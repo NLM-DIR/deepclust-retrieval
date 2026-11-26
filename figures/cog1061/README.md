@@ -104,3 +104,13 @@ In either view, enter accessions in **Protein 1** and **Protein 2** and click
 **Open path in COBALT** opens NCBI COBALT in a new tab with the path accessions
 prefilled in order. Review the list and start the alignment on COBALT. The
 button does not submit an alignment automatically.
+
+`path_alignment.png` shows a MAFFT multiple alignment of the path
+`WP_211331434.1 → WP_013899298.1 → WP_149568004.1 → WP_084221535.1 → UJG43765.1`.
+Green rows contain identical letters in neighboring proteins at the same
+alignment column; gaps are excluded. The count and percentage beside each
+comparison refer to the entire alignment, and the denominator is the number of
+columns where both proteins have residues. Proteins were retrieved from NCBI
+and aligned in this order with MAFFT 7.525 using `--inputorder`. The separate
+`scripts/deepclust/search/path_msa.py` takes an accession-list file, retrieves
+FASTA, and runs MAFFT; figure creation is a separate step.
