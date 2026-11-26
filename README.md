@@ -15,6 +15,7 @@ cache contents are external inputs.
 - [Inside NCBI: cbbdev12 and installed DeepClust database paths](docs/getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases) · [Outside NCBI](docs/getting-started.md#case-2-outside-the-ncbi-perimeter--connect-through-the-ncbi-gateway)
 - [Already installed Codex? Ask it to set up and use this repository](docs/getting-started.md#let-codex-perform-the-setup)
 - [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
+- [COG MCP: retrieve family membership and protein accessions](docs/cog-mcp.md)
 - [Installation and workflow](docs/workflow.md)
 - [IMG batch protein-to-scaffold mapping: current procedure](docs/img-scaffold-retrieval.md)
 - [Provider capabilities and limitations](docs/providers.md)

@@ -5,6 +5,16 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## COG membership through MCP
+
+When `mcp__COG` is available, use `get_database_info` for release provenance,
+`get_cog` for a family definition and `get_cog_members` for its assignments.
+Page through `next_offset`, preserve the full membership rows and separately
+count distinct exact protein IDs. Membership rows do not include FASTA
+sequences; retrieve those separately from a protein source when requested and
+report accession-level misses. See [COG MCP documentation](../../docs/cog-mcp.md)
+in the repository for details and a COG1061 example.
+
 ## Explicit actions; no silent changes
 
 The user explicitly requires: **“nothing silent - everything should be explicit.”**
