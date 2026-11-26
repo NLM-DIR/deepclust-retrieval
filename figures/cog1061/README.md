@@ -10,6 +10,13 @@ its rows and columns. Zoom, pan, hover for pairwise scores, and search by
 accession. All 2,940 proteins and 8,643,600 directed scores are included.
 The heatmap is shown at roughly twice its original width and height; use its
 scrollbars to reach the rest of the matrix.
+Clicking a heatmap cell selects its row and column proteins and shows a path
+between them, with names and full lineages. The path maximizes its weakest
+link, using the lower of the two directional self-normalized scores; among
+equally optimal paths, the fewest-link path is shown. No E-value or other
+threshold is imposed. Path proteins' rows and columns are highlighted and
+their pairwise cells are orange. A path may contain one or multiple links;
+it is not evidence of the original COG construction links.
 The scores come from the unrestricted search, so many are weak; the ordering
 is a similarity clustering, not a phylogenetic tree or original COG link graph.
 
