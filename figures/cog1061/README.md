@@ -8,10 +8,12 @@ its own query-to-target direction. Phylum colors appear on both axes; selecting
 a phylum in the legend or a taxon from a selected protein's lineage highlights
 its rows and columns. Zoom, pan, hover for pairwise scores, and search by
 accession. All 2,940 proteins and 8,643,600 directed scores are included.
-The complete heatmap fits in the initial view; use the mouse wheel and drag
-to zoom and pan.
+The heatmap starts at 2× size; use its scrollbars or drag to move around it.
+The Fit button shows the full matrix, and the 2× button restores the enlarged
+view. Use the mouse wheel and drag to zoom and pan further.
 Clicking a heatmap cell selects its row and column proteins and shows a path
-between them, with organisms and compact taxonomy; expand a step to see its
+between them. The clicked cell stays marked in magenta. Each step shows its
+organism and compact taxonomy; expand a step to see its
 protein name and full lineage. The path maximizes its weakest
 link, using the lower of the two directional self-normalized scores; among
 equally optimal paths, the fewest-link path is shown. No E-value or other
@@ -19,7 +21,8 @@ threshold is imposed. Path proteins' rows and columns are highlighted and
 their pairwise cells are orange. A path may contain one or multiple links;
 numbered cells and arrows show its trajectory, with each cell representing the
 current protein's row and the next protein's column. Each step reports the
-taxonomic divergence and last shared taxon. The path is not evidence of the
+taxonomic divergence and last shared taxon. Each pair's displayed scores come
+from the best reported MMseqs2 local hit in each direction. The path is not evidence of the
 original COG construction links.
 The scores come from the unrestricted search, so many are weak; the ordering
 is a similarity clustering, not a phylogenetic tree or original COG link graph.
