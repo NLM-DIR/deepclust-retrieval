@@ -3,7 +3,9 @@
 `cog1061_heatmap.html` is a self-contained interactive pairwise distance
 heatmap. Download it and open it in a recent browser. The rows and columns use
 the same average-linkage order, calculated from globally normalized pair scores
-and shortest-path distances. Phylum colors appear on both axes; selecting a
+and shortest-path distances. Blue cells show direct retained links; orange cells
+show inferred shortest-path distances. Gray diagonal cells are self-comparisons.
+The two legends show their respective distance scales. Phylum colors appear on both axes; selecting a
 phylum or a lineage taxon highlights its rows and columns. Zoom, pan, hover
 for the original directional scores, and search by accession.
 The square heatmap starts at 2× in both directions, and can extend beyond the
