@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COG1061 reciprocal best-hit explorer</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#1b2936;background:#f4f7fa}
+body{margin:0}header{padding:12px 20px;background:#122b3a;color:white}h1{font-size:20px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#dceaf1}
+main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:12px;padding:12px}section,aside{background:white;border:1px solid #d5e0e7;border-radius:8px;padding:12px}
+#graph{width:100%;height:calc(100vh - 205px);min-height:540px;background:#fff;border:1px solid #e1e7eb;touch-action:none}aside{max-height:calc(100vh - 136px);overflow:auto}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin:8px 0}input[type=search]{padding:8px;width:240px;border:1px solid #a6b9c6;border-radius:4px}button{cursor:pointer}
+.chip{display:inline-block;border:1px solid #a8bfcc;background:#f3f8fb;border-radius:4px;padding:5px 7px;margin:3px;font-size:12px;text-align:left}.chip:hover,.chip.active{background:#c8ebf4;border-color:#1483a0}
+.rank{font-size:10px;color:#536e7b;display:block}.info{font-size:13px;line-height:1.45}.muted{color:#5d717c}.count{font-weight:bold;color:#005c77}.warn{background:#fff4d6;border-left:4px solid #db9d22;padding:8px;font-size:12px;line-height:1.4}
+#neighbors{max-height:280px;overflow:auto;border-top:1px solid #d5e0e7}.neighbor{display:block;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #edf1f3;padding:5px;font-size:12px}.neighbor:hover{background:#eaf5fb}
+.legend span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}.error{color:#a31d1d;font-weight:bold}
+@media(max-width:900px){main{grid-template-columns:1fr}#graph{height:65vh}aside{max-height:none}}
+</style></head><body>
+<header><h1>COG1061 reciprocal best-hit explorer</h1><p>2,940 proteins · 1,243,093 reconstructed reciprocal links · COG2024 membership and current NCBI taxonomy</p></header>
+<main><section>
+<div class="bar"><label>Find protein <input id="search" type="search" list="proteins" placeholder="Accession, e.g. WP_101629822.1" autocomplete="off"></label><datalist id="proteins"></datalist><button id="find">Select</button><button id="reset">Reset view</button></div>
+<div class="bar"><label><input id="allEdges" type="checkbox"> Draw all 1,243,093 links (may be slow)</label><label><input id="selectedEdges" type="checkbox" checked> Draw selected protein's links</label><span id="loading">Loading embedded graph…</span></div>
+<div class="bar legend"><span style="background:#e4572e"></span>selected protein <span style="background:#0085a1"></span>selected taxon <span style="background:#6941c6"></span>best-hit neighbor <span style="background:#9ba9b2"></span>other proteins</div>
+<canvas id="graph" aria-label="COG1061 graph. Use the accession search to select a protein."></canvas>
+<div class="bar muted">Nodes are arranged by taxonomy on a circle, not by evolutionary distance. Scroll to zoom; drag to pan; click a node to select it.</div>
+<div class="warn">Edges are reciprocal highest <em>reported</em> bit-score hits per genome pair among these COG1061 proteins. No significance cutoff was applied; ties in reported integer bit scores are retained. Links are reconstructed, not original COG construction edges.</div>
+</section><aside>
+<h2 style="font-size:17px;margin:0 0 8px">Selected protein</h2><div id="details" class="info muted">Select a node or search for an accession.</div>
+<h3 style="font-size:15px;margin:16px 0 5px">Full lineage — click any taxon</h3><div id="lineage" class="info muted">The clicked taxon and all its descendants are highlighted by NCBI taxon ID.</div>
+<div class="bar"><button id="clearTax">Clear taxon highlight</button></div><div id="taxStatus" class="info muted">No taxon selected.</div>
+<h3 style="font-size:15px;margin:16px 0 5px">Reciprocal best-hit neighbors</h3><div id="neighborCount" class="info muted">Select a protein.</div><div id="neighbors"></div>
+</aside></main>
+<script id="node-data" type="application/json">__NODE_DATA__</script>
+<script id="edge-data" type="application/octet-stream">__EDGE_DATA__</script>
+<script>
+'use strict';
+const nodes=JSON.parse(document.getElementById('node-data').textContent), packed=document.getElementById('edge-data').textContent.trim();
+const byId=new Map(nodes.map((n,i)=>[n.id,i])); let edges=null, selected=-1, taxon=null, neighbors=[];
+const canvas=document.getElementById('graph'), ctx=canvas.getContext('2d'), details=document.getElementById('details'), lineage=document.getElementById('lineage'), taxStatus=document.getElementById('taxStatus');
+const search=document.getElementById('search'), allEdges=document.getElementById('allEdges'), selectedEdges=document.getElementById('selectedEdges');
+let positions=[], zoom=1, panX=0, panY=0, drag=null;
+function sizeCanvas(){const box=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);layout();draw()}
+function layout(){const w=canvas.clientWidth,h=canvas.clientHeight,cx=w/2,cy=h/2,r=Math.max(30,Math.min(w,h)*.43);const order=nodes.map((n,i)=>i).sort((a,b)=>{const x=nodes[a].lineage.map(t=>t.name).join(';'),y=nodes[b].lineage.map(t=>t.name).join(';');return x.localeCompare(y)||nodes[a].id.localeCompare(nodes[b].id)});positions=new Array(nodes.length);order.forEach((idx,k)=>{const ang=2*Math.PI*k/order.length-Math.PI/2;positions[idx]=[cx+r*Math.cos(ang),cy+r*Math.sin(ang)]})}
+function point(i){const w=canvas.clientWidth,h=canvas.clientHeight,p=positions[i];return [w/2+(p[0]-w/2)*zoom+panX,h/2+(p[1]-h/2)*zoom+panY]}
+function draw(){if(!edges||!positions.length)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const points=positions.map((_,i)=>point(i));
+ if(allEdges.checked){ctx.strokeStyle='rgba(80,100,115,.025)';ctx.lineWidth=.35;ctx.beginPath();for(let k=0;k<edges.length;k+=4){const a=points[edges[k]],b=points[edges[k+1]];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);if(k%80000===0&&k){ctx.stroke();ctx.beginPath()}}ctx.stroke()}
+ if(selected>=0&&selectedEdges.checked){ctx.strokeStyle='rgba(110,65,198,.20)';ctx.lineWidth=.6;ctx.beginPath();const a=points[selected];for(const x of neighbors){const b=points[x.i];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}ctx.stroke()}
+ const linked=new Set(neighbors.map(x=>x.i));for(let i=0;i<nodes.length;i++){const p=points[i],belongs=taxon&&nodes[i].lineage.some(t=>t.id===taxon.id);ctx.beginPath();ctx.arc(p[0],p[1],i===selected?5:(belongs?3:2),0,2*Math.PI);ctx.fillStyle=i===selected?'#e4572e':belongs?'#0085a1':linked.has(i)?'#6941c6':'#9ba9b2';ctx.fill()}}
+function select(i){selected=i;search.value=nodes[i].id;taxon=null;neighbors=[];for(let k=0;k<edges.length;k+=4){const a=edges[k],b=edges[k+1];if(a===i)neighbors.push({i:b,out:edges[k+2],back:edges[k+3]});else if(b===i)neighbors.push({i:a,out:edges[k+3],back:edges[k+2]})}neighbors.sort((a,b)=>b.out-a.out||nodes[a.i].id.localeCompare(nodes[b.i].id));
+ details.replaceChildren();const n=nodes[i];for(const [label,value] of [['Accession',n.id],['Protein',n.name],['Organism',n.organism],['COG genome',n.genome],['Direct links',String(neighbors.length)]]){const div=document.createElement('div'),strong=document.createElement('strong');strong.textContent=label+': ';div.append(strong,document.createTextNode(value));details.append(div)}
+ lineage.replaceChildren();for(const t of n.lineage){const b=document.createElement('button');b.className='chip';b.dataset.taxid=t.id;const rank=document.createElement('span');rank.className='rank';rank.textContent=t.rank||'no rank';b.append(rank,document.createTextNode(t.name));b.title='Taxon ID '+t.id;b.addEventListener('click',()=>selectTaxon(t));lineage.append(b)}
+ taxStatus.textContent='No taxon selected.';document.getElementById('neighborCount').textContent=neighbors.length.toLocaleString()+' direct reciprocal links; click an accession to select it. Scores are selected → neighbor / neighbor → selected.';
+ const list=document.getElementById('neighbors');list.replaceChildren();for(const x of neighbors){const b=document.createElement('button');b.className='neighbor';b.textContent=nodes[x.i].id+' · '+nodes[x.i].organism+' · '+x.out+' / '+x.back;b.addEventListener('click',()=>select(x.i));list.append(b)}draw()}
+function selectTaxon(t){taxon=t;let count=0;for(const n of nodes)if(n.lineage.some(x=>x.id===t.id))count++;taxStatus.replaceChildren();const strong=document.createElement('span');strong.className='count';strong.textContent=count.toLocaleString()+' proteins';taxStatus.append(strong,document.createTextNode(' in '+t.name+' ('+(t.rank||'no rank')+', taxon '+t.id+'), including descendant taxa.'));for(const b of lineage.querySelectorAll('button'))b.classList.toggle('active',b.dataset.taxid===t.id);draw()}
+document.getElementById('find').addEventListener('click',()=>{const id=search.value.trim(),i=byId.get(id);if(i===undefined){document.getElementById('loading').textContent='Accession not found.';return}document.getElementById('loading').textContent='Graph loaded';select(i)});
+search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('find').click()}});document.getElementById('clearTax').addEventListener('click',()=>{taxon=null;taxStatus.textContent='No taxon selected.';for(const b of lineage.querySelectorAll('button'))b.classList.remove('active');draw()});
+document.getElementById('reset').addEventListener('click',()=>{zoom=1;panX=panY=0;draw()});allEdges.addEventListener('change',draw);selectedEdges.addEventListener('change',draw);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.5,Math.min(20,zoom*(e.deltaY<0?1.2:1/1.2)));draw()},{passive:false});canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){panX=drag.px+dx;panY=drag.py+dy;draw()}});
+canvas.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;let best=-1,dist=100;for(let i=0;i<nodes.length;i++){const p=point(i),d=(p[0]-x)**2+(p[1]-y)**2;if(d<dist){dist=d;best=i}}if(best>=0)select(best)}drag=null});window.addEventListener('resize',sizeCanvas);
+async function init(){try{if(typeof DecompressionStream==='undefined')throw Error('This browser does not support gzip decompression. Open the file in a recent Chrome, Safari, or Firefox.');const bytes=Uint8Array.from(atob(packed),c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const buf=await new Response(stream).arrayBuffer();if(buf.byteLength%8!==0)throw Error('Invalid edge data');edges=new Uint16Array(buf);const datalist=document.getElementById('proteins');for(const n of nodes){const o=document.createElement('option');o.value=n.id;o.label=n.organism+' — '+n.name;datalist.append(o)}document.getElementById('loading').textContent='Graph loaded: '+(edges.length/4).toLocaleString()+' links';sizeCanvas()}catch(e){const x=document.getElementById('loading');x.className='error';x.textContent='Could not load graph: '+e.message;console.error(e)}}init();
+</script></body></html>
