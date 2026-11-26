@@ -2,33 +2,30 @@
 
 `cog1061_heatmap.html` is a self-contained interactive pairwise distance
 heatmap. Download it and open it in a recent browser. The rows and columns use
-the same average-linkage order. Each cell shows one minus the average of the two
-directional self-normalized MMseqs2 bit scores, the same dissimilarity used
-for clustering; hover shows the two original directional scores. Phylum colors appear on both axes; selecting
-a phylum in the legend or a taxon from a selected protein's lineage highlights
-its rows and columns. Zoom, pan, hover for pairwise scores, and search by
-accession. All 2,940 proteins and 8,643,600 directed scores are included.
+the same average-linkage order, calculated from globally normalized pair scores
+and shortest-path distances. Phylum colors appear on both axes; selecting a
+phylum or a lineage taxon highlights its rows and columns. Zoom, pan, hover
+for the original directional scores, and search by accession.
 The square heatmap starts at 2× in both directions, and can extend beyond the
 viewport. Scroll the page or drag to move around it; Fit shows the entire
 matrix. Use the mouse wheel and drag to zoom and pan further.
 Clicking a heatmap cell selects its row and column proteins and shows a path
 between them. The clicked cell stays marked in magenta. Each step shows its
 organism and compact taxonomy; expand a step to see its
-protein name and full lineage. The path maximizes its weakest
-link, using the lower of the two directional self-normalized scores; among
-equally optimal paths, the fewest-link path is shown. No E-value or other
-threshold is imposed. Path proteins' rows and columns are highlighted and
-their pairwise cells are orange. A path may contain one or multiple links;
-numbered cells and arrows show its trajectory, with each cell representing the
-current protein's row and the next protein's column. Each step reports the
-taxonomic divergence and last shared taxon. Each pair's displayed scores come
-from the best reported MMseqs2 local hit in each direction. The path is not evidence of the
-original COG construction links.
+protein name and full lineage. When a direct pair has an averaged score of at
+least 37 bits, its distance is `1 - (score - 37)/(2310 - 37)`. For other
+pairs, distance is the smallest sum of retained-link distances. The sum can
+exceed 1; the maximum observed here is 3.870. Self-scores are not used and the
+diagonal is zero. Because retained direct distances are preserved even when an
+indirect path is shorter, this mixed matrix need not satisfy the triangle
+inequality. Paths and cells are highlighted in orange and the selected cell in
+magenta. These are computed paths, not original COG construction links.
 The scores come from the unrestricted search, so many are weak; the ordering
 is a similarity clustering, not a phylogenetic tree or original COG link graph.
 
 The matrix preparation, clustering and HTML builder are respectively
 `scripts/deepclust/plots/prepare_cog1061_similarity_matrix.py`,
+`scripts/deepclust/plots/cog1061_path_distances.py`,
 `scripts/deepclust/plots/cluster_cog1061_similarity.py`, and
 `scripts/deepclust/plots/build_cog1061_heatmap_html.py`. The HTML template is
 `scripts/deepclust/plots/cog1061_heatmap_template.html`.
@@ -76,11 +73,11 @@ Reset view to return to the initial scale. The path uses the same algorithm
 as the heatmap and the original directional scores, rather than distances in
 UMAP. Download the HTML and open it in a recent browser.
 
-UMAP 0.6.0 used the precomputed symmetric dissimilarity, 15 neighbors,
-minimum distance 0.1 and random seed 42. The 2D plot is approximate: 457 of
-2,940 points (15.5%) have a nearest neighbor that is also a nearest neighbor
+UMAP 0.6.0 used the same direct-and-path distance matrix, 15 neighbors,
+minimum distance 0.1 and random seed 42. The 2D plot is approximate: 497 of
+2,940 points (16.9%) have a nearest neighbor that is also a nearest neighbor
 in the input distances, including ties. The Pearson correlation across pairwise
-distances is 0.242. See `umap_coordinates.tsv` for coordinates and
+distances is 0.311. See `umap_coordinates.tsv` for coordinates and
 `umap_quality.json` for the recorded parameters and fidelity statistics. These
 coordinates do not establish evolutionary distances or orthology.
 
@@ -93,6 +90,4 @@ the generated HTML does not need Python or a server.
 `cog1061_score_distribution.png` shows the full distribution of scores averaged
 across both directions for the 4,320,330 distinct protein pairs. It marks the
 37-bit graph cutoff and the 2,310-bit maximum among the retained pairs. The
-histogram excludes self-comparisons; its vertical axis is logarithmic. These
-selected bounds are an analysis of the score matrix; the heatmap and UMAP above
-still use the previously documented self-score normalization.
+histogram excludes self-comparisons; its vertical axis is logarithmic. The heatmap and UMAP use these bounds and do not use self-score normalization.
