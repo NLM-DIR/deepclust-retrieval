@@ -70,7 +70,9 @@ The graph construction and HTML builder are in
 `cog1061_umap.html` is a separate self-contained interactive 2D view of the
 same proteins. Points are colored by phylum. Select two points or search for
 accessions to show the best path and its taxonomic transitions; select a phylum
-or a lineage taxon to highlight its proteins. The path uses the same algorithm
+or a lineage taxon to highlight its proteins. The plot is enlarged in both
+directions; scroll the page, zoom with the mouse wheel, drag to pan, and use
+Reset view to return to the initial scale. The path uses the same algorithm
 as the heatmap and the original directional scores, rather than distances in
 UMAP. Download the HTML and open it in a recent browser.
 
