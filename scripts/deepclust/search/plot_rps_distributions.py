@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Plot distributions of RPS-BLAST domain alignments from a merged TSV."""
+import argparse
+import collections
+import csv
+import gzip
+import json
+import math
+import os
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', type=Path, required=True)
+    parser.add_argument('--summary', type=Path, required=True)
+    parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--matplotlib-cache', type=Path, required=True)
+    parser.add_argument('--length-bins', type=int, required=True)
+    parser.add_argument('--score-bin-width', type=float, required=True)
+    args = parser.parse_args()
+    if args.length_bins < 1 or args.score_bin_width <= 0:
+        parser.error('bin settings must be positive')
+    summary = json.loads(args.summary.read_text())
+    models = {str(v['pssm_id']): k for k, v in summary['models'].items()}
+    counts = {m: {x: collections.Counter() for x in ('protein_length', 'alignment_length', 'bitscore', 'evalue')} for m in models}
+    total = collections.Counter()
+    zeros = collections.Counter()
+    with gzip.open(args.input, 'rt', newline='') as source:
+        reader = csv.DictReader(source, delimiter='\t')
+        for row in reader:
+            mid = row['sseqid'].split('|')[-1]
+            if mid not in models:
+                raise ValueError('unexpected model ID: ' + mid)
+            qlen = int(row['qlen'])
+            # Protein residues spanned by the alignment, excluding query gaps.
+            alen = abs(int(row['qend']) - int(row['qstart'])) + 1
+            score = float(row['bitscore'])
+            evalue = float(row['evalue'])
+            if qlen <= 0 or alen <= 0 or not math.isfinite(score) or score < 0:
+                raise ValueError('invalid alignment values')
+            counts[mid]['protein_length'][qlen] += 1
+            counts[mid]['alignment_length'][alen] += 1
+            counts[mid]['bitscore'][math.floor(score / args.score_bin_width)] += 1
+            if evalue == 0:
+                zeros[mid] += 1
+            elif evalue > 0 and math.isfinite(evalue):
+                counts[mid]['evalue'][math.floor(-math.log10(evalue))] += 1
+            else:
+                raise ValueError('invalid E-value')
+            total[mid] += 1
+    for mid, name in models.items():
+        if total[mid] != summary['models'][name]['domain_alignments']:
+            raise ValueError('alignment count differs from completed merge: ' + name)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    args.matplotlib_cache.mkdir(parents=True, exist_ok=True)
+    os.environ['MPLCONFIGDIR'] = str(args.matplotlib_cache)
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import numpy as np
+    metrics = [('protein_length', 'Protein length (aa)'),
+               ('alignment_length', 'Aligned protein span (aa)'),
+               ('bitscore', 'Bit score'), ('evalue', '−log10(E-value)')]
+    path = args.output_dir / 'rps_alignment_distributions.png'
+    if path.exists():
+        raise FileExistsError(path)
+    fig, axes = plt.subplots(len(models), len(metrics), figsize=(20, 4.5 * len(models)), squeeze=False, constrained_layout=True)
+    for row_index, (mid, name) in enumerate(models.items()):
+        for col_index, (metric, xlabel) in enumerate(metrics):
+            ax = axes[row_index, col_index]
+            c = counts[mid][metric]
+            if metric == 'bitscore':
+                xs = sorted(c)
+                ax.bar([x * args.score_bin_width for x in xs], [c[x] for x in xs], width=args.score_bin_width, align='edge')
+            elif metric == 'evalue':
+                xs = sorted(c)
+                ax.bar(xs, [c[x] for x in xs], width=.95)
+            elif c:
+                max_value = max(c)
+                edges = np.geomspace(1, max(2, max_value + 1), args.length_bins + 1)
+                ax.hist(list(c), bins=edges, weights=list(c.values()), color='#246b9c')
+                ax.set_xscale('log')
+            suffix = f'; E=0: {zeros[mid]:,}' if metric == 'evalue' else ''
+            ax.set_title(f'{name}: {total[mid]:,} alignments{suffix}')
+            ax.set_xlabel(xlabel)
+            ax.set_ylabel('Domain alignments')
+            ax.grid(axis='y', alpha=.25)
+    fig.suptitle('RPS-BLAST hits; E-value ≤ 10; each alignment counted')
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+    print('Wrote', path, flush=True)
+
+
+if __name__ == '__main__':
+    main()

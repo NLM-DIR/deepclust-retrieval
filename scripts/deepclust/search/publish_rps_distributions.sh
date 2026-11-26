@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [ "$#" -ne 8 ]; then
+    echo 'Usage: publish_rps_distributions.sh REPO PYTHON INPUT SUMMARY OUTPUT_DIR MPL_CACHE LENGTH_BINS SCORE_BIN_WIDTH' >&2
+    exit 2
+fi
+repo=$1
+python=$2
+input=$3
+summary=$4
+output_dir=$5
+mpl_cache=$6
+length_bins=$7
+score_bin_width=$8
+"$python" "$repo/scripts/deepclust/search/plot_rps_distributions.py" --input "$input" --summary "$summary" --output-dir "$output_dir" --matplotlib-cache "$mpl_cache" --length-bins "$length_bins" --score-bin-width "$score_bin_width"
+figure="$output_dir/rps_alignment_distributions.png"
+cd "$repo"
+git add -- "$figure"
+git -c user.email=tolstoy@nih.gov commit --only -m 'Add XPB and XPF representative hit distributions' -- "$figure"
+git push
