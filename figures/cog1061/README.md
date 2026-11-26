@@ -3,7 +3,7 @@
 `cog1061_heatmap.html` is a self-contained interactive pairwise distance
 heatmap. Download it and open it in a recent browser. The rows and columns use
 the same average-linkage order, calculated from globally normalized pair scores
-and shortest-path distances. Colors appear on both axes; choose kingdom, phylum, class, order or family,
+and shortest-path distances. Colors appear on both axes; choose domain, kingdom, phylum, class, order or family,
 and select a legend category or lineage taxon to highlight its rows and columns. Zoom, pan, hover
 for the original directional scores, and search by accession.
 The square heatmap starts at 2× in both directions, and can extend beyond the
@@ -93,7 +93,13 @@ across both directions for the 4,320,330 distinct protein pairs. It marks the
 37-bit graph cutoff and the 813-bit normalization maximum. The maximum observed score among retained pairs is 2,310 bits. The
 histogram excludes self-comparisons; its vertical axis is logarithmic. The heatmap and UMAP use the 37-bit minimum and cap scores at 813 bits; they do not use self-score normalization.
 
-Both views provide a rank selector for kingdom through family. Each legend
+Both views provide a rank selector for domain through family. Each legend
 uses at most 20 color categories; smaller taxa are grouped as Other and missing
 assignments are Unassigned. It reports the number of distinct taxa, unassigned
 proteins, and the minimum and maximum protein counts among individual taxa.
+
+In either view, enter accessions in **Protein 1** and **Protein 2** and click
+**Find path**, or select proteins on the plot. Once a path is available,
+**Open path in COBALT** opens NCBI COBALT in a new tab with the path accessions
+prefilled in order. Review the list and start the alignment on COBALT. The
+button does not submit an alignment automatically.
