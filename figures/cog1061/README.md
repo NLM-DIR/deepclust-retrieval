@@ -17,7 +17,10 @@ link, using the lower of the two directional self-normalized scores; among
 equally optimal paths, the fewest-link path is shown. No E-value or other
 threshold is imposed. Path proteins' rows and columns are highlighted and
 their pairwise cells are orange. A path may contain one or multiple links;
-it is not evidence of the original COG construction links.
+numbered cells and arrows show its trajectory, with each cell representing the
+current protein's row and the next protein's column. Each step reports the
+taxonomic divergence and last shared taxon. The path is not evidence of the
+original COG construction links.
 The scores come from the unrestricted search, so many are weak; the ordering
 is a similarity clustering, not a phylogenetic tree or original COG link graph.
 
