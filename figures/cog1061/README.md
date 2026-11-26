@@ -3,8 +3,8 @@
 `cog1061_heatmap.html` is a self-contained interactive pairwise distance
 heatmap. Download it and open it in a recent browser. The rows and columns use
 the same average-linkage order, calculated from globally normalized pair scores
-and shortest-path distances. Phylum colors appear on both axes; selecting a
-phylum or a lineage taxon highlights its rows and columns. Zoom, pan, hover
+and shortest-path distances. Colors appear on both axes; choose kingdom, phylum, class, order or family,
+and select a legend category or lineage taxon to highlight its rows and columns. Zoom, pan, hover
 for the original directional scores, and search by accession.
 The square heatmap starts at 2× in both directions, and can extend beyond the
 viewport. Scroll the page or drag to move around it; Fit shows the entire
@@ -66,9 +66,9 @@ The graph construction and HTML builder are in
 `scripts/deepclust/plots/cog1061_graph_template.html`.
 
 `cog1061_umap.html` is a separate self-contained interactive 2D view of the
-same proteins. Points are colored by phylum. Select two points or search for
-accessions to show the best path and its taxonomic transitions; select a phylum
-or a lineage taxon to highlight its proteins. The plot is enlarged in both
+same proteins. Points are colored by the selected taxonomic rank. Select two points or search for
+accessions to show the best path and its taxonomic transitions; select a legend
+category or a lineage taxon to highlight its proteins. The plot is enlarged in both
 directions; scroll the page, zoom with the mouse wheel, drag to pan, and use
 Reset view to return to the initial scale. The path uses the same algorithm
 as the heatmap and the original directional scores, rather than distances in
@@ -92,3 +92,8 @@ the generated HTML does not need Python or a server.
 across both directions for the 4,320,330 distinct protein pairs. It marks the
 37-bit graph cutoff and the 813-bit normalization maximum. The maximum observed score among retained pairs is 2,310 bits. The
 histogram excludes self-comparisons; its vertical axis is logarithmic. The heatmap and UMAP use the 37-bit minimum and cap scores at 813 bits; they do not use self-score normalization.
+
+Both views provide a rank selector for kingdom through family. Each legend
+uses at most 20 color categories; smaller taxa are grouped as Other and missing
+assignments are Unassigned. It reports the number of distinct taxa, unassigned
+proteins, and the minimum and maximum protein counts among individual taxa.
