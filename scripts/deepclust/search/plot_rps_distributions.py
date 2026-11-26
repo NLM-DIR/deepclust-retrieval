@@ -119,6 +119,7 @@ def main():
             ax.set_title(f'{name}: {total[mid]:,} alignments{suffix}')
             ax.set_xlabel(xlabel)
             ax.set_ylabel('Domain alignments')
+            ax.set_yscale('log')
             ax.grid(axis='y', alpha=.25)
     label = 'Partial snapshot ' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC') if summary is None else 'Completed scan'
     fig.suptitle(f'{label}: RPS-BLAST hits; E-value ≤ 10; each alignment counted')
