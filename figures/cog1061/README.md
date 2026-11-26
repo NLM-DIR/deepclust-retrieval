@@ -17,8 +17,10 @@ Nodes are arranged around a circle in taxonomy order to make taxa easy to find;
 the position is not a phylogenetic or sequence-similarity distance. The edges
 are reconstructed reciprocal highest reported bit-score matches per genome
 pair **among the COG1061 proteins in this dataset**, retaining ties and without
-an E-value cutoff. They are not the original COG construction edges. A best
-match can be weak, and all nodes form one connected component. Membership is
+an E-value cutoff. These are not verified genome-wide reciprocal best hits:
+649 of the 1,468 genomes contribute only one COG1061 protein to the dataset,
+and proteins outside COG1061 are absent. The links are not the original COG
+construction edges. A best match can be weak, and all nodes form one connected component. Membership is
 from COG2024; lineages are from the NCBI Taxonomy records retrieved for this
 analysis. All graph data are embedded and the viewer works offline.
 

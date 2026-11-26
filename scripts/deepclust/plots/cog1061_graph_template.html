@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COG1061 reciprocal best-hit explorer</title>
+<title>COG1061 within-subset reciprocal-hit explorer</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#1b2936;background:#f4f7fa}
 body{margin:0}header{padding:12px 20px;background:#122b3a;color:white}h1{font-size:20px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#dceaf1}
@@ -14,20 +14,21 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:12px;padding:12p
 .legend span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}.error{color:#a31d1d;font-weight:bold}
 @media(max-width:900px){main{grid-template-columns:1fr}#graph{height:65vh}aside{max-height:none}}
 </style></head><body>
-<header><h1>COG1061 reciprocal best-hit explorer</h1><p>2,940 proteins · 1,243,093 reconstructed reciprocal links · COG2024 membership and current NCBI taxonomy</p></header>
+<header><h1>COG1061 within-subset reciprocal-hit explorer</h1><p>2,940 proteins · 1,243,093 subset-only links · COG2024 membership and current NCBI taxonomy</p></header>
 <main><section>
+<div class="warn"><strong>Subset-only links:</strong> the dataset omits proteins outside COG1061, so these links are not verified genome-wide reciprocal best hits.</div>
 <div class="bar"><label>Find protein <input id="search" type="search" list="proteins" placeholder="Accession, e.g. WP_101629822.1" autocomplete="off"></label><datalist id="proteins"></datalist><button id="find">Select</button><button id="reset">Reset view</button></div>
 <div class="bar"><label><input id="allEdges" type="checkbox"> Draw all 1,243,093 links (may be slow)</label><label><input id="selectedEdges" type="checkbox" checked> Draw selected protein's links</label><span id="loading">Loading embedded graph…</span></div>
 <div class="bar legend"><span style="background:#e4572e"></span>selected protein <span style="background:#0085a1"></span>selected taxon <span style="background:#6941c6"></span>best-hit neighbor <span style="background:#9ba9b2"></span>other proteins</div>
 <canvas id="graph" aria-label="COG1061 graph. Use the accession search to select a protein."></canvas>
 <div class="bar muted">The colored outer ring shows phylum distribution; its arc lengths are proportional to protein counts. Node positions follow taxonomy, not evolutionary distance. Scroll to zoom; drag to pan; click a node to select it.</div>
-<div class="warn">Edges are reciprocal highest <em>reported</em> bit-score hits per genome pair among these COG1061 proteins. No significance cutoff was applied; ties in reported integer bit scores are retained. Links are reconstructed, not original COG construction edges.</div>
+<div class="warn"><strong>These are not verified genome-wide reciprocal best hits.</strong> Edges use only the COG1061 proteins in this dataset, not all proteins in each genome. Among the 1,468 genomes, 649 have only one COG1061 protein here. No significance cutoff was applied, so a best match can be weak; ties in reported integer bit scores are retained. These are subset-only reconstructed links, not original COG construction edges.</div>
 </section><aside>
 <h2 style="font-size:17px;margin:0 0 5px">Phylum distribution</h2><div class="info muted">Click a phylum to highlight its proteins.</div><div id="phylumLegend"></div>
 <h2 style="font-size:17px;margin:0 0 8px">Selected protein</h2><div id="details" class="info muted">Select a node or search for an accession.</div>
 <h3 style="font-size:15px;margin:16px 0 5px">Full lineage — click any taxon</h3><div id="lineage" class="info muted">The clicked taxon and all its descendants are highlighted by NCBI taxon ID.</div>
 <div class="bar"><button id="clearTax">Clear taxon highlight</button></div><div id="taxStatus" class="info muted">No taxon selected.</div>
-<h3 style="font-size:15px;margin:16px 0 5px">Reciprocal best-hit neighbors</h3><div id="neighborCount" class="info muted">Select a protein.</div><div id="neighbors"></div>
+<h3 style="font-size:15px;margin:16px 0 5px">Within-subset reciprocal neighbors</h3><div id="neighborCount" class="info muted">Select a protein.</div><div id="neighbors"></div>
 </aside></main>
 <script id="node-data" type="application/json">__NODE_DATA__</script>
 <script id="edge-data" type="application/octet-stream">__EDGE_DATA__</script>
