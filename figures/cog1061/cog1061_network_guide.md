@@ -26,8 +26,21 @@ open ~/Downloads/cog1061_network_3d.html
 
 Drag the graph to rotate it; Shift-drag pans, and the wheel zooms. A 2-D screen
 projection can make points at different depths overlap. After choosing a path,
-the page reports the endpoints' actual 3-D separation. The 3-D layout fits the same target distances with equal weight for every pair; see the detailed results
-in the [visualization documentation](README.md#cog1061-visualizations).
+the page reports the endpoints' actual 3-D separation. The 3-D layout fits the
+same target distances with equal weight for every pair.
+
+A separate [lower-bound test](cog1061_network_3d_lower_bound.html) treats each
+below-37 graph-path distance as a lower-bound target rather than an exact
+target. Download it on a Mac with:
+
+```bash
+curl -L -o ~/Downloads/cog1061_network_3d_lower_bound.html \
+  https://raw.githubusercontent.com/tolstoy-cbb/deepclust-retrieval/main/figures/cog1061/cog1061_network_3d_lower_bound.html
+open ~/Downloads/cog1061_network_3d_lower_bound.html
+```
+
+The bound is a modeling assumption. See the comparison and its limitations in
+the [visualization documentation](README.md#cog1061-visualizations).
 
 
 ## Use the network

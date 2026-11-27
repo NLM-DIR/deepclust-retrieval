@@ -126,5 +126,33 @@
       "outliers": 63,
       "significant_pairs": 131566
     }
+  },
+  "three_dimensional_lower_bound": {
+    "method": "equal-weight 3-D direct-distance and lower-bound stress, scipy L-BFGS-B",
+    "proteins": 2940,
+    "all_pairs": 4320330,
+    "direct_pairs": 1736066,
+    "lower_bound_pairs": 2584264,
+    "minimum_score": 37.0,
+    "lower_bound": "shortest-path distance through retained score links",
+    "gradient_tolerance": 1e-07,
+    "initial_mean_squared_penalty": 0.020541640344828936,
+    "final_mean_squared_penalty": 0.00886283059844812,
+    "direct_pair_rmse": 0.13475053050369354,
+    "lower_bound_violation_fraction": 0.1264147161435519,
+    "lower_bound_violation_rmse": 0.05117310541879207,
+    "ordinary_all_pair_rmse": 0.36616049238308285,
+    "pair_distance_pearson": 0.9073345390970474,
+    "iterations": 165,
+    "evaluations": 169,
+    "converged": true,
+    "termination": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+    "seconds": 97.6,
+    "evalue_check": {
+      "worst_directional_evalue_below": 1e-87,
+      "separation_over": 0.5,
+      "outliers": 85,
+      "significant_pairs": 131566
+    }
   }
 }

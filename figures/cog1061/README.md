@@ -227,6 +227,34 @@ The calculation script is `scripts/deepclust/plots/layout_cog1061_weighted_3d.py
 statistics and restart details for both views are recorded in
 `cog1061_score_stress_summary.json`.
 
+`cog1061_network_3d_lower_bound.html` is a separate experimental 3-D view.
+It fits the same score-based direct distances for the 1,736,066 pairs at or
+above 37 bits. For the 2,584,264 pairs below 37, their graph shortest-path
+values are treated as **lower-bound targets**: a pair contributes squared
+error only when its 3-D separation is below that value. Every pair has equal
+weight. The graph-derived value is a modeling assumption, not a proven
+biological lower bound.
+
+| Measure | Equal-weight exact targets | Lower-bound test |
+| --- | ---: | ---: |
+| Direct-pair RMSE | 0.14370 | 0.13475 |
+| Below-37 pairs falling below their target | 52.67% | 12.64% |
+| Below-37 shortfall RMSE | 0.14307 | 0.05117 |
+| Both E-values < 1e-87 and 3-D separation > 0.5 | 63 | 85 |
+
+`WP_011077303.1` / `WP_196372101.1` have a path-based lower-bound target of
+1.589 and 3-D separation 1.619 in the test, versus 0.640 in the exact-target
+view. The ordinary all-pair RMSE in the lower-bound test is 0.366, versus
+0.167 for exact targets; this includes overshooting below-37 targets, which the
+lower-bound objective deliberately does not penalize. The new fit reduces
+shortfalls but increases the number of significant-link separation outliers.
+
+The calculation script is `scripts/deepclust/plots/layout_cog1061_3d_lower_bound.py`;
+`cog1061_score_3d_lower_bound_coordinates.tsv` contains ordered coordinates.
+The initial coordinates were the equal-weight exact-target 3-D layout; all pairs
+were given equal weight. Fit statistics are in the shared
+`cog1061_score_stress_summary.json` under `three_dimensional_lower_bound`.
+
 The network builder and templates are also in `scripts/deepclust/plots/`,
 alongside the significance-matrix preparation and CLANS export scripts. The
 short [network guide](cog1061_network_guide.md) explains how to download and
