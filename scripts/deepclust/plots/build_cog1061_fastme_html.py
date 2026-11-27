@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Build a self-contained interactive view of a FastME tree."""
-import argparse,json,math,re,subprocess,sys
+import argparse,json,math,re,sys
 from pathlib import Path
 from Bio import Phylo
 
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('tree','proteins','domain-fasta','template','output','fastme-info','fastme-log'):p.add_argument('--'+name,type=Path,required=True)
-p.add_argument('--graphviz',required=True);p.add_argument('--layout-seed',required=True,type=int);p.add_argument('--overwrite',action='store_true');a=p.parse_args()
+p.add_argument('--overwrite',action='store_true');a=p.parse_args()
 if a.output.exists() and not a.overwrite:raise FileExistsError(a.output)
 proteins=json.loads(a.proteins.read_text());by_id={p['id']:p for p in proteins}
 if len(by_id)!=len(proteins):raise ValueError('Duplicate domain identifier')
@@ -36,22 +36,21 @@ def visit(clade,parent):
  return i
 visit(tree.root,None)
 if seen!=set(by_id):raise ValueError('Tree leaves do not match input domains')
-# Same topology-only Graphviz layout used by the existing interactive tree.
-dot=['graph G {',f'graph [start="{a.layout_seed}"];','node [shape=point];']
-dot.extend(f'n{i};' for i in range(len(data)));dot.extend(f'n{x} -- n{y};' for x,y,_ in edges);dot.append('}')
-print('Calculating topology layout for',len(data),'tree nodes and',len(edges),'branches',flush=True)
-r=subprocess.run([a.graphviz,'-Tplain'],input='\n'.join(dot),capture_output=True,text=True)
-if r.returncode:raise RuntimeError('Graphviz failed: '+r.stderr)
-coords={}
-for line in r.stdout.splitlines():
- c=line.split()
- if c and c[0]=='node':coords[int(c[1][1:])]=[float(c[2]),float(c[3])]
-if len(coords)!=len(data):raise ValueError('Layout missing nodes')
-for i,v in enumerate(data):v['x'],v['y']=coords[i]
+# Rectangular phylogram: x follows FastME branch lengths, including negatives;
+# y follows Newick leaf order. The root is arbitrary, as in the source tree.
+data[0]['x']=0.0
+for parent,child,length in edges:data[child]['x']=data[parent]['x']+length
+leaf_position=0
+for v in data:
+ if v['id'] is not None:v['y']=leaf_position;leaf_position+=1
+for v in reversed(data):
+ if v['id'] is None:
+  child_y=[data[i]['y'] for i in v['children']]
+  v['y']=(min(child_y)+max(child_y))/2
 neg=sum(e[2]<0 for e in edges);zero=sum(e[2]==0 for e in edges)
 match=re.search(r'Explained variance\s*:\s*([0-9.]+)',a.fastme_info.read_text())
 if match is None:raise ValueError('FastME explained variance not found')
-payload={'nodes':data,'edges':edges,'leaves':len(seen),'negative_branches':neg,'zero_branches':zero,'layout_seed':a.layout_seed,'explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
+payload={'nodes':data,'edges':edges,'leaves':len(seen),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
 t=a.template.read_text();marker='__TREE_DATA__'
 if t.count(marker)!=1:raise ValueError('Template marker error')
 t=t.replace(marker,json.dumps(payload,separators=(',',':'),ensure_ascii=True).replace('</','<\\/'));a.output.write_text(t)
