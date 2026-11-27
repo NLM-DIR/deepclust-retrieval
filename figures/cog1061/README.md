@@ -189,6 +189,12 @@ adjacent proteins. Full recorded NCBI taxonomic lineages follow the alignment.
 Percentages use the full alignment and count positions where both proteins
 have a residue.
 
+`path_alignment_WP_014556297_WP_232503970.png` shows 36 proteins in the
+requested order, aligned using MAFFT 7.525 with `--inputorder`. Green marks
+identify identical non-gap residues in adjacent proteins; the counts and
+percentages use columns where both proteins have residues. Recorded full
+lineages follow the alignment. The alignment contains 794 columns.
+
 `path_alignment_WP_006772665_WP_013756513.png` shows the six proteins on the
 score-based path between these accessions. MAFFT aligned the NCBI protein
 sequences in path order; the 1,491-column figure shows identical non-gap
