@@ -14,9 +14,12 @@ p = argparse.ArgumentParser(description=__doc__)
 for name in ('distances', 'proteins', 'initial-layout', 'output', 'summary'):
     p.add_argument('--' + name, type=Path, required=True)
 p.add_argument('--weight-power', type=float, required=True)
+p.add_argument('--gradient-tolerance', type=float, required=True)
 a = p.parse_args()
-if a.weight_power <= 0:
-    raise ValueError('Weight power must be positive')
+if a.weight_power < 0:
+    raise ValueError('Weight power must be nonnegative')
+if a.gradient_tolerance <= 0:
+    raise ValueError('Gradient tolerance must be positive')
 if a.output.exists() or a.summary.exists():
     raise FileExistsError('Layout or summary output exists')
 nodes = json.loads(a.proteins.read_text())
@@ -77,12 +80,12 @@ def progress(_):
 
 initial, _ = objective(x.ravel())
 print('proteins', n, 'pairs', len(i), 'initial weighted stress', initial, flush=True)
-result = minimize(objective, x.ravel(), method='L-BFGS-B', jac=True, callback=progress)
+result = minimize(objective, x.ravel(), method='L-BFGS-B', jac=True, callback=progress, options={'gtol': a.gradient_tolerance})
 xyz = result.x.reshape(n, 3)
 xyz -= xyz.mean(axis=0)
 fitted = np.linalg.norm(xyz[i] - xyz[j], axis=1)
 close = target <= .2
-summary = {'method':'weighted 3-D all-pair stress, scipy L-BFGS-B','weight':'1/(1+target_distance)^power','weight_power':a.weight_power,'proteins':n,'all_pairs':len(i),'initialization':init_description,'initial_weighted_mean_squared_stress':initial,'final_weighted_mean_squared_stress':float(result.fun),'pair_distance_pearson':float(np.corrcoef(target,fitted)[0,1]),'all_pair_rmse':float(np.sqrt(np.mean((fitted-target)**2))),'close_pair_rmse':float(np.sqrt(np.mean((fitted[close]-target[close])**2))),'close_pair_target_max':.2,'close_pairs':int(close.sum()),'close_pairs_fitted_distance_over_1':int(np.sum(close&(fitted>1))),'iterations':int(result.nit),'evaluations':int(result.nfev),'converged':bool(result.success),'termination':str(result.message),'seconds':round(time.monotonic()-start,1)}
+summary = {'method':('equal-weight 3-D all-pair stress, scipy L-BFGS-B' if a.weight_power == 0 else 'weighted 3-D all-pair stress, scipy L-BFGS-B'),'weight':'1/(1+target_distance)^power','weight_power':a.weight_power,'gradient_tolerance':a.gradient_tolerance,'proteins':n,'all_pairs':len(i),'initialization':init_description,'initial_weighted_mean_squared_stress':initial,'final_weighted_mean_squared_stress':float(result.fun),'pair_distance_pearson':float(np.corrcoef(target,fitted)[0,1]),'all_pair_rmse':float(np.sqrt(np.mean((fitted-target)**2))),'close_pair_rmse':float(np.sqrt(np.mean((fitted[close]-target[close])**2))),'close_pair_target_max':.2,'close_pairs':int(close.sum()),'close_pairs_fitted_distance_over_1':int(np.sum(close&(fitted>1))),'iterations':int(result.nit),'evaluations':int(result.nfev),'converged':bool(result.success),'termination':str(result.message),'seconds':round(time.monotonic()-start,1)}
 with a.output.open('x',newline='') as f:
     w=csv.writer(f,delimiter='\t',lineterminator='\n');w.writerow(['protein_id','x','y','z']);w.writerows((node['id'],*(format(float(v),'.9g') for v in row)) for node,row in zip(nodes,xyz))
 a.summary.write_text(json.dumps(summary,indent=2)+'\n')

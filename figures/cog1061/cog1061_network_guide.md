@@ -26,8 +26,7 @@ open ~/Downloads/cog1061_network_3d.html
 
 Drag the graph to rotate it; Shift-drag pans, and the wheel zooms. A 2-D screen
 projection can make points at different depths overlap. After choosing a path,
-the page reports the endpoints' actual 3-D separation. The 3-D layout uses a
-separate weighted fit to the same target distances; see the detailed results
+the page reports the endpoints' actual 3-D separation. The 3-D layout fits the same target distances with equal weight for every pair; see the detailed results
 in the [visualization documentation](README.md#cog1061-visualizations).
 
 

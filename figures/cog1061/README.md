@@ -206,20 +206,22 @@ bytes and is not required to open the self-contained HTML.
 proteins. Drag to rotate, Shift-drag to pan, and use the wheel to zoom. The
 screen is a projection, so apparent 2-D proximity depends on viewing angle;
 a selected path reports its endpoints' actual 3-D separation. Its layout uses
-the same 4,320,330 target distances but fits three coordinates with weight
-`1/(1+d)^6`. Initialization combined the 2-D layout with a third classical
-MDS coordinate; subsequent restarts adjusted significant-link outliers and
-refit all coordinates. Results:
+the same 4,320,330 target distances but fits three coordinates with **equal
+weight for every pair**, minimizing squared distance error. Initialization used
+the previous optimized 3-D coordinates; two starts were tested, and the fit
+with the lower total squared error was retained. Results:
 
-| Measure | 2-D view | 3-D view |
-| --- | ---: | ---: |
-| All-pair distance RMSE | 0.25053 | 0.18067 |
-| RMSE for target distance ≤ 0.2 | 0.09089 | 0.06287 |
-| Correlation of target and displayed distances | 0.825 | 0.880 |
-| Pairs with both E-values < 1e-87 and separation > 0.5 | 4 | 7 |
+| Measure | Weighted 2-D | Previous weighted 3-D | Equal-weight 3-D |
+| --- | ---: | ---: | ---: |
+| All-pair distance RMSE | 0.25053 | 0.18067 | 0.16694 |
+| RMSE for target distance ≤ 0.2 | 0.09089 | 0.06287 | 0.09899 |
+| Correlation of target and displayed distances | 0.825 | 0.880 | 0.910 |
+| Pairs with both E-values < 1e-87 and separation > 0.5 | 4 | 7 | 63 |
 
-The 3-D fit has lower overall and close-pair RMSE, but still has outliers; the
-E-value criterion was used for restart positions, not as the fitting objective.
+Equal weighting reduced total error but increased errors among some close
+pairs. For example, `WP_011077303.1` and `WP_196372101.1` have a path-based
+target distance of 1.589 but a fitted 3-D separation of 0.640. A path-based
+target is a graph-derived estimate, not a validated evolutionary distance.
 The calculation script is `scripts/deepclust/plots/layout_cog1061_weighted_3d.py`;
 `cog1061_score_3d_coordinates.tsv` contains the ordered coordinates. The
 statistics and restart details for both views are recorded in
