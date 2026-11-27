@@ -202,10 +202,33 @@ float32 file, in the order of the protein metadata. The matrix used here is at
 it contains both triangles and has a zero diagonal. It occupies 34,574,400
 bytes and is not required to open the self-contained HTML.
 
-The network builder and template are also in `scripts/deepclust/plots/`,
+`cog1061_network_3d.html` is a separate rotatable 3-D view of the same 2,940
+proteins. Drag to rotate, Shift-drag to pan, and use the wheel to zoom. The
+screen is a projection, so apparent 2-D proximity depends on viewing angle;
+a selected path reports its endpoints' actual 3-D separation. Its layout uses
+the same 4,320,330 target distances but fits three coordinates with weight
+`1/(1+d)^6`. Initialization combined the 2-D layout with a third classical
+MDS coordinate; subsequent restarts adjusted significant-link outliers and
+refit all coordinates. Results:
+
+| Measure | 2-D view | 3-D view |
+| --- | ---: | ---: |
+| All-pair distance RMSE | 0.25053 | 0.18067 |
+| RMSE for target distance ≤ 0.2 | 0.09089 | 0.06287 |
+| Correlation of target and displayed distances | 0.825 | 0.880 |
+| Pairs with both E-values < 1e-87 and separation > 0.5 | 4 | 7 |
+
+The 3-D fit has lower overall and close-pair RMSE, but still has outliers; the
+E-value criterion was used for restart positions, not as the fitting objective.
+The calculation script is `scripts/deepclust/plots/layout_cog1061_weighted_3d.py`;
+`cog1061_score_3d_coordinates.tsv` contains the ordered coordinates. The
+statistics and restart details for both views are recorded in
+`cog1061_score_stress_summary.json`.
+
+The network builder and templates are also in `scripts/deepclust/plots/`,
 alongside the significance-matrix preparation and CLANS export scripts. The
 short [network guide](cog1061_network_guide.md) explains how to download and
-use the page.
+use the pages.
 
 `cog1061_tsne.html` shows the same 2,940 proteins using scikit-learn t-SNE
 with precomputed distances, perplexity 30, random initialization, and seed 42.

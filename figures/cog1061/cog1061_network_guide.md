@@ -14,6 +14,23 @@ open ~/Downloads/cog1061_network.html
 
 The page runs locally in a recent browser. It does not need the server after download, except when you choose to open a path in NCBI COBALT.
 
+## Three-dimensional view
+
+To download and open the separate 3-D view on a Mac:
+
+```bash
+curl -L -o ~/Downloads/cog1061_network_3d.html \
+  https://raw.githubusercontent.com/tolstoy-cbb/deepclust-retrieval/main/figures/cog1061/cog1061_network_3d.html
+open ~/Downloads/cog1061_network_3d.html
+```
+
+Drag the graph to rotate it; Shift-drag pans, and the wheel zooms. A 2-D screen
+projection can make points at different depths overlap. After choosing a path,
+the page reports the endpoints' actual 3-D separation. The 3-D layout uses a
+separate weighted fit to the same target distances; see the detailed results
+in the [visualization documentation](README.md#cog1061-visualizations).
+
+
 ## Use the network
 
 - **Find a path:** enter accessions in Protein 1 and Protein 2 and select **Find path**. Hover over a numbered path protein for its accession, name, and lineage. Its entry is highlighted on the right.
