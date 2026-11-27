@@ -132,14 +132,14 @@ where both proteins have a residue, and full recorded lineages appear at right.
 
 `cog1061_network.html` is a self-contained interactive network of the 2,940
 COG1061 proteins. Download it and open it in a recent browser. Its all-pair
-stress layout and orange path use average directional bit scores and the same
-logarithmic direct distance: `1 - log1p(score - 37) / log1p(2310 - 37)` for
+weighted stress layout and orange path use average directional bit scores and
+the same logarithmic direct distance: `1 - log1p(score - 37) / log1p(2310 - 37)` for
 scores at least 37. The 2,310-bit maximum is observed among distinct protein
 pairs; self-scores are excluded and no upper score cap is applied. Below 37,
 pair distances are shortest-path sums through retained links. The connected
 37-bit graph has 1,736,066 retained pairs and supplies distances for 2,584,264
 other pairs. Two-dimensional positions approximate all 4,320,330 distances
-(Pearson correlation 0.836); individual errors can be substantial. Retained
+(Pearson correlation 0.825); individual errors can be substantial. Retained
 direct distances are preserved even where a shorter indirect route exists.
 The E-value cutoff controls displayed links without recalculating positions.
 The histogram separates links passing the cutoff from those excluded. Taxon
@@ -158,16 +158,36 @@ The orange score-based path is independent of that slider.
 
 For example, `WP_015210461.1` and `QQO53229.1` average 23.5 bits and do not
 have a retained direct link. Their shortest-path distance is 1.836; their
-separation in the fitted 2-D view is 2.041. The latter is an approximation,
-not a biological or phylogenetic distance. Across all pairs the mean squared
-stress is 0.0635 and the Pearson correlation is 0.836.
+separation in the fitted 2-D view is 2.065. The latter is an approximation,
+not a biological or phylogenetic distance. `WP_211785592.1` and
+`WP_242152016.1` have target distance 0.197 and 2-D separation 0.203.
 
-The calculation script is `scripts/deepclust/plots/layout_cog1061_all_pair_stress.py`.
-It accepts explicit paths for the ordered protein metadata, the complete
-little-endian `uint16` directional score matrix, the initial 2-D coordinates,
-and its outputs. The result is sensitive to the supplied initial coordinates;
-the recorded run initialized from the previous direct-link stress layout and
-used SciPy L-BFGS-B. Output coordinates and fit statistics are
+The layout minimizes weighted squared error using `w(d) = 1/(1+d)^4`, where
+`d` is the target distance. This gives shorter distances more influence. The
+following comparisons use unweighted RMSE so different objectives can be
+compared on the same scale. The close-pair diagnostics use the reporting
+threshold `d ≤ 0.2`; it is not a threshold in the fitting algorithm.
+
+| Fit | All-pair RMSE | Close-pair RMSE | Close pairs placed over 1 unit apart |
+| --- | ---: | ---: | ---: |
+| Equal weight | 0.2520 | 0.1928 | 1,137 |
+| `1/(1+d)` | 0.2513 | 0.1690 | 1,256 |
+| `1/(1+d)^2` | 0.2449 | 0.1052 | 9 |
+| `1/(1+d)^4`, final | 0.2504 | 0.0914 | 0 |
+
+The last fit prioritizes close pairs; the squared-weight fit has lower
+all-pair RMSE. Different initial coordinates can lead to different local
+optima. The final result was initialized from a fourth-power fit after
+repositioning `WP_224338341.1` near its close neighbors, then refitting **all**
+coordinates against the complete distance matrix. The recorded weighted mean
+squared error is 0.04084; the unweighted all-pair RMSE is 0.25043.
+
+The distance calculation script is `scripts/deepclust/plots/layout_cog1061_all_pair_stress.py`;
+`scripts/deepclust/plots/layout_cog1061_weighted_stress.py` fits the weighted
+layout. Both accept explicit input and output paths; the weighted script also
+requires the weight power. The final restart input is stored on the server at
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/similarity_network/score_weighted_power4_restart/initial.tsv`.
+The fit used SciPy L-BFGS-B. Output coordinates and fit statistics are
 `cog1061_score_stress_coordinates.tsv` and `cog1061_score_stress_summary.json`.
 The 2,940 × 2,940 pair-distance matrix is a headerless row-major little-endian
 float32 file, in the order of the protein metadata. The matrix used here is at
