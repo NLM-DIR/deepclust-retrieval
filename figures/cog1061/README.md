@@ -124,6 +124,12 @@ adjacent proteins. Full recorded NCBI taxonomic lineages follow the alignment.
 Percentages use the full alignment and count positions where both proteins
 have a residue.
 
+`path_alignment_WP_006772665_WP_013756513.png` shows the six proteins on the
+score-based path between these accessions. MAFFT aligned the NCBI protein
+sequences in path order; the 1,491-column figure shows identical non-gap
+residues between neighboring rows with green marks. The counts use columns
+where both proteins have a residue, and full recorded lineages appear at right.
+
 `cog1061_tsne.html` shows the same 2,940 proteins using scikit-learn t-SNE
 with precomputed distances, perplexity 30, random initialization, and seed 42.
 The view supports the same taxonomy selection, path selection, and COBALT link
