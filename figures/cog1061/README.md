@@ -41,7 +41,7 @@ selected link scores 38 bits.
 
 `cog1061_maximum_score_tree.html` is the interactive version of the SVG,
 with the same node positions and tree links. Zoom and pan, search for proteins,
-choose a taxonomic rank, select taxa, and filter tree links by E-value.
+choose a taxonomic rank, select taxa, slightly fade or hide other taxa, and filter tree links by E-value.
 Select two proteins to show their unique path in the tree, inspect its steps,
 or open the accession list in COBALT. The selected tree path may differ from
 the best path in the full similarity network; changing the E-value cutoff only
