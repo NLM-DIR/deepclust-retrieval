@@ -39,6 +39,15 @@ curl -L -o ~/Downloads/cog1061_network_3d_lower_bound.html \
 open ~/Downloads/cog1061_network_3d_lower_bound.html
 ```
 
+A separate [2-D lower-bound test](cog1061_network_2d_lower_bound.html) uses
+the same lower-bound objective in two dimensions. To download it on a Mac:
+
+```bash
+curl -L -o ~/Downloads/cog1061_network_2d_lower_bound.html \
+  https://raw.githubusercontent.com/tolstoy-cbb/deepclust-retrieval/main/figures/cog1061/cog1061_network_2d_lower_bound.html
+open ~/Downloads/cog1061_network_2d_lower_bound.html
+```
+
 The bound is a modeling assumption. See the comparison and its limitations in
 the [visualization documentation](README.md#cog1061-visualizations).
 

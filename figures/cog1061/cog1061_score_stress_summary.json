@@ -154,5 +154,34 @@
       "outliers": 85,
       "significant_pairs": 131566
     }
+  },
+  "two_dimensional_lower_bound": {
+    "method": "equal-weight 2-D direct-distance and lower-bound stress, scipy L-BFGS-B",
+    "proteins": 2940,
+    "all_pairs": 4320330,
+    "direct_pairs": 1736066,
+    "lower_bound_pairs": 2584264,
+    "minimum_score": 37.0,
+    "lower_bound": "shortest-path distance through retained score links",
+    "gradient_tolerance": 1e-07,
+    "initial_mean_squared_penalty": 0.04938289870347191,
+    "final_mean_squared_penalty": 0.02408919254157511,
+    "direct_pair_rmse": 0.20727026541585425,
+    "lower_bound_violation_fraction": 0.19325541043794286,
+    "lower_bound_violation_rmse": 0.10682437905257663,
+    "ordinary_all_pair_rmse": 0.5597915561342242,
+    "pair_distance_pearson": 0.8540322097625617,
+    "iterations": 97,
+    "evaluations": 100,
+    "converged": true,
+    "termination": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+    "seconds": 58.1,
+    "dimension_handling": "2-D starting coordinates embedded at z=0; all fitted z coordinates verified exactly zero",
+    "evalue_check": {
+      "worst_directional_evalue_below": 1e-87,
+      "separation_over": 0.5,
+      "outliers": 1660,
+      "significant_pairs": 131566
+    }
   }
 }

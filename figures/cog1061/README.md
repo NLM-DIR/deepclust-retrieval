@@ -255,6 +255,27 @@ The initial coordinates were the equal-weight exact-target 3-D layout; all pairs
 were given equal weight. Fit statistics are in the shared
 `cog1061_score_stress_summary.json` under `three_dimensional_lower_bound`.
 
+`cog1061_network_2d_lower_bound.html` applies the same equal-weight
+lower-bound objective in two dimensions. The fit started from the equal-weight
+exact-target 2-D coordinates; it reused the 3-D lower-bound solver with `z=0`,
+and all resulting z coordinates were verified to remain exactly zero. The
+current regular 2-D view is a separate **weighted** fit, so it is shown below
+alongside the equal-weight starting point:
+
+| Measure | Current weighted 2-D | Equal-weight exact-target 2-D | Equal-weight lower-bound 2-D |
+| --- | ---: | ---: | ---: |
+| Direct-pair RMSE | 0.18123 | 0.20489 | 0.20727 |
+| Below-37 pairs closer than their bound | 49.88% | 57.44% | 19.33% |
+| Below-37 shortfall RMSE | 0.23186 | 0.23314 | 0.10682 |
+| Both E-values < 1e-87 and 2-D separation > 0.5 | 4 | 1,389 | 1,660 |
+
+The lower-bound objective permits above-bound distances without penalty. For
+example, `WP_011077303.1` / `WP_196372101.1` have a lower-bound target of
+1.589 and fitted 2-D separation of 3.176. Graph-derived lower bounds remain
+modeling assumptions rather than proven biological bounds. Ordered coordinates
+are in `cog1061_score_2d_lower_bound_coordinates.tsv`; fit statistics are in
+`cog1061_score_stress_summary.json` under `two_dimensional_lower_bound`.
+
 The network builder and templates are also in `scripts/deepclust/plots/`,
 alongside the significance-matrix preparation and CLANS export scripts. The
 short [network guide](cog1061_network_guide.md) explains how to download and
