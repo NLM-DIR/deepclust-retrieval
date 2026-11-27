@@ -48,6 +48,26 @@ constructed solely from scores within this COG1061 protein set; it does not
 apply genome-wide best-hit or original COG-construction rules. Positions in the
 PNG are a graph layout and do not represent sequence distances.
 
+`cog1061_one_pass_triangles.png` shows an undirected graph built from scores
+within the COG1061 protein set. The 2,939 strongest-first tree links form one
+component and maximize the sum of mean bidirectional bit scores among spanning
+trees. For each pair of these directly selected links sharing one endpoint,
+the graph also includes the third direct link, completing that triangle. This
+one-pass rule does not recursively use completion links or infer a direct edge
+from a longer path. The result has 5,629 completion links and 8,568 links in
+total. Its score sum is 6,260,526.5; 73 links score below 37 bits. The final
+link count and score sum have not been proven globally optimal across all
+possible choices of starting links. The 10-link path between `UJG43765.1` and
+`WP_108383965.1` is highlighted.
+
+`cog1061_one_pass_triangles_edges.tsv` records both directional scores, their
+mean, link type, and path membership. The base tree is recorded in
+`cog1061_maximum_score_tree_edges.tsv`. The generators are
+`scripts/deepclust/plots/plot_cog1061_maximum_spanning_tree.py` and
+`scripts/deepclust/plots/plot_cog1061_tree_triangles.py`. No genome-wide or
+original COG-construction rules are used; positions come from the existing 2-D
+score layout rather than a tree-layout distance.
+
 `cog1061_directed_best_hit_graph.png` shows a separate graph built from one
 highest-bit-score **non-self** hit per protein in the COG1061 all-against-all
 results. Arrows run from query to selected hit; no score or E-value cutoff is
