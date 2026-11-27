@@ -1,0 +1,25 @@
+# COG1061 interactive network
+
+The network contains 2,940 COG1061 proteins and their observed MMseqs2 similarity links. The HTML file is about 30 MB, so GitHub may not display a preview. Download it and open it in a browser on your own computer.
+
+## Download and open on a Mac
+
+Open **Terminal on your Mac** and run:
+
+```bash
+curl -L -o ~/Downloads/cog1061_network.html \
+  https://raw.githubusercontent.com/tolstoy-cbb/deepclust-retrieval/main/figures/cog1061/cog1061_network.html
+open ~/Downloads/cog1061_network.html
+```
+
+The page runs locally in a recent browser. It does not need the server after download, except when you choose to open a path in NCBI COBALT.
+
+## Use the network
+
+- **Find a path:** enter accessions in Protein 1 and Protein 2 and select **Find path**. Hover over a numbered path protein for its accession, name, and lineage. Its entry is highlighted on the right.
+- **Display links:** select a protein or select **Show all passing links**. The list of directly linked proteins supports multiple selection; on a Mac, hold Command while clicking.
+- **Change the cutoff:** use the E-value slider or enter a value. The histogram shows displayed links filled and links excluded by the cutoff outlined. The red line marks the cutoff.
+- **Filter taxonomy:** select a rank, then select taxa in the list. Sort by name or protein count; use **Select all** and **Deselect all** to control visibility. On a Mac, hold Command while clicking to select individual taxa.
+- **Navigate:** drag to pan, use the mouse wheel or trackpad to zoom, and use **Reset view** to restore pan and zoom. **2× view** enlarges the graph; **1× view** restores its size.
+
+The graph uses observed MMseqs2 links; a displayed link does not establish orthology. Its force-directed layout is fixed using links with E ≤ 0.01 in both directions. Changing the cutoff changes the displayed links, not their positions. The orange path uses the separate score-based distance described on the page.
