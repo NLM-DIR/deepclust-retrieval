@@ -40,7 +40,8 @@ open ~/Downloads/cog1061_network_3d_lower_bound.html
 ```
 
 A separate [2-D lower-bound test](cog1061_network_2d_lower_bound.html) uses
-the same lower-bound objective in two dimensions. To download it on a Mac:
+the same lower-bound rule in two dimensions, with weight `1/(1+d)^4` to give
+closer pairs more influence. To download it on a Mac:
 
 ```bash
 curl -L -o ~/Downloads/cog1061_network_2d_lower_bound.html \
