@@ -131,19 +131,23 @@ residues between neighboring rows with green marks. The counts use columns
 where both proteins have a residue, and full recorded lineages appear at right.
 
 `cog1061_network.html` is a self-contained interactive network of the 2,940
-COG1061 proteins. Download it and open it in a recent browser. Its direct-link
+COG1061 proteins. Download it and open it in a recent browser. Its all-pair
 stress layout and orange path use average directional bit scores and the same
-logarithmic distance: `1 - log1p(score - 37) / log1p(2310 - 37)` for scores
-at least 37. The 2,310-bit maximum is calculated from distinct protein pairs;
-self-scores are excluded. Two-dimensional positions approximate, but cannot
-preserve, every link distance (Pearson correlation 0.814 across retained links).
+logarithmic direct distance: `1 - log1p(score - 37) / log1p(2310 - 37)` for
+scores at least 37. The 2,310-bit maximum is observed among distinct protein
+pairs; self-scores are excluded and no upper score cap is applied. Below 37,
+pair distances are shortest-path sums through retained links. The connected
+37-bit graph has 1,736,066 retained pairs and supplies distances for 2,584,264
+other pairs. Two-dimensional positions approximate all 4,320,330 distances
+(Pearson correlation 0.836); individual errors can be substantial. Retained
+direct distances are preserved even where a shorter indirect route exists.
 The E-value cutoff controls displayed links without recalculating positions.
 The histogram separates links passing the cutoff from those excluded. Taxon
 filters, protein details and a 2× view are available in the page. The heatmap
 and UMAP retain their separately documented 813-bit capped metric.
 
 The network builder and template are in `scripts/deepclust/plots/`, alongside
-the significance-matrix preparation, layout, and CLANS export scripts.
+the significance-matrix preparation, all-pairs layout, and CLANS export scripts.
 
 `cog1061_tsne.html` shows the same 2,940 proteins using scikit-learn t-SNE
 with precomputed distances, perplexity 30, random initialization, and seed 42.
