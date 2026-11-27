@@ -7,9 +7,15 @@ import numpy as np
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('proteins','edges','svg','significance','template','heatmap-template','output'):
     p.add_argument('--'+name, type=Path, required=True)
+p.add_argument('--node-kind', choices=['proteins','domain entries'], default='proteins')
+p.add_argument('--domain-fasta', type=Path, help='Domain sequences for COBALT export, in node order')
+p.add_argument('--score-min', type=float, default=37)
+p.add_argument('--score-max', type=float, default=2310)
 p.add_argument('--overwrite', action='store_true')
 a=p.parse_args()
 if a.output.exists() and not a.overwrite: raise FileExistsError(a.output)
+if a.score_min>=a.score_max: raise ValueError('score-min must be less than score-max')
+if a.node_kind=='domain entries' and a.domain_fasta is None: raise ValueError('domain entries require --domain-fasta for COBALT export')
 nodes=json.loads(a.proteins.read_text()); n=len(nodes); ids={v['id']:i for i,v in enumerate(nodes)}
 if len(ids)!=n: raise ValueError('Duplicate protein IDs')
 group=next(x for x in ET.parse(a.svg).getroot().iter() if x.get('id')=='PathCollection_1')
@@ -29,7 +35,7 @@ for row in csv.DictReader(a.edges.open(),delimiter='\t'):
     if x==y: raise ValueError('Repeated or cyclic edge')
     parent[x]=y
     scores[i,j]=int(row['a_to_b_bits']); scores[j,i]=int(row['b_to_a_bits'])
-    if (int(scores[i,j])+int(scores[j,i]))/2<37: raise ValueError('Tree edge below path threshold')
+    if (int(scores[i,j])+int(scores[j,i]))/2<a.score_min: raise ValueError('Tree edge below path threshold')
     u,v=sorted((i,j)); k=n*u-u*(u+1)//2+v-u-1
     if source[k]==-np.inf or np.isnan(source[k]): raise ValueError('Tree edge has no significance')
     sig[k]=source[k]; count+=1
@@ -39,7 +45,7 @@ def replace_once(s,old,new):
     if s.count(old)!=1: raise ValueError('Expected exactly one occurrence: '+old[:100])
     return s.replace(old,new)
 t=a.template.read_text(); h=a.heatmap_template.read_text(); begin=h.index('function edgeDistance('); end=h.index('function queuePath(',begin)
-markers={'__DISTANCE_META__':json.dumps({'score_min':37,'score_max':2310}),'__LAYOUT_META__':json.dumps({'method':'maximum-score tree'}),'__NODE_DATA__':json.dumps(nodes,ensure_ascii=True,separators=(',',':')).replace('</','<\\/'),'__COORDINATE_DATA__':json.dumps(coords,separators=(',',':')),'__SCORE_DATA__':packed(scores.tobytes()),'__SIGNIFICANCE_DATA__':packed(sig.tobytes()),'__PATH_FUNCTIONS__':h[begin:end]}
+markers={'__DISTANCE_META__':json.dumps({'score_min':a.score_min,'score_max':a.score_max}),'__LAYOUT_META__':json.dumps({'method':'maximum-score tree'}),'__NODE_DATA__':json.dumps(nodes,ensure_ascii=True,separators=(',',':')).replace('</','<\\/'),'__COORDINATE_DATA__':json.dumps(coords,separators=(',',':')),'__SCORE_DATA__':packed(scores.tobytes()),'__SIGNIFICANCE_DATA__':packed(sig.tobytes()),'__PATH_FUNCTIONS__':h[begin:end]}
 for key,value in markers.items(): t=replace_once(t,key,value)
 t=t.replace('COG1061 observed-similarity network','COG1061 maximum-score tree').replace('COG1061 direct similarity network','COG1061 maximum-score tree').replace('observed MMseqs2 links · taxonomy colors','2,939 tree links · taxonomy colors')
 t=replace_once(t,'<option value="domain">Domain</option>','<option value="domain" selected>Domain</option>')
@@ -93,5 +99,24 @@ function drawEdges(){edgeCtx.clearRect(0,0,canvas.clientWidth,canvas.clientHeigh
 t=replace_once(t,'configureTaxa();sizeCanvas();updateGraph();',"for(let i=0,k=0;i<n;i++)for(let j=i+1;j<n;j++,k++)if(significance[k]!==-Infinity)treeEdges.push([i,j]);if(treeEdges.length!==n-1)throw Error('Tree edge count mismatch');document.getElementById('graphStatus').textContent=treeEdges.length.toLocaleString()+' tree links';configureTaxa();sizeCanvas();")
 t=t.replace('The E-value cutoff changes displayed links, not their positions. ','').replace(', regardless of the cutoff','').replace('A selected orange path follows the tree and is independent of the E-value cutoff.', 'A selected orange path follows the tree.').replace('Select a protein to display its passing direct links, or enable all links. ', '').replace('The E-value cutoff controls which tree links are displayed and does not recompute positions.', 'All tree links are displayed.')
 t=replace_once(t, '<h3>Network layout</h3>', '<h3>How this tree was built</h3><div class="info"><p>The tree contains 2,940 COG1061 proteins. For each pair, its undirected link score is the mean of the two directional MMseqs2 bit scores. Self-scores are excluded.</p><p>Pairs are considered from highest to lowest mean score. A link is added only when it joins two previously disconnected components; ties are resolved in accession order. Selection stops when every protein is connected. This maximum spanning tree has 2,939 links and maximizes their total score. Its weakest selected link has a mean score of 38 bits.</p><p>A tree contains exactly one route between each pair of proteins. The selected route is not necessarily the best route through all pairwise similarities. The tree uses similarities within this protein set; it does not reconstruct the original COG-construction links or establish orthology.</p></div><h3>Network layout</h3>')
+if a.node_kind=='domain entries':
+    t=t.replace('2,940 proteins', f'{n:,} domain entries').replace('2,939 tree links', f'{n-1:,} tree links').replace('2,939 maximum-score tree links', f'{n-1:,} maximum-score tree links').replace('2,939 links', f'{n-1:,} links')
+    source_count=len({v['source_protein_id'] for v in nodes})
+    t=t.replace('The tree contains 2,940 COG1061 proteins.', f'The tree contains {n:,} COG1061 domain entries from {source_count:,} proteins. Separate assignments are separate entries; discontinuous COG footprints are concatenated.')
+    t=t.replace('Its weakest selected link has a mean score of 38 bits.', f'Its weakest selected link has a mean score of {a.score_min:g} bits.')
+    t=t.replace('For scores at or above 37 bits, distance is <code>1 − log(1 + score − 37) / log(1 + 2310 − 37)</code>. The maximum 2,310 is the largest average score between different proteins in this set.', f'For tree links, distance is <code>1 − log(1 + score − {a.score_min:g}) / log(1 + {a.score_max:g} − {a.score_min:g})</code>. The minimum and maximum are the weakest and strongest tree-link scores.')
+    t=t.replace('COG1061 maximum-score tree', 'COG1061 domain maximum-score tree')
+    domain_sequences={};current=None
+    for line in a.domain_fasta.read_text().splitlines():
+        if line.startswith('>'):
+            current=line[1:].split()[0]
+            if current in domain_sequences: raise ValueError('Duplicate domain FASTA entry')
+            domain_sequences[current]=''
+        elif current is None: raise ValueError('Sequence before FASTA header')
+        else: domain_sequences[current]+=line.strip()
+    if list(domain_sequences)!=[v['id'] for v in nodes] or not all(domain_sequences.values()): raise ValueError('Domain FASTA does not match node order')
+    encoded=json.dumps(domain_sequences,separators=(',',':')).replace('</','<\\/')
+    t=replace_once(t, "function openCobalt(){if(pathNodes.length<2)return;const params=new URLSearchParams({seqsToAlignFastA:pathNodes.map(i=>nodes[i].id).join('\\n')});", "const domainSequences="+encoded+";function openCobalt(){if(pathNodes.length<2)return;const params=new URLSearchParams({seqsToAlignFastA:pathNodes.map(i=>'>'+nodes[i].id+'\\n'+domainSequences[nodes[i].id]).join('\\n')});")
+    t=t.replace('open the accession list in COBALT', 'open the extracted domain sequences in COBALT')
 a.output.write_text(t)
 print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')

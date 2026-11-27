@@ -32,6 +32,32 @@ The matrix preparation, clustering and HTML builder are respectively
 `scripts/deepclust/plots/build_cog1061_heatmap_html.py`. The HTML template is
 `scripts/deepclust/plots/cog1061_heatmap_template.html`.
 
+`cog1061_domain_maximum_score_tree.html` is the interactive **domain-only**
+tree; `cog1061_domain_maximum_score_tree.svg` is its static vector view and
+`cog1061_domain_maximum_score_tree_edges.tsv` records its links. The domain
+entries use the COG1061 footprints from the [COG2024 API](https://www.ncbi.nlm.nih.gov/research/cog/api/cog/?cog=COG1061&format=json),
+not a new CDD search. All 2,940 source proteins have assignments. Sixteen have
+two assignments, yielding 2,956 entries; the 315 discontinuous assignments
+were extracted by concatenating their annotated segments. Entry IDs have the
+form `protein_accession__COG1061_assignment_number`, and their descriptions
+include the exact COG footprint.
+
+The domains were searched all-against-all using MMseqs2 version
+`b22d5f6d02cb27ebc2cd931d8d20fe92ff54b8a8`, with `--prefilter-mode 2`,
+`-e 1e308`, `--max-seqs 2956` and 30 threads, matching the whole-protein
+search settings apart from the number of entries. All 8,737,936 directional
+comparisons were present. Averaging each pair's directional bit scores and
+selecting a maximum spanning tree gives 2,955 links, with total score
+1,563,413.5 and minimum link score 35 bits. The score was independently
+checked using SciPy. The layout uses Graphviz `neato` with seed 42; visual
+distance is not a measured sequence distance or a phylogeny. Selecting a
+path and opening COBALT supplies the extracted domain sequences.
+
+The domain FASTA, COG assignment table, complete MMseqs2 output and score
+matrices are under `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/domain_tree/`.
+The HTML embeds the domain sequences and taxonomy, and runs locally after
+download. It reuses the existing tree and interactive-tree generators.
+
 `cog1061_maximum_score_tree.svg` is a vector graphic of an **undirected maximum spanning tree** of all 2,940 proteins. It colors Archaea (338 proteins) purple and Bacteria (2,602 proteins) teal, without highlighting a path. The existing PNG is an earlier rendering. For each pair, the link score is the mean of the two
 directional MMseqs2 bit scores. The procedure considers links strongest first
 and adds a link only when it joins previously disconnected groups; equal
