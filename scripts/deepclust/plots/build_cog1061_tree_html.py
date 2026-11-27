@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Make an interactive tree from its SVG positions and recorded edges."""
+import argparse, base64, csv, gzip, json, xml.etree.ElementTree as ET
+from pathlib import Path
+import numpy as np
+
+p=argparse.ArgumentParser(description=__doc__)
+for name in ('proteins','edges','svg','significance','template','heatmap-template','output'):
+    p.add_argument('--'+name, type=Path, required=True)
+p.add_argument('--overwrite', action='store_true')
+a=p.parse_args()
+if a.output.exists() and not a.overwrite: raise FileExistsError(a.output)
+nodes=json.loads(a.proteins.read_text()); n=len(nodes); ids={v['id']:i for i,v in enumerate(nodes)}
+if len(ids)!=n: raise ValueError('Duplicate protein IDs')
+group=next(x for x in ET.parse(a.svg).getroot().iter() if x.get('id')=='PathCollection_1')
+uses=group.findall('.//{http://www.w3.org/2000/svg}use')
+if len(uses)!=n: raise ValueError('SVG protein count mismatch')
+coords=[[float(x.get('x')),-float(x.get('y'))] for x in uses]
+source=np.memmap(a.significance, dtype='<f4', mode='r')
+if len(source)!=n*(n-1)//2: raise ValueError('Significance size mismatch')
+scores=np.zeros((n,n),dtype='<u2'); sig=np.full(len(source),-np.inf,dtype='<f4'); parent=list(range(n))
+def root(i):
+    while parent[i]!=i:
+        parent[i]=parent[parent[i]]; i=parent[i]
+    return i
+count=0
+for row in csv.DictReader(a.edges.open(),delimiter='\t'):
+    i,j=ids[row['protein_a']],ids[row['protein_b']]; x,y=root(i),root(j)
+    if x==y: raise ValueError('Repeated or cyclic edge')
+    parent[x]=y
+    scores[i,j]=int(row['a_to_b_bits']); scores[j,i]=int(row['b_to_a_bits'])
+    if (int(scores[i,j])+int(scores[j,i]))/2<37: raise ValueError('Tree edge below path threshold')
+    u,v=sorted((i,j)); k=n*u-u*(u+1)//2+v-u-1
+    if source[k]==-np.inf or np.isnan(source[k]): raise ValueError('Tree edge has no significance')
+    sig[k]=source[k]; count+=1
+if count!=n-1 or len({root(i) for i in range(n)})!=1: raise ValueError('Edges do not form one tree')
+def packed(b): return base64.b64encode(gzip.compress(b,compresslevel=6,mtime=0)).decode('ascii')
+def replace_once(s,old,new):
+    if s.count(old)!=1: raise ValueError('Expected exactly one occurrence: '+old[:100])
+    return s.replace(old,new)
+t=a.template.read_text(); h=a.heatmap_template.read_text(); begin=h.index('function edgeDistance('); end=h.index('function queuePath(',begin)
+markers={'__DISTANCE_META__':json.dumps({'score_min':37,'score_max':2310}),'__LAYOUT_META__':json.dumps({'method':'maximum-score tree'}),'__NODE_DATA__':json.dumps(nodes,ensure_ascii=True,separators=(',',':')).replace('</','<\\/'),'__COORDINATE_DATA__':json.dumps(coords,separators=(',',':')),'__SCORE_DATA__':packed(scores.tobytes()),'__SIGNIFICANCE_DATA__':packed(sig.tobytes()),'__PATH_FUNCTIONS__':h[begin:end]}
+for key,value in markers.items(): t=replace_once(t,key,value)
+t=t.replace('COG1061 observed-similarity network','COG1061 maximum-score tree').replace('COG1061 direct similarity network','COG1061 maximum-score tree').replace('observed MMseqs2 links · taxonomy colors','2,939 tree links · taxonomy colors')
+t=replace_once(t,'<option value="domain">Domain</option>','<option value="domain" selected>Domain</option>')
+t=replace_once(t,'<option value="phylum" selected>Phylum</option>','<option value="phylum">Phylum</option>')
+t=replace_once(t,'color:`hsl(${Math.round(i*137.508)%360},70%,${i%2?40:50}%)`','color:colorRank===\'domain\'&&t.name===\'Archaea\'?\'#914bb4\':colorRank===\'domain\'&&t.name===\'Bacteria\'?\'#16867e\':`hsl(${Math.round(i*137.508)%360},70%,${i%2?40:50}%)`')
+t=replace_once(t,'value="0.01" style="width:85px"','value="10" style="width:85px"')
+t=replace_once(t,'step="1" value="2" style="width:250px"','step="1" value="-1" style="width:250px"')
+t=replace_once(t,'thresholdExponent=2,graphEdges=0','thresholdExponent=-1,graphEdges=0')
+t=replace_once(t,'<option value="fade" selected>Show faded</option><option value="hide">Hide</option>','<option value="hide" selected>Hide</option>')
+t=replace_once(t,'<input id="showAllEdges" type="checkbox" style="width:auto">','<input id="showAllEdges" type="checkbox" checked style="width:auto">')
+t=replace_once(t,'if(significance[k]<thresholdExponent)continue;','if(significance[k]===-Infinity||significance[k]<thresholdExponent)continue;')
+t=replace_once(t,'if(!eligible||!visibleNodes[a]||!visibleNodes[b])continue;','if(!eligible||value===-Infinity||!visibleNodes[a]||!visibleNodes[b])continue;')
+t=replace_once(t,'The layout uses score-based direct distances for pairs at or above 37 bits and shortest-path distances for pairs below 37 bits. The E-value cutoff changes displayed links but does not recalculate positions. These are observed MMseqs2 matches, not original COG construction links; a link does not establish orthology.','The graph contains only the 2,939 maximum-score tree links. The E-value cutoff changes displayed links, not their positions. A selected path follows the unique tree route, regardless of the cutoff; it is not necessarily the best path in the full similarity network. These are not original COG-construction links.')
+t=replace_once(t,'The orange path uses the same 37-bit score-distance rule as the layout and is independent of the E-value cutoff.','A selected orange path follows the tree and is independent of the E-value cutoff.')
+t=replace_once(t,'Weighted all-pair stress layout, with weight 1/(1+d)^4 for target distance d: retained pairs use their direct score-based distances; pairs below 37 bits use shortest-path distances through retained links. The weighting prioritizes close pairs. Two-dimensional positions cannot satisfy every pair distance exactly. The E-value cutoff controls which links are displayed; it does not recompute positions.','Node positions reproduce the maximum-score tree figure; they are a graph layout, not sequence distances. The E-value cutoff controls which tree links are displayed and does not recompute positions.')
+t=replace_once(t,'A retained direct link is used as-is; otherwise the shortest sum of retained-link distances is used.','Only tree links are used; the unique tree path is displayed. Its distance is the sum of its link distances.')
+t=t.replace('Best path</h2>','Tree path</h2>').replace('Direct retained links are used as-is; otherwise the shortest sum of retained links is shown.','This is the unique route in the tree, not necessarily the shortest route in the full network.')
+t=replace_once(t,'Orange best-path lines excluded.','Orange selected-path lines excluded.')
+a.output.write_text(t)
+print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')

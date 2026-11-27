@@ -39,6 +39,24 @@ scores are ordered by accession. It yields one component with the minimum
 2,939 links and a maximum total mean-bit-score sum of 2,441,353.5. The weakest
 selected link scores 38 bits.
 
+`cog1061_maximum_score_tree.html` is the interactive version of the SVG,
+with the same node positions and tree links. Zoom and pan, search for proteins,
+choose a taxonomic rank, select taxa, and filter tree links by E-value.
+Select two proteins to show their unique path in the tree, inspect its steps,
+or open the accession list in COBALT. The selected tree path may differ from
+the best path in the full similarity network; changing the E-value cutoff only
+changes displayed links. The page initially shows all tree links without a path.
+Download it to a Mac and open it in a browser:
+
+```bash
+curl -L -o ~/Downloads/cog1061_maximum_score_tree.html \
+  https://raw.githubusercontent.com/tolstoy-cbb/deepclust-retrieval/main/figures/cog1061/cog1061_maximum_score_tree.html
+open ~/Downloads/cog1061_maximum_score_tree.html
+```
+
+The generator is `scripts/deepclust/plots/build_cog1061_tree_html.py`; it
+reads the SVG, edge table, protein metadata, and existing E-value matrix.
+
 The link table `cog1061_maximum_score_tree_edges.tsv` records both directional
 scores, their mean and an example-path flag that is not displayed in the SVG. Its generator is
 `scripts/deepclust/plots/plot_cog1061_maximum_spanning_tree.py`. The graph is
