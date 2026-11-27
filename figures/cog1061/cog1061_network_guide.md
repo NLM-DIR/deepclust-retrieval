@@ -23,3 +23,10 @@ The page runs locally in a recent browser. It does not need the server after dow
 - **Navigate:** drag to pan, use the mouse wheel or trackpad to zoom, and use **Reset view** to restore pan and zoom. **2× view** enlarges the graph; **1× view** restores its size.
 
 The graph uses observed MMseqs2 links; a displayed link does not establish orthology. Its all-pair stress layout and orange paths use the same logarithmic direct distance calculated from average directional bit scores, with a 37-bit threshold and the observed 2,310-bit maximum among distinct protein pairs; no upper score cap is applied. Pairs scoring below 37 use the shortest path through retained links. Changing the E-value cutoff changes the displayed links, not their positions. A two-dimensional layout can only approximate the target distances.
+
+The 37-bit threshold defines the connected graph for path calculations. It is
+separate from the E-value slider, which only changes displayed links. Direct
+links keep their direct distance; weaker pairs use their shortest path. A
+normalized distance of zero does not mean two proteins are identical. For the
+formula, calculation details, example, and distance-matrix format, see the
+[COG1061 visualization documentation](README.md#cog1061-visualizations).

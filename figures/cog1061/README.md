@@ -146,8 +146,39 @@ The histogram separates links passing the cutoff from those excluded. Taxon
 filters, protein details and a 2× view are available in the page. The heatmap
 and UMAP retain their separately documented 813-bit capped metric.
 
-The network builder and template are in `scripts/deepclust/plots/`, alongside
-the significance-matrix preparation, all-pairs layout, and CLANS export scripts.
+The network's 37-bit threshold defines the connected graph used to infer
+missing pair distances; it is not the E-value cutoff in the display. Each
+retained edge uses its direct distance even if an indirect route is shorter.
+Other pairs use the sum of link distances along their shortest path. These
+sums can exceed 1, and the combined direct-and-path matrix need not satisfy
+the triangle inequality. The strongest observed pair gets distance zero from
+normalization; zero does not imply identical sequences. The E-value slider
+controls observed links, using the larger of the two directional E-values.
+The orange score-based path is independent of that slider.
+
+For example, `WP_015210461.1` and `QQO53229.1` average 23.5 bits and do not
+have a retained direct link. Their shortest-path distance is 1.836; their
+separation in the fitted 2-D view is 2.041. The latter is an approximation,
+not a biological or phylogenetic distance. Across all pairs the mean squared
+stress is 0.0635 and the Pearson correlation is 0.836.
+
+The calculation script is `scripts/deepclust/plots/layout_cog1061_all_pair_stress.py`.
+It accepts explicit paths for the ordered protein metadata, the complete
+little-endian `uint16` directional score matrix, the initial 2-D coordinates,
+and its outputs. The result is sensitive to the supplied initial coordinates;
+the recorded run initialized from the previous direct-link stress layout and
+used SciPy L-BFGS-B. Output coordinates and fit statistics are
+`cog1061_score_stress_coordinates.tsv` and `cog1061_score_stress_summary.json`.
+The 2,940 × 2,940 pair-distance matrix is a headerless row-major little-endian
+float32 file, in the order of the protein metadata. The matrix used here is at
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/similarity_network/score_all_pairs/distances.f32`;
+it contains both triangles and has a zero diagonal. It occupies 34,574,400
+bytes and is not required to open the self-contained HTML.
+
+The network builder and template are also in `scripts/deepclust/plots/`,
+alongside the significance-matrix preparation and CLANS export scripts. The
+short [network guide](cog1061_network_guide.md) explains how to download and
+use the page.
 
 `cog1061_tsne.html` shows the same 2,940 proteins using scikit-learn t-SNE
 with precomputed distances, perplexity 30, random initialization, and seed 42.
