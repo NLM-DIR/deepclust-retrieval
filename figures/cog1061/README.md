@@ -32,17 +32,15 @@ The matrix preparation, clustering and HTML builder are respectively
 `scripts/deepclust/plots/build_cog1061_heatmap_html.py`. The HTML template is
 `scripts/deepclust/plots/cog1061_heatmap_template.html`.
 
-`cog1061_maximum_score_tree.svg` (vector) and `cog1061_maximum_score_tree.png`
-show an **undirected maximum spanning tree** of all 2,940 proteins. For each pair, the link score is the mean of the two
+`cog1061_maximum_score_tree.svg` is a vector graphic of an **undirected maximum spanning tree** of all 2,940 proteins. It colors Archaea (338 proteins) purple and Bacteria (2,602 proteins) teal, without highlighting a path. The existing PNG is an earlier rendering. For each pair, the link score is the mean of the two
 directional MMseqs2 bit scores. The procedure considers links strongest first
 and adds a link only when it joins previously disconnected groups; equal
 scores are ordered by accession. It yields one component with the minimum
 2,939 links and a maximum total mean-bit-score sum of 2,441,353.5. The weakest
-selected link scores 38 bits. `UJG43765.1` and `WP_108383965.1` are joined by
-a 20-link path, highlighted in the PNG.
+selected link scores 38 bits.
 
 The link table `cog1061_maximum_score_tree_edges.tsv` records both directional
-scores, their mean and whether the link is on that path. Its generator is
+scores, their mean and an example-path flag that is not displayed in the SVG. Its generator is
 `scripts/deepclust/plots/plot_cog1061_maximum_spanning_tree.py`. The graph is
 constructed solely from scores within this COG1061 protein set; it does not
 apply genome-wide best-hit or original COG-construction rules. Positions in the
