@@ -4,17 +4,99 @@
   "weight_power": 4.0,
   "proteins": 2940,
   "all_pairs": 4320330,
-  "initial_weighted_mean_squared_stress": 0.04084634484290613,
-  "final_weighted_mean_squared_stress": 0.040835874454400574,
-  "pair_distance_pearson": 0.8248406909874951,
-  "all_pair_rmse": 0.2504286392880456,
-  "close_pair_rmse": 0.09144114433770772,
+  "initial_weighted_mean_squared_stress": 0.04092967994875283,
+  "final_weighted_mean_squared_stress": 0.040832461386084325,
+  "pair_distance_pearson": 0.8245636872190796,
+  "all_pair_rmse": 0.2505344237824094,
+  "close_pair_rmse": 0.09088710810115885,
   "close_pair_target_max": 0.2,
   "close_pairs": 81595,
   "close_pairs_fitted_distance_over_1": 0,
-  "iterations": 7,
-  "evaluations": 9,
+  "iterations": 10,
+  "evaluations": 13,
   "converged": true,
   "termination": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
-  "seconds": 5.5
+  "seconds": 7.1,
+  "evalue_restart": {
+    "worst_directional_evalue_below": 1e-87,
+    "outlier_2d_distance_over": 0.5,
+    "initial_outliers": 54,
+    "restart_outliers": 0,
+    "moved_proteins": [
+      {
+        "protein_id": "WP_143905936.1",
+        "outlier_links_reduced": 8
+      },
+      {
+        "protein_id": "QRF75902.1",
+        "outlier_links_reduced": 5
+      },
+      {
+        "protein_id": "WP_011381477.1",
+        "outlier_links_reduced": 7
+      },
+      {
+        "protein_id": "WP_146916209.1",
+        "outlier_links_reduced": 5
+      },
+      {
+        "protein_id": "WP_149109379.1",
+        "outlier_links_reduced": 4
+      },
+      {
+        "protein_id": "WP_282865845.1",
+        "outlier_links_reduced": 4
+      },
+      {
+        "protein_id": "WP_012804144.1",
+        "outlier_links_reduced": 3
+      },
+      {
+        "protein_id": "WP_310795075.1",
+        "outlier_links_reduced": 3
+      },
+      {
+        "protein_id": "WP_130894415.1",
+        "outlier_links_reduced": 2
+      },
+      {
+        "protein_id": "WP_131154627.1",
+        "outlier_links_reduced": 2
+      },
+      {
+        "protein_id": "AHB41958.1",
+        "outlier_links_reduced": 1
+      },
+      {
+        "protein_id": "WP_249772585.1",
+        "outlier_links_reduced": 2
+      },
+      {
+        "protein_id": "WP_011754552.1",
+        "outlier_links_reduced": 1
+      },
+      {
+        "protein_id": "WP_013906739.1",
+        "outlier_links_reduced": 1
+      },
+      {
+        "protein_id": "WP_114985568.1",
+        "outlier_links_reduced": 3
+      },
+      {
+        "protein_id": "WP_014803809.1",
+        "outlier_links_reduced": 1
+      },
+      {
+        "protein_id": "WP_172354305.1",
+        "outlier_links_reduced": 1
+      },
+      {
+        "protein_id": "WP_187736836.1",
+        "outlier_links_reduced": 1
+      }
+    ],
+    "after_full_refit_outliers": 4,
+    "significant_pairs": 131566
+  }
 }

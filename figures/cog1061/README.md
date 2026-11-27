@@ -158,7 +158,7 @@ The orange score-based path is independent of that slider.
 
 For example, `WP_015210461.1` and `QQO53229.1` average 23.5 bits and do not
 have a retained direct link. Their shortest-path distance is 1.836; their
-separation in the fitted 2-D view is 2.065. The latter is an approximation,
+separation in the fitted 2-D view is 2.068. The latter is an approximation,
 not a biological or phylogenetic distance. `WP_211785592.1` and
 `WP_242152016.1` have target distance 0.197 and 2-D separation 0.203.
 
@@ -173,20 +173,27 @@ threshold `d ≤ 0.2`; it is not a threshold in the fitting algorithm.
 | Equal weight | 0.2520 | 0.1928 | 1,137 |
 | `1/(1+d)` | 0.2513 | 0.1690 | 1,256 |
 | `1/(1+d)^2` | 0.2449 | 0.1052 | 9 |
-| `1/(1+d)^4`, final | 0.2504 | 0.0914 | 0 |
+| `1/(1+d)^4`, final | 0.2505 | 0.0909 | 0 |
 
 The last fit prioritizes close pairs; the squared-weight fit has lower
 all-pair RMSE. Different initial coordinates can lead to different local
-optima. The final result was initialized from a fourth-power fit after
-repositioning `WP_224338341.1` near its close neighbors, then refitting **all**
-coordinates against the complete distance matrix. The recorded weighted mean
-squared error is 0.04084; the unweighted all-pair RMSE is 0.25043.
+optima. The final fit restarted from the fourth-power layout after moving 18 proteins
+toward their significant neighbors, then refit **all** coordinates against the
+complete distance matrix. To choose the restart positions, it considered pairs
+whose larger directional E-value was below `1e-87` and whose displayed distance
+exceeded 0.5. It repeatedly moved the endpoint whose move to the mean position
+of its distant significant neighbors most reduced the number of such pairs.
+After refitting, 4 of 131,566 significant pairs remained over 0.5 units apart,
+down from 54. This E-value criterion was used only to choose starting positions;
+the final fitting objective still uses every pair and the same score-based
+weight. The recorded weighted mean squared error is 0.04083; the unweighted
+all-pair RMSE is 0.25053.
 
 The distance calculation script is `scripts/deepclust/plots/layout_cog1061_all_pair_stress.py`;
 `scripts/deepclust/plots/layout_cog1061_weighted_stress.py` fits the weighted
 layout. Both accept explicit input and output paths; the weighted script also
 requires the weight power. The final restart input is stored on the server at
-`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/similarity_network/score_weighted_power4_restart/initial.tsv`.
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/similarity_network/score_evalue_restart/initial.tsv`.
 The fit used SciPy L-BFGS-B. Output coordinates and fit statistics are
 `cog1061_score_stress_coordinates.tsv` and `cog1061_score_stress_summary.json`.
 The 2,940 × 2,940 pair-distance matrix is a headerless row-major little-endian
