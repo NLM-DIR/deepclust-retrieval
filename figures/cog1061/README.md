@@ -130,6 +130,17 @@ sequences in path order; the 1,491-column figure shows identical non-gap
 residues between neighboring rows with green marks. The counts use columns
 where both proteins have a residue, and full recorded lineages appear at right.
 
+`cog1061_network.html` is a self-contained interactive network of the 2,940
+COG1061 proteins. Download it and open it in a recent browser. The layout uses
+observed MMseqs2 links passing E ≤ 0.01 in both directions; changing the E-value
+cutoff changes displayed links but does not recalculate positions. The histogram
+separates links passing the cutoff from those excluded. Taxon filters, path
+selection, protein details and a 2× view are available in the page. The orange
+path uses the separate score-based distance described on the page.
+
+The network builder and template are in `scripts/deepclust/plots/`, alongside
+the significance-matrix preparation, layout, and CLANS export scripts.
+
 `cog1061_tsne.html` shows the same 2,940 proteins using scikit-learn t-SNE
 with precomputed distances, perplexity 30, random initialization, and seed 42.
 The view supports the same taxonomy selection, path selection, and COBALT link
