@@ -131,12 +131,16 @@ residues between neighboring rows with green marks. The counts use columns
 where both proteins have a residue, and full recorded lineages appear at right.
 
 `cog1061_network.html` is a self-contained interactive network of the 2,940
-COG1061 proteins. Download it and open it in a recent browser. The layout uses
-observed MMseqs2 links passing E ≤ 0.01 in both directions; changing the E-value
-cutoff changes displayed links but does not recalculate positions. The histogram
-separates links passing the cutoff from those excluded. Taxon filters, path
-selection, protein details and a 2× view are available in the page. The orange
-path uses the separate score-based distance described on the page.
+COG1061 proteins. Download it and open it in a recent browser. Its direct-link
+stress layout and orange path use average directional bit scores and the same
+logarithmic distance: `1 - log1p(score - 37) / log1p(2310 - 37)` for scores
+at least 37. The 2,310-bit maximum is calculated from distinct protein pairs;
+self-scores are excluded. Two-dimensional positions approximate, but cannot
+preserve, every link distance (Pearson correlation 0.814 across retained links).
+The E-value cutoff controls displayed links without recalculating positions.
+The histogram separates links passing the cutoff from those excluded. Taxon
+filters, protein details and a 2× view are available in the page. The heatmap
+and UMAP retain their separately documented 813-bit capped metric.
 
 The network builder and template are in `scripts/deepclust/plots/`, alongside
 the significance-matrix preparation, layout, and CLANS export scripts.

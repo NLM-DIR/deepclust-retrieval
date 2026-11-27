@@ -1,0 +1,17 @@
+{
+  "method": "unweighted direct-link stress, scipy L-BFGS-B",
+  "proteins": 2940,
+  "edges": 1736066,
+  "min_score": 37,
+  "max_observed_nonself_score": 2310.0,
+  "distance": "1 - log1p(score - 37) / log1p(max_score - 37)",
+  "initialization": "previous force-directed coordinates scaled to minimize initial stress",
+  "initial_mean_squared_stress": 0.0733281643936489,
+  "final_mean_squared_stress": 0.02562529197304442,
+  "link_distance_pearson": 0.8142070539497738,
+  "iterations": 43,
+  "evaluations": 44,
+  "converged": true,
+  "termination": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+  "seconds": 7.2
+}
