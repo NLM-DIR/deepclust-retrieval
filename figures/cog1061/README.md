@@ -53,6 +53,24 @@ checked using SciPy. The layout uses Graphviz `neato` with seed 42; visual
 distance is not a measured sequence distance or a phylogeny. Selecting a
 path and opening COBALT supplies the extracted domain sequences.
 
+The domain-tree link stability table is `cog1061_domain_tree_link_stability.tsv`.
+For each of four perturbation levels, 100 maximum-score trees were recomputed
+with independent uniform noise on each mean pair score and random seed 42.
+The existing tree's 2,955 links recur as follows:
+
+| Perturbation (bits) | Mean link recurrence | Links present in all 100 trees |
+| --- | ---: | ---: |
+| ±0.5 | 97.82% | 2,723 |
+| ±1 | 96.35% | 2,472 |
+| ±5 | 85.00% | 1,457 |
+| ±10 | 75.00% | 965 |
+
+These are score-sensitivity results, not phylogenetic bootstrap probabilities.
+The HTML shows the mean bit score and all four recurrence values when a link
+is hovered. Candidate pairs that cannot enter a perturbed maximum spanning tree
+were excluded using the original tree's minimum edge score and the perturbation
+bound; this pruning does not alter the resulting trees.
+
 The domain FASTA, COG assignment table, complete MMseqs2 output and score
 matrices are under `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/domain_tree/`.
 The HTML embeds the domain sequences and taxonomy, and runs locally after

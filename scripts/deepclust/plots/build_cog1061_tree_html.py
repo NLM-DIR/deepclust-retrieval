@@ -9,6 +9,7 @@ for name in ('proteins','edges','svg','significance','template','heatmap-templat
     p.add_argument('--'+name, type=Path, required=True)
 p.add_argument('--node-kind', choices=['proteins','domain entries'], default='proteins')
 p.add_argument('--domain-fasta', type=Path, help='Domain sequences for COBALT export, in node order')
+p.add_argument('--link-stability', type=Path, help='Per-link recurrence table to display on hover')
 p.add_argument('--score-min', type=float, default=37)
 p.add_argument('--score-max', type=float, default=2310)
 p.add_argument('--overwrite', action='store_true')
@@ -118,5 +119,23 @@ if a.node_kind=='domain entries':
     encoded=json.dumps(domain_sequences,separators=(',',':')).replace('</','<\\/')
     t=replace_once(t, "function openCobalt(){if(pathNodes.length<2)return;const params=new URLSearchParams({seqsToAlignFastA:pathNodes.map(i=>nodes[i].id).join('\\n')});", "const domainSequences="+encoded+";function openCobalt(){if(pathNodes.length<2)return;const params=new URLSearchParams({seqsToAlignFastA:pathNodes.map(i=>'>'+nodes[i].id+'\\n'+domainSequences[nodes[i].id]).join('\\n')});")
     t=t.replace('open the accession list in COBALT', 'open the extracted domain sequences in COBALT')
+if a.link_stability is not None:
+    tree_rows=list(csv.DictReader(a.edges.open(),delimiter='\t'))
+    tree_by_key={tuple(sorted((r['protein_a'],r['protein_b']))):float(r['mean_bits']) for r in tree_rows}
+    link_stats=[]; seen=set()
+    with a.link_stability.open() as f:
+        for row in csv.DictReader(f,delimiter='\t'):
+            x,y=row['domain_a'],row['domain_b']; key=tuple(sorted((x,y)))
+            if key in seen or key not in tree_by_key or float(row['mean_bit_score'])!=tree_by_key[key]: raise ValueError('Stability table differs from tree edges: '+str(key))
+            levels=('0_5','1','5','10');total=int(row['replicates_total']);recurrences=[int(row['replicates_'+level]) for level in levels]
+            if total<1 or any(not 0<=value<=total for value in recurrences): raise ValueError('Invalid stability count: '+str(key))
+            seen.add(key);link_stats.append([ids[x],ids[y],tree_by_key[key],total,*recurrences])
+    if len(seen)!=n-1: raise ValueError('Stability table is incomplete')
+    t=t.replace('Move over a path protein for its accession, name, and lineage.','Move over a tree link to see its mean bit score and recurrence; move over a path protein for its details.')
+    script="""const treeLinkStats="""+json.dumps(link_stats,separators=(',',':'))+""";
+canvas.addEventListener('pointermove',e=>{if(drag||points.length!==n||nearest(e)>=0||nearestPath(e)>=0)return;const bounds=canvas.getBoundingClientRect(),x=e.clientX-bounds.left,y=e.clientY-bounds.top;let best=null,bestD=36;for(const edge of treeLinkStats){const [a,b]=edge;if(!visible(a)||!visible(b))continue;const p=points[a],q=points[b],dx=q[0]-p[0],dy=q[1]-p[1],den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/den)):0,ex=x-(p[0]+t*dx),ey=y-(p[1]+t*dy),d=ex*ex+ey*ey;if(d<bestD){bestD=d;best=edge}}if(!best)return;const [a,b,bits,total,r05,r1,r5,r10]=best,tip=document.getElementById('pointTooltip');tip.textContent=nodes[a].id+' ↔ '+nodes[b].id+'\\nMean bit score: '+bits+'\\nRecurrence (100 perturbed trees):\\n±0.5: '+(100*r05/total).toFixed(0)+'%   ±1: '+(100*r1/total).toFixed(0)+'%\\n±5: '+(100*r5/total).toFixed(0)+'%   ±10: '+(100*r10/total).toFixed(0)+'%';tip.style.display='block';tip.style.left=Math.max(0,Math.min(window.innerWidth-tip.offsetWidth-8,e.clientX+15))+'px';tip.style.top=Math.max(0,Math.min(window.innerHeight-tip.offsetHeight-8,e.clientY+15))+'px'});
+"""
+    t=replace_once(t,'async function init(){',script+'async function init(){')
+    t=replace_once(t,'<h3>How this tree was built</h3>', '<h3>Link recurrence</h3><div class="info">Hover over a link for its mean bit score and recurrence. Recurrence is the fraction of 100 maximum-score trees containing that link when each pair score is independently perturbed by uniform noise of ±0.5, ±1, ±5 or ±10 bits (100 trees per level; seed 42). It measures score sensitivity, not phylogenetic bootstrap support.</div><h3>How this tree was built</h3>')
 a.output.write_text(t)
 print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')
