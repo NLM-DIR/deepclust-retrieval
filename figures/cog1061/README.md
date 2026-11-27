@@ -32,6 +32,25 @@ The matrix preparation, clustering and HTML builder are respectively
 `scripts/deepclust/plots/build_cog1061_heatmap_html.py`. The HTML template is
 `scripts/deepclust/plots/cog1061_heatmap_template.html`.
 
+`cog1061_domain_fastme_tree.html` is an interactive view of the **FastME
+BIONJ tree**, and `cog1061_domain_fastme_tree.nwk` contains its Newick tree.
+Its 2,956 tips are the COG1061 domain entries described below. The matrix uses
+mean directional MMseqs2 bit scores: scores ≥35 bits become
+`1 - log1p(score - 35) / log1p(1312.5 - 35)`; for pairs below 35, the
+shortest sum through retained links is used. FastME 2.1.6.4 ran BIONJ on
+this matrix without NNI or SPR. FastME warned that the matrix violates the
+triangle inequality and reported explained variance **0.74994454**, below its
+0.90 warning threshold. It returned three negative branch lengths, preserved
+without correction. The matrix and FastME log are in
+`/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/domain_tree/fastme/`.
+
+The HTML uses a topology-only Graphviz `neato` layout with seed 42; screen
+distances do not represent branch lengths. The root is arbitrary. Users can
+zoom and pan, filter or color taxa, select domain endpoints, show their path,
+and hover on a branch to see the FastME length. Internal junctions are not
+proteins. The tree is a fit to score-derived distances, not an alignment-based
+phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_html.py`.
+
 `cog1061_domain_maximum_score_tree.html` is the interactive **domain-only**
 tree; `cog1061_domain_maximum_score_tree.svg` is its static vector view and
 `cog1061_domain_maximum_score_tree_edges.tsv` records its links. The domain
