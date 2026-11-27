@@ -56,6 +56,19 @@ t=replace_once(t,'let best=-1,d=100;for(let i=0;i<n;i++)', 'let best=-1,d=Math.m
 t=replace_once(t,"function updateTaxFilter(){visibleTaxa=", "function updateTaxFilter(){taxon=null;for(const b of document.querySelectorAll('#phylumLegend button'))b.classList.remove('active');visibleTaxa=")
 t=replace_once(t,"document.getElementById('taxFilter').addEventListener('change',updateTaxFilter);", "document.getElementById('taxFilter').addEventListener('mousedown',e=>{if(e.target.tagName!=='OPTION'||e.shiftKey||e.metaKey||e.ctrlKey)return;e.preventDefault();e.target.selected=!e.target.selected;updateTaxFilter()});document.getElementById('taxFilter').addEventListener('change',updateTaxFilter);")
 t=replace_once(t,'Command-click on Mac to select multiple taxa.','Click taxa to select or deselect them; use Deselect all to start a new selection.')
+# Family colors are assigned to individual IDs, including previously grouped families.
+t=replace_once(t, "const MAX_TAXON_COLORS=20;let colorRank='phylum',groupByNode=[],rankByNode=[],visibleTaxa=null;", "const MAX_TAXON_COLORS=20;let colorRank='phylum',groupByNode=[],rankByNode=[],visibleTaxa=null;const familyColors=new Map();")
+t=replace_once(t, '<div id="taxFilterStatus" class="muted"></div>', '<div id="taxFilterStatus" class="muted"></div><div id="familyColorLegend" aria-label="Selected family colors" style="max-height:180px;overflow:auto"></div>')
+t=replace_once(t, 'for(const o of filter.options)o.selected=true;sortTaxa();', 'for(const o of filter.options)o.selected=true;sortTaxa();initializeFamilyColors();updateFamilyColors();')
+t=replace_once(t, "for(const b of lineage.querySelectorAll('button'))b.classList.remove('active');draw()}", "if(colorRank==='family')document.getElementById('taxStats').textContent=ordered.length.toLocaleString()+' distinct families; '+missing.toLocaleString()+' proteins unassigned. Each family has its own color.';for(const b of lineage.querySelectorAll('button'))b.classList.remove('active');draw()}")
+t=t.replace('shown faded.', 'shown light gray.')
+t=replace_once(t, "function updateTaxFilter(){taxon=null;", "function updateTaxFilter(){taxon=null;")
+t=replace_once(t, "+' of '+n.toLocaleString()+' proteins.';draw()}", "+' of '+n.toLocaleString()+' proteins.';updateFamilyColors();draw()}")
+t=replace_once(t, "?'#c6cbd0':groupByNode[i].color;", "?'#c6cbd0':(colorRank==='family'&&familyColors.has(rankByNode[i]?.id)?familyColors.get(rankByNode[i].id):groupByNode[i].color);")
+position=t.index('function updateTaxFilter()')
+t=t[:position]+"""function initializeFamilyColors(){familyColors.clear();if(colorRank!=='family')return;const ids=[...document.getElementById('taxFilter').options].map(o=>o.value).filter(x=>x!=='__unassigned__').sort();ids.forEach((id,i)=>familyColors.set(id,`hsl(${(i*137.50776405)%360},75%,40%)`))}
+function updateFamilyColors(){const list=document.getElementById('taxFilter'),legend=document.getElementById('familyColorLegend');legend.replaceChildren();document.getElementById('phylumLegend').style.display=colorRank==='family'?'none':'';for(const o of list.options){const color=colorRank==='family'&&o.selected?familyColors.get(o.value):null;o.style.backgroundColor=color||'';o.style.color=color?'white':'';if(color){const item=document.createElement('div'),sw=document.createElement('span'),name=document.createElement('span');item.className='phy';sw.className='swatch';sw.style.background=color;name.textContent=o.textContent;item.append(sw,name);legend.append(item)}}}
+"""+t[position:]
 t=replace_once(t,'<input id="showAllEdges" type="checkbox" style="width:auto">','<input id="showAllEdges" type="checkbox" checked style="width:auto">')
 t=replace_once(t,'edgeCtx.globalAlpha=all?.06:.22;edgeCtx.lineWidth=all?.45:.8;', 'edgeCtx.globalAlpha=.55;edgeCtx.lineWidth=.6;')
 t=replace_once(t,'if(significance[k]<thresholdExponent)continue;','if(significance[k]===-Infinity||significance[k]<thresholdExponent)continue;')
