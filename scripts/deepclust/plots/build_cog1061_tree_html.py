@@ -60,5 +60,18 @@ t=replace_once(t,'Weighted all-pair stress layout, with weight 1/(1+d)^4 for tar
 t=replace_once(t,'A retained direct link is used as-is; otherwise the shortest sum of retained-link distances is used.','Only tree links are used; the unique tree path is displayed. Its distance is the sum of its link distances.')
 t=t.replace('Best path</h2>','Tree path</h2>').replace('Direct retained links are used as-is; otherwise the shortest sum of retained links is shown.','This is the unique route in the tree, not necessarily the shortest route in the full network.')
 t=replace_once(t,'Orange best-path lines excluded.','Orange selected-path lines excluded.')
+# The tree always displays all its links; remove network-only filtering controls.
+start=t.index('<div class="bar"><label>E-value ≤'); end=t.index('<div id="graphStatus"',start); t=t[:start]+t[end:]
+start=t.index('<div id="histOverlay">'); end=t.index('</div></div><div id="hover"',start); t=t[:start]+t[end+6:]
+start=t.index('<h3>Direct links of selected protein</h3>'); end=t.index('<h3>Selected protein</h3>',start); t=t[:start]+t[end:]
+t=replace_once(t,"const plot=canvas.getBoundingClientRect(),overlay=document.getElementById('histOverlay').getBoundingClientRect(),obstacle={x:overlay.left-plot.left-4,y:overlay.top-plot.top-4,w:overlay.width+8,h:overlay.height+8},placed=[];", "const obstacle={x:-10000,y:-10000,w:0,h:0},placed=[];")
+t=replace_once(t,"if(selected!==i){linkSources.clear();document.getElementById('neighbors').replaceChildren();document.getElementById('multiStatus').textContent=''}",'')
+t=t.replace('updateNeighbors();draw()}','draw()}',1)
+start=t.index('let significance=null,thresholdExponent='); end=t.index('async function init()',start)
+t=t[:start]+"""let significance=null,treeEdges=[];
+function drawEdges(){edgeCtx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);if(!significance)return;edgeCtx.strokeStyle='#42566a';edgeCtx.globalAlpha=.55;edgeCtx.lineWidth=.6;edgeCtx.beginPath();for(const [a,b] of treeEdges){if(!visible(a)||!visible(b))continue;edgeCtx.moveTo(points[a][0],points[a][1]);edgeCtx.lineTo(points[b][0],points[b][1])}edgeCtx.stroke();edgeCtx.globalAlpha=1}
+"""+t[end:]
+t=replace_once(t,'configureTaxa();sizeCanvas();updateGraph();',"for(let i=0,k=0;i<n;i++)for(let j=i+1;j<n;j++,k++)if(significance[k]!==-Infinity)treeEdges.push([i,j]);if(treeEdges.length!==n-1)throw Error('Tree edge count mismatch');document.getElementById('graphStatus').textContent=treeEdges.length.toLocaleString()+' tree links';configureTaxa();sizeCanvas();")
+t=t.replace('The E-value cutoff changes displayed links, not their positions. ','').replace(', regardless of the cutoff','').replace('A selected orange path follows the tree and is independent of the E-value cutoff.', 'A selected orange path follows the tree.').replace('Select a protein to display its passing direct links, or enable all links. ', '').replace('The E-value cutoff controls which tree links are displayed and does not recompute positions.', 'All tree links are displayed.')
 a.output.write_text(t)
 print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')
