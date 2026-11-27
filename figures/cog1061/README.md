@@ -32,6 +32,20 @@ The matrix preparation, clustering and HTML builder are respectively
 `scripts/deepclust/plots/build_cog1061_heatmap_html.py`. The HTML template is
 `scripts/deepclust/plots/cog1061_heatmap_template.html`.
 
+`cog1061_directed_best_hit_graph.png` shows a separate graph built from one
+highest-bit-score **non-self** hit per protein in the COG1061 all-against-all
+results. Arrows run from query to selected hit; no score or E-value cutoff is
+applied. Ties are resolved by lower E-value, longer alignment, higher identity,
+then alphabetically first accession. The edge table is
+`cog1061_directed_best_hit_edges.tsv`, sorted by query accession. The source
+and target are in different weakly connected components, containing 17 and 3
+proteins respectively. Across the full set there are 2,940 directed edges,
+702 weak components, and the largest component has 21 proteins. Cells in the
+PNG are ordered by the first accession in each component; the distances
+between cells have no biological meaning. These independently selected arrows
+are not the original COG construction edges or a genome-wide reciprocal-best-hit
+graph. The generator is `scripts/deepclust/plots/plot_cog1061_directed_best_hits.py`.
+
 `cog1061_graph.html` is a self-contained interactive explorer. Download the
 file and open it in a recent browser; GitHub's file view shows its source and
 does not run it. Search for a protein accession, select it, then click any rank
