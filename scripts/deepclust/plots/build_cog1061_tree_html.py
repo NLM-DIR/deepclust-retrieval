@@ -51,6 +51,8 @@ t=replace_once(t,'thresholdExponent=2,graphEdges=0','thresholdExponent=-1,graphE
 t=replace_once(t,'<option value="fade" selected>Show faded</option><option value="hide">Hide</option>','<option value="fade" selected>Light gray</option><option value="hide">Hide</option>')
 t=replace_once(t,"ctx.globalAlpha=hasSubset&&!selectedTaxon?0.06:(taxon&&!hasSubset?(inside(i,taxon)?1:0.1):0.75);ctx.fillStyle=groupByNode[i].color;", "ctx.globalAlpha=hasSubset&&!selectedTaxon?0.85:(taxon&&!hasSubset?(inside(i,taxon)?1:0.85):0.75);ctx.fillStyle=(hasSubset&&!selectedTaxon)||(taxon&&!hasSubset&&!inside(i,taxon))?'#c6cbd0':groupByNode[i].color;")
 t=replace_once(t,'highlighted?3.2:2.4','highlighted?2.5:2.4')
+t=replace_once(t,'ctx.arc(x,y,highlighted?2.5:2.4,0,Math.PI*2)', 'ctx.arc(x,y,(highlighted?2.5:2.4)*zoom,0,Math.PI*2)')
+t=replace_once(t,'let best=-1,d=100;for(let i=0;i<n;i++)', 'let best=-1,d=Math.max(10,2.5*zoom)**2;for(let i=0;i<n;i++)')
 t=replace_once(t,"function updateTaxFilter(){visibleTaxa=", "function updateTaxFilter(){taxon=null;for(const b of document.querySelectorAll('#phylumLegend button'))b.classList.remove('active');visibleTaxa=")
 t=replace_once(t,"document.getElementById('taxFilter').addEventListener('change',updateTaxFilter);", "document.getElementById('taxFilter').addEventListener('mousedown',e=>{if(e.target.tagName!=='OPTION'||e.shiftKey||e.metaKey||e.ctrlKey)return;e.preventDefault();e.target.selected=!e.target.selected;updateTaxFilter()});document.getElementById('taxFilter').addEventListener('change',updateTaxFilter);")
 t=replace_once(t,'Command-click on Mac to select multiple taxa.','Click taxa to select or deselect them; use Deselect all to start a new selection.')
