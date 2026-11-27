@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+plt.rcParams['svg.fonttype'] = 'none'
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 import networkx as nx

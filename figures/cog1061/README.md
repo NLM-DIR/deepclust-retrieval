@@ -32,8 +32,8 @@ The matrix preparation, clustering and HTML builder are respectively
 `scripts/deepclust/plots/build_cog1061_heatmap_html.py`. The HTML template is
 `scripts/deepclust/plots/cog1061_heatmap_template.html`.
 
-`cog1061_maximum_score_tree.png` shows an **undirected maximum spanning tree**
-of all 2,940 proteins. For each pair, the link score is the mean of the two
+`cog1061_maximum_score_tree.svg` (vector) and `cog1061_maximum_score_tree.png`
+show an **undirected maximum spanning tree** of all 2,940 proteins. For each pair, the link score is the mean of the two
 directional MMseqs2 bit scores. The procedure considers links strongest first
 and adds a link only when it joins previously disconnected groups; equal
 scores are ordered by accession. It yields one component with the minimum
