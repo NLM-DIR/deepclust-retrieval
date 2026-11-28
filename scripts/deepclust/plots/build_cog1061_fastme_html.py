@@ -25,7 +25,7 @@ def visit(clade,parent):
  i=len(data);leaf=clade.is_terminal();pid=clade.name if leaf else None
  if leaf:
   if pid not in by_id or pid in seen:raise ValueError('Unexpected or duplicated tree leaf: '+str(pid))
-  seen.add(pid);v=dict(by_id[pid])
+  seen.add(pid);v=dict(by_id[pid]);v['sequence']=sequences[pid]
  else:v={'id':None}
  v['parent']=parent;v['children']=[];data.append(v)
  if parent is not None:

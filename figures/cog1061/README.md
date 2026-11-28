@@ -51,7 +51,9 @@ has its own labeled row in a scrollable viewport. The three negative branches ex
 rather than being altered. The root is arbitrary. Users can
 zoom and pan, filter or color taxa, and hover on a branch to see the FastME
 length. A compact unlabeled overview shows the full tree and its taxonomic color
-distribution; clicking it navigates the scrollable main view. Internal junctions are not
+distribution; clicking it navigates the scrollable main view. Click leaves to
+select multiple domain entries and open their extracted sequences in the COBALT
+input page; the alignment is submitted manually there. Internal junctions are not
 proteins. The tree is a fit to score-derived distances, not an alignment-based
 phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_html.py`.
 
