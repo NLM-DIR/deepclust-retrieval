@@ -45,8 +45,10 @@ without correction. The matrix and FastME log are in
 `/netmnt/vast01/cbb01/tolstoy/deepclust/searches/cog1061/domain_tree/fastme/`.
 
 The HTML uses a rectangular phylogram: horizontal distances follow FastME
-branch lengths and vertical order follows the Newick tree. The three negative
-branches extend backward rather than being altered. The root is arbitrary. Users can
+branch lengths and vertical order follows the Newick tree. Dotted guides align
+leaves and protein-name labels; they do not represent branch length. Labels
+become denser as the user zooms. The three negative branches extend backward
+rather than being altered. The root is arbitrary. Users can
 zoom and pan, filter or color taxa, select domain endpoints, show their path,
 and hover on a branch to see the FastME length. Internal junctions are not
 proteins. The tree is a fit to score-derived distances, not an alignment-based
