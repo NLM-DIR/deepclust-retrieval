@@ -49,8 +49,9 @@ branch lengths and vertical order follows the Newick tree. Dotted guides align
 leaves and protein-name labels; they do not represent branch length. Each leaf
 has its own labeled row in a scrollable viewport. The three negative branches extend backward
 rather than being altered. The root is arbitrary. Users can
-zoom and pan, filter or color taxa, select domain endpoints, show their path,
-and hover on a branch to see the FastME length. Internal junctions are not
+zoom and pan, filter or color taxa, and hover on a branch to see the FastME
+length. A compact unlabeled overview shows the full tree and its taxonomic color
+distribution; clicking it navigates the scrollable main view. Internal junctions are not
 proteins. The tree is a fit to score-derived distances, not an alignment-based
 phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_html.py`.
 
