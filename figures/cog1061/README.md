@@ -53,8 +53,9 @@ zoom and pan, filter or color taxa, and hover on a branch to see the FastME
 length. A compact unlabeled overview shows the full tree and its taxonomic color
 distribution; clicking it navigates the scrollable main view. Click leaves to
 select multiple domain entries and open their extracted sequences in the COBALT
-input page. Each FASTA header includes its domain entry ID and protein name;
-the alignment is submitted manually there. Internal junctions are not
+input page. Each FASTA header includes its domain entry ID, protein name, and
+the assignment at the currently selected taxonomic rank; the alignment is
+submitted manually there. Internal junctions are not
 proteins. The tree is a fit to score-derived distances, not an alignment-based
 phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_html.py`.
 
