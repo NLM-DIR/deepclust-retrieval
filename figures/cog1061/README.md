@@ -46,8 +46,8 @@ without correction. The matrix and FastME log are in
 
 The HTML uses a rectangular phylogram: horizontal distances follow FastME
 branch lengths and vertical order follows the Newick tree. Dotted guides align
-leaves and protein-name labels; they do not represent branch length. Labels
-become denser as the user zooms. The three negative branches extend backward
+leaves and protein-name labels; they do not represent branch length. Each leaf
+has its own labeled row in a scrollable viewport. The three negative branches extend backward
 rather than being altered. The root is arbitrary. Users can
 zoom and pan, filter or color taxa, select domain endpoints, show their path,
 and hover on a branch to see the FastME length. Internal junctions are not
