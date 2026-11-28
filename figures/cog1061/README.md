@@ -1,5 +1,9 @@
 # COG1061 visualizations
 
+[`five_helicase_neighborhoods.md`](five_helicase_neighborhoods.md) compares the
+five-gene neighborhoods on either side of five selected archaeal and bacterial
+COG1061 helicases, with NCBI accessions, annotations and relative strand.
+
 `cog1061_heatmap.html` is a self-contained interactive pairwise distance
 heatmap. Download it and open it in a recent browser. The rows and columns use
 the same average-linkage order, calculated from globally normalized pair scores
