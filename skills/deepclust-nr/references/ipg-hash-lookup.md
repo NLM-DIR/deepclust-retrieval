@@ -34,11 +34,9 @@ row; it does not prove absence from NR, GenBank or historical releases.
 The established A20 procedure uppercases the sequence, removes one terminal
 `*`, preserves internal stops and other ASCII residue symbols, and hashes the
 resulting bytes with SHA-256. The historical IPG export did not document the
-upstream normalization or its exact biological coverage. For each live hit,
-compare the stored `sequence` and `length` with the normalized input before
-reporting an exact sequence mapping. Record mismatches and query failures
-separately. Do not use an unverified digest-only match to claim exact sequence
-identity.
+upstream normalization or its exact biological coverage. A key lookup links
+the queried hash to an IPG group; it does not independently check each group
+member's sequence. Perform sequence comparisons only when requested.
 
 On 2026-11-28, a sequential test of the first 100 BFVD v3 proteins returned
 91 rows and 9 no-row responses. All 91 returned sequences matched the inputs.

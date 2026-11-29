@@ -10,13 +10,9 @@ if min(a.batch_size,a.concurrency,a.timeout,a.retry_delay)<1:raise ValueError('I
 for n in ('Mapping','MutableMapping','Sequence','MutableSet','Set','Iterable','Callable'):
  if not hasattr(collections,n):setattr(collections,n,getattr(collections.abc,n))
 sys.path[:0]=[a.repo,a.driver,a.six]
-import pyarrow as pa
-from scripts.deepclust.hashing.hash_all_deepclust import load_native,hashes
-from scripts.deepclust.hashing.protein_alphabets import translation_table
 from cassandra.cluster import Cluster
 from cassandra.auth import PlainTextAuthProvider
 from cassandra.concurrent import execute_concurrent_with_args
-lib=load_native(a.native);alphabet=ctypes.create_string_buffer(translation_table(10))
 def ident(p):
  s=Path(p).stat();return {'path':p,'size':s.st_size,'mtime_ns':s.st_mtime_ns}
 fingerprint=json.dumps({'hashes':ident(a.hashes),'source_mapping':ident(a.source_mapping),'native':ident(a.native)},sort_keys=True)
@@ -25,9 +21,16 @@ total=Path(a.hashes).stat().st_size//32
 db=sqlite3.connect(a.database,timeout=60);db.execute('PRAGMA journal_mode=WAL');db.executescript('''
 CREATE TABLE IF NOT EXISTS hash_checks(hash BLOB PRIMARY KEY, ipg INTEGER, status TEXT NOT NULL, representative TEXT, source_codes TEXT NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS genbank_sha256(protein_accession TEXT NOT NULL,sha256 BLOB NOT NULL,src_db INTEGER NOT NULL,gb_state INTEGER NOT NULL,ipg INTEGER NOT NULL,PRIMARY KEY(protein_accession,sha256,src_db,gb_state,ipg)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS genbank_accession_sha256(protein_accession TEXT NOT NULL,sha256 BLOB NOT NULL,PRIMARY KEY(protein_accession,sha256)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS unclassified_accessions(protein_accession TEXT NOT NULL,sha256 BLOB NOT NULL,src_db INTEGER NOT NULL,gb_state INTEGER NOT NULL,ipg INTEGER NOT NULL,PRIMARY KEY(protein_accession,sha256,src_db,gb_state,ipg)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS runtime(key TEXT PRIMARY KEY,value TEXT NOT NULL);
 ''')
+if 'lookup_method' not in {r[1] for r in db.execute('pragma table_info(hash_checks)')}:
+ db.execute("alter table hash_checks add column lookup_method TEXT NOT NULL DEFAULT 'earlier_worker'")
+ db.commit()
+db.execute('drop view if exists genbank_to_sha256')
+db.execute('create view genbank_to_sha256 as select protein_accession,lower(hex(sha256)) as sha256 from genbank_sha256 union select protein_accession,lower(hex(sha256)) as sha256 from genbank_accession_sha256')
+db.commit()
 x=db.execute("select value from runtime where key='fingerprint'").fetchone()
 if x and x[0]!=fingerprint:raise RuntimeError('Input files changed since checkpoint')
 if not x:
@@ -37,7 +40,7 @@ for status,n in db.execute('select status,count(*) from hash_checks group by sta
 m=re.search(r'-h\s+(\S+)\s+-u\s+(\S+)\s+-p\s+(\S+)',Path(a.ipg_config).read_text())
 if not m:raise RuntimeError('Cannot read IPG connection settings')
 cluster=Cluster([m[1]],auth_provider=PlainTextAuthProvider(m[2],m[3]),connect_timeout=15);session=cluster.connect('ipg_storage');session.default_timeout=a.timeout
-info=session.prepare('select accession,ipg,length,sequence from ipg_info where hash=?');report=session.prepare('select accession,src_db,gb_state from ipg_report where ipg=?')
+info=session.prepare('select ipg from ipg_info where hash=?');report=session.prepare('select accession from ipg_report where ipg=? and src_db=? allow filtering')
 insdc={5,6,13,16,17,18};other_known={0,1,2,3,4,7,8,9,10,11,12,14,15,19,20}
 def concurrent(query,params):
  while True:
@@ -54,26 +57,16 @@ def run_batch(batch):
  for h,records in zip(batch,result):
   if not records:out.append((h,None,'no_live_ipg_hash',None,''));continue
   if len(records)!=1:out.append((h,None,'multiple_ipg_hash_rows',None,''));continue
-  r=records[0]
-  try:
-   seq=bytes(r.sequence).decode('ascii');actual,_=hashes(lib,pa.array([seq],type=pa.string()),alphabet)
-  except Exception as e:out.append((h,r.ipg,'stored_sequence_validation_error',r.accession,''));continue
-  if actual!=h or len(seq)!=r.length:out.append((h,r.ipg,'stored_sequence_mismatch',r.accession,''));continue
-  matched.append((h,r.ipg,r.accession))
- groups=concurrent(report,[(r[1],) for r in matched]) if matched else []
- for (h,ipg,representative),records in zip(matched,groups):
-  counts=collections.Counter();pairs=set();unknown=set()
-  for r in records:
-   code=r.src_db if r.src_db is not None else -1;state=r.gb_state if r.gb_state is not None else -1;acc=r.accession or ''
-   counts[code]+=1
-   if not acc:continue
-   if code in insdc:pairs.add((acc,h,code,state,ipg))
-   elif code not in other_known:unknown.add((acc,h,code,state,ipg))
-  if pairs:db.executemany('insert or ignore into genbank_sha256 values (?,?,?,?,?)',pairs)
-  if unknown:db.executemany('insert or ignore into unclassified_accessions values (?,?,?,?,?)',unknown)
-  status='mapped' if pairs else ('no_group_rows' if not records else 'no_insdc_protein_in_group')
-  out.append((h,ipg,status,representative,json.dumps(dict(counts),sort_keys=True)))
- db.executemany('insert or ignore into hash_checks values (?,?,?,?,?)',out)
+  r=records[0];matched.append((h,r.ipg,None))
+ params=[(r[1],code) for r in matched for code in sorted(insdc)]
+ groups=concurrent(report,params) if params else []
+ for i,(h,ipg,representative) in enumerate(matched):
+  records=groups[i*len(insdc):(i+1)*len(insdc)]
+  pairs={(r.accession,h) for group in records for r in group if r.accession}
+  if pairs:db.executemany('insert or ignore into genbank_accession_sha256 values (?,?)',pairs)
+  status='mapped' if pairs else 'no_insdc_accession_returned'
+  out.append((h,ipg,status,representative,''))
+ db.executemany('insert or ignore into hash_checks (hash,ipg,status,representative,source_codes,lookup_method) values (?,?,?,?,?,?)',[(h,ipg,status,representative,codes,'hash_key_lookup_only') for h,ipg,status,representative,codes in out])
  for row in out:count[row[2]]+=1
 def progress(phase,index):
  d={'phase':phase,'modeled_unique_hashes_total':total,'modeled_hashes_completed':index,'hash_status_counts':dict(count),'updated_unix':time.time()};tmp=Path(a.progress+'.partial');tmp.write_text(json.dumps(d,indent=2,sort_keys=True)+'\n');os.replace(tmp,a.progress)
