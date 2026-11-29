@@ -1,7 +1,20 @@
 # BFVD v3 analysis
 
-The BFVD v3 release, cluster retrieval, A20 hashes and source-mapping limits
-are documented in the [BFVD v3 analysis reference](../skills/deepclust-retrieval/references/bfvd-v3.md).
+The BFVD v3 release, cluster retrieval, A20 hashes and detailed source-mapping
+procedure are documented in the [BFVD v3 analysis reference](../skills/deepclust-retrieval/references/bfvd-v3.md).
+
+BFVD modeled sequences can omit `X` residues present in their original
+UniProt proteins. Hashing a modeled sequence alone can therefore miss a known
+GenBank protein. Use the full source sequence for an exact SHA-256 lookup,
+and retain UniProt's INSDC cross-references as a distinct mapping method.
+Inactive UniProt entries can have archived INSDC accessions in UniSave; this
+does not by itself establish whether the source accession is currently active.
+
+For mapped protein accessions, public NCBI IPG reports nucleotide accessions
+and can group identical proteins. Preserve the relationship from every BFVD
+accession to each mapped protein and IPG group. Retrieve each group once and
+retain all its reported nucleotide accessions; do not assume equal BFVD modeled
+sequences necessarily represent identical full source sequences.
 
 Reference: Kim RS et al., *BFVD v3—the atlas of predicted viral protein
 structures*, **Nucleic Acids Research**, published 23 November 2026,

@@ -24,12 +24,12 @@ current UniProt sequence and GenBank `AJD19984.1` have 302 residues, including
 sequence after removing those two `X` residues. The source protein's A20 hash
 is present in the IPG index; the modeled-sequence hash is absent.
 
-All 12 tested active BFVD accessions previously missing from the IPG hash index
-had this modeled-versus-current-UniProt discrepancy: their BFVD sequences
-equaled the current UniProt sequences after deleting `X` residues. This is a
-small targeted sample; it does not establish the number affected in the full
-release. Retrieve the original, version-appropriate UniProt sequences before
-calculating source-protein hashes or reporting source proteins absent from IPG.
+In the 395,789-accession modeled-hash-missing selection, 34,711 accessions were
+active in UniProt release 2026_04. Their modeled sequences were identical to
+the current UniProt sequence for 245 accessions, equaled that sequence after
+removing `X` for 33,034, and differed in other ways for 1,432. These are counts
+within this selection, not estimates for the entire BFVD release. Retrieve the
+original, version-appropriate UniProt sequence before calculating its hash.
 
 ## Modeled-sequence A20 hashes
 
@@ -100,3 +100,38 @@ numbers are not a valid missing-source-protein count. The historical IPG export
 also has undocumented upstream normalization and coverage. Do not label these
 as counts of proteins absent from current IPG, NR or GenBank. The stopped status
 run based on that selection must not be resumed as a source-sequence comparison.
+
+## UniProt-to-INSDC protein mapping
+
+For the same 395,789-accession selection, current UniProt 2026_04 identified
+361,076 deleted entries and two demerged entries; these were not compared with
+current sequences. Among 34,711 active entries, 31,336 were mapped to at least
+one INSDC protein by an A20 hash of the full current UniProt sequence, with the
+IPG table's stored sequence and length verified. A further 3,356 had an EMBL /
+GenBank / DDBJ protein accession in the UniProt entry; 19 remained unresolved.
+Their explicit mapping methods appear in
+`bfvd_missing_source_mapping_with_methods.tsv.gz`. `ALT_SEQ`, `ALT_TERM`, and
+`ALT_INIT` cross-reference flags are retained: a UniProt cross-reference is an
+identifier relationship, not proof of identical protein sequences.
+
+For example, UniProt `N0BHC5` cross-references GenBank `AGK62418.1`; their
+857-residue sequences differ at four positions encoded with `B` or `J` in the
+GenBank record. Their exact A20 hashes differ, although the GenBank sequence's
+hash is present in the live IPG table. An exact-hash miss therefore cannot be
+reported as absence of a GenBank accession.
+
+UniProt's ID-mapping service returned no results for four deleted test entries
+whose historical INSDC accessions are available from their UniSave archives.
+For inactive entries, UniSave returns archived versions, with the newest first;
+its text entry provides `DR   EMBL` protein accessions. Record the historical
+entry version, source accession and cross-reference status. An inactive UniProt
+entry and an unavailable INSDC protein record are distinct statuses; check the
+latter separately. Do not infer sequence identity from the archived link.
+
+To obtain nucleotide accessions for linked INSDC proteins, query public NCBI
+IPG, preserving the IPG group and every reported nucleotide accession. Reuse a
+verified identical-sequence IPG group once and retain all BFVD-to-protein
+relationships. A nucleotide accession identifies a complete source record; an
+IPG position is a coding interval, not the whole record. An IPG miss or request
+failure must be recorded separately. If only accessions are requested, do not
+download nucleotide sequences.
