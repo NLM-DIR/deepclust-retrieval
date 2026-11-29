@@ -4,6 +4,11 @@
 five-gene neighborhoods on either side of five selected archaeal and bacterial
 COG1061 helicases, with NCBI accessions, annotations and relative strand.
 
+[`integrase_split_comparison.png`](integrase_split_comparison.png) compares an
+intact integrase with two short RefSeq calls on the same chromosome. It shows
+the local protein and DNA alignments, the annotated gap, and the limits of the
+assembly-error interpretation.
+
 `cog1061_heatmap.html` is a self-contained interactive pairwise distance
 heatmap. Download it and open it in a recent browser. The rows and columns use
 the same average-linkage order, calculated from globally normalized pair scores
