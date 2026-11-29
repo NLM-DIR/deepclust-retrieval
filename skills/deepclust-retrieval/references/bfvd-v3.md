@@ -56,14 +56,16 @@ sequences.
 
 The explicitly configured example project directory is
 `/netmnt/vast01/cbb01/tolstoy/BFVD_v3`; its compressed FASTA and accession/hash
-table are `bfvd_v3_proteins.faa.gz` and `bfvd_v3_protein_sha256.tsv.gz`.
+table are `bfvd_v3_proteins.faa.gz` and `bfvd_v3_protein_sha256.sorted.tsv.gz`.
+The accession-to-hash table retains all 5,776,417 entries and is sorted by
+SHA-256, then accession; its columns are accession, hash and modeled length.
 Do not assume this machine-specific path is writable by other users.
 
 The GenBank protein-to-A20 mapping is kept separately in the configured
 `genbank_sha256.sqlite` database. Its `genbank_to_sha256` view exposes distinct
 protein accession and hexadecimal hash pairs. New lookups retrieve only IPG
 group IDs and the requested protein accessions. Match
-these hashes to `bfvd_v3_protein_sha256.tsv.gz` to obtain BFVD modeled-sequence
+these hashes to `bfvd_v3_protein_sha256.sorted.tsv.gz` to obtain BFVD modeled-sequence
 matches without duplicating the two mappings. The modeled-sequence caveat
 above still applies; the independently retrieved current UniProt hashes in
 `bfvd_missing_source_mapping_with_methods.tsv.gz` are distinct evidence.
