@@ -69,7 +69,9 @@ retrieval is a separate step and requires the appropriate provider procedure.
 
 In the November 2026 comparison against the historical IPG20 index, 3,195,676
 of the 3,577,986 **distinct** BFVD A20 hashes were present and 382,310 were
-absent. This is a digest-set comparison against an October 2026 export with
+absent. Counting BFVD accessions rather than distinct hashes, 5,380,628 had a
+present hash and 395,789 had an absent hash. This is a digest-set comparison
+against an October 2026 export with
 undocumented upstream normalization and coverage; it is not a count of proteins
 absent from current NR or GenBank. The result is recorded as
 `bfvd_v3_ipg_hash_counts.json` in the example project.
