@@ -1,0 +1,16 @@
+archaea	bacteria	mean_bits	bacteria_recombinase_neighbors
+WP_316558932.1	WP_035810574.1	677.0	-3:WP_052108939.1:recombinase family protein; -1:WP_035810571.1:recombinase family protein
+WP_176966111.1	WP_146663696.1	569.5	-1:WP_146663697.1:tyrosine-type recombinase/integrase
+WP_015286341.1	WP_206707600.1	492.5	-2:WP_206707601.1:site-specific integrase; -1:WP_241755013.1:tyrosine-type recombinase/integrase
+QRF75902.1	WP_011381477.1	403.5	-5:WP_011381483.1:tyrosine-type recombinase/integrase
+WP_009886026.1	WP_206707600.1	401.0	-2:WP_206707601.1:site-specific integrase; -1:WP_241755013.1:tyrosine-type recombinase/integrase
+WP_013719648.1	WP_046477829.1	396.0	1:WP_046477831.1:tyrosine-type recombinase/integrase
+WP_008528629.1	WP_192473719.1	395.0	5:WP_192473827.1:DDE-type integrase/transposase/recombinase
+WP_012618024.1	WP_206707600.1	377.5	-2:WP_206707601.1:site-specific integrase; -1:WP_241755013.1:tyrosine-type recombinase/integrase
+CAD7776375.1	WP_192472701.1	326.0	-4:WP_192472705.1:recombinase family protein
+WP_048112782.1	WP_206707600.1	315.0	-2:WP_206707601.1:site-specific integrase; -1:WP_241755013.1:tyrosine-type recombinase/integrase
+WP_216360695.1	WP_206707822.1	276.0	-3:WP_206707819.1:tyrosine-type recombinase/integrase
+WP_216360695.1	WP_132029182.1	266.5	-4:WP_202690525.1:tyrosine-type recombinase/integrase
+WP_086907921.1	WP_206707600.1	251.0	-2:WP_206707601.1:site-specific integrase; -1:WP_241755013.1:tyrosine-type recombinase/integrase
+WP_224338341.1	WP_155818139.1	222.5	-2:WP_013560772.1:site-specific integrase
+WP_010890075.1	WP_191073144.1	47.0	1:WP_191073134.1:recombinase family protein
