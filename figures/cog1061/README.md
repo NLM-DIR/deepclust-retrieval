@@ -68,13 +68,15 @@ submitted manually there. Internal junctions are not
 proteins. The tree is a fit to score-derived distances, not an alignment-based
 phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_html.py`.
 
-The FastME HTML's **Recombinase-neighbor pair** menu selects the 15
-archaeal–bacterial pairs from `recombinase_bacterial_only_pairs.tsv`. Use
-Previous/Next to choose a pair and Show archaeal protein or Show bacterial
-protein to navigate between its leaves. These pairs are direct links in the
-maximum-score tree, not necessarily adjacent branches in the FastME tree.
-The archaeal neighborhood has no annotated recombinase; this does not exclude
-an uncharacterized one.
+The FastME HTML's **Protein or domain accession list** accepts an arbitrary
+list separated by spaces, commas, semicolons or newlines. **Mark list** marks
+all matching leaves, reporting accessions not found in the tree; a protein with
+multiple domain entries marks each entry. **Previous** and **Next** navigate the
+marked leaves in input order. **Open list in COBALT** sends the entered full
+protein accessions, including those not present in the tree, to the COBALT web
+form. Domain entry IDs in the list are converted to their source protein
+accessions. The existing **Open selected domains in COBALT** button remains
+available for domain sequences.
 
 `cog1061_domain_maximum_score_tree.html` is the interactive **domain-only**
 tree; `cog1061_domain_maximum_score_tree.svg` is its static vector view and

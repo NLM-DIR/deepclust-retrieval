@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Build a self-contained interactive view of a FastME tree."""
-import argparse,csv,json,math,re,sys
+import argparse,json,math,re,sys
 from pathlib import Path
 from Bio import Phylo
 
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('tree','proteins','domain-fasta','template','output','fastme-info','fastme-log'):p.add_argument('--'+name,type=Path,required=True)
-p.add_argument('--pair-list',type=Path,help='TSV of archaeal–bacterial pairs to navigate')
 p.add_argument('--overwrite',action='store_true');a=p.parse_args()
 if a.output.exists() and not a.overwrite:raise FileExistsError(a.output)
 proteins=json.loads(a.proteins.read_text());by_id={p['id']:p for p in proteins}
@@ -52,21 +51,6 @@ neg=sum(e[2]<0 for e in edges);zero=sum(e[2]==0 for e in edges)
 match=re.search(r'Explained variance\s*:\s*([0-9.]+)',a.fastme_info.read_text())
 if match is None:raise ValueError('FastME explained variance not found')
 payload={'nodes':data,'edges':edges,'leaves':len(seen),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
-payload['navigation_pairs']=[]
-if a.pair_list is not None:
- source_ids={}
- for v in proteins:source_ids.setdefault(v['source_protein_id'],[]).append(v['id'])
- seen_pairs=set()
- with a.pair_list.open() as f:
-  for row in csv.DictReader(f,delimiter='\t'):
-   arc,bac=row['archaea'],row['bacteria'];aa=source_ids.get(arc,[]);bb=source_ids.get(bac,[])
-   if len(aa)!=1 or len(bb)!=1:raise ValueError('Pair protein missing or ambiguous: '+arc+' '+bac)
-   key=(aa[0],bb[0])
-   if key in seen_pairs:raise ValueError('Duplicate pair: '+str(key))
-   seen_pairs.add(key)
-   payload['navigation_pairs'].append({'archaea':arc,'bacteria':bac,'a':aa[0],'b':bb[0],
-    'score':float(row['mean_bits']),'neighbors':row['bacteria_recombinase_neighbors']})
- if not payload['navigation_pairs']:raise ValueError('Pair list is empty')
 t=a.template.read_text();marker='__TREE_DATA__'
 if t.count(marker)!=1:raise ValueError('Template marker error')
 t=t.replace(marker,json.dumps(payload,separators=(',',':'),ensure_ascii=True).replace('</','<\\/'));a.output.write_text(t)
