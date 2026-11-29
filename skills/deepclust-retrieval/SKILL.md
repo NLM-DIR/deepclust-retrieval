@@ -12,6 +12,9 @@ read [the BFVD v3 analysis reference](references/bfvd-v3.md). It cites the
 November 2026 publication and distinguishes BFVD metadata, website clusters,
 and source-protein mappings.
 
+For current UniProtKB status, including inactive, deleted and merged entries,
+use [the batch accession-status reference](references/uniprot-accession-status.md).
+
 ## COG membership through MCP
 
 When `mcp__COG` is available, use `get_database_info` for release provenance,

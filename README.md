@@ -17,6 +17,7 @@ cache contents are external inputs.
 - [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
 - [COG MCP: retrieve family membership and protein accessions](docs/cog-mcp.md)
 - [BFVD v3: protein sequences, A20 hashes and clusters](docs/bfvd-v3.md)
+- [Check UniProt accession status in batches](docs/uniprot-accession-status.md)
 - [Installation and workflow](docs/workflow.md)
 - [IMG batch protein-to-scaffold mapping: current procedure](docs/img-scaffold-retrieval.md)
 - [Provider capabilities and limitations](docs/providers.md)
