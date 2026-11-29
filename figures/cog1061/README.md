@@ -68,6 +68,14 @@ submitted manually there. Internal junctions are not
 proteins. The tree is a fit to score-derived distances, not an alignment-based
 phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_html.py`.
 
+The FastME HTML's **Recombinase-neighbor pair** menu selects the 15
+archaeal–bacterial pairs from `recombinase_bacterial_only_pairs.tsv`. Use
+Previous/Next to choose a pair and Show archaeal protein or Show bacterial
+protein to navigate between its leaves. These pairs are direct links in the
+maximum-score tree, not necessarily adjacent branches in the FastME tree.
+The archaeal neighborhood has no annotated recombinase; this does not exclude
+an uncharacterized one.
+
 `cog1061_domain_maximum_score_tree.html` is the interactive **domain-only**
 tree; `cog1061_domain_maximum_score_tree.svg` is its static vector view and
 `cog1061_domain_maximum_score_tree_edges.tsv` records its links. The domain
