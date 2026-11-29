@@ -44,6 +44,10 @@ On 2026-11-28, a sequential test of the first 100 BFVD v3 proteins returned
 91 rows and 9 no-row responses. All 91 returned sequences matched the inputs.
 For example, BFVD `A0A023JJJ4` matched representative `AHJ39159.1`, IPG
 `48451265`, length 121. This is a small test, not an estimate of total coverage.
+The tested BFVD inputs were modeled sequences; some omit `X` residues present
+in the original UniProt proteins. A missing modeled-sequence hash is therefore
+not evidence that the source protein is missing. See the separate
+[BFVD v3 reference](../../deepclust-retrieval/references/bfvd-v3.md).
 
 ## Historical hash-only export
 

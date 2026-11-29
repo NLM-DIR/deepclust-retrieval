@@ -36,4 +36,7 @@ I/O error; a submitted job or an omitted ID is not proof of a biological status.
 For BFVD, distinguish the current UniProtKB status of an accession from whether
 its BFVD sequence hash was found in the historical IPG export. The latter is a
 digest-set comparison with an older index and does not prove current NR or
-GenBank absence. See [BFVD v3 analysis](bfvd-v3.md).
+GenBank absence. BFVD Foldseek modeled sequences can omit `X` residues present
+in the original UniProt sequences, making a missing-hash selection invalid for
+the original proteins. Retrieve the version-appropriate source sequences before
+repeating the source-protein comparison. See [BFVD v3 analysis](bfvd-v3.md).

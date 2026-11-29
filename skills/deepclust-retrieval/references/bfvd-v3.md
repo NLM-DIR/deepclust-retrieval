@@ -13,13 +13,32 @@ individual UniProt 2025_03 viral sequences, each at most 2,000 amino acids.
 Its metadata identifies sequences by UniProt accession. It does not contain a
 cluster-membership column or a GenBank protein-to-nucleotide map.
 
-## Protein sequences and A20 hashes
+## Modeled sequences versus original UniProt proteins
+
+**Do not assume that the Foldseek database contains the complete original
+UniProt sequence.** Its sequence records describe modeled residues and can omit
+unknown `X` residues. BFVD `A0A0B4VFB8` has 300 residues in the Foldseek
+database, whereas the UniProt 2025_03 sequence (UniSave entry version 35),
+current UniProt sequence and GenBank `AJD19984.1` have 302 residues, including
+`X` at positions 168–169. The 300-residue BFVD sequence equals the source
+sequence after removing those two `X` residues. The source protein's A20 hash
+is present in the IPG index; the modeled-sequence hash is absent.
+
+All 12 tested active BFVD accessions previously missing from the IPG hash index
+had this modeled-versus-current-UniProt discrepancy: their BFVD sequences
+equaled the current UniProt sequences after deleting `X` residues. This is a
+small targeted sample; it does not establish the number affected in the full
+release. Retrieve the original, version-appropriate UniProt sequences before
+calculating source-protein hashes or reporting source proteins absent from IPG.
+
+## Modeled-sequence A20 hashes
 
 The published Foldseek database contains the protein sequence and header
 databases. Extract the required database components and export FASTA with a
 compatible `mmseqs convert2fasta`; do not assume the metadata itself contains
-protein sequences. Preserve each original BFVD accession and validate the
-exported sequence count and lengths against the metadata.
+protein sequences. These are **modeled**, not necessarily full source,
+sequences. Preserve each original BFVD accession and validate the exported
+sequence count and modeled lengths against the metadata.
 
 Use the existing DeepClust A20 implementation: uppercase amino acids, remove
 one terminal `*`, preserve internal stops and other ASCII symbols, and hash the
@@ -28,6 +47,12 @@ Do not infer accession identity from a hash alone without checking source and
 coverage. In the November 2026 BFVD dataset all 5,776,417 FASTA records matched
 the metadata accession and length, none had a terminal `*`, and there were
 3,577,986 distinct A20 hashes.
+
+The 3,577,986 distinct-hash count and any duplicate-sequence histogram derived
+from these records describe modeled sequences, not necessarily complete original
+UniProt sequences. In particular, the 10,037 accessions sharing the most
+common modeled sequence have not yet been shown to have identical full source
+sequences.
 
 The explicitly configured example project directory is
 `/netmnt/vast01/cbb01/tolstoy/BFVD_v3`; its compressed FASTA and accession/hash
@@ -67,11 +92,11 @@ limits. Report matches, no-row responses and errors separately; an IPG miss is
 not automatically an NR or GenBank absence. Source-specific nucleotide
 retrieval is a separate step and requires the appropriate provider procedure.
 
-In the November 2026 comparison against the historical IPG20 index, 3,195,676
-of the 3,577,986 **distinct** BFVD A20 hashes were present and 382,310 were
-absent. Counting BFVD accessions rather than distinct hashes, 5,380,628 had a
-present hash and 395,789 had an absent hash. This is a digest-set comparison
-against an October 2026 export with
-undocumented upstream normalization and coverage; it is not a count of proteins
-absent from current NR or GenBank. The result is recorded as
-`bfvd_v3_ipg_hash_counts.json` in the example project.
+In the November 2026 comparison of **modeled sequences** against the historical
+IPG20 index, 3,195,676 of 3,577,986 distinct hashes were present and 382,310
+were absent. Counting BFVD accessions, 5,380,628 had a present hash and 395,789
+had an absent hash. Because modeled sequences can omit source `X` residues, these
+numbers are not a valid missing-source-protein count. The historical IPG export
+also has undocumented upstream normalization and coverage. Do not label these
+as counts of proteins absent from current IPG, NR or GenBank. The stopped status
+run based on that selection must not be resumed as a source-sequence comparison.
