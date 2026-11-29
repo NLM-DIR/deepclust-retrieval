@@ -47,7 +47,14 @@ def fetch(ids):
    with urllib.request.urlopen(req,timeout=a.timeout) as r:content=r.read().decode()
    reader=csv.DictReader(io.StringIO(content),delimiter='\t')
    if not reader.fieldnames or not {'Id','Protein','Nucleotide Accession'}.issubset(reader.fieldnames):raise ValueError('Unexpected IPG response')
-   return list(reader)
+   rows=list(reader)
+   malformed=[r for r in rows if r.get('Id') is None or r.get('Protein') is None or r.get('Nucleotide Accession') is None]
+   if malformed:
+    print('Incomplete IPG row; isolating',len(ids),'requested IDs',flush=True)
+    if len(ids)>1:
+     return [row for one_id in ids for row in fetch([one_id])]
+    return [{'Id':'','Protein':ids[0],'Nucleotide Accession':'','_error':'malformed_ipg_response'}]
+   return rows
   except (urllib.error.URLError,TimeoutError,OSError,ValueError) as e:
    delay=a.retry_delay
    if isinstance(e,urllib.error.HTTPError) and e.code==429:
@@ -58,17 +65,19 @@ def fetch(ids):
 def insert_groups(rows,requested_groups=()):
  seen=set();counts=collections.Counter()
  for r in rows:
+  if r.get('_error'):continue
   group=r.get('Id','').strip();nuc=r.get('Nucleotide Accession','').strip()
   if not group or not group.isdigit():raise ValueError('Invalid IPG group')
   seen.add(group)
   if nuc and nuc!='N/A':db.execute('INSERT OR IGNORE INTO nucleotides VALUES (?,?)',(group,nuc));counts[group]+=1
  for group in seen:
   db.execute("INSERT INTO ipg_groups VALUES (?,?) ON CONFLICT(group_id) DO UPDATE SET status=excluded.status",(group,'mapped' if counts[group] else 'no_nucleotide'))
- for group in set(requested_groups)-seen:db.execute("UPDATE ipg_groups SET status='public_group_not_returned' WHERE group_id=?",(group,))
+ errors={r['Protein'] for r in rows if r.get('_error')}
+ for group in set(requested_groups)-seen:db.execute("UPDATE ipg_groups SET status=? WHERE group_id=?",('malformed_ipg_response' if group in errors else 'public_group_not_returned',group))
 def fetch_proteins(batch):
  rows=fetch(batch);found=collections.defaultdict(set)
  for r in rows:
-  if r['Protein'] in batch:found[r['Protein']].add(r['Id'])
+  if r['Protein'] in batch and r.get('Id','').isdigit():found[r['Protein']].add(r['Id'])
  # Fallback to a single accession if a batch did not identify its group.
  fallback={}
  for prot in set(batch)-set(found):
@@ -92,7 +101,9 @@ def run_batches(pool,kind):
       one,groups=fallback[prot];insert_groups(one)
      if len(groups)==1:
       g=next(iter(groups));db.execute("UPDATE proteins SET group_id=?,status='resolved' WHERE protein=?",(g,prot))
-     else:db.execute('UPDATE proteins SET status=? WHERE protein=?',('no_ipg_group' if not groups else 'ambiguous_ipg_group',prot))
+     else:
+      malformed=any(r.get('_error') for r in fallback.get(prot,([],set()))[0])
+      db.execute('UPDATE proteins SET status=? WHERE protein=?',('malformed_ipg_response' if malformed else ('no_ipg_group' if not groups else 'ambiguous_ipg_group'),prot))
    db.commit()
   snapshot();print(kind,'batch complete',len(items),flush=True)
 def ingest():
