@@ -17,6 +17,14 @@ unless an authoritative entry explicitly reports deletion. HTTP or parsing
 failures remain errors. Record release identifiers, retries, completeness and
 per-status counts; use explicitly configured request and concurrency limits.
 
+UniProt returned HTTP 429 during a BFVD batch run with ten concurrent requests.
+On rate limiting, use a shared cooldown across workers, honor `Retry-After` when
+present, and reduce concurrency within the user's authorized settings. If
+retries continue to receive 429, stop submitting new batches and preserve the
+completed-batch journal. Resume failed and unfinished batches; never classify a
+request error as a deleted or missing protein. Record concurrency changes and
+keep source identity and batch membership stable when resuming.
+
 The tested response identified `P21405` as active, `A0A023IZF3` as inactive
 and deleted, and `Q15086` as inactive and merged. A separate
 `/uniprotkb/accessions` test did not return inactive records, so it alone is
