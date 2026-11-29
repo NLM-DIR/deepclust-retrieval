@@ -59,6 +59,24 @@ The explicitly configured example project directory is
 table are `bfvd_v3_proteins.faa.gz` and `bfvd_v3_protein_sha256.tsv.gz`.
 Do not assume this machine-specific path is writable by other users.
 
+The GenBank protein-to-A20 mapping is kept separately in the configured
+`genbank_sha256.sqlite` database, in `genbank_sha256`. Its `genbank_to_sha256`
+view exposes distinct protein accession and hexadecimal hash pairs. The table
+retains the source code, raw GenBank state and IPG group for provenance. Match
+these hashes to `bfvd_v3_protein_sha256.tsv.gz` to obtain BFVD modeled-sequence
+matches without duplicating the two mappings. The modeled-sequence caveat
+above still applies; the independently retrieved current UniProt hashes in
+`bfvd_missing_source_mapping_with_methods.tsv.gz` are distinct evidence.
+
+The builder looks up each distinct hash in the live IPG `ipg_info` table,
+rehashes the returned sequence with the existing A20 implementation, and
+expands the matching IPG group through `ipg_report`. NCBI's Seq-id choices
+identify GenBank/EMBL/DDBJ and third-party records by codes 5, 6, 13, 16, 17
+and 18. In a 91-group check against public IPG rows, observed codes 5, 6, 13,
+16 and 18 corresponded to INSDC protein accessions. Code 17 was not observed
+in that check. Source codes and unresolved hash/group results remain visible;
+the live data are not a pinned snapshot.
+
 ## Website clusters
 
 The publication describes MMseqs2 sequence clusters at 30% minimum sequence
