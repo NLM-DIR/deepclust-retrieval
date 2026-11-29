@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Build GenBank protein accession-to-A20 table for the supplied BFVD hashes."""
-import argparse,collections,collections.abc,concurrent.futures,csv,ctypes,gzip,json,os,re,shlex,sqlite3,sys,time
-from concurrent.futures import ThreadPoolExecutor
+import argparse,collections,collections.abc,csv,ctypes,gzip,json,os,re,shlex,sqlite3,sys,time
 from pathlib import Path
 p=argparse.ArgumentParser()
 for n in ('hashes','source-mapping','database','progress','native','repo','driver','six','ipg-config'):p.add_argument('--'+n,required=True)
-for n in ('batch-size','concurrency','workers','timeout','retry-delay'):p.add_argument('--'+n,type=int,required=True)
+for n in ('batch-size','concurrency','timeout','retry-delay'):p.add_argument('--'+n,type=int,required=True)
 a=p.parse_args()
-if min(a.batch_size,a.concurrency,a.workers,a.timeout,a.retry_delay)<1:raise ValueError('Invalid runtime settings')
+if min(a.batch_size,a.concurrency,a.timeout,a.retry_delay)<1:raise ValueError('Invalid runtime settings')
 for n in ('Mapping','MutableMapping','Sequence','MutableSet','Set','Iterable','Callable'):
  if not hasattr(collections,n):setattr(collections,n,getattr(collections.abc,n))
 sys.path[:0]=[a.repo,a.driver,a.six]
@@ -52,8 +51,9 @@ def concurrent(query,params):
    return [list(v) for _,v in result]
   except Exception as e:
    print('IPG batch retry',type(e).__name__,str(e)[:200],flush=True);time.sleep(a.retry_delay)
-def prepare_batch(batch):
- result=concurrent(info,[(h,) for h in batch]);matched=[];out=[];allpairs=[]
+def run_batch(batch):
+ global count
+ result=concurrent(info,[(h,) for h in batch]);matched=[];out=[]
  for h,records in zip(batch,result):
   if not records:out.append((h,None,'no_live_ipg_hash',None,''));continue
   if len(records)!=1:out.append((h,None,'multiple_ipg_hash_rows',None,''));continue
@@ -63,33 +63,21 @@ def prepare_batch(batch):
  for i,(h,ipg,representative) in enumerate(matched):
   records=groups[i*len(insdc):(i+1)*len(insdc)]
   pairs={(r.accession,h) for group in records for r in group if r.accession}
-  allpairs.extend(pairs)
+  if pairs:db.executemany('insert or ignore into genbank_accession_sha256 values (?,?)',pairs)
   status='mapped' if pairs else 'no_insdc_accession_returned'
   out.append((h,ipg,status,representative,''))
- return out,allpairs
-def write_batch(result):
- global count
- out,allpairs=result
- if allpairs:db.executemany('insert or ignore into genbank_accession_sha256 values (?,?)',allpairs)
  db.executemany('insert or ignore into hash_checks (hash,ipg,status,representative,source_codes,lookup_method) values (?,?,?,?,?,?)',[(h,ipg,status,representative,codes,'hash_key_lookup_only') for h,ipg,status,representative,codes in out])
  for row in out:count[row[2]]+=1
 def progress(phase,index):
  d={'phase':phase,'modeled_unique_hashes_total':total,'modeled_hashes_completed':index,'hash_status_counts':dict(count),'updated_unix':time.time()};tmp=Path(a.progress+'.partial');tmp.write_text(json.dumps(d,indent=2,sort_keys=True)+'\n');os.replace(tmp,a.progress)
-print('Resuming modeled hashes at',resume,'of',total,'with',a.workers,'parallel batches and',a.concurrency,'lookups per batch',flush=True)
-with open(a.hashes,'rb') as f, ThreadPoolExecutor(max_workers=a.workers) as pool:
- f.seek(resume*32);index=resume;pending=collections.deque()
- def submit_next():
-  raw=f.read(a.batch_size*32)
-  if not raw:return False
-  batch=[raw[i:i+32] for i in range(0,len(raw),32)]
-  if any(len(x)!=32 for x in batch):raise RuntimeError('Incomplete binary hash input')
-  pending.append((len(batch),pool.submit(prepare_batch,batch)));return True
- for _ in range(a.workers):
-  if not submit_next():break
- while pending:
-  size,future=pending.popleft();write_batch(future.result());index+=size;db.execute("update runtime set value=? where key='next_index'",(str(index),));db.commit()
+print('Resuming modeled hashes at',resume,'of',total,'with',a.concurrency,'concurrent lookups',flush=True)
+with open(a.hashes,'rb') as f:
+ f.seek(resume*32);index=resume
+ while index<total:
+  raw=f.read(a.batch_size*32);batch=[raw[i:i+32] for i in range(0,len(raw),32)]
+  if not batch or any(len(x)!=32 for x in batch):raise RuntimeError('Incomplete binary hash input')
+  run_batch(batch);index+=len(batch);db.execute("update runtime set value=? where key='next_index'",(str(index),));db.commit()
   if index%1000<a.batch_size:progress('modeled_hashes',index);print('Modeled hashes processed',index,'/',total,'statuses',dict(count),flush=True)
-  submit_next()
 progress('additional_uniprot_hashes',total)
 extra=set()
 with gzip.open(a.source_mapping,'rt',newline='') as f:
@@ -99,6 +87,6 @@ with gzip.open(a.source_mapping,'rt',newline='') as f:
 extra=sorted(extra);done=0
 for i in range(0,len(extra),a.batch_size):
  batch=[h for h in extra[i:i+a.batch_size] if not db.execute('select 1 from hash_checks where hash=?',(h,)).fetchone()]
- if batch:write_batch(prepare_batch(batch));db.commit();done+=len(batch)
+ if batch:run_batch(batch);db.commit();done+=len(batch)
  print('Additional full-UniProt hashes checked',i+len(extra[i:i+a.batch_size]),'/',len(extra),flush=True)
 progress('complete',total);print('Complete; additional hashes not previously seen',done,flush=True);cluster.shutdown();db.close()
