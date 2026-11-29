@@ -89,14 +89,6 @@ checked using SciPy. The layout uses Graphviz `neato` with seed 42; visual
 distance is not a measured sequence distance or a phylogeny. Selecting a
 path and opening COBALT supplies the extracted domain sequences.
 
-The **Recombinase-neighbor pair** menu lists the 15 direct archaeal–bacterial
-tree links where the bacterial ±5-gene neighborhood has an annotated
-recombinase or integrase and the checked archaeal neighborhood has none.
-Select a pair or use Previous/Next to center and highlight it; the bacterial
-neighbor accessions and offsets are shown above the graph. The input list is
-`recombinase_bacterial_only_pairs.tsv`. Absence of an annotation does not
-exclude an uncharacterized recombinase.
-
 The domain-tree link stability table is `cog1061_domain_tree_link_stability.tsv`.
 For each of four perturbation levels, 100 maximum-score trees were recomputed
 with independent uniform noise on each mean pair score and random seed 42.

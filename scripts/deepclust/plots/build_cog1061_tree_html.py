@@ -10,7 +10,6 @@ for name in ('proteins','edges','svg','significance','template','heatmap-templat
 p.add_argument('--node-kind', choices=['proteins','domain entries'], default='proteins')
 p.add_argument('--domain-fasta', type=Path, help='Domain sequences for COBALT export, in node order')
 p.add_argument('--link-stability', type=Path, help='Per-link recurrence table to display on hover')
-p.add_argument('--pair-list', type=Path, help='TSV of archaeal and bacterial tree pairs to navigate')
 p.add_argument('--score-min', type=float, default=37)
 p.add_argument('--score-max', type=float, default=2310)
 p.add_argument('--overwrite', action='store_true')
@@ -138,33 +137,5 @@ canvas.addEventListener('pointermove',e=>{if(drag||points.length!==n||nearest(e)
 """
     t=replace_once(t,'async function init(){',script+'async function init(){')
     t=replace_once(t,'<h3>How this tree was built</h3>', '<h3>Link recurrence</h3><div class="info">Hover over a link for its mean bit score and recurrence. Recurrence is the fraction of 100 maximum-score trees containing that link when each pair score is independently perturbed by uniform noise of ±0.5, ±1, ±5 or ±10 bits (100 trees per level; seed 42). It measures score sensitivity, not phylogenetic bootstrap support.</div><h3>How this tree was built</h3>')
-if a.pair_list is not None:
-    if a.node_kind != 'domain entries': raise ValueError('Pair navigation requires domain entries')
-    source_ids={}
-    for v in nodes: source_ids.setdefault(v['source_protein_id'],[]).append(v['id'])
-    tree_keys={tuple(sorted((r['protein_a'],r['protein_b']))) for r in csv.DictReader(a.edges.open(),delimiter='\t')}
-    pairs=[];seen_pairs=set()
-    with a.pair_list.open() as f:
-        for row in csv.DictReader(f,delimiter='\t'):
-            archaeal,bacterial=row['archaea'],row['bacteria']
-            aa,bb=source_ids.get(archaeal,[]),source_ids.get(bacterial,[])
-            if len(aa)!=1 or len(bb)!=1: raise ValueError('Pair protein missing or ambiguous: '+archaeal+' '+bacterial)
-            key=tuple(sorted((aa[0],bb[0])))
-            if key not in tree_keys or key in seen_pairs: raise ValueError('Pair missing from tree or duplicated: '+str(key))
-            seen_pairs.add(key)
-            pairs.append({'archaea':archaeal,'bacteria':bacterial,'a':aa[0],'b':bb[0],
-                          'score':float(row['mean_bits']),'neighbors':row['bacteria_recombinase_neighbors']})
-    if not pairs: raise ValueError('Pair navigation list is empty')
-    panel='<div class="bar"><label>Recombinase-neighbor pair <select id="neighborPair"><option value="">Choose a pair</option></select></label><button id="neighborPrevious">Previous</button><button id="neighborNext">Next</button></div><div id="neighborPairInfo" class="muted">Bacterial annotated recombinase only; archaeal neighborhood has no annotated match.</div>'
-    t=replace_once(t,'<div id="layoutWarning"',panel+'<div id="layoutWarning"')
-    js="""const neighborPairs="""+json.dumps(pairs,separators=(',',':')).replace('</','<\\/')+""";
-const neighborPair=document.getElementById('neighborPair'),neighborInfo=document.getElementById('neighborPairInfo');
-neighborPairs.forEach((pair,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=(i+1)+'. '+pair.archaea+' ↔ '+pair.bacteria;neighborPair.append(opt)});
-function showNeighborPair(){if(neighborPair.value==='')return;if(!scores){neighborInfo.textContent='Tree is still loading; select the pair again when it finishes.';return}const pair=neighborPairs[Number(neighborPair.value)],a=byId.get(pair.a),b=byId.get(pair.b);if(a===undefined||b===undefined){neighborInfo.textContent='Pair not found in tree.';return}const mode=document.getElementById('taxDisplayMode');if(mode.value==='hide'){mode.value='fade';mode.dispatchEvent(new Event('change'))}zoom=1;panX=0;panY=0;draw();const pa=points[a],pb=points[b],w=canvas.clientWidth,h=canvas.clientHeight;zoom=Math.max(1,Math.min(8,(w-100)/Math.max(Math.abs(pa[0]-pb[0]),1),(h-100)/Math.max(Math.abs(pa[1]-pb[1]),1)));panX=w/2-zoom*(pa[0]+pb[0])/2;panY=h/2-zoom*(pa[1]+pb[1])/2;document.getElementById('protein1').value=pair.a;document.getElementById('protein2').value=pair.b;document.getElementById('findPair').click();neighborInfo.textContent='Mean score: '+pair.score+' bits. Bacterial neighbor(s): '+pair.neighbors;draw()}
-neighborPair.addEventListener('change',showNeighborPair);
-document.getElementById('neighborPrevious').addEventListener('click',()=>{const i=neighborPair.value===''?0:Math.max(0,Number(neighborPair.value)-1);neighborPair.value=String(i);showNeighborPair()});
-document.getElementById('neighborNext').addEventListener('click',()=>{const i=neighborPair.value===''?0:Math.min(neighborPairs.length-1,Number(neighborPair.value)+1);neighborPair.value=String(i);showNeighborPair()});
-"""
-    t=replace_once(t,'async function init(){',js+'async function init(){')
 a.output.write_text(t)
 print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')
