@@ -5,6 +5,13 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 
 # DeepClust retrieval
 
+## BFVD v3
+
+For BFVD v3 protein sequences, A20 hashes and website cluster assignments,
+read [the BFVD v3 analysis reference](references/bfvd-v3.md). It cites the
+November 2026 publication and distinguishes BFVD metadata, website clusters,
+and source-protein mappings.
+
 ## COG membership through MCP
 
 When `mcp__COG` is available, use `get_database_info` for release provenance,

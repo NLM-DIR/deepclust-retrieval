@@ -91,6 +91,11 @@ to this repository, and keep installed source memos synchronized.
 Read [the NCBI NR procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
+For explicitly authorized internal IPG hash-to-representative-accession lookups,
+read [the separate IPG hash-table reference](references/ipg-hash-lookup.md).
+Its hash-only historical export does not contain accessions, and a returned
+representative is not the complete set of NR or GenBank accessions.
+
 Query public IPG first, then the internal ID interface for supported protein IDs,
 even when IPG returned links. Retain the union by exact nucleotide accession/version,
 with every source observation and internal relationship state. Internal links can

@@ -16,6 +16,7 @@ cache contents are external inputs.
 - [Already installed Codex? Ask it to set up and use this repository](docs/getting-started.md#let-codex-perform-the-setup)
 - [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
 - [COG MCP: retrieve family membership and protein accessions](docs/cog-mcp.md)
+- [BFVD v3: protein sequences, A20 hashes and clusters](docs/bfvd-v3.md)
 - [Installation and workflow](docs/workflow.md)
 - [IMG batch protein-to-scaffold mapping: current procedure](docs/img-scaffold-retrieval.md)
 - [Provider capabilities and limitations](docs/providers.md)
