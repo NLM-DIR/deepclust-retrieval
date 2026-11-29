@@ -147,3 +147,13 @@ missing qualifiers and unparseable expressions separately. The protein record
 is held in memory for parsing; no nucleotide sequences need to be retrieved.
 This obtains the nucleotide source referenced by each protein record and does
 not establish the complete set of identical-protein occurrences in IPG.
+
+For mappings that must include GIs, use the internal ID and IQ interfaces.
+Resolve each exact protein accession and version through `IdMain..SeqId` and
+`IdMain..GI`; place the resulting protein GIs in a session-local IQ temporary
+table; join it to `dba.nuccore2protein` on its `nbr` protein-GI column; then
+resolve the resulting nucleotide GIs to primary accessions and versions in ID.
+Retain both GIs, exact accessions and the raw IQ link fields. Missing GI or
+accession lookups and missing IQ links are separate outcomes. The IQ alias
+available on the tested host is `LINX4`; do not assume another alias is
+available. This mapping procedure does not download nucleotide sequences.
