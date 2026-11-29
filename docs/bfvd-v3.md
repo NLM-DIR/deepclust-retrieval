@@ -16,6 +16,11 @@ accession to each mapped protein and IPG group. Retrieve each group once and
 retain all its reported nucleotide accessions; do not assume equal BFVD modeled
 sequences necessarily represent identical full source sequences.
 
+When internal NCBI ID2 access is available, the `coded_by` field in a GenPept
+protein record provides its source nucleotide accession without downloading a
+nucleotide sequence. This source link and an IPG group's full occurrence list
+have different coverage; preserve the method in the result.
+
 Reference: Kim RS et al., *BFVD v3—the atlas of predicted viral protein
 structures*, **Nucleic Acids Research**, published 23 November 2026,
 [doi:10.1093/nar/gkag1206](https://doi.org/10.1093/nar/gkag1206).

@@ -135,3 +135,15 @@ relationships. A nucleotide accession identifies a complete source record; an
 IPG position is a coding interval, not the whole record. An IPG miss or request
 failure must be recorded separately. If only accessions are requested, do not
 download nucleotide sequences.
+
+The internal ID2 service can also retrieve protein records in GenPept format
+and expose their `coded_by` nucleotide accessions. For example, internal ID2
+returned `AGK62418.1` with `coded_by="KC248011.1:1..2574"`. Batch protein
+accessions through `idfetch -idfile /dev/stdin -bulk-retrieval -t 4 -c 1`
+using an explicit ID2 configuration; parse the exact protein version and all
+accessions in each `coded_by` expression. Preserve the complete expression,
+including joins, strand and partial coordinates. Report missing records,
+missing qualifiers and unparseable expressions separately. The protein record
+is held in memory for parsing; no nucleotide sequences need to be retrieved.
+This obtains the nucleotide source referenced by each protein record and does
+not establish the complete set of identical-protein occurrences in IPG.
