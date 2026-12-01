@@ -80,6 +80,7 @@ def download(root, url, workers=4, chunk_bytes=256 * 2**20):
     identity = dict(source=source, chunk_bytes=chunk_bytes)
     old = db.execute("SELECT value FROM settings WHERE key='identity'").fetchone()
     if old and json.loads(old[0]) != identity:
+        db.close()
         raise ValueError('Source identity or chunk size changed; refusing to mix download versions')
     if not old:
         if target.exists() or partial.exists():

@@ -76,40 +76,4 @@ class LauncherTests(unittest.TestCase):
             self.assertFalse(launcher.worker_active([str(p)]))
 
 
-class RepresentativeEntryTests(unittest.TestCase):
-    def run_fixture(self,p,cutoff,evalue='0.05',coverage='12.5',extra=()):
-        root=p/'db';root.mkdir();(root/'reconstruction.json').write_text(json.dumps(dict(status='complete',database_prefix=str(root/'reps'))))
-        query=p/'q.faa';query.write_text('>q\nMAAA\n');output=p/'result'
-        argv=['search','--root',str(root),'--query',str(query),'--output-dir',str(output),'--diamond','fixture-diamond','--evalue',str(cutoff),*extra]
-        calls=[]
-        def fake(command,**kwargs):
-            calls.append(command)
-            Path(command[command.index('--out')+1]).write_text('\t'.join(['q','s','50','1','0','0','1','1','1','1',evalue,'30','8','4',coverage,'25'])+'\n')
-        with patch.object(sys,'argv',argv),patch.object(representatives.subprocess,'run',side_effect=fake),contextlib.redirect_stdout(io.StringIO()):representatives.main()
-        return json.loads((output/'search.json').read_text()),calls[0]
-
-    def test_custom_cutoff_and_partial_coverage_are_retained(self):
-        with tempfile.TemporaryDirectory() as t:
-            r,cmd=self.run_fixture(Path(t),.1)
-            self.assertEqual(r['status'],'complete');self.assertEqual(r['alignment_rows'],1)
-            self.assertEqual(r['columns'][-4:],['qlen','slen','qcovhsp','scovhsp'])
-            self.assertIn('--no-ranking',cmd);self.assertTrue(r['no_ranking'])
-            self.assertEqual(cmd[cmd.index('--evalue')+1],'0.1')
-
-    def test_selected_cutoff_is_enforced(self):
-        with tempfile.TemporaryDirectory() as t:
-            with self.assertRaisesRegex(ValueError,'Invalid output row'):self.run_fixture(Path(t),.001,evalue='0.005')
-            self.assertEqual(json.loads((Path(t)/'result/search.json').read_text())['status'],'failed')
-
-    def test_nonfinite_evalue_and_invalid_coverage_fail(self):
-        for evalue,coverage in [('nan','12.5'),('0.0001','101')]:
-            with self.subTest(evalue=evalue,coverage=coverage),tempfile.TemporaryDirectory() as t:
-                with self.assertRaisesRegex(ValueError,'Invalid output row'):self.run_fixture(Path(t),.01,evalue,coverage)
-
-    def test_explicit_ranking_setting_is_recorded(self):
-        with tempfile.TemporaryDirectory() as t:
-            r,cmd=self.run_fixture(Path(t),.1,extra=['--ranking'])
-            self.assertNotIn('--no-ranking',cmd);self.assertFalse(r['no_ranking'])
-
-
 if __name__=='__main__':unittest.main()

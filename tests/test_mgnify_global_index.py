@@ -1,3 +1,4 @@
+import gc
 import contextlib
 import io
 import json
@@ -40,26 +41,27 @@ class GlobalIndexTests(unittest.TestCase):
         return cfg,records
 
     def test_complete_all_occurrences_exact_lookup_and_row_conservation(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);cfg,records=self.fixture(root)
-            with contextlib.redirect_stdout(io.StringIO()):result=g.build(cfg)
-            self.assertEqual(result['source_rows'],len(records))
-            self.assertEqual(result['index_pairs'],len({(r['protein_id'],i//127) for i,r in enumerate(records)}))
-            self.assertEqual(pq.ParquetFile(cfg['index']).schema_arrow.names,['packed_location'])
-            index=g.GlobalIndex(cfg['index'],cfg['metadata_file'])
-            selected,stats=index.lookup([1,77,200])
-            for p in (1,77):
-                self.assertEqual({r['occurrence_id'] for r in selected[p]},
-                                 {r['occurrence_id'] for r in records if r['protein_id']==p})
-                for r in selected[p]:
-                    self.assertEqual(r['protein_id'],records[r['source_row']]['protein_id'])
-                    self.assertEqual(r['contig_length'],records[r['source_row']]['contig_length'])
-            self.assertEqual(selected[200],[])
-            self.assertLess(stats['index_row_groups_read'],index.parquet.num_row_groups)
-            before=Path(cfg['index']).stat().st_mtime_ns
-            with contextlib.redirect_stdout(io.StringIO()):g.build(cfg)
-            self.assertEqual(before,Path(cfg['index']).stat().st_mtime_ns)
-            self.assertLess(len(list(root.rglob('*'))),15)
+        tmp = self.enterContext(tempfile.TemporaryDirectory())
+        self.addCleanup(gc.collect)
+        root=Path(tmp);cfg,records=self.fixture(root)
+        with contextlib.redirect_stdout(io.StringIO()):result=g.build(cfg)
+        self.assertEqual(result['source_rows'],len(records))
+        self.assertEqual(result['index_pairs'],len({(r['protein_id'],i//127) for i,r in enumerate(records)}))
+        self.assertEqual(pq.ParquetFile(cfg['index']).schema_arrow.names,['packed_location'])
+        index=g.GlobalIndex(cfg['index'],cfg['metadata_file'])
+        selected,stats=index.lookup([1,77,200])
+        for p in (1,77):
+            self.assertEqual({r['occurrence_id'] for r in selected[p]},
+                             {r['occurrence_id'] for r in records if r['protein_id']==p})
+            for r in selected[p]:
+                self.assertEqual(r['protein_id'],records[r['source_row']]['protein_id'])
+                self.assertEqual(r['contig_length'],records[r['source_row']]['contig_length'])
+        self.assertEqual(selected[200],[])
+        self.assertLess(stats['index_row_groups_read'],index.parquet.num_row_groups)
+        before=Path(cfg['index']).stat().st_mtime_ns
+        with contextlib.redirect_stdout(io.StringIO()):g.build(cfg)
+        self.assertEqual(before,Path(cfg['index']).stat().st_mtime_ns)
+        self.assertLess(len(list(root.rglob('*'))),15)
 
     def test_changed_source_and_incomplete_index_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -71,17 +73,18 @@ class GlobalIndexTests(unittest.TestCase):
 
     def test_batch_metadata_adapter_uses_index_without_http_or_full_scan(self):
         from scripts.deepclust.retrieval import metadata_mapping as m
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);cfg,records=self.fixture(root)
-            with contextlib.redirect_stdout(io.StringIO()):g.build(cfg)
-            client=type('Client',(),{})();client.json=Mock(side_effect=AssertionError('No HTTP expected'))
-            settings=dict(global_index=cfg['index'],metadata_parquet=cfg['metadata_file'])
-            proteins=['Mgnify_MGYP000000000001','Mgnify_MGYP000000000200']
-            with contextlib.redirect_stdout(io.StringIO()):
-                value=m.mgnify(proteins,settings,client,{},m._load('source_releases.json'))
-            self.assertEqual(value[proteins[0]]['status'],'mapped')
-            self.assertTrue(value[proteins[0]]['complete'])
-            self.assertEqual(value[proteins[1]]['reason'],'not_present_in_pinned_release')
-            self.assertTrue(value[proteins[1]]['complete']);client.json.assert_not_called()
+        tmp = self.enterContext(tempfile.TemporaryDirectory())
+        self.addCleanup(gc.collect)
+        root=Path(tmp);cfg,records=self.fixture(root)
+        with contextlib.redirect_stdout(io.StringIO()):g.build(cfg)
+        client=type('Client',(),{})();client.json=Mock(side_effect=AssertionError('No HTTP expected'))
+        settings=dict(global_index=cfg['index'],metadata_parquet=cfg['metadata_file'])
+        proteins=['Mgnify_MGYP000000000001','Mgnify_MGYP000000000200']
+        with contextlib.redirect_stdout(io.StringIO()):
+            value=m.mgnify(proteins,settings,client,{},m._load('source_releases.json'))
+        self.assertEqual(value[proteins[0]]['status'],'mapped')
+        self.assertTrue(value[proteins[0]]['complete'])
+        self.assertEqual(value[proteins[1]]['reason'],'not_present_in_pinned_release')
+        self.assertTrue(value[proteins[1]]['complete']);client.json.assert_not_called()
 
 if __name__=='__main__':unittest.main()

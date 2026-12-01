@@ -52,7 +52,14 @@ Python 3.11 is the tested interpreter. Install the recorded Python dependencies:
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+```
+
+Set `DEEPCLUST_TEST_TMP_ROOT` to an existing writable directory on your VAST allocation. The suite creates temporary fixture databases there. NumPy, SciPy, Matplotlib, and NetworkX are included in the project requirements for plotting and graph tests.
+
+```bash
+TMPDIR="${DEEPCLUST_TEST_TMP_ROOT:?set a VAST fixture directory}" \
+  DEEPCLUST_TEST_TMP_ROOT="$DEEPCLUST_TEST_TMP_ROOT" \
+  .venv/bin/python -m unittest discover -s tests -v
 ```
 
 External programs depend on the operation: DIAMOND with BLAST database support,

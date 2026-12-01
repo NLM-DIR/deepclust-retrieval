@@ -1,4 +1,5 @@
 """Coordinate separation must not be confused with missing or partial data."""
+import gc
 import csv
 import json
 import gzip
@@ -18,21 +19,22 @@ def domain(start,end,env_start=None,env_end=None,length=500):
 class RegionTests(unittest.TestCase):
     def test_abundant_pair_sampling_is_reproducible_without_replacement(self):
         parent=Path(os.environ['DEEPCLUST_TEST_TMP_ROOT']);parent.mkdir(parents=True,exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=parent) as temp:
-            root=Path(temp);source=root/'pairs.tsv.gz'
-            counts=[('A','B',7),('A','C',2),('B','C',11)]
-            with gzip.open(source,'wt') as f:
-                f.write('protein_id\tmodel_count\tmodels\n')
-                for a,b,n in counts:
-                    for i in range(n):f.write(f'{a}_{b}_{i}\t2\t{a};{b}\n')
-            config=dict(intersections=str(source),min_pair_proteins=3,max_pair_proteins=None,max_proteins_per_pair=3,sample_seed=123)
-            record=dict(exact_two_model_pairs=dict(counts=[dict(model_a=a,model_b=b,unique_proteins=n) for a,b,n in counts]))
-            out1=root/'one';out2=root/'two';out1.mkdir();out2.mkdir()
-            a=select(config,record,out1);b=select(config,record,out2)
-            self.assertEqual(a,b);self.assertEqual(len(a['proteins']),6)
-            self.assertEqual({r['population'] for r in a['pairs']},{7,11})
-            self.assertTrue(all(r['selected']==3 for r in a['pairs']))
-            self.assertNotIn(['A','C'],a['proteins'].values())
+        temp = self.enterContext(tempfile.TemporaryDirectory(dir=parent))
+        self.addCleanup(gc.collect)
+        root=Path(temp);source=root/'pairs.tsv.gz'
+        counts=[('A','B',7),('A','C',2),('B','C',11)]
+        with gzip.open(source,'wt') as f:
+            f.write('protein_id\tmodel_count\tmodels\n')
+            for a,b,n in counts:
+                for i in range(n):f.write(f'{a}_{b}_{i}\t2\t{a};{b}\n')
+        config=dict(intersections=str(source),min_pair_proteins=3,max_pair_proteins=None,max_proteins_per_pair=3,sample_seed=123)
+        record=dict(exact_two_model_pairs=dict(counts=[dict(model_a=a,model_b=b,unique_proteins=n) for a,b,n in counts]))
+        out1=root/'one';out2=root/'two';out1.mkdir();out2.mkdir()
+        a=select(config,record,out1);b=select(config,record,out2)
+        self.assertEqual(a,b);self.assertEqual(len(a['proteins']),6)
+        self.assertEqual({r['population'] for r in a['pairs']},{7,11})
+        self.assertTrue(all(r['selected']==3 for r in a['pairs']))
+        self.assertNotIn(['A','C'],a['proteins'].values())
 
     def test_inclusive_alignment_overlap(self):
         r=classify('A','B',{'A':[domain(10,20)],'B':[domain(20,30)]})

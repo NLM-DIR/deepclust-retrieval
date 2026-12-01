@@ -17,18 +17,6 @@ class TopazCacheScopeTests(unittest.TestCase):
                 list(pool.map(lambda name:merge_inventory(path,name,dict(files=[])),['MAG1','MAG2']))
             self.assertEqual(set(merge_inventory(path)),{'MAG1','MAG2'})
 
-    def test_concurrent_jobs_download_one_annotation(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            cfg=dict(annotations_cache=tmp,timeout=[1,1],retry_delays_seconds=[])
-            entry=dict(id='file',attributes=dict(name='source.gff.gz',size=4,extra=dict(hashes={})),links=dict(download='https://example.invalid'))
-            response=MagicMock(status_code=200,content=b'data')
-            response.__enter__.return_value=response
-            with patch('scripts.deepclust.providers.catalogues.topaz_osf_resolve.requests.get',return_value=response) as fetch:
-                with ThreadPoolExecutor(max_workers=2) as pool:
-                    results=list(pool.map(lambda _:get(entry,cfg,threading.Event()),range(2)))
-            self.assertEqual(fetch.call_count,1)
-            self.assertEqual([item[0] for item in results],[b'data',b'data'])
-            self.assertEqual(sum(item[1] for item in results),1)
 
     def test_concurrent_jobs_preserve_each_others_mappings(self):
         with tempfile.TemporaryDirectory() as tmp:

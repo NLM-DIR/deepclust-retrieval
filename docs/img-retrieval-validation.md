@@ -1,10 +1,12 @@
 ---
 title: "DeepClust: tests and validation"
 author: "DeepClust retrieval project"
-date: "20 November 2026"
+date: "1 December 2026"
 ---
 
 # Scope and outcome
+
+The December 1 inventory contains 303 test methods across 88 modules. Python unittest discovery loaded 306 cases with no import errors. This was a discovery check. The complete suite was stopped before the cleanup, and no full post-cleanup run was performed. The cleanup removed 149 methods relative to the previous commit, including tests that substituted provider replies, worker output, or scheduler states. Local transport and cache checks exercise the implementation with controlled inputs. Historical fixture counts below describe their original runs.
 
 The shared-cache and MGnify recovery regression run passed 44 fixture tests.
 It checks that separate jobs reuse an explicitly supplied HTTP cache, that a
@@ -115,10 +117,12 @@ The regression suite includes historical project-file and restoration components
 
 # Reproducing the checks
 
-Use the repository environment, which contains the dependencies required by the IMG/VR fixtures:
+Set `DEEPCLUST_TEST_TMP_ROOT` to an existing writable directory on your VAST allocation. The suite creates temporary fixture databases there. NumPy, SciPy, Matplotlib, and NetworkX are included in the project requirements for plotting and graph tests. Run the full suite from the checkout root. To select only IMG fixtures, append `-p "test_img*.py"`.
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -p 'test_img*.py'
+TMPDIR="${DEEPCLUST_TEST_TMP_ROOT:?set a VAST fixture directory}" \
+  DEEPCLUST_TEST_TMP_ROOT="$DEEPCLUST_TEST_TMP_ROOT" \
+  .venv/bin/python -m unittest discover -s tests -v
 ```
 
 An earlier invocation with the system Python could not import two IMG/VR modules because PyArrow was absent. The complete suite was rerun in the repository environment and passed. That environment error was not a failed biological or mapping assertion.
@@ -132,7 +136,7 @@ For an authorized live test, supply the normal driver with explicit protein inpu
 
 The configuration and receipts for the completed live test are located by the canonical evidence record. To repeat the empty-cache test, use a new small test mapping database; do not remove production cache entries. To check reuse, repeat the same configuration and compare request logs and output checksums. Keep browser credentials out of Git and reports.
 
-# Full automated test inventory
+# Historical automated test inventory
 
 The following inventory lists every executed test, grouped by the component under test. Descriptions are readable forms of the test names. Exact method names, source paths and source checksums are preserved in the evidence record. Parameterized subcases are included within their parent test and are not counted as additional tests.
 

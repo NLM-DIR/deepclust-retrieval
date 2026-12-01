@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import random
 import shutil
+from contextlib import closing
 import sqlite3
 import subprocess
 import sys
@@ -56,7 +57,7 @@ class LoganBatchTests(unittest.TestCase):
             self.assertFalse(list((root/'cache').rglob('*.zst')))
             self.assertFalse((root/'cache/ERR00001/makeblastdb.log').exists())
             self.assertFalse((root/'out/workers').exists())
-            with sqlite3.connect(root/'candidates.sqlite') as db:
+            with closing(sqlite3.connect(root/'candidates.sqlite')) as db:
                 self.assertEqual(db.execute('SELECT count(*) FROM proteins').fetchone()[0],3)
                 best=json.loads(db.execute('SELECT best FROM proteins WHERE protein="SRC_ERR00001_2"').fetchone()[0])
                 self.assertEqual(best['qlen'],'121')

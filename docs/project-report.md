@@ -29,6 +29,8 @@ The workflow supports annotation-guided cluster discovery, representative or all
 
 ## Installation and software
 
+Set `DEEPCLUST_TEST_TMP_ROOT` to an existing writable directory on your VAST allocation. The suite creates temporary fixture databases there. NumPy, SciPy, Matplotlib, and NetworkX are included in the project requirements for plotting and graph tests.
+
 Repository entry points remain at the root. Provider implementations are under
 `scripts/deepclust/providers/`; acquisition, indexing, hashing, search, HMM,
 plotting, retrieval coordination and audit tools have separate directories.
@@ -2669,6 +2671,8 @@ proposed improvements from the implemented IMG annotation/cache work; no broad
 cache migration or new biological validation was performed.
 
 # 6. Validation and scientific interpretation
+
+The December 1 inventory contains 303 test methods across 88 modules. Python unittest discovery loaded 306 cases with no import errors. This was a discovery check. The complete suite was stopped before the cleanup, and no full post-cleanup run was performed. The cleanup removed 149 methods relative to the previous commit, including tests that substituted provider replies, worker output, or scheduler states. Local transport and cache checks exercise the implementation with controlled inputs. Historical fixture counts below describe their original runs.
 
 The checks below separate source identity, sequence integrity, occurrence
 completeness and translated-CDS agreement. They retain the actual scope of

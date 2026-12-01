@@ -2,6 +2,8 @@
 
 The root commands are stable user entry points. Maintained helpers are grouped below `scripts/deepclust/`; imports use their explicit package names. Each helper can still be run by its file path from any working directory.
 
+Register each thematic Python helper in `scripts/deepclust/layout.json` under its unique filename, with the path relative to `scripts/deepclust/`. The layout test checks this mapping against the checkout, including local untracked helpers.
+
 ## Repository at a glance
 
 ```text

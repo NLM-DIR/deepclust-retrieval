@@ -209,6 +209,8 @@ Implementation: [Python builder/reader](../scripts/deepclust/providers/mgnify/mg
 [configuration](../config/mgnify-sqlite-index.example.json).
 Existing fixture coverage is described in the [validation document](img-retrieval-validation.md).
 
+The bulk downloader checks the source identity and chunk size against its SQLite transfer journal before resuming. A mismatch closes the connection and raises an error so the existing transfer can be inspected.
+
 ## Original occurrence Parquet columns
 
 The original local file is retired; preserve this schema and pinned reacquisition

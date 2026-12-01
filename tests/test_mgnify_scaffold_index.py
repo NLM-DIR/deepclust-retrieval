@@ -1,3 +1,4 @@
+import gc
 import contextlib
 from collections import Counter
 import io
@@ -34,23 +35,24 @@ class ScaffoldIndexTests(unittest.TestCase):
         return cfg,records,receipt
 
     def test_thousands_of_ids_and_cross_block_duplicates_without_source_reads(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            cfg,records,receipt=self.fixture(Path(tmp))
-            self.assertEqual(receipt['source_rows'],len(records))
-            self.assertEqual(receipt['counts']['links'],len({(r['protein_id'],r['contig_id']) for r in records}))
-            for name,cols in index.TABLES.items():
-                self.assertEqual(pq.ParquetFile(Path(cfg['index'])/(name+'.parquet')).schema_arrow.names,cols)
-            fields=['protein_id',*index.TABLES['scaffolds']]
-            Path(cfg['metadata_file']).rename(Path(tmp)/'source_unavailable.parquet')
-            reader=index.ScaffoldIndex(cfg['index'])
-            wanted=[7,8,*range(100,3101),99999]
-            result,stats=reader.lookup(wanted)
-            for p in wanted:
-                self.assertEqual(Counter(tuple(r[c] for c in fields) for r in result[p]),
-                    Counter({tuple(r[c] for c in fields) for r in records if r['protein_id']==p}))
-            self.assertEqual(stats['source_metadata_blocks_read'],0)
-            self.assertEqual(result[99999],[])
-            self.assertLess(len(list(Path(tmp).rglob('*'))),20)
+        tmp = self.enterContext(tempfile.TemporaryDirectory())
+        self.addCleanup(gc.collect)
+        cfg,records,receipt=self.fixture(Path(tmp))
+        self.assertEqual(receipt['source_rows'],len(records))
+        self.assertEqual(receipt['counts']['links'],len({(r['protein_id'],r['contig_id']) for r in records}))
+        for name,cols in index.TABLES.items():
+            self.assertEqual(pq.ParquetFile(Path(cfg['index'])/(name+'.parquet')).schema_arrow.names,cols)
+        fields=['protein_id',*index.TABLES['scaffolds']]
+        Path(cfg['metadata_file']).rename(Path(tmp)/'source_unavailable.parquet')
+        reader=index.ScaffoldIndex(cfg['index'])
+        wanted=[7,8,*range(100,3101),99999]
+        result,stats=reader.lookup(wanted)
+        for p in wanted:
+            self.assertEqual(Counter(tuple(r[c] for c in fields) for r in result[p]),
+                Counter({tuple(r[c] for c in fields) for r in records if r['protein_id']==p}))
+        self.assertEqual(stats['source_metadata_blocks_read'],0)
+        self.assertEqual(result[99999],[])
+        self.assertLess(len(list(Path(tmp).rglob('*'))),20)
 
     def test_deduplicated_assembly_plan_preserves_proteins_and_missing_routes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -110,15 +112,16 @@ class ScaffoldIndexTests(unittest.TestCase):
 
     def test_metadata_adapter_no_source_parquet_or_http(self):
         from scripts.deepclust.retrieval import metadata_mapping as mapping
-        with tempfile.TemporaryDirectory() as tmp:
-            cfg,_,_=self.fixture(Path(tmp),[row(8,'one'),row(8,'two')])
-            Path(cfg['metadata_file']).unlink()
-            client=SimpleNamespace(json=Mock(side_effect=AssertionError('No HTTP permitted')))
-            settings={'scaffold_index':cfg['index']}
-            with contextlib.redirect_stdout(io.StringIO()):
-                result=mapping.mgnify(['Mgnify_MGYP000000000008'],settings,client,{},mapping._load('source_releases.json'))
-            self.assertEqual(len(result['Mgnify_MGYP000000000008']['records']),2)
-            client.json.assert_not_called()
+        tmp = self.enterContext(tempfile.TemporaryDirectory())
+        self.addCleanup(gc.collect)
+        cfg,_,_=self.fixture(Path(tmp),[row(8,'one'),row(8,'two')])
+        Path(cfg['metadata_file']).unlink()
+        client=SimpleNamespace(json=Mock(side_effect=AssertionError('No HTTP permitted')))
+        settings={'scaffold_index':cfg['index']}
+        with contextlib.redirect_stdout(io.StringIO()):
+            result=mapping.mgnify(['Mgnify_MGYP000000000008'],settings,client,{},mapping._load('source_releases.json'))
+        self.assertEqual(len(result['Mgnify_MGYP000000000008']['records']),2)
+        client.json.assert_not_called()
 
     def test_stage_resume_preserves_completed_scaffolds(self):
         with tempfile.TemporaryDirectory() as tmp:

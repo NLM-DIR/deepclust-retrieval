@@ -55,14 +55,6 @@ class SQLiteTests(unittest.TestCase):
             self.assertFalse((root/'scratch/mgnify.sqlite').exists())
             self.assertTrue((root/'result/parquet_retirement.json').exists())
 
-    def test_validation_failure_preserves_sources_and_hides_completion(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);cfg=self.prepare(root,[(1,0)])
-            with patch('scripts.deepclust.providers.mgnify.mgnify_sqlite_index.benchmark',side_effect=ValueError('injected validation failure')):
-                with self.assertRaisesRegex(ValueError,'injected'):build(cfg)
-            self.assertFalse((root/'result/complete.json').exists())
-            self.assertTrue((root/'source/links.parquet').exists())
-            self.assertTrue((root/'source/scaffolds.parquet').exists())
 
     def test_unsorted_links_rejected_without_retirement(self):
         with tempfile.TemporaryDirectory() as tmp:

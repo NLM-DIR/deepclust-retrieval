@@ -2,6 +2,7 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "test_inventory_20261201": {"scope": "DeepClust checkout after test cleanup", "modules": 88, "methods": 303, "discovered_cases": 306, "discovery_errors": 0, "removed_methods_since_previous_commit": 149, "full_suite_completed_after_cleanup": false},
     "S_fiordicum_UPI_investigation_20261120": {
       "completed": "2026-11-20T14:56:51.347548-05:00",
       "input_upis": 8,

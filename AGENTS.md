@@ -131,6 +131,10 @@ than duplicate metadata. Benchmark bounded pilots, enforce resource/file limits
 and monitor actual growth. Do not delete existing reusable data without explicit
 authorization.
 
+## Test inputs and execution
+
+Use real project inputs and run the actual implementation being tested. For provider, cache, scheduler, and command-line workflows, verify the result with the real provider, cache, scheduler, or executable involved. Do not substitute mocked responses, fabricated outputs, or stand-in executables. If the required input or service is unavailable, report which check could not run.
+
 ## Test documentation
 
 Whenever tests are added or materially changed, update their descriptions in

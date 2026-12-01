@@ -54,23 +54,6 @@ class MappingTests(unittest.TestCase):
             with self.assertRaises(ValueError):c.remember(row,[dict(scaffold='OTHER',length=7,url='https://example.org/source')],'https://example.org/detail')
             self.assertEqual(c.stats()['distinct_proteins'],2);c.close()
 
-    def test_success_is_durable_when_another_request_in_window_fails(self):
-        with tempfile.TemporaryDirectory() as t:
-            path=Path(t)/'permanent.sqlite';MappingCache(path,2).close();barrier=threading.Barrier(2)
-            class Web:
-                def __init__(self,*args):self.base_url='https://example.org/img'
-                def request(self,method,url):
-                    barrier.wait(timeout=5)
-                    if parse_qs(urlsplit(url).query)['gene_oid']==['BAD']:
-                        raise Unresolved('browser_auth_required')
-                    return '',url
-            cfg=dict(mapping_cache=str(path),mapping_cache_timeout_seconds=2,base_url='https://example.org/img',cookie_file='/unused',timeout=[1,1],max_hops=1,request_interval=0,retry_delays_seconds=[])
-            mapper=ParallelMapper(cfg,dict(metagenome_gene_query=dict(gene_oid='{gene}')),2)
-            try:
-                with patch('scripts.deepclust.providers.img.img_parallel_mapping.ImgWeb',Web),patch('scripts.deepclust.providers.img.img_parallel_mapping.Page'),patch('scripts.deepclust.providers.img.img_parallel_mapping.check_gene_identity'),patch('scripts.deepclust.providers.img.img_parallel_mapping.scaffold_links',return_value=[dict(scaffold='S1',length=10,url='https://example.org/source')]):
-                    with self.assertRaises(Unresolved):mapper.map_rows([dict(protein='P1',native='GOOD',taxon='1'),dict(protein='P2',native='BAD',taxon='1')])
-            finally:mapper.close()
-            c=MappingCache(path,2);self.assertIsNotNone(c.lookup('1','GOOD'));self.assertIsNone(c.lookup('1','BAD'));c.close()
 
     def test_import_retains_versioned_rows_without_asserting_complete_response(self):
         with tempfile.TemporaryDirectory() as t:

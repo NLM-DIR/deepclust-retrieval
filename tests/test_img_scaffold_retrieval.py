@@ -83,44 +83,6 @@ class ImgScaffoldTests(unittest.TestCase):
         with (self.root / name / 'protein_to_contig.tsv').open() as handle:
             return list(csv.DictReader(handle, delimiter='\t'))
 
-    def test_http_to_full_contig_cache_preserves_duplicates_and_sequence_then_offline_reuse(self):
-        session = WebFixture()
-        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=session):
-            status = run(self.args())
-        self.assertEqual((status['found_proteins'], status['full_contigs'], status['http_retrieved_scaffolds']), (1, 1, 1))
-        self.assertEqual(len(session.calls), 3)
-        self.assertEqual(session.calls[-1][0], 'post')
-        self.assertEqual([(r['qseqid'], r['bitscore'], r['sequence']) for r in self.rows()], [('q1', '42', 'MTEST'), ('q2', '51', 'MTEST')])
-        self.assertEqual(self.rows()[0]['img_contig_length'], '12')
-        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session') as factory:
-            status = run(self.args('offline', offline=True))
-        factory.return_value.request.assert_not_called()
-        self.assertEqual(status['found_proteins'], 1)
-        self.assertTrue((self.root / 'offline/full_contigs.fna').read_text().endswith(DNA + '\n'))
-
-    def test_all_one_to_many_scaffolds_preserved(self):
-        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=WebFixture(multiple=True)):
-            status = run(self.args())
-        self.assertEqual((status['found_proteins'], status['full_contigs'], status['mapping_rows']), (1, 2, 4))
-        self.assertEqual({r['img_contig_id'] for r in self.rows()}, {'contig1', 'contig2'})
-
-    def test_short_cds_is_rejected_and_not_cached_as_full_scaffold(self):
-        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=WebFixture(short=True)):
-            status = run(self.args())
-        self.assertEqual(status['found_proteins'], 0)
-        self.assertEqual(self.rows()[0]['img_status'], 'partial_scaffold_export')
-        self.assertEqual(list((self.root / 'cache/scaffolds/objects').iterdir()), [])
-
-    def test_authentication_failure_stops_network_batch_and_prepares_workspace_file(self):
-        self.input.write_text('qseqid\tsseqid\nq1\t' + GENE + '\nq2\tGa0000001_gene2\n')
-        session = WebFixture(challenge=True)
-        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=session):
-            status = run(self.args())
-        self.assertEqual(len(session.calls), 1)
-        self.assertEqual(status['counts'], {'browser_auth_required': 2})
-        batch = self.root / 'out/workspace_gene_sets/batch_000001.tsv'
-        self.assertIn(TAXON + ' assembled ' + GENE, batch.read_text())
-        self.assertEqual(status['genes_ready_for_workspace_export'], 2)
 
     def test_official_gff_and_full_fasta_export_imports_without_network(self):
         gff = self.root / 'export.gff'
@@ -182,48 +144,12 @@ class ImgScaffoldTests(unittest.TestCase):
             cache.get('r1', TAXON, GENE)
         cache.db.close()
 
-    def test_globally_unique_numeric_gene_resolves_taxon_and_reuses_cache(self):
-        self.input.write_text('qseqid\tsseqid\nq1\t1234567890\n')
-        session = WebFixture()
-        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session', return_value=session):
-            status = run(self.args(taxon_id=None))
-        self.assertEqual(status['found_proteins'], 1)
-        self.assertIn('section=GeneDetail', session.calls[0][1])
-        with patch('scripts.deepclust.providers.img.img_scaffold_web.requests.Session') as factory:
-            status = run(self.args('numeric_offline', taxon_id=None, offline=True))
-        factory.return_value.request.assert_not_called()
-        self.assertEqual(status['found_proteins'], 1)
 
     def test_resume_rejects_changed_release_or_input(self):
         run(self.args(mode='prepare'))
         with self.assertRaisesRegex(ValueError, 'identical input'):
             run(self.args(mode='prepare', resume=True, release='changed_release'))
 
-    def test_login_http_200_foreign_redirect_and_partial_window_are_rejected(self):
-        session = WebFixture()
-        web = ImgWeb(BASE, None, 1, 3, source_setting('img_scaffold_retrieval.py', 'queries'), 0, session)
-        response = SimpleNamespace(status_code=200, text='<input name="jgi_sso">JGI ORCID Sign In', headers={}, url=BASE, close=lambda: None)
-        with patch.object(session, 'request', return_value=response):
-            with self.assertRaises(Unresolved) as error:
-                web.request('get', BASE)
-        self.assertEqual(error.exception.reason, 'browser_auth_required')
-        with self.assertRaises(Unresolved) as error:
-            web.request('get', 'https://elsewhere.invalid/download')
-        self.assertEqual(error.exception.reason, 'external_redirect')
-        page = Page('<form method="post"><input name="start_coord" value="4"><input name="end_coord" value="9"><input type="submit" name="x" value="Fasta Nucleic Acid File"></form>')
-        with self.assertRaises(Unresolved) as error:
-            export_control(page, BASE, 12)
-        self.assertEqual(error.exception.reason, 'partial_scaffold_export')
-
-    def test_javascript_openid_redirect_requires_browser_authentication(self):
-        session = WebFixture()
-        web = ImgWeb(BASE, None, 1, 3, source_setting('img_scaffold_retrieval.py', 'queries'), 0, session)
-        text = "<script>window.open('https://auth.jgi.doe.gov/auth/realms/jgi-web/protocol/openid-connect/auth/?client_id=jgi-img&state=private-example', '_self');</script>"
-        response = SimpleNamespace(status_code=200, text=text, headers={}, url=BASE, close=lambda: None)
-        with patch.object(session, 'request', return_value=response):
-            with self.assertRaises(Unresolved) as error: web.request('get', BASE)
-        self.assertEqual(error.exception.reason, 'browser_auth_required')
-        self.assertNotIn('private-example', error.exception.detail)
 
     def test_cookie_file_is_private_and_invalid_contents_are_not_in_error(self):
         cookies = self.root / 'cookies.txt'
@@ -247,18 +173,6 @@ class ImgScaffoldTests(unittest.TestCase):
                 web.request('get', BASE + '?' + query)
             self.assertEqual(error.exception.reason, 'taxon_required')
         self.assertEqual(session.calls, [])
-
-    def test_http_200_embedded_server_failure_is_not_a_missing_gene(self):
-        session = WebFixture()
-        web = ImgWeb(BASE, None, 1, 3, source_setting('img_scaffold_retrieval.py', 'queries'), 0, session)
-        text = ('<html>Status: 500\nContent-type: text/html\n<h1>Software error:</h1>'
-                '<pre>DBD::Pg::st execute failed: private-backend-detail</pre></html>')
-        response = SimpleNamespace(status_code=200, text=text, headers={}, url=BASE, close=lambda: None)
-        with patch.object(session, 'request', return_value=response):
-            with self.assertRaises(Unresolved) as error:
-                web.request('get', BASE)
-        self.assertEqual(error.exception.reason, 'server_application_error')
-        self.assertNotIn('private-backend-detail', error.exception.detail)
 
 
 if __name__ == '__main__':

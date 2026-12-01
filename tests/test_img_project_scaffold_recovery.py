@@ -28,17 +28,6 @@ class ProjectScaffoldRecoveryTests(unittest.TestCase):
             path.write_text('>scaffold42\nACGTNNAC\n>Ga1_42\nACGTNNAC\n')
             with self.assertRaisesRegex(ValueError,'Duplicate'):extract(path,entries)
 
-    def test_verified_scaffold_alias_is_permanent_and_conflicts_stop_before_reuse(self):
-        class Web:
-            calls=0
-            def request(self,method,url):
-                self.calls+=1
-                return '<table><tr><td>Scaffold ID</td><td>Ga1_42</td></tr><tr><td>Original Scaffold ID</td><td>scaffold42</td></tr><tr><td>Sequence Length (bp)</td><td>8</td></tr></table>',url
-        with tempfile.TemporaryDirectory() as directory:
-            entry=dict(taxon='1',scaffold='Ga1_42',length=8,detail_url='https://example.org/detail')
-            web=Web();first=metadata(web,entry,Path(directory));self.assertEqual(first['original_id'],'scaffold42')
-            self.assertEqual(metadata(web,entry,Path(directory)),first);self.assertEqual(web.calls,1)
-            with self.assertRaisesRegex(ValueError,'Conflicting'):metadata(web,dict(entry,length=9),Path(directory))
 
     def test_resume_rejects_changed_configuration_without_overwriting_request(self):
         with tempfile.TemporaryDirectory() as directory:

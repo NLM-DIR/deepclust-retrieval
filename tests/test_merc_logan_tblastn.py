@@ -21,24 +21,6 @@ class MercLoganTest(unittest.TestCase):
         # Format: NCBI seqdbtax.cpp, CTaxDBFileInfo / CSeqDBTaxInfo.
         install_taxonomy_fixture(self)
 
-    def test_complete_owned_download_reused_after_interrupted_build(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp);original=root/'source.fa';original.write_text('>ERR00001_7\nACGTACGTACGT\n')
-            cache=root/'cache';run=cache/'ERR00001';run.mkdir(parents=True)
-            compressed=run/'ERR00001.contigs.fa.zst.partial'
-            subprocess.run(['zstd','-q',str(original),'-o',str(compressed)],check=True)
-            response=MagicMock();response.headers={'Content-Length':str(compressed.stat().st_size),'ETag':'fixture'}
-            response.__enter__.return_value=response
-            execute=prototype.execute
-            def guard(command,**kwargs):
-                if command[0]=='curl':raise AssertionError('Complete archive downloaded again')
-                return execute(command,**kwargs)
-            args=SimpleNamespace(cache=cache,existing_contigs=None,verify_cache=True)
-            with patch('requests.head',return_value=response),patch.object(prototype,'execute',side_effect=guard):
-                _,_,reused=prototype.prepare_database(args,'ERR00001',{})
-            self.assertFalse(reused)
-            self.assertTrue((run/'database.json').exists())
-            self.assertFalse(compressed.exists(),'Owned archive is deleted only after validation')
 
     def test_explicit_run_for_original_protein_identifier(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -51,25 +33,6 @@ class MercLoganTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'must be an SRR'):prototype.select_protein(table,protein,'SRS1')
             with self.assertRaisesRegex(ValueError,'conflicts'):prototype.select_protein(table,'MERC_ERR00001_1','SRR123')
 
-    def test_validation_failure_reports_reason_and_preserves_source(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp);source=root/'source.fa';source.write_text('>ERR00001_7\nACGTACGTACGT\n')
-            compressed=root/'source.fa.zst'
-            subprocess.run(['zstd','-q',str(source),'-o',str(compressed)],check=True)
-            args=SimpleNamespace(cache=root/'cache',existing_contigs=compressed,verify_cache=True)
-            execute=prototype.execute
-            def fail_validation(command,**kwargs):
-                if command[0]=='blastdbcheck':
-                    kwargs['stdout'].write('fixture: corrupt sequence index\n')
-                    raise subprocess.CalledProcessError(1,command)
-                return execute(command,**kwargs)
-            with patch.object(prototype,'execute',side_effect=fail_validation):
-                with self.assertRaisesRegex(RuntimeError,'fixture: corrupt sequence index'):
-                    prototype.prepare_database(args,'ERR00001',{})
-            self.assertTrue(compressed.exists())
-            self.assertFalse((args.cache/'ERR00001/database.json').exists())
-            self.assertFalse((args.cache/'ERR00001/db').exists())
-            self.assertIn('corrupt sequence index',(args.cache/'ERR00001/blastdbcheck.log').read_text())
 
     def test_full_contig_then_database_only_reuse_without_network(self):
         with tempfile.TemporaryDirectory() as temp:

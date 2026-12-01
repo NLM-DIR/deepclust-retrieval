@@ -57,42 +57,4 @@ class MissingFastaTests(unittest.TestCase):
             result=read_export_result(path,ENTRIES,[MESSAGE]);self.assertFalse(result);self.assertEqual(len(result.unavailable),2)
 
 
-    def test_direct_resume_preserves_positive_dna_and_missing_report(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);cfg=config(root)
-            class Web:
-                def __init__(self,*a):self.base_url=cfg['base_url']
-                def request(self,*a):raise AssertionError('Mocked exports must never read the cart')
-            result=ScaffoldSequences({('1','S0'):'ACGT'},unavailable={('1','S1'):MISSING})
-            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web),patch('scripts.deepclust.providers.img.download_img_scaffolds.export_existing',return_value=result):
-                state=download(cfg)
-            self.assertEqual((state['downloaded_scaffolds'],state['unavailable_scaffolds'],state['processed_scaffolds']),(1,1,2))
-            out=Path(cfg['output']);self.assertEqual(verified_entries(out,ENTRIES)[0],[ENTRIES[0]])
-            self.assertEqual(len(load_report(cfg['missing_fasta_report'])),1)
-            self.assertFalse((out/'cart_cleanup_verified.json').exists())
-            receipt=json.loads((out/'download_verified.json').read_text())
-            self.assertFalse(receipt['all_snapshot_ids_and_full_lengths_verified']);self.assertTrue(receipt['all_snapshot_ids_accounted_for'])
-            with patch('scripts.deepclust.providers.img.download_img_scaffolds.ImgWeb',Web),patch('scripts.deepclust.providers.img.download_img_scaffolds.export_existing',side_effect=AssertionError('Already processed records must not be fetched again')):
-                resumed=download(cfg)
-            self.assertEqual((resumed['downloaded_scaffolds'],resumed['unavailable_scaffolds']),(1,1))
-            self.assertEqual(len(load_report(cfg['missing_fasta_report'])),1)
-
-    def test_isolated_worker_preserves_partial_valid_response(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);cfg=config(root);Path(cfg['output']).mkdir()
-            cfg.update(export_python=sys.executable,export_timeout_seconds=20)
-            class Web:
-                def __init__(self,*a):self.base_url=cfg['base_url']
-                def request(self,method,url,fields=()):
-                    if method=='post':return MIXED,url
-                    return '<form method="post"><input name="export_type" value="fna-scaffold"><input type="submit" name="_section_ScaffoldCart_exportFasta" value="Fasta"></form>',url
-            def child(command,**kwargs):
-                job=json.loads(Path(command[-1]).read_text())
-                with patch('scripts.deepclust.providers.img.img_scaffold_export_worker.ImgWeb',Web):export_worker(job)
-                return types.SimpleNamespace(returncode=0)
-            with patch('scripts.deepclust.providers.img.download_img_scaffolds.subprocess.run',side_effect=child):result=fetch_isolated(cfg,ENTRIES)
-            self.assertEqual(result,{('1','S0'):'ACGT'});self.assertEqual(set(result.unavailable),{('1','S1')})
-
-
-
 if __name__=='__main__':unittest.main()

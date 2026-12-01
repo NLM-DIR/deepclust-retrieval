@@ -36,37 +36,6 @@ class ParentProjectTests(unittest.TestCase):
                 w=csv.writer(f,delimiter='\t');w.writerow(fields);w.writerows([['p1','Ga','proviral_region','1','Ga1_gene1','3301'],['p2','Ga','proviral_region','1','Ga1_gene2','3301'],['p3','legacy','proviral_region','1','old_gene','3302']])
             _,rows,projects=target_rows(p,{'Ga','numeric'});self.assertEqual(len(rows),2);self.assertEqual(projects,{'Ga1':{'taxon':'3301','proteins':{'p1','p2'}}})
 
-class ParentWorkerContractTests(unittest.TestCase):
-    def test_ready_projects_download_when_restoration_auth_fails_and_resume_uses_cache(self):
-        import contextlib,io,hashlib
-        from unittest.mock import patch
-        import scripts.deepclust.providers.imgvr.acquire_imgvr_parent_projects as worker
-        class Response:
-            status_code=200;headers={}
-            def __init__(self,data=None,content=b''):self.data=data;self.content=content
-            def json(self):return self.data
-            def raise_for_status(self):pass
-            def iter_content(self,_):yield self.content
-            def close(self):pass
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);work=root/'work';token=root/'token';token.write_text('fixture-opaque-token');hits=root/'input.tsv';events=[];payload={}
-            fields=['member_id','imgvr_identifier_class','imgvr_sequence_kind','imgvr_exported','imgvr_native_gene','imgvr_taxon','imgvr_original_scaffold']
-            with hits.open('w') as f:
-                w=csv.writer(f,delimiter='\t');w.writerow(fields)
-                for n in [1,2]:w.writerow([f'Ga{n}_gene1','Ga','proviral_region','1',f'Ga{n}_gene1',f'330{n}',f'contig{n}'])
-            config={'input':str(hits),'identifier_classes':['Ga','numeric'],'cache':str(root/'cache'),'token_file':str(token),'workdir':str(work),'inventory_url':'https://files.jgi.doe.gov/img_file_list/','download_base_url':'https://files-download.jgi.doe.gov/download_files/','inventory_timeout':[1,1],'inventory_attempts':1,'inventory_retry_seconds':.01,'poll_seconds':.01,'retry_seconds':.01,'max_wait_hours':1};cfg=root/'job.json';cfg.write_text(json.dumps(config))
-            def get(url,**kw):
-                if 'img_file_list' in url:
-                    n=int(kw['params']['img_taxon_oid'][-1]);events.append(('inventory',n));items=[]
-                    for role in ['gff','fna']:
-                        data=(f'contig{n}\tx\tCDS\t1\t12\t.\t+\t0\tID=Ga{n}_gene1\n' if role=='gff' else f'>contig{n}\nATGAAATTTCCC\n').encode();fid=f'{n}.{role}';payload[fid]=data
-                        items.append({'_id':fid,'file_name':f'{n}.assembled.{role}','file_size':len(data),'md5sum':hashlib.md5(data).hexdigest(),'file_status':'RESTORED','metadata':{'img':{'analysis_project_id':f'Ga{n}','taxon_oid':f'330{n}'}}})
-                    return Response({'organisms':[{'id':f'org{n}','top_hit':{'_id':f'top{n}'},'files':items,'file_total':2}]})
-                fid=url.rstrip('/').split('/')[-1];events.append(('download',fid));return Response(content=payload[fid])
-            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=get),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('scripts.deepclust.providers.img.img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
-            state=json.loads((work/'status.json').read_text());self.assertEqual(state['stage'],'complete');self.assertEqual(state['parent_extraction']['exact_original_scaffold_proteins'],2);self.assertEqual(events[:2],[('inventory',1),('inventory',2)])
-            with patch.object(sys,'argv',['worker','--config',str(cfg)]),patch.object(worker.requests,'get',side_effect=AssertionError('Unexpected second download')),patch.object(worker,'restore',side_effect=PermissionError('fixture archive auth')),patch('scripts.deepclust.providers.img.img_project_cache.ProjectCache.index_project',side_effect=AssertionError('Whole-project indexing forbidden')),contextlib.redirect_stdout(io.StringIO()):worker.main()
-            state=json.loads((work/'status.json').read_text());self.assertEqual(state['stage'],'complete');self.assertEqual(state['parent_extraction']['exact_original_scaffold_proteins'],2)
 
 class ParentBundleSourceTests(unittest.TestCase):
     def test_full_bundle_selects_functional_annotation_without_indexing(self):

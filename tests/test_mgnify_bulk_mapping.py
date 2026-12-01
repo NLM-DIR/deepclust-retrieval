@@ -3,6 +3,7 @@ import csv
 import http.server
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import sys
 import tempfile
@@ -101,7 +102,7 @@ class BulkMappingTests(unittest.TestCase):
             # Simulate a crash with the last segment uncommitted and incomplete.
             partial = Path(str(result) + '.partial')
             result.rename(partial)
-            with sqlite3.connect(cache / 'metadata_download.sqlite') as db:
+            with closing(sqlite3.connect(cache / 'metadata_download.sqlite')) as db, db:
                 last = db.execute('SELECT MAX(start) FROM chunks').fetchone()[0]
                 db.execute('DELETE FROM chunks WHERE start=?', (last,))
             with partial.open('r+b') as handle:
@@ -118,42 +119,6 @@ class BulkMappingTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join()
-
-    def test_exact_mapping_multiple_occurrences_absence_and_resume(self):
-        proteins = self.root / 'proteins.tsv'
-        proteins.write_text('protein_id\nMgnify_MGYP000000000007\nMgnify_MGYP000000000017\nMgnify_MGYP000000000999\n')
-        (self.root / 'hits.tsv').write_text('qseqid\tsseqid\tbitscore\tmember_id\tmember_sequence\n'
-            'query\toriginal_subject\t123\tMgnify_MGYP000000000007\tAASEQ\n'
-            'query\tother_subject\t12\tMgnify_MGYP000000000999\tBBSEQ\n')
-        receipt = bulk.build_mapping(self.root, self.source, proteins)
-        self.assertEqual((receipt['found'], receipt['not_found']), (2, 1))
-        with (self.root / 'bulk_occurrences.tsv').open() as handle:
-            rows = list(csv.DictReader(handle, delimiter='\t'))
-        self.assertEqual(len(rows), 3)
-        self.assertEqual({r['protein_id'] for r in rows}, {'7', '17'})
-        with (self.root / 'hits_with_bulk_occurrences.tsv').open() as handle:
-            hits = list(csv.DictReader(handle, delimiter='\t'))
-        self.assertEqual(len(hits), 3)
-        self.assertEqual([r['sseqid'] for r in hits], ['original_subject', 'original_subject', 'other_subject'])
-        self.assertEqual(hits[0]['member_sequence'], 'AASEQ')
-        self.assertEqual(hits[-1]['mgnify_mapping_status'], 'not_found_in_release')
-        self.assertEqual(len(common.mgnify_bulk_locations(self.root, 'MGYP000000000007')), 2)
-        self.assertEqual(common.mgnify_bulk_locations(self.root, 'MGYP000000000999'), [])
-        self.assertIsNone(common.mgnify_bulk_locations(self.root, 'MGYP000000000123'))
-        bulk.build_mapping(self.root, self.source, proteins)
-        with (self.root / 'bulk_occurrences.tsv').open() as handle:
-            self.assertEqual(len(list(csv.DictReader(handle, delimiter='\t'))), 3)
-        class Client:
-            def json(self, url):
-                if '/proteins/' in url:
-                    raise AssertionError('Bulk lookup unexpectedly used representative API')
-                return {'data': [{'id': 'MGYAfixture', 'attributes': {'pipeline-version': '5.0'}}]}
-            def text(self, url):
-                return '>' + url.rsplit('/', 1)[1] + '\nACGTACGTACGT\n'
-        records = common.resolve_mgnify(Client(), 'Mgnify_MGYP000000000007', 'AA', self.root)
-        self.assertEqual({r['nucleotide_id'] for r in records}, {'a', 'c'})
-        self.assertTrue(all(len(r['sequence']) == 12 for r in records))
-        self.assertTrue(all(r['evidence'] == 'MGnify_release_exact_accession_occurrence' for r in records))
 
 
 if __name__ == '__main__':

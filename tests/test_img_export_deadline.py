@@ -11,24 +11,6 @@ from scripts.deepclust.common.nucleotide_common import Unresolved
 
 
 class DeadlineTests(unittest.TestCase):
-    def test_timeout_is_retried_and_validated_before_acceptance(self):
-        with tempfile.TemporaryDirectory() as t:
-            root=Path(t);cfg=dict(output=str(root),export_python=sys.executable,export_timeout_seconds=2,retry_delays_seconds=[30])
-            entries=[dict(taxon='1',scaffold='S',length=4)]
-            def recovered(argv,**kwargs):
-                request=json.loads(Path(argv[-1]).read_text())
-                Path(request['export_output']).write_text('>1|S\nACGT\n')
-                return SimpleNamespace(returncode=0)
-            with patch('scripts.deepclust.providers.img.download_img_scaffolds.subprocess.run',side_effect=[subprocess.TimeoutExpired('export',2),recovered]) as run,patch('scripts.deepclust.providers.img.download_img_scaffolds.time.sleep') as sleep:
-                # Mock's callable side effects need explicit dispatch.
-                calls=[0]
-                def dispatch(argv,**kwargs):
-                    calls[0]+=1
-                    if calls[0]==1:raise subprocess.TimeoutExpired('export',2)
-                    return recovered(argv,**kwargs)
-                run.side_effect=dispatch
-                self.assertEqual(fetch_isolated(cfg,entries),{('1','S'):'ACGT'})
-                self.assertEqual(run.call_count,2);sleep.assert_called_once_with(30)
 
     def test_actual_stalled_http_process_is_terminated_by_deadline(self):
         reached=threading.Event()

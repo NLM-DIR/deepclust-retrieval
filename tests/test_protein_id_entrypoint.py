@@ -46,28 +46,6 @@ class ProteinIdEntrypointTests(unittest.TestCase):
             self.assertIn('configured MGnify metadata release',row['reason'])
             cache.close()
 
-    def test_mgnify_cached_snapshot_is_reused_only_for_matching_release(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);protein='Mgnify_MGYP000000000001';ids=root/'ids.txt';ids.write_text(protein+'\n')
-            sources=root/'sources.json';sources.write_text(json.dumps({'mgnify_bulk_mapping.py':{'RELEASE':'fixture_release'}}))
-            config=root/'config.json';config.write_text(json.dumps(dict(contact_email='fixture@example.org',
-                max_parallel_providers=1,progress_seconds=1,full_record_kinds=['full_assembly_contig'],
-                sources_file=str(sources),providers={'mgnify':{}})))
-            cache=entry.Cache(root/'cache/protein_nucleotide.sqlite');sequence='ACGT'
-            record=dict(nucleotide_id='contig',length=4,sha256=hashlib.sha256(sequence.encode()).hexdigest(),
-                        sequence_kind='full_assembly_contig',metadata_release='fixture_release')
-            cache.put('mgnify',protein,record,sequence)
-            cache.save_outcome('mgnify',protein,dict(status='downloaded',reason=''),scope='fixture_release');cache.close()
-            args=['--input',str(ids),'--config',str(config),'--cache',str(root/'cache'),'--output',str(root/'first')]
-            with patch.object(entry,'run_provider',side_effect=AssertionError('Matching release must use cache')):
-                self.assertEqual(entry.main(args),0)
-            sources.write_text(json.dumps({'mgnify_bulk_mapping.py':{'RELEASE':'different_release'}}))
-            args[-1]=str(root/'second')
-            with patch.object(entry,'run_provider',return_value=dict(status='blocked',reason='fixture',steps=[])) as worker:
-                self.assertEqual(entry.main(args),0)
-            self.assertEqual(worker.call_count,1)
-            report=json.loads((root/'second/report.json').read_text())
-            self.assertEqual(report['providers']['mgnify']['incomplete'],1)
 
     def test_distinct_occurrences_on_same_contig_survive_cache_reuse(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -264,15 +242,6 @@ class ProteinIdEntrypointTests(unittest.TestCase):
             self.assertEqual({r['status'] for r in missing},{'partially_downloaded','full_record_unavailable'})
             cache.close()
 
-    def test_accession_only_nr_still_uses_authoritative_mapping(self):
-        import scripts.deepclust.common.nucleotide_common as common
-        class Client:
-            def text(self,url):
-                return '<GBSet><GBSeq><GBSeq_accession-version>ABC12345.1</GBSeq_accession-version><GBSeq_sequence>maaa</GBSeq_sequence><GBQualifier><GBQualifier_name>coded_by</GBQualifier_name><GBQualifier_value>AB123456.1:1..12</GBQualifier_value></GBQualifier></GBSeq></GBSet>'
-        result=common.map_nr_public(Client(),'NR_ABC12345.1',None)
-        self.assertEqual(result[0]['nucleotide_accession'],'AB123456.1')
-        self.assertEqual(result[0]['evidence'],'NCBI_protein_coded_by')
-        with self.assertRaises(common.Unresolved):common.map_nr_public(Client(),'NR_ABC12345.1','MKKK')
 
     def test_imgvr_collection_checks_context_and_ambiguity(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -290,17 +259,6 @@ class ProteinIdEntrypointTests(unittest.TestCase):
             row['imgvr_taxon_ambiguous']='1';table()
             with self.assertRaisesRegex(ValueError,'Ambiguous'):entry.collect('jgi',{'P1'},plan,root,cache)
             cache.close()
-
-    def test_accession_only_mgnify_returns_full_record_without_translation(self):
-        import scripts.deepclust.common.nucleotide_common as common
-        location=dict(assembly_accession='ERZ1',contig_name='C1',start=2,end=3)
-        class Client:
-            def json(self,url):return dict(sequence='M',study_assembly_contigs=[location])
-            def text(self,url):return '>C1\nACGTACGT\n'
-        with patch('scripts.deepclust.common.nucleotide_common.mgnify_bulk_locations',return_value=None),patch('scripts.deepclust.common.nucleotide_common.mgnify_pages',return_value=[dict(id='MGYA1',attributes={'pipeline-version':'5.0'})]):
-            result=common.resolve_mgnify(Client(),'MGYP000001',None,Path('/unused'))
-            self.assertEqual(result[0]['sequence'],'ACGTACGT')
-            with self.assertRaises(common.Unresolved):common.resolve_mgnify(Client(),'MGYP000001','WRONG',Path('/unused'))
 
 
 if __name__=='__main__':unittest.main()
