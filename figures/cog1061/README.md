@@ -34,8 +34,7 @@ branch lengths and vertical order follows the Newick tree. Dotted guides align
 leaves and protein-name labels; they do not represent branch length. Each leaf
 has its own labeled row in a scrollable viewport. The three negative branches extend backward
 rather than being altered. The root is arbitrary. Users can
-zoom and pan, filter or color taxa, and hover on a branch to see the FastME
-length. A compact unlabeled overview shows the full tree and its taxonomic color
+zoom and pan, and filter or color taxa. A compact unlabeled overview shows the full tree and its taxonomic color
 distribution; clicking it navigates the scrollable main view. Click leaves to
 select multiple domain entries and open their extracted sequences in the COBALT
 input page. Each FASTA header includes its domain entry ID, protein name, and
@@ -52,7 +51,7 @@ multiple COGs assigned to that protein, while separate boxes indicate different
 proteins or different COG assignment sets. The 11 positions run from five
 preceding to five following protein-coding genes in the central protein's
 transcriptional direction. Colors identify COGs; gray indicates no COG2024
-assignment. Hovering shows the COG description, occurrence count and up to
+assignment. Pausing the pointer over a box shows the COG description, occurrence count and up to
 eight example locations. Locations and assignments come from the official
 COG2024 gene and assignment tables; they are not a new homology search.
 `scripts/deepclust/plots/cog1061_neighborhoods.py` builds the consolidated
