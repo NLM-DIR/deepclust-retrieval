@@ -6,6 +6,7 @@ from Bio import Phylo
 
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('tree','proteins','domain-fasta','template','output','fastme-info','fastme-log'):p.add_argument('--'+name,type=Path,required=True)
+p.add_argument('--neighborhoods',type=Path)
 p.add_argument('--overwrite',action='store_true');a=p.parse_args()
 if a.output.exists() and not a.overwrite:raise FileExistsError(a.output)
 proteins=json.loads(a.proteins.read_text());by_id={p['id']:p for p in proteins}
@@ -40,9 +41,14 @@ if seen!=set(by_id):raise ValueError('Tree leaves do not match input domains')
 # y follows Newick leaf order. The root is arbitrary, as in the source tree.
 data[0]['x']=0.0
 for parent,child,length in edges:data[child]['x']=data[parent]['x']+length
+neighborhoods=json.loads(a.neighborhoods.read_text()) if a.neighborhoods else {'neighborhoods':{},'cog_names':{}}
 leaf_position=0
 for v in data:
- if v['id'] is not None:v['y']=leaf_position;leaf_position+=1
+ if v['id'] is not None:
+  v['neighborhoods']=neighborhoods['neighborhoods'].get(v['source_protein_id'],[])
+  rows=max(1,len(v['neighborhoods']))
+  v['y']=leaf_position+(rows-1)/2
+  leaf_position+=rows
 for v in reversed(data):
  if v['id'] is None:
   child_y=[data[i]['y'] for i in v['children']]
@@ -50,7 +56,7 @@ for v in reversed(data):
 neg=sum(e[2]<0 for e in edges);zero=sum(e[2]==0 for e in edges)
 match=re.search(r'Explained variance\s*:\s*([0-9.]+)',a.fastme_info.read_text())
 if match is None:raise ValueError('FastME explained variance not found')
-payload={'nodes':data,'edges':edges,'leaves':len(seen),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
+payload={'nodes':data,'edges':edges,'leaves':len(seen),'total_rows':leaf_position,'cog_names':neighborhoods.get('cog_names',{}),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
 t=a.template.read_text();marker='__TREE_DATA__'
 if t.count(marker)!=1:raise ValueError('Template marker error')
 t=t.replace(marker,json.dumps(payload,separators=(',',':'),ensure_ascii=True).replace('</','<\\/'));a.output.write_text(t)

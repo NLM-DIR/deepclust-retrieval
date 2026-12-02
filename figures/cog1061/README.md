@@ -44,6 +44,17 @@ submitted manually there. Internal junctions are not
 proteins. The tree is a fit to score-derived distances, not an alignment-based
 phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_html.py`.
 
+The tree also shows COG2024 gene neighborhoods to the right of its labels.
+Each row represents a genomic occurrence of the source protein; multiple
+occurrences are shown separately. The 11 positions run from five preceding to
+five following protein-coding genes in the central protein's transcriptional
+direction. Colors group the first assigned COG; gray indicates no COG2024
+assignment. Hovering shows all assignments and gene coordinates. Locations
+and assignments come from the official COG2024 gene and assignment tables;
+they are not a new homology search. Contig boundaries can yield fewer than
+five neighbors. `scripts/deepclust/plots/cog1061_neighborhoods.py` builds the
+consolidated neighborhood data used by the HTML builder.
+
 The FastME HTML's **Protein or domain accession list** accepts an arbitrary
 list separated by spaces, commas, semicolons or newlines. **Mark list** marks
 all matching leaves, reporting accessions not found in the tree; a protein with
