@@ -48,7 +48,9 @@ Each tree entry has one row; for each position, COG assignments from all
 genomic locations are shown side by side. Each outlined box represents a
 protein and its set of COG assignments: several colors inside one box indicate
 multiple COGs assigned to that protein, while separate boxes indicate different
-proteins or different COG assignment sets. The 11 positions run from five
+proteins. For each protein accession, its COGs are the union of the COG2024
+assignments across genomes. This union is displayed at every occurrence,
+including genome locations without their own explicit assignment. The 11 positions run from five
 preceding to five following protein-coding genes in the central protein's
 transcriptional direction. Colors identify COGs; gray indicates no COG2024
 assignment. Pausing the pointer over a box shows the COG description, occurrence count and up to

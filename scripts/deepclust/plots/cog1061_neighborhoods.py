@@ -77,17 +77,16 @@ def main():
     for group in anchors.values():
         for anchor in group:
             for _,_,g in anchor['before'] + anchor['after']:
-                lookup.add((g['assembly'],g['gene'],g['protein']))
-            lookup.add((anchor['assembly'],anchor['gene'],anchor['protein']))
-    print('Looking up COGs for',len(lookup),'distinct gene/assembly/protein keys',flush=True)
-    cog = collections.defaultdict(list)
+                lookup.add(g['protein'])
+            lookup.add(anchor['protein'])
+    print('Looking up COGs for',len(lookup),'distinct protein accessions',flush=True)
+    cog = collections.defaultdict(set)
     with open(a.assignments, newline='') as f:
         for row in csv.reader(f):
             if len(row)<7:
                 raise ValueError('Unexpected assignment row')
-            key=(row[1],row[0],row[2])
-            if key in lookup and row[6] not in cog[key]:
-                cog[key].append(row[6])
+            if row[2] in lookup:
+                cog[row[2]].add(row[6])
     with urllib.request.urlopen(a.definitions_url, timeout=60) as response:
         definitions={row[0]:row[2] for row in csv.reader((line.decode('utf-8') for line in response),delimiter='\t') if len(row)>=3}
     result=collections.defaultdict(list)
@@ -100,7 +99,7 @@ def main():
             index=neighborhood.index(anchor)
             entries=[]
             for j,g in enumerate(neighborhood):
-                ids=cog.get((g['assembly'],g['gene'],g['protein']),[])
+                ids=sorted(cog.get(g['protein'],()))
                 entries.append({**g,'offset':j-index,'cogs':ids})
             result[anchor['protein']].append({'assembly':anchor['assembly'],'nucleotide':anchor['nucleotide'],'gene':anchor['gene'],'genes':entries})
     with open(a.output,'w') as f:
