@@ -46,9 +46,8 @@ leaf_position=0
 for v in data:
  if v['id'] is not None:
   v['neighborhoods']=neighborhoods['neighborhoods'].get(v['source_protein_id'],[])
-  rows=max(1,len(v['neighborhoods']))
-  v['y']=leaf_position+(rows-1)/2
-  leaf_position+=rows
+  v['y']=leaf_position
+  leaf_position+=1
 for v in reversed(data):
  if v['id'] is None:
   child_y=[data[i]['y'] for i in v['children']]
