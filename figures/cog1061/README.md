@@ -46,7 +46,10 @@ phylogeny. The HTML builder is `scripts/deepclust/plots/build_cog1061_fastme_htm
 
 The tree also shows COG2024 gene neighborhoods to the right of its labels.
 Each tree entry has one row; for each position, COG assignments from all
-genomic locations are shown side by side. The 11 positions run from five
+genomic locations are shown side by side. Each outlined box represents a
+protein and its set of COG assignments: several colors inside one box indicate
+multiple COGs assigned to that protein, while separate boxes indicate different
+proteins or different COG assignment sets. The 11 positions run from five
 preceding to five following protein-coding genes in the central protein's
 transcriptional direction. Colors identify COGs; gray indicates no COG2024
 assignment. Hovering shows the COG description, occurrence count and up to
