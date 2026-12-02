@@ -53,7 +53,7 @@ assignments across genomes. This union is displayed at every occurrence,
 including genome locations without their own explicit assignment. The 11 positions run from five
 preceding to five following protein-coding genes in the central protein's
 transcriptional direction. Colors identify COGs; gray indicates no COG2024
-assignment. Pausing the pointer over a box shows the COG description, occurrence count and up to
+assignment. Pausing the pointer over a box shows the COG description and up to
 eight example locations. Locations and assignments come from the official
 COG2024 gene and assignment tables; they are not a new homology search.
 `scripts/deepclust/plots/cog1061_neighborhoods.py` builds the consolidated
