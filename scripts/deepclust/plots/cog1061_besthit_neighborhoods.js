@@ -25,7 +25,6 @@ function recordNeighborhoodPath(path){
  const already=new Set(neighborhoodSelection);
  for(const i of path)if(!already.has(i)){neighborhoodSelection.push(i);already.add(i)}
  neighborButton.disabled=!neighborhoodSelection.length;
- document.getElementById('clearNeighborhoodSelection').disabled=!neighborhoodSelection.length;
  document.getElementById('neighborhoodSelectionCount').textContent=neighborhoodSelection.length+' selected';
  if(neighborPanel.style.display!=='none')renderSelectedNeighborhoods();
 }
@@ -53,9 +52,12 @@ function renderSelectedNeighborhoods(){
  }
 }
 neighborButton.onclick=()=>{const show=neighborPanel.style.display==='none';neighborPanel.style.display=show?'block':'none';neighborButton.textContent=show?'Hide selected neighborhoods':'Show selected neighborhoods';neighborButton.setAttribute('aria-expanded',String(show));if(show)renderSelectedNeighborhoods();clearNeighborhoodTip()};
-document.getElementById('clearNeighborhoodSelection').onclick=()=>{neighborhoodSelection.length=0;neighborGrid.replaceChildren();neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborButton.disabled=true;document.getElementById('clearNeighborhoodSelection').disabled=true;document.getElementById('neighborhoodSelectionCount').textContent='0 selected';clearNeighborhoodTip()};
+function clearNeighborhoodSelection(){neighborhoodSelection.length=0;neighborGrid.replaceChildren();neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborButton.disabled=true;document.getElementById('neighborhoodSelectionCount').textContent='0 selected';clearNeighborhoodTip()}
+const clearTreeSelection=document.getElementById('clearPath').onclick;
+document.getElementById('clearPath').onclick=()=>{clearTreeSelection();clearNeighborhoodSelection();selected=-1;search.value='';details.textContent='';lineage.replaceChildren();document.getElementById('pointTooltip').style.display='none';draw()};
 neighborPanel.addEventListener('scroll',clearNeighborhoodTip,{passive:true});
-document.getElementById('toggleBesthitSide').onclick=()=>{const side=document.querySelector('main aside'),show=side.style.display==='none';side.style.display=show?'':'none';document.querySelector('main').style.gridTemplateColumns=show?'':'minmax(0,1fr)';const button=document.getElementById('toggleBesthitSide');button.textContent=show?'Hide tree details':'Show tree details';button.setAttribute('aria-expanded',String(show));sizeCanvas();requestAnimationFrame(sizeCanvas)};
+function syncBesthitLayout(){const sideHidden=document.querySelector('main aside').style.display==='none',wrap=document.getElementById('plotWrap'),enlarged=document.getElementById('toggleViewSize').getAttribute('aria-pressed')==='true';document.querySelector('main').style.gridTemplateColumns=enlarged?(parseFloat(wrap.style.width)+26)+'px'+(sideHidden?'':' 390px'):(sideHidden?'minmax(0,1fr)':'')}
+document.getElementById('toggleBesthitSide').onclick=()=>{const side=document.querySelector('main aside'),show=side.style.display==='none';side.style.display=show?'':'none';const button=document.getElementById('toggleBesthitSide');button.textContent=show?'Hide tree details':'Show tree details';button.setAttribute('aria-expanded',String(show));syncBesthitLayout();sizeCanvas();requestAnimationFrame(sizeCanvas)};
 
 const taxonPaletteCache=new Map();
 function labColor(r,g,b){const f=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)},R=f(r),G=f(g),B=f(b),x=(0.4124564*R+0.3575761*G+0.1804375*B)/0.95047,y=0.2126729*R+0.7151522*G+0.072175*B,z=(0.0193339*R+0.119192*G+0.9503041*B)/1.08883,q=v=>v>0.008856?Math.cbrt(v):7.787*v+16/116;return [116*q(y)-16,500*(q(x)-q(y)),200*(q(y)-q(z))]}

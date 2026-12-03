@@ -45,6 +45,7 @@
   "catalogue_deepclust_img.py": "providers/img/catalogue_deepclust_img.py",
   "check_logan_accessions.py": "providers/logan/check_logan_accessions.py",
   "cluster_cog1061_similarity.py": "plots/cluster_cog1061_similarity.py",
+  "cog1061_neighborhoods.py": "plots/cog1061_neighborhoods.py",
   "cog1061_path_distances.py": "plots/cog1061_path_distances.py",
   "compare_direct_only_accessions.py": "search/compare_direct_only_accessions.py",
   "compare_hit_sequence_duplicates.py": "search/compare_hit_sequence_duplicates.py",
