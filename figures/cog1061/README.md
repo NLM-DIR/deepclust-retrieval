@@ -31,7 +31,7 @@ In the best-hit view, click nodes to select proteins individually. **Find path**
 
 The FastME view supports individual selection, an accession list, previous/next navigation, and COBALT submission. It does not infer a path through protein nodes. Its overview and selected-neighborhood panels are independently collapsible.
 
-The accession suggestion lists in both views are ordered by organism name, then accession. Selecting an entry uses its original accession.
+The accession suggestion lists in both views display organism name and accession, ordered by organism name and then accession. Type either an organism name or an accession to filter the list; select an entry by mouse or keyboard. Selecting an entry uses its original accession.
 
 Each neighborhood is ordered in the central protein's transcriptional direction. One outlined box represents one neighboring protein; multiple colors within it indicate multiple COGs. A protein's COGs are the union of COG2024 assignments for that exact accession across genomes. Gray means no assignment was recorded. Hovering shows protein and COG details and up to eight source locations. Colors and positions do not establish homology between genes at the same offset.
 
