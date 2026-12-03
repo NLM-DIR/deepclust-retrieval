@@ -42,7 +42,9 @@ function renderSelectedNeighborhoods(){
     for(const cog of (group.cogs.length?group.cogs:[''])){const seg=document.createElement('div');seg.className='selCog';seg.style.backgroundColor=cog?'hsl('+((parseInt(cog.replace(/\D/g,''),10)*137.508)%360)+',55%,38%)':'#aeb8bd';seg.textContent=cog?cog.replace(/^COG/,''):'—';box.append(seg)}
     if(group.directions.size===1){const arrow=document.createElement('span'),direction=[...group.directions][0];arrow.className='selDirection';arrow.textContent=direction===1?'▶':'◀';arrow.style[direction===1?'right':'left']='0';box.append(arrow)}
     box.addEventListener('pointermove',event=>{clearNeighborhoodTip();const x=event.clientX,y=event.clientY;neighborhoodTimer=setTimeout(()=>{neighborhoodTimer=null;const tip=document.getElementById('neighborhoodTooltip'),examples=group.observations.slice(0,8).map(o=>o.gene+' — '+o.assembly+' / '+o.nucleotide+' '+o.position+' ('+o.strand+')');tip.textContent=group.protein+'\n'+(group.cogs.length?group.cogs.map(c=>c+' '+(neighborhoodData.cog_names[c]||'')).join('\n'):'No COG2024 assignment')+'\n'+examples.join('\n');tip.style.display='block';tip.style.left=Math.max(0,Math.min(window.innerWidth-tip.offsetWidth-8,x+15))+'px';tip.style.top=Math.max(0,Math.min(window.innerHeight-tip.offsetHeight-8,y+15))+'px'},500)});
-    box.addEventListener('pointerleave',clearNeighborhoodTip);cell.append(box);
+    box.addEventListener('pointerleave',clearNeighborhoodTip);
+    box.addEventListener('click',()=>window.open('https://www.ncbi.nlm.nih.gov/ipg/'+encodeURIComponent(group.protein),'_blank','noopener,noreferrer'));
+    cell.append(box);
    }
    neighborGrid.append(cell);
   }
