@@ -58,6 +58,11 @@ eight example locations. Locations and assignments come from the official
 COG2024 gene and assignment tables; they are not a new homology search.
 `scripts/deepclust/plots/cog1061_neighborhoods.py` builds the consolidated
 neighborhood data used by the HTML builder.
+Select tree entries and use **Show selected neighborhoods** to display their
+±5 neighborhoods above the tree in selection order. The neighborhood panel
+and tree overview can be shown or hidden independently. Taxon colors are
+selected for separation in perceptual color space; similar colors become
+unavoidable when a rank contains many taxa.
 
 The FastME HTML's **Protein or domain accession list** accepts an arbitrary
 list separated by spaces, commas, semicolons or newlines. **Mark list** marks
