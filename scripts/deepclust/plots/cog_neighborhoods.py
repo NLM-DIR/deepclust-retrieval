@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build COG2024 gene neighborhoods for all locations of tree proteins."""
 import argparse
-import bisect
 import collections
 import csv
 import gzip
@@ -9,14 +8,19 @@ import heapq
 import json
 import re
 import urllib.request
+from pathlib import Path
 
 
-def genes(path):
+def genes(path, proteins=None, contigs=None):
     with gzip.open(path, 'rt', encoding='utf-8') as f:
         for row in csv.reader(f, delimiter='\t'):
             if len(row) != 6:
                 raise ValueError('Unexpected COG gene table row: '+repr(row))
             gene, position, strand, assembly, nucleotide, protein = row
+            if proteins is not None and protein not in proteins:
+                continue
+            if contigs is not None and (assembly,nucleotide) not in contigs:
+                continue
             points = [int(x) for x in re.findall(r'\d+', position)]
             if not points or strand not in ('+', '-'):
                 raise ValueError('Unrecognized coordinates: '+repr(row))
@@ -30,13 +34,13 @@ def main():
     for option in ('proteins', 'genes', 'assignments', 'definitions-url', 'output'):
         p.add_argument('--'+option, required=True)
     a = p.parse_args()
+    if Path(a.output).exists():
+        raise FileExistsError(a.output)
     proteins = json.load(open(a.proteins))
     targets = {x['source_protein_id'] for x in proteins}
     anchors = collections.defaultdict(list)
     seen = set()
-    for g in genes(a.genes):
-        if g['protein'] not in targets:
-            continue
+    for g in genes(a.genes, proteins=targets):
         k = tuple(g[x] for x in ('assembly', 'nucleotide', 'gene', 'protein', 'position', 'strand'))
         if k in seen:
             continue
@@ -46,12 +50,9 @@ def main():
     for group in anchors.values():
         group.sort(key=lambda g: (g['start'], g['end'], g['gene']))
     print('Located',len(seen),'central loci on',len(anchors),'assembly/nucleotide pairs',flush=True)
-    starts = {k:[x['start'] for x in v] for k,v in anchors.items()}
     serial = 0
-    for g in genes(a.genes):
+    for g in genes(a.genes, contigs=anchors):
         key = (g['assembly'],g['nucleotide'])
-        if key not in anchors:
-            continue
         group = anchors[key]
         # Any anchor can have at most five retained genes in each direction.
         # For correctness when anchors cluster, inspect all anchors on this contig.
@@ -102,7 +103,7 @@ def main():
                 ids=sorted(cog.get(g['protein'],()))
                 entries.append({**g,'offset':j-index,'cogs':ids})
             result[anchor['protein']].append({'assembly':anchor['assembly'],'nucleotide':anchor['nucleotide'],'gene':anchor['gene'],'genes':entries})
-    with open(a.output,'w') as f:
+    with open(a.output,'x') as f:
         json.dump({'neighborhoods':result,'cog_names':definitions,'unresolved':sorted(targets-result.keys())},f,separators=(',',':'))
     print('Wrote',a.output,'proteins',len(result),'unresolved',len(targets-result.keys()),flush=True)
 

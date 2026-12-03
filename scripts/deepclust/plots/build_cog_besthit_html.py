@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Make an interactive tree from its SVG positions and recorded edges."""
-import argparse, base64, csv, gzip, json, xml.etree.ElementTree as ET
+import argparse, base64, csv, gzip, json, re, xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
 
@@ -12,10 +12,13 @@ p.add_argument('--domain-fasta', type=Path, help='Domain sequences for COBALT ex
 p.add_argument('--link-stability', type=Path, help='Per-link recurrence table to display on hover')
 p.add_argument('--neighborhoods', type=Path, help='COG neighborhood JSON for selected-node view')
 p.add_argument('--neighborhood-script', type=Path, help='Client-side selected-node view script')
-p.add_argument('--score-min', type=float, default=37)
-p.add_argument('--score-max', type=float, default=2310)
+p.add_argument('--cog-id',required=True,help='COG identifier for the view')
+p.add_argument('--sequence-kind',choices=['protein','domain'],required=True)
+p.add_argument('--score-min', type=float, required=True)
+p.add_argument('--score-max', type=float, required=True)
 p.add_argument('--overwrite', action='store_true')
 a=p.parse_args()
+if not re.fullmatch(r'COG\d+',a.cog_id): raise ValueError('Invalid COG identifier')
 if a.output.exists() and not a.overwrite: raise FileExistsError(a.output)
 if a.score_min>=a.score_max: raise ValueError('score-min must be less than score-max')
 if a.node_kind=='domain entries' and a.domain_fasta is None: raise ValueError('domain entries require --domain-fasta for COBALT export')
@@ -32,13 +35,15 @@ def root(i):
     while parent[i]!=i:
         parent[i]=parent[parent[i]]; i=parent[i]
     return i
-count=0
+count=0;weakest_edge=float('inf')
 for row in csv.DictReader(a.edges.open(),delimiter='\t'):
     i,j=ids[row['protein_a']],ids[row['protein_b']]; x,y=root(i),root(j)
     if x==y: raise ValueError('Repeated or cyclic edge')
     parent[x]=y
     scores[i,j]=int(row['a_to_b_bits']); scores[j,i]=int(row['b_to_a_bits'])
-    if (int(scores[i,j])+int(scores[j,i]))/2<a.score_min: raise ValueError('Tree edge below path threshold')
+    mean_edge=(int(scores[i,j])+int(scores[j,i]))/2
+    if mean_edge<a.score_min: raise ValueError('Tree edge below path threshold')
+    weakest_edge=min(weakest_edge,mean_edge)
     u,v=sorted((i,j)); k=n*u-u*(u+1)//2+v-u-1
     if source[k]==-np.inf or np.isnan(source[k]): raise ValueError('Tree edge has no significance')
     sig[k]=source[k]; count+=1
@@ -105,9 +110,9 @@ t=replace_once(t, '<h3>Network layout</h3>', '<h3>How this tree was built</h3><d
 if a.node_kind=='domain entries':
     t=t.replace('2,940 proteins', f'{n:,} domain entries').replace('2,939 tree links', f'{n-1:,} tree links').replace('2,939 maximum-score tree links', f'{n-1:,} maximum-score tree links').replace('2,939 links', f'{n-1:,} links')
     source_count=len({v['source_protein_id'] for v in nodes})
-    t=t.replace('The tree contains 2,940 COG1061 proteins.', f'The tree contains {n:,} COG1061 domain entries from {source_count:,} proteins. Separate assignments are separate entries; discontinuous COG footprints are concatenated.')
-    t=t.replace('Its weakest selected link has a mean score of 38 bits.', f'Its weakest selected link has a mean score of {a.score_min:g} bits.')
-    t=t.replace('For scores at or above 37 bits, distance is <code>1 − log(1 + score − 37) / log(1 + 2310 − 37)</code>. The maximum 2,310 is the largest average score between different proteins in this set.', f'For tree links, distance is <code>1 − log(1 + score − {a.score_min:g}) / log(1 + {a.score_max:g} − {a.score_min:g})</code>. The minimum and maximum are the weakest and strongest tree-link scores.')
+    t=t.replace('The tree contains 2,940 COG1061 proteins.', f'The tree contains {n:,} {a.cog_id} {a.sequence_kind} sequence entries from {source_count:,} source proteins. Interpret domain footprints according to the supplied metadata.')
+    t=t.replace('Its weakest selected link has a mean score of 38 bits.', f'Its weakest selected link has a mean score of {weakest_edge:g} bits.')
+    t=t.replace('For scores at or above 37 bits, distance is <code>1 − log(1 + score − 37) / log(1 + 2310 − 37)</code>. The maximum 2,310 is the largest average score between different proteins in this set.', f'For tree links, distance is <code>1 − log(1 + score − {a.score_min:g}) / log(1 + {a.score_max:g} − {a.score_min:g})</code>. The minimum and maximum are configured score bounds.')
     t=t.replace('COG1061 maximum-score tree', 'COG1061 domain maximum-score tree')
     domain_sequences={};current=None
     for line in a.domain_fasta.read_text().splitlines():
@@ -117,10 +122,14 @@ if a.node_kind=='domain entries':
             domain_sequences[current]=''
         elif current is None: raise ValueError('Sequence before FASTA header')
         else: domain_sequences[current]+=line.strip()
-    if list(domain_sequences)!=[v['id'] for v in nodes] or not all(domain_sequences.values()): raise ValueError('Domain FASTA does not match node order')
+    if set(domain_sequences)!={v['id'] for v in nodes} or not all(domain_sequences.values()): raise ValueError('FASTA and node identifiers do not match')
     encoded=json.dumps(domain_sequences,separators=(',',':')).replace('</','<\\/')
     t=replace_once(t, "function openCobalt(){if(pathNodes.length<2)return;const params=new URLSearchParams({seqsToAlignFastA:pathNodes.map(i=>nodes[i].id).join('\\n')});", "const domainSequences="+encoded+";function openCobalt(){if(pathNodes.length<2)return;const params=new URLSearchParams({seqsToAlignFastA:pathNodes.map(i=>'>'+nodes[i].id+'\\n'+domainSequences[nodes[i].id]).join('\\n')});")
-    t=t.replace('open the accession list in COBALT', 'open the extracted domain sequences in COBALT')
+    t=t.replace('open the accession list in COBALT', 'open the supplied sequences in COBALT')
+else:
+    t=t.replace('2,940 proteins',f'{n:,} proteins').replace('2,939 tree links',f'{n-1:,} tree links').replace('2,939 maximum-score tree links',f'{n-1:,} maximum-score tree links').replace('2,939 links',f'{n-1:,} links')
+    t=t.replace('The tree contains 2,940 COG1061 proteins.',f'The tree contains {n:,} {a.cog_id} proteins.')
+    t=t.replace('Its weakest selected link has a mean score of 38 bits.',f'Its weakest selected link has a mean score of {weakest_edge:g} bits.')
 if a.link_stability is not None:
     tree_rows=list(csv.DictReader(a.edges.open(),delimiter='\t'))
     tree_by_key={tuple(sorted((r['protein_a'],r['protein_b']))):float(r['mean_bits']) for r in tree_rows}
@@ -145,6 +154,7 @@ if a.neighborhoods:
     if a.node_kind != 'domain entries':
         raise ValueError('Neighborhood view requires domain entries')
     neighborhood_data=json.loads(a.neighborhoods.read_text())
+    neighborhood_data['cog_id']=a.cog_id
     if any(v['source_protein_id'] not in neighborhood_data['neighborhoods'] for v in nodes):
         raise ValueError('Neighborhood data do not cover all domain proteins')
     styles='''<style>.selectedGrid{display:grid;grid-template-columns:400px repeat(11,200px);width:max-content;font-size:13px}.selHeading{position:sticky;top:0;background:#edf4f7;z-index:2;font-weight:bold;padding:5px;border-bottom:1px solid #aaa}.selLabel,.selCell{height:25px;border-bottom:1px solid #e7edf0;display:flex;align-items:center;box-sizing:border-box}.selLabel{padding:0 5px;overflow:hidden;white-space:nowrap}.selCell{padding:3px 2px;gap:1px}.selBox{cursor:pointer;height:14px;min-width:3px;display:flex;flex:1;outline:1px solid #19303d;overflow:hidden;position:relative}.selBox.center{outline:2px solid #8b3100}.selCog{flex:1;min-width:1px;color:white;font-size:9px;line-height:14px;overflow:hidden;white-space:nowrap}.selDirection{position:absolute;top:0;color:#102b36;font-size:9px;line-height:14px;pointer-events:none}#neighborhoodTooltip{display:none;position:fixed;z-index:1001;max-width:460px;white-space:pre-wrap;background:#fffdf5;border:1px solid #b2782d;padding:8px;pointer-events:none}</style>'''
@@ -168,5 +178,8 @@ if a.neighborhoods:
     t=replace_once(t,'async function init(){',a.neighborhood_script.read_text()+'\nasync function init(){')
     t=t.replace('main{display:grid;grid-template-columns:minmax(calc(200vh - 520px),1fr) 390px;', 'main{display:grid;grid-template-columns:minmax(0,1fr) 390px;')
     t=t.replace('width:min(100%,calc(200vh - 520px))','width:100%')
+t=t.replace('COG1061 domain maximum-score tree',a.cog_id+' '+a.sequence_kind+' maximum-score tree')
+t=t.replace('COG1061 maximum-score tree',a.cog_id+' maximum-score tree')
+t=t.replace('/ \\[COG1061 footprint .*$/','/ \\[COG\\d+ footprint .*$/')
 a.output.write_text(t)
 print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')

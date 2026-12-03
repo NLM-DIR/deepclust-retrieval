@@ -6,8 +6,11 @@ from Bio import Phylo
 
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('tree','proteins','domain-fasta','template','output','fastme-info','fastme-log'):p.add_argument('--'+name,type=Path,required=True)
+p.add_argument('--cog-id',required=True,help='COG ID shown in the view')
+p.add_argument('--sequence-kind',choices=['protein','domain'],required=True)
 p.add_argument('--neighborhoods',type=Path)
 p.add_argument('--overwrite',action='store_true');a=p.parse_args()
+if not re.fullmatch(r'COG\d+',a.cog_id):raise ValueError('Invalid COG identifier')
 if a.output.exists() and not a.overwrite:raise FileExistsError(a.output)
 proteins=json.loads(a.proteins.read_text());by_id={p['id']:p for p in proteins}
 if len(by_id)!=len(proteins):raise ValueError('Duplicate domain identifier')
@@ -55,8 +58,9 @@ for v in reversed(data):
 neg=sum(e[2]<0 for e in edges);zero=sum(e[2]==0 for e in edges)
 match=re.search(r'Explained variance\s*:\s*([0-9.]+)',a.fastme_info.read_text())
 if match is None:raise ValueError('FastME explained variance not found')
-payload={'nodes':data,'edges':edges,'leaves':len(seen),'total_rows':leaf_position,'cog_names':neighborhoods.get('cog_names',{}),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
+payload={'cog_id':a.cog_id,'nodes':data,'edges':edges,'leaves':len(seen),'total_rows':leaf_position,'cog_names':neighborhoods.get('cog_names',{}),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
 t=a.template.read_text();marker='__TREE_DATA__'
 if t.count(marker)!=1:raise ValueError('Template marker error')
-t=t.replace(marker,json.dumps(payload,separators=(',',':'),ensure_ascii=True).replace('</','<\\/'));a.output.write_text(t)
+if t.count('__COG_ID__')!=2 or t.count('__SEQUENCE_KIND__')!=2:raise ValueError('Template identifier markers missing')
+t=t.replace('__COG_ID__',a.cog_id).replace('__SEQUENCE_KIND__',a.sequence_kind).replace(marker,json.dumps(payload,separators=(',',':'),ensure_ascii=True).replace('</','<\\/'));a.output.write_text(t)
 print('Wrote',a.output,'entries',len(seen),'internal nodes',len(data)-len(seen),'branches',len(edges),'negative lengths',neg,'zero lengths',zero,flush=True)

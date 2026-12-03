@@ -22,8 +22,10 @@ When `mcp__COG` is available, use `get_database_info` for release provenance,
 Page through `next_offset`, preserve the full membership rows and separately
 count distinct exact protein IDs. Membership rows do not include FASTA
 sequences; retrieve those separately from a protein source when requested and
-report accession-level misses. See [COG MCP documentation](../../docs/cog-mcp.md)
-in the repository for details and a COG1061 example.
+report accession-level misses. For COG trees and neighborhoods, use the
+[COG workflow](../../docs/cog-mcp.md); supply the COG ID, sequences or existing
+tree data, paths, and analysis settings explicitly. Use the best-hit tree when
+requested; it is distinct from the FastME phylogram.
 
 ## Explicit actions; no silent changes
 

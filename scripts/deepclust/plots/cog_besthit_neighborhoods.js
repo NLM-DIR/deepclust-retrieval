@@ -32,9 +32,9 @@ function recordNeighborhoodSelection(i){recordNeighborhoodPath([i])}
 function renderSelectedNeighborhoods(){
  neighborGrid.replaceChildren();
  function heading(text){const e=document.createElement('div');e.className='selHeading';e.textContent=text;neighborGrid.append(e)}
- heading('Protein');for(let offset=-5;offset<=5;offset++)heading(offset===0?'COG1061':(offset>0?'+':'')+offset);
+ heading('Protein');for(let offset=-5;offset<=5;offset++)heading(offset===0?neighborhoodData.cog_id:(offset>0?'+':'')+offset);
  for(const i of neighborhoodSelection){
-  const node=nodes[i],label=document.createElement('div');label.className='selLabel';label.textContent=node.id+' — '+node.name.replace(/ \[COG1061 footprint .*$/,'');neighborGrid.append(label);
+  const node=nodes[i],label=document.createElement('div');label.className='selLabel';label.textContent=node.id+' — '+node.name.replace(/ \[COG\d+ footprint .*$/,'');neighborGrid.append(label);
   const slots=neighborhoodByProtein.get(node.source_protein_id)||new Map();
   for(let offset=-5;offset<=5;offset++){
    const cell=document.createElement('div');cell.className='selCell';const groups=slots.get(offset);

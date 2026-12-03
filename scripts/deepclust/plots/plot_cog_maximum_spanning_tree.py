@@ -19,6 +19,7 @@ import numpy as np
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('scores','proteins','output','edges'):
     p.add_argument('--'+name,type=Path,required=True)
+p.add_argument('--cog-id',required=True)
 p.add_argument('--graphviz',help='Graphviz layout executable when no SVG coordinates are supplied')
 p.add_argument('--layout-seed',type=int,help='Graphviz layout seed when no SVG coordinates are supplied')
 p.add_argument('--coordinates-svg',type=Path,help='Reuse ordered node positions from an existing generated SVG')
@@ -88,7 +89,7 @@ def domain(node):
 domains=[domain(v) for v in nodes]
 fig,ax=plt.subplots(figsize=(17,12),facecolor='white');ax.set_aspect('equal');ax.axis('off')
 ax.add_collection(LineCollection(segments,colors='#a5b4ba',linewidths=.42,alpha=.65,zorder=1));ax.scatter(points[:,0],points[:,1],s=4,c=[colors[d] for d in domains],alpha=.9,linewidths=0,zorder=2)
-ax.autoscale_view();ax.margins(.07);fig.suptitle('COG1061: maximum-score single-linkage tree',fontsize=17,fontweight='bold',x=.04,ha='left');fig.text(.04,.925,f'{n:,} {a.node_kind} · {n-1:,} undirected links · one connected component',fontsize=10);fig.text(.04,.90,'Edge score = mean of the two directional bit scores. Links are added in descending score order only when they join separate groups.',fontsize=9,color='#445d68')
+ax.autoscale_view();ax.margins(.07);fig.suptitle(a.cog_id+': maximum-score single-linkage tree',fontsize=17,fontweight='bold',x=.04,ha='left');fig.text(.04,.925,f'{n:,} {a.node_kind} · {n-1:,} undirected links · one connected component',fontsize=10);fig.text(.04,.90,'Edge score = mean of the two directional bit scores. Links are added in descending score order only when they join separate groups.',fontsize=9,color='#445d68')
 legend=[Line2D([0],[0],marker='o',color='w',markerfacecolor=colors[d],markersize=7,label=d+' ('+str(domains.count(d))+')') for d in colors if domains.count(d)]
 legend.append(Line2D([0],[0],color='#a5b4ba',lw=1,label='Tree link'));fig.legend(handles=legend,loc='lower center',ncol=len(legend),frameon=False,fontsize=9);fig.text(.04,.035,'Node positions are a graph layout, not sequence distances; tree edges are selected from this protein set.',fontsize=8,color='#526c77');fig.savefig(a.output,dpi=180,facecolor='white',bbox_inches='tight')
 if a.output.suffix.lower()=='.svg':
