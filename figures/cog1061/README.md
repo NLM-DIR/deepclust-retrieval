@@ -33,6 +33,8 @@ The FastME view supports individual selection, an accession list, previous/next 
 
 Each neighborhood is ordered in the central protein's transcriptional direction. One outlined box represents one neighboring protein; multiple colors within it indicate multiple COGs. A protein's COGs are the union of COG2024 assignments for that exact accession across genomes. Gray means no assignment was recorded. Hovering shows protein and COG details and up to eight source locations. Colors and positions do not establish homology between genes at the same offset.
 
+To copy neighborhood information, pause over a protein box, then move the pointer into its tooltip and select the text. The tooltip remains open while the pointer is inside it.
+
 Taxonomy colors are chosen to improve visual separation. The best-hit view limits the number of displayed color categories and groups smaller taxa as `Other`; similar colors can still occur when many categories are displayed.
 
 ## Checks
