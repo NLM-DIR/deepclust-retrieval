@@ -75,7 +75,12 @@ accessions. The existing **Open selected domains in COBALT** button remains
 available for domain sequences.
 
 `cog1061_domain_maximum_score_tree.html` is the interactive **domain-only**
-tree; `cog1061_domain_maximum_score_tree.svg` is its static vector view and
+tree. Click nodes to collect them in selection order, then use **Show selected
+neighborhoods** above the graph to see their ±5 gene neighborhoods. The
+neighborhood panel and tree details can be shown or hidden independently.
+`scripts/deepclust/plots/cog1061_besthit_neighborhoods.js` implements the
+selected-node view; the tree builder embeds the COG2024 neighborhood data.
+`cog1061_domain_maximum_score_tree.svg` is its static vector view and
 `cog1061_domain_maximum_score_tree_edges.tsv` records its links. The domain
 entries use the COG1061 footprints from the [COG2024 API](https://www.ncbi.nlm.nih.gov/research/cog/api/cog/?cog=COG1061&format=json),
 not a new CDD search. All 2,940 source proteins have assignments. Sixteen have

@@ -10,6 +10,8 @@ for name in ('proteins','edges','svg','significance','template','heatmap-templat
 p.add_argument('--node-kind', choices=['proteins','domain entries'], default='proteins')
 p.add_argument('--domain-fasta', type=Path, help='Domain sequences for COBALT export, in node order')
 p.add_argument('--link-stability', type=Path, help='Per-link recurrence table to display on hover')
+p.add_argument('--neighborhoods', type=Path, help='COG neighborhood JSON for selected-node view')
+p.add_argument('--neighborhood-script', type=Path, help='Client-side selected-node view script')
 p.add_argument('--score-min', type=float, default=37)
 p.add_argument('--score-max', type=float, default=2310)
 p.add_argument('--overwrite', action='store_true')
@@ -137,5 +139,25 @@ canvas.addEventListener('pointermove',e=>{if(drag||points.length!==n||nearest(e)
 """
     t=replace_once(t,'async function init(){',script+'async function init(){')
     t=replace_once(t,'<h3>How this tree was built</h3>', '<h3>Link recurrence</h3><div class="info">Hover over a link for its mean bit score and recurrence. Recurrence is the fraction of 100 maximum-score trees containing that link when each pair score is independently perturbed by uniform noise of ±0.5, ±1, ±5 or ±10 bits (100 trees per level; seed 42). It measures score sensitivity, not phylogenetic bootstrap support.</div><h3>How this tree was built</h3>')
+if bool(a.neighborhoods) != bool(a.neighborhood_script):
+    raise ValueError('--neighborhoods and --neighborhood-script must be supplied together')
+if a.neighborhoods:
+    if a.node_kind != 'domain entries':
+        raise ValueError('Neighborhood view requires domain entries')
+    neighborhood_data=json.loads(a.neighborhoods.read_text())
+    if any(v['source_protein_id'] not in neighborhood_data['neighborhoods'] for v in nodes):
+        raise ValueError('Neighborhood data do not cover all domain proteins')
+    styles='''<style>.selectedGrid{display:grid;grid-template-columns:400px repeat(11,200px);width:max-content;font-size:13px}.selHeading{position:sticky;top:0;background:#edf4f7;z-index:2;font-weight:bold;padding:5px;border-bottom:1px solid #aaa}.selLabel,.selCell{height:25px;border-bottom:1px solid #e7edf0;display:flex;align-items:center;box-sizing:border-box}.selLabel{padding:0 5px;overflow:hidden;white-space:nowrap}.selCell{padding:3px 2px;gap:1px}.selBox{height:14px;min-width:3px;display:flex;flex:1;outline:1px solid #19303d;overflow:hidden;position:relative}.selBox.center{outline:2px solid #8b3100}.selCog{flex:1;min-width:1px;color:white;font-size:9px;line-height:14px;overflow:hidden;white-space:nowrap}.selDirection{position:absolute;top:0;color:#102b36;font-size:9px;line-height:14px;pointer-events:none}#neighborhoodTooltip{display:none;position:fixed;z-index:1001;max-width:460px;white-space:pre-wrap;background:#fffdf5;border:1px solid #b2782d;padding:8px;pointer-events:none}</style>'''
+    controls='''<div class="bar"><button id="toggleBesthitSide" aria-expanded="true">Hide tree details</button><button id="selectedNeighborhoods" disabled aria-expanded="false" aria-controls="selectedNeighborhoodPanel">Show selected neighborhoods</button><button id="clearNeighborhoodSelection" disabled>Clear neighborhood selection</button><span id="neighborhoodSelectionCount">0 selected</span></div><div id="selectedNeighborhoodPanel" style="display:none;overflow:auto;max-height:45vh;border:1px solid #d4dfe6" aria-label="Selected protein neighborhoods"><div id="selectedNeighborhoodGrid" class="selectedGrid"></div></div><div id="neighborhoodTooltip" role="tooltip"></div>'''
+    t=replace_once(t,'</head>',styles+'</head>')
+    t=replace_once(t,'<main><section>','<main><section>'+controls)
+    data='<script id="neighborhood-data" type="application/json">'+json.dumps(neighborhood_data,separators=(',',':'),ensure_ascii=True).replace('</','<\\/')+'</script>'
+    t=replace_once(t,'<script id="node-data"',data+'<script id="node-data"')
+    t=replace_once(t,'function choose(i){if(!scores)return;','function choose(i){if(!scores)return;recordNeighborhoodSelection(i);')
+    t=replace_once(t,'});drawPathLabels()}','});for(const i of neighborhoodSelection){if(!visible(i))continue;const [x,y]=points[i];ctx.strokeStyle="#111";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke()}drawPathLabels()}')
+    t=replace_once(t,'`hsl(${Math.round(i*137.508)%360},70%,${i%2?40:50}%)`','distinctTaxonColors(top.length)[i]')
+    t=replace_once(t,'async function init(){',a.neighborhood_script.read_text()+'\nasync function init(){')
+    t=t.replace('main{display:grid;grid-template-columns:minmax(calc(200vh - 520px),1fr) 390px;', 'main{display:grid;grid-template-columns:minmax(0,1fr) 390px;')
+    t=t.replace('width:min(100%,calc(200vh - 520px))','width:100%')
 a.output.write_text(t)
 print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')
