@@ -21,13 +21,15 @@ const neighborGrid=document.getElementById('selectedNeighborhoodGrid');
 const neighborButton=document.getElementById('selectedNeighborhoods');
 let neighborhoodTimer=null;
 function clearNeighborhoodTip(){if(neighborhoodTimer!==null){clearTimeout(neighborhoodTimer);neighborhoodTimer=null}document.getElementById('neighborhoodTooltip').style.display='none'}
-function recordNeighborhoodSelection(i){
- if(!neighborhoodSelection.includes(i))neighborhoodSelection.push(i);
+function recordNeighborhoodPath(path){
+ const already=new Set(neighborhoodSelection);
+ for(const i of path)if(!already.has(i)){neighborhoodSelection.push(i);already.add(i)}
  neighborButton.disabled=!neighborhoodSelection.length;
  document.getElementById('clearNeighborhoodSelection').disabled=!neighborhoodSelection.length;
  document.getElementById('neighborhoodSelectionCount').textContent=neighborhoodSelection.length+' selected';
  if(neighborPanel.style.display!=='none')renderSelectedNeighborhoods();
 }
+function recordNeighborhoodSelection(i){recordNeighborhoodPath([i])}
 function renderSelectedNeighborhoods(){
  neighborGrid.replaceChildren();
  function heading(text){const e=document.createElement('div');e.className='selHeading';e.textContent=text;neighborGrid.append(e)}

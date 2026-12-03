@@ -75,8 +75,10 @@ accessions. The existing **Open selected domains in COBALT** button remains
 available for domain sequences.
 
 `cog1061_domain_maximum_score_tree.html` is the interactive **domain-only**
-tree. Click nodes to collect them in selection order, then use **Show selected
-neighborhoods** above the graph to see their ±5 gene neighborhoods. The
+tree. Click nodes to select individual proteins, or enter two accessions and
+use **Find path** to add every protein on that path to the selection. Use
+**Show selected neighborhoods** above the graph to see their ±5 gene
+neighborhoods in selection order. The
 neighborhood panel and tree details can be shown or hidden independently.
 `scripts/deepclust/plots/cog1061_besthit_neighborhoods.js` implements the
 selected-node view; the tree builder embeds the COG2024 neighborhood data.

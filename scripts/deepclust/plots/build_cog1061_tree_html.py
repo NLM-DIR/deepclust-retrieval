@@ -153,7 +153,13 @@ if a.neighborhoods:
     t=replace_once(t,'<main><section>','<main><section>'+controls)
     data='<script id="neighborhood-data" type="application/json">'+json.dumps(neighborhood_data,separators=(',',':'),ensure_ascii=True).replace('</','<\\/')+'</script>'
     t=replace_once(t,'<script id="node-data"',data+'<script id="node-data"')
-    t=replace_once(t,'function choose(i){if(!scores)return;','function choose(i){if(!scores)return;recordNeighborhoodSelection(i);')
+    start=t.index('function choose(i){')
+    end=t.index('function nearest(e)',start)
+    t=t[:start]+'''function choose(i){if(!scores)return;recordNeighborhoodSelection(i);select(i)}
+'''+t[end:]
+    old="document.getElementById('findPair').addEventListener('click',()=>{const a=byId.get(document.getElementById('protein1').value.trim()),b=byId.get(document.getElementById('protein2').value.trim());if(a===undefined||b===undefined){document.getElementById('pathStatus').textContent='Enter two valid protein accessions.';document.getElementById('openCobalt').disabled=true;return}pathRequest++;chosen=[];pathNodes=[];choose(a);choose(b)});"
+    new="""document.getElementById('findPair').addEventListener('click',()=>{const a=byId.get(document.getElementById('protein1').value.trim()),b=byId.get(document.getElementById('protein2').value.trim());if(a===undefined||b===undefined){document.getElementById('pathStatus').textContent='Enter two valid protein accessions.';document.getElementById('openCobalt').disabled=true;return}if(!scores){document.getElementById('pathStatus').textContent='Tree is still loading.';return}const req=++pathRequest;chosen=[a,b];pathNodes=[];document.getElementById('openCobalt').disabled=true;document.getElementById('pathStatus').textContent='Finding path…';select(b);setTimeout(()=>{if(req!==pathRequest)return;try{const result=bestPath(a,b);showPath(result);recordNeighborhoodPath(result.nodes);draw()}catch(e){document.getElementById('pathStatus').textContent='Path error: '+e.message}},0)});"""
+    t=replace_once(t,old,new)
     t=replace_once(t,'});drawPathLabels()}','});for(const i of neighborhoodSelection){if(!visible(i))continue;const [x,y]=points[i];ctx.strokeStyle="#111";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.stroke()}drawPathLabels()}')
     t=replace_once(t,'`hsl(${Math.round(i*137.508)%360},70%,${i%2?40:50}%)`','distinctTaxonColors(top.length)[i]')
     t=replace_once(t,'async function init(){',a.neighborhood_script.read_text()+'\nasync function init(){')
