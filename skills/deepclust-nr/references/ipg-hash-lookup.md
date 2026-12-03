@@ -49,7 +49,7 @@ not evidence that the source protein is missing. See the separate
 
 ## Historical hash-only export
 
-The local index at `/netmnt/vast01/cbb01/tolstoy/IPG/ID-9406/exact_index_v1`
+The local index at `{{site.paths.cbb_root}}/IPG/ID-9406/exact_index_v1`
 contains sorted binary hashes and a prefix index. It was built from a 2026-10-29
 internal export that selected **only `hash`**; neither that export nor the
 binary index contains accessions or IPG identifiers. Its manifest reports

@@ -38,11 +38,11 @@ The tree and figure used the explicit `plot_config.json` in the `motif/mpi_repre
 
 ```bash
 FastTree -nopr -seed 42 fasttree_input.faa > combined_days_global_pairwise.tree.nwk
-python alignments/S_fiordicum_EVE_full_pairwise/provenance/combined_days_plot_tree.py /netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/global_pairwise/deduplicated/mmseqs/motif/mpi_representative_tree/plot_config.json
+python alignments/S_fiordicum_EVE_full_pairwise/provenance/combined_days_plot_tree.py {{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/global_pairwise/deduplicated/mmseqs/motif/mpi_representative_tree/plot_config.json
 ```
 
 The MMseqs2 inputs, result database, local alignments with coordinates and working files are on the server:
 
 ```text
-/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/global_pairwise/deduplicated/mmseqs/
+{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/global_pairwise/deduplicated/mmseqs/
 ```

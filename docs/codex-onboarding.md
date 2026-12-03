@@ -9,11 +9,11 @@ explicit inputs and authorization.
 ## Inspect and reuse
 
 Establish where computation will run before choosing data paths. For users
-inside NCBI on `cbbdev12`, follow the
-[installed database locations](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases):
+inside NCBI on `{{site.hosts.compute_short}}`, follow the
+[installed database locations](getting-started.md#case-1-inside-the-ncbi-perimeter--{{site.hosts.compute_short}}-and-existing-databases):
 check access under their account and reuse the representative database in place.
-For users connecting from outside NCBI, preserve the `ncbi` SSH gateway route
-to the same `cbbdev12` host, including the browser-login callback tunnel. Both
+For users connecting from outside NCBI, preserve the `{{site.hosts.gateway}}` SSH gateway route
+to the same `{{site.hosts.compute_short}}` host, including the browser-login callback tunnel. Both
 cases use the same installed databases and farm workflow; the local Mac is a
 terminal/browser, not a separate data installation. Check the user's permissions
 and allocation in either case. Ask only if the connection context is unknown.

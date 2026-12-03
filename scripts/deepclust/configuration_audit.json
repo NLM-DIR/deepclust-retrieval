@@ -39,7 +39,7 @@
       "script": "LOGAN.reconstruct_blast_representatives.py",
       "option": "diamond",
       "change": "explicit_argument_required",
-      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/software/diamond_blast/diamond')"
+      "previous": "Path('{{site.paths.cbb_root}}/software/diamond_blast/diamond')"
     },
     {
       "script": "LOGAN.reconstruct_blast_representatives.py",
@@ -63,7 +63,7 @@
       "script": "LOGAN.search_representatives.py",
       "option": "diamond",
       "change": "explicit_argument_required",
-      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/software/diamond_blast/diamond')"
+      "previous": "Path('{{site.paths.cbb_root}}/software/diamond_blast/diamond')"
     },
     {
       "script": "agnostos_metadata.py",
@@ -185,7 +185,7 @@
       "script": "img_vr_cache.py",
       "option": "token-file",
       "change": "explicit_argument_required",
-      "previous": "Path('/netmnt/vast01/gp/home/tolstoy/IMG_cache/jgi.token')"
+      "previous": "Path('{{site.paths.gp_root}}/IMG_cache/jgi.token')"
     },
     {
       "script": "jgi_download_metadata.py",
@@ -342,7 +342,7 @@
       "script": "metaclust_omrgc_contigs.py",
       "option": "tara-cache",
       "change": "explicit_argument_required",
-      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache')"
+      "previous": "Path('{{site.paths.cbb_root}}/AGNOSTOS_cache')"
     },
     {
       "script": "metaclust_omrgc_contigs.py",
@@ -457,7 +457,7 @@
       "script": "nucleotide_common.py",
       "option": "mgnify-cache",
       "change": "explicit_argument_required",
-      "previous": "Path('/netmnt/vast01/cbb01/tolstoy/MGnify_cache')"
+      "previous": "Path('{{site.paths.cbb_root}}/MGnify_cache')"
     },
     {
       "script": "nucleotide_common.py",
@@ -495,7 +495,7 @@
   "case_specific_path_literals_remaining": 0,
   "external_defaults_file": "runtime_defaults.json",
   "external_source_file": "source_releases.json",
-  "current_run_parameters_file": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json",
+  "current_run_parameters_file": "{{site.paths.cbb_root}}/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/execution_parameters.json",
   "validation": {
     "regression_tests": 26,
     "regression_result": "passed",

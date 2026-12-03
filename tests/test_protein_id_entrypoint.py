@@ -123,7 +123,7 @@ class ProteinIdEntrypointTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);internal=root/'internal.json'
             internal.write_text(json.dumps({key:'/fixture/'+key for key in
-                ('cache','public_cache','connection_script','sql_client','fetcher','fetcher_config')}))
+                ('cache','public_cache','connection_script','sql_client','fetcher','fetcher_config','site_config')}))
             config=dict(providers={'nr':dict(mapping_mode='public_then_internal',internal_config=str(internal))})
             plan=entry.make_plan('nr',config,root/'run',root/'cache',root/'sources.json',root/'defaults.json')
             self.assertTrue(plan['commands'][0][2].endswith('/providers/ncbi/nr_internal_id.py'))

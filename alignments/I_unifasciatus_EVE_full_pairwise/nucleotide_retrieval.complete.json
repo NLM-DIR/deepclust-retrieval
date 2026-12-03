@@ -48,11 +48,11 @@
     "protein_status.tsv": "0f9979d4adf20e1b9bc754ffe3edf087717dc9699ae60d92f32a99b72485a952"
   },
   "input_mapping_sha256": "aa65850d4e55d9ea08e9e307745e1e1d67043c56aa0fd3811e997bd707195b46",
-  "sequence_cache": "/netmnt/vast01/cbb01/tolstoy/DeepClust_metadata_cache/protein_nucleotide.sqlite",
-  "nucleotide_fasta": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
+  "sequence_cache": "{{site.paths.cbb_root}}/DeepClust_metadata_cache/protein_nucleotide.sqlite",
+  "nucleotide_fasta": "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
   "occurrence_scope": "All mapped records returned by the saved source relationships, not every possible official occurrence",
   "metaclust_project_followup": {
-    "report": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/metaclust_exact_accessions/exact_AA_retrieval/report.json",
+    "report": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/metaclust_exact_accessions/exact_AA_retrieval/report.json",
     "recovered_proteins": [
       "metaclust_all_AmaraimetP72IA01_FD_contig_31_299584_length_537_multi_19_in_0_out_0_1",
       "metaclust_all_SwirhirootsSR2_FD_contig_31_8519505_length_702_multi_2_in_0_out_0_1",

@@ -1639,7 +1639,7 @@ For the remaining **30**, public IPG/ELink gave no location and NCBI marked the 
 
 ### Working internal route and reusable fallback order
 
-Legacy connection information in `${NCBI_INTERFACE_ROOT}/` enabled read-only **ID_INTERNAL_16K / IdMain** queries: exact protein SeqId/GI -> **EntrezControl..NucWPLinks** -> nucleotide GI, primary accession/version, length, BioSample and update date. Relationship states 0 and 2 are retained as raw evidence without assuming undocumented semantics.
+Legacy connection information in `${NCBI_INTERFACE_ROOT}/` enabled read-only **{{site.hosts.id_server}} / {{site.ncbi.id_database}}** queries: exact protein SeqId/GI -> **{{site.ncbi.links_database}}..NucWPLinks** -> nucleotide GI, primary accession/version, length, BioSample and update date. Relationship states 0 and 2 are retained as raw evidence without assuming undocumented semantics.
 
 Full-record retrieval uses **idfetch/seqfetch with ID2_INTERNAL**, explicit version, FASTA format and single-Bioseq output. An older PUBSEQ_OS configuration failed a bounded probe; the minimal ID2 configuration worked. No connection secrets are included in the repository or report.
 

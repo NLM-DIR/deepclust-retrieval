@@ -103,11 +103,11 @@
   ],
   "sources": [
     {
-      "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/two_missing_diagnostic/full_shard_439_weight5_patterns.tsv",
+      "path": "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/two_missing_diagnostic/full_shard_439_weight5_patterns.tsv",
       "sha256": "5ce2dc37d4e70dde2a105be3aa6719c9595dbf59605e0fb5057ef093a740ea96"
     },
     {
-      "path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/two_missing_diagnostic/full_shard_492_weight5_patterns.tsv",
+      "path": "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/two_missing_diagnostic/full_shard_492_weight5_patterns.tsv",
       "sha256": "be98bc2773fb41f9c428b525701c11549ed89ffcb78ced828002e187198b0496"
     }
   ],

@@ -16,19 +16,19 @@
     "no_coded_by_ipg_or_elink_mapping": 3
   },
   "input_sha256": {
-    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_source_membership.tsv": "7a71ca47f62dbf46a85e439ca2c7cadd0bd24b2a78b379ed985ab6eac8dbd260",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/protein_to_nucleotide.tsv": "22bcf8a018126920f9d06ff53ce9ff111d5bd07aa9b13908b1e00caeb868728f",
-    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa": "bca598535f82452c69e50e995f3eed727825a18d89b385dc523870f0b34ae162",
-    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_membership_and_scores.tsv": "4759c539d839d4d36650e97a5abd08b106d182c8124f9c4217959404a5c700b7",
-    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/nr_added_alignment_scores.tsv": "57a8cf599c3e82d679a7bea65334e575e4b2f5eb7e435d89c7dd53982f052f51"
+    "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_source_membership.tsv": "7a71ca47f62dbf46a85e439ca2c7cadd0bd24b2a78b379ed985ab6eac8dbd260",
+    "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/protein_to_nucleotide.tsv": "22bcf8a018126920f9d06ff53ce9ff111d5bd07aa9b13908b1e00caeb868728f",
+    "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa": "bca598535f82452c69e50e995f3eed727825a18d89b385dc523870f0b34ae162",
+    "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_membership_and_scores.tsv": "4759c539d839d4d36650e97a5abd08b106d182c8124f9c4217959404a5c700b7",
+    "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/nr_added_alignment_scores.tsv": "57a8cf599c3e82d679a7bea65334e575e4b2f5eb7e435d89c7dd53982f052f51"
   },
   "output_sha256": {
     "full_proteins.faa": "bca598535f82452c69e50e995f3eed727825a18d89b385dc523870f0b34ae162",
     "protein_contigs.tsv": "fcd5a951f91666bcbbe6f2c8edaa11e2db273181b48aa35497269b16648118b6",
     "protein_contigs.notes.tsv": "80d225d605d9981b057461eeecad5762f643fd0cca7e239c985e4ac7382f06b3"
   },
-  "protein_fasta_path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa",
-  "nucleotide_fasta_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
+  "protein_fasta_path": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa",
+  "nucleotide_fasta_path": "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
   "validation": {
     "all_protein_ids_match_fasta": true,
     "every_protein_has_qualifying_hit": true,

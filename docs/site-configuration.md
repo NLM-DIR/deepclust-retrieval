@@ -1,0 +1,41 @@
+# Site configuration
+
+Store machine-specific paths and server/database names in one local JSON file.
+The tracked [`config/site.example.json`](../config/site.example.json) documents
+the keys; `config/site.json` is ignored by Git and must contain your own values.
+Paths to databases, caches, software, and writable output must be selected for
+your installation. Do not put credentials in this file.
+
+```bash
+cp config/site.example.json config/site.json
+# Edit config/site.json and replace each setting you intend to use.
+```
+
+Public examples and historical run records use placeholders such as
+`{{site.paths.representatives}}` and `{{site.hosts.compute}}`. In shell commands
+and prose, substitute the corresponding value from the local configuration.
+For JSON job configurations or JSON provenance, render them using:
+
+```bash
+python scripts/deepclust/common/site_config.py \
+  --site-config config/site.json \
+  --input config/hmm-shard-search.example.json \
+  --output /YOUR/WRITABLE/WORKSPACE/hmm-shard-search.json
+```
+
+Replace the output path before running the command, and fill in the job-specific
+input, output and resource settings in the resulting JSON. The renderer refuses
+to overwrite an existing file and reports missing or unfilled site settings.
+Use the rendered JSON as input to the corresponding job launcher. The same
+renderer can reconstruct recorded paths in the JSON provenance using the site
+configuration associated with that run; it does not make historical paths
+available at a different site.
+
+The internal NR retrieval script accepts `--site-config config/site.json` for
+its ID server, ID database, link database, and database user. Explicit
+`--server`, `--database`, `--links-database`, and `--user` arguments override
+individual values. Its other required inputs and output paths remain explicit.
+The BFVD IQ script already accepts its server and database through explicit
+arguments; obtain those values from the site configuration when invoking it.
+
+The current working tree uses placeholders; existing Git history is unchanged.

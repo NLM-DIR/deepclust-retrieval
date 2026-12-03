@@ -208,9 +208,9 @@ unrecoverable historical DNA.
 The working legacy interface directory is
 ${NCBI_INTERFACE_ROOT} (the old ${LEGACY_INTERFACE_ROOT}
 symlink points to an absent /panfs target). FindWP.sh demonstrates the exact
-internal relation: IdMain..SeqId -> protein GI -> EntrezControl..NucWPLinks ->
-nucleotide GI -> primary nucleotide SeqId and IdMain..GI.sequence_version.
-Connect read-only using sqsh to ID_INTERNAL_16K/IdMain. The existing connection
+internal relation: {{site.ncbi.id_database}}..SeqId -> protein GI -> {{site.ncbi.links_database}}..NucWPLinks ->
+nucleotide GI -> primary nucleotide SeqId and {{site.ncbi.id_database}}..GI.sequence_version.
+Connect read-only using sqsh to {{site.hosts.id_server}}/{{site.ncbi.id_database}}. The existing connection
 script supplies the guest credential; never copy its value into documentation,
 SQL, receipts or logs. Do not execute FindWP.sh as-is: it writes fixed temp files
 and launches other tools. The new CLI parses only its existing -P credential.

@@ -7,6 +7,7 @@ for n in ('source-db','inactive-journal','database','progress','output','unresol
 for n in ('batch-size','concurrency','timeout','retry-delay','poll-seconds'):p.add_argument('--'+n,type=int,required=True)
 a=p.parse_args()
 if min(a.batch_size,a.concurrency,a.timeout,a.retry_delay,a.poll_seconds)<1:raise ValueError('Invalid settings')
+if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',a.id_database):raise ValueError('Invalid ID database identifier')
 m=re.search(r'(?<!\w)-P\s+([^\n|]+)',Path(a.connection_script).read_text())
 if not m:raise RuntimeError('Connection script does not contain credential')
 pw=shlex.split(m.group(1))[0]
@@ -42,7 +43,7 @@ def run(batch):
  invalid=[x for x in batch if not pattern.fullmatch(x)]
  if invalid:raise ValueError('Invalid protein accession(s): '+','.join(invalid))
  wanted=set(batch);bases=sorted({x.rsplit('.',1)[0] for x in batch})
- q="select s.OSLT,g.sequence_version,s.gi from IdMain..SeqId s,IdMain..GI g where s.OSLT in ("+','.join("'"+b+"'" for b in bases)+") and s.gi=g.gi"
+ q="select s.OSLT,g.sequence_version,s.gi from "+a.id_database+"..SeqId s,"+a.id_database+"..GI g where s.OSLT in ("+','.join("'"+b+"'" for b in bases)+") and s.gi=g.gi"
  rows=query(a.id_server,a.id_database,q);bygi={};found=set();missing_version=set()
  for z in rows:
   if len(z)!=3 or not z[2].isdigit():raise ValueError('Unexpected protein GI response')
@@ -59,7 +60,7 @@ def run(batch):
  nucrefs={}
  if nucs:
   for pos in range(0,len(nucs),500):
-   chunk=sorted(nucs)[pos:pos+500];q='select s.gi,s.OSLT,g.sequence_version from IdMain..SeqId s,IdMain..GI g where s.gi in ('+','.join(chunk)+') and s.gi=g.gi and s.is_primary>0'
+   chunk=sorted(nucs)[pos:pos+500];q='select s.gi,s.OSLT,g.sequence_version from '+a.id_database+'..SeqId s,'+a.id_database+'..GI g where s.gi in ('+','.join(chunk)+') and s.gi=g.gi and s.is_primary>0'
    for z in query(a.id_server,a.id_database,q):
     if len(z)!=3 or z[0] not in nucs:raise ValueError('Unexpected nucleotide GI response')
     if not z[2]:continue

@@ -1,8 +1,8 @@
 {
-  "repository": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
+  "repository": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
   "repository_result_path": "gdnq_exact",
   "report_font_dir": "/usr/share/fonts/dejavu",
-  "alignment_tree_path": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/gdnq_exact/query_anchored.tree.nwk",
+  "alignment_tree_path": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise/gdnq_exact/query_anchored.tree.nwk",
   "alignment_allow_tree_subset": false,
   "alignment_filter_caption": "Filter: xD[DN]x at query positions 116\u2013119; x = any non-gap residue. All 186 query columns retained."
 }

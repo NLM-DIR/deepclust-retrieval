@@ -4,13 +4,13 @@ This workflow runs directly from the shell. **Codex is not required.** It uses
 DIAMOND `blastp` against the existing representative BLAST database, with one SGE
 task per physical volume and a dependent merge job.
 
-## Inside NCBI: use the installed database on cbbdev12
+## Inside NCBI: use the installed database on {{site.hosts.compute_short}}
 
-Connect to `cbbdev12.be-md.ncbi.nlm.nih.gov` with your own account and approved
+Connect to `{{site.hosts.compute}}` with your own account and approved
 SSH route. Set the job configuration's `database` field to:
 
 ```text
-/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps
+{{site.paths.representatives}}
 ```
 
 This representative alias lists 53 volumes. Reuse it in place, subject to your
@@ -21,22 +21,22 @@ approved SGE resources. Run the launcher from your own checkout.
 receipts and merged results go under that output root. Configure any writable
 scratch separately in your own allocation or approved scheduler work area;
 never use the database directory as scratch.
-The [NCBI quickstart](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases)
+The [NCBI quickstart](getting-started.md#case-1-inside-the-ncbi-perimeter--{{site.hosts.compute_short}}-and-existing-databases)
 lists the separate full-database and Parquet paths; neither should replace this
 representative prefix for this example.
 
-## Outside NCBI: connect through the ncbi gateway
+## Outside NCBI: connect through your configured gateway
 
 From your local terminal, connect to the same server:
 
 ```bash
-ssh -J YOUR_NCBI_USERNAME@ncbi \
-  YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+ssh -J YOUR_NCBI_USERNAME@{{site.hosts.gateway}} \
+  YOUR_NCBI_USERNAME@{{site.hosts.compute}}
 ```
 
-Use your configured `ncbi` gateway alias and own account. See the
+Use your configured `{{site.hosts.gateway}}` gateway alias and own account. See the
 [outside-NCBI connection instructions](getting-started.md#case-2-outside-the-ncbi-perimeter--connect-through-the-ncbi-gateway).
-Then use the same database prefix, tools and farm procedure below on `cbbdev12`.
+Then use the same database prefix, tools and farm procedure below on `{{site.hosts.compute_short}}`.
 Only the SSH route differs; no separate database installation is needed.
 
 ## 1. Prepare the inputs and software
@@ -117,7 +117,7 @@ selects eligible execution resources. Their names are separate settings, even
 though both are `unified` here. The NCBI `unified` queue accepts the `unified`
 project and supports `multicore`.
 
-Inspect the farm's current options from `cbbdev12`:
+Inspect the farm's current options from `{{site.hosts.compute_short}}`:
 
 ```bash
 qconf -sprjl             # List project names

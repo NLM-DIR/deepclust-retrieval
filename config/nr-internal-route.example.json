@@ -4,6 +4,7 @@
   "public_cache": "/ABS/NCBI_public_cache",
   "output": "/ABS/NR_RETRIEVAL_OUTPUT",
   "connection_script": "/ABS/EXISTING_ID_CONNECTION_SCRIPT",
+  "site_config": "/ABS/SITE_CONFIG.json",
   "sql_client": "/ABS/SQL_CLIENT",
   "fetcher": "/ABS/ID2_FETCHER",
   "fetcher_config": "/ABS/ID2_FETCHER_CONFIG",

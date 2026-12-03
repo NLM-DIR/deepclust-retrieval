@@ -6,6 +6,12 @@ date: "1 December 2026"
 
 # Scope and outcome
 
+The configuration check uses the current operator's home directory when
+checking scripts for personal paths. It does not rely on a particular user's
+home path. The site-configuration changes were checked with the actual local
+configuration and a real NR protein accession; no live database lookup was run
+for this change.
+
 The December 1 inventory contains 303 test methods across 88 modules. Python unittest discovery loaded 306 cases with no import errors. This was a discovery check. The complete suite was stopped before the cleanup, and no full post-cleanup run was performed. The cleanup removed 149 methods relative to the previous commit, including tests that substituted provider replies, worker output, or scheduler states. Local transport and cache checks exercise the implementation with controlled inputs. Historical fixture counts below describe their original runs.
 
 The shared-cache and MGnify recovery regression run passed 44 fixture tests.

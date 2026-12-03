@@ -30,3 +30,6 @@ scratch/
 *.tar*
 *.zst*
 *.zip
+
+# Machine-specific site settings
+config/site.json

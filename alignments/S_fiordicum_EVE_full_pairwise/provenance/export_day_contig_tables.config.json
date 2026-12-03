@@ -3,46 +3,46 @@
   "days": [
     {
       "name": "S_fiordicum_EVE",
-      "output_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
+      "output_directory": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
       "expected_proteins": 1978,
-      "membership": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv",
-      "mapping": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/protein_to_nucleotide.tsv",
+      "membership": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv",
+      "mapping": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/protein_to_nucleotide.tsv",
       "length_field": "length",
       "protein_fastas": [
-        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa",
-        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hit_proteins.faa",
-        "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hit_proteins.faa"
+        "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison/full_hit_proteins.faa",
+        "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered/hit_proteins.faa",
+        "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hit_proteins.faa"
       ],
-      "nucleotide_fasta": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/full_nucleotides.fna",
+      "nucleotide_fasta": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/full_nucleotides.fna",
       "score_tables": [
         {
-          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_membership_and_scores.tsv",
+          "path": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_membership_and_scores.tsv",
           "id_column": "sseqid"
         },
         {
-          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/nr_added_alignment_scores.tsv",
+          "path": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/nr_added_alignment_scores.tsv",
           "id_column": "tree_tip"
         }
       ]
     },
     {
       "name": "I_unifasciatus_EVE",
-      "output_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise",
+      "output_directory": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise",
       "expected_proteins": 1973,
-      "membership": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_source_membership.tsv",
-      "mapping": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/protein_to_nucleotide.tsv",
+      "membership": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_source_membership.tsv",
+      "mapping": "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/protein_to_nucleotide.tsv",
       "length_field": "nucleotide_length",
       "protein_fastas": [
-        "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa"
+        "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa"
       ],
-      "nucleotide_fasta": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
+      "nucleotide_fasta": "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna",
       "score_tables": [
         {
-          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_membership_and_scores.tsv",
+          "path": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/protein_membership_and_scores.tsv",
           "id_column": "sseqid"
         },
         {
-          "path": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/nr_added_alignment_scores.tsv",
+          "path": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/nr_added_alignment_scores.tsv",
           "id_column": "tree_tip"
         }
       ]

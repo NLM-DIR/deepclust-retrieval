@@ -1,10 +1,10 @@
 {
-  "full_run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212",
-  "representative_run": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_repr_ultra_e10_20261119_153852",
-  "comparison": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison",
-  "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
-  "query": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/query.faa",
-  "diamond": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_repr_ultra_e10_20261119_153852/diamond-blast",
+  "full_run": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212",
+  "representative_run": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_repr_ultra_e10_20261119_153852",
+  "comparison": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/representative_comparison",
+  "output": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
+  "query": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/query.faa",
+  "diamond": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_repr_ultra_e10_20261119_153852/diamond-blast",
   "fasttree": "/usr/local/fasttree/2.1.4/bin/FastTree",
   "python": "/opt/python-3.11/bin/python3",
   "threads": 8,
@@ -13,11 +13,11 @@
   "pairwise_reporting_evalue": 1e+20,
   "block_size": 0.5,
   "index_chunks": 4,
-  "clustered_nr": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered",
-  "full_nr": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr",
+  "clustered_nr": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr_clustered",
+  "full_nr": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr",
   "nr_metadata_wait_seconds": 10800,
   "nr_metadata_poll_seconds": 30,
-  "repository": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval",
+  "repository": "{{site.paths.checkout}}/github/deepclust-retrieval",
   "repository_result_path": "alignments/S_fiordicum_EVE_full_pairwise",
   "publication_wait_seconds": 86400,
   "publication_poll_seconds": 60,
@@ -31,5 +31,5 @@
     "Paramyxoviridae": "#6D6411",
     "Artoviridae": "#655044"
   },
-  "reference_membership": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv"
+  "reference_membership": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv"
 }

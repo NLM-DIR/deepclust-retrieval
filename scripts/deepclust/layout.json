@@ -203,6 +203,7 @@
   "run_img_mapped_downloads.py": "providers/img/run_img_mapped_downloads.py",
   "sample_hmm_input.py": "hmm/sample_hmm_input.py",
   "script_config.py": "common/script_config.py",
+  "site_config.py": "common/site_config.py",
   "search_img_metadata.py": "providers/img/search_img_metadata.py",
   "smags_metadata.py": "providers/agnostos/smags_metadata.py",
   "summarize_search_context.py": "search/summarize_search_context.py",

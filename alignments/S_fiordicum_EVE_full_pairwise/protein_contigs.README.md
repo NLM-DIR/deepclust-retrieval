@@ -43,13 +43,13 @@ contigs are included, not just the best candidate.
 Full protein FASTA (all hits, no query):
 
 ```text
-/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/full_proteins.faa
+{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/full_proteins.faa
 ```
 
 Existing retrieved nucleotide FASTA on VAST:
 
 ```text
-/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/full_nucleotides.fna
+{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/nucleotide_retrieval/full_nucleotides.fna
 ```
 
 ## Files and reproducibility

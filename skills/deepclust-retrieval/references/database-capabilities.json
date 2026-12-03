@@ -6,7 +6,7 @@
       "skill": "deepclust-img",
       "title": "JGI IMG",
       "status": "Cached source files, exact requested-protein ID lookup and full-contig extraction. Source/project resolution and provider file availability remain boundaries.",
-      "cache": "/netmnt/vast01/gp/home/tolstoy/IMG_cache",
+      "cache": "{{site.paths.gp_root}}/IMG_cache",
       "memo": "../../deepclust-img/references/memo.md"
     },
     {
@@ -14,7 +14,7 @@
       "skill": "deepclust-img-vr",
       "title": "IMG/VR",
       "status": "Selected corrected v4.1 release, protein membership and nucleotide indexes complete; offline exact-ID resolver implemented. Original host context remains incomplete for some viral regions.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/IMG_VR_cache",
+      "cache": "{{site.paths.cbb_root}}/IMG_VR_cache",
       "memo": "../../deepclust-img-vr/references/memo.md"
     },
     {
@@ -22,7 +22,7 @@
       "skill": "deepclust-mgnify",
       "title": "MGnify",
       "status": "Complete pinned occurrence and all-protein membership scans finished; mapped occurrences recovered. Historical missing IDs have partial metadata recovery, outside production contig totals.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/MGnify_cache",
+      "cache": "{{site.paths.cbb_root}}/MGnify_cache",
       "memo": "../../deepclust-mgnify/references/memo.md"
     },
     {
@@ -30,7 +30,7 @@
       "skill": "deepclust-agnostos",
       "title": "AGNOSTOS",
       "status": "Published gene/contig mapping implemented; source nucleotide recovery remains conditional for HMP, OSD and Malaspina.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/AGNOSTOS_cache",
+      "cache": "{{site.paths.cbb_root}}/AGNOSTOS_cache",
       "memo": "../../deepclust-agnostos/references/memo.md"
     },
     {
@@ -38,7 +38,7 @@
       "skill": "deepclust-mgv",
       "title": "MGV",
       "status": "Shared release cache and exact protein-membership lookup ready; full viral record is not necessarily the original host scaffold.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/MGV_cache",
+      "cache": "{{site.paths.cbb_root}}/MGV_cache",
       "memo": "../../deepclust-mgv/references/memo.md"
     },
     {
@@ -46,7 +46,7 @@
       "skill": "deepclust-gpd",
       "title": "GPD",
       "status": "Implemented catalogue retrieval; original host scaffold is not guaranteed for prophage entries.",
-      "cache": "No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/gpd/",
+      "cache": "No dedicated global cache yet; existing run state and assets: {{site.paths.cbb_root}}/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/gpd/",
       "memo": "../../deepclust-gpd/references/memo.md"
     },
     {
@@ -54,7 +54,7 @@
       "skill": "deepclust-nr",
       "title": "NCBI NR",
       "status": "Ordered internal/public mapping and full-record fallbacks complete for the example input, including retained suppressed-record relationships.",
-      "cache": "No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/",
+      "cache": "No dedicated global cache yet; existing run state and assets: {{site.paths.cbb_root}}/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/nr/",
       "memo": "../../deepclust-nr/references/memo.md"
     },
     {
@@ -62,7 +62,7 @@
       "skill": "deepclust-metaclust",
       "title": "Metaclust",
       "status": "INSDC, UniParc/GenBank/IPG/PATRIC, exact original JGI scaffolds, and OM-RGC/Tara implemented; source gaps remain.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/Metaclust_cache",
+      "cache": "{{site.paths.cbb_root}}/Metaclust_cache",
       "memo": "../../deepclust-metaclust/references/memo.md"
     },
     {
@@ -70,7 +70,7 @@
       "skill": "deepclust-metaeuk",
       "title": "MetaEuk",
       "status": "Original 2019_11 Tara source acquisition and exact full-contig extraction completed for the example input.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/MetaEuk_cache",
+      "cache": "{{site.paths.cbb_root}}/MetaEuk_cache",
       "memo": "../../deepclust-metaeuk/references/memo.md"
     },
     {
@@ -78,7 +78,7 @@
       "skill": "deepclust-src",
       "title": "SRC",
       "status": "Protein-level assembly has no supplied original nucleotide parent. LOGAN presence checked; one authorized alignment trial yields a partial candidate, not an official parent.",
-      "cache": "No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/",
+      "cache": "No dedicated global cache yet; existing run state and assets: {{site.paths.cbb_root}}/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/",
       "memo": "../../deepclust-src/references/memo.md"
     },
     {
@@ -86,7 +86,7 @@
       "skill": "deepclust-merc",
       "title": "MERC",
       "status": "Protein-level assembly has no supplied original nucleotide parent. LOGAN presence checked; one authorized alignment trial yields a transcript candidate, not an official parent.",
-      "cache": "No dedicated global cache yet; existing run state and assets: /netmnt/vast01/cbb01/tolstoy/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/",
+      "cache": "No dedicated global cache yet; existing run state and assets: {{site.paths.cbb_root}}/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/",
       "memo": "../../deepclust-merc/references/memo.md"
     },
     {
@@ -94,7 +94,7 @@
       "skill": "deepclust-topaz",
       "title": "TOPAZ",
       "status": "Official OSF inventory and selected original GFF/FNA/FAA cached; exact example retrieval complete. General automatic MAG discovery remains incomplete.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/TOPAZ_cache",
+      "cache": "{{site.paths.cbb_root}}/TOPAZ_cache",
       "memo": "../../deepclust-topaz/references/memo.md"
     },
     {
@@ -102,7 +102,7 @@
       "skill": "deepclust-novh3ahu",
       "title": "NOVH3AHU",
       "status": "Official selected NovelFams metadata cached; full original source genome plus exact native gene-to-contig relation required. No all-source resolver.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/NovelFams_cache",
+      "cache": "{{site.paths.cbb_root}}/NovelFams_cache",
       "memo": "../../deepclust-novh3ahu/references/memo.md"
     },
     {
@@ -110,7 +110,7 @@
       "skill": "deepclust-nov2m07a",
       "title": "NOV2M07A",
       "status": "Official selected NovelFams metadata cached; full original source genome plus exact native gene-to-contig relation required. No all-source resolver.",
-      "cache": "/netmnt/vast01/cbb01/tolstoy/NovelFams_cache",
+      "cache": "{{site.paths.cbb_root}}/NovelFams_cache",
       "memo": "../../deepclust-nov2m07a/references/memo.md"
     }
   ]

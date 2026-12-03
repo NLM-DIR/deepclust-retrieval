@@ -194,14 +194,14 @@ def make_plan(provider, cfg, root, cache, sources, defaults):
             if not settings.get('internal_config'):
                 result['blocked_reason']='NR_internal_configuration_required';return result
             nr=json.loads(Path(settings['internal_config']).read_text())
-            required=('cache','public_cache','connection_script','sql_client','fetcher','fetcher_config')
+            required=('cache','public_cache','connection_script','sql_client','fetcher','fetcher_config','site_config')
             missing=set(required)-set(nr)
             if missing:raise ValueError('NR internal configuration missing: '+','.join(sorted(missing)))
             accessions=root/'nr/requested_accessions.txt'
             args=['--root',root,'--accessions',accessions,'--output',root/'nr/mapping',
                   '--accessions-only','--update-run']
             for key in required:args.extend(['--'+key.replace('_','-'),nr[key]])
-            for key in ('server','database','user','batch_size','query_timeout','fetch_timeout','workers'):
+            for key in ('server','database','links_database','user','batch_size','query_timeout','fetch_timeout','workers'):
                 if key in nr:args.extend(['--'+key.replace('_','-'),nr[key]])
             result.update(commands=[command('nr_internal_id.py',*args)],nr_accessions_path=str(accessions))
         else:

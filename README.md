@@ -1,5 +1,10 @@
 # DeepClust protein search and full-contig retrieval
 
+Machine-specific locations and server names belong in a single local site
+configuration. See [site configuration](docs/site-configuration.md) before
+using the example jobs. Public files use placeholders and local values are
+excluded from Git.
+
 Reusable tools for installing the DeepClust data, searching protein representatives,
 expanding complete clusters, and recovering the **original full nucleotide contigs**
 behind protein accessions. Original BLAST columns, protein sequences, duplicates,
@@ -12,7 +17,7 @@ cache contents are external inputs.
 ## Start here
 
 - **[New user quickstart: Codex, installation, skills and your first retrieval](docs/getting-started.md)**
-- [Inside NCBI: cbbdev12 and installed DeepClust database paths](docs/getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases) · [Outside NCBI](docs/getting-started.md#case-2-outside-the-ncbi-perimeter--connect-through-the-ncbi-gateway)
+- [Inside NCBI: {{site.hosts.compute_short}} and installed DeepClust database paths](docs/getting-started.md#case-1-inside-the-ncbi-perimeter--{{site.hosts.compute_short}}-and-existing-databases) · [Outside NCBI](docs/getting-started.md#case-2-outside-the-ncbi-perimeter--connect-through-the-ncbi-gateway)
 - [Already installed Codex? Ask it to set up and use this repository](docs/getting-started.md#let-codex-perform-the-setup)
 - [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
 - [COG workflows: membership, trees and gene neighborhoods](docs/cog-mcp.md)

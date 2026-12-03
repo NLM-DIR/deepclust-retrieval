@@ -3,7 +3,7 @@
 New users: start with the [Codex and repository quickstart](getting-started.md)
 for installation, skill setup, and a small public-NCBI retrieval example.
 For work inside NCBI, start with
-[cbbdev12 and the installed database paths](getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases);
+[{{site.hosts.compute_short}} and the installed database paths](getting-started.md#case-1-inside-the-ncbi-perimeter--{{site.hosts.compute_short}}-and-existing-databases);
 reuse those assets with your account's access. Outside NCBI, follow the
 [SSH gateway connection instructions](getting-started.md#case-2-outside-the-ncbi-perimeter--connect-through-the-ncbi-gateway).
 
@@ -422,7 +422,8 @@ SAUTE_PROT_BINARY=/path/to/saute_prot python -m unittest discover \
 
 For the combined NR route, set `providers.nr.mapping_mode` to `public_then_internal`
 and `internal_config` to a copy of `config/nr-internal-route.example.json` with
-explicit internal access settings. Public IPG is queried first; internal ID mapping
+explicit internal access settings, including the path to the local `site_config`.
+Public IPG is queried first; internal ID mapping
 runs afterward even when public links exist. The resolver retains the union and
 retrieves each exact full nucleotide record once. A failed mapping source is
 reported as an incomplete census, with successful records preserved.

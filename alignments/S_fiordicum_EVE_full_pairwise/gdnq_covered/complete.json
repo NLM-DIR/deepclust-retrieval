@@ -53,8 +53,8 @@
   "config_sha256": "250b8f4ea761ad053591157734499a930bf160e125815233b07c40fc60c2d3af",
   "script_sha256": "0efc5c80393ba62c58607f4d5ccf87bd490d9a69df50849cba9aa0777953005d",
   "plot_scripts_sha256": {
-    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/add_clustered_nr.py": "35ea3dba6afef39b49e5ee3ea55b35c95124eeb6c226e61fc6ca7220464721cb",
-    "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/plot_alignment.py": "9f18dbceacb162577b5900fc0b2c1c43f9f4b53ea2c7d916979a36bc5719232f"
+    "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/add_clustered_nr.py": "35ea3dba6afef39b49e5ee3ea55b35c95124eeb6c226e61fc6ca7220464721cb",
+    "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/plot_alignment.py": "9f18dbceacb162577b5900fc0b2c1c43f9f4b53ea2c7d916979a36bc5719232f"
   },
   "source_memberships": {
     "R": 281,

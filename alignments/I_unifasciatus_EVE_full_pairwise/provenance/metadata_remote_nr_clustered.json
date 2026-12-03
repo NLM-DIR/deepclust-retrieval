@@ -5,7 +5,7 @@
     "-db",
     "nr_cluster_seq",
     "-query",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/query.faa",
+    "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/query.faa",
     "-evalue",
     "10",
     "-max_target_seqs",
@@ -13,7 +13,7 @@
     "-outfmt",
     "6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qcovhsp saccver sallacc score qseq sseq stitle",
     "-out",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/hits.partial.tsv"
+    "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered/hits.partial.tsv"
   ],
   "columns": [
     "qseqid",
@@ -41,7 +41,7 @@
   "database": "nr_cluster_seq",
   "query_sha256": "3b3fcee6340dad3c5e5bcb7a5f3329e0707b9939509ac2bca6ac8caefe753919",
   "inclusion_evalue_strictly_less_than": 10,
-  "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered",
+  "output": "{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/remote_nr_clustered",
   "database_label": "ClusteredNR",
   "database_name_source": "https://blast.ncbi.nlm.nih.gov/doc/blast-news/2023-BLAST-News.html#clusterednr-database-on-blast",
   "metadata_wait_seconds": 86400,

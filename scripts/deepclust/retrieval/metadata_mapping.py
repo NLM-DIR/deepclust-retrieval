@@ -213,6 +213,9 @@ def nr(proteins, settings, client, cfg, sources):
         supported = {p.removeprefix('NR_'): p for p in proteins if re.fullmatch(r'(?:NR_)?WP_\d+\.\d+', p)}
         if supported:
             values = json.loads(Path(settings['internal_config']).read_text())
+            site = json.loads(Path(values['site_config']).read_text())
+            for name, section, key in [('server','hosts','id_server'),('database','ncbi','id_database'),('links_database','ncbi','links_database'),('user','ncbi','user')]:
+                if not values.get(name): values[name] = site[section][key]
             for name in ('connection_script', 'sql_client'):
                 values[name] = Path(values[name])
             values['output'] = client.root  # no files created by the internal query

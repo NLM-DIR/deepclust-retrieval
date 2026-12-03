@@ -10,7 +10,7 @@ if __package__ in (None, ""):
     import sys as _sys
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
-from scripts.deepclust.common.script_config import ArgumentParser,default_value,source_setting
+from scripts.deepclust.common.script_config import ArgumentParser,default_value
 from pathlib import Path
 from types import SimpleNamespace
 from collections import Counter
@@ -34,7 +34,10 @@ def error_text(error):
     return type(error).__name__+': '+str(error)
 
 
-def make_query(accessions):
+def make_query(accessions, id_database='{{site.ncbi.id_database}}', links_database='{{site.ncbi.links_database}}'):
+    for database in (id_database, links_database):
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',database) and not database.startswith('{{site.'):
+            raise ValueError('Invalid database identifier')
     predicates=[]
     for accession in accessions:
         if not re.fullmatch(r'WP_\d+\.\d+',accession):raise ValueError('Expected versioned WP accession: '+accession)
@@ -42,7 +45,7 @@ def make_query(accessions):
         predicates.append("(p.OSLT='"+base+"' and pg.sequence_version="+version+")")
     if not predicates:raise ValueError('No accessions supplied')
     return '''select p.OSLT,pg.sequence_version,n.wp_gi,n.nuc_gi,s.OSLT,ng.sequence_version,ng.length,n.state,n.update_date,n.biosample
-from IdMain..SeqId p,IdMain..GI pg,EntrezControl..NucWPLinks n,IdMain..SeqId s,IdMain..GI ng
+from '''+id_database+'''..SeqId p,'''+id_database+'''..GI pg,'''+links_database+'''..NucWPLinks n,'''+id_database+'''..SeqId s,'''+id_database+'''..GI ng
 where ('''+ ' or '.join(predicates)+''') and p.gi=pg.gi and p.gi=n.wp_gi
 and n.nuc_gi=s.gi and s.is_primary>0 and s.gi=ng.gi
 go -m bcp
@@ -128,7 +131,7 @@ def cached_record(args,row,public_client=None):
             partial.replace(path)
     internal='protein_gi' in row
     mapping_method='internal_NucWPLinks' if internal else 'public_official_protein_links'
-    mapping_url=('ncbi-internal-id://'+args.server+'/EntrezControl/NucWPLinks/'+row['protein_gi']+'/'+row['nucleotide_gi']
+    mapping_url=('ncbi-internal-id://'+args.server+'/'+getattr(args,'links_database','{{site.ncbi.links_database}}')+'/NucWPLinks/'+row['protein_gi']+'/'+row['nucleotide_gi']
                  if internal else row.get('elink_url') or row.get('ipg_url') or row.get('protein_record_url'))
     return dict(nucleotide_id=accession,header=header,sequence=sequence,
         source_url=metadata.get('source_url','ncbi-internal-id2://'+accession),
@@ -148,7 +151,7 @@ def internal_links(args,accessions,retain_query_files=True):
     except Exception as error:
         return links,{a:error_text(error) for a in supported},all_rows
     for offset in range(0,len(supported),args.batch_size):
-        batch=supported[offset:offset+args.batch_size];sql=make_query(batch);stem=args.output/('query_'+str(offset))
+        batch=supported[offset:offset+args.batch_size];sql=make_query(batch,args.database,args.links_database);stem=args.output/('query_'+str(offset))
         if retain_query_files:stem.with_suffix('.sql').write_text(sql)
         try:
             process=subprocess.run([str(args.sql_client),'-S',args.server,'-D',args.database,'-U',args.user,'-P',password],
@@ -327,11 +330,20 @@ def main():
     p=ArgumentParser(description=__doc__)
     for name in ['root','accessions','cache','public-cache','output','connection-script','sql-client','fetcher','fetcher-config']:
         p.add_argument('--'+name,type=Path,required=True)
-    for name,key in [('server','SERVER'),('database','DATABASE'),('user','USER')]:p.add_argument('--'+name,default=source_setting(__file__,key))
+    for name in ['server','database','links-database','user']:p.add_argument('--'+name)
+    p.add_argument('--site-config',type=Path,help='Local site settings; explicit flags take precedence')
     for name in ['batch-size','query-timeout','fetch-timeout','workers']:p.add_argument('--'+name,type=int,default=default_value(__file__,name.replace('-','_')))
     p.add_argument('--update-run',action='store_true',help='Publish recovered records and task status into the supplied NR run')
     p.add_argument('--accessions-only',action='store_true',help='The prepared input contains IDs without amino-acid sequences')
     args=p.parse_args()
+    if args.site_config:
+        site=json.loads(args.site_config.read_text())
+        for name,section,key in [('server','hosts','id_server'),('database','ncbi','id_database'),('links_database','ncbi','links_database'),('user','ncbi','user')]:
+            if getattr(args,name) is None:setattr(args,name,site[section][key])
+    for name in ['server','database','links_database','user']:
+        value=getattr(args,name)
+        if not value or value.startswith('YOUR_') or '{{site.' in value:
+            p.error('--'+name.replace('_','-')+' or a filled --site-config is required')
     if min(args.batch_size,args.query_timeout,args.fetch_timeout,args.workers)<1:p.error('Batch size/timeouts/workers must be positive')
     with (args.root/'nr/worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);run(args)

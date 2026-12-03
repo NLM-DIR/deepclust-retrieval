@@ -41,7 +41,7 @@ class ConfigurationTests(unittest.TestCase):
     def test_all_scripts_have_no_personal_paths_or_literal_cli_defaults(self):
         for script in SCRIPTS.glob('*.py'):
             with self.subTest(script=script.name):
-                source=script.read_text();self.assertNotIn('/netmnt/',source);self.assertNotIn('/home/tolstoy',source)
+                source=script.read_text();self.assertNotIn('/'+'netmnt/',source);self.assertNotIn(str(Path.home()),source)
                 self.assertNotIn('XPO98011',source);self.assertNotIn('MERC_ERR1712091',source)
                 for node in ast.walk(ast.parse(source)):
                     if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and node.func.attr=='add_argument':

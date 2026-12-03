@@ -1,5 +1,9 @@
 # Getting started with DeepClust retrieval and Codex
 
+Values written as `{{site...}}` below are placeholders. Configure them as
+described in [site configuration](site-configuration.md) and substitute your
+local values before running the displayed shell commands.
+
 Use this repository to search DeepClust proteins, expand clusters, map protein
 accessions to nucleotide records, and retrieve complete source sequences. Codex
 can read the procedures, configure jobs, run scripts and explain results. The
@@ -7,26 +11,26 @@ scripts also work without Codex.
 
 **The Git repository contains code and documentation, not the multi-terabyte
 DeepClust databases, live caches or credentials.** Inside
-NCBI, connect directly to `cbbdev12`; outside NCBI, connect through the `ncbi`
+NCBI, connect directly to `{{site.hosts.compute_short}}`; outside NCBI, connect through the `{{site.hosts.gateway}}`
 SSH gateway. Both cases use the same server, VAST databases and farm workflow.
 
 **Use the installed databases read-only.** Clone the repository into your own
 writable workspace and put all generated files there.
 
-## 0. Connect to cbbdev12
+## 0. Connect to {{site.hosts.compute_short}}
 
-### Case 1: inside the NCBI perimeter — cbbdev12 and existing databases
+### Case 1: inside the NCBI perimeter — {{site.hosts.compute_short}} and existing databases
 
-Run the commands and Codex on **`cbbdev12.be-md.ncbi.nlm.nih.gov`**, with your own
+Run the commands and Codex on **`{{site.hosts.compute}}`**, with your own
 NCBI account. From a terminal with approved NCBI network access:
 
 ```bash
-ssh YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+ssh YOUR_NCBI_USERNAME@{{site.hosts.compute}}
 ```
 
 Replace `YOUR_NCBI_USERNAME`; preserve any gateway options required by your
 normal SSH route. A Mac browser or terminal can be outside the perimeter while
-the actual work runs inside it on `cbbdev12`. This case requires host access,
+the actual work runs inside it on `{{site.hosts.compute_short}}`. This case requires host access,
 read permissions on the data, your own writable shared output location, and
 SGE access for farm searches. Repository membership alone grants none of these.
 
@@ -34,16 +38,16 @@ SGE access for farm searches. Repository membership alone grants none of these.
 
 | Asset | Absolute location | Use |
 |---|---|---|
-| Representative BLAST database **prefix** | `/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps` | DIAMOND representative search; alias lists 53 volumes |
-| Full BLAST database **prefix** | `/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/deepclust_all_blast/deepclust_all_master` | Direct search of the full BLAST collection, a different search scope |
-| Sequence Parquet directory | `/netmnt/vast01/cbb01/tolstoy/deepclust/extracted/DeepClustParquet/DeepClustParquet` | Cluster member/sequence retrieval; not a DIAMOND database |
-| Main data directory | `/netmnt/vast01/cbb01/tolstoy/deepclust` | Read-only source data and indexes; not your output directory |
+| Representative BLAST database **prefix** | `{{site.paths.representatives}}` | DIAMOND representative search; alias lists 53 volumes |
+| Full BLAST database **prefix** | `{{site.paths.full_database}}` | Direct search of the full BLAST collection, a different search scope |
+| Sequence Parquet directory | `{{site.paths.parquet}}` | Cluster member/sequence retrieval; not a DIAMOND database |
+| Main data directory | `{{site.paths.cbb_root}}/deepclust` | Read-only source data and indexes; not your output directory |
 
 The representative database is **outside the main data directory**. For a
 representative search, put this exact value in your job JSON:
 
 ```json
-"database": "/netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps"
+"database": "{{site.paths.representatives}}"
 ```
 
 This is a field to insert into `config/shard-search.example.json`, not a complete
@@ -51,7 +55,7 @@ job configuration. Do not append `.pal` and do not substitute the full database.
 Check readability under your own account before configuring the job:
 
 ```bash
-test -r /netmnt/vast01/cbb01/tolstoy/deepclust_representatives_blast_20261031/database/deepclust_reps.pal \
+test -r {{site.paths.representatives}}.pal \
   && echo 'Representative alias is readable'
 ```
 
@@ -78,7 +82,7 @@ the database location.
 After installing Codex below, you can request:
 
 ```text
-I am working inside NCBI on cbbdev12. Set up this repository at [MY_CHECKOUT]
+I am working inside NCBI on {{site.hosts.compute_short}}. Set up this repository at [MY_CHECKOUT]
 using docs/codex-onboarding.md. Reuse the installed representative database
 listed in docs/getting-started.md and check my read access. Use [MY_VAST_DIRECTORY]
 for every generated file and writable cache. Treat the installed database paths as read-only.
@@ -86,33 +90,33 @@ Do not copy or download DeepClust. Check my farm tools; ask for any
 missing job settings. Setup only for now; do not submit a search.
 ```
 
-### Case 2: outside the NCBI perimeter — connect through the ncbi gateway
+### Case 2: outside the NCBI perimeter — connect through your configured gateway
 
-From your Mac or other local workstation, connect through the configured `ncbi`
+From your Mac or other local workstation, connect through the configured `{{site.hosts.gateway}}`
 SSH gateway alias to the same internal server:
 
 ```bash
-ssh -J YOUR_NCBI_USERNAME@ncbi \
-  YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+ssh -J YOUR_NCBI_USERNAME@{{site.hosts.gateway}} \
+  YOUR_NCBI_USERNAME@{{site.hosts.compute}}
 ```
 
-`ncbi` is a local SSH gateway alias, not a public hostname to invent or expand.
+`{{site.hosts.gateway}}` is a local SSH gateway alias, not a public hostname to invent or expand.
 Use your approved local SSH configuration and your own username. If the alias
 is not configured, obtain the NCBI connection configuration before connecting.
 
 **Only the connection route differs.** After login, run Codex and the repository
-commands on `cbbdev12`, using the same database paths listed above and your
+commands on `{{site.hosts.compute_short}}`, using the same database paths listed above and your
 account's permissions and farm allocation. Do not install a separate DeepClust
 copy on your Mac or replace the database paths. Continue with the same setup
 instructions below. The Codex browser-login tunnel must also use the gateway.
 
 ## 1. Install Codex on the machine where you will work
 
-In both connection cases, install and run Codex on `cbbdev12`; your Mac is the
+In both connection cases, install and run Codex on `{{site.hosts.compute_short}}`; your Mac is the
 terminal/browser. You need Git, Python 3.11, Node.js/npm, repository access, and writable persistent
 storage. GitHub access, Codex access, and source-database logins are separate.
 
-### Install on cbbdev12
+### Install on {{site.hosts.compute_short}}
 
 Follow the internal [Configuring Codex CLI and GitHub Copilot CLI at NCBI](https://confluence.ncbi.nlm.nih.gov/pages/viewpage.action?pageId=622602143)
 guide (source last reviewed October 2026). Codex uses the
@@ -153,18 +157,18 @@ other local workstation**, forward the callback port:
 
 ```bash
 # Inside NCBI: replace the username and BOTH ports with the actual login port.
-ssh -N -L 1455:localhost:1455 YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+ssh -N -L 1455:localhost:1455 YOUR_NCBI_USERNAME@{{site.hosts.compute}}
 ```
 
 Outside NCBI, run the tunnel through the same gateway instead:
 
 ```bash
 # Replace the username and BOTH ports with the actual login port.
-ssh -J YOUR_NCBI_USERNAME@ncbi -N -L 1455:localhost:1455 \
-  YOUR_NCBI_USERNAME@cbbdev12.be-md.ncbi.nlm.nih.gov
+ssh -J YOUR_NCBI_USERNAME@{{site.hosts.gateway}} -N -L 1455:localhost:1455 \
+  YOUR_NCBI_USERNAME@{{site.hosts.compute}}
 ```
 
-Both tunnels terminate at `cbbdev12`, where `codex login` is running.
+Both tunnels terminate at `{{site.hosts.compute_short}}`, where `codex login` is running.
 Open the URL printed by `codex login`
 in your local browser. Keep the tunnel open until login completes. Then run
 `codex login status`; inside Codex, `/status` shows the active account.
@@ -203,7 +207,7 @@ repository's required storage estimate and file-count approval before installati
 
 ### Manual alternative
 
-Run on `cbbdev12` under your own account. Authenticate Git with an account that
+Run on `{{site.hosts.compute_short}}` under your own account. Authenticate Git with an account that
 has access to this private repository. Replace the path below with your existing,
 writable, allocated VAST directory, accessible from farm nodes. The check must
 succeed before you clone or create files:

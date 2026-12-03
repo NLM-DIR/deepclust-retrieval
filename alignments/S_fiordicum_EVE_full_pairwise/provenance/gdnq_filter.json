@@ -1,6 +1,6 @@
 {
-  "source_directory": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
-  "output_directory": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
+  "source_directory": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise",
+  "output_directory": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/full_hits_pairwise",
   "query_id": "S_fiordicum_EVE",
   "query_start": 116,
   "query_end": 119,
@@ -19,8 +19,8 @@
     "Paramyxoviridae": "#6D6411",
     "Artoviridae": "#655044"
   },
-  "tree_plot_script": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/add_clustered_nr.py",
-  "alignment_plot_script": "/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/plot_alignment.py",
+  "tree_plot_script": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/add_clustered_nr.py",
+  "alignment_plot_script": "{{site.paths.checkout}}/github/deepclust-retrieval/alignments/S_fiordicum_EVE_full_pairwise/provenance/plot_alignment.py",
   "captions": {
     "gdnq_covered": "Filter: no gaps at query positions 116\u2013119 (GDNQ); substitutions allowed. All 186 query columns retained.",
     "gdnq_exact": "Filter: xD[DN]x at query positions 116\u2013119; x = any non-gap residue. All 186 query columns retained."

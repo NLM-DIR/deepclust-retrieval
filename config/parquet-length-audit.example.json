@@ -7,7 +7,7 @@
   "batch_size": 32768,
   "progress_seconds": 60,
   "scheduler": {
-    "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+    "qsub": "{{site.paths.qsub}}",
     "project": "your-project",
     "queue": "your-queue",
     "shell": "/bin/bash",

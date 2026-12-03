@@ -12,7 +12,7 @@
     "-v"
   ],
   "scheduler": {
-    "qsub": "/netmnt/gridengine/current/bin/lx-amd64/qsub",
+    "qsub": "{{site.paths.qsub}}",
     "project": "your-project",
     "queue": "your-queue",
     "shell": "/bin/bash",

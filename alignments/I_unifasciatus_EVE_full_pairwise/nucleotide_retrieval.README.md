@@ -14,13 +14,13 @@ of every possible occurrence in every provider.
 Complete nucleotide FASTA:
 
 ```text
-/netmnt/vast01/cbb01/tolstoy/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna
+{{site.paths.cbb_root}}/deepclust/searches/I_unifasciatus_EVE_20261120_092633/protein_nucleotide_retrieval/nucleotides/full_nucleotides.fna
 ```
 
 Complete amino-acid FASTA:
 
 ```text
-/home/tolstoy/DEEPCLUST.dir/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa
+{{site.paths.checkout}}/github/deepclust-retrieval/alignments/I_unifasciatus_EVE_full_pairwise/full_proteins.faa
 ```
 
 The nucleotide FASTA remains on the server. These are complete source records,

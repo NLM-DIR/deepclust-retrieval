@@ -70,9 +70,9 @@
     "ELINK": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?"
   },
   "nr_internal_id.py": {
-    "SERVER": "ID_INTERNAL_16K",
-    "DATABASE": "IdMain",
-    "USER": "anyone"
+    "SERVER": "{{site.hosts.id_server}}",
+    "DATABASE": "{{site.ncbi.id_database}}",
+    "USER": "{{site.ncbi.user}}"
   },
   "img_scaffold_retrieval.py": {
     "base_url": "https://img.jgi.doe.gov/cgi-bin/m/main.cgi",

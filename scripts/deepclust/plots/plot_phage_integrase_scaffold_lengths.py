@@ -159,7 +159,8 @@ def run(cfg):
                     f.write(f'{accession}\t{protein}\n')
             hits_sha256 = digest.hexdigest()
         db = Path(cfg['sqlite']).resolve()
-        assert str(db).startswith('/netmnt/vast01/'), 'Database must reside on VAST'
+        if db.is_relative_to(Path('/tmp')) or db.is_relative_to(Path('/var/tmp')):
+            raise ValueError('The SQLite database must use persistent storage, not temporary storage')
         before = db.stat()
         move = json.loads(Path(cfg['move_receipt']).read_text())
         assert move['stage'] == 'moved_to_VAST' and move['copy_size_verified']

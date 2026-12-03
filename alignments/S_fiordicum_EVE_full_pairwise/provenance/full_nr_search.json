@@ -5,7 +5,7 @@
     "-db",
     "nr",
     "-query",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/query.faa",
+    "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/query.faa",
     "-evalue",
     "10",
     "-max_target_seqs",
@@ -13,7 +13,7 @@
     "-outfmt",
     "6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen qcovhsp saccver sallacc score qseq sseq stitle",
     "-out",
-    "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hits.partial.tsv"
+    "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr/hits.partial.tsv"
   ],
   "columns": [
     "qseqid",
@@ -41,7 +41,7 @@
   "database": "nr",
   "query_sha256": "433222c6b805cca52ae16c73aea6f6aec15e2af32cae2ebfbdb8345595534c58",
   "inclusion_evalue_strictly_less_than": 10,
-  "output": "/netmnt/vast01/cbb01/tolstoy/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr",
+  "output": "{{site.paths.cbb_root}}/deepclust/searches/S_fiordicum_EVE_full_ultra_e10_20261119_154212/remote_nr",
   "database_label": "NCBI full non-redundant protein database",
   "metadata_wait_seconds": 86400,
   "metadata_poll_seconds": 30,
