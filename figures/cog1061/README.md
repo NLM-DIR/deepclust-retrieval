@@ -29,6 +29,8 @@ For the best-hit tree, 100 independently perturbed trees per level gave the foll
 
 In the best-hit view, click nodes to select proteins individually. **Find path** between two entered accessions adds all proteins on the path to the selection. **Show selected neighborhoods** opens their ±5 neighborhoods above the graph in selection order. **Clear selection** clears the path and selected proteins. Click a neighboring protein box to open its NCBI IPG page. The details panel and selected-neighborhood panel can be shown or hidden separately.
 
+In both trees, clicking a selected node again removes it from the protein selection. A displayed path remains visible until cleared.
+
 The FastME view supports individual selection, an accession list, previous/next navigation, and COBALT submission. It does not infer a path through protein nodes. Its overview and selected-neighborhood panels are independently collapsible.
 
 The accession suggestion lists in both views display organism name and accession, ordered by organism name and then accession. Type either an organism name or an accession to filter the list; select an entry by mouse or keyboard. Selecting an entry uses its original accession.

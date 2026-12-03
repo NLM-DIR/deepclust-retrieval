@@ -32,6 +32,7 @@ function recordNeighborhoodPath(path){
  if(neighborPanel.style.display!=='none')renderSelectedNeighborhoods();
 }
 function recordNeighborhoodSelection(i){recordNeighborhoodPath([i])}
+function removeNeighborhoodSelection(i){const index=neighborhoodSelection.indexOf(i);if(index<0)return false;neighborhoodSelection.splice(index,1);neighborButton.disabled=!neighborhoodSelection.length;document.getElementById('neighborhoodSelectionCount').textContent=neighborhoodSelection.length+' selected';if(neighborPanel.style.display!=='none'){if(neighborhoodSelection.length)renderSelectedNeighborhoods();else{neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborGrid.replaceChildren()}}clearNeighborhoodTip();return true}
 function renderSelectedNeighborhoods(){
  neighborGrid.replaceChildren();
  function heading(text){const e=document.createElement('div');e.className='selHeading';e.textContent=text;neighborGrid.append(e)}
