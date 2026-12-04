@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build a self-contained interactive view of a FastME tree."""
+"""Build a self-contained interactive view of a FastME or FastTree tree."""
 import argparse,json,math,re,sys
 from pathlib import Path
 from Bio import Phylo
 
 p=argparse.ArgumentParser(description=__doc__)
-for name in ('tree','proteins','domain-fasta','template','output','fastme-info','fastme-log'):p.add_argument('--'+name,type=Path,required=True)
+for name in ('tree','proteins','domain-fasta','template','output'):p.add_argument('--'+name,type=Path,required=True)
+p.add_argument('--fastme-info',type=Path)
+p.add_argument('--fastme-log',type=Path)
+p.add_argument('--tree-method',choices=['FastME','FastTree'],default='FastME')
 p.add_argument('--cog-id',required=True,help='COG ID shown in the view')
 p.add_argument('--sequence-kind',choices=['protein','domain'],required=True)
 p.add_argument('--neighborhoods',type=Path)
@@ -56,10 +59,19 @@ for v in reversed(data):
   child_y=[data[i]['y'] for i in v['children']]
   v['y']=(min(child_y)+max(child_y))/2
 neg=sum(e[2]<0 for e in edges);zero=sum(e[2]==0 for e in edges)
-match=re.search(r'Explained variance\s*:\s*([0-9.]+)',a.fastme_info.read_text())
-if match is None:raise ValueError('FastME explained variance not found')
-payload={'cog_id':a.cog_id,'nodes':data,'edges':edges,'leaves':len(seen),'total_rows':leaf_position,'cog_names':neighborhoods.get('cog_names',{}),'protein_names':neighborhoods.get('protein_names',{}),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
+variance=None;triangle_warning=False
+if a.tree_method=='FastME':
+ if not a.fastme_info or not a.fastme_log:raise ValueError('FastME requires --fastme-info and --fastme-log')
+ match=re.search(r'Explained variance\s*:\s*([0-9.]+)',a.fastme_info.read_text())
+ if match is None:raise ValueError('FastME explained variance not found')
+ variance=float(match.group(1));triangle_warning='Triangular inequality violation' in a.fastme_log.read_text()
+payload={'cog_id':a.cog_id,'nodes':data,'edges':edges,'leaves':len(seen),'total_rows':leaf_position,'cog_names':neighborhoods.get('cog_names',{}),'protein_names':neighborhoods.get('protein_names',{}),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using '+a.tree_method+' branch lengths','explained_variance':variance,'triangle_warning':triangle_warning}
 t=a.template.read_text();marker='__TREE_DATA__'
+if a.tree_method=='FastTree':
+ old='The tree was constructed from the supplied protein or domain entries. MMseqs2 pair scores were converted to distances using the documented domain-tree rule. FastME BIONJ inferred a distance-based tree from the matrix. Branch positions use FastME lengths; dotted guides align the leaves and do not represent branch length. Vertical order follows the Newick tree. Branch lengths are FastME estimates in the input distance units; they are not MMseqs2 scores or perturbation support values. The arbitrary root does not indicate ancestry.'
+ new='MAFFT aligned the supplied domain sequences, and FastTree inferred the tree from that alignment. Branch positions use FastTree branch lengths; dotted guides align the leaves and do not represent branch length. Vertical order follows the Newick tree. The arbitrary root does not indicate ancestry.'
+ if t.count(old)!=1:raise ValueError('Tree method description missing from template')
+ t=t.replace(old,new).replace('FastME tree','FastTree tree').replace('Interactive FastME domain tree','Interactive FastTree domain tree').replace('Negative lengths are retained as reported by FastME.','Negative lengths are retained as reported by FastTree.')
 if t.count(marker)!=1:raise ValueError('Template marker error')
 if t.count('__COG_ID__')!=2 or t.count('__SEQUENCE_KIND__')!=2:raise ValueError('Template identifier markers missing')
 t=t.replace('__COG_ID__',a.cog_id).replace('__SEQUENCE_KIND__',a.sequence_kind).replace(marker,json.dumps(payload,separators=(',',':'),ensure_ascii=True).replace('</','<\\/'));a.output.write_text(t)
