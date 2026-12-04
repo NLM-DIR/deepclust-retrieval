@@ -194,6 +194,8 @@ suffixes enable compression. These export modes are not used by the farm stream.
 
 ## Evaluate representative search plus expansion
 
+For the shared stages and database-specific differences between DeepClust and the planned ClusteredNR workflow, see [Comparing representative and full protein searches](../../docs/representative-search-comparison.md).
+
 Use `evaluate_representative_search.py --config /absolute/evaluation.json` with
 [the external configuration template](../../config/representative-evaluation.example.json).
 This is a single-query audit against a completed full-search reference. It reuses
