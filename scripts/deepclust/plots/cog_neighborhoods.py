@@ -33,6 +33,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for option in ('proteins', 'genes', 'assignments', 'definitions-url', 'output'):
         p.add_argument('--'+option, required=True)
+    p.add_argument('--protein-names', help='Optional TSV with protein_id and protein_name columns')
     a = p.parse_args()
     if Path(a.output).exists():
         raise FileExistsError(a.output)
@@ -90,6 +91,18 @@ def main():
                 cog[row[2]].add(row[6])
     with urllib.request.urlopen(a.definitions_url, timeout=60) as response:
         definitions={row[0]:row[2] for row in csv.reader((line.decode('utf-8') for line in response),delimiter='\t') if len(row)>=3}
+    names = {}
+    if a.protein_names:
+        with open(a.protein_names, newline='', encoding='utf-8') as f:
+            reader = csv.DictReader(f, delimiter='\t')
+            if not {'protein_id', 'protein_name'}.issubset(reader.fieldnames or []):
+                raise ValueError('Protein-name TSV requires protein_id and protein_name columns')
+            for row in reader:
+                accession, name = row['protein_id'], row['protein_name']
+                if accession in lookup and name:
+                    if accession in names and names[accession] != name:
+                        raise ValueError('Conflicting names for '+accession)
+                    names[accession] = name
     result=collections.defaultdict(list)
     for group in anchors.values():
         for anchor in group:
@@ -104,7 +117,7 @@ def main():
                 entries.append({**g,'offset':j-index,'cogs':ids})
             result[anchor['protein']].append({'assembly':anchor['assembly'],'nucleotide':anchor['nucleotide'],'gene':anchor['gene'],'genes':entries})
     with open(a.output,'x') as f:
-        json.dump({'neighborhoods':result,'cog_names':definitions,'unresolved':sorted(targets-result.keys())},f,separators=(',',':'))
+        json.dump({'neighborhoods':result,'cog_names':definitions,'protein_names':names,'unresolved':sorted(targets-result.keys())},f,separators=(',',':'))
     print('Wrote',a.output,'proteins',len(result),'unresolved',len(targets-result.keys()),flush=True)
 
 

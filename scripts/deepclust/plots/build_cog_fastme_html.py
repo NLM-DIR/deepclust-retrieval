@@ -58,7 +58,7 @@ for v in reversed(data):
 neg=sum(e[2]<0 for e in edges);zero=sum(e[2]==0 for e in edges)
 match=re.search(r'Explained variance\s*:\s*([0-9.]+)',a.fastme_info.read_text())
 if match is None:raise ValueError('FastME explained variance not found')
-payload={'cog_id':a.cog_id,'nodes':data,'edges':edges,'leaves':len(seen),'total_rows':leaf_position,'cog_names':neighborhoods.get('cog_names',{}),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
+payload={'cog_id':a.cog_id,'nodes':data,'edges':edges,'leaves':len(seen),'total_rows':leaf_position,'cog_names':neighborhoods.get('cog_names',{}),'protein_names':neighborhoods.get('protein_names',{}),'negative_branches':neg,'zero_branches':zero,'layout':'rectangular phylogram using FastME branch lengths','explained_variance':float(match.group(1)),'triangle_warning':'Triangular inequality violation' in a.fastme_log.read_text()}
 t=a.template.read_text();marker='__TREE_DATA__'
 if t.count(marker)!=1:raise ValueError('Template marker error')
 if t.count('__COG_ID__')!=2 or t.count('__SEQUENCE_KIND__')!=2:raise ValueError('Template identifier markers missing')
