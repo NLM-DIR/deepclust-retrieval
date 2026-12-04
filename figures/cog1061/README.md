@@ -31,7 +31,7 @@ In the best-hit view, click nodes to select proteins individually. **Open select
 
 In both trees, clicking a selected node again removes it from the protein selection. A displayed path remains visible until cleared.
 
-The FastME view supports individual selection, an accession list, previous/next navigation, and COBALT submission. It does not infer a path through protein nodes. Its overview and selected-neighborhood panels are independently collapsible.
+The FastME view labels each leaf with its source protein accession and organism name. Separate domain entries from the same protein can therefore have identical labels. The view supports individual selection, an accession list, previous/next navigation, and COBALT submission. It does not infer a path through protein nodes. Its overview and selected-neighborhood panels are independently collapsible.
 
 The accession suggestion lists in both views display organism name and accession, ordered by organism name and then accession. Type either an organism name or an accession to filter the list; select an entry by mouse or keyboard. Selecting an entry uses its original accession.
 
