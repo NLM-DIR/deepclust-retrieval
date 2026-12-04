@@ -1,9 +1,13 @@
 # DeepClust protein search and full-contig retrieval
 
-Machine-specific locations and server names belong in a single local site
-configuration. See [site configuration](docs/site-configuration.md) before
-using the example jobs. Public files use placeholders and local values are
-excluded from Git.
+Machine-specific locations and server names belong in a local site
+configuration. An existing configuration on cbbdev12 is available at
+`/home/tolstoy/DEEPCLUST.dir/github/deepclust-discussions/config/site.json`.
+It is currently readable only by its owner; access to the referenced databases
+and tools is also required. Other users can create their own configuration and
+use their own writable workspace. See the [configuration README](config/README.md)
+and [site setup instructions](docs/site-configuration.md). Configuration values
+and credentials are excluded from the public repository.
 
 Reusable tools for installing the DeepClust data, searching protein representatives,
 expanding complete clusters, and recovering the **original full nucleotide contigs**
