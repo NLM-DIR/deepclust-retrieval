@@ -7,6 +7,7 @@
 #include <stdexcept>
 int main(int argc,char**argv){try{
  if(argc!=4)throw std::runtime_error("Usage: compare_nr_a20 deepclust.gz output.partial counts.partial");
+ if(std::cin.peek()==std::char_traits<char>::eof())throw std::runtime_error("No NR input rows; refusing empty comparison");
  gzFile db=gzopen(argv[1],"rb"),out=gzopen(argv[2],"wb");if(!db||!out)throw std::runtime_error("Cannot open input/output");
  gzbuffer(db,1048576);gzbuffer(out,1048576);char buf[128];std::string ref,prevref,prevrow,prevhash;bool refok=false;unsigned long long nrrows=0,nrhashes=0,absentrows=0,absenthashes=0,baseline=0;
  auto nextref=[&](){if(!gzgets(db,buf,sizeof buf)){int e;gzerror(db,&e);if(e!=Z_OK&&e!=Z_STREAM_END)throw std::runtime_error("DeepClust gzip read failure");refok=false;return;}std::string s(buf);if(s.size()!=65||s.back()!='\n')throw std::runtime_error("Invalid DeepClust hash row");s.pop_back();if(!prevref.empty()&&s<=prevref)throw std::runtime_error("DeepClust hashes not sorted unique");prevref=ref=s;refok=true;++baseline;};
