@@ -23,7 +23,7 @@ Additional databases can follow the same stages when their representative sequen
 
 ## Search-space size
 
-DIAMOND E-values depend on the search-space size. A volume or a selected-member subset is smaller than its full database, so using its native size changes the E-value for the same alignment. Choose and record the effective database size for each stage before running. For a comparison using the full database as the reference, the proposed approach is to pass its total residue count to all stages with `--dbsize`; this keeps the search-space setting consistent. This is a proposed setting until explicitly approved for the run.
+DIAMOND E-values depend on the search-space size. A volume or a selected-member subset is smaller than its full database, so using its native size changes the E-value for the same alignment. Choose and record the effective database size for each stage before running. For the requested ClusteredNR comparison, use the total residue count of the selected full NR release as `--dbsize` for all three searches. This keeps the statistical search-space setting consistent; it does not make the sequences or search heuristics identical.
 
 The existing DeepClust audit normally searches each original database with that database's full residue count and re-searches expanded members with the full-member database count. These choices must be reported rather than assumed to be identical to a ClusteredNR run.
 
