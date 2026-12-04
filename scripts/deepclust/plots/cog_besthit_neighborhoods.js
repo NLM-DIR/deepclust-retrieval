@@ -28,11 +28,12 @@ function recordNeighborhoodPath(path){
  const already=new Set(neighborhoodSelection);
  for(const i of path)if(!already.has(i)){neighborhoodSelection.push(i);already.add(i)}
  neighborButton.disabled=!neighborhoodSelection.length;
+ document.getElementById('openCobalt').disabled=neighborhoodSelection.length<2;
  document.getElementById('neighborhoodSelectionCount').textContent=neighborhoodSelection.length+' selected';
  if(neighborPanel.style.display!=='none')renderSelectedNeighborhoods();
 }
 function recordNeighborhoodSelection(i){recordNeighborhoodPath([i])}
-function removeNeighborhoodSelection(i){const index=neighborhoodSelection.indexOf(i);if(index<0)return false;neighborhoodSelection.splice(index,1);neighborButton.disabled=!neighborhoodSelection.length;document.getElementById('neighborhoodSelectionCount').textContent=neighborhoodSelection.length+' selected';if(neighborPanel.style.display!=='none'){if(neighborhoodSelection.length)renderSelectedNeighborhoods();else{neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborGrid.replaceChildren()}}clearNeighborhoodTip();return true}
+function removeNeighborhoodSelection(i){const index=neighborhoodSelection.indexOf(i);if(index<0)return false;neighborhoodSelection.splice(index,1);neighborButton.disabled=!neighborhoodSelection.length;document.getElementById('openCobalt').disabled=neighborhoodSelection.length<2;document.getElementById('neighborhoodSelectionCount').textContent=neighborhoodSelection.length+' selected';if(neighborPanel.style.display!=='none'){if(neighborhoodSelection.length)renderSelectedNeighborhoods();else{neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborGrid.replaceChildren()}}clearNeighborhoodTip();return true}
 function renderSelectedNeighborhoods(){
  neighborGrid.replaceChildren();
  function heading(text){const e=document.createElement('div');e.className='selHeading';e.textContent=text;neighborGrid.append(e)}
@@ -56,7 +57,7 @@ function renderSelectedNeighborhoods(){
  }
 }
 neighborButton.onclick=()=>{const show=neighborPanel.style.display==='none';neighborPanel.style.display=show?'block':'none';neighborButton.textContent=show?'Hide selected neighborhoods':'Show selected neighborhoods';neighborButton.setAttribute('aria-expanded',String(show));if(show)renderSelectedNeighborhoods();clearNeighborhoodTip()};
-function clearNeighborhoodSelection(){neighborhoodSelection.length=0;neighborGrid.replaceChildren();neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborButton.disabled=true;document.getElementById('neighborhoodSelectionCount').textContent='0 selected';clearNeighborhoodTip()}
+function clearNeighborhoodSelection(){neighborhoodSelection.length=0;document.getElementById('openCobalt').disabled=true;neighborGrid.replaceChildren();neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborButton.disabled=true;document.getElementById('neighborhoodSelectionCount').textContent='0 selected';clearNeighborhoodTip()}
 const clearTreeSelection=document.getElementById('clearPath').onclick;
 document.getElementById('clearPath').onclick=()=>{clearTreeSelection();clearNeighborhoodSelection();selected=-1;search.value='';details.textContent='';lineage.replaceChildren();document.getElementById('pointTooltip').style.display='none';draw()};
 neighborPanel.addEventListener('scroll',clearNeighborhoodTip,{passive:true});
