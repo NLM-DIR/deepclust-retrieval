@@ -232,7 +232,7 @@ pruned. The completed selected release contains no original source assemblies.
 
 ## Workflow and durable state
 
-Use [the current workflow](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md)
+Use [the current workflow](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/workflow.md)
 and the matching source skill. Source wrappers generally consume prepared
 nucleotide_by_db/<source>/hits.tsv and proteins.tsv; they are not all arbitrary
 raw-BLAST parsers. The cache-only IMG and IMG/VR tools accept explicit accession

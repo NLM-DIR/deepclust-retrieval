@@ -201,7 +201,7 @@ directory and paste this request. Replace `[CHECKOUT]` with an absolute path
 inside your own writable workspace:
 
 ```text
-Set up https://github.com/tolstoy-cbb/deepclust-retrieval at [CHECKOUT].
+Set up https://github.com/NLM-DIR/deepclust-retrieval at [CHECKOUT].
 Clone it if absent; otherwise inspect and reuse the checkout without discarding
 changes. Read AGENTS.md and follow docs/codex-onboarding.md. Set up the Python
 environment, install the repository skills for this checkout, and verify the
@@ -237,7 +237,7 @@ test -d "$DEEPCLUST_WORKSPACE" && test -w "$DEEPCLUST_WORKSPACE" \
 For a new checkout:
 
 ```bash
-git clone https://github.com/tolstoy-cbb/deepclust-retrieval.git \
+git clone https://github.com/NLM-DIR/deepclust-retrieval.git \
   "$DEEPCLUST_WORKSPACE/deepclust-retrieval"
 cd "$DEEPCLUST_WORKSPACE/deepclust-retrieval"
 python3.11 -m venv .venv

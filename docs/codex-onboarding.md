@@ -31,7 +31,7 @@ Do not automatically copy a large database or cache to work around permissions.
 
 1. Use the checkout path supplied by the user, or the current checkout when they
    request setup here. Ask if the destination is unspecified. Check Git access
-   before cloning `https://github.com/tolstoy-cbb/deepclust-retrieval.git`.
+   before cloning `https://github.com/NLM-DIR/deepclust-retrieval.git`.
    For an existing checkout, inspect its remote, commit and `git status --short`.
    Preserve edits; do not reset, replace or update an existing checkout as an
    implicit part of setup. If the destination contains unrelated files, ask.

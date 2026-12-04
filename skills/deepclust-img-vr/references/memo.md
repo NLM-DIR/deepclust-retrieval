@@ -109,7 +109,7 @@ appended progress logs here. Preserve historical receipts; replace obsolete
 operational instructions when policy or implementation changes.
 Use explicit input, cache, output and executable paths. Runtime and source-release
 settings live in external configuration. Never store tokens in documentation.
-Canonical workflow: https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md
+Canonical workflow: https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/workflow.md
 
 
 ## Mixed-ID entry point

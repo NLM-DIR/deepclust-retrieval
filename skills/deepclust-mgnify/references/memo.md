@@ -53,7 +53,7 @@ remain pending. Read-only HMM analyses have succeeded. The original occurrence
 Parquet is retired, and old protein/block lookup instructions are superseded.
 Do not restart those builds, redownload metadata or repeat timing queries for
 routine lookup. Source schema, SQL, storage policy and validation boundaries are
-maintained in [database structure](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md).
+maintained in [database structure](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md).
 
 Use explicit input/cache/output paths and external runtime/release configuration.
 Batch thousands of IDs, preserve every distinct parent, save results for reuse,
@@ -149,7 +149,7 @@ source request errors separately.
 Counts and input-specific evidence belong in `data/project-evidence.json` and
 the canonical report. The older acquisition, cleaned shared-search subset and
 new model-specific representative analyses are different populations. The
-[SRC–MGnify report](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/src-mgnify-sra-comparison.md)
+[SRC–MGnify report](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/src-mgnify-sra-comparison.md)
 covers full pinned run inventories, not a protein-hit subset.
 
 Follow the shared batch/storage contract. Never put databases in `/tmp`, change
@@ -211,7 +211,7 @@ metadata mapper accepts `legacy_assembly_index` as an assembly-only fallback.
 Never interpret these records as mapped contigs or infer a contig length.
 Do not redownload an archive retired after full table/source validation; reuse
 the table. The download URL, checksum, schema, deletion gate and batch commands
-are in [the database structure document](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md#historical-protein-to-assembly-table).
+are in [the database structure document](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md#historical-protein-to-assembly-table).
 
 
 ## Missing SQLite completion receipt: targeted recovery

@@ -69,7 +69,7 @@ Example SRC-only runs are `ERR1017187`, `ERR1019366`, `ERR1022692`, `ERR1035437`
 
 # Complete accession table
 
-The [compressed TSV](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/src-mgnify-sra-runs.tsv.gz) contains all 50,833 distinct runs, one row per run, sorted by accession. It is plain text after gzip decompression.
+The [compressed TSV](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/data/src-mgnify-sra-runs.tsv.gz) contains all 50,833 distinct runs, one row per run, sorted by accession. It is plain text after gzip decompression.
 
 The columns are `run_accession`, `membership`, `src_protein_rows`, `mgnify_assemblies`, `mgnify_pipeline_versions` and `mgnify_mapping_methods`. Assembly IDs, versions and methods are semicolon-separated when multiple values apply. The table preserves all linked release ERZ IDs for each run.
 
@@ -79,7 +79,7 @@ The shared list is empty. Empty MGnify fields on an SRC-only row mean no relatio
 
 # Validation and reproducibility
 
-The [analysis script](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/scripts/deepclust/audit/compare_src_mgnify_runs.py) reads only accession data, aggregates SRC row counts by run, loads the completed MGnify mapping, and performs exact set intersection and differences. All paths, worker settings and the expected independent SRC census are supplied through an external JSON configuration. Four workers, with one DuckDB thread and a 512 MB memory setting each, completed the comparison in 169 seconds. No protein FASTA, assembly download or per-protein intermediate was created. The compressed result occupies 334,485 bytes.
+The [analysis script](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/scripts/deepclust/audit/compare_src_mgnify_runs.py) reads only accession data, aggregates SRC row counts by run, loads the completed MGnify mapping, and performs exact set intersection and differences. All paths, worker settings and the expected independent SRC census are supplied through an external JSON configuration. Four workers, with one DuckDB thread and a 512 MB memory setting each, completed the comparison in 169 seconds. No protein FASTA, assembly download or per-protein intermediate was created. The compressed result occupies 334,485 bytes.
 
 The following checks passed:
 
@@ -90,7 +90,7 @@ The following checks passed:
 - An independent regular-expression extraction of every SRR/ERR/DRR token from the raw decompressed MGnify mapping recovered the same 50,201 runs and again found zero SRC overlap.
 - Three synthetic tests passed: set/row-weight/export accounting with duplicate SRC rows and an unresolved assembly; rejection of a mismatched SRC census; and rejection of a changed MGnify mapping checksum.
 
-The canonical record `SRC_MGnify_full_SRA_run_comparison` in [project-evidence.json](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/project-evidence.json) preserves the full configuration, source identities, completion-receipt fingerprints, bucket checks, per-SRC-run counts, script/test fingerprints and output SHA-256. The same repository commit contains this report, its Markdown source, the script, tests and accession export. Use that commit to pin the result rather than an evolving `main` link.
+The canonical record `SRC_MGnify_full_SRA_run_comparison` in [project-evidence.json](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/data/project-evidence.json) preserves the full configuration, source identities, completion-receipt fingerprints, bucket checks, per-SRC-run counts, script/test fingerprints and output SHA-256. The same repository commit contains this report, its Markdown source, the script, tests and accession export. Use that commit to pin the result rather than an evolving `main` link.
 
 These checks establish faithful comparison of the available identifier lists. They do not test protein-sequence equivalence, sample-level overlap, all original read contributions before SRC clustering, or missing MGnify assembly relationships.
 

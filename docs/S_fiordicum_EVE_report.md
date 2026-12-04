@@ -146,11 +146,11 @@ Configurations, input fingerprints, output checksums and unresolved IDs are reta
 
 # Data and reproducibility
 
-[Results and recursive file guide](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/S_fiordicum_EVE_results.md) ·
-[Final result directory](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/) ·
-[Per-protein memberships](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv) ·
-[Scores and validation](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/README.md) ·
-[Scripts and configuration](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/provenance/README.md)
+[Results and recursive file guide](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/S_fiordicum_EVE_results.md) ·
+[Final result directory](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/) ·
+[Per-protein memberships](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/protein_source_membership.tsv) ·
+[Scores and validation](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/README.md) ·
+[Scripts and configuration](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/alignments/S_fiordicum_EVE_full_pairwise/provenance/README.md)
 
 All 331 expected R hits are recovered in D, all 1,979 tree identifiers are
 preserved, and every alignment row has 186 match columns. The full-search merge

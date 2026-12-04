@@ -114,4 +114,4 @@ metadata mapper accepts `legacy_assembly_index` as an assembly-only fallback.
 Never interpret these records as mapped contigs or infer a contig length.
 Do not redownload an archive retired after full table/source validation; reuse
 the table. The download URL, checksum, schema, deletion gate and batch commands
-are in [the database structure document](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md#historical-protein-to-assembly-table).
+are in [the database structure document](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/mgnify-database-structure.md#historical-protein-to-assembly-table).

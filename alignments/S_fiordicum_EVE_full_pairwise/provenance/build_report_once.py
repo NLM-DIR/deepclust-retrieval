@@ -21,7 +21,7 @@ def main(config):
  assert comparison['status']==result['status']=='complete'
  fs=load(full/'summary.json');rs=load(rep/'summary.json');fm=load(full/'manifest.json')
  query=SeqIO.read(c['query'],'fasta');date=datetime.date.today().isoformat();query_text='\n'.join(str(query.seq)[i:i+60] for i in range(0,len(query),60))
- github='https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/'
+ github='https://github.com/NLM-DIR/deepclust-retrieval/blob/main/'
  relative=c['repository_result_path'];rootlink=github+relative+'/'
  overlap_rows=[]
  for bits,count in inter['membership_histogram_RDCN'].items():overlap_rows.append('| '+' | '.join('Yes' if x=='1' else 'No' for x in bits)+' | '+fmt(count)+' |')

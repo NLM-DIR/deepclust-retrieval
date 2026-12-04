@@ -1,7 +1,7 @@
 {
-  "base_url": "https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports",
-  "source_url": "https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/project-report.md",
-  "evidence_url": "https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/project-evidence.json",
+  "base_url": "https://github.com/NLM-DIR/deepclust-retrieval/blob/main/reports",
+  "source_url": "https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/project-report.md",
+  "evidence_url": "https://github.com/NLM-DIR/deepclust-retrieval/blob/main/data/project-evidence.json",
   "sections": [
     {
       "id": "01-installation-data",

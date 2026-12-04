@@ -82,7 +82,7 @@ Selected official NovelFams metadata are cached under `${NOVELFAMS_CACHE}`; a gl
 ## Evidence and future updates
 
 Inspect script implementations, cache receipts and live status files to confirm behavior.
-Canonical workflow: [installation and retrieval](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md).
+Canonical workflow: [installation and retrieval](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/workflow.md).
 Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
 
 Verified provider URLs and cached source assets are documented below; source-specific gene-to-contig coverage remains a separate question.

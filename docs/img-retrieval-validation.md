@@ -148,7 +148,7 @@ The following inventory lists every executed test, grouped by the component unde
 
 ## Acquisition policy
 
-Source: [test_img_acquisition_policy.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_acquisition_policy.py).
+Source: [test_img_acquisition_policy.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_acquisition_policy.py).
 
 - Full remote project files blocked before network.
 - Existing cached project data reused without network.
@@ -156,7 +156,7 @@ Source: [test_img_acquisition_policy.py](https://github.com/tolstoy-cbb/deepclus
 
 ## Expanded-table mapping
 
-Source: [test_img_batch_mapping.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_batch_mapping.py).
+Source: [test_img_batch_mapping.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_batch_mapping.py).
 
 - Three concurrent batches retain successes when another fails.
 - Rejects wrong identity length and link.
@@ -165,14 +165,14 @@ Source: [test_img_batch_mapping.py](https://github.com/tolstoy-cbb/deepclust-ret
 
 ## Complete batch retrieval
 
-Source: [test_img_batch_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_batch_retrieval.py).
+Source: [test_img_batch_retrieval.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_batch_retrieval.py).
 
 - Both caches failures duplicates and every input accounted for.
 - Import requires whole record and exact digest and handles new input sets.
 
 ## Project-cache contigs
 
-Source: [test_img_cached_contigs.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_cached_contigs.py).
+Source: [test_img_cached_contigs.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_cached_contigs.py).
 
 - Full contig dedup and all blast columns preserved.
 - Native numeric gene with project and readonly.
@@ -181,7 +181,7 @@ Source: [test_img_cached_contigs.py](https://github.com/tolstoy-cbb/deepclust-re
 
 ## Common sequence cache
 
-Source: [test_img_contig_cache.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_contig_cache.py).
+Source: [test_img_contig_cache.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_contig_cache.py).
 
 - Three exports use independent sessions and limited run resumes.
 - Download publishes shared objects before next export and resumes.
@@ -190,7 +190,7 @@ Source: [test_img_contig_cache.py](https://github.com/tolstoy-cbb/deepclust-retr
 
 ## Direct scaffold exports
 
-Source: [test_img_direct_download.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_direct_download.py).
+Source: [test_img_direct_download.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_direct_download.py).
 
 - Direct request rejects more than ten before HTTP.
 - Progress stream cannot extend total request deadline.
@@ -198,14 +198,14 @@ Source: [test_img_direct_download.py](https://github.com/tolstoy-cbb/deepclust-r
 
 ## Export deadlines
 
-Source: [test_img_export_deadline.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_export_deadline.py).
+Source: [test_img_export_deadline.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_export_deadline.py).
 
 - Timeout is retried and validated before acceptance.
 - Actual stalled HTTP process is terminated by deadline.
 
 ## Compatible source-file selection
 
-Source: [test_img_file_selection.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_file_selection.py).
+Source: [test_img_file_selection.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_file_selection.py).
 
 - Archived complete annotation beats ready rna track.
 - Matching annotated fna beats ready raw contigs.
@@ -216,13 +216,13 @@ Source: [test_img_file_selection.py](https://github.com/tolstoy-cbb/deepclust-re
 
 ## Download batching and resume
 
-Source: [test_img_mapped_downloads.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_mapped_downloads.py).
+Source: [test_img_mapped_downloads.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_mapped_downloads.py).
 
 - 5000 batch bound and resume preserve verified results.
 
 ## Permanent mapping and annotation cache
 
-Source: [test_img_mapping_cache.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_mapping_cache.py).
+Source: [test_img_mapping_cache.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_mapping_cache.py).
 
 - Names persist with history without changing parent mapping.
 - Persists aliases and one to many without an HTTP request.
@@ -231,7 +231,7 @@ Source: [test_img_mapping_cache.py](https://github.com/tolstoy-cbb/deepclust-ret
 
 ## Explicit missing-FASTA responses
 
-Source: [test_img_missing_fasta.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_missing_fasta.py).
+Source: [test_img_missing_fasta.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_missing_fasta.py).
 
 - Only exact scaffold message is skipped.
 - Common report keeps the latest observation across resume.
@@ -241,20 +241,20 @@ Source: [test_img_missing_fasta.py](https://github.com/tolstoy-cbb/deepclust-ret
 
 ## Parallel mapping
 
-Source: [test_img_parallel_mapping.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_parallel_mapping.py).
+Source: [test_img_parallel_mapping.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_parallel_mapping.py).
 
 - Error stops mapper without retry.
 - Mapping sessions are independent and concurrency is bounded.
 
 ## Project-list comparison
 
-Source: [test_img_project_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_project_comparison.py).
+Source: [test_img_project_comparison.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_project_comparison.py).
 
 - Exact sets and unresolved identifier accounting.
 
 ## Source-project scaffold recovery
 
-Source: [test_img_project_scaffold_recovery.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_project_scaffold_recovery.py).
+Source: [test_img_project_scaffold_recovery.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_project_scaffold_recovery.py).
 
 - Exact original or canonical ID preserves complete records and offsets.
 - Duplicate or partial matching source record is rejected.
@@ -263,7 +263,7 @@ Source: [test_img_project_scaffold_recovery.py](https://github.com/tolstoy-cbb/d
 
 ## Protein-name retrieval
 
-Source: [test_img_protein_names.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_protein_names.py).
+Source: [test_img_protein_names.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_protein_names.py).
 
 - Offline import fingerprint and idempotence.
 - Backfill reuses names preserves parents and resumes.
@@ -272,7 +272,7 @@ Source: [test_img_protein_names.py](https://github.com/tolstoy-cbb/deepclust-ret
 
 ## Request retries
 
-Source: [test_img_request_retry.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_request_retry.py).
+Source: [test_img_request_retry.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_request_retry.py).
 
 - Delayed recovery and sanitized retry event.
 - Retry limit and no authentication retry.
@@ -280,7 +280,7 @@ Source: [test_img_request_retry.py](https://github.com/tolstoy-cbb/deepclust-ret
 
 ## Requested-record extraction
 
-Source: [test_img_requested_contigs.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_requested_contigs.py).
+Source: [test_img_requested_contigs.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_requested_contigs.py).
 
 - Exact requested IDS and full contig preserve duplicate input rows.
 - Requested sequence duplicate IDS rejected.
@@ -290,14 +290,14 @@ Source: [test_img_requested_contigs.py](https://github.com/tolstoy-cbb/deepclust
 
 ## Mapping checkpoint/replay
 
-Source: [test_img_requested_mapping.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_requested_mapping.py).
+Source: [test_img_requested_mapping.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_requested_mapping.py).
 
 - Unmapped report survives replay without duplicate rows.
 - Interrupted window replayed and input changes rejected.
 
 ## Restoration-capacity checks
 
-Source: [test_img_restoration_capacity.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_restoration_capacity.py).
+Source: [test_img_restoration_capacity.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_restoration_capacity.py).
 
 - Zero staging space blocks post without recording uncertain submission.
 - Accepted request is polled without requiring new staging space.
@@ -308,7 +308,7 @@ Source: [test_img_restoration_capacity.py](https://github.com/tolstoy-cbb/deepcl
 
 ## Restoration/download workers
 
-Source: [test_img_restoration_download.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_restoration_download.py).
+Source: [test_img_restoration_download.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_restoration_download.py).
 
 - New failure is retried during ready queue with fairness.
 - Retry cooldown and deadline respected.
@@ -317,7 +317,7 @@ Source: [test_img_restoration_download.py](https://github.com/tolstoy-cbb/deepcl
 
 ## Full-scaffold retrieval and response validation
 
-Source: [test_img_scaffold_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_scaffold_retrieval.py).
+Source: [test_img_scaffold_retrieval.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_scaffold_retrieval.py).
 
 - HTTP to full contig cache preserves duplicates and sequence then offline reuse.
 - All one to many scaffolds preserved.
@@ -339,7 +339,7 @@ Source: [test_img_scaffold_retrieval.py](https://github.com/tolstoy-cbb/deepclus
 
 ## Automatic taxon discovery
 
-Source: [test_img_taxon_discovery.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_taxon_discovery.py).
+Source: [test_img_taxon_discovery.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_taxon_discovery.py).
 
 - Exact search persists taxon name and genome before scaffold mapping.
 - Auth failure prevents search and negative cache.
@@ -350,14 +350,14 @@ Source: [test_img_taxon_discovery.py](https://github.com/tolstoy-cbb/deepclust-r
 
 ## IMG/VR source cache
 
-Source: [test_img_vr_cache.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_vr_cache.py).
+Source: [test_img_vr_cache.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_img_vr_cache.py).
 
 - Verified member and reusable object.
 - Bad checksum and ambiguous members rejected.
 
 ## IMG/VR membership
 
-Source: [test_imgvr_membership.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_membership.py).
+Source: [test_imgvr_membership.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_membership.py).
 
 - Exact IDS collisions legacy and one to many.
 - Stored zip stream checksum and reuse.
@@ -367,7 +367,7 @@ Source: [test_imgvr_membership.py](https://github.com/tolstoy-cbb/deepclust-retr
 
 ## IMG/VR parent-project source selection
 
-Source: [test_imgvr_parent_projects.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_parent_projects.py).
+Source: [test_imgvr_parent_projects.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_parent_projects.py).
 
 - Pair excludes CDS and wrong project taxon.
 - Ready pair precedes archived bundle.
@@ -380,7 +380,7 @@ Source: [test_imgvr_parent_projects.py](https://github.com/tolstoy-cbb/deepclust
 
 ## IMG/VR sequence extraction
 
-Source: [test_imgvr_retrieval.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_retrieval.py).
+Source: [test_imgvr_retrieval.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/aaa07af6e801cfd7fecf273083db00b25ac077b4/tests/test_imgvr_retrieval.py).
 
 - Native FAI offsets and invalid wrapping.
 - Full original scaffold coverage requires same source.
@@ -477,7 +477,7 @@ index size and full-release performance must be measured after completion.
 
 # Earlier MGnify block-index fixtures
 
-[test_mgnify_global_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_global_index.py)
+[test_mgnify_global_index.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_mgnify_global_index.py)
 contains four previously passing synthetic checks: occurrence conservation,
 source/readiness rejection, metadata-adapter integration and benchmark output
 validation. This source-dependent block index is superseded for local production
@@ -486,7 +486,7 @@ coverage, not instructions to recreate the index or repeat production benchmarks
 
 # First-occurrence scaffold extraction tests
 
-Source: [test_mgnify_first_scaffolds.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_first_scaffolds.py).
+Source: [test_mgnify_first_scaffolds.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_mgnify_first_scaffolds.py).
 Six native integration tests passed. They exercise the C++ extractor with a
 supplied binary, synthetic Parquet inputs and independently computed expected rows.
 
@@ -512,7 +512,7 @@ in persistent storage. Synthetic fixtures do not establish production lookup thr
 
 # SQLite migration and batch lookup tests
 
-Source: [test_mgnify_sqlite_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_sqlite_index.py).
+Source: [test_mgnify_sqlite_index.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_mgnify_sqlite_index.py).
 Five native integration tests exercise the same importer and reader used for
 production. Fixtures include repeated pairs across batches, null attributes,
 NaN pipeline values, one-to-many mappings and protein IDs above 32 bits.
@@ -533,7 +533,7 @@ or biological correctness. The first-assembly limitation remains unchanged.
 
 # Earlier normalized-Parquet fixtures
 
-[test_mgnify_scaffold_index.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_mgnify_scaffold_index.py)
+[test_mgnify_scaffold_index.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_mgnify_scaffold_index.py)
 contains nine previously passing checks covering thousands-of-ID lookup,
 grouped routing, invalid attributes, frequency/tie selection, readiness,
 metadata-adapter integration, stage restart, duplicate collapse and benchmark
@@ -558,7 +558,7 @@ and `rve_MGnify_representative_scaffold_lengths` evidence records.
 
 # HMM plots after checkpoint restarts
 
-Source: [test_hmm_score_plot.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_score_plot.py).
+Source: [test_hmm_score_plot.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_hmm_score_plot.py).
 All six plot tests passed. Checkpoint fixtures include an original stopped table,
 a repaired prefix, a new suffix and a completed shard. A separate merged-table
 fixture checks exact score-frequency aggregation. No production search is launched.
@@ -576,7 +576,7 @@ The plotter also checks checkpoint manifest/shard identity and model-library
 identity. These checks are implemented safeguards; the fixtures above do not
 separately exercise every identity-failure branch.
 
-The existing [progress tests](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_progress.py)
+The existing [progress tests](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_hmm_progress.py)
 were rerun: all three passed. They cover before/after deltas and checkpoint rewinds,
 repaired-prefix/suffix selection with separate hit-row and unique-protein counts,
 and scheduler array-range matching. Together with the six plot fixtures, nine reporting tests passed. They do not validate HMM biological classifications or establish that a
@@ -637,8 +637,8 @@ the database query.
 
 # HMM full-cluster planning and streaming checks
 
-Sources: [test_hmm_cluster_members.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hmm_cluster_members.py)
-and [test_hit_expansion_columns.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_hit_expansion_columns.py).
+Sources: [test_hmm_cluster_members.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_hmm_cluster_members.py)
+and [test_hit_expansion_columns.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_hit_expansion_columns.py).
 
 | Check | Required behavior |
 |---|---|
@@ -725,7 +725,7 @@ domains alone do not prove evolutionary fusion or an assembly error.
 
 # Full SRC–MGnify run-comparison checks
 
-Source: [test_src_mgnify_run_comparison.py](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/tests/test_src_mgnify_run_comparison.py).
+Source: [test_src_mgnify_run_comparison.py](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/tests/test_src_mgnify_run_comparison.py).
 All three synthetic tests passed. They create small accession Parquets and a
 compressed MGnify assembly/run mapping; they make no provider requests.
 
@@ -741,7 +741,7 @@ mapped/unresolved consistency and gzip export integrity. Independent extraction
 of run tokens from the raw MGnify mapping reproduced its run set and zero SRC
 intersection. Measurements and fingerprints are consolidated under
 `SRC_MGnify_full_SRA_run_comparison` in the evidence file. The
-[separate comparison PDF](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
+[separate comparison PDF](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/reports/src-mgnify-sra-comparison.pdf)
 explains the scope: the tests do not resolve missing MGnify provenance or establish
 protein-sequence or biological-sample overlap.
 

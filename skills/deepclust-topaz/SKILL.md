@@ -79,7 +79,7 @@ rule](../deepclust-retrieval/references/batch-protocol.md#cache-directory-names)
 
 ## Source-controlled workspace
 
-Project repository: https://github.com/tolstoy-cbb/deepclust-retrieval (private).
+Project repository: https://github.com/NLM-DIR/deepclust-retrieval (public).
 Use the configured repository checkout (`REPOSITORY`).
 Use the checkout's themed `scripts/deepclust/` directories for new edits and future jobs;
 see `docs/code-layout.md` and `scripts/deepclust/layout.json` for current paths. Older

@@ -107,7 +107,7 @@ Example run: 1103 proteins retrieved, 514 no_coded_by_mapping. Lack of coded_by 
 ## Evidence and future updates
 
 Inspect script implementations, cache receipts and live status files to confirm behavior.
-Canonical workflow: [installation and retrieval](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/workflow.md).
+Canonical workflow: [installation and retrieval](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/workflow.md).
 Shared user constraints and input/output conventions: [batch protocol](../../deepclust-retrieval/references/batch-protocol.md).
 
 Provider URLs:

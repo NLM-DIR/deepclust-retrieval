@@ -133,8 +133,8 @@ for requested IMG proteins whose exact native ID and taxon are known.
 `mapping_method=expanded_table`, `mapping_batch_size=50`, `mapping_workers=3`.
 This maps relationships; it does not download DNA or change either cart.
 
-Read the [complete current guide](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/docs/img-scaffold-retrieval.md)
-and [external configuration example](https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/config/img-batch-mapping.example.json).
+Read the [complete current guide](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/img-scaffold-retrieval.md)
+and [external configuration example](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/config/img-batch-mapping.example.json).
 Use the configured repository checkout (`REPOSITORY`).
 Use its `scripts/deepclust/` for new jobs/edits. Detailed current controls,
 launch/resume commands, JSON columns and validation live in that guide and in

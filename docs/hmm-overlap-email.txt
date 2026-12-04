@@ -111,10 +111,10 @@ Int_Des                    1                    1,367
 Rep_N                      0                        0
 
 Graph (all models and pairs):
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_exact_two_model_graph.png
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/figures/hmm_exact_two_model_graph.png
 
 Interactive graph (download HTML and open in a browser to select models):
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_exact_two_model_graph.html
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/figures/hmm_exact_two_model_graph.html
 
 For proteins matching exactly two models, there are 566 nonzero pairs, totaling
 19,482,376 proteins. All counts are listed below, largest first. Each protein
@@ -740,19 +740,19 @@ they passed sequence GA but had no reported domain under the domain cutoff.
 They are excluded, not classified as fusions.
 
 Clustered heatmap:
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_pair_regions_filtered.png
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/figures/hmm_pair_regions_filtered.png
 
 Eligible protein coordinates:
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_pair_region_analysis.tsv
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/data/hmm_pair_region_analysis.tsv
 
 Excluded proteins:
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/data/hmm_pair_region_excluded.tsv
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/data/hmm_pair_region_excluded.tsv
 
 Pair analysis script:
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/scripts/deepclust/hmm/analyze_model_pair_regions.py
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/scripts/deepclust/hmm/analyze_model_pair_regions.py
 
 Mixed-only clustered heatmap:
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_pair_regions_mixed.png
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/figures/hmm_pair_regions_mixed.png
 
 Mixed pairs: 325 total (181 rare, 144 abundant). Observed combinations:
 225 overlap + separated + boundary-ambiguous; 59 overlap + separated;
@@ -763,8 +763,8 @@ Coordinate-eligible examples: 4,135 = 1,416 overlapping + 1,860 separated
 and are excluded. Mixed is a pair-level classification, not a protein type.
 
 Model-only trees from all shared proteins (including 3+ model matches):
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_model_containment_tree.png
-https://github.com/tolstoy-cbb/deepclust-retrieval/blob/main/figures/hmm_model_similarity_tree.png
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/figures/hmm_model_containment_tree.png
+https://github.com/NLM-DIR/deepclust-retrieval/blob/main/figures/hmm_model_similarity_tree.png
 
 Containment requires >=90% of a child's hits in a strictly larger parent:
 18 links, 50 roots. Highest qualifying Jaccard similarity chooses the parent.
