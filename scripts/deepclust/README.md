@@ -803,3 +803,5 @@ whole, contiguous clusters by indexed sizes. The census output separates
 index-reported sizes, actual unindexed counts, absent IDs and pilot provenance.
 The direct audit writes every expected/observed count discrepancy. Record counts
 are not claims of unique sequence hashes or confirmed family membership.
+
+The NR extension A20 scanner in `hashing/scan_nr_a20.py` streams NR FASTA through the existing `src/deepclust/fasta_sha256.cpp` helper and writes compressed, headerless `sha256<TAB>protein_accession` rows for every NR defline. All input paths and task settings are explicit; `hashing/snapshot_nr_volumes.py` prepares the volume list and size/mtime fingerprints, and `hashing/nr_extension_preflight.py` checks existing DeepClust hash metadata and one NR accession. These scripts only produce NR hashes and accessions: sorting, joining the workers, and comparing against the DeepClust digest set are separate steps. A failed task leaves a partial output; review it before retrying. The two-accession real-record check validates alias retention for that record; it does not establish completion of the full scan.
