@@ -7,7 +7,7 @@ This document describes the same evaluation for clustered protein databases: sea
 | Source | Representative search | Cluster expansion | Full search | Status |
 |---|---|---|---|---|
 | DeepClust | DeepClust representative BLAST database | DeepClust member/cluster index and sequence Parquet | DeepClust full-member BLAST database | Existing workflows; see [evaluation procedure](../scripts/deepclust/README.md#evaluate-representative-search-plus-expansion) |
-| ClusteredNR / NR | ClusteredNR representative BLAST database | ClusteredNR SQLite membership metadata; retrieve member protein sequences from NR | Full NR BLAST database | Workflow requested; implementation pending |
+| ClusteredNR / NR | ClusteredNR representative BLAST database | ClusteredNR SQLite membership metadata; retrieve member protein sequences from NR | Full NR BLAST database | Workflow under validation |
 
 Additional databases can follow the same stages when their representative sequences, cluster memberships, member sequences, and full searchable database are available. Record each source release: a representative database, its membership metadata, and a full database may have different release dates.
 
@@ -35,7 +35,15 @@ The existing workflow uses [`search_diamond_shards.py`](../search_diamond_shards
 
 The planned workflow will search the ClusteredNR representative database and query its companion SQLite metadata only for the hit representatives. The metadata lists member accessions and can contain multiple taxonomy rows for the same representative–member pair; expansion should retain each pair once. Retrieve listed members from the selected NR release and report records that are not available there. Identical-sequence accession aliases can be investigated through IPG when needed; they must not be silently assumed to be distinct sequences.
 
-The intended comparison uses DIAMOND `--ultra-sensitive` and E-value `0.01`, with up to 50 full-NR shard jobs running concurrently, eight CPU slots per job and a seven-day limit. Actual paths, scheduler settings, reporting limits, and search-space size must be supplied and recorded for each run. The ClusteredNR workflow has not yet been implemented or validated; no results are claimed here.
+The requested comparison uses DIAMOND `--ultra-sensitive` and E-value `0.01`, with up to 50 full-NR shard jobs running concurrently, eight CPU slots per job and a seven-day limit. Actual paths, scheduler settings, reporting limits, and search-space size must be supplied and recorded for each run. A batch expansion against real ClusteredNR and NR data retrieved all 1,895 listed member accessions in one tested cluster; the complete workflow remains under validation.
+
+[`clustered_nr_compare.py`](../scripts/deepclust/search/clustered_nr_compare.py) coordinates the representative and full searches and submits a dependent expansion and comparison job. Configure it using [the example](../config/clustered-nr-comparison.example.json) and two `search_diamond_shards.py` configurations. Set `effective_database_letters` in both shard configurations to the full NR residue count and set `scratch_root` to a writable location outside system temporary directories. It reports both exact accession-level overlap and overlap of complete amino-acid strings for each query. Expansion reports membership and NR retrieval failures rather than assuming release compatibility. SQLite must support the database schema (version 3.37 or newer).
+
+```bash
+python scripts/deepclust/search/clustered_nr_compare.py submit --config /path/to/comparison.json
+```
+
+The follow-up requires both merged searches to be complete and fails if an expansion or full-hit sequence is unavailable. Inspect its logs and missing-accession files before interpreting an incomplete run. No direct-search results are patched with hits from the expanded-member search.
 
 ## Interpreting differences
 

@@ -73,7 +73,7 @@ def search_command(run, manifest, volume, scratch):
                '--query', str(run / 'query.faa'), '--threads', str(manifest['threads']),
                '--' + settings['sensitivity'], '--evalue', str(settings['evalue']), '--max-target-seqs', str(settings['max_target_seqs']),
                '--max-hsps', str(settings['max_hsps']), '--block-size', str(settings['block_size']), '--index-chunks', str(settings['index_chunks']),
-               '--dbsize', str(manifest['full_database_letters']), '--tmpdir', str(scratch)]
+               '--dbsize', str(manifest.get('effective_database_letters', manifest['full_database_letters'])), '--tmpdir', str(scratch)]
     if settings['no_ranking']:
         command.append('--no-ranking')
     return command
@@ -102,7 +102,7 @@ def worker(run, task):
     work.mkdir(exist_ok=True)
     if (work / 'complete.json').exists():
         raise RuntimeError('Refusing to overwrite a completed shard')
-    scratch = Path(os.environ.get('TMPDIR', str(work))) / ('diamond_shard_%s' % task)
+    scratch = Path(manifest.get('scratch_root') or os.environ.get('TMPDIR', str(work))) / ('diamond_shard_%s' % task)
     scratch.mkdir(parents=True, exist_ok=True)
     command = search_command(run,manifest,volume,scratch) + ['--out', str(work / 'hits.partial.tsv'), '--outfmt', '6'] + columns
     runner_sha=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -227,6 +227,12 @@ def submit(config):
     settings = json.loads(config.read_text())
     if not isinstance(settings['search_settings'].get('no_ranking'),bool):
         raise ValueError('search_settings.no_ranking must be explicitly true or false')
+    effective_letters = settings.get('effective_database_letters')
+    if effective_letters is not None and (not isinstance(effective_letters, int) or isinstance(effective_letters, bool) or effective_letters < 1):
+        raise ValueError('effective_database_letters must be a positive integer')
+    scratch_root = settings.get('scratch_root')
+    if scratch_root is not None and not Path(scratch_root).is_absolute():
+        raise ValueError('scratch_root must be an absolute path')
     database = Path(settings["database"]).resolve()
     query = Path(settings["query"]).resolve()
     diamond = Path(settings["diamond"]).resolve()
@@ -268,6 +274,8 @@ def submit(config):
                     config_sha256=hashlib.sha256(config.read_bytes()).hexdigest(),
                     search_settings=settings['search_settings'], resource_monitor=settings['resource_monitor'],
                     threads=threads, max_parallel_jobs=max_parallel, volumes=volumes, full_database_letters=sum(v['letters'] for v in volumes),
+                    effective_database_letters=effective_letters if effective_letters is not None else sum(v['letters'] for v in volumes),
+                    scratch_root=scratch_root,
                     full_database_sequences=sum(v['sequences'] for v in volumes), columns=columns,
                     coverage_policy='Report qlen, slen, qcovhsp and scovhsp for every hit; no coverage filter',
                     diamond_version=subprocess.check_output([str(diamond),'version'],text=True).strip(),runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())

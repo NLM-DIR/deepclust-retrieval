@@ -1,0 +1,10 @@
+{
+  "python": "/path/to/python-with-sqlite-3.37-or-newer",
+  "representative_config": "/path/to/clustered-nr-shard-config.json",
+  "full_config": "/path/to/nr-shard-config.json",
+  "membership_db": "/path/to/clustered-nr.sqlite3",
+  "nr_db": "/path/to/nr",
+  "blastdbcmd": "/path/to/blastdbcmd",
+  "output_dir": "/path/to/comparison-output",
+  "threads": 8
+}
