@@ -2,11 +2,13 @@
 
 On cbbdev12, an existing site configuration is available at
 `/home/tolstoy/DEEPCLUST.dir/github/deepclust-discussions/config/site.json`.
-**The file is currently readable only by its owner**, and using the referenced
-databases and tools requires separate access. If you cannot read it, create your
-own private configuration from `config/site.example.json`; see the
+The file is readable by users on cbbdev12; using the referenced databases and
+tools requires separate access. For user-specific paths, create your own private
+configuration from `config/site.example.json`; see the
 [configuration README](../config/README.md) and [site setup](site-configuration.md).
 Use your own writable locations for job outputs, scratch files and caches.
+The shared file contains owner-specific values, including `ncbi.user`; use your
+own account and settings in a private copy when running workflows.
 Values written as `{{site...}}` below are configuration placeholders, not
 literal shell arguments.
 

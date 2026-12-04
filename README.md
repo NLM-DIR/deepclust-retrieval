@@ -3,9 +3,9 @@
 Machine-specific locations and server names belong in a local site
 configuration. An existing configuration on cbbdev12 is available at
 `/home/tolstoy/DEEPCLUST.dir/github/deepclust-discussions/config/site.json`.
-It is currently readable only by its owner; access to the referenced databases
-and tools is also required. Other users can create their own configuration and
-use their own writable workspace. See the [configuration README](config/README.md)
+It is readable by users on cbbdev12; separate access to the referenced databases
+and tools is required. Use your own writable workspace and adjust user-specific
+paths in your own configuration. See the [configuration README](config/README.md)
 and [site setup instructions](docs/site-configuration.md). Configuration values
 and credentials are excluded from the public repository.
 
