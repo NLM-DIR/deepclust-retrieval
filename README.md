@@ -31,6 +31,7 @@ cache contents are external inputs.
 - [Installation and workflow](docs/workflow.md)
 - [IMG batch protein-to-scaffold mapping: current procedure](docs/img-scaffold-retrieval.md)
 - [Provider capabilities and limitations](docs/providers.md)
+- [Additional sequence databases and GOPC access](docs/additional-sequence-databases.md)
 - [Persistent caches, authentication and recovery](docs/cache-and-recovery.md)
 - [Globus: JGI staging, transfers and cache integration](docs/globus-jgi.md)
 - [Code directories and helper inventory](docs/code-layout.md)
