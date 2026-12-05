@@ -28,3 +28,15 @@ On 5 December 2026, the following read-only checks succeeded from the developmen
 The checked top-level archive listing does **not** expose the generated per-run GFFs, full per-sample assemblies, or a cluster representative-to-all-members table. This observation does not prove they are unavailable elsewhere. We have not verified a public API for direct accession-to-scaffold lookup, recovered a specific GOPC hit's parent contig, or established that GOMC genomes cover all GOPC source contigs. A `GL` number cannot by itself be interpreted as a scaffold coordinate.
 
 To support reliable retrieval, the missing pieces to locate or request from the authors are: the original per-run gene-to-contig GFFs or equivalent table; the corresponding original assembled contigs; and the cluster representative-to-member relationships if all source occurrences are required. Once those are available, batch lookup should preserve the original GOPC protein ID, the representative/member relationship, run, source contig, coordinates and strand. Without those mappings, an SRA run or a similar sequence is only a lead, not an identified original parent scaffold.
+
+## Same-run LOGAN availability check
+
+A live HTTP HEAD check on 5 December 2026 used run accessions from three headers sampled from the GOPC FASTA:
+
+| GOPC protein | LOGAN contigs | LOGAN unitigs |
+| --- | --- | --- |
+| `SRR8554752_GL2117254` | HTTP 404 | HTTP 200 |
+| `SRR9108847_GL4460654` | HTTP 200 | HTTP 200 |
+| `SRR9108849_GL5718439` | HTTP 200 | HTTP 200 |
+
+For example, the checked contig URL for the second run is [SRR9108847.contigs.fa.zst](https://s3.amazonaws.com/logan-pub/c/SRR9108847/SRR9108847.contigs.fa.zst). These are LOGAN reassemblies of the same SRA run, not a verified copy of the original GOPC assembly. No assembly or sequence was downloaded for this check. Run availability alone does not map a GOPC protein to a contig; a protein-to-translated-nucleotide search would produce candidate matches that require evaluation, and may not recover the full original scaffold. The first run's contig HTTP 404 applies to the checked LOGAN object; it does not establish that the original assembly is unavailable.
