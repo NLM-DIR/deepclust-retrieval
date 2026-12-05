@@ -49,7 +49,7 @@ and interpret results; it does not contain copies of the multi-terabyte data.
 | Search DeepClust with DIAMOND | Root [`search_diamond_shards.py`](../search_diamond_shards.py) |
 | Search with an HMM library | Root [`search_hmm_shards.py`](../search_hmm_shards.py) |
 | Look up MGnify proteins in local release metadata | Build with `providers/mgnify/mgnify_first_scaffolds.py`; read with `mgnify_scaffold_index.py`; benchmark with `benchmark_mgnify_index.py` |
-| Run or resume HMM searches | `hmm/`; see [HMM library procedure](../skills/deepclust-retrieval/references/hmm-library-scans.md) |
+| Run or resume HMM searches | `hmm/`; see [HMM library procedure](../skills/deepclust-retrieval/references/search/hmm-library-scans.md) |
 | Understand provider access and limitations | The matching directory under `providers/` and memo under `skills/deepclust-*/references/` |
 | Read project results | [Report source](project-report.md), [master PDF](../reports/project_report.pdf), and [consolidated evidence](../data/project-evidence.json) |
 | Review validation performed | [Validation description](img-retrieval-validation.md) and [validation PDF](../reports/img-retrieval-validation.pdf) |

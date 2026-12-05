@@ -34,10 +34,10 @@ configuration associated with that run; it does not make historical paths
 available at a different site.
 
 The internal NR retrieval script accepts `--site-config "$SITE_CONFIG"` for
-its ID server, ID database, link database, and database user. Explicit
-`--server`, `--database`, `--links-database`, and `--user` arguments override
+its ID server, ID database, GLink URL, and database user. Explicit
+`--server`, `--database`, `--glink-url`, and `--user` arguments override
 individual values. Its other required inputs and output paths remain explicit.
-The BFVD IQ script already accepts its server and database through explicit
-arguments; obtain those values from the site configuration when invoking it.
+The BFVD GLink mapper accepts the ID server, database, and GLink endpoint through
+explicit arguments; obtain site-specific ID values from the site configuration.
 
 The current working tree uses placeholders; existing Git history is unchanged.

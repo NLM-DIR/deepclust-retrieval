@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Map BFVD proteins through internal ID GIs and IQ nuccore links."""
+"""Map BFVD protein accessions to nucleotide accessions using ID and GLink."""
 import argparse,concurrent.futures,csv,gzip,json,os,re,shlex,sqlite3,subprocess,time
+import urllib.error
 from pathlib import Path
+from glink import fetch_links
 p=argparse.ArgumentParser()
-for n in ('source-db','inactive-journal','database','progress','output','unresolved','sql-client','connection-script','id-server','id-database','iq-server','user'):p.add_argument('--'+n,required=True)
+for n in ('source-db','inactive-journal','database','progress','output','unresolved','sql-client','connection-script','id-server','id-database','glink-url','user'):p.add_argument('--'+n,required=True)
 for n in ('batch-size','concurrency','timeout','retry-delay','poll-seconds'):p.add_argument('--'+n,type=int,required=True)
 a=p.parse_args()
 if min(a.batch_size,a.concurrency,a.timeout,a.retry_delay,a.poll_seconds)<1:raise ValueError('Invalid settings')
@@ -11,13 +13,17 @@ if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',a.id_database):raise ValueError('I
 m=re.search(r'(?<!\w)-P\s+([^\n|]+)',Path(a.connection_script).read_text())
 if not m:raise RuntimeError('Connection script does not contain credential')
 pw=shlex.split(m.group(1))[0]
-db=sqlite3.connect(a.database,timeout=60);db.execute('PRAGMA journal_mode=WAL');db.executescript('''
+db=sqlite3.connect(a.database,timeout=60)
+cfg=json.dumps({k:getattr(a,k) for k in ('source_db','inactive_journal','id_server','id_database','glink_url','user')},sort_keys=True)
+if db.execute("select 1 from sqlite_master where type='table' and name='runtime'").fetchone():
+ x=db.execute("select value from runtime where key='config'").fetchone()
+ if x and x[0]!=cfg:raise RuntimeError('Configuration differs from existing database; use a GLink run database, not an IQ run database')
+db.execute('PRAGMA journal_mode=WAL');db.executescript('''
 CREATE TABLE IF NOT EXISTS bfvd_protein (uniprot TEXT NOT NULL,protein TEXT NOT NULL,origin TEXT NOT NULL,PRIMARY KEY(uniprot,protein,origin));
 CREATE TABLE IF NOT EXISTS proteins (protein TEXT PRIMARY KEY,status TEXT NOT NULL,detail TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS iq_links (protein TEXT NOT NULL,protein_gi TEXT NOT NULL,nucleotide_gi TEXT NOT NULL,nucleotide TEXT NOT NULL,pseudo TEXT NOT NULL,start1 TEXT NOT NULL,start2 TEXT NOT NULL,stop1 TEXT NOT NULL,stop2 TEXT NOT NULL,PRIMARY KEY(protein,protein_gi,nucleotide_gi,nucleotide,pseudo,start1,start2,stop1,stop2));
+CREATE TABLE IF NOT EXISTS glink_links (protein TEXT NOT NULL,protein_gi TEXT NOT NULL,nucleotide_gi TEXT NOT NULL,nucleotide TEXT NOT NULL,pseudo TEXT NOT NULL,start1 TEXT NOT NULL,start2 TEXT NOT NULL,stop1 TEXT NOT NULL,stop2 TEXT NOT NULL,PRIMARY KEY(protein,protein_gi,nucleotide_gi,nucleotide,pseudo,start1,start2,stop1,stop2));
 CREATE TABLE IF NOT EXISTS runtime (key TEXT PRIMARY KEY,value TEXT NOT NULL);
 ''')
-cfg=json.dumps({k:getattr(a,k) for k in ('source_db','inactive_journal','id_server','id_database','iq_server','user')},sort_keys=True)
 x=db.execute("select value from runtime where key='config'").fetchone()
 if x and x[0]!=cfg:raise RuntimeError('Configuration differs from existing database')
 if not x:
@@ -52,11 +58,18 @@ def run(batch):
   prot=z[0]+'.'+z[1]
   if prot in wanted:bygi.setdefault(z[2],set()).add(prot);found.add(prot)
  if not bygi:return found,[],set(),missing_version
- q='create local temporary table #bfvd_protein_gis (gi bigint not null) on commit preserve rows\n'+''.join('insert into #bfvd_protein_gis values ('+g+')\n' for g in bygi)+ 'select x.id,x.nbr,x.pseudo,x.start1,x.start2,x.stop1,x.stop2 from dba.nuccore2protein x join #bfvd_protein_gis t on x.nbr=t.gi'
- links=query(a.iq_server,'',q);nucs=set()
- for z in links:
-  if len(z)!=7 or not z[0].isdigit() or z[1] not in bygi:raise ValueError('Unexpected IQ link row')
-  nucs.add(z[0])
+ # GLink positions are preserved exactly, without assuming coordinate base.
+ while True:
+  try:
+   raw_links=fetch_links(a.glink_url,'protein','nuccore',bygi,a.timeout)
+   break
+  except urllib.error.HTTPError as e:
+   if e.code != 429 and e.code < 500:raise
+   print('GLink HTTP',e.code,'retrying',flush=True);time.sleep(a.retry_delay)
+  except (OSError,TimeoutError) as e:
+   print('GLink temporary request failure; retrying:',type(e).__name__,flush=True);time.sleep(a.retry_delay)
+ links=[(n,pgi,'',fstart,tstart,fstop,tstop) for pgi,n,fstart,fstop,tstart,tstop in raw_links]
+ nucs={z[0] for z in links}
  nucrefs={}
  if nucs:
   for pos in range(0,len(nucs),500):
@@ -90,7 +103,7 @@ def ingest():
   db.execute("insert into runtime values('inactive_offset',?) on conflict(key) do update set value=excluded.value",(str(f.tell()),))
  db.commit()
 def snapshot():
- r={'protein_states':dict(db.execute('select status,count(*) from proteins group by status')),'bfvd_protein_pairs':db.execute('select count(*) from bfvd_protein').fetchone()[0],'iq_link_rows':db.execute('select count(*) from iq_links').fetchone()[0],'distinct_nucleotide_accessions':db.execute("select count(distinct nucleotide) from iq_links where nucleotide<>''").fetchone()[0],'updated_unix':time.time()};tmp=Path(a.progress+'.partial');tmp.write_text(json.dumps(r,indent=2,sort_keys=True)+'\n');os.replace(tmp,a.progress)
+ r={'protein_states':dict(db.execute('select status,count(*) from proteins group by status')),'bfvd_protein_pairs':db.execute('select count(*) from bfvd_protein').fetchone()[0],'glink_link_rows':db.execute('select count(*) from glink_links').fetchone()[0],'distinct_nucleotide_accessions':db.execute("select count(distinct nucleotide) from glink_links where nucleotide<>''").fetchone()[0],'updated_unix':time.time()};tmp=Path(a.progress+'.partial');tmp.write_text(json.dumps(r,indent=2,sort_keys=True)+'\n');os.replace(tmp,a.progress)
 with concurrent.futures.ThreadPoolExecutor(max_workers=a.concurrency) as pool:
  while True:
   ingest()
@@ -100,18 +113,18 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=a.concurrency) as pool:
    batches=[ids[i:i+a.batch_size] for i in range(0,len(ids),a.batch_size)];futures={pool.submit(run,b):b for b in batches}
    for f in concurrent.futures.as_completed(futures):
     batch=futures[f];found,links,unresolved,missing_version=f.result();protlinks={x[0] for x in links}
-    db.executemany('insert or ignore into iq_links values (?,?,?,?,?,?,?,?,?)',links)
+    db.executemany('insert or ignore into glink_links values (?,?,?,?,?,?,?,?,?)',links)
     for prot in batch:
-     status=('id_version_missing' if prot.rsplit('.',1)[0] in missing_version else 'id_not_returned') if prot not in found else ('iq_no_link' if prot not in protlinks else ('iq_nucleotide_gi_unresolved' if prot in unresolved else 'mapped'))
+     status=('id_version_missing' if prot.rsplit('.',1)[0] in missing_version else 'id_not_returned') if prot not in found else ('glink_no_link' if prot not in protlinks else ('glink_nucleotide_gi_unresolved' if prot in unresolved else 'mapped'))
      db.execute('update proteins set status=? where protein=?',(status,prot))
     db.commit()
-   snapshot();print('completed',len(ids),'IQ protein lookups',flush=True)
+   snapshot();print('completed',len(ids),'GLink protein lookups',flush=True)
   snapshot()
   for path in (Path(a.output),Path(a.unresolved)):
    if path.exists() or Path(str(path)+'.partial').exists():raise RuntimeError('Export output already exists: '+str(path))
   with gzip.open(a.output+'.partial','wt',newline='') as f:
    writer=csv.writer(f,delimiter='\t');writer.writerow(['bfvd_uniprot_accession','genbank_protein_accession','nucleotide_accession'])
-   for row in db.execute("select distinct b.uniprot,b.protein,l.nucleotide from bfvd_protein b join iq_links l on l.protein=b.protein where l.nucleotide<>'' order by b.uniprot,b.protein,l.nucleotide"):writer.writerow(row)
+   for row in db.execute("select distinct b.uniprot,b.protein,l.nucleotide from bfvd_protein b join glink_links l on l.protein=b.protein where l.nucleotide<>'' order by b.uniprot,b.protein,l.nucleotide"):writer.writerow(row)
   with gzip.open(a.unresolved+'.partial','wt',newline='') as f:
    writer=csv.writer(f,delimiter='\t');writer.writerow(['genbank_protein_accession','reason'])
    for row in db.execute("select protein,status from proteins where status<>'mapped' order by protein"):writer.writerow(row)

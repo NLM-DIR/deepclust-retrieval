@@ -570,9 +570,9 @@ See the `logan-accession-presence` skill and source-specific MetaEuk/SRC memos.
 
 NR accession investigation: `nr_mapping_audit.py --root /path/to/nucleotide_by_db --cache /path/to/request_cache_parent --output /path/to/audit`. Validates protein versions/AA, official IPG groups and direct ELink; checks nucleotide records with full-FASTA fallback, preserves all hit columns, and reports suppressed accessions separately from errors. The source task state remains unchanged.
 
-Internal NR WP retrieval: `nr_internal_id.py` uses the existing ID database relationship and ID2 full sequence fetch, with explicit connection-script/tool/config/cache/input/output paths. It preserves historical link states, validates full record IDs/lengths, and reuses checksum-verified nucleotide cache entries. Use `--update-run` to publish results. Public NR methods remain documented fallbacks.
+NR retrieval: `nr_internal_id.py` uses public IPG followed by ID → GLink → ID, then fetches full records using the configured sequence tools. Set `glink_url` in the local site configuration or pass `--glink-url`; supply all other paths explicitly. GLink coordinates are retained as returned. The complete new route needs end-to-end validation.
 
-NR fallback order: `nr_internal_id.py` first maps internally, falls back to official public mapping, then retrieves full records internally with public nuccore fallback. Supply `--public-cache` explicitly to reuse public request objects; `--workers` controls parallel proteins. Mapping/retrieval evidence is separate, failures retain reasons, and partially recovered proteins retain successful records. Generic runtime defaults and provider settings remain external JSON.
+NR mapping order: public IPG first, then ID → GLink → ID; retain the union. Supply `--public-cache` explicitly; `--workers` controls parallel proteins. IQ is retired and must not be used.
 
 Selected IMG scaffolds: `img_scaffold_retrieval.py` prepares Workspace gene batches,
 retrieves full scaffolds through explicit IMG page links/export controls, and
@@ -701,7 +701,7 @@ fraction of 0.6 against cgroup v1/v2 limits at startup. On the verified farm,
 `h_vmem` limits the whole master process; multiplying it by CPU slots is incorrect.
 Use `retry_accession_sort.py` with an explicit recovery configuration for failed
 buckets, preserving original frozen workers and complete outputs. See the
-[indexing procedure](../../skills/deepclust-retrieval/references/accession-index.md)
+[indexing procedure](../../skills/deepclust-retrieval/references/search/accession-index.md)
 for memory diagnosis, safe retry conditions and file-count permission.
 ## Diagnosing full-search versus subset-search omissions
 

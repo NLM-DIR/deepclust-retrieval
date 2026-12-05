@@ -45,7 +45,7 @@ For example, BFVD `A0A023JJJ4` matched representative `AHJ39159.1`, IPG
 The tested BFVD inputs were modeled sequences; some omit `X` residues present
 in the original UniProt proteins. A missing modeled-sequence hash is therefore
 not evidence that the source protein is missing. See the separate
-[BFVD v3 reference](../../deepclust-retrieval/references/bfvd-v3.md).
+[BFVD v3 reference](../../deepclust-retrieval/references/projects/bfvd-v3.md).
 
 ## Historical hash-only export
 

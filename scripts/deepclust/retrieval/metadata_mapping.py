@@ -210,18 +210,20 @@ def nr(proteins, settings, client, cfg, sources):
     if mode not in ('public_only', 'public_then_internal'):
         raise ValueError('NR mapping_mode must be explicitly configured')
     if mode == 'public_then_internal':
-        supported = {p.removeprefix('NR_'): p for p in proteins if re.fullmatch(r'(?:NR_)?WP_\d+\.\d+', p)}
+        supported = {p.removeprefix('NR_'): p for p in proteins if re.fullmatch(r'(?:NR_)?[A-Z][A-Z_]*\d+\.\d+', p)}
         if supported:
             values = json.loads(Path(settings['internal_config']).read_text())
             site = json.loads(Path(values['site_config']).read_text())
-            for name, section, key in [('server','hosts','id_server'),('database','ncbi','id_database'),('links_database','ncbi','links_database'),('user','ncbi','user')]:
+            for name, section, key in [('server','hosts','id_server'),('database','ncbi','id_database'),('user','ncbi','user')]:
                 if not values.get(name): values[name] = site[section][key]
+            if not values.get('glink_url'):values['glink_url']=site.get('ncbi',{}).get('glink_url')
+            if not values.get('glink_url'):raise ValueError('GLink endpoint is required in NR or site configuration')
             for name in ('connection_script', 'sql_client'):
                 values[name] = Path(values[name])
             values['output'] = client.root  # no files created by the internal query
             links, internal_errors, _ = internal_links(SimpleNamespace(**values), list(supported), retain_query_files=False)
             for accession, p in supported.items():
-                mappings[p].extend(dict(r, evidence='NCBI_internal_ID') for r in links[accession])
+                mappings[p].extend(dict(r, evidence='NCBI_ID_GLink_ID') for r in links[accession])
                 if accession in internal_errors:
                     errors[p] = 'internal_ID_mapping_error'; done[p] = False
     identifiers = [r['nucleotide_accession'] for rows in mappings.values() for r in rows if not r.get('nucleotide_length')]
@@ -236,8 +238,8 @@ def nr(proteins, settings, client, cfg, sources):
         for r in mappings[p]:
             identifier = r['nucleotide_accession']; item = summaries.get(identifier)
             length = r.get('nucleotide_length') or (item['length'] if item else None)
-            evidence = dict(mapping=r, summary=item, mapping_policy='public_IPG_then_internal_ID_union_v1',
-                internal_capability='WP_versioned_only' if mode == 'public_then_internal' else 'not_configured')
+            evidence = dict(mapping=r, summary=item, mapping_policy='public_IPG_then_ID_GLink_ID_union_v2',
+                internal_capability='versioned_protein_accessions_via_ID_GLink_ID' if mode == 'public_then_internal' else 'not_configured')
             kind = 'genomic_scaffold' if item and item['metadata'].get('biomol') == 'genomic' else 'nucleotide_record'
             records.append(record(identifier, length, kind, evidence))
         incomplete_length = any(not r['nucleotide_length'] for r in records)
@@ -423,7 +425,8 @@ def scope_for(provider, cfg, sources):
         if settings.get(key):
             try: files[key] = file_sha(settings[key])
             except OSError as error: files[key] = dict(unavailable=type(error).__name__)
-    return digest(dict(policy=POLICY, provider=provider, settings=settings, files=files, sources=sources))
+    policy = POLICY + '_nr_glink_v2' if provider == 'nr' else POLICY
+    return digest(dict(policy=policy, provider=provider, settings=settings, files=files, sources=sources))
 
 
 def prepare_mgnify(proteins, settings, sources, output):

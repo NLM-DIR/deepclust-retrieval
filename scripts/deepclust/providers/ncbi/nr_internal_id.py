@@ -11,6 +11,7 @@ if __package__ in (None, ""):
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
 from scripts.deepclust.common.script_config import ArgumentParser,default_value
+from scripts.deepclust.providers.ncbi.glink import fetch_links
 from pathlib import Path
 from types import SimpleNamespace
 from collections import Counter
@@ -32,37 +33,6 @@ def error_text(error):
     if isinstance(error,subprocess.TimeoutExpired):return 'External request timed out after '+str(error.timeout)+' seconds'
     if isinstance(error,subprocess.CalledProcessError):return 'External command failed with exit '+str(error.returncode)
     return type(error).__name__+': '+str(error)
-
-
-def make_query(accessions, id_database='{{site.ncbi.id_database}}', links_database='{{site.ncbi.links_database}}'):
-    for database in (id_database, links_database):
-        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',database) and not database.startswith('{{site.'):
-            raise ValueError('Invalid database identifier')
-    predicates=[]
-    for accession in accessions:
-        if not re.fullmatch(r'WP_\d+\.\d+',accession):raise ValueError('Expected versioned WP accession: '+accession)
-        base,version=accession.rsplit('.',1)
-        predicates.append("(p.OSLT='"+base+"' and pg.sequence_version="+version+")")
-    if not predicates:raise ValueError('No accessions supplied')
-    return '''select p.OSLT,pg.sequence_version,n.wp_gi,n.nuc_gi,s.OSLT,ng.sequence_version,ng.length,n.state,n.update_date,n.biosample
-from '''+id_database+'''..SeqId p,'''+id_database+'''..GI pg,'''+links_database+'''..NucWPLinks n,'''+id_database+'''..SeqId s,'''+id_database+'''..GI ng
-where ('''+ ' or '.join(predicates)+''') and p.gi=pg.gi and p.gi=n.wp_gi
-and n.nuc_gi=s.gi and s.is_primary>0 and s.gi=ng.gi
-go -m bcp
-'''
-
-
-def parse_rows(text):
-    rows=[]
-    for line in text.splitlines():
-        if not line.strip():continue
-        values=[x.strip() for x in line.split('|')]
-        if len(values)!=11 or not re.fullmatch(r'WP_\d+',values[0]):raise ValueError('Unexpected database result: '+line[:200])
-        if not all(values[i].isdigit() for i in [1,2,3,5,6,7]):raise ValueError('Invalid database numeric fields')
-        rows.append(dict(protein_accession=values[0]+'.'+values[1],protein_gi=values[2],
-            nucleotide_gi=values[3],nucleotide_accession=values[4]+'.'+values[5],
-            nucleotide_length=int(values[6]),link_state=int(values[7]),link_update_date=values[8],biosample=values[9]))
-    return rows
 
 
 def parse_full_record(text,accession,length):
@@ -130,12 +100,12 @@ def cached_record(args,row,public_client=None):
             write_json(receipt,metadata)
             partial.replace(path)
     internal='protein_gi' in row
-    mapping_method='internal_NucWPLinks' if internal else 'public_official_protein_links'
-    mapping_url=('ncbi-internal-id://'+args.server+'/'+getattr(args,'links_database','{{site.ncbi.links_database}}')+'/NucWPLinks/'+row['protein_gi']+'/'+row['nucleotide_gi']
+    mapping_method='ID_GLink_ID' if internal else 'public_official_protein_links'
+    mapping_url=(args.glink_url
                  if internal else row.get('elink_url') or row.get('ipg_url') or row.get('protein_record_url'))
     return dict(nucleotide_id=accession,header=header,sequence=sequence,
         source_url=metadata.get('source_url','ncbi-internal-id2://'+accession),
-        evidence='NCBI_internal_NucWPLinks' if internal else row['evidence'],sequence_kind='full_nucleotide_record',
+        evidence='NCBI_GLink_protein_nuccore' if internal else row['evidence'],sequence_kind='full_nucleotide_record',
         mapping_method=mapping_method,mapping_source_url=mapping_url,mapping_record=row,
         retrieval_method=metadata['method'],retrieval_from_cache=cached,
         retrieval_attempts=metadata.get('attempts',[]),nucleotide_cache_receipt=str(receipt))
@@ -143,7 +113,9 @@ def cached_record(args,row,public_client=None):
 
 def internal_links(args,accessions,retain_query_files=True):
     links={a:[] for a in accessions};errors={};all_rows=[]
-    supported=[a for a in accessions if re.fullmatch(r'WP_\d+\.\d+',a)]
+    supported=[a for a in accessions if re.fullmatch(r'[A-Z][A-Z_]*\d+\.\d+',a)]
+    if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',args.database):
+        return links,{a:'Invalid ID database identifier' for a in supported},all_rows
     try:
         match=re.search(r'(?<!\w)-P\s+([^\n|]+)',args.connection_script.read_text())
         if not match:raise ValueError('Existing connection script has no -P credential')
@@ -151,16 +123,32 @@ def internal_links(args,accessions,retain_query_files=True):
     except Exception as error:
         return links,{a:error_text(error) for a in supported},all_rows
     for offset in range(0,len(supported),args.batch_size):
-        batch=supported[offset:offset+args.batch_size];sql=make_query(batch,args.database,args.links_database);stem=args.output/('query_'+str(offset))
-        if retain_query_files:stem.with_suffix('.sql').write_text(sql)
+        batch=supported[offset:offset+args.batch_size]
         try:
-            process=subprocess.run([str(args.sql_client),'-S',args.server,'-D',args.database,'-U',args.user,'-P',password],
-                input=sql,text=True,capture_output=True,timeout=args.query_timeout)
-            if retain_query_files:
-                stem.with_suffix('.stdout').write_text(process.stdout);stem.with_suffix('.stderr').write_text(process.stderr)
-            if process.returncode or process.stderr.strip():raise RuntimeError('Internal ID query failed')
-            rows=parse_rows(process.stdout)
-            if any(row['protein_accession'] not in batch for row in rows):raise ValueError('Database returned an unrequested protein version')
+            def sql_rows(sql):
+                process=subprocess.run([str(args.sql_client),'-S',args.server,'-D',args.database,'-U',args.user,'-P',password],input=sql+'\ngo -m bcp\n',text=True,capture_output=True,timeout=args.query_timeout)
+                if process.returncode or process.stderr.strip() or 'Msg ' in process.stdout:raise RuntimeError('Internal ID query failed')
+                return [[value.strip() for value in line.rstrip('|').split('|')] for line in process.stdout.splitlines() if line.strip()]
+            bases=sorted({a.rsplit('.',1)[0] for a in batch})
+            prot_rows=sql_rows('select s.OSLT,g.sequence_version,s.gi from '+args.database+'..SeqId s,'+args.database+'..GI g where s.OSLT in ('+','.join("'"+b+"'" for b in bases)+') and s.gi=g.gi')
+            bygi={};found=set()
+            for base,version,gi in prot_rows:
+                if not version or not version.isdigit() or not gi.isdigit():continue
+                accession=base+'.'+version
+                if accession in batch:bygi.setdefault(gi,set()).add(accession);found.add(accession)
+            for accession in set(batch)-found:errors[accession]='ID did not return the requested protein accession/version and GI'
+            raw=fetch_links(args.glink_url,'protein','nuccore',bygi,args.query_timeout)
+            nucs=sorted({x[1] for x in raw});refs={}
+            for pos in range(0,len(nucs),500):
+                nuc_rows=sql_rows('select s.gi,s.OSLT,g.sequence_version,g.length from '+args.database+'..SeqId s,'+args.database+'..GI g where s.gi in ('+','.join(nucs[pos:pos+500])+') and s.gi=g.gi and s.is_primary>0')
+                for gi,base,version,length in nuc_rows:
+                    if version.isdigit():refs.setdefault(gi,[]).append((base+'.'+version,int(length) if length.isdigit() else None))
+            rows=[]
+            for pgi,ngi,fs,fe,ts,te in raw:
+                for accession in bygi[pgi]:
+                    if ngi not in refs:errors[accession]='ID did not return a nucleotide accession/version for GI '+ngi
+                    for nuc,length in refs.get(ngi,[]):
+                        rows.append(dict(protein_accession=accession,protein_gi=pgi,nucleotide_gi=ngi,nucleotide_accession=nuc,nucleotide_length=length,link_state='',link_update_date='',biosample='',from_start=fs,from_stop=fe,to_start=ts,to_stop=te))
             for row in rows:links[row['protein_accession']].append(row)
             all_rows.extend(rows)
         except Exception as error:
@@ -204,11 +192,11 @@ def resolve_protein(args,accession,expected,rows,internal_error=None,public_resu
             if len(lengths)>1:raise ValueError('Conflicting lengths for the same nucleotide accession/version')
             # Fetch each exact accession/version once, while retaining every source observation.
             record=cached_record(args,observations[0],client)
-            methods=sorted({'internal_NucWPLinks' if 'protein_gi' in row else 'public_official_protein_links'
+            methods=sorted({'ID_GLink_ID' if 'protein_gi' in row else 'public_official_protein_links'
                             for row in observations})
             record.update(mapping_records=observations,mapping_methods=methods,
                           mapping_method='+'.join(methods),mapping_complete=complete,
-                          mapping_policy='public_IPG_then_internal_ID_union_v1')
+                          mapping_policy='public_IPG_then_ID_GLink_ID_union_v2')
             records.append(record)
         except Exception as error:
             failures.append(identifier+': '+(error.detail if isinstance(error,Unresolved) else error_text(error)))
@@ -225,7 +213,7 @@ def resolve_protein(args,accession,expected,rows,internal_error=None,public_resu
     client.session.close()
     return dict(protein_accession=accession,status=status,reason=reason,records=records,
                 mapping_method='+'.join(methods) or 'public_then_internal',mapping_attempts=attempts,
-                mapping_complete=bool(complete),mapping_order=['public_IPG','internal_ID'])
+                mapping_complete=bool(complete),mapping_order=['public_IPG','ID_GLink_ID'])
 
 
 def export_hits(runner,target):
@@ -269,7 +257,7 @@ def run(args):
     links,mapping_errors,rows=internal_links(args,accessions)
     fields=['protein_accession','protein_gi','nucleotide_gi','nucleotide_accession','nucleotide_length','link_state','link_update_date','biosample']
     with (args.output/'internal_nucleotide_links.tsv').open('w') as out:
-        writer=csv.DictWriter(out,fields,delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(out,fields,delimiter='\t',lineterminator='\n',extrasaction='ignore');writer.writeheader();writer.writerows(rows)
     plan=dict(requested=len(accessions),internally_mapped=sum(bool(v) for v in links.values()),
               public_mapping_checked=len(public_results),publicly_mapped=sum(bool(r['rows']) for r in public_results.values()),internal_mapping_errors=len(mapping_errors),
               internal_relationships=len(rows),unique_internal_nucleotides=len({r['nucleotide_accession'] for r in rows}))
@@ -290,7 +278,7 @@ def run(args):
             for future in done:
                 accession=pending.pop(future)
                 try:outcome=future.result()
-                except Exception as error:outcome=dict(protein_accession=accession,status='worker_error',reason=error_text(error),records=[],mapping_method='',mapping_attempts=[],mapping_complete=False,mapping_order=['public_IPG','internal_ID'])
+                except Exception as error:outcome=dict(protein_accession=accession,status='worker_error',reason=error_text(error),records=[],mapping_method='',mapping_attempts=[],mapping_complete=False,mapping_order=['public_IPG','ID_GLink_ID'])
                 records=outcome.pop('records')
                 if args.update_run:
                     records=[runner.store(dict(record)) for record in records]
@@ -321,7 +309,7 @@ def run(args):
         proteins_with_nucleotides=sum(r['nucleotide_records']>0 for r in outcomes),unique_full_nucleotide_records=len(successful_ids),
         counts=dict(Counter(r['status'] for r in outcomes)),mapping_methods=dict(mapping_methods),retrieval_methods=dict(retrieval_methods),
         source_state_updated=args.update_run,link_states=dict(Counter(str(r['link_state']) for r in rows)),
-        mapping_order=['public_IPG','internal_ID'],mapping_policy='union_of_public_and_internal_links',
+        mapping_order=['public_IPG','ID_GLink_ID'],mapping_policy='union_of_public_and_internal_links',
         retrieval_order=['validated_cache','internal_full_record_retrieval','public_full_record_retrieval_if_needed'])
     write_json(args.output/'summary.json',summary);write_json(args.output/'status.json',dict(stage='finished',**summary));print(json.dumps(summary),flush=True)
 
@@ -330,7 +318,8 @@ def main():
     p=ArgumentParser(description=__doc__)
     for name in ['root','accessions','cache','public-cache','output','connection-script','sql-client','fetcher','fetcher-config']:
         p.add_argument('--'+name,type=Path,required=True)
-    for name in ['server','database','links-database','user']:p.add_argument('--'+name)
+    for name in ['server','database','user']:p.add_argument('--'+name)
+    p.add_argument('--glink-url',help='NCBI GLink API endpoint; may be supplied through site configuration')
     p.add_argument('--site-config',type=Path,help='Local site settings; explicit flags take precedence')
     for name in ['batch-size','query-timeout','fetch-timeout','workers']:p.add_argument('--'+name,type=int,default=default_value(__file__,name.replace('-','_')))
     p.add_argument('--update-run',action='store_true',help='Publish recovered records and task status into the supplied NR run')
@@ -338,9 +327,10 @@ def main():
     args=p.parse_args()
     if args.site_config:
         site=json.loads(args.site_config.read_text())
-        for name,section,key in [('server','hosts','id_server'),('database','ncbi','id_database'),('links_database','ncbi','links_database'),('user','ncbi','user')]:
+        for name,section,key in [('server','hosts','id_server'),('database','ncbi','id_database'),('user','ncbi','user')]:
             if getattr(args,name) is None:setattr(args,name,site[section][key])
-    for name in ['server','database','links_database','user']:
+        if not args.glink_url:args.glink_url=site.get('ncbi',{}).get('glink_url')
+    for name in ['server','database','user','glink_url']:
         value=getattr(args,name)
         if not value or value.startswith('YOUR_') or '{{site.' in value:
             p.error('--'+name.replace('_','-')+' or a filled --site-config is required')

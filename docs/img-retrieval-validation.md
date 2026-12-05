@@ -981,3 +981,12 @@ not inserted into the verified protein/scaffold map. DIAMOND 2.1.0 requires
 `--query -` for this stdin stream; `/dev/stdin` failed a tiny positive control.
 The complete source stream passed its published size/MD5 check. No full protein
 FASTA was retained.
+# GLink protein–nucleotide mapping validation
+
+The GLink adapter was checked with a live batch containing protein GI
+`745698811` (`AJD19984.1`) and an unlinked GI. The service returned nucleotide
+GI `745698810`, with protein positions 0–301 and nucleotide positions 0–905
+as supplied by GLink; an independent nucleotide accession lookup returned
+`KP004229.1`. The unlinked GI was omitted from the successful linkset response.
+This validates the service request and response parser, not the entire BFVD
+ID-to-GLink-to-ID pipeline or its performance at scale.

@@ -1,10 +1,14 @@
 # BFVD v3 analysis
 
+IQ is retired. The current protein-to-nucleotide mapper resolves protein
+accessions to GIs in ID, requests links from GLink, and resolves nucleotide
+GIs back to accessions in ID. The new route requires end-to-end validation.
+
 The full project plan, including GenBank nucleotide mapping and the planned
 ICTV exemplar-genome coverage analysis, is in the [BFVD–ICTV coverage plan](../reports/bfvd-v3-ictv-coverage-plan.pdf).
 
 The BFVD v3 release, cluster retrieval, A20 hashes and detailed source-mapping
-procedure are documented in the [BFVD v3 analysis reference](../skills/deepclust-retrieval/references/bfvd-v3.md).
+procedure are documented in the [BFVD v3 analysis reference](../skills/deepclust-retrieval/references/projects/bfvd-v3.md).
 
 BFVD modeled sequences can omit `X` residues present in their original
 UniProt proteins. Hashing a modeled sequence alone can therefore miss a known

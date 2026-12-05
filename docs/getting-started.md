@@ -377,7 +377,7 @@ The launcher submits and merges the jobs; it does not need an AI session.
 | IDs and scaffold lengths only | Same entry point with `--mapping-only`; provider support differs. |
 | IMG/M or IMG/VR | Provider login/indexes and shared caches; [IMG guide](img-scaffold-retrieval.md), `$deepclust-img`, `$deepclust-img-vr`. |
 | MGnify batches | Reuse the release-specific metadata/indexes; [MGnify structure](mgnify-database-structure.md), `$deepclust-mgnify`. |
-| DIAMOND/HMM search and cluster expansion | Installed DeepClust assets, compatible DIAMOND/BLAST+ or HMMER, and explicit scheduler configuration; [workflow](workflow.md) and [HMM procedure](../skills/deepclust-retrieval/references/hmm-library-scans.md). |
+| DIAMOND/HMM search and cluster expansion | Installed DeepClust assets, compatible DIAMOND/BLAST+ or HMMER, and explicit scheduler configuration; [workflow](workflow.md) and [HMM procedure](../skills/deepclust-retrieval/references/search/hmm-library-scans.md). |
 | Figures and model-overlap trees | Relevant plotting scripts additionally require NumPy, Matplotlib, SciPy, NetworkX and, for model trees, Graphviz; see [code layout](code-layout.md). |
 
 Keep credentials in private files outside Git. Large catalogue downloads and

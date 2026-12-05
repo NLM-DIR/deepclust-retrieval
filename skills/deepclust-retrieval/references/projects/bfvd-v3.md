@@ -106,7 +106,7 @@ for sequence-length validation, and document any website discrepancies.
 
 An existing hash-only IPG index permits a digest-set comparison but contains no
 protein accessions. When IPG use is explicitly authorized, see the separate
-[internal IPG hash-table reference](../../deepclust-nr/references/ipg-hash-lookup.md)
+[internal IPG hash-table reference](../../../deepclust-nr/references/ipg-hash-lookup.md)
 for representative-accession lookup, sequence verification and coverage
 limits. Report matches, no-row responses and errors separately; an IPG miss is
 not automatically an NR or GenBank absence. Source-specific nucleotide
@@ -168,12 +168,16 @@ is held in memory for parsing; no nucleotide sequences need to be retrieved.
 This obtains the nucleotide source referenced by each protein record and does
 not establish the complete set of identical-protein occurrences in IPG.
 
-For mappings that must include GIs, use the internal ID and IQ interfaces.
-Resolve each exact protein accession and version through `{{site.ncbi.id_database}}..SeqId` and
-`{{site.ncbi.id_database}}..GI`; place the resulting protein GIs in a session-local IQ temporary
-table; join it to `dba.nuccore2protein` on its `nbr` protein-GI column; then
-resolve the resulting nucleotide GIs to primary accessions and versions in ID.
-Retain both GIs, exact accessions and the raw IQ link fields. Missing GI or
-accession lookups and missing IQ links are separate outcomes. The IQ alias
-available on the tested host is `{{site.hosts.iq_server}}`; do not assume another alias is
-available. This mapping procedure does not download nucleotide sequences.
+For BFVD accession-to-nucleotide mapping, use
+`scripts/deepclust/providers/ncbi/bfvd_glink_accessions.py`. Resolve exact
+protein accession versions to GIs through ID, request `protein_nuccore` links
+from GLink in batches of at most 3,000 GIs, and resolve nucleotide GIs to
+accession versions in ID. The endpoint is
+`https://pubmed.ncbi.nlm.nih.gov/api/links`, passed explicitly as `--glink-url`.
+GLink can return multiple links and their coordinates; retain all links and
+the coordinates as returned, without assuming their coordinate convention.
+Report missing ID mappings and missing GLink links separately. A successful
+GLink response can omit GIs with no links. The accession export retains its
+existing three columns and does not download nucleotide sequences. An earlier
+IQ run database cannot be reused for a GLink run: provide a separate explicit
+database path and preserve the old data unless deletion is requested.

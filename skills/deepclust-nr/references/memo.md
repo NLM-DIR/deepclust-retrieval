@@ -71,12 +71,15 @@ legacy source classifier; do not assume IMG/VR IDs are automatically routed by i
 
 ## Current reusable procedure
 
-The required order is **public IPG first, then internal ID mapping**, including
-when IPG succeeds. `nr_internal_id.py` completes the public phase before issuing
-internal queries. It retains the union by exact nucleotide accession/version,
-fetches each full record once, and keeps all mapping observations, including
-internal states 0 and 2 without inferring undocumented state semantics. The WP-only
-scope of NucWPLinks remains explicit; other accessions retain public results.
+IQ is retired and must not be used. The required order is **public IPG first,
+then ID → GLink → ID**, including when IPG succeeds. `nr_internal_id.py` retains
+the union by exact nucleotide accession/version and all mapping observations.
+It resolves exact protein versions to GIs in ID, requests `protein_nuccore`
+links from GLink, and resolves nucleotide GIs to primary accession versions in ID.
+GLink positions are kept as returned; their coordinate convention has not been
+established here. Service errors remain distinct from successful responses with
+no link. A live service test succeeded, but the complete ID route has not yet
+been validated end to end.
 
 Public mapping also keeps coded_by links and consults IPG even when coded_by
 exists. ELink is used when those public sources provide no nucleotide accessions.
@@ -200,7 +203,8 @@ Failure-reason reporting update (2026-11-06): resolve_nr now queries the officia
 
 ## Internal ID recovery supersedes public-only failures: 2026-11-06
 
-User preference: prefer the internal ID interface when available; preserve the
+Historical result: the retired internal link-table route described below was used
+in 2026-11. Do not use it for new queries. Preserve the
 public coded_by/IPG/ELink procedure as a fallback for other environments. Do not
 remove earlier public-interface evidence or describe suppression as proof of
 unrecoverable historical DNA.
@@ -233,14 +237,12 @@ to connect to its PUBSEQ_OS server as the configured personal user and was stopp
 after a bounded 45-second probe. No automatic public fallback was used for the
 successful 30-protein retrieval. Do not reuse the old retry=100 config blindly.
 
-Reusable script: scripts/deepclust/providers/ncbi/nr_internal_id.py.
-Required parameters: --root, --accessions (versioned WP list), --cache, --output,
---connection-script, --sql-client, --fetcher, --fetcher-config. --update-run opts
-into publishing recovered tasks/contigs into the supplied NR run. Server/database/
-user and batch/timeouts are external settings with CLI overrides. All queries are
-SELECT-only; the supplied old script is never evaluated. This resolver currently
-accepts WP identifiers; non-WP proteins retain the documented public official-link
-route until an equivalent internal adapter is verified.
+Current script: scripts/deepclust/providers/ncbi/nr_internal_id.py.
+Its ID → GLink → ID route accepts versioned protein accessions and needs explicit
+inputs, output and cache paths, connection-script, SQL client, sequence fetcher,
+configuration, and a GLink URL via `--glink-url` or site configuration.
+The old connection script supplies a credential but is not executed. ID queries
+are SELECT-only. No complete end-to-end validation has yet been performed.
 
 Persistent cache: ${NCBI_ID_CACHE}/nucleotides/ contains
 ACCESSION.VERSION.fna, .json receipts with file SHA256/GI/length/fetch date, per-record

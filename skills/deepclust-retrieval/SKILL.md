@@ -8,12 +8,12 @@ description: Find DeepClust clusters, retrieve full protein clusters and source 
 ## BFVD v3
 
 For BFVD v3 protein sequences, A20 hashes and website cluster assignments,
-read [the BFVD v3 analysis reference](references/bfvd-v3.md). It cites the
+read [the BFVD v3 analysis reference](references/projects/bfvd-v3.md). It cites the
 November 2026 publication and distinguishes BFVD metadata, website clusters,
 and source-protein mappings.
 
 For current UniProtKB status, including inactive, deleted and merged entries,
-use [the batch accession-status reference](references/uniprot-accession-status.md).
+use [the batch accession-status reference](references/projects/uniprot-accession-status.md).
 
 ## COG membership through MCP
 
@@ -213,7 +213,7 @@ Choose a fresh output prefix: upstream overwrites `<prefix>.tsv` and `<prefix>.i
 ## Retrieve full protein clusters
 
 For persistent accession-to-cluster indexing, read
-[the indexing and memory-recovery procedure](references/accession-index.md).
+[the indexing and memory-recovery procedure](references/search/accession-index.md).
 It covers file-count permission, cgroup-aware memory headroom, verified completion
 and retries that preserve partitions and completed buckets.
 
@@ -243,7 +243,7 @@ Update the relevant source memo after new work; preserve dated evidence and both
 
 
 For DeepClust hit-to-contig mapping, JGI metadata, file availability, restoration,
-or cache reuse, read [references/jgi-img.md](references/jgi-img.md). It documents
+or cache reuse, read [JGI IMG reference](references/providers/jgi-img.md). It documents
 the verified APIs, native project-ID parsing, authentication, size estimation,
 and persistent cache at `${IMG_CACHE}/`.
 Reuse cached project source files, retrieved full contigs and contig-location data.
@@ -356,11 +356,11 @@ For many HMM profiles, distinguish database versions: PyHMMER `SequenceFile(form
 Use explicit job paths/accessions. Generic defaults and pinned source settings remain in `scripts/deepclust/runtime_defaults.json` and `scripts/deepclust/source_releases.json`; inspect --help and the memo's explicit-configuration update before reusing older commands.
 
 For the representative HMM search and requested length count, read
-[the length-filter procedure](references/hmm-length-filter.md). The current
+[the length-filter procedure](references/search/hmm-length-filter.md). The current
 rule permits X and excludes only length >100,000; X counting/listing is cancelled.
 
 For multiple HMMs, such as the recombinase library, read
-[the library-scan procedure](references/hmm-library-scans.md). It distinguishes
+[the library-scan procedure](references/search/hmm-library-scans.md). It distinguishes
 hmmscan statistics, streaming, model cutoffs and the separate scan projects.
 
 ## Mapping-only requests

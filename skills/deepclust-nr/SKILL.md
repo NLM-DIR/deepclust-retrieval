@@ -96,12 +96,11 @@ read [the separate IPG hash-table reference](references/ipg-hash-lookup.md).
 Its hash-only historical export does not contain accessions, and a returned
 representative is not the complete set of NR or GenBank accessions.
 
-Query public IPG first, then the internal ID interface for supported protein IDs,
+IQ is retired: never query IQ or run its old mapping scripts. Query public IPG
+first, then use ID → GLink → ID for supported versioned protein accessions,
 even when IPG returned links. Retain the union by exact nucleotide accession/version,
-with every source observation and internal relationship state. Internal links can
-recover suppressed but accessible nucleotide records absent from public IPG. The
-internal NucWPLinks adapter currently supports versioned WP accessions; record that
-coverage limit for other accession families.
+with every source observation. GLink may expose accessible nucleotide records
+absent from public IPG; validate actual coverage before claiming completeness.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace original source

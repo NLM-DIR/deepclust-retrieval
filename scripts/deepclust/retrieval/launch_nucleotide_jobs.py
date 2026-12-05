@@ -21,7 +21,7 @@ from scripts.deepclust.common.nucleotide_common import SOURCES, write_json
 
 NR_PATHS = ('accessions', 'cache', 'public_cache', 'output', 'connection_script',
             'sql_client', 'fetcher', 'fetcher_config', 'site_config')
-NR_SETTINGS = ('server', 'database', 'links_database', 'user', 'batch_size', 'query_timeout',
+NR_SETTINGS = ('server', 'database', 'glink_url', 'user', 'batch_size', 'query_timeout',
                'fetch_timeout', 'workers')
 
 

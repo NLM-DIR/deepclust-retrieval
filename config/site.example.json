@@ -20,15 +20,14 @@
     "compute": "YOUR_COMPUTE",
     "compute_short": "YOUR_COMPUTE_SHORT",
     "id_server": "YOUR_ID_SERVER",
-    "iq_server": "YOUR_IQ_SERVER",
     "historical_worker_1": "YOUR_HISTORICAL_WORKER_1",
     "historical_worker_2": "YOUR_HISTORICAL_WORKER_2",
     "historical_worker_3": "YOUR_HISTORICAL_WORKER_3",
     "gateway": "YOUR_GATEWAY_ALIAS"
   },
   "ncbi": {
+    "glink_url": "https://pubmed.ncbi.nlm.nih.gov/api/links",
     "id_database": "YOUR_ID_DATABASE",
-    "links_database": "YOUR_LINKS_DATABASE",
     "user": "YOUR_USER"
   }
 }

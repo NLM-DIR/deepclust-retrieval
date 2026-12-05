@@ -19,9 +19,9 @@ Each source has its own discoverable skill and procedure memo. Read the [shared 
 | NOVH3AHU | [deepclust-novh3ahu](../../deepclust-novh3ahu/SKILL.md) | [memo](../../deepclust-novh3ahu/references/memo.md) | Requires explicit source genome/contig mapping; no automatic all-release resolver. |
 | NOV2M07A | [deepclust-nov2m07a](../../deepclust-nov2m07a/SKILL.md) | [memo](../../deepclust-nov2m07a/references/memo.md) | Requires explicit GEM genome/contig mapping; no automatic all-release resolver. |
 
-The detailed IMG/JGI API reference remains [jgi-img.md](jgi-img.md). The separate IMG/VR memo records why grouped POST was required despite single-file GET returning 404.
+The detailed IMG/JGI API reference remains [jgi-img.md](providers/jgi-img.md). The separate IMG/VR memo records why grouped POST was required despite single-file GET returning 404.
 
-Tara is represented through contributing databases; see [Tara coverage and limits](tara-coverage.md).
+Tara is represented through contributing databases; see [Tara coverage and limits](providers/tara-coverage.md).
 
 
 ## Census and canonical reporting
