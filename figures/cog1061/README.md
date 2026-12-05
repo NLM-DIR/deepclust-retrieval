@@ -32,7 +32,7 @@ For the best-hit tree, 100 independently perturbed trees per level gave the foll
 
 ## Interactive use
 
-In the best-hit view, click nodes to select proteins individually. **Open selected domains in COBALT** is available when two or more proteins are selected. **Find path** between two entered accessions adds all proteins on the path to the selection. **Show selected neighborhoods** opens their ±5 neighborhoods above the graph in selection order. **Clear selection** clears the path and selected proteins. Click a neighboring protein box to open its NCBI IPG page. The details panel and selected-neighborhood panel can be shown or hidden separately.
+In the best-hit view, click nodes to select proteins individually. **Open selected domains in COBALT** is available when two or more proteins are selected. **Find path** highlights the minimal subtree connecting all selected proteins and adds its intermediate proteins to the selection. This subtree is defined on the displayed best-hit tree. **Show selected neighborhoods** opens their ±5 neighborhoods above the graph in selection order. **Clear selection** clears the subtree and selected proteins. Click a neighboring protein box to open its NCBI IPG page. The details panel and selected-neighborhood panel can be shown or hidden separately.
 
 In both trees, clicking a selected node again removes it from the protein selection. A displayed path remains visible until cleared.
 

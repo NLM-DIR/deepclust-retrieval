@@ -59,7 +59,28 @@ function renderSelectedNeighborhoods(){
 neighborButton.onclick=()=>{const show=neighborPanel.style.display==='none';neighborPanel.style.display=show?'block':'none';neighborButton.textContent=show?'Hide selected neighborhoods':'Show selected neighborhoods';neighborButton.setAttribute('aria-expanded',String(show));if(show)renderSelectedNeighborhoods();clearNeighborhoodTip()};
 function clearNeighborhoodSelection(){neighborhoodSelection.length=0;document.getElementById('openCobalt').disabled=true;neighborGrid.replaceChildren();neighborPanel.style.display='none';neighborButton.textContent='Show selected neighborhoods';neighborButton.setAttribute('aria-expanded','false');neighborButton.disabled=true;document.getElementById('neighborhoodSelectionCount').textContent='0 selected';clearNeighborhoodTip()}
 const clearTreeSelection=document.getElementById('clearPath').onclick;
-document.getElementById('clearPath').onclick=()=>{clearTreeSelection();clearNeighborhoodSelection();selected=-1;search.value='';details.textContent='';lineage.replaceChildren();document.getElementById('pointTooltip').style.display='none';draw()};
+document.getElementById('clearPath').onclick=()=>{subtreeEdges=[];clearTreeSelection();clearNeighborhoodSelection();selected=-1;search.value='';details.textContent='';lineage.replaceChildren();document.getElementById('pointTooltip').style.display='none';draw()};
+function minimalTreeSubtree(edges,selectedNodes,count){
+ if(selectedNodes.length<2)throw Error('Select at least two proteins.');
+ const adjacency=Array.from({length:count},()=>[]);
+ for(const [a,b] of edges){adjacency[a].push(b);adjacency[b].push(a)}
+ const parent=new Int32Array(count);parent.fill(-2);const root=selectedNodes[0],queue=[root];parent[root]=-1;
+ for(let q=0;q<queue.length;q++){const u=queue[q];for(const v of adjacency[u])if(parent[v]===-2){parent[v]=u;queue.push(v)}}
+ const seen=new Set([root]),included=[];
+ for(const target of selectedNodes){if(parent[target]===-2)throw Error('Selected proteins are not connected in this tree.');let u=target;while(!seen.has(u)){seen.add(u);included.push([parent[u],u]);u=parent[u]}}
+ return {nodes:[...seen],edges:included};
+}
+document.getElementById('findPair').addEventListener('click',()=>{
+ const status=document.getElementById('pathStatus'),box=document.getElementById('pathSteps');
+ if(!scores||!treeEdges.length){status.textContent='Tree is still loading.';return}
+ try{
+  const terminals=[...neighborhoodSelection],result=minimalTreeSubtree(treeEdges,terminals,n);
+  subtreeEdges=result.edges;pathNodes=result.nodes;chosen=terminals;box.replaceChildren();
+  status.textContent=`${terminals.length} selected proteins; minimal subtree: ${result.nodes.length} proteins and ${result.edges.length} links in the displayed tree.`;
+  for(const i of result.nodes){const button=document.createElement('button');button.textContent=nodes[i].id;button.onclick=()=>select(i);box.appendChild(button)}
+  recordNeighborhoodPath(result.nodes);draw();
+ }catch(error){status.textContent=error.message}
+});
 neighborPanel.addEventListener('scroll',clearNeighborhoodTip,{passive:true});
 function syncBesthitLayout(){const sideHidden=document.querySelector('main aside').style.display==='none',wrap=document.getElementById('plotWrap'),enlarged=document.getElementById('toggleViewSize').getAttribute('aria-pressed')==='true';document.querySelector('main').style.gridTemplateColumns=enlarged?(parseFloat(wrap.style.width)+26)+'px'+(sideHidden?'':' 390px'):(sideHidden?'minmax(0,1fr)':'')}
 document.getElementById('toggleBesthitSide').onclick=()=>{const side=document.querySelector('main aside'),show=side.style.display==='none';side.style.display=show?'':'none';const button=document.getElementById('toggleBesthitSide');button.textContent=show?'Hide tree details':'Show tree details';button.setAttribute('aria-expanded',String(show));syncBesthitLayout();sizeCanvas();requestAnimationFrame(sizeCanvas)};

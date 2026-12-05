@@ -165,10 +165,10 @@ if a.neighborhoods:
     t=replace_once(t,'<script id="node-data"',data+'<script id="node-data"')
     start=t.index('function choose(i){')
     end=t.index('function nearest(e)',start)
-    t=t[:start]+'''function choose(i,toggle=false){if(!scores)return;if(toggle&&removeNeighborhoodSelection(i)){if(selected===i){selected=-1;search.value='';details.textContent='';lineage.replaceChildren()}pointTip.style.display='none';draw();return}recordNeighborhoodSelection(i);select(i)}
+    t=t[:start]+'''function choose(i,toggle=false){if(!scores)return;if(pathNodes.length){pathNodes=[];subtreeEdges=[];chosen=[];document.getElementById('pathSteps').replaceChildren();document.getElementById('pathStatus').textContent='Selection changed; click Find path.'}if(toggle&&removeNeighborhoodSelection(i)){if(selected===i){selected=-1;search.value='';details.textContent='';lineage.replaceChildren()}pointTip.style.display='none';draw();return}recordNeighborhoodSelection(i);select(i)}
 '''+t[end:]
     old="document.getElementById('findPair').addEventListener('click',()=>{const a=byId.get(document.getElementById('protein1').value.trim()),b=byId.get(document.getElementById('protein2').value.trim());if(a===undefined||b===undefined){document.getElementById('pathStatus').textContent='Enter two valid protein accessions.';document.getElementById('openCobalt').disabled=true;return}pathRequest++;chosen=[];pathNodes=[];choose(a);choose(b)});"
-    new="""document.getElementById('findPair').addEventListener('click',()=>{const a=byId.get(document.getElementById('protein1').value.trim()),b=byId.get(document.getElementById('protein2').value.trim());if(a===undefined||b===undefined){document.getElementById('pathStatus').textContent='Enter two valid protein accessions.';document.getElementById('openCobalt').disabled=true;return}if(!scores){document.getElementById('pathStatus').textContent='Tree is still loading.';return}const req=++pathRequest;chosen=[a,b];pathNodes=[];document.getElementById('openCobalt').disabled=true;document.getElementById('pathStatus').textContent='Finding path…';select(b);setTimeout(()=>{if(req!==pathRequest)return;try{const result=bestPath(a,b);showPath(result);recordNeighborhoodPath(result.nodes);draw()}catch(e){document.getElementById('pathStatus').textContent='Path error: '+e.message}},0)});"""
+    new=""
     t=replace_once(t,old,new)
     start=t.index("document.getElementById('toggleViewSize').onclick=")
     end=t.index("document.getElementById('find').onclick=",start)
@@ -184,6 +184,16 @@ if a.neighborhoods:
     t=replace_once(t,'neighborButton.disabled=true;document.getElementById(\'neighborhoodSelectionCount\')',"neighborButton.disabled=true;document.getElementById('openCobalt').disabled=true;document.getElementById('neighborhoodSelectionCount')")
     t=t.replace('main{display:grid;grid-template-columns:minmax(calc(200vh - 520px),1fr) 390px;', 'main{display:grid;grid-template-columns:minmax(0,1fr) 390px;')
     t=t.replace('width:min(100%,calc(200vh - 520px))','width:100%')
+    t=replace_once(t,'<label>Protein 1 <input id="protein1" type="search" placeholder="First accession"></label><label>Protein 2 <input id="protein2" type="search" placeholder="Second accession"></label>','')
+    t=replace_once(t,"function setPairFields(a,b){document.getElementById('protein1').value=a==null?'':nodes[a].id;document.getElementById('protein2').value=b==null?'':nodes[b].id}","function setPairFields(a,b){}")
+    t=replace_once(t,"for(const id of ['protein1','protein2'])document.getElementById(id).addEventListener('input',()=>{document.getElementById('openCobalt').disabled=true});",'')
+    t=replace_once(t,"['search','protein1','protein2']","['search']")
+    t=replace_once(t,'let significance=null,treeEdges=[];','let subtreeEdges=[];let significance=null,treeEdges=[];')
+    start=t.index("if(pathNodes.length){ctx.strokeStyle='#f27100'");end=t.index('chosen.forEach(',start)
+    t=t[:start]+"if(pathNodes.length){ctx.strokeStyle='#f27100';ctx.lineWidth=2.5;ctx.beginPath();for(const [a,b] of subtreeEdges){if(!visible(a)||!visible(b))continue;ctx.moveTo(points[a][0],points[a][1]);ctx.lineTo(points[b][0],points[b][1])}ctx.stroke();for(const i of pathNodes){if(!visible(i))continue;const [x,y]=points[i];ctx.fillStyle='#ff9d00';ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fill()}}"+t[end:]
+    t=t.replace('drawPathLabels()}','}')
+    t=t.replace('Select two proteins.','Select at least two proteins, then click Find path.')
+    t=t.replace('A selected path follows the unique tree route; it is not necessarily the best path in the full similarity network.','The highlighted subtree connects selected proteins using the tree links; it is not necessarily the minimum subtree in the full similarity network.')
 t=t.replace('COG1061 domain maximum-score tree',a.cog_id+' '+a.sequence_kind+' maximum-score tree')
 t=t.replace('COG1061 maximum-score tree',a.cog_id+' maximum-score tree')
 t=t.replace('/ \\[COG1061 footprint .*$/','/ \\[COG\\d+ footprint .*$/')
