@@ -1,5 +1,44 @@
 # MGnify local database structure
 
+## MGnify90 representative search database
+
+The MGnify 2026_07 release supplies MGnify90 representatives as
+`mgy_clusters.fa.gz`. This is a separate dataset from DeepClust representatives
+and from the SQLite occurrence index described below. EBI's release statistics
+list 1,661,142,385 MGnify90 representatives. The release listing checked for
+this project did not advertise a prebuilt DIAMOND or BLAST database.
+
+`scripts/deepclust/providers/mgnify/build_representative_diamond.py` takes
+explicit FASTA, output, DIAMOND executable, source URL, expected file size,
+published MD5, representative count, and thread count. It can start or resume
+the download with an explicit curl executable, or wait for an existing download
+PID. It then verifies the compressed FASTA and builds a DIAMOND
+database directly from it. It checks the database sequence count before
+publishing the final filename. It does not create a decompressed copy. It keeps
+the compressed FASTA unless `--remove-fasta-after-validation` is explicitly
+supplied. A partial database or failed validation is reported explicitly and
+is not treated as complete.
+
+## MGnify90 search and cluster expansion
+
+The [MGnify 2026_07 peptide release](https://ftp.ebi.ac.uk/pub/databases/metagenomics/peptide_database/2026_07/) provides three distinct inputs:
+
+| File | Purpose | Published size (bytes) | MD5 |
+| --- | --- | ---: | --- |
+| `mgy_clusters.fa.gz` | MGnify90 representative protein FASTA | 168,161,316,715 | `cd3ad0a9e9e5218ebbbc8c3a74f975ff` |
+| `mgy_cluster_seqs.parquet` | Representative-to-member identifiers | 41,976,271,921 | `48e18e4c23e817ec21dfef7aa07bcfe3` |
+| `mgy_protein_sequences.parquet` | Full MGnify protein IDs and amino-acid sequences | 1,113,502,562,012 | `4ecc510f70833257fc534cd1429c5666` |
+
+The membership and sequence Parquet files are different from the occurrence metadata and scaffold SQLite tables below. The sequence Parquet is used to fetch selected members; no full-MGnify DIAMOND database is required for this workflow. Files should be downloaded to explicitly configured storage. EBI's Aspera transfer can be resumed with `ascp -k 2` and the EBI public key; confirm the completed transfer, published byte count, and checksum before using a file. An Aspera partial file should not be resumed as though it were a sequential HTTP download.
+
+1. `build_representative_diamond.py` validates the representative FASTA, builds directly from compressed input into a `.building.dmnd` file on the configured storage, runs `diamond dbinfo`, checks the release representative count, and publishes the `.dmnd` only on success. With `--remove-fasta-after-validation`, it then deletes the compressed input as authorized. When supplied all scheduler and search parameters, it submits `run_representative_search.py` after validation. The builder's status JSON distinguishes verification, building, successful submission and failure; a submitted job is not a completed search.
+2. `run_representative_search.py` runs DIAMOND on the supplied multi-query FASTA and representative database. It writes a partial output first and publishes the hit file and a completion receipt only on success. This search uses `--ultra-sensitive`, E-value 10, the full MGnify sequence database size for E-value calculation, and retains all requested hits. The current run explicitly uses `--no-ranking`, `--max-target-seqs 0`, and `--max-hsps 0`; the sensitivity settings match the corresponding DeepClust query search, while the database size is specific to MGnify.
+3. Once both Parquet files are complete and validated, `search_selected_clusters.py` reads the finished representative hits and selects representatives with E-value **strictly less than 10** per query. It reads the membership Parquet and then the sequence Parquet in batch, checks that all requested cluster members were recovered, writes their FASTA, builds a DIAMOND database only for those selected members, and re-searches the original query FASTA using the same cutoff, sensitivity and full-MGnify database size. It associates members with the query or queries whose representatives selected their clusters. Outputs and temporary storage are explicit arguments; DuckDB is in-memory and spilling is disabled. An input or search failure is reported in the status JSON rather than published as complete.
+
+A small end-to-end fixture using two real representative sequences and synthetic membership and sequence Parquet tables built a two-sequence DIAMOND database, selected two clusters, recovered two member sequences and produced two matching hit rows. This checks the workflow mechanics; it is not a full-release validation or a measurement of representative recall.
+
+Both search stages retain `qseqid`, `sseqid`, `pident`, alignment length, mismatch count, gap openings, query and subject coordinates, E-value, bit score, query and subject lengths, and query and subject alignment coverage (`qcovhsp`, `scovhsp`). The representative DIAMOND output is headerless; the selected-member output has a header. E-values depend on the specified statistical database size, and a representative search can miss clusters whose members match the query. Use `--help` on each script for its required paths, scheduler settings and search parameters. Do not treat representative expansion alone as a validated query hit.
+
 ## Current storage and validation
 
 The `2026_07` protein-to-scaffold mapping is held in `mgnify.sqlite` on VAST.

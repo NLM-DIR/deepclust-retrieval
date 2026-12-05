@@ -239,3 +239,25 @@ Cache paths must be shared by provider and data type, never named after a search
 day, query, model or batch. Put request-specific artifacts in the configured
 search output, not the persistent cache. Follow the [cache directory naming
 rule](../../deepclust-retrieval/references/batch-protocol.md#cache-directory-names) before creating or moving a directory.
+# MGnify90 representatives for DIAMOND
+
+The MGnify 2026_07 MGnify90 representative sequences are published as
+`mgy_clusters.fa.gz`; they are distinct from DeepClust representatives and from
+the MGnify protein-to-contig SQLite index. The checked release lists
+1,661,142,385 representatives. Use the published release URL and checksum,
+explicit paths and thread count with
+`scripts/deepclust/providers/mgnify/build_representative_diamond.py`.
+The script verifies the compressed FASTA, builds directly from it, and checks
+the resulting DIAMOND sequence count. A download or failed build is not a
+completed database; consult its explicit status and output before claiming it.
+With explicit `--remove-fasta-after-validation`, remove the compressed
+representative FASTA after the DIAMOND database passes the count check.
+
+For current MGnify90 representative searches, use the separate membership and
+protein-sequence Parquet files to expand only representative hits with E-value
+strictly below 10, then rescore all selected members against their originating
+queries. Use `run_representative_search.py` and `search_selected_clusters.py`
+with explicit paths and the same search settings and full MGnify search-space
+size. The full sequence Parquet is not a DIAMOND database. For source URLs,
+release sizes, checksums, output fields and the procedure, see
+`docs/mgnify-database-structure.md`.

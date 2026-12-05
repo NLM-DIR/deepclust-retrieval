@@ -25,6 +25,7 @@
   "benchmark_img_mapping.py": "providers/img/benchmark_img_mapping.py",
   "benchmark_img_scaffold_download.py": "providers/img/benchmark_img_scaffold_download.py",
   "benchmark_mgnify_index.py": "providers/mgnify/benchmark_mgnify_index.py",
+  "build_representative_diamond.py": "providers/mgnify/build_representative_diamond.py",
   "bfvd_genbank_sha256.py": "providers/ncbi/bfvd_genbank_sha256.py",
   "bfvd_id_accessions.py": "providers/ncbi/bfvd_id_accessions.py",
   "bfvd_ipg_accessions.py": "providers/ncbi/bfvd_ipg_accessions.py",
@@ -209,5 +210,7 @@
   "smags_metadata.py": "providers/agnostos/smags_metadata.py",
   "summarize_search_context.py": "search/summarize_search_context.py",
   "topaz_osf_inventory.py": "providers/catalogues/topaz_osf_inventory.py",
-  "topaz_osf_resolve.py": "providers/catalogues/topaz_osf_resolve.py"
+  "topaz_osf_resolve.py": "providers/catalogues/topaz_osf_resolve.py",
+  "run_representative_search.py": "providers/mgnify/run_representative_search.py",
+  "search_selected_clusters.py": "providers/mgnify/search_selected_clusters.py"
 }
