@@ -29,6 +29,16 @@ The checked top-level archive listing does **not** expose the generated per-run 
 
 To support reliable retrieval, the missing pieces to locate or request from the authors are: the original per-run gene-to-contig GFFs or equivalent table; the corresponding original assembled contigs; and the cluster representative-to-member relationships if all source occurrences are required. Once those are available, batch lookup should preserve the original GOPC protein ID, the representative/member relationship, run, source contig, coordinates and strand. Without those mappings, an SRA run or a similar sequence is only a lead, not an identified original parent scaffold.
 
+## How GOPC was created and what is needed for original contigs
+
+[Chen et al. (2024)](https://doi.org/10.1038/s41586-024-07891-2) reanalysed marine metagenomes from NCBI, EBI and JGI collected between August 2009 and July 2020. The paper reports 24,395 metagenomes and 237.02 Tb of sequence data. It describes assembling each sample's cleaned reads with MEGAHIT, producing contigs, and recovering 43,191 metagenome-assembled genomes. The 24,195-genome GOMC catalogue was formed separately by combining and dereplicating recovered and previously available genomes. GOPC was constructed from predicted genes of the assembled metagenomic contigs, so it is not safe to assume that every source contig belongs to a released MAG.
+
+The paper describes MetaGeneMark v3.38 gene prediction followed by MMseqs2 easy-linclust at 95% sequence identity and 99% coverage. The [released workflow](https://github.com/BGI-Qingdao/GOMC/blob/main/Part1.metagenome_reconstruction.py) includes read extraction, SOAPnuke filtering, MEGAHIT assembly and MetaBAT2 binning; it declares MEGAHIT v1.2.9, while the paper states v1.1. Reconstructing an original assembly would therefore require confirming the actual software versions, inputs and parameters rather than assuming the publication and released script are identical.
+
+The [gene prediction conversion script](https://github.com/BGI-Qingdao/GOMC/blob/main/bin/p4_deal_gmm.pl) writes GFF rows using the original input contig ID, start, end, strand and `GL` gene ID; it also writes nucleotide gene sequences. The gene number is generated sequentially within a sample and depends on its input contig and gene order. The observed protein ID carries the sample/run prefix and gene ID, not the parent contig itself. With the matching original sample GFF and matching assembly, a protein ID can in principle be linked to its original contig. We have not located those per-sample GFF and original full-assembly files in the checked public archive or verified that they can be reconstructed exactly.
+
+The public GOMC and MAG FASTAs contain assembled contigs belonging to genome bins. They are real nucleotide sequences, but the sampled GOPC gene has not been mapped to any of them; contigs outside those bins might not be represented. A cluster representative's original gene location is distinct from locations of other proteins grouped into its 95%-identity cluster. To recover all members and their original locations, both the membership table and per-sample gene-to-contig mappings are required.
+
 ## Same-run LOGAN availability check
 
 A live HTTP HEAD check on 5 December 2026 used run accessions from three headers sampled from the GOPC FASTA:
