@@ -39,6 +39,20 @@ The [gene prediction conversion script](https://github.com/BGI-Qingdao/GOMC/blob
 
 The public GOMC and MAG FASTAs contain assembled contigs belonging to genome bins. They are real nucleotide sequences, but the sampled GOPC gene has not been mapped to any of them; contigs outside those bins might not be represented. A cluster representative's original gene location is distinct from locations of other proteins grouped into its 95%-identity cluster. To recover all members and their original locations, both the membership table and per-sample gene-to-contig mappings are required.
 
+## GOPC original genome and metadata investigation
+
+The [GOMC website](https://db.genomics.cn/meta/datasets/MDB0000002) and its [download directory](https://ftp.cngb.org/pub/SciRAID/microbiomics/MDB0000002/) were reachable on 5 December 2026. The website's `GET` [gene catalogue endpoint](https://db.genomics.cn/maya/api/get_gene_catalog?dataset_id=MDB0000002) reports 2,458,203,511 genes and summary fields; this is a catalogue-level endpoint, not a demonstrated protein-to-contig lookup. The [download endpoint](https://db.genomics.cn/maya/api/get_download?dataset_id=MDB0000002) lists the public genome and protein archives.
+
+Three authors' tables clarify relationships:
+
+- [`43191.MAGs.source_data.txt`](https://github.com/BGI-Qingdao/GOMC/blob/main/Sample_metadata/43191.MAGs.source_data.txt): 43,191 rows with `GOMC_id`, latitude, longitude, combined latitude/longitude, source database and source sample. Counting its rows gives 40,966 labeled NCBI SRA, 1,287 NCBI GCA, 527 JGI and 411 source data unavailable. Multiple MAGs can share a sample. A matching SRA run identifies candidate MAGs, not which MAG or contig encodes a given protein.
+- [`Source_sample.metadata.xls`](https://github.com/BGI-Qingdao/GOMC/blob/main/Sample_metadata/Source_sample.metadata.xls): 5,514 sample rows; despite its extension it is tab-delimited text. Its columns include run, latitude/longitude, location, depth, dates, environmental measurements, host, title, description, study, BioProject, BioSample, taxonomy, habitat, instrument and sequencing/library details.
+- [`dRep_cluster.membership.txt`](https://github.com/BGI-Qingdao/GOMC/blob/main/Sample_metadata/dRep_cluster.membership.txt): 24,195 rows with genome-cluster representative, count and member genomes. This is **genome** cluster membership, not GOPC protein cluster membership.
+
+The independent [GOMC genome metadata](https://zenodo.org/records/20219287/files/gomc_metadata.tsv) lists the 24,195 representative genomes with GTDB v207 taxonomy, assembly statistics, quality and annotation counts. For representative MAGs, its taxonomy corresponds to the nested CNGB directory, which enables a direct FASTA URL without fetching the complete archive. It does not cover all 43,191 recovered MAGs. The complete archives are 33,068,644,897 bytes for recovered MAGs and 19,227,227,555 bytes for representative genomes, compressed; individual FASTAs are also accessible.
+
+For `SRR10072860_GL13789196`, the protein FASTA contains 371 amino acids but no protein name. The sample is marine sediment from Singapore (BioSample `SAMN12687859`, BioProject `PRJNA563777`). The source table relates the run to `GOMC.bin.7635`, available as an [original MAG FASTA](https://ftp.cngb.org/pub/SciRAID/microbiomics/MDB0000002/43191.all_MAGs/d__Bacteria/p__Planctomycetota/c__UBA1135/o__UBA1135/f__GCA-002686595/g__DUCM01/GOMC.bin.7635.fa). This is a run-to-MAG relationship only: the tables checked do not establish a mapping of the protein to that MAG or to a particular contig. The original gene GFF or an equivalent protein-to-contig table is still needed.
+
 ## Same-run LOGAN availability check
 
 A live HTTP HEAD check on 5 December 2026 used run accessions from three headers sampled from the GOPC FASTA:
