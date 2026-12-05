@@ -43,6 +43,14 @@ The [gene prediction conversion script](https://github.com/BGI-Qingdao/GOMC/blob
 
 The public GOMC and MAG FASTAs contain assembled contigs belonging to genome bins. They are real nucleotide sequences, but the sampled GOPC gene has not been mapped to any of them; contigs outside those bins might not be represented. A cluster representative's original gene location is distinct from locations of other proteins grouped into its 95%-identity cluster. To recover all members and their original locations, both the membership table and per-sample gene-to-contig mappings are required.
 
+## GOPC novelty relative to other collections
+
+The GOPC inputs were **24,395 publicly available marine metagenomes** from NCBI, EBI and JGI collected in August 2009–July 2020, not a new set of samples generated for this catalogue. The authors reassembled the data, predicted proteins and clustered them. Their methods and gene-calling choices can produce sequences or boundaries that differ from other analyses of the same reads. A different GOPC sequence is not by itself evidence of a different biological sample or organism. [Chen et al. (2024)](https://doi.org/10.1038/s41586-024-07891-2).
+
+The authors compare GOPC with OM-RGC v2, GMGC10 and a mangrove catalogue and report greater breadth. Their figure compares **KEGG ortholog categories**, not the fraction of exact GOPC protein sequences absent from those resources. They report approximately 803 million GOPC genes assigned to 10,287 KEGG orthologs; unassigned proteins are not automatically novel. Their 20,295 MAGs unassigned at species level against their GTDB reference are a **genome-level** result, not a count of unique GOPC proteins.
+
+The exact or near-identity overlap with the locally installed DeepClust and the current MGnify release has not been measured. Existing source labels and the publication's functional-category comparison cannot provide that overlap. GOPC may add differently assembled or predicted proteins even for shared samples; the number added requires an actual sequence comparison.
+
 ## GOPC original genome and metadata investigation
 
 The [GOMC website](https://db.genomics.cn/meta/datasets/MDB0000002) and its [download directory](https://ftp.cngb.org/pub/SciRAID/microbiomics/MDB0000002/) were reachable on 5 December 2026. The website's `GET` [gene catalogue endpoint](https://db.genomics.cn/maya/api/get_gene_catalog?dataset_id=MDB0000002) reports 2,458,203,511 genes and summary fields; this is a catalogue-level endpoint, not a demonstrated protein-to-contig lookup. The [download endpoint](https://db.genomics.cn/maya/api/get_download?dataset_id=MDB0000002) lists the public genome and protein archives.
