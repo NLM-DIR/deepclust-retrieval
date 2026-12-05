@@ -77,7 +77,7 @@ document.getElementById('findPair').addEventListener('click',()=>{
   const terminals=[...neighborhoodSelection],result=minimalTreeSubtree(treeEdges,terminals,n);
   subtreeEdges=result.edges;pathNodes=result.nodes;chosen=terminals;box.replaceChildren();
   status.textContent=`${terminals.length} selected proteins; minimal subtree: ${result.nodes.length} proteins and ${result.edges.length} links in the displayed tree.`;
-  for(const i of result.nodes){const button=document.createElement('button');button.textContent=nodes[i].id;button.onclick=()=>select(i);box.appendChild(button)}
+  for(const i of result.nodes){const button=document.createElement('button');button.textContent=nodes[i].id+' — '+(nodes[i].organism||'Organism unavailable');button.onclick=()=>select(i);box.appendChild(button)}
   recordNeighborhoodPath(result.nodes);draw();
  }catch(error){status.textContent=error.message}
 });
