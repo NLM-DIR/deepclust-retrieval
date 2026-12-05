@@ -196,7 +196,11 @@ https://www.ebi.ac.uk/metagenomics/api/v1/analyses/{MGYA}/contigs/{contig_name}
 
 URL-encode the exact contig name. Follow pagination on analysis listings.
 Pipeline 5.0 supports the single-contig FASTA endpoint. Pipeline 4.1 uses the
-published processed-contig FASTA, cached and byte-indexed once per assembly.
+published processed-contig FASTA. The shared catalogue reader streams a gzip
+assembly into BGZF and retains a SQLite record index; it does not retain an
+uncompressed assembly or the cache-owned source gzip after successful conversion.
+HTSlib bgzip creates the BGZF file and its GZI block index. Existing uncompressed indexes remain
+readable; previously deleted assemblies are downloaded again when needed.
 An explicit versioned ENA contig accession supports the documented fallback.
 Retrieve the whole record, validate its identifier and known full length, and
 preserve every requested protein association. Do not substitute CDS length,

@@ -138,3 +138,7 @@ need an explicit --token-file for restoration/download. Check --help for each to
 When provider tests are added or changed, update the shared validation description
 and rebuild its PDF in the same change. Follow the test documentation and PDF
 updates section in the shared batch contract; describe actual checks and their limits.
+
+## Nucleotide cache storage
+
+Cache the nucleotide catalogue in BGZF with its record index. After eviction, run prepare with the same provider cache to reacquire sequence data before cache-only extraction. Protein metadata survives eviction.

@@ -27,8 +27,10 @@ def build(cache,metadata_caches,workers,output):
         except (ValueError,UnicodeError):return None
         url=receipt.get('url','');match=PATTERN.fullmatch(url)
         if not match or hashlib.sha256(url.encode()).hexdigest()!=path.stem:return None
-        analysis,assembly=match.groups();fasta=path.with_suffix('.fna');index=Path(str(fasta)+'.index.sqlite')
-        if not(fasta.is_file() and index.is_file()):return None
+        analysis,assembly=match.groups()
+        candidates=[path.with_suffix('.fna.bgzf'),path.with_suffix('.fna')]
+        fasta=next((f for f in candidates if f.is_file() and Path(str(f)+'.index.sqlite').is_file()),None)
+        if fasta is None:return None
         version=None
         first=f'https://www.ebi.ac.uk/metagenomics/api/v1/assemblies/{assembly}/analyses?format=json'
         for root in metadata_caches:

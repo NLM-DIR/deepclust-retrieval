@@ -36,17 +36,11 @@ def report(root,**values):
 
 def adopt(cache,project,source,url,name,index=None):
     """Copy already downloaded, verified-source bytes into the object cache."""
-    source=Path(source);size=source.stat().st_size;sha=digest_file(source)
-    target=cache.root/'objects'/sha
-    if not target.exists():
-        temp=Path(str(target)+'.partial');shutil.copyfile(source,temp)
-        if digest_file(temp)!=sha:raise ValueError('Local catalogue adoption checksum mismatch')
-        temp.replace(target)
-    elif digest_file(target)!=sha:raise ValueError('Existing catalogue object is corrupt')
-    version=hashlib.sha256((url+'::'+str(size)).encode()).hexdigest()
-    cache.db.execute('INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                     (project,version,url,name,'nucleotide',size,None,sha,str(target),'complete',url,time.time()))
-    cache.db.commit();cache.link(project,version,target,name,'nucleotide');cache.verified.add(version)
+    source = Path(source)
+    version, target, _ = cache.fetch(project, url, source.as_uri(), name, 'nucleotide',
+                                     source.stat().st_size)
+    with cache.db:
+        cache.db.execute("UPDATE files SET source_url=? WHERE version_key=?", (url, version))
     if index:
         destination=Path(str(target)+'.index.sqlite')
         if not destination.exists():
@@ -115,6 +109,9 @@ def prepare(args):
 def extract(args):
     from scripts.deepclust.providers.img.img_cached_contigs import input_rows
     ready=json.loads((args.cache/'ready.json').read_text())
+    if not Path(ready['fasta']).is_file():
+        raise FileNotFoundError('MGV nucleotide FASTA has been evicted. Run mgv_cache.py prepare --cache '
+                                + str(args.cache) + ' to restore it from the release.')
     if args.output.exists() and any(args.output.iterdir()):raise FileExistsError('Choose an empty output directory')
     args.output.mkdir(parents=True,exist_ok=True)
     db=sqlite3.connect(Path(ready['database']).as_uri()+'?mode=ro',uri=True)

@@ -19,6 +19,31 @@ def token(expiry):
 class TokenRefreshTests(unittest.TestCase):
 
 
+    def test_download_accepts_oauth_and_legacy_files(self):
+        from scripts.deepclust.providers.img.manage_img_restoration import authenticate
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'credentials'
+            for value in ['fixture', 'Bearer fixture', json.dumps(
+                    dict(access_token='fixture', refresh_token='private', id_token='private-id'), indent=2)]:
+                path.write_text(value)
+                self.assertEqual(authenticate(path), {'Authorization':'Bearer fixture', 'Accept':'application/json'})
+            for value in ['{}', '{"access_token":null}', 'token\nAnother: header', '{"refresh_token":"private"}']:
+                path.write_text(value)
+                with self.assertRaises(ValueError): authenticate(path)
+
+    def test_full_json_rotation_preserves_rotated_refresh_token(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'credentials'
+            old = dict(access_token=token(time.time()+100), refresh_token='old')
+            new = dict(access_token=token(time.time()+7200), refresh_token='rotated')
+            path.write_text(json.dumps(old))
+            response = Mock(status_code=200); response.json.return_value = new
+            with patch.object(refresh.requests, 'post') as post:
+                post.return_value.__enter__.return_value = response
+                refresh.renew(path,path,300)
+                self.assertEqual(post.call_args.kwargs['data']['refresh_token'],'old')
+            self.assertEqual(json.loads(path.read_text()),new)
+
     def test_access_token_alone_is_not_refreshable(self):
         with self.assertRaisesRegex(ValueError,'refresh_token'):
             refresh.validate(dict(access_token=token(time.time()+3600)))

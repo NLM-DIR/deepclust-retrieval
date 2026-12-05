@@ -20,7 +20,7 @@ from types import SimpleNamespace
 import urllib.parse
 import xml.etree.ElementTree as ET
 
-from scripts.deepclust.common.nucleotide_common import Client, Runner, fasta_records, now, nucleotide_accession, write_json
+from scripts.deepclust.common.nucleotide_common import Client, Runner, fasta_records, now, nucleotide_accession, nucleotide_text, write_json
 
 
 EFETCH = source_setting(__file__, 'EFETCH')
@@ -158,7 +158,7 @@ def patric_links(runner,client):
                         header = feature['accession']+' '+info[0].get('description','')
                     else:
                         dna_url = 'https://www.bv-brc.org/api/genome_sequence/?'+query+'&limit(2)&http_accept=application/dna%2Bfasta'
-                        fasta = list(fasta_records(io.StringIO(client.text(dna_url))))
+                        fasta = list(fasta_records(io.StringIO(nucleotide_text(client, dna_url))))
                         if len(fasta)!=1:
                             raise ValueError('BV-BRC full scaffold FASTA missing or ambiguous')
                         header,sequence = fasta[0]

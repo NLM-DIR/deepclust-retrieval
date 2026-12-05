@@ -1,5 +1,25 @@
 # IMG/M: batch protein-to-scaffold mapping and full-contig retrieval
 
+## Credentials for JGI project files
+
+Sign in at the [JGI Data Portal](https://data.jgi.doe.gov/). Pass the private
+OAuth response JSON directly as `--token-file`. The downloader sends only the
+`access_token` as a bearer credential. Existing files containing a bare token
+or a single `Bearer …` line also work. Keep the credential file outside the
+repository with mode 0600. The IMG/M browser cookie jar is separate.
+
+For renewal with a single OAuth file, supply that file to both options:
+
+```sh
+python scripts/deepclust/providers/img/jgi_token_refresh.py \
+  --state-file "$JGI_OAUTH_FILE" --token-file "$JGI_OAUTH_FILE" --watch
+```
+
+The worker saves rotated credentials atomically in JSON format. A bearer-only
+file requires a separate OAuth state file for renewal.
+
+
+
 ## One command for scaffold IDs and lengths
 
 Use `retrieve_nucleotides.py --mapping-only` with the protein list, shared cache,

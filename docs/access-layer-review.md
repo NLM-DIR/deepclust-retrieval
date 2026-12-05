@@ -6,6 +6,22 @@ provider. Recent live IMG checks and execution receipts are recorded separately
 in `data/project-evidence.json`. Provider totals remain in the canonical report;
 this review does not maintain a second statistics table.
 
+## Nucleotide sequence storage
+
+Shared FASTA caches use BGZF. HTSlib's `bgzip` must be on PATH. Exports in a
+search directory can be plain FASTA. NCBI sequences are retrieved directly.
+IMG and MGV keep the provider's source MD5 and version key. Their files table
+records the size, SHA-256 and path of the stored object. Existing sequence
+offsets remain valid across BGZF conversion through the accompanying GZI
+index. Individual IMG scaffold checksums cover the decoded FASTA record.
+
+MGV `prepare` reacquires an evicted catalogue and reuses its protein metadata.
+The TOPAZ retrieval script resolves a missing assembly at its configured cache
+path using the exact filename in the saved OSF inventory. It checks the
+download size and SHA-256 before publishing BGZF. AGNOSTOS preserves the
+provider's checksum and transfer size separately from the BGZF size.
+
+
 ## Entry points and the actual retrieval contract
 
 `retrieve_nucleotides.py` accepts one protein ID per line, classifies its provider,
@@ -38,7 +54,7 @@ Translation is not an automatic requirement; perform it only when requested.
 
 | Provider | Current identity and acquisition route | Cache, authentication and limits | Improvement or remaining dependency |
 |---|---|---|---|
-| NR | Public IPG first (with coded_by/ELink evidence), then version-specific internal WP links; retain the union. Fetch full records from validated cache, internal ID2, then public nuccore if needed. | Shared public-request pacing; exact versions, nucleotide integrity and all source observations preserved. Suppressed records can retain usable internal links. | Internal mapping supports WP accessions. Source errors make the census incomplete; old production counts were not recomputed by this code update. Public-only operation must be explicit. |
+| NR | Public IPG first (with coded_by/ELink evidence), then version-specific internal WP links; retain the union. Fetch full records directly from internal ID2, then public nuccore if needed; do not use a persistent nucleotide sequence cache. | Shared public-request pacing; exact versions, nucleotide integrity and all source observations preserved. Suppressed records can retain usable internal links. | Internal mapping supports WP accessions. Source errors make the census incomplete; old production counts were not recomputed by this code update. Public-only operation must be explicit. |
 | IMG/M | Known `(taxon,native protein)` → Expanded Gene List HTML → the page's live paginated JSON table → exact scaffold relationship. Reuse common mappings and both project/scaffold caches before direct selected-scaffold DNA export. | Private IMG/MER browser cookies. JGI Data Portal OAuth is separate. No cart is populated. Names now persist independently in the common annotation table. | Keep batch mapping and export independent. Preserve unresolved taxa/empty parents. Browser sessions remain interactive credentials; no permanent unattended renewal is established. Consolidate credential activation into the repository: the deployed cURL importer is still under the older LOGAN checkout. |
 | IMG/VR | Version-pinned protein membership and nucleotide-header indexes, with full-record extraction from indexed BGZF. Explicit original-host relationships may reuse IMG data. | Cache-only primary resolver checks release agreement, exact native identity, taxon and contig ambiguity. Viral regions and complete catalogue records remain distinct from full original host scaffolds. | Generalize index-building/import contracts across releases; do not silently accept legacy names or promote candidate/ambiguous records to verified original parents. |
 | MGnify | Two-table SQLite mapping or existing selected-occurrence cache → assembly and pipeline version → compatible analyses. Pipeline 5 uses exact-contig FASTA; older pipelines use cached processed assemblies. Exact versioned ENA contigs are an additional authoritative fallback. | Original occurrence Parquet retired; SQLite copy on VAST, full integrity/publication pending. Existing occurrence and assembly caches remain reusable. Pagination follows `links.next` and rejects cycles. Per-assembly locks prevent duplicate download/index work. Length and coordinates are checked against release metadata. | Keep release misses separate from web-service absence. The resolver enumerates metadata occurrences but stops at the first successful compatible analysis for each occurrence. Optimize shared assembly planning across proteins instead of repeatedly asking for the same analysis list. |

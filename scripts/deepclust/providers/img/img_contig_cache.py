@@ -6,6 +6,7 @@ if __package__ in (None, ""):
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
 import hashlib
+from scripts.deepclust.common.fasta_storage import open_source, write_record
 import io
 import os
 from pathlib import Path
@@ -33,7 +34,7 @@ class ContigCache:
         for r in rows:
             p=Path(r['object_path'])
             if not p.is_file():continue
-            data=p.read_bytes()
+            with open_source(p) as handle:data=handle.read()
             if len(data)!=r['bytes'] or hashlib.sha256(data).hexdigest()!=r['object_sha256']:
                 raise ValueError('Shared scaffold object checksum failed')
             records=list(fasta_records(io.StringIO(data.decode())))
@@ -53,16 +54,18 @@ class ContigCache:
         object_hash=hashlib.sha256(data).hexdigest();sequence_hash=hashlib.sha256(sequence.encode()).hexdigest()
         path=self.objects/object_hash
         if path.exists():
-            if path.read_bytes()!=data:raise ValueError('Existing content-addressed scaffold object differs')
+            with open_source(path) as handle:existing=handle.read()
+            if existing!=data:raise ValueError('Existing content-addressed scaffold object differs')
         else:
             fd,name=tempfile.mkstemp(prefix='.publish-',dir=self.objects)
             try:
-                with os.fdopen(fd,'wb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+                os.close(fd)
+                write_record(name, data)
                 os.replace(name,path)
             finally:Path(name).unlink(missing_ok=True)
         def publish():
             self.db.execute('INSERT INTO contigs VALUES (?,?,?,?,?,?,?,?,?,?) '
-                'ON CONFLICT(taxon,scaffold,sequence_sha256) DO UPDATE SET verified_at=excluded.verified_at',
+                'ON CONFLICT(taxon,scaffold,sequence_sha256) DO UPDATE SET verified_at=excluded.verified_at,object_path=excluded.object_path',
                 (str(taxon),scaffold,int(length),sequence_hash,object_hash,str(path),len(data),now(),source,'original_scaffold'))
         if commit:
             with self.db:publish()

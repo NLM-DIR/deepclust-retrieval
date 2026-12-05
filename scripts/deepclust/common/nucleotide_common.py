@@ -211,28 +211,81 @@ class Client:
         return json.loads(self.text(url))
 
 
+from scripts.deepclust.common.fasta_storage import logical_record, open_source, bgzip_writer, block_record
+
+
 def open_catalogue(path, compressed=False):
     return gzip.open(path, 'rt') if compressed else Path(path).open()
 
 
 def make_catalogue_index(client, url, compressed=False):
-    """Build one SQLite byte index for an uncompressed, locally cached FASTA."""
-    downloaded = client.download(url)
-    with Path(str(downloaded)+'.index.lock').open('a') as lock:
+    """Build or reuse a BGZF catalogue and its record index."""
+    if url.startswith('file://'):
+        local = Path(urllib.parse.unquote(urllib.parse.urlparse(url).path))
+        if local.is_file() and (local.suffix in ('.bgz', '.bgzf') or Path(str(local)+'.gzi').is_file()):
+            with Path(str(local)+'.index.lock').open('a') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                return _index_existing_fasta(local)
+    key = hashlib.sha256(url.encode()).hexdigest()
+    target = client.cache / (key + '.fna.bgzf')
+    with (client.cache / (key + '.index.lock')).open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return _make_catalogue_index(downloaded, compressed)
+        idx = Path(str(target) + '.index.sqlite')
+        if target.exists() and idx.exists():
+            return target, sqlite3.connect(idx)
+        downloaded = client.download(url)
+        fasta, index = _make_bgzf_catalogue_index(downloaded, target)
+        if not url.startswith('file://') and downloaded == client.cache / key:
+            downloaded.unlink()
+        return fasta, index
 
 
-def _make_catalogue_index(downloaded, compressed):
-    fasta = downloaded
-    if compressed:
-        fasta = Path(str(downloaded) + '.fna')
-        if not fasta.exists():
-            temp = Path(str(fasta) + '.partial')
-            with gzip.open(downloaded, 'rb') as src, temp.open('wb') as out:
-                import shutil
-                shutil.copyfileobj(src, out, 2**20)
-            temp.replace(fasta)
+def _make_bgzf_catalogue_index(downloaded, target):
+    """Stream gzip to BGZF and index record offsets without an uncompressed file."""
+    index = Path(str(target) + '.index.sqlite')
+    partial = Path(str(target) + '.partial')
+    index_partial = Path(str(index) + '.partial')
+    block_index = Path(str(partial) + '.gzi')
+    for path in (partial, index_partial, block_index):
+        if path.exists():
+            path.unlink()
+    con = sqlite3.connect(index_partial)
+    try:
+        con.execute('CREATE TABLE records(id TEXT PRIMARY KEY, offset INTEGER, bytes INTEGER, length INTEGER)')
+        with open_source(downloaded) as src, bgzip_writer(partial, block_index) as out:
+            key = None
+            position = offset = record_bytes = length = 0
+            for line in src:
+                if line.startswith(b'>'):
+                    if key is not None:
+                        con.execute('INSERT INTO records VALUES (?,?,?,?)', (key, offset, record_bytes, length))
+                    key = line[1:].split()[0].decode()
+                    offset, record_bytes, length = position, 0, 0
+                elif key is None:
+                    raise ValueError('FASTA sequence before first header')
+                else:
+                    length += len(line.strip())
+                out.write(line)
+                record_bytes += len(line)
+                position += len(line)
+            if key is None:
+                raise ValueError('Empty FASTA catalogue')
+            con.execute('INSERT INTO records VALUES (?,?,?,?)', (key, offset, record_bytes, length))
+        con.execute('PRAGMA user_version=2')
+        con.commit()
+    except BaseException:
+        con.close()
+        for path in (partial, index_partial, block_index):
+            path.unlink(missing_ok=True)
+        raise
+    con.close()
+    block_index.replace(str(target) + '.gzi')
+    partial.replace(target)
+    index_partial.replace(index)
+    return target, sqlite3.connect(index)
+
+
+def _index_existing_fasta(fasta):
     index = Path(str(fasta) + '.index.sqlite')
     if not index.exists():
         temporary = Path(str(index) + '.partial')
@@ -240,7 +293,7 @@ def _make_catalogue_index(downloaded, compressed):
             temporary.unlink()
         con = sqlite3.connect(temporary)
         con.execute('CREATE TABLE records(id TEXT PRIMARY KEY, offset INTEGER, bytes INTEGER, length INTEGER)')
-        with fasta.open('rb') as handle:
+        with open_source(fasta) as handle:
             key, offset, length = None, 0, 0
             while True:
                 position = handle.tell()
@@ -253,6 +306,7 @@ def _make_catalogue_index(downloaded, compressed):
                     key, offset, length = line[1:].split()[0].decode(), position, 0
                 else:
                     length += len(line.strip())
+        con.execute('PRAGMA user_version=2')  # logical byte offsets
         con.commit()
         con.close()
         temporary.replace(index)
@@ -263,9 +317,10 @@ def catalogue_record(fasta, index, identifier):
     row = index.execute('SELECT offset, bytes, length FROM records WHERE id=?', (identifier,)).fetchone()
     if not row:
         raise Unresolved('missing_catalogue_record', identifier)
-    with fasta.open('rb') as handle:
-        handle.seek(row[0])
-        text = handle.read(row[1]).decode()
+    if fasta.name.endswith('.bgzf') and index.execute('PRAGMA user_version').fetchone()[0] != 2:
+        text = block_record(fasta, row[0] >> 16, row[0] & 0xffff, row[1]).decode()
+    else:
+        text = logical_record(fasta, row[0], row[1]).decode()
     records = list(fasta_records(io.StringIO(text)))
     if len(records) != 1 or records[0][0].split()[0] != identifier or len(records[0][1]) != row[2]:
         raise ValueError('Catalogue index validation failed')
@@ -275,7 +330,11 @@ def catalogue_record(fasta, index, identifier):
 def nucleotide_accession(client, accession):
     url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?' + urllib.parse.urlencode(
         dict(db='nuccore', id=accession, rettype='fasta', retmode='text', tool='deepclust_contigs', email=CONTACT_EMAIL))
-    records = list(fasta_records(io.StringIO(client.text(url))))
+    response = client.request(url)
+    try:
+        records = list(fasta_records(io.StringIO(response.text)))
+    finally:
+        response.close()
     if len(records) != 1:
         raise Unresolved('ambiguous_nucleotide_record', accession)
     header, sequence = records[0]
@@ -480,6 +539,30 @@ class MgnifyResults(list):
         self.unresolved_occurrences=unresolved_occurrences
 
 
+def cached_nucleotide_file(client, url, max_bytes=None, cached_only=False):
+    from scripts.deepclust.common.fasta_storage import bgzip_file
+    raw = client.cache / hashlib.sha256(url.encode()).hexdigest()
+    packed = Path(str(raw) + '.bgz')
+    with Path(str(raw) + '.index.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if not packed.is_file():
+            if cached_only and not raw.is_file():
+                raise FileNotFoundError(url)
+            downloaded = client.download(url, max_bytes=max_bytes)
+            bgzip_file(downloaded, packed)
+            if downloaded == raw:
+                raw.unlink()
+    return packed
+
+
+def nucleotide_text(client, url):
+    if urllib.parse.urlparse(url).hostname in ('eutils.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov'):
+        with client.request(url) as response:
+            return response.text
+    with open_source(cached_nucleotide_file(client, url), 'rt') as handle:
+        return handle.read()
+
+
 def mgnify_ena_contig(client,location,cached_only=False):
     """Only an explicit versioned INSDC accession; never a similarity match."""
     match=re.match(r'^ENA-(?:([A-Z]{4,6}\d+)-)?([A-Z]{4,6}\d+\.\d+)-',location['contig_name'])
@@ -488,12 +571,12 @@ def mgnify_ena_contig(client,location,cached_only=False):
     if match[1] and match[1]!=accession.split('.')[0]:
         raise ValueError('Conflicting ENA accession components in MGnify contig identifier')
     url=source_setting(__file__,'ENA_FASTA').format(accession=accession)
-    if cached_only and not (client.cache/hashlib.sha256(url.encode()).hexdigest()).is_file():
-        raise Unresolved('no_cached_exact_ENA_contig',accession)
-    downloaded=client.download(url,max_bytes=default_value(__file__,'mgnify_ena_max_download_bytes'))
-    with downloaded.open('rb') as inp:compressed=inp.read(2)==b'\x1f\x8b'
+    try:
+        packed = cached_nucleotide_file(client, url, default_value(__file__,'mgnify_ena_max_download_bytes'), cached_only)
+    except FileNotFoundError as error:
+        raise Unresolved('no_cached_exact_ENA_contig',accession) from error
     found=[]
-    with open_catalogue(downloaded,compressed) as inp:
+    with open_source(packed, 'rt') as inp:
         for header,sequence in fasta_records(inp):
             if accession in re.split(r'[|\s]+',header):found.append((header,sequence))
     if len(found)!=1:raise Unresolved('MGnify_ENA_contig_missing_or_ambiguous',accession)
@@ -552,7 +635,7 @@ def resolve_mgnify(client, protein, expected, cache_root=None):
                 contig_url = 'https://www.ebi.ac.uk/metagenomics/api/v1/analyses/' + analysis['id'] + '/contigs/' + urllib.parse.quote(location['contig_name'], safe='')
                 try:
                     if version == '5.0':
-                        records = list(fasta_records(io.StringIO(client.text(contig_url))))
+                        records = list(fasta_records(io.StringIO(nucleotide_text(client, contig_url))))
                         if len(records) != 1 or records[0][0].split()[0] != location['contig_name']:
                             raise ValueError('Contig response ID mismatch')
                         header, sequence = records[0]
@@ -709,7 +792,7 @@ class Runner:
             results = []
             for mapping in self.mapping[protein]:
                 if mapping.get('nucleotide_url'):
-                    records = list(fasta_records(io.StringIO(self.client.text(mapping['nucleotide_url']))))
+                    records = list(fasta_records(io.StringIO(nucleotide_text(self.client, mapping['nucleotide_url']))))
                     matches = [r for r in records if r[0].split()[0] == mapping['contig_id']]
                     if len(matches) != 1:
                         raise Unresolved('mapped_contig_not_found', mapping['contig_id'])
@@ -757,6 +840,9 @@ class Runner:
             if records:return records
             raise Unresolved('needs_JGI_gene_scaffold_map_and_fna', native)
         if self.args.fasta and self.source in ['metaeuk', 'topaz']:
+            if self.source == 'topaz' and not self.args.fasta.is_file():
+                from scripts.deepclust.providers.catalogues.retrieve_topaz_contigs import restore_assembly
+                restore_assembly(self.args.fasta, self.client)
             if self.catalogue is None:
                 self.catalogue = make_catalogue_index(self.client, self.args.fasta.resolve().as_uri(), self.args.fasta.suffix == '.gz')
             if self.source == 'metaeuk':

@@ -87,8 +87,9 @@ Public and internal mapping errors remain visible; a recovered record does not
 make a failed occurrence census complete. The supplied AA, when present, is checked
 against the exact public protein record. No nucleotide translation is performed.
 
-Sequence acquisition order is validated cache, internal ID2/idfetch, then public
-nuccore EFetch for the same exact accession/version. Preserve full records and
+Sequence acquisition uses a direct internal ID2/idfetch request, then public
+nuccore EFetch for the same exact accession/version if needed. Do not reuse or
+create a persistent NCBI nucleotide sequence cache. Preserve full records in the requested output and
 source evidence. Never replace a complete contig with CDS coordinates.
 
 The root `retrieve_nucleotides.py` accepts NR `mapping_mode: public_then_internal`
@@ -97,8 +98,7 @@ prepares its own requested-ID list and output directory, preserving configured
 cache, credential and executable paths. `mapping_mode: public_only` is an explicit
 alternative for environments without internal access. Missing internal configuration
 is reported; it does not silently reduce a requested combined lookup to public-only.
-Older cache records without a completed union-policy marker are remapped while
-reusing verified nucleotide sequences. New markers do not retroactively validate
+Older cache records without a completed union-policy marker are remapped. New markers do not retroactively validate
 old production counts.
 
 ## Verified investigation, failures and limits

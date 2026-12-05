@@ -5,6 +5,7 @@ if __package__ in (None, ""):
     import sys as _sys
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
+from scripts.deepclust.common.fasta_storage import logical_record
 import io
 from pathlib import Path
 
@@ -30,9 +31,8 @@ def cached_sequence(db, cache, entry):
         path = Path(source['object_path'])
         if not path.is_file() or path.stat().st_size != source['bytes']:
             continue
-        with path.open('rb') as f:
-            f.seek(record['offset'])
-            records = list(fasta_records(io.StringIO(f.read(record['bytes']).decode())))
+        data = logical_record(path, record['offset'], record['bytes'])
+        records = list(fasta_records(io.StringIO(data.decode())))
         if len(records) != 1 or records[0][0].split()[0] != entry['scaffold'] or len(records[0][1]) != entry['length']:
             raise ValueError('Cached full-contig identity/length failed validation')
         validate_nucleotide(records[0][1])

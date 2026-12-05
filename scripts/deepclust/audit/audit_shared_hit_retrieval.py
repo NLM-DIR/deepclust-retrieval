@@ -95,7 +95,8 @@ def refresh_img_cache(proteins, observations, cfg):
                     digest.update(json.dumps(dict(r),sort_keys=True).encode())
                     path=Path(r['object_path'])
                     if not path.is_file():continue
-                    raw=path.read_bytes()
+                    from scripts.deepclust.common.fasta_storage import open_source
+                    with open_source(path) as stream: raw=stream.read()
                     if len(raw)!=r['bytes'] or hashlib.sha256(raw).hexdigest()!=r['object_sha256']:
                         raise ValueError('Shared scaffold object checksum mismatch: '+protein)
                     records=list(fasta_records(io.StringIO(raw.decode())))

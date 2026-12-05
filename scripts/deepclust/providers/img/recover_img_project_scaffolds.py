@@ -16,6 +16,7 @@ import time
 import requests
 
 from scripts.deepclust.providers.img.img_project_cache import ProjectCache
+from scripts.deepclust.common.fasta_storage import open_source
 from scripts.deepclust.providers.img.img_contig_cache import ContigCache
 from scripts.deepclust.providers.img.img_scaffold_web import ImgWeb, Page
 from scripts.deepclust.providers.img.img_request_retry import configure
@@ -77,7 +78,7 @@ def extract(source, entries):
         key=selected['scaffold']
         if key in found:raise ValueError('Duplicate matching source record')
         found[key]=dict(sequence=seq,source_header=header,offset=offset,record_bytes=end-offset,metadata=selected)
-    with Path(source).open('rb') as f:
+    with open_source(source) as f:
         position=0
         for line in f:
             end=position+len(line)

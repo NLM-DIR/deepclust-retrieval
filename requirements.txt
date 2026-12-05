@@ -1,4 +1,5 @@
 requests==2.34.2
+biopython==1.81
 pyarrow==26.0.0
 duckdb==1.5.6
 beautifulsoup4==4.15.0

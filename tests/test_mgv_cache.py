@@ -1,3 +1,4 @@
+import gzip
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,7 +16,8 @@ class MgvCacheTests(unittest.TestCase):
             try:
                 version,path=adopt(cache,project,source,'https://example.invalid/source',source.name,index)
                 cached_index=Path(str(path)+'.index.sqlite')
-                self.assertEqual(path.read_bytes(),source.read_bytes())
+                self.assertEqual(path.read_bytes()[12:14], b"BC")
+                self.assertEqual(gzip.decompress(path.read_bytes()),source.read_bytes())
                 self.assertEqual(cached_index.read_bytes(),index.read_bytes())
                 self.assertEqual(path.stat().st_nlink,1)
                 self.assertEqual(cached_index.stat().st_nlink,1)

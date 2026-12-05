@@ -79,7 +79,34 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
             rows.append(row)
             by_cluster[row[target_column]].append(row)
     if not rows:
-        raise ValueError('Hit file is empty')
+        if plan_file or plan_tasks is not None:
+            raise ValueError('Cannot create or run a cluster plan without representative hits')
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output_sha256 = None
+        if not stream_fasta:
+            with (gzip.open(partial,'xt',compresslevel=1,newline='') if output.suffix=='.gz' else partial.open('x',newline='')) as handle:
+                csv.writer(handle,delimiter='\t',lineterminator='\n').writerow(columns+['cluster_id','member_id','member_sequence'])
+            output_sha256=hashlib.sha256(partial.read_bytes()).hexdigest();partial.replace(output)
+        fasta_info=None
+        if fasta_output:
+            fasta_output.parent.mkdir(parents=True,exist_ok=True)
+            with (gzip.open(fasta_partial,'xt',compresslevel=1) if fasta_output.suffix=='.gz' else fasta_partial.open('x')):
+                pass
+            digest_fasta=hashlib.sha256(fasta_partial.read_bytes()).hexdigest();fasta_partial.replace(fasta_output)
+            fasta_info=dict(path=str(fasta_output),records=0,bytes=fasta_output.stat().st_size,sha256=digest_fasta)
+        result=dict(status='complete',hits_format=hits_format,hits=fingerprint(hits),
+                    hits_manifest=fingerprint(Path(hits_manifest)) if hits_manifest is not None else None,
+                    hits_sha256=hashlib.sha256(hits.read_bytes()).hexdigest(),hit_columns=columns,
+                    sequences=fingerprint(sequences),index=fingerprint(index),
+                    index_database=fingerprint(index_database) if index_database else None,
+                    hit_rows=0,distinct_hits=0,clusters=0,indexed_clusters=0,unindexed_clusters=0,
+                    verified_singletons=0,cluster_members=0,unique_proteins=0,output_rows=0,
+                    cluster_sizes={},output_sha256=output_sha256,fasta=fasta_info,
+                    streamed_fasta=stream_fasta,streamed_records=0 if stream_fasta else None,
+                    elapsed_seconds=time.monotonic()-started)
+        receipt.write_text(json.dumps(result,indent=2)+'\n')
+        report('COMPLETE no representative hits; empty expansion')
+        return result
     targets = sorted(by_cluster)
     report('INPUT %s hit rows; %s distinct representative IDs' % (len(rows), len(targets)))
     if plan_file:

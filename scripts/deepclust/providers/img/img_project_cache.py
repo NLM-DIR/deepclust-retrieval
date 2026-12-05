@@ -20,6 +20,7 @@ import time
 import urllib.parse
 
 import requests
+from scripts.deepclust.common.fasta_storage import bgzip_file, logical_record, open_source
 
 
 
@@ -30,6 +31,28 @@ def digest_file(path, algorithm='sha256'):
         for block in iter(lambda: handle.read(8 * 2**20), b''):
             digest.update(block)
     return digest.hexdigest()
+
+
+def publish_object(root, partial, role):
+    """Publish verified transport bytes as the cache representation for this role."""
+    nucleotide = role in ('nucleotide', 'selected_nucleotide', 'nucleotide_gzip')
+    staged = partial
+    if nucleotide:
+        staged = Path(str(partial) + '.bgz')
+        bgzip_file(partial, staged)
+    sha = digest_file(staged)
+    target = root / 'objects' / (sha + ('.bgz' if nucleotide else ''))
+    if target.exists() and digest_file(target) != sha:
+        raise ValueError('Existing object checksum mismatch')
+    if nucleotide:
+        Path(str(staged) + '.gzi').replace(str(target) + '.gzi')
+    if target.exists():
+        staged.unlink()
+    else:
+        staged.replace(target)
+    if nucleotide:
+        partial.unlink()
+    return target, sha
 
 
 class ProjectCache:
@@ -184,14 +207,8 @@ class ProjectCache:
             md5 = digest_file(partial, 'md5')
             if expected_md5 and md5.lower() != expected_md5.lower():
                 raise ValueError('Downloaded file MD5 mismatch; file not accepted into cache')
-            sha = digest_file(partial)
-            object_path = self.root / 'objects' / sha
-            if object_path.exists():
-                if digest_file(object_path) != sha:
-                    raise ValueError('Existing object checksum mismatch')
-                partial.unlink()
-            else:
-                partial.replace(object_path)
+            object_path, sha = publish_object(self.root, partial, role)
+            size = object_path.stat().st_size
             safe_url = urllib.parse.urlunparse(parsed._replace(query='', fragment=''))
             if wrapped_archive is not None:
                 safe_url=source_setting('jgi_zip_transport.py','endpoint')
@@ -317,7 +334,7 @@ class ProjectCache:
         if not gff or not fasta:
             raise ValueError('Both GFF and nucleotide FASTA must be cached before indexing')
         # FASTA indexing uses byte offsets into the immutable cached object.
-        with fasta.open('rb') as handle:
+        with open_source(fasta) as handle:
             key, start, length = None, 0, 0
             while True:
                 position = handle.tell()
@@ -374,9 +391,7 @@ class ProjectCache:
         from scripts.deepclust.common.nucleotide_common import fasta_records, validate_nucleotide
         import io
         for contig,path,offset,size,length,file_id,version,object_sha256 in rows:
-            with open(path,'rb') as handle:
-                handle.seek(offset)
-                records = list(fasta_records(io.StringIO(handle.read(size).decode())))
+            records = list(fasta_records(io.StringIO(logical_record(path, offset, size).decode())))
             if len(records) != 1 or records[0][0].split()[0] != contig or len(records[0][1]) != length:
                 raise ValueError('Cached full-contig byte index failed validation')
             header,sequence = records[0]

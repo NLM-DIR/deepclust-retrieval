@@ -179,3 +179,7 @@ MAG discovery is not yet implemented for all future TOPAZ inputs.
 When provider tests are added or changed, update the shared validation description
 and rebuild its PDF in the same change. Follow the test documentation and PDF
 updates section in the shared batch contract; describe actual checks and their limits.
+
+## Nucleotide cache storage
+
+The retrieval command accepts the configured assembly path. A missing assembly under assemblies/ is restored from its exact saved OSF inventory entry. Verify the original size and SHA-256, then publish BGZF and use its logical-offset index.

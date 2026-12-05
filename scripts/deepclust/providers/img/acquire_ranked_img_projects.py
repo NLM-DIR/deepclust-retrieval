@@ -20,7 +20,7 @@ from types import SimpleNamespace
 import requests
 
 from scripts.deepclust.providers.imgvr.acquire_imgvr_parent_projects import select_files
-from scripts.deepclust.providers.img.img_project_cache import ProjectCache, digest_file
+from scripts.deepclust.providers.img.img_project_cache import ProjectCache, digest_file, publish_object
 from scripts.deepclust.providers.img.jgi_zip_transport import download_member
 from scripts.deepclust.providers.img.manage_img_restoration import authenticate, connection, restore
 from scripts.deepclust.common.nucleotide_common import now, write_json
@@ -89,7 +89,9 @@ def main():
             if receipt.exists():
                 record = json.loads(receipt.read_text())
                 path = Path(record['path'])
-                if path.exists() and path.stat().st_size == file['bytes'] and digest_file(path, 'md5') == file['md5']:
+                if (path.is_file() and record['metadata'] == file
+                        and (file['role'] != 'nucleotide' or path.suffix == '.bgz')
+                        and digest_file(path) == record['sha256']):
                     return record
             base = source_setting('retry_img_file.py', 'download_base_url')
             while True:
@@ -119,15 +121,8 @@ def main():
                                     os.fsync(f.fileno())
                     if target.stat().st_size != file['bytes'] or digest_file(target, 'md5') != file['md5']:
                         raise ValueError('Source file size or MD5 verification failed')
-                    sha = digest_file(target)
-                    obj = a.cache / 'objects' / sha
-                    if obj.exists():
-                        if digest_file(obj) != sha:
-                            raise ValueError('Immutable object collision')
-                        target.unlink()
-                    else:
-                        target.replace(obj)
-                    record = dict(path=str(obj), sha256=sha, bytes=file['bytes'], md5=file['md5'], metadata=file)
+                    obj, sha = publish_object(a.cache, target, file['role'])
+                    record = dict(path=str(obj), sha256=sha, bytes=obj.stat().st_size, md5=file['md5'], metadata=file)
                     write_json(receipt, record)
                     archive = Path(str(target) + '.jgi.zip')
                     if archive.exists():
@@ -200,7 +195,7 @@ def main():
                     f = record['metadata']
                     version = hashlib.sha256((f['file_id'] + ':' + f['md5'] + ':' + str(f['bytes'])).encode()).hexdigest()
                     # The owned immutable object was fully checked before registration.
-                    cache.db.execute('INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', (key, version, f['file_id'], f['file_name'], f['role'], f['bytes'], f['md5'], record['sha256'], record['path'], 'complete', source_setting('retry_img_file.py', 'download_base_url')+f['file_id']+'/', time.time()))
+                    cache.db.execute('INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', (key, version, f['file_id'], f['file_name'], f['role'], record['bytes'], f['md5'], record['sha256'], record['path'], 'complete', source_setting('retry_img_file.py', 'download_base_url')+f['file_id']+'/', time.time()))
                     cache.db.commit()
                     cache.link(key, version, Path(record['path']), f['file_name'], f['role'])
                     queue.execute('INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?)', (f['file_id'], json.dumps(f), 'cached', version, '', time.time()))

@@ -25,6 +25,7 @@ import threading
 AUTH_BLOCKED = threading.Event()
 
 from scripts.deepclust.providers.img.img_batch_mapping import BatchMapper, discover_taxa
+from scripts.deepclust.common.fasta_storage import open_source
 from scripts.deepclust.providers.img.img_contig_cache import ContigCache
 from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
 from scripts.deepclust.providers.img.img_project_cache import ProjectCache
@@ -168,11 +169,11 @@ def scan_cached_sources(entries, projects, sequences, metadata_directory, report
         for r in projects.db.execute("select distinct f.* from files f join project_files p using(version_key) where p.project_key=? and f.state='complete' and f.role in ('nucleotide','selected_nucleotide')",(project,)):
             path=Path(r['object_path'])
             if not path.is_file() or path.stat().st_size!=r['bytes']:continue
-            with path.open('rb') as f:
+            with open_source(path) as f:
                 if f.read(1)!=b'>':continue
             report('scanning_cached_source',project=project,source=str(path))
             seen=set()
-            with path.open() as f:
+            with open_source(path, 'rt') as f:
                 for header,seq in fasta_records(f):
                     token=header.split()[0]
                     if token not in targets:continue

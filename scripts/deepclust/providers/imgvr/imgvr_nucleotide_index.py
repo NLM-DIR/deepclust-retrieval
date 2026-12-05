@@ -56,7 +56,7 @@ def _run_locked(args):
     if len(nucleotides)!=1 or len(annotations)!=1:raise ValueError('Manifest needs exactly one nucleotide and one sequence-metadata asset')
     source=nucleotides[0];metadata=annotations[0]
     for item in [source,metadata]:
-        if Path(item['path']).stat().st_size!=item['bytes']:raise ValueError('Cached source size mismatch')
+        if Path(item['path']).stat().st_size!=item.get('stored_bytes',item['bytes']):raise ValueError('Cached source size mismatch')
     identity=dict(release=args.release,source=source,metadata=metadata)
     args.output.mkdir(parents=True,exist_ok=True)
     ready=args.output/'ready.json'
@@ -70,6 +70,11 @@ def _run_locked(args):
         row=dict(updated=now(),stage=stage,release=args.release,**values)
         write_json(args.output/'status.json',row);print(json.dumps(row),flush=True)
     data=args.output/'nucleotides.fa.bgz';fai=Path(str(data)+'.fai');gzi=Path(str(data)+'.gzi');database=args.output/'catalogue.duckdb'
+    existing_bgzf = source.get('storage_format') == 'bgzf'
+    if existing_bgzf:
+        data = Path(source['path']).resolve()
+        gzi = Path(str(data) + '.gzi')
+        fai = Path(str(data) + '.fai')
     compression_receipt=args.output/'compression_ready.json'
     try:
         if compression_receipt.exists():
@@ -78,6 +83,21 @@ def _run_locked(args):
             for p in [data,fai,gzi]:
                 if p.stat().st_size!=prior['files'][p.name]:raise ValueError('Completed compression file changed')
             report('reusing_completed_compression')
+        elif existing_bgzf:
+            import gzip
+            if not gzi.is_file():
+                raise FileNotFoundError(gzi)
+            temporary_fai = Path(str(fai) + '.partial')
+            with gzip.open(data, 'rb') as inp, (args.output/'stream.log').open('ab') as log:
+                # The tee records logical offsets before forwarding bytes.
+                with subprocess.Popen([str(args.fai_tee), str(temporary_fai), str(args.heartbeat_seconds)],
+                                      stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log) as proc:
+                    import shutil
+                    with proc.stdin:
+                        shutil.copyfileobj(inp, proc.stdin, 1024 * 1024)
+                    if proc.wait():
+                        raise ValueError('Building FASTA index failed')
+            temporary_fai.replace(fai)
         else:
             report('compressing_and_indexing')
             temporary=Path(str(data)+'.partial');temporary_fai=Path(str(fai)+'.partial');temporary_gzi=Path(str(gzi)+'.partial')
@@ -101,7 +121,7 @@ def _run_locked(args):
             write_json(compression_receipt,dict(input=identity,completed=now(),files={p.name:p.stat().st_size for p in [data,fai,gzi]}))
         report('building_record_catalogue')
         counts=make_catalogue(fai,Path(metadata['path']),database,args.threads,args.memory_limit)
-        files={key:dict(name=p.name,bytes=p.stat().st_size) for key,p in [('bgzf',data),('fai',fai),('gzi',gzi),('catalogue',database)]}
+        files={key:dict(name=p.name if p.parent == args.output.resolve() or p.parent == args.output else str(p.resolve()),bytes=p.stat().st_size) for key,p in [('bgzf',data),('fai',fai),('gzi',gzi),('catalogue',database)]}
         result=dict(input=identity,completed=now(),files=files,**counts)
         write_json(ready,result);report('ready',**counts);return result
     except BaseException as error:report('failed',error=str(error));raise

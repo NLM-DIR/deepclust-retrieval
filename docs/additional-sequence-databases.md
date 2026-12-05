@@ -16,6 +16,8 @@ The [OM-RGC v2 archive](https://zenodo.org/records/24461645) provides an ocean g
 
 ## GOPC interface and storage
 
+For an overview of CNGBdb, CNSA, and access to its marine catalogues, see [CNGBdb and marine sequence catalogues](cngbdb.md).
+
 The [authors' publication](https://www.nature.com/articles/s41586-024-07891-2) describes prediction from assembled metagenomic contigs followed by MMseqs2 clustering. GOPC is a **protein catalog**; GOMC is the related **genome catalog**. Their source samples and genomes may overlap other databases.
 
 On 5 December 2026, the following read-only checks succeeded from the development server:

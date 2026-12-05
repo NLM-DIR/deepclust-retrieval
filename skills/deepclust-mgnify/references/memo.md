@@ -91,8 +91,9 @@ results and details in the canonical MGnify report and consolidated evidence.
 2. Resolve assembly ERZ to analysis MGYA, following pagination and choosing the
    occurrence-compatible pipeline. Pipeline version comes from metadata, not ID
    shape or collection date; normalize floating-point 4.1 values.
-3. For pipeline 5.0 request the exact full contig. For 4.1 retrieve the published
-   processed-contig FASTA and reuse its persistent byte-offset index. Validate
+3. For pipeline 5.0 request the exact full contig. For 4.1 stream the published
+   gzip assembly to BGZF and reuse its indexed compressed copy; do not retain
+   an uncompressed assembly or a duplicate transport gzip. Validate
    full identifiers, known lengths and available coordinate bounds.
 4. If the MGnify route fails, an explicit original versioned ENA accession may
    supply the same record. Do not choose a similar protein or a newer assembly.

@@ -23,6 +23,24 @@ class LoginRequired(Exception):
     pass
 
 
+def access_token(text):
+    """Extract only the access credential from JSON, a bare token, or a Bearer line."""
+    value = text.strip()
+    if value.startswith('{'):
+        try:
+            document = json.loads(value)
+        except ValueError:
+            raise ValueError('Invalid JGI OAuth JSON') from None
+        value = document.get('access_token')
+        if str(document.get('token_type', 'Bearer')).lower() != 'bearer':
+            raise ValueError('Unsupported JGI OAuth token type')
+    elif value.lower().startswith('bearer '):
+        value = value[7:]
+    if not isinstance(value, str) or not value or any(not 33 <= ord(c) <= 126 for c in value):
+        raise ValueError('Invalid JGI access token')
+    return value
+
+
 def claims(token):
     try:
         return json.loads(base64.urlsafe_b64decode(token.split('.')[1]+'==='))
@@ -81,6 +99,12 @@ def import_response(source,state_file,token_file,expected_email=None):
         try:
             current_bundle=json.loads(state_file.read_text());current=validate(current_bundle)
         except ValueError:current_bundle={}
+    previous = token_file.read_text() if token_file.exists() else ''
+    if previous.lstrip().startswith('{'):
+        active = json.loads(previous)
+        active_claims = validate(active)
+        if current is None or active_claims.get('iat',active_claims['exp']) >= current.get('iat',current['exp']):
+            current, current_bundle = active_claims, active
     # Uploaded responses survive refresh rotation. A restart must not restore them.
     newer=current is None or incoming.get('iat',incoming['exp'])>current.get('iat',current['exp'])
     identical=current_bundle.get('access_token')==bundle['access_token']
@@ -92,18 +116,27 @@ def import_response(source,state_file,token_file,expected_email=None):
             if response.status_code!=200:raise requests.RequestException('JGI login validation failed')
             if response.json().get('email_address')!=expected_email:
                 raise ValueError('Uploaded login belongs to a different account')
-    if newer or not token_file.exists() or token_file.read_text().strip().removeprefix('Bearer ')!=bundle['access_token']:
+    json_output = token_file == state_file or previous.lstrip().startswith('{')
+    if newer or not previous or access_token(previous)!=bundle['access_token']:
         secret_write(state_file,json.dumps(bundle)+'\n')
-        secret_write(token_file,bundle['access_token']+'\n')
+        if token_file != state_file:
+            secret_write(token_file,(json.dumps(bundle) if json_output else bundle['access_token'])+'\n')
     secret_write(receipt,json.dumps(dict(sha256=digest,processed_at=time.time(),expires_at=incoming['exp']))+'\n')
     return 'activated' if newer else 'already_active'
 
 
 def renew(state_file,token_file,margin,force=False):
     state_file=Path(state_file);token_file=Path(token_file)
-    os.chmod(state_file,0o600)
-    bundle=json.loads(state_file.read_text());c=validate(bundle)
-    existing=token_file.read_text().strip().removeprefix('Bearer ') if token_file.exists() else None
+    previous = token_file.read_text() if token_file.exists() else ''
+    json_output = previous.lstrip().startswith('{')
+    if json_output:
+        bundle = json.loads(previous)
+        os.chmod(token_file, 0o600)
+    else:
+        os.chmod(state_file, 0o600)
+        bundle = json.loads(state_file.read_text())
+    c = validate(bundle)
+    existing = access_token(previous) if previous else None
     if existing is not None and existing!=bundle['access_token'] and not force:
         raise LoginRequired('Access token changed outside renewal worker; matching OAuth state is required before renewal can resume')
     if force or renewal_deadline(bundle,c)<=time.time()+margin:
@@ -124,13 +157,22 @@ def renew(state_file,token_file,margin,force=False):
         new.setdefault('refresh_token',bundle['refresh_token'])
         c=validate(new)
         if c['exp']<=time.time():raise ValueError('Provider returned an expired access token')
-        # Persist a rotated refresh token first; a restart can republish access_token.
-        secret_write(state_file,json.dumps(new)+'\n');bundle=new
-    if existing!=bundle['access_token']:
-        current=token_file.read_text().strip().removeprefix('Bearer ') if token_file.exists() else None
-        if current!=existing:
-            raise LoginRequired('Access token changed during renewal; manual replacement preserved')
-        secret_write(token_file,bundle['access_token']+'\n')
+        bundle = new
+    current = token_file.read_text() if token_file.exists() else ''
+    if current != previous:
+        raise LoginRequired('Credential changed during renewal; manual replacement preserved')
+    serialized = json.dumps(bundle)+'\n'
+    if state_file == token_file:
+        if json.loads(previous) != bundle:
+            secret_write(token_file, serialized)
+    else:
+        if not state_file.exists() or json.loads(state_file.read_text()) != bundle:
+            secret_write(state_file, serialized)
+        if json_output:
+            if json.loads(previous) != bundle:
+                secret_write(token_file, serialized)
+        elif existing != bundle['access_token']:
+            secret_write(token_file, bundle['access_token']+'\n')
     return c['exp']
 
 
@@ -145,7 +187,8 @@ def main():
     for option in ['margin_seconds','poll_seconds','retry_seconds']:
         parser.add_argument('--'+option.replace('_','-'),type=float,default=default_value(__file__,option))
     args=parser.parse_args()
-    if args.state_file.resolve()==args.token_file.resolve():parser.error('State and access-token paths must differ')
+    args.state_file = args.state_file.resolve()
+    args.token_file = args.token_file.resolve()
     if args.import_response and args.import_response.resolve() in (args.state_file.resolve(),args.token_file.resolve()):
         parser.error('Upload path must differ from active credential paths')
     if min(args.margin_seconds,args.poll_seconds,args.retry_seconds)<=0:parser.error('Time settings must be positive')

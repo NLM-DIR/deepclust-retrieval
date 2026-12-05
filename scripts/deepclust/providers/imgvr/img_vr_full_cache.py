@@ -97,7 +97,10 @@ def main():
                     if not a.watch or time.monotonic() >= deadline or (status is not None and status < 500 and status not in (401, 403, 408, 429)):
                         raise
                     time.sleep(a.retry_seconds)
-            records.append(dict(f, version=version, path=str(path), reused=reused))
+            stored = dict(f, version=version, path=str(path), reused=reused)
+            if f['role'] == 'nucleotide_gzip' and path.suffix == '.bgz':
+                stored.update(storage_format='bgzf', stored_bytes=path.stat().st_size)
+            records.append(stored)
             report('verified_cached', file=f['file_name'], reused=reused)
         write_json(a.cache / 'full_cache_ready.json', dict(release=a.release, completed=now(), files=records,
                    source_bytes=plan['source_bytes'], scope='Complete compressed source release; derived membership index not included'))

@@ -45,70 +45,34 @@ def parse_full_record(text,accession,length):
     return header,sequence
 
 
-def cached_record(args,row,public_client=None):
-    accession=row['nucleotide_accession'];folder=args.cache/'nucleotides';folder.mkdir(parents=True,exist_ok=True)
-    path=folder/(accession+'.fna');receipt=folder/(accession+'.json');cached=False
-    with (folder/(accession+'.lock')).open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
-        existing=getattr(args,'existing_records',{}).get(accession)
-        if not path.exists() and existing:
-            text=Path(existing['path']).read_text()
-            header,sequence=parse_full_record(text,accession,row.get('nucleotide_length'))
-            if hashlib.sha256(sequence.encode()).hexdigest()!=existing['sha256']:
-                raise ValueError('Existing run nucleotide checksum differs')
-            partial=folder/(accession+'.fna.partial');partial.write_text(text)
-            write_json(receipt,dict(accession=accession,length=len(sequence),
-                file_sha256=hashlib.sha256(partial.read_bytes()).hexdigest(),fetched=now(),
-                method='existing_verified_run_record',source_url=existing['metadata'].get('source_url',''),
-                adopted_from=existing['path'],original_evidence=existing['metadata'].get('evidence','')))
-            partial.replace(path)
-        if path.exists():
-            metadata=json.loads(receipt.read_text())
-            if metadata['file_sha256']!=hashlib.sha256(path.read_bytes()).hexdigest():raise ValueError('Cached nucleotide checksum differs')
-            header,sequence=parse_full_record(path.read_text(),accession,row.get('nucleotide_length'))
-            cached=True
-        else:
-            partial=folder/(accession+'.fna.partial');attempts=[]
-            cmd=[str(args.fetcher),'-id',accession,'-t','5','-c','1','-display-gi','false',
-                 '-conffile',str(args.fetcher_config),'-o',str(partial),'-logfile',str(folder/(accession+'.fetch.log'))]
-            try:
-                process=subprocess.run(cmd,cwd=folder,capture_output=True,text=True,timeout=args.fetch_timeout)
-                (folder/(accession+'.fetch.stderr')).write_text(process.stderr)
-                if process.returncode:raise RuntimeError('Internal sequence fetch exit '+str(process.returncode)+'; see accession fetch log')
-                header,sequence=parse_full_record(partial.read_text(),accession,row.get('nucleotide_length'))
-                method='internal_idfetch';source_url='ncbi-internal-id2://'+accession
-                attempts.append(dict(method=method,status='success'))
-            except Exception as internal_error:
-                attempts.append(dict(method='internal_idfetch',status='failed',reason=error_text(internal_error)))
-                if public_client is None:
-                    write_json(folder/(accession+'.failure.json'),dict(updated=now(),attempts=attempts))
-                    raise
-                try:
-                    record=nucleotide_accession(public_client,accession)
-                    text='>'+record['header']+'\n'+record['sequence']+'\n'
-                    header,sequence=parse_full_record(text,accession,row.get('nucleotide_length'))
-                    partial.write_text(text);method='public_nuccore_EFetch';source_url=record['source_url']
-                    attempts.append(dict(method=method,status='success'))
-                except Exception as public_error:
-                    attempts.append(dict(method='public_nuccore_EFetch',status='failed',reason=error_text(public_error)))
-                    write_json(folder/(accession+'.failure.json'),dict(updated=now(),attempts=attempts))
-                    raise Unresolved('internal_and_public_nucleotide_retrieval_failed',
-                        accession+': internal retrieval: '+error_text(internal_error)+'; public retrieval: '+error_text(public_error)) from public_error
-            metadata=dict(accession=accession,nucleotide_gi=row.get('nucleotide_gi'),length=len(sequence),
-                file_sha256=hashlib.sha256(partial.read_bytes()).hexdigest(),fetched=now(),
-                method=method,source_url=source_url,attempts=attempts,fetcher=str(args.fetcher),config_path=str(args.fetcher_config))
-            write_json(receipt,metadata)
-            partial.replace(path)
+def fetch_record(args,row,public_client=None):
+    """Fetch a complete nucleotide record directly, without a sequence cache."""
+    accession=row['nucleotide_accession'];attempts=[]
+    cmd=[str(args.fetcher),'-id',accession,'-t','5','-c','1','-display-gi','false',
+         '-conffile',str(args.fetcher_config)]
+    try:
+        process=subprocess.run(cmd,capture_output=True,text=True,timeout=args.fetch_timeout)
+        if process.returncode:raise RuntimeError('Internal sequence fetch exit '+str(process.returncode))
+        header,sequence=parse_full_record(process.stdout,accession,row.get('nucleotide_length'))
+        method='internal_idfetch';source_url='ncbi-internal-id2://'+accession
+        attempts.append(dict(method=method,status='success'))
+    except Exception as internal_error:
+        attempts.append(dict(method='internal_idfetch',status='failed',reason=error_text(internal_error)))
+        if public_client is None:raise
+        try:
+            record=nucleotide_accession(public_client,accession)
+            header,sequence=parse_full_record('>'+record['header']+'\n'+record['sequence']+'\n',accession,row.get('nucleotide_length'))
+            method='public_nuccore_EFetch';source_url=record['source_url']
+            attempts.append(dict(method=method,status='success'))
+        except Exception as public_error:
+            raise Unresolved('internal_and_public_nucleotide_retrieval_failed',
+                accession+': internal retrieval: '+error_text(internal_error)+'; public retrieval: '+error_text(public_error)) from public_error
     internal='protein_gi' in row
-    mapping_method='ID_GLink_ID' if internal else 'public_official_protein_links'
-    mapping_url=(args.glink_url
-                 if internal else row.get('elink_url') or row.get('ipg_url') or row.get('protein_record_url'))
-    return dict(nucleotide_id=accession,header=header,sequence=sequence,
-        source_url=metadata.get('source_url','ncbi-internal-id2://'+accession),
+    return dict(nucleotide_id=accession,header=header,sequence=sequence,source_url=source_url,
         evidence='NCBI_GLink_protein_nuccore' if internal else row['evidence'],sequence_kind='full_nucleotide_record',
-        mapping_method=mapping_method,mapping_source_url=mapping_url,mapping_record=row,
-        retrieval_method=metadata['method'],retrieval_from_cache=cached,
-        retrieval_attempts=metadata.get('attempts',[]),nucleotide_cache_receipt=str(receipt))
+        mapping_method='ID_GLink_ID' if internal else 'public_official_protein_links',
+        mapping_source_url=args.glink_url if internal else row.get('elink_url') or row.get('ipg_url') or row.get('protein_record_url'),
+        mapping_record=row,retrieval_method=method,retrieval_from_cache=False,retrieval_attempts=attempts)
 
 
 def internal_links(args,accessions,retain_query_files=True):
@@ -191,7 +155,7 @@ def resolve_protein(args,accession,expected,rows,internal_error=None,public_resu
             lengths={row['nucleotide_length'] for row in observations if row.get('nucleotide_length') is not None}
             if len(lengths)>1:raise ValueError('Conflicting lengths for the same nucleotide accession/version')
             # Fetch each exact accession/version once, while retaining every source observation.
-            record=cached_record(args,observations[0],client)
+            record=fetch_record(args,observations[0],client)
             methods=sorted({'ID_GLink_ID' if 'protein_gi' in row else 'public_official_protein_links'
                             for row in observations})
             record.update(mapping_records=observations,mapping_methods=methods,
@@ -242,8 +206,6 @@ def run(args):
         accession=protein.removeprefix('NR_')
         if accession in expected and expected[accession]!=sequence:raise ValueError('Conflicting input sequences for '+accession)
         expected[accession]=sequence;input_ids.setdefault(accession,[]).append(protein)
-    args.existing_records={identifier:dict(path=path,sha256=sha256,metadata=json.loads(metadata))
-        for identifier,path,sha256,metadata in runner.db.execute('SELECT id,path,sha256,metadata FROM contigs')}
     if any(a not in expected for a in accessions):raise ValueError('An accession is absent from the supplied run')
     write_json(args.output/'status.json',dict(updated=now(),stage='public_IPG_mapping',total=len(accessions)))
     public_results={}
@@ -263,6 +225,8 @@ def run(args):
               internal_relationships=len(rows),unique_internal_nucleotides=len({r['nucleotide_accession'] for r in rows}))
     write_json(args.output/'mapping_plan.json',plan);print(now(),json.dumps(plan),flush=True)
     outcomes=[];successful_ids=set();mapping_methods=Counter();retrieval_methods=Counter()
+    sequence_partial=args.output/'recovered_full_contigs.fna.partial'
+    sequence_output=sequence_partial.open('w')
     inputs=iter(accessions)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         pending={}
@@ -280,13 +244,16 @@ def run(args):
                 try:outcome=future.result()
                 except Exception as error:outcome=dict(protein_accession=accession,status='worker_error',reason=error_text(error),records=[],mapping_method='',mapping_attempts=[],mapping_complete=False,mapping_order=['public_IPG','ID_GLink_ID'])
                 records=outcome.pop('records')
+                for record in records:
+                    if record['nucleotide_id'] not in successful_ids:
+                        sequence_output.write('>'+record['header']+'\n'+record['sequence']+'\n')
+                        successful_ids.add(record['nucleotide_id'])
                 if args.update_run:
                     records=[runner.store(dict(record)) for record in records]
                     for protein in input_ids[accession]:
                         runner.db.execute('UPDATE tasks SET status=?,detail=?,records=? WHERE protein=?',
                             (outcome['status'],outcome['reason'],json.dumps(records),protein))
                     runner.db.commit()
-                successful_ids.update(r['nucleotide_id'] for r in records)
                 mapping_methods[outcome['mapping_method']]+=1
                 retrieval_methods.update(r['retrieval_method'] for r in records)
                 outcome.update(nucleotide_records=len(records),nucleotide_accessions=';'.join(r['nucleotide_id'] for r in records),
@@ -302,22 +269,23 @@ def run(args):
     if args.update_run:
         runner.export();runner.snapshot(running=False)
         export_hits(runner,runner.directory/'hits_with_nucleotides.tsv')
-    with (args.output/'recovered_full_contigs.fna').open('w') as out:
-        for accession in sorted(successful_ids):out.write((args.cache/'nucleotides'/(accession+'.fna')).read_text())
+    sequence_output.close()
+    sequence_partial.replace(args.output/'recovered_full_contigs.fna')
     summary=dict(updated=now(),requested_proteins=len(accessions),internally_linked_proteins=sum(bool(v) for v in links.values()),
         internal_relationships=len(rows),retrieved_proteins=sum(r['status']=='downloaded' for r in outcomes),
         proteins_with_nucleotides=sum(r['nucleotide_records']>0 for r in outcomes),unique_full_nucleotide_records=len(successful_ids),
         counts=dict(Counter(r['status'] for r in outcomes)),mapping_methods=dict(mapping_methods),retrieval_methods=dict(retrieval_methods),
         source_state_updated=args.update_run,link_states=dict(Counter(str(r['link_state']) for r in rows)),
         mapping_order=['public_IPG','ID_GLink_ID'],mapping_policy='union_of_public_and_internal_links',
-        retrieval_order=['validated_cache','internal_full_record_retrieval','public_full_record_retrieval_if_needed'])
+        retrieval_order=['internal_full_record_retrieval','public_full_record_retrieval_if_needed'])
     write_json(args.output/'summary.json',summary);write_json(args.output/'status.json',dict(stage='finished',**summary));print(json.dumps(summary),flush=True)
 
 
 def main():
     p=ArgumentParser(description=__doc__)
-    for name in ['root','accessions','cache','public-cache','output','connection-script','sql-client','fetcher','fetcher-config']:
+    for name in ['root','accessions','public-cache','output','connection-script','sql-client','fetcher','fetcher-config']:
         p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--cache',type=Path,help='Deprecated compatibility option; nucleotide sequences are not cached')
     for name in ['server','database','user']:p.add_argument('--'+name)
     p.add_argument('--glink-url',help='NCBI GLink API endpoint; may be supplied through site configuration')
     p.add_argument('--site-config',type=Path,help='Local site settings; explicit flags take precedence')

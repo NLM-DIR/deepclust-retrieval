@@ -66,7 +66,7 @@ class ErrorRecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'archive.gz'
             with gzip.open(path,'wt') as f:f.write('>ENA|UAFU01000450|UAFU01000450.1 original contig\nACGT\n>other\nAAAA\n')
-            client=SimpleNamespace(download=lambda *a,**k:path)
+            client=SimpleNamespace(cache=Path(tmp),download=lambda *a,**k:path)
             loc=dict(contig_name='ENA-UAFU01000450-UAFU01000450.1-original',contig_length=4,start=1,end=3)
             record=common.mgnify_ena_contig(client,loc)
             self.assertEqual(record['sequence'],'ACGT');self.assertEqual(record['ena_accession'],'UAFU01000450.1')

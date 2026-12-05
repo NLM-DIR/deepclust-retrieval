@@ -33,35 +33,46 @@ GTDB = source_setting(__file__, 'GTDB')
 GOS = source_setting(__file__, 'GOS')
 
 
+import tempfile
+from urllib.parse import urlparse
+
+
 def report(cache, **values):
     row = dict(updated=now(), **values)
     write_json(cache/'contig_download_status.json', row)
     print(json.dumps(row), flush=True)
 
 
-def fetch(cache, url, md5=None, expected_bytes=None):
+def fetch(cache, url, md5=None, expected_bytes=None, *, nucleotide=False):
     folder=cache/'assets'
     folder.mkdir(exist_ok=True)
     key=hashlib.sha256(url.encode()).hexdigest()
     with (folder/(key+'.lock')).open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        return fetch_locked(cache,url,md5,expected_bytes)
+        return fetch_locked(cache,url,md5,expected_bytes,nucleotide=nucleotide)
 
 
-def fetch_locked(cache, url, md5=None, expected_bytes=None):
+def fetch_locked(cache, url, md5=None, expected_bytes=None, *, nucleotide=False):
     folder = cache/'assets'
     folder.mkdir(exist_ok=True)
     key = hashlib.sha256(url.encode()).hexdigest()
     target = folder/key
     receipt = folder/(key+'.json')
-    if target.exists() and receipt.exists():
+    transport = target
+    if receipt.exists():
         saved = json.loads(receipt.read_text())
+        if saved.get('storage_format') == 'bgzf':
+            target = Path(str(transport) + '.bgz')
+    if target.exists() and receipt.exists():
         stat = target.stat()
-        if expected_bytes and stat.st_size!=expected_bytes:
+        if expected_bytes and saved.get('source_bytes', stat.st_size)!=expected_bytes:
             raise ValueError('Cached assembly size mismatch')
         if saved['bytes']==stat.st_size and saved['mtime_ns']==stat.st_mtime_ns and saved.get('expected_md5')==md5:
+            if nucleotide and saved.get('storage_format') != 'bgzf':
+                return pack_asset(target, receipt, saved)
             return target
         raise ValueError('Cached assembly fingerprint changed')
+    target = transport
     partial = Path(str(target)+'.partial')
     command = ['curl','--fail','--location','--silent','--show-error','--connect-timeout','20',
                '--speed-limit','1024','--speed-time','120','--retry','5','--retry-delay','5',
@@ -88,7 +99,28 @@ def fetch_locked(cache, url, md5=None, expected_bytes=None):
     stat=target.stat()
     write_json(receipt,dict(source_url=url,bytes=stat.st_size,mtime_ns=stat.st_mtime_ns,
                            md5=digest.hexdigest(),expected_md5=md5,completed=now()))
+    if nucleotide:
+        return pack_asset(target, receipt, json.loads(receipt.read_text()))
     return target
+
+
+def pack_asset(target, receipt, saved):
+    from scripts.deepclust.common.fasta_storage import bgzip_file, open_source
+    packed = Path(str(target) + '.bgz')
+    bgzip_file(target, packed)
+    def decoded_hash(path):
+        digest = hashlib.sha256()
+        with open_source(path) as handle:
+            for block in iter(lambda: handle.read(4 * 1024 * 1024), b''):
+                digest.update(block)
+        return digest.digest()
+    if decoded_hash(target) != decoded_hash(packed):
+        raise ValueError('BGZF round trip changed source FASTA bytes')
+    stat = packed.stat()
+    saved.update(source_bytes=saved['bytes'], bytes=stat.st_size, mtime_ns=stat.st_mtime_ns, storage_format='bgzf')
+    write_json(receipt, saved)
+    target.unlink()
+    return packed
 
 
 def ncbi_contig_aliases(report):
@@ -211,8 +243,8 @@ def source_records(path, asset):
         if digest.hexdigest()!=asset['uncompressed_md5']:
             raise ValueError('Tara uncompressed assembly MD5 mismatch')
     elif fmt in ['fasta','fasta.gz']:
-        opener=gzip.open if fmt.endswith('.gz') else open
-        with opener(path,'rt') as handle:
+        from scripts.deepclust.common.fasta_storage import open_source
+        with open_source(path,'rt') as handle:
             for header,sequence in checked_fasta(handle):
                 yield header,sequence,''
     elif fmt in ['tar.gz','tar.bz2','tar']:
@@ -313,8 +345,15 @@ def main():
                 asset=choose_source(client,rows,overrides)
                 entry.update(asset)
                 report(args.root/'agnostos',stage='retrieving_source',**entry)
-                path=fetch(args.cache,asset['url'],asset.get('md5'),asset.get('expected_bytes'))
-                found=extract_records(path,asset,rows)
+                if urlparse(asset['url']).hostname == 'ftp.ncbi.nlm.nih.gov':
+                    # Consume the checked NCBI download within this run.
+                    with tempfile.TemporaryDirectory(dir=args.root/'agnostos') as work:
+                        path = fetch(Path(work),asset['url'],asset.get('md5'),asset.get('expected_bytes'))
+                        found = extract_records(path,asset,rows)
+                else:
+                    path = fetch(args.cache,asset['url'],asset.get('md5'),asset.get('expected_bytes'),
+                                 nucleotide=asset['format'] in ('fasta','fasta.gz'))
+                    found = extract_records(path,asset,rows)
                 if key==('gtdb','UBA_bundle') and len(found)<len(rows):
                     fallback=dict(url=GTDB+'gtdb_uba_mags_arc.tar.gz',format='tar.gz',
                                   md5='92d686ffc5db376f16a53f5672d21d25')

@@ -2,6 +2,7 @@
 """Search ClusteredNR and NR, then expand, re-search and compare hit accessions."""
 import argparse
 import csv
+import collections
 import json
 import shlex
 import subprocess
@@ -35,6 +36,23 @@ def hit_pairs(path):
         if not {'qseqid', 'sseqid'}.issubset(reader.fieldnames or []):
             raise ValueError('Missing query or subject field: ' + str(path))
         return {(row['qseqid'], row['sseqid']) for row in reader}
+
+
+def query_member_pairs(representative_hits, membership):
+    queries_by_representative = collections.defaultdict(set)
+    for query, representative in hit_pairs(representative_hits):
+        queries_by_representative[representative].add(query)
+    pairs = set()
+    with membership.open(newline='') as handle:
+        reader = csv.DictReader(handle, delimiter='\t')
+        if not {'representative_accession', 'member_accession'}.issubset(reader.fieldnames or []):
+            raise ValueError('Membership table lacks representative or member accession')
+        for row in reader:
+            representative = row['representative_accession']
+            if representative not in queries_by_representative:
+                raise ValueError('Unexpected representative in membership: ' + representative)
+            pairs.update((query, row['member_accession']) for query in queries_by_representative[representative])
+    return pairs
 
 
 def fasta_sequences(path):
@@ -81,7 +99,10 @@ def finish(config):
     fasta = expansion / 'members.faa'
     database = out / 'expanded_members'
     diamond = rep / 'diamond-blast'
-    run([diamond, 'makedb', '--in', fasta, '--db', database], out / 'makedb.log')
+    candidates = query_member_pairs(rep / 'diamond.with_headers.tsv', expansion / 'membership.tsv')
+    query_ids = set(fasta_sequences(rep / 'query.faa'))
+    if not query_ids:
+        raise ValueError('Query FASTA is empty')
     settings = fm['search_settings']
     command = [diamond, 'blastp', '--query', rep / 'query.faa', '--db', database,
                '--threads', str(fm['threads']), '--' + settings['sensitivity'], '--evalue', str(settings['evalue']),
@@ -92,13 +113,29 @@ def finish(config):
     if settings['no_ranking']:
         command.append('--no-ranking')
     (out / 'scratch').mkdir(exist_ok=True)
-    run(command, out / 'diamond.log')
+    if candidates:
+        run([diamond, 'makedb', '--in', fasta, '--db', database], out / 'makedb.log')
+        run(command, out / 'diamond.log')
+    else:
+        (out / 'expanded_hits.tsv').write_text('')
+        (out / 'makedb.log').write_text('No representative hits; no member database was built.\n')
+        (out / 'diamond.log').write_text('No representative hits; no member search was run.\n')
     headered = out / 'expanded_hits.with_headers.tsv'
     with headered.open('w') as target, (out / 'expanded_hits.tsv').open() as source:
         target.write('\t'.join(fm['columns']) + '\n')
         for line in source:
             target.write(line)
-    direct, expanded = hit_pairs(full / 'diamond.with_headers.tsv'), hit_pairs(headered)
+    selected = out / 'expanded_hits.selected_clusters.with_headers.tsv'
+    with headered.open(newline='') as source, selected.open('w', newline='') as target:
+        reader = csv.DictReader(source, delimiter='\t')
+        writer = csv.DictWriter(target, fieldnames=reader.fieldnames, delimiter='\t', lineterminator='\n')
+        writer.writeheader()
+        for row in reader:
+            if (row['qseqid'], row['sseqid']) in candidates:
+                writer.writerow(row)
+    direct, expanded = hit_pairs(full / 'diamond.with_headers.tsv'), hit_pairs(selected)
+    if any(query not in query_ids for query, _ in direct | expanded | candidates):
+        raise ValueError('Hit query ID is missing from query FASTA')
     groups = {'both': direct & expanded, 'full_only': direct - expanded, 'expanded_only': expanded - direct}
     for label, pairs in groups.items():
         with (out / (label + '.tsv')).open('w', newline='') as handle:
@@ -129,9 +166,22 @@ def finish(config):
     expanded_seqs = {(query, expanded_sequences[subject]) for query, subject in expanded}
     seq_groups = {'both': len(direct_seqs & expanded_seqs), 'full_only': len(direct_seqs - expanded_seqs),
                   'expanded_only': len(expanded_seqs - direct_seqs)}
+    direct_by_query = collections.defaultdict(set); expanded_by_query = collections.defaultdict(set)
+    candidates_by_query = collections.Counter()
+    for q, s in direct: direct_by_query[q].add(s)
+    for q, s in expanded: expanded_by_query[q].add(s)
+    for q, _ in candidates: candidates_by_query[q] += 1
+    per_query = {}
+    for query in sorted(query_ids):
+        d = direct_by_query[query]; e = expanded_by_query[query]
+        ds = {full_sequences[s] for s in d}; es = {expanded_sequences[s] for s in e}
+        per_query[query] = {'candidate_members': candidates_by_query[query],
+                            'accessions': {'both': len(d & e), 'full_only': len(d - e), 'expanded_only': len(e - d)},
+                            'sequences': {'both': len(ds & es), 'full_only': len(ds - es), 'expanded_only': len(es - ds)}}
     summary = {'status': 'complete', 'comparison': 'exact query and subject accession',
                'counts': {key: len(value) for key, value in groups.items()},
                'sequence_comparison': 'exact full amino-acid strings per query', 'sequence_counts': seq_groups,
+               'per_query': per_query, 'selected_cluster_hits': str(selected),
                'nr_database_letters': nr_letters, 'diamond_command': [str(x) for x in command],
                'representative_run': str(rep), 'full_run': str(full)}
     (out / 'complete.json').write_text(json.dumps(summary, indent=2) + '\n')

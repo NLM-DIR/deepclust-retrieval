@@ -1,5 +1,22 @@
 # Persistent caches, authentication and recovery
 
+## Cached nucleotide FASTA
+
+Store sequence files in BGZF. Plain FASTA is a run output. Keep protein-to-contig
+mappings, source IDs, coordinates and provider checksums when evicting sequence
+objects. Reuse the compressed file directly through its index. Cache relocation
+uses real paths recorded in the catalogue. HTSlib supplies `bgzip`.
+
+| Source | How sequence access works after eviction |
+|---|---|
+| IMG | Use the original scaffold export or authorized project-file download. Project FASTAs use BGZF and a GZI block index. Selected scaffolds use individually compressed BGZF records. |
+| MGV | Run `mgv_cache.py prepare --cache "$MGV_CACHE"` before cache-only extraction. The protein and contig metadata remain available. |
+| TOPAZ | Supply the assembly FASTA path. For a missing OSF assembly in the provider's `assemblies/` directory, the retriever uses the saved inventory, verifies the source size and SHA-256, and writes BGZF. |
+| MGnify | Processed assemblies and individual contig responses use BGZF. Protein-to-scaffold and length lookups use the metadata database independently. |
+| NCBI | Retrieve the nucleotide by accession directly. Results are written to the requested output. |
+
+
+
 For the JGI Globus route, see [authorization, staging, transfer monitoring and
 cache import](globus-jgi.md). A transfer task and a completed cache index are
 separate receipts.
@@ -39,10 +56,10 @@ The cache root is an explicit input. Its layout is:
 cache.sqlite                      project aliases, source files, full-contig byte locations
 protein_contig_mappings.sqlite     requested-protein relationships, independent of jobs
 scaffolds/sequences.sqlite         shared full-scaffold sequence index
-scaffolds/objects/<sha256>         verified canonical full-scaffold FASTA objects
+scaffolds/objects/<sha256>         BGZF records keyed by decoded FASTA checksum
 restoration_queue.sqlite          durable file/request states
-objects/<sha256>                  immutable verified source files
-projects/<project>/files/         links to source objects
+objects/<sha256>.bgz              verified project nucleotide BGZF; .gzi gives logical offsets
+project_files in cache.sqlite     project membership and exact file version
 partial/                          resumable source/ZIP transfers
 locks/                            source-object and retrieval locks
 catalogue/                        official inventory and audit receipts
@@ -50,8 +67,7 @@ metadata/                         general searchable IMG/GOLD snapshots
 credentials/                      private local credentials; never in Git
 ```
 
-Keep complete source bundles/assemblies and full-contig locations for future
-searches. The current batch mapper stores only requested-protein relationships;
+Keep project identifiers, mappings and full-contig locations through sequence eviction. The current batch mapper stores only requested-protein relationships;
 it does not build a project-wide gene index. Its mapping cache is separate from
 the shared nucleotide-object index. See the [current IMG procedure](img-scaffold-retrieval.md).
 Restoration and transfer are distinct steps. `RESTORED`/`READY` indicates provider
@@ -65,7 +81,7 @@ Direct download failures can fall back to JGI's official grouped ZIP endpoint.
 Only the exact expected member is copied; source hashes are verified afterward.
 Dynamic incomplete ZIP downloads restart; verified source objects are reused.
 
-Retain verified source files, provider inventories, accepted restoration requests,
+Retain provider inventories, accepted restoration requests,
 full-contig exports and contig byte locations. Cache acquisition and retrieval
 of a requested protein's parent are distinct operations. The downstream search
 is TBLASTN against full nucleotide contigs.
@@ -83,7 +99,7 @@ inventories can be public, while downloads require a valid JGI token. Normal
 IMG catalogue exports use an explicit browser cookie jar. Do not commit either.
 
 `jgi_token_refresh.py` uses the standard JGI OAuth refresh-token grant with a
-private state file and token-file destination. It imports a new login response
+private OAuth JSON file for both state and downloads, or separate state and token files. It imports a new login response
 only when explicitly requested, rotates private files atomically, renews before
 the earlier access/refresh expiry, and preserves manual token replacements.
 Access tokens alone cannot renew sessions. Device authorization and token

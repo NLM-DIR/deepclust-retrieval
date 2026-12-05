@@ -6,6 +6,30 @@ date: "1 December 2026"
 
 # Scope and outcome
 
+The compressed assembly cache is tested with two simultaneous readers, distinct
+contigs, a record spanning BGZF blocks, cache reuse after removal of the downloaded
+gzip, and the absence of a persistent uncompressed FASTA. A separate legacy-index
+fixture checks compatibility with existing uncompressed indexes; duplicate FASTA
+identifiers fail without deleting the source. These are local
+synthetic checks, not a live MGnify download or a benchmark of full assemblies.
+NCBI retrieval fixtures verify exact accession and length, and that an existing
+sequence is ignored in favor of a direct request without creating a nucleotide
+sequence cache. A two-protein batch fixture also checks that one shared contig
+appears once in the combined output. The internal and public error paths retain
+their original roles.
+
+Indexed BGZF reads were compared against the original IMG project FASTA,
+including byte ranges across blocks. The selected-scaffold tests exercise
+reopening the cache, duplicate publication, corrupted objects and conflicting
+sequences. The MGV adoption test checks the BGZF signature, decoded content,
+logical index and independent file storage. Each of six TOPAZ assemblies was
+compared with the decoded contents of a fresh, checksum-verified OSF download.
+
+The JGI tests cover full OAuth JSON, a bare token and a bearer-prefixed line,
+missing or malformed credentials, and refresh-token rotation in a single JSON
+file. A live account query and project-file request both returned HTTP 200
+with a full OAuth response supplied as the credential file.
+
 The configuration check uses the current operator's home directory when
 checking scripts for personal paths. It does not rely on a particular user's
 home path. The site-configuration changes were checked with the actual local

@@ -8,6 +8,7 @@ if __package__ in (None, ""):
 
 import fcntl
 import hashlib
+from scripts.deepclust.common.fasta_storage import open_source, write_record
 import io
 import json
 from pathlib import Path
@@ -64,11 +65,12 @@ class ScaffoldCache:
                 raise ValueError('Conflicting sequence for the same release/taxon/scaffold; use the correct release')
             path = self.root / 'objects' / object_sha
             if path.exists():
-                if hashlib.sha256(path.read_bytes()).hexdigest() != object_sha:
+                with open_source(path) as handle: data = handle.read()
+                if hashlib.sha256(data).hexdigest() != object_sha:
                     raise ValueError('Scaffold cache object checksum mismatch')
             else:
                 temp = path.with_suffix('.partial')
-                temp.write_bytes(content)
+                write_record(temp, content)
                 temp.replace(path)
             with self.db:
                 self.db.execute('INSERT OR IGNORE INTO records VALUES (?,?,?,?,?,?,?,?,?)',
@@ -103,7 +105,10 @@ class ScaffoldCache:
         result = []
         for scaffold, length, seq_sha, object_sha, source, evidence in rows:
             path = self.root / 'objects' / object_sha
-            content = path.read_bytes()
+            if not path.is_file():
+                continue
+            with open_source(path) as handle:
+                content = handle.read()
             if hashlib.sha256(content).hexdigest() != object_sha:
                 raise ValueError('Scaffold cache object checksum mismatch')
             records = list(fasta_records(io.StringIO(content.decode())))

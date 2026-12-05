@@ -41,9 +41,10 @@ def prepare_cached_plan_pair(cache, project, queue):
 
 def authenticate(path):
     os.chmod(path,0o600)
-    token=path.read_text().strip()
-    if not token or '\n' in token:raise ValueError('Invalid token file format')
-    return {'Authorization':token if token.startswith('Bearer ') else 'Bearer '+token,'Accept':'application/json'}
+    from scripts.deepclust.providers.img.jgi_token_refresh import access_token
+    token = access_token(path.read_text())
+    return {'Authorization': 'Bearer ' + token, 'Accept': 'application/json'}
+
 
 
 def connection(root):
