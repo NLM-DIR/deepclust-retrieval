@@ -197,5 +197,9 @@ if a.neighborhoods:
 t=t.replace('COG1061 domain maximum-score tree',a.cog_id+' '+a.sequence_kind+' maximum-score tree')
 t=t.replace('COG1061 maximum-score tree',a.cog_id+' maximum-score tree')
 t=t.replace('/ \\[COG1061 footprint .*$/','/ \\[COG\\d+ footprint .*$/')
+# The selected subtree is highlighted in the graph; do not create a path list in the sidebar.
+t=replace_once(t, '<h2>Tree path</h2><div id="pathStatus" class="info">Select at least two proteins, then click Find path.</div><div id="pathSteps"></div>', '')
+t=t.replace("document.getElementById('pathStatus')", "document.getElementById('loading')")
+t=t.replace("document.getElementById('pathSteps')", "document.createElement('div')")
 a.output.write_text(t)
 print(f'{n} proteins, {count} tree links; wrote {a.output} ({a.output.stat().st_size:,} bytes)')
