@@ -27,9 +27,9 @@ report accession-level misses. For COG trees and neighborhoods, use the
 tree data, paths, and analysis settings explicitly. Use the best-hit tree when
 requested; it is distinct from the FastME phylogram.
 
-## Compute location
+## Compute location and long-running processes
 
-Run on cbbdev12 unless the user explicitly requests a farm job. Do not submit work to the farm by default.
+Run on cbbdev12 unless the user explicitly requests a farm job. Do not submit work to the farm by default. Launch long-running processes with `nohup`, explicit durable log paths and a recorded PID, so they continue after the connection closes. Do not rely on a connection-owned foreground session; report the process, log and startup state.
 
 ## S_EVE motif-filtered trees
 

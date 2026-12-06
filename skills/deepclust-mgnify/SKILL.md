@@ -5,6 +5,10 @@ description: "Retrieve source nucleotide records from MGnify protein accessions 
 
 # MGnify retrieval
 
+## Long-running processes
+
+Launch long-running processes with `nohup`, explicit durable log paths and a recorded PID so they continue after the connection closes. Do not rely on a connection-owned foreground session. Run on cbbdev12 unless the user explicitly requests the farm.
+
 ## Explicit actions; no silent changes
 
 The user explicitly requires: **“nothing silent - everything should be explicit.”**
