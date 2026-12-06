@@ -2,6 +2,48 @@
 import csv,json,hashlib,re,subprocess,sys
 from pathlib import Path
 from Bio import SeqIO,Phylo
+
+def build_mgnify_extension(config_path):
+ """Add supplied proteins to an existing master alignment and rebuild its tree."""
+ from Bio.SeqRecord import SeqRecord
+ c=json.loads(Path(config_path).read_text());o=Path(c['output']);o.mkdir(parents=True,exist_ok=True)
+ old=list(SeqIO.parse(c['base_alignment'],'fasta'))
+ query=next(r for r in old if 'role=query' in r.description)
+ proteins=list(SeqIO.parse(c['mgnify_proteins'],'fasta'))
+ if len({r.id for r in proteins})!=len(proteins):raise ValueError('Duplicate MGnify accessions')
+ old_ids={r.id for r in old}
+ if any('Mgnify_'+r.id in old_ids or r.id in old_ids for r in proteins):raise ValueError('MGnify accession already in base alignment')
+ query_path=o/'master.faa';target_path=o/'new_mgnify_proteins.faa'
+ SeqIO.write([SeqRecord(query.seq,id=query.id,description='')],query_path,'fasta')
+ SeqIO.write([SeqRecord(r.seq,id='Mgnify_'+r.id,description='') for r in proteins],target_path,'fasta')
+ mm=c['mmseqs'];threads=str(c['threads']);query_db=o/'queryDB';target_db=o/'targetDB';result=o/'alnDB';msa=o/'msaDB'
+ commands=[[mm,'createdb',str(query_path),str(query_db)],
+  [mm,'createdb',str(target_path),str(target_db)],
+  [mm,'search',str(query_db),str(target_db),str(result),str(o/'work'),'-e','1e100','--max-seqs',str(len(proteins)),'--prefilter-mode','2','-a','1','--threads',threads],
+  [mm,'result2msa',str(query_db),str(target_db),str(result),str(msa),'--msa-format-mode','5','--filter-msa','0','--threads',threads],
+  [mm,'unpackdb',str(msa),str(o/'a3m_out'),'--unpack-name-mode','0','--unpack-suffix','.a3m']]
+ with (o/'mmseqs.log').open('w') as log:
+  for command in commands:subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
+ added=list(SeqIO.parse(o/'a3m_out'/'0.a3m','fasta'))
+ targets={'Mgnify_'+r.id:str(r.seq).upper() for r in proteins}
+ if not added or str(added[0].seq)!=str(query.seq) or {r.id for r in added[1:]}!=set(targets):raise ValueError('Alignment does not contain the requested targets')
+ rows=old+added[1:]
+ with (o/'query_anchored.a3m').open('w') as a,(o/'fasttree_input.faa').open('w') as tree_input:
+  for r in rows:
+   sequence=str(r.seq);projected=''.join(x for x in sequence if not x.islower())
+   if len(projected)!=len(query.seq):raise ValueError('Alignment width mismatch: '+r.id)
+   if r.id in targets and sequence.replace('-','').upper() not in targets[r.id]:raise ValueError('Aligned segment mismatch: '+r.id)
+   label=r.id+' source=MGnify NEW=1' if r.id in targets else r.description
+   a.write('>'+label+'\n'+sequence+'\n');tree_input.write('>'+r.id+'\n'+projected+'\n')
+ command=[c['fasttree'],'-nopr','-seed',str(c['seed']),str(o/'fasttree_input.faa')];commands.append(command)
+ with (o/'query_anchored.tree.nwk').open('w') as result,(o/'tree.log').open('w') as log:subprocess.run(command,stdout=result,stderr=log,check=True)
+ tree=Phylo.read(o/'query_anchored.tree.nwk','newick')
+ if {t.name for t in tree.get_terminals()}!={r.id for r in rows}:raise ValueError('Tree and alignment identifiers differ')
+ (o/'build_commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+
+if len(sys.argv)==3 and sys.argv[1]=='--mgnify':
+ build_mgnify_extension(sys.argv[2]);sys.exit(0)
+
 c=json.loads(Path(sys.argv[1]).read_text());o=Path(c['output']);prefix=c['prefix'];a=Path(c['first_directory']);b=Path(c['second_directory'])
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 canon=lambda x:x[3:] if x.startswith('NR_') else x[8:] if x.startswith('GenBank_') else x

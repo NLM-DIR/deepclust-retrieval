@@ -1,0 +1,9 @@
+{
+  "output": "/ABSOLUTE/PATH/TO/FRESH/OUTPUT",
+  "base_alignment": "/ABSOLUTE/PATH/TO/query_anchored.a3m",
+  "mgnify_proteins": "/ABSOLUTE/PATH/TO/hit_proteins.faa",
+  "mmseqs": "/ABSOLUTE/PATH/TO/mmseqs",
+  "threads": 8,
+  "fasttree": "/ABSOLUTE/PATH/TO/FastTree",
+  "seed": 42
+}
