@@ -1,6 +1,6 @@
 ---
 name: deepclust-retrieval
-description: Find DeepClust clusters, retrieve full protein clusters and source nucleotide contigs, reuse the persistent IMG/JGI project cache, and prepare representative sequence-search databases.
+description: Find DeepClust clusters, retrieve protein clusters and nucleotide contigs, prepare sequence-search databases, and build S_EVE motif-filtered alignments and trees.
 ---
 
 # DeepClust retrieval
@@ -26,6 +26,14 @@ report accession-level misses. For COG trees and neighborhoods, use the
 [COG workflow](../../docs/cog-mcp.md); supply the COG ID, sequences or existing
 tree data, paths, and analysis settings explicitly. Use the best-hit tree when
 requested; it is distinct from the FastME phylogram.
+
+## Compute location
+
+Run on cbbdev12 unless the user explicitly requests a farm job. Do not submit work to the farm by default.
+
+## S_EVE motif-filtered trees
+
+For the S_fiordicum_EVE (S_EVE) master alignment and tree, retain the master and include only protein rows whose query-projected positions 116–119 match `[^-]D[DN][^-]` (xD[DN]x; each x is a non-gap residue). Remove lowercase A3M insertions before reading query positions. Apply this rule to both existing and newly added proteins before rebuilding the full tree; record each row's motif decision. Do not treat absence of motif coverage as a pass. The 186-residue master's window is GDNQ. Reuse the existing S_EVE alignment, motif and tree scripts. This is specific to this project and does not change unrelated searches or query alignments.
 
 ## Explicit actions; no silent changes
 

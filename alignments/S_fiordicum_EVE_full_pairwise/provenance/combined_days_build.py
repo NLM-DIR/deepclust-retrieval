@@ -27,7 +27,20 @@ def build_mgnify_extension(config_path):
  added=list(SeqIO.parse(o/'a3m_out'/'0.a3m','fasta'))
  targets={'Mgnify_'+r.id:str(r.seq).upper() for r in proteins}
  if not added or str(added[0].seq)!=str(query.seq) or {r.id for r in added[1:]}!=set(targets):raise ValueError('Alignment does not contain the requested targets')
- rows=old+added[1:]
+ # S_EVE trees retain only proteins with the requested motif at master positions 116–119.
+ query_columns=''.join(x for x in str(query.seq) if not x.islower())
+ if query_columns[115:119]!='GDNQ':raise ValueError('Unexpected S_EVE master motif')
+ decisions=[];rows=[]
+ for r in old+added[1:]:
+  projected=''.join(x for x in str(r.seq) if not x.islower())
+  if len(projected)!=len(query_columns):raise ValueError('Alignment width mismatch: '+r.id)
+  window=projected[115:119]
+  keep=r.id==query.id or re.fullmatch(r'[^-]D[DN][^-]',window) is not None
+  decisions.append((r.id,window,int(keep)))
+  if keep:rows.append(r)
+ with (o/'motif_decisions.tsv').open('w') as f:
+  f.write('protein_id\taligned_positions_116_119\tretained\n')
+  for identifier,window,keep in decisions:f.write(f'{identifier}\t{window}\t{keep}\n')
  with (o/'query_anchored.a3m').open('w') as a,(o/'fasttree_input.faa').open('w') as tree_input:
   for r in rows:
    sequence=str(r.seq);projected=''.join(x for x in sequence if not x.islower())

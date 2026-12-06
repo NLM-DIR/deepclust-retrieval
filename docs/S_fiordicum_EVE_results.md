@@ -15,7 +15,7 @@ the linked subset directory guides.
 | Directory | Contents |
 |---|---|
 | [Final results](../alignments/S_fiordicum_EVE_full_pairwise/README.md) | Combined A3M, Newick, tree, full-alignment and intersection PNGs; per-protein memberships, scores, lineages and validation. Its README describes every immediate file. |
-| [MGnify extension](../alignments/S_fiordicum_EVE_full_pairwise/mgnify/README.md) | Full tree and alignment with 61 newly added MGnify proteins, their tree positions and protein/contig FASTAs. |
+| [MGnify extension](../alignments/S_fiordicum_EVE_full_pairwise/mgnify/README.md) | Motif-filtered full tree and alignment with two newly added MGnify proteins, motif decisions, positions and the two retained protein/contig FASTAs. |
 | [Gap-free GDNQ subset](../alignments/S_fiordicum_EVE_full_pairwise/gdnq_covered/README.md) | 1,851 proteins plus query; new FastTree and separate alignment/tree PNGs. |
 | [xD[DN]x motif subset](../alignments/S_fiordicum_EVE_full_pairwise/gdnq_exact/README.md) | 1,838 proteins plus query; updated in place from exact GDNQ, adding 106 proteins, with its own alignment/tree PNGs. |
 | [Provenance](../alignments/S_fiordicum_EVE_full_pairwise/provenance/README.md) | Analysis, plotting and report scripts, explicit configuration and NCBI search/validation records. Its README describes every file, required external inputs and publication instructions. |
