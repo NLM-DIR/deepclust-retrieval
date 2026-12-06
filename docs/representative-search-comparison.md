@@ -1,50 +1,111 @@
-# Comparing representative and full protein searches
+# Finding proteins and their source DNA through representative clusters
 
-This document describes the same evaluation for clustered protein databases: search their representatives, expand selected clusters, re-search the members, and compare the result with a direct full-database search. The comparison measures what the representative route recovers for a particular query and search configuration.
+The same search idea applies to DeepClust, MGnify, LOGAN and NCBI's ClusteredNR: search a set of cluster representatives, retrieve the members of promising clusters, and search those members against the query. The last step assigns a score to each member; it is what turns a cluster member into a reported query hit. The member's identifier can then be used to look for its original nucleotide record.
 
-## Database sources
+The four sources provide different files and identifier systems. A DeepClust cluster is not an MGnify90 cluster, even when they contain related proteins. NR is also an important distinction: **ClusteredNR** supplies protein cluster representatives and membership, while **NR** supplies nonredundant protein sequences and accessions. A direct search of NR is a separate search, not cluster expansion.
 
-| Source | Representative search | Cluster expansion | Full search | Status |
-|---|---|---|---|---|
-| DeepClust | DeepClust representative BLAST database | DeepClust member/cluster index and sequence Parquet | DeepClust full-member BLAST database | Existing workflows; see [evaluation procedure](../scripts/deepclust/README.md#evaluate-representative-search-plus-expansion) |
-| ClusteredNR / NR | ClusteredNR representative BLAST database | ClusteredNR SQLite membership metadata; retrieve member protein sequences from NR | Full NR BLAST database | Workflow under validation |
+## The shared workflow
 
-Additional databases can follow the same stages when their representative sequences, cluster memberships, member sequences, and full searchable database are available. Record each source release: a representative database, its membership metadata, and a full database may have different release dates.
+```mermaid
+flowchart LR
+    Q[Query protein FASTA] --> R[Search every representative volume]
+    R --> H[Select representative hits]
+    H --> C[Retrieve members of selected clusters]
+    C --> P[Retrieve complete member proteins]
+    Q --> S[Search retrieved members against query]
+    P --> S
+    S --> M[Map retained protein IDs to source DNA]
+    M --> N[Retrieve complete nucleotide records]
+```
 
-## Common procedure
+1. **Search the representatives.** Run the query against all volumes of the chosen representative database, using the same search settings across volumes. Combine the completed results. A hit identifies a cluster worth investigating; its alignment describes the representative, not every protein in its cluster.
+2. **Expand the selected clusters.** Use each representative's exact identifier as a cluster key. Retrieve the member identifiers and preserve the representative–member relationships. Fetch each cluster once even if it was selected by more than one query.
+3. **Retrieve complete protein sequences.** Look up the members in the source's sequence store. Write a protein FASTA and retain the member IDs and their cluster relationships. Report missing sequences instead of silently substituting another accession or release.
+4. **Search the members.** Search the retrieved proteins against the original query or queries. Use the resulting member alignments, rather than the representative's score, to decide which proteins meet the requested criteria. Record whether every retrieved member was searched against every query or only against the query that selected its cluster; these choices can produce different results.
+5. **Map proteins to DNA.** Use the official relationship for the protein's source to identify its original nucleotide record or records. One protein can have several source occurrences, and several proteins can come from the same contig. Preserve that many-to-many mapping, exact accession versions and evidence.
+6. **Retrieve nucleotide sequences.** Obtain the complete original contig or other explicitly identified source record, not just the protein-coding region. Report unresolved mappings and downloads separately from successful records. Reuse compatible shared caches where available.
 
-1. **Prepare one query and configuration.** Supply the query FASTA, database paths and releases, executable versions, farm resources, and output directory explicitly. Specify sensitivity, E-value, hit and HSP limits, ranking behavior, and any other relevant DIAMOND options. Do not silently apply coverage filters. Retain the standard 12 alignment columns plus `qlen`, `slen`, `qcovhsp`, and `scovhsp`.
-2. **Search representatives.** Search every representative database volume and validate completion of every shard before merging the results. Selected representative hits identify the clusters to expand. Their alignment scores describe the representatives, not their members.
-3. **Expand hit clusters.** Retrieve the membership of every selected cluster and the full amino-acid sequence of each listed member. Preserve the representative-to-member relationship and report missing membership or sequence records. Use batch operations and consolidated files rather than a file per protein.
-4. **Search expanded members.** Re-search the original query against the retrieved member sequences using the agreed search sensitivity, cutoff and output fields. Retain every reported member hit; do not assign the representative's score or E-value to its members.
-5. **Search the full database independently.** Search every full-database volume with the same query, sensitivity, cutoff and output fields. Confirm that every shard completed successfully before merging. Do not patch a full result with hits from a different run.
-6. **Compare results.** For each query, report hits common to both routes, full-search-only hits, and expanded-member-only hits. Preserve the raw accession-level comparison and separately compare complete protein sequences when different accessions may represent the same sequence. An unreported alignment is not evidence that no alignment exists; report unresolved retrievals and search limitations.
-7. **Record provenance.** Retain query identity, database and membership release information, executable and settings, complete shard receipts, expansion coverage, retrieved FASTA, search outputs, unresolved IDs, comparison counts, and runtime/resource measurements.
+The main outputs are the representative search rows, cluster membership, member-protein FASTA, member-search rows, protein-to-nucleotide mapping, nucleotide FASTA and a report of unresolved records. A FASTA record and a mapping row serve different purposes: the mapping explains which proteins belong to which nucleotide sequence, including cases where a record is shared.
 
-## Search-space size
+### A concrete MGnify example
 
-DIAMOND E-values depend on the search-space size. A volume or a selected-member subset is smaller than its full database, so using its native size changes the E-value for the same alignment. Choose and record the effective database size for each stage before running. For the requested ClusteredNR comparison, use the total residue count of the selected full NR release as `--dbsize` for all three searches. This keeps the statistical search-space setting consistent; it does not make the sequences or search heuristics identical.
+For the two-query `q.faa` search described in this project, the representative search returned **13 alignment rows**. Those selected clusters contained **157 distinct protein members**. Searching those members against both queries returned **68 alignment rows**, corresponding to **68 distinct target proteins** in this particular result: 66 rows for S_EVE and two for I_EVE. The other 89 retrieved members did not produce a reported alignment under those settings. The representative and member searches used an E-value threshold of 10, so these are permissive hits, not 68 established homologs.
 
-The existing DeepClust audit normally searches each original database with that database's full residue count and re-searches expanded members with the full-member database count. These choices must be reported rather than assumed to be identical to a ClusteredNR run.
+The later S_EVE tree used a separate motif rule at master positions 116–119. Two new MGnify proteins passed that rule. Lack of alignment coverage at the motif positions is not proof that the full protein lacks the motif or that the original search hit is false. I_EVE was retained as a query by explicit request, even though its alignment to S_EVE does not cover those positions. See the [alignment guide](../alignments/S_fiordicum_EVE_full_pairwise/mgnify/README.md) for that analysis; its motif rule is not a general search filter for the four databases.
+
+## Search settings and what they mean
+
+Use the same query sequences and explicit settings throughout a search: program and version, sensitivity, E-value threshold, reporting limits, ranking behavior, thread count, database release and output location. Retain the standard 12 tabular alignment fields together with query length, subject length, query coverage and subject coverage. Do not silently add a coverage cutoff. For example, an alignment row is an alignment or HSP; it is not automatically a distinct protein, cluster, genome or nucleotide record.
+
+DIAMOND E-values depend on the statistical database size. A single representative volume and a small member subset are not the size of the full collection. Set and record the intended effective database size for each stage; using the same full-collection size across comparable searches helps make the reported E-values interpretable. It does not make DIAMOND and NCBI BLAST scores identical, or make searches of different sequence collections equivalent.
+
+Searching representatives is efficient, but a cluster can contain a member that matches the query even when its representative does not. Such a cluster will not be expanded by this route. A direct search of every full-database volume is an **optional, independent comparison** when the user requests it and the database is available. It can measure missed and extra reported hits for that query and those settings. Do not patch together outputs from different runs or claim that the representative route is exhaustive without that evidence.
 
 ## DeepClust
 
-The existing workflow uses [`search_diamond_shards.py`](../search_diamond_shards.py) for the representative and full-member searches and [`LOGAN.expand_diamond_hit_clusters.py`](../scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py) for expansion. [`evaluate_representative_search.py`](../scripts/deepclust/search/evaluate_representative_search.py) can evaluate completed searches; its member-refinement step runs [`refine_expanded_hits.py`](../scripts/deepclust/search/refine_expanded_hits.py) to score expanded proteins against the original query. See the [detailed evaluation procedure](../scripts/deepclust/README.md#evaluate-representative-search-plus-expansion) for its inputs, validation, and limitations.
+DeepClust brings together proteins from several contributing collections. Its representative BLAST database and all-member database are separate assets; the same protein may also occur in a source-specific collection such as MGnify or NR.
 
-## ClusteredNR / NR
+**Representative search and expansion.** Search the configured representative BLAST volumes, for example with [`search_diamond_shards.py`](../search_diamond_shards.py). The hit's representative ID is the cluster key. [`LOGAN.expand_diamond_hit_clusters.py`](../scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py) uses the DeepClust cluster index and member-sequence Parquet to retrieve the selected clusters and their full amino-acid sequences. It retains the original hit fields and cluster/member identifiers. The index points to candidate Parquet row groups; an index lookup or representative hit alone is not a member alignment.
 
-The planned workflow will search the ClusteredNR representative database and query its companion SQLite metadata only for the hit representatives. The metadata lists member accessions and can contain multiple taxonomy rows for the same representative–member pair; expansion should retain each pair once. Retrieve listed members from the selected NR release and report records that are not available there. Identical-sequence accession aliases can be investigated through IPG when needed; they must not be silently assumed to be distinct sequences.
+**Member search.** Search the expanded sequences against the original query. The representative evaluation workflow calls [`refine_expanded_hits.py`](../scripts/deepclust/search/refine_expanded_hits.py) for this step; see the [procedure and configuration](../scripts/deepclust/README.md#evaluate-representative-search-plus-expansion). Preserve the original representative search, expansion and member re-search as separate results.
 
-The requested comparison uses DIAMOND `--ultra-sensitive` and E-value `0.01`, with up to 50 full-NR shard jobs running concurrently, eight CPU slots per job and a seven-day limit. Actual paths, scheduler settings, reporting limits, and search-space size must be supplied and recorded for each run. A batch expansion against real ClusteredNR and NR data retrieved all 1,895 listed member accessions in one tested cluster; the complete workflow remains under validation.
+**Protein-to-DNA mapping.** DeepClust member IDs carry source information, so mapping must go back to the relevant provider. For example, use MGnify metadata for a `Mgnify_` ID and NCBI's official protein links for an `NR_` ID; do not use one provider's mapping table for another provider's IDs. The mixed-provider [`retrieve_nucleotides.py`](../retrieve_nucleotides.py) accepts protein IDs and explicit provider/cache configuration. Its [workflow guide](workflow.md#protein-ids-to-nucleotide-fasta-in-one-command) explains the supported sources and outputs. Some sources provide a whole original scaffold, others a viral region or an original read; retain the record type and unresolved cases.
 
-[`clustered_nr_compare.py`](../scripts/deepclust/search/clustered_nr_compare.py) coordinates the representative and full searches and submits a dependent expansion and comparison job. Configure it using [the example](../config/clustered-nr-comparison.example.json) and two `search_diamond_shards.py` configurations. Set `effective_database_letters` in both shard configurations to the full NR residue count and set `scratch_root` to a writable location outside system temporary directories. It reports both exact accession-level overlap and overlap of complete amino-acid strings for each query. Expansion reports membership and NR retrieval failures rather than assuming release compatibility. SQLite must support the database schema (version 3.37 or newer).
+## MGnify
 
-```bash
-python scripts/deepclust/search/clustered_nr_compare.py submit --config /path/to/comparison.json
+The MGnify 2026_07 workflow uses **MGnify90** representatives and three separate release assets:
+
+| Asset | Purpose |
+|---|---|
+| `mgy_clusters.fa.gz` | Representative protein sequences, used to construct the searchable representative database. |
+| `mgy_cluster_seqs.parquet` | Representative-to-member identifiers. |
+| `mgy_protein_sequences.parquet` | Full MGnify protein identifiers and amino-acid sequences. |
+
+Search the representative database, then use the membership Parquet to retrieve every member of the selected clusters. Use the full protein-sequence Parquet to obtain their sequences and re-search that selected set. The full Parquet is a sequence table; it does not need to be converted into a full-release BLAST or DIAMOND database for this hierarchical workflow. [`search_selected_clusters.py`](../scripts/deepclust/providers/mgnify/search_selected_clusters.py) implements batch expansion and re-search. Its standard behavior associates members with the query that selected their representative; when every member must be searched and reported against every query, use a workflow that explicitly preserves all such cross-query hits.
+
+For nucleotide mapping, query the MGnify protein-to-scaffold metadata by the exact `MGYP` ID. The current 2026_07 two-table SQLite copy supports read-only batch lookups, but its full integrity/publication receipt remains pending; a successful diagnostic query does not replace that receipt. A link supplies source contig, assembly, length and pipeline information, not the DNA itself. Pipeline 5 analyses can provide an exact contig; older compatible analyses may require the processed assembly. Retrieve the full matching record and preserve multiple links and unresolved cases. Historical assembly-only matches are not complete contig mappings. The [MGnify database guide](mgnify-database-structure.md) gives the release assets, cache and lookup details.
+
+## LOGAN
+
+LOGAN's protein collection is derived from its **c1.0** contigs using Prodigal. The publisher's LOGAN50 representative files contain proteins marked complete by Prodigal and clustered at 50% identity. Human-associated and nonhuman-associated proteins and their mapping files are separate cohorts. Use the matching cohort and release at every stage. [LOGAN protein files and format](https://github.com/IndexThePlanet/Logan/blob/main/Proteins.md)
+
+**Representative database.** Search a completed sharded protein BLAST database built from the chosen LOGAN50 representative archive. The nonhuman archive is `logan50_c1.0_nonhuman_complete.fa.zst`. A filtered rebuild is required for the affected source archive; partial volume files are not a ready database. The original direct build encountered malformed FASTA records, so the approved rebuild streams records through a filter, sends rejected records and their reasons to separate files, and builds 4 GB BLAST volumes from accepted sequences. It accepts nonempty uppercase amino-acid records using `ACDEFGHIKLMNPQRSTVWYBXZJUO`, with at most one terminal `*`. It does not silently repair invalid records. Keep the source archive until the build and its validation complete; show the filename and obtain approval before deletion. The unfiltered streaming builder and its explicit arguments are in [`build_representative_blast.sh`](../scripts/deepclust/providers/logan/build_representative_blast.sh).
+
+**Cluster members and proteins.** A representative hit identifies the cluster. LOGAN publishes both cluster-to-protein and protein-to-cluster mappings, as well as full protein FASTA files. Use the cluster-to-protein mapping to list members and the matching protein sequence store to retrieve their amino-acid sequences. The publisher's indexed lookup script can retrieve selected cluster blocks; use the corresponding index and compressed file from the same cohort. Its output must be interpreted with the publisher's file format in mind. Re-search the recovered member proteins against the query and retain their own alignment scores.
+
+For the nonhuman cohort, the relevant published filenames are:
+
+- `logan50_c1.0_nonhuman_complete_cluster-to-protein.tsv.zst` and `logan50_c1.0_nonhuman_complete_cluster-to-protein.index.tsv`: representative-to-member mapping.
+- `logan_c1.0_nonhuman_proteins.fasta.zst` and `logan_c1.0_nonhuman_proteins.index.tsv`: source protein sequences grouped by cluster.
+
+With these matching files available locally, the publisher's script accepts a cluster identifier and the explicit paths to its index and compressed data:
+
+```sh
+sh "$QUERY_ZST" \
+  "$LOGAN_DATA/logan50_c1.0_nonhuman_complete_cluster-to-protein.index.tsv" \
+  "$LOGAN_DATA/logan50_c1.0_nonhuman_complete_cluster-to-protein.tsv.zst" "$CLUSTER_ID"
+
+sh "$QUERY_ZST" \
+  "$LOGAN_DATA/logan_c1.0_nonhuman_proteins.index.tsv" \
+  "$LOGAN_DATA/logan_c1.0_nonhuman_proteins.fasta.zst" "$CLUSTER_ID"
 ```
 
-The follow-up requires both merged searches to be complete and fails if an expansion or full-hit sequence is unavailable. Inspect its logs and missing-accession files before interpreting an incomplete run. No direct-search results are patched with hits from the expanded-member search.
+The first query returns membership rows; the second returns the cluster's FASTA records. For a batch, retrieve a selected cluster only once and retain the relationship between each query and the cluster it selected. Compare the retrieved protein IDs with the membership rows and report missing records.
 
-## Interpreting differences
+These are large assets; availability of the representative archive does not imply that the full membership and protein stores are already local. Do not claim cluster expansion is complete until the needed mappings and sequences have actually been recovered. The [publisher's indexed lookup script](https://github.com/RolandFaure/zstd_block_compress/blob/master/query_zst.sh) shows the supported file interface; use the appropriate published index for each file.
 
-A full-search hit can be absent from the representative route because its cluster's representative was not selected, its membership or sequence could not be retrieved, or its re-search did not report a qualifying alignment. Conversely, an expanded-member hit can be absent from the direct result because of differences in search space, heuristics, reporting limits, database releases or identifiers. Preserve evidence for each stage before attributing a cause. The comparison is specific to the query and settings; it does not establish a general sensitivity or biological accuracy for the database.
+**Source contigs.** LOGAN50 protein IDs encode an SRA run, contig number and protein number. [`retrieve_logan50_contigs.py`](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py) groups exact IDs by run, uses the corresponding original **c1.0** contig collection, reuses or constructs the shared nucleotide BLAST database, and extracts full matching contigs with `blastdbcmd`. Do not substitute a same-named contig from the later `c/` assembly: its sequence and coordinates can differ. Keep the protein-to-contig relationship in the output; the FASTA alone does not represent every protein association.
+
+## ClusteredNR and NR
+
+NCBI's ClusteredNR BLAST database uses representative accession versions as cluster identifiers. Its companion SQLite data and [NCBI's cluster tools](https://blast.ncbi.nlm.nih.gov/doc/blast-news/2023-BLAST-News.html#clusterednr-database-on-blast) list the members for a representative. Preserve accession versions; a metadata table may have multiple taxonomy rows for a representative–member pair, which are not necessarily separate proteins.
+
+Search ClusteredNR representatives, retrieve member accession versions for the selected clusters, and fetch the corresponding complete sequences from the selected NR release. Then search those member sequences against the original query. [`clustered_nr_compare.py`](../scripts/deepclust/search/clustered_nr_compare.py) coordinates representative and direct NR searches with a subsequent expansion and comparison; that full comparison is optional and its end-to-end workflow remains under validation. A direct full-NR search is useful when explicitly requested, but it is not required merely to obtain the hierarchical result.
+
+For source DNA, an NR protein accession can have more than one official nucleotide occurrence, especially for identical nonredundant proteins. Use NCBI's `coded_by` information and official Identical Protein Group (IPG) relationships, with ELink where appropriate; retrieve complete nucleotide accession/version records and preserve every supported mapping. Where the NIH internal route is authorized and available, the project also documents IPG and ID–GLink–ID mapping. A protein with no returned mapping, a suppressed protein, a failed request and a missing nucleotide sequence are different outcomes. The [NR source guide](providers.md) and [mixed-provider workflow](workflow.md#protein-ids-to-nucleotide-fasta-in-one-command) describe the public retrieval path.
+
+## Reading a result and reporting limits
+
+A useful report says how many representative rows and distinct clusters were selected, how many member accessions and full protein sequences were retrieved, how many query–member alignment rows were reported, and how many distinct proteins those rows represent. It then reports mapped proteins, distinct nucleotide records, multiple occurrences and unresolved cases. State whether the figures count rows, accessions, distinct complete sequences or contigs; these units are not interchangeable.
+
+Keep release names and original IDs with the results. If the nucleotide source has changed or an official mapping is unavailable, report that limitation rather than inferring a parent from a similar sequence. When comparing with a separate full search, report the query, database releases, settings and both directions of the difference. A missing reported alignment is not proof that no homolog exists.

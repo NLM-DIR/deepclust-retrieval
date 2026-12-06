@@ -24,7 +24,7 @@ cache contents are external inputs.
 - [Inside NCBI: cbbdev12 and installed DeepClust database paths](docs/getting-started.md#case-1-inside-the-ncbi-perimeter--cbbdev12-and-existing-databases) · [Outside NCBI](docs/getting-started.md#case-2-outside-the-ncbi-perimeter--connect-through-the-ncbi-gateway)
 - [Already installed Codex? Ask it to set up and use this repository](docs/getting-started.md#let-codex-perform-the-setup)
 - [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
-- [Compare representative and full searches across databases](docs/representative-search-comparison.md)
+- [Search representative clusters and retrieve proteins and source DNA](docs/representative-search-comparison.md)
 - [COG workflows: membership, trees and gene neighborhoods](docs/cog-mcp.md)
 - [BFVD v3: protein sequences, A20 hashes and clusters](docs/bfvd-v3.md)
 - [Check UniProt accession status in batches](docs/uniprot-accession-status.md)
