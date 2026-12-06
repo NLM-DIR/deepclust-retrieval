@@ -46,7 +46,7 @@ def hit_bit_scores(folder):
     scores[key]=value
  return scores
 
-def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None,figure_title=None,query_length=None,second_query=None,new_ids=None,render_dpi=None,show_new_column=None,source_caption=None,query_caption=None,subject_summary=None,source_flags=None):
+def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None,figure_title=None,query_length=None,second_query=None,new_ids=None,render_dpi=None,show_new_column=None,source_caption=None,query_caption=None,subject_summary=None,source_flags=None,show_new_label=True):
  from matplotlib.lines import Line2D
  from matplotlib.patches import Rectangle
  family_by_tip=family_by_tip or {};family_colors=family_colors or {};protein_names=protein_names or {};new_ids=new_ids or set();queries={x for x in (query_id,second_query) if x is not None}
@@ -65,7 +65,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  for t in tips:
   if t.name==query_id:label='▶ QUERY 1: '+t.name+' ◀'
   elif t.name==second_query:label='◆ QUERY 2 (motif exempt): '+t.name
-  else:label=('★ ' if 'R' in sets and t.name not in R else '')+('[NEW] ' if t.name in new_ids else '')+t.name+('  [GenBank]' if sets and t.name in C|N else '')
+  else:label=('★ ' if 'R' in sets and t.name not in R else '')+('[NEW] ' if show_new_label and t.name in new_ids else '')+t.name+('  [GenBank]' if sets and t.name in C|N else '')
   if t.name in display:label+=' — '+display[t.name]
   if protein_names.get(t.name):label+=' — '+protein_names[t.name]
   labels[t.name]=label;n=label.count('\n')+1;ys[t]=y+(n-1)/2;y+=n+.3
@@ -134,7 +134,7 @@ def main(config):
  c=json.loads(Path(config).read_text());o=Path(c['output']);p=c['prefix'];data=json.loads((o/'plot_data.json').read_text());rows=data['members'];queries={data['query1'],data.get('query2')}
  groups={k:{r['protein_id'] for r in rows if r['role']=='protein' and r[k]=='1'} for k in 'RDCN'}
  tree=Phylo.read(o/(p+'.tree.nwk'),'newick')
- draw_tree(tree,*(groups[k] for k in 'RDCN'),data['query1'],{r['protein_id']:r['display_taxonomy'] for r in rows if r['display_taxonomy']},[],o/(p+'.tree.png'),data['families'],c['family_colors'],{r['protein_id']:r['protein_name'] for r in rows if r['protein_name']},data['scores'],figure_title=c.get('figure_title','Combined days — first-query alignment; xD[DN]x, both queries retained'),query_length=data['query_length'],second_query=data.get('query2'),new_ids={r['protein_id'] for r in rows if r['new_day2']},render_dpi=c.get('render_dpi'),show_new_column=c.get('show_new_column'),source_caption=c.get('source_caption'),query_caption=c.get('query_caption'),subject_summary=c.get('subject_summary'),source_flags=c.get('source_flags'))
+ draw_tree(tree,*(groups[k] for k in 'RDCN'),data['query1'],{r['protein_id']:r['display_taxonomy'] for r in rows if r['display_taxonomy']},[],o/(p+'.tree.png'),data['families'],c['family_colors'],{r['protein_id']:r['protein_name'] for r in rows if r['protein_name']},data['scores'],figure_title=c.get('figure_title','Combined days — first-query alignment; xD[DN]x, both queries retained'),query_length=data['query_length'],second_query=data.get('query2'),new_ids={r['protein_id'] for r in rows if r['new_day2']},render_dpi=c.get('render_dpi'),show_new_column=c.get('show_new_column'),source_caption=c.get('source_caption'),query_caption=c.get('query_caption'),subject_summary=c.get('subject_summary'),source_flags=c.get('source_flags'),show_new_label=c.get('show_new_label',True))
  from combined_days_plot_alignment import append_alignment
  append_alignment(c,o)
 if __name__=='__main__':main(sys.argv[1])

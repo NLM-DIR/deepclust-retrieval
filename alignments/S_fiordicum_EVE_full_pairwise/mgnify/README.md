@@ -8,7 +8,7 @@ The newly added MGnify proteins have `Mgnify_` identifiers and a NEW marker. Pre
 
 | File | Contents |
 |---|---|
-| [query_anchored.tree.png](query_anchored.tree.png) | Full motif-filtered tree and master alignment. S_EVE is yellow; I_EVE is a purple diamond; the only flag column is NEW, marking the two added MGnify proteins. |
+| [query_anchored.tree.png](query_anchored.tree.png) | Full motif-filtered tree and master alignment. S_EVE is yellow; I_EVE is a purple diamond; the only flag column is NEW, marking the two added MGnify proteins with a square rather than a `[NEW]` label. |
 | [query_anchored.a3m](query_anchored.a3m) | Motif-filtered combined protein alignment and both query rows projected onto the S_EVE master. |
 | [query_anchored.tree.nwk](query_anchored.tree.nwk) | Freshly inferred 2,641-tip tree. |
 | [query_positions.tsv](query_positions.tsv) | Tree rows, master-position spans and motif coverage for S_EVE and I_EVE. |
@@ -25,4 +25,4 @@ The combined-day proteins and I_EVE were previously aligned to the 186-residue S
 python combined_days_build.py --mgnify /path/to/build-config.json
 ```
 
-The [existing tree and alignment plotting script](../provenance/combined_days_plot_tree.py) renders the tree and aligned master columns in tree order. Set `source_flags` to an empty list and `show_new_column` to true in its explicit configuration to display only the NEW marker. The position tables report rows in that same ladderized order.
+The [existing tree and alignment plotting script](../provenance/combined_days_plot_tree.py) renders the tree and aligned master columns in tree order. Set `source_flags` to an empty list, `show_new_column` to true and `show_new_label` to false in its explicit configuration to display only the NEW square. The position tables report rows in that same ladderized order.
