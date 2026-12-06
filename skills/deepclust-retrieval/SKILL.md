@@ -33,7 +33,7 @@ Run on cbbdev12 unless the user explicitly requests a farm job. Do not submit wo
 
 ## S_EVE motif-filtered trees
 
-For the S_fiordicum_EVE (S_EVE) master alignment and tree, retain the master and include only protein rows whose query-projected positions 116–119 match `[^-]D[DN][^-]` (xD[DN]x; each x is a non-gap residue). Remove lowercase A3M insertions before reading query positions. Apply this rule to both existing and newly added proteins before rebuilding the full tree; record each row's motif decision. Do not treat absence of motif coverage as a pass. The 186-residue master's window is GDNQ. Reuse the existing S_EVE alignment, motif and tree scripts. This is specific to this project and does not change unrelated searches or query alignments.
+For the S_fiordicum_EVE (S_EVE) master alignment and tree, retain the master and include only protein rows whose query-projected positions 116–119 match `[^-]D[DN][^-]` (xD[DN]x; each x is a non-gap residue). Remove lowercase A3M insertions before reading query positions. Apply this rule to both existing and newly added proteins before rebuilding the full tree; record each row's motif decision. Do not treat absence of motif coverage as a pass. The 186-residue master's window is GDNQ. When the user requests I_EVE itself as a second query, retain and label it explicitly even if its alignment does not cover the motif; the motif rule continues to apply to protein hits. Reuse the existing S_EVE alignment, motif and tree scripts. This is specific to this project and does not change unrelated searches or query alignments.
 
 ## Explicit actions; no silent changes
 

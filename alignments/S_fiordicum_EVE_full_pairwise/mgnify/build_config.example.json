@@ -5,5 +5,7 @@
   "mmseqs": "/ABSOLUTE/PATH/TO/mmseqs",
   "threads": 8,
   "fasttree": "/ABSOLUTE/PATH/TO/FastTree",
-  "seed": 42
+  "seed": 42,
+  "second_query_alignment": "/ABSOLUTE/PATH/TO/aligned_I_EVE.a3m",
+  "second_query_id": "I_unifasciatus_EVE"
 }

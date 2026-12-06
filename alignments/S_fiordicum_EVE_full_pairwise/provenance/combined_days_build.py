@@ -30,12 +30,16 @@ def build_mgnify_extension(config_path):
  # S_EVE trees retain only proteins with the requested motif at master positions 116–119.
  query_columns=''.join(x for x in str(query.seq) if not x.islower())
  if query_columns[115:119]!='GDNQ':raise ValueError('Unexpected S_EVE master motif')
+ second=[]
+ if c.get('second_query_alignment'):
+  second=[r for r in SeqIO.parse(c['second_query_alignment'],'fasta') if r.id==c['second_query_id']]
+  if len(second)!=1 or second[0].id in old_ids:raise ValueError('Expected one distinct second-query alignment')
  decisions=[];rows=[]
- for r in old+added[1:]:
+ for r in old+added[1:]+second:
   projected=''.join(x for x in str(r.seq) if not x.islower())
   if len(projected)!=len(query_columns):raise ValueError('Alignment width mismatch: '+r.id)
   window=projected[115:119]
-  keep=r.id==query.id or re.fullmatch(r'[^-]D[DN][^-]',window) is not None
+  keep=r.id==query.id or (second and r.id==second[0].id) or re.fullmatch(r'[^-]D[DN][^-]',window) is not None
   decisions.append((r.id,window,int(keep)))
   if keep:rows.append(r)
  with (o/'motif_decisions.tsv').open('w') as f:
@@ -46,7 +50,7 @@ def build_mgnify_extension(config_path):
    sequence=str(r.seq);projected=''.join(x for x in sequence if not x.islower())
    if len(projected)!=len(query.seq):raise ValueError('Alignment width mismatch: '+r.id)
    if r.id in targets and sequence.replace('-','').upper() not in targets[r.id]:raise ValueError('Aligned segment mismatch: '+r.id)
-   label=r.id+' source=MGnify NEW=1' if r.id in targets else r.description
+   label=(r.id+' source=MGnify NEW=1' if r.id in targets else r.id+' role=second_query' if second and r.id==second[0].id else r.description)
    a.write('>'+label+'\n'+sequence+'\n');tree_input.write('>'+r.id+'\n'+projected+'\n')
  command=[c['fasttree'],'-nopr','-seed',str(c['seed']),str(o/'fasttree_input.faa')];commands.append(command)
  with (o/'query_anchored.tree.nwk').open('w') as result,(o/'tree.log').open('w') as log:subprocess.run(command,stdout=result,stderr=log,check=True)
