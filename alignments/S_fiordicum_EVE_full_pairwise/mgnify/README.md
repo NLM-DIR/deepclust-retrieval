@@ -4,11 +4,11 @@ The S_EVE master alignment contains the combined S_EVE and I_EVE search proteins
 
 Protein rows are retained only when query-projected S_EVE master positions 116–119 match `xD[DN]x`, where each `x` is a non-gap residue. Of the 2,836 previously aligned protein sequences, 2,637 pass. Both new MGnify proteins pass with `GDNQ`. S_EVE is retained as the master. I_EVE is retained explicitly as the second query even though its alignment to S_EVE does not cover the motif positions; this exception does not apply to protein hits. The resulting freshly inferred tree has **2,641 tips**: 2,637 existing protein sequences, two new MGnify proteins and the two queries.
 
-The newly added MGnify proteins have `Mgnify_` identifiers and a NEW marker. Previously present proteins retain their existing labels; their S_EVE and I_EVE source memberships are described by the group table. MGYP008632802743 had the same full protein sequence as a previously aligned protein and was not added as a duplicate.
+The newly added MGnify proteins have `Mgnify_` identifiers and a NEW marker. Previously present proteins retain their existing labels. The figure shows only the NEW flag; S_EVE and I_EVE source memberships remain available in the group table. MGYP008632802743 had the same full protein sequence as a previously aligned protein and was not added as a duplicate.
 
 | File | Contents |
 |---|---|
-| [query_anchored.tree.png](query_anchored.tree.png) | Full motif-filtered tree and master alignment. S_EVE is yellow; I_EVE is a purple diamond; NEW marks the two added MGnify proteins. |
+| [query_anchored.tree.png](query_anchored.tree.png) | Full motif-filtered tree and master alignment. S_EVE is yellow; I_EVE is a purple diamond; the only flag column is NEW, marking the two added MGnify proteins. |
 | [query_anchored.a3m](query_anchored.a3m) | Motif-filtered combined protein alignment and both query rows projected onto the S_EVE master. |
 | [query_anchored.tree.nwk](query_anchored.tree.nwk) | Freshly inferred 2,641-tip tree. |
 | [query_positions.tsv](query_positions.tsv) | Tree rows, master-position spans and motif coverage for S_EVE and I_EVE. |
@@ -25,4 +25,4 @@ The combined-day proteins and I_EVE were previously aligned to the 186-residue S
 python combined_days_build.py --mgnify /path/to/build-config.json
 ```
 
-The [existing tree and alignment plotting script](../provenance/combined_days_plot_tree.py) renders the tree and aligned master columns in tree order. The position tables report rows in that same ladderized order.
+The [existing tree and alignment plotting script](../provenance/combined_days_plot_tree.py) renders the tree and aligned master columns in tree order. Set `source_flags` to an empty list and `show_new_column` to true in its explicit configuration to display only the NEW marker. The position tables report rows in that same ladderized order.
