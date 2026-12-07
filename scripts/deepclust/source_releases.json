@@ -62,6 +62,9 @@
   "merc_logan_tblastn.py": {
     "LOGAN_CONTIGS_BASE": "https://s3.amazonaws.com/logan-pub/c/"
   },
+  "retrieve_logan50_contigs.py": {
+    "LOGAN_CONTIGS_BASE": "https://logan-pub.s3.amazonaws.com/c1.0/"
+  },
   "check_logan_accessions.py": {
     "LOGAN_BASE": "https://s3.amazonaws.com/logan-pub"
   },

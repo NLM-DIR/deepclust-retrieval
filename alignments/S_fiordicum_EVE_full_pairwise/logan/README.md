@@ -1,0 +1,30 @@
+# S_EVE and I_EVE tree with LOGAN proteins
+
+The LOGAN50 nonhuman representative search returned 168 alignment rows and
+selected 139 clusters. Their indexed membership and protein frames yielded
+3,545 proteins. Re-search against both queries returned 905 alignment rows for
+803 protein IDs. These IDs contain 373 distinct complete protein sequences;
+four sequences already occur in the earlier combined or MGnify data, leaving
+369 new distinct candidates. Identical LOGAN sequences are represented by the
+lexicographically first accession; the group table preserves every hit ID.
+
+The existing master-alignment builder aligned the candidates to S_EVE with
+MMseqs2, retained only proteins with `xD[DN]x` at master positions 116–119,
+and rebuilt the full tree using FastTree 2.1.4 with `-nopr -seed 42`. Of the
+369 candidates, 269 passed and 100 did not. The 2,910 tips comprise 2,637
+previous proteins, two previously added MGnify proteins, 269 LOGAN proteins,
+and both queries. I_EVE is explicitly retained as a query despite its lack of
+motif coverage. The NEW square marks the two MGnify and 269 LOGAN additions.
+The E-value 10 search cutoff is permissive and does not itself prove homology.
+
+- [Tree and master alignment figure](query_anchored.tree.png)
+- [Query-anchored alignment](query_anchored.a3m)
+- [Newick tree](query_anchored.tree.nwk)
+- [LOGAN positions in tree order](logan_positions.tsv)
+- [Exact-sequence accession groups](logan_hit_sequence_groups.tsv)
+- [Motif decisions](motif_decisions.tsv)
+
+The 269 full LOGAN protein sequences and their full source contigs are saved
+separately outside this repository. Contig retrieval streams the original c1.0
+run archives and keeps a checkpoint and protein-to-contig mapping; its progress
+and completion must be checked independently of this tree.

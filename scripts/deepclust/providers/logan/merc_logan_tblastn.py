@@ -60,11 +60,13 @@ def fasta_records(path):
     if header is not None:yield header,''.join(sequence)
 
 
-def prepare_database(args,accession,timings):
+def prepare_database(args,accession,timings,*,contigs_base=None):
     stage_started=time.perf_counter()
     root=args.cache/accession;root.mkdir(parents=True,exist_ok=True)
     prefix=root/'db/contigs';receipt=root/'database.json'
-    url=source_setting(__file__,'LOGAN_CONTIGS_BASE')+f'{accession}/{accession}.contigs.fa.zst'
+    if contigs_base is None:
+        contigs_base=source_setting(__file__,'LOGAN_CONTIGS_BASE')
+    url=f'{contigs_base.rstrip("/")}/{accession}/{accession}.contigs.fa.zst'
     with (root/'database.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         if receipt.exists():

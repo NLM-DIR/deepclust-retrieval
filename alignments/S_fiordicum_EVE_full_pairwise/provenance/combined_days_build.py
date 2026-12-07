@@ -10,12 +10,13 @@ def build_mgnify_extension(config_path):
  old=list(SeqIO.parse(c['base_alignment'],'fasta'))
  query=next(r for r in old if 'role=query' in r.description)
  proteins=list(SeqIO.parse(c['mgnify_proteins'],'fasta'))
+ prefix=c.get('protein_id_prefix','Mgnify_');source=c.get('protein_source','MGnify')
  if len({r.id for r in proteins})!=len(proteins):raise ValueError('Duplicate MGnify accessions')
  old_ids={r.id for r in old}
- if any('Mgnify_'+r.id in old_ids or r.id in old_ids for r in proteins):raise ValueError('MGnify accession already in base alignment')
+ if any(prefix+r.id in old_ids or r.id in old_ids for r in proteins):raise ValueError('Protein accession already in base alignment')
  query_path=o/'master.faa';target_path=o/'new_mgnify_proteins.faa'
  SeqIO.write([SeqRecord(query.seq,id=query.id,description='')],query_path,'fasta')
- SeqIO.write([SeqRecord(r.seq,id='Mgnify_'+r.id,description='') for r in proteins],target_path,'fasta')
+ SeqIO.write([SeqRecord(r.seq,id=prefix+r.id,description='') for r in proteins],target_path,'fasta')
  mm=c['mmseqs'];threads=str(c['threads']);query_db=o/'queryDB';target_db=o/'targetDB';result=o/'alnDB';msa=o/'msaDB'
  commands=[[mm,'createdb',str(query_path),str(query_db)],
   [mm,'createdb',str(target_path),str(target_db)],
@@ -25,7 +26,7 @@ def build_mgnify_extension(config_path):
  with (o/'mmseqs.log').open('w') as log:
   for command in commands:subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
  added=list(SeqIO.parse(o/'a3m_out'/'0.a3m','fasta'))
- targets={'Mgnify_'+r.id:str(r.seq).upper() for r in proteins}
+ targets={prefix+r.id:str(r.seq).upper() for r in proteins}
  if not added or str(added[0].seq)!=str(query.seq) or {r.id for r in added[1:]}!=set(targets):raise ValueError('Alignment does not contain the requested targets')
  # S_EVE trees retain only proteins with the requested motif at master positions 116–119.
  query_columns=''.join(x for x in str(query.seq) if not x.islower())
@@ -39,7 +40,7 @@ def build_mgnify_extension(config_path):
   projected=''.join(x for x in str(r.seq) if not x.islower())
   if len(projected)!=len(query_columns):raise ValueError('Alignment width mismatch: '+r.id)
   window=projected[115:119]
-  keep=r.id==query.id or (second and r.id==second[0].id) or re.fullmatch(r'[^-]D[DN][^-]',window) is not None
+  keep=r.id==query.id or 'role=second_query' in r.description.split() or (second and r.id==second[0].id) or re.fullmatch(r'[^-]D[DN][^-]',window) is not None
   decisions.append((r.id,window,int(keep)))
   if keep:rows.append(r)
  with (o/'motif_decisions.tsv').open('w') as f:
@@ -50,7 +51,7 @@ def build_mgnify_extension(config_path):
    sequence=str(r.seq);projected=''.join(x for x in sequence if not x.islower())
    if len(projected)!=len(query.seq):raise ValueError('Alignment width mismatch: '+r.id)
    if r.id in targets and sequence.replace('-','').upper() not in targets[r.id]:raise ValueError('Aligned segment mismatch: '+r.id)
-   label=(r.id+' source=MGnify NEW=1' if r.id in targets else r.id+' role=second_query' if second and r.id==second[0].id else r.description)
+   label=(r.id+' source='+source+' NEW=1' if r.id in targets else r.id+' role=second_query' if second and r.id==second[0].id else r.description)
    a.write('>'+label+'\n'+sequence+'\n');tree_input.write('>'+r.id+'\n'+projected+'\n')
  command=[c['fasttree'],'-nopr','-seed',str(c['seed']),str(o/'fasttree_input.faa')];commands.append(command)
  with (o/'query_anchored.tree.nwk').open('w') as result,(o/'tree.log').open('w') as log:subprocess.run(command,stdout=result,stderr=log,check=True)

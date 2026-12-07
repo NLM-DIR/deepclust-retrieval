@@ -134,6 +134,16 @@ These are large assets; availability of the representative archive does not impl
 
 **Source contigs.** LOGAN50 protein IDs encode an SRA run, contig number and protein number. [`retrieve_logan50_contigs.py`](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py) groups exact IDs by run, uses the corresponding original **c1.0** contig collection, reuses or constructs the shared nucleotide BLAST database, and extracts full matching contigs with `blastdbcmd`. Do not substitute a same-named contig from the later `c/` assembly: its sequence and coordinates can differ. Keep the protein-to-contig relationship in the output; the FASTA alone does not represent every protein association.
 
+When explicitly requested, the same script's `--stream` mode reads each original
+c1.0 compressed run archive over HTTPS and decompresses it as a stream. It saves
+only selected full contigs to a resumable SQLite checkpoint, then writes one FASTA
+and a protein-to-contig table. It checks source response length, selected IDs,
+and records the source ETag; it does not write the downloaded archive or build
+per-run databases. Supply `--cache`, `--checkpoint`, `--fasta`, and `--mapping`
+explicitly, and provide exact LOGAN protein IDs on standard input. This mode is
+for a user-authorized streaming retrieval; the default remains the shared BLAST
+cache workflow. A partially completed checkpoint is not a completed FASTA.
+
 ## ClusteredNR and NR
 
 NCBI's ClusteredNR BLAST database uses representative accession versions as cluster identifiers. Its companion SQLite data and [NCBI's cluster tools](https://blast.ncbi.nlm.nih.gov/doc/blast-news/2023-BLAST-News.html#clusterednr-database-on-blast) list the members for a representative. Preserve accession versions; a metadata table may have multiple taxonomy rows for a representative–member pair, which are not necessarily separate proteins.

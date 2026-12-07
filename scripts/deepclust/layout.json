@@ -189,6 +189,7 @@
   "retrieve_img_requested_contigs.py": "providers/img/retrieve_img_requested_contigs.py",
   "retrieve_merc_contigs.py": "providers/logan/retrieve_merc_contigs.py",
   "retrieve_indexed_clusters.py": "providers/logan/retrieve_indexed_clusters.py",
+  "retrieve_logan50_contigs.py": "providers/logan/retrieve_logan50_contigs.py",
   "retrieve_metaclust_contigs.py": "providers/metaclust/retrieve_metaclust_contigs.py",
   "retrieve_metaeuk_contigs.py": "providers/metaeuk/retrieve_metaeuk_contigs.py",
   "retrieve_mgnify_contigs.py": "providers/mgnify/retrieve_mgnify_contigs.py",
