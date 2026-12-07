@@ -5280,541 +5280,541 @@ GIANHLDYEKWNNHQRYQSTEPVFTVMGKFLGYPNLIARTHEFFEKSFIYHGGR-ADLMKISNGNIVNkDPSKMVCWQGQ
 ---------------------------------------------------------------------------WSGHLGGMEGLRQKGWTLFTVCEIDDVMSEYDYDFYLMGQGDNQI------------------------------------------------------------------
 >I_unifasciatus_EVE role=second_query
 ----------------------------QIFGVGEAFHAYWSYMKNSLICVSPQYCTPEGVTKENRMNPPESDTLWYSQIVGTEGHQ---------------------------------------------------------------------------------------------------
->ERR103043_78327_1 source=LOGAN NEW=1
+>ERR103043_78327_1 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=The genome sequence of the murine whipworm Trichuris muris
 ----NLDFEKWNLNwRRESMCGTLEFLD-NLFGTPGLFAYTHEFFHSALFYLVSRYCVPEGLTKDNRMNPPASATVWYEDGSGKEGIRQKGWTLATVGALLLVESITGVFGTITGQGDNQV------------------------------------------------------------------
->SRR11565175_757538_1 source=LOGAN NEW=1
+>SRR11565175_757538_1 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Metatranscriptome of soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_RNA_184
 -----IDFSRWNLNWRDQAIGPIGHRLDQIYGTEGLFT-YAHEFFSSAMILLRMGSTPPeGLTNENRLNPPESDTLWYNHDGGFEGIVQKPWTCATIADVHMALWPLGLNYRIIGQGDNQVCVVDIPTGKMSE------------------------------------------------------
->ERR279688_1970_3 source=LOGAN NEW=1
+>ERR279688_1970_3 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=Trichuris_muris_transcriptomics
 -VVINIDFEKWNLNWRAESMQgTLEFLD-CVFGTPGLYTYSHEFFYSSMFHLVSRYKFPPNINEENRHLPPQSDILWYEDGSGKEGIRQKGWTLATVGALLYVETLTGVYGTITGQGDNQV------------------------------------------------------------------
->SRR3107824_2_2 source=LOGAN NEW=1
+>SRR3107824_2_2 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Raw sequence reads
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQCPRKVCN------------------------------------------------------------
->SRR22244171_2269_1 source=LOGAN NEW=1
+>SRR22244171_2269_1 source=LOGAN NEW=1 ENA_sample_organism=Vitis; ENA_study=Metagenomic analysis of ampelographic collections of Dagestan revealed the presence of two novel grapevine viruses
 -----IDLSRWNLRWRALAVEPVARTLNDMFGTPGIFDFVHEFFSSSMILVRVNDLEPPGITEER---PPESDLLWYDHMGGFEGICQKLWTICTYSMVSIAVTPLPISFTLLGQGDNQilsiITSKDSSKTDAQVLRELRDEVTTRVARTCASVNQEVKPEECL-------------------------
->SRR14039607_210475_1 source=LOGAN NEW=1
+>SRR14039607_210475_1 source=LOGAN NEW=1 ENA_sample_organism=sediment metagenome; ENA_study=RNA Virome Composition is Shaped by Sampling Ecotype
 -----IDLSRWNLRWRAMAVNPVARTLNDMFGVVGIFDFCHEFFSKAMILVRVADCRPEGI---EKEDPPESELLWYNHMGGFEGICQKLWTICTYSMVALALHDMPLSYILLGQGDNQilsvLTSRDPLRSEKEVLTTLRDAITERVSAICRSVNQIVKPEECL-------------------------
->SRR24565809_1364_1 source=LOGAN NEW=1
+>SRR24565809_1364_1 source=LOGAN NEW=1 ENA_sample_organism=plant metagenome; ENA_study=Metatranscriptomes of peat moss microbial communities
 ----NLDFFKWNLmwrNESTAPT--FNLLDG-FFGLPGLYTETHKFFESCMMYLVSHEFPPSSLNNSTRQNPPPCETLWYDHKGGIEGLRQKGWTLATIGILLCTELRTGVSGTITGQGDNQvivakftIPYQNCSRDEYVlnHRLELEQRIKDYLAELeivSTGMGMPIKMEE---------------------------
->SRR7621137_16_1 source=LOGAN NEW=1
+>SRR7621137_16_1 source=LOGAN NEW=1 ENA_sample_organism=Tai Forest ebolavirus; ENA_study=Deep sequencing and analysis of filovirus samples
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVRNLFNWMHYTIPQCYIHVSDYYNPPHGVSLENRENPPEGPSSYRGHLGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQCitvlsvfpletesSEQELSSEDNAAR--VAASLAK-VTSACG-------------------------------------
->SRR13452103_12973_1 source=LOGAN NEW=1
+>SRR13452103_12973_1 source=LOGAN NEW=1 ENA_sample_organism=Sepiella maindroni; ENA_study=Transcriptome anaysis of Sepiella maindroni
 -IANHMDYEKWNNHQRYESTCDVFRVMGQLFGLNNLFTLTHQIFQRSWIYYGDR-ADLIRITGDEISSPPHQLVAWNGQDGGLEGLRQKGWCLNCLLMIELESTERNTKVNSLAQGDNQVVITKYYLADH--------------------------------------------------------
->SRR1972806_47_1 source=LOGAN NEW=1
+>SRR1972806_47_1 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR7976667_57938_3 source=LOGAN NEW=1
+>SRR7976667_57938_3 source=LOGAN NEW=1 ENA_sample_organism=freshwater sediment metagenome; ENA_study=Metatranscriptome of soil microbial communities from meander-bound floodplain in the East River, Colorado, USA - East River metaT ERMLT660_2_16_1Ra
 -----VDFSRWNLVWRKRNVHPIGRRINAIYGTPGLFDYTHEFFSESL--CNLRLQGlpPPGLTAENRLNPPTSSRVWTGHEGGFEGISQKPWTACTTAMIHSALWGLGIPYRVLGQGDNQIVELQVfknqgeDNMNYHDRVRNLTHMAKDcLAEAADKQGHEVKPEE---------------------------
->SRR12689979_6_10 source=LOGAN NEW=1
+>SRR12689979_6_10 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Remdesivir targets a structurally analogous region of the Ebola virus and SARS-CoV-2 polymerases
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR1930020_1_1 source=LOGAN NEW=1
+>SRR1930020_1_1 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHISDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR22390814_2554_7 source=LOGAN NEW=1
+>SRR22390814_2554_7 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Linked variations in the Ebola virus polymerase are associated with organ specific phenotypes
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR1553418_1_9 source=LOGAN NEW=1
+>SRR1553418_1_9 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR1930001_3_1 source=LOGAN NEW=1
+>SRR1930001_3_1 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR3152950_1_1 source=LOGAN NEW=1
+>SRR3152950_1_1 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR3152953_0_2 source=LOGAN NEW=1
+>SRR3152953_0_2 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR3152990_0_9 source=LOGAN NEW=1
+>SRR3152990_0_9 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHISDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR3152954_0_1 source=LOGAN NEW=1
+>SRR3152954_0_1 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR10307580_9_4 source=LOGAN NEW=1
+>SRR10307580_9_4 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Variation around the dominant viral genome sequence contributes to viral load and outcome in patients with Ebola virus disease
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR22390947_692_3 source=LOGAN NEW=1
+>SRR22390947_692_3 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Linked variations in the Ebola virus polymerase are associated with organ specific phenotypes
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR3153000_0_2 source=LOGAN NEW=1
+>SRR3153000_0_2 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR1972615_29_1 source=LOGAN NEW=1
+>SRR1972615_29_1 source=LOGAN NEW=1 ENA_sample_organism=Zaire ebolavirus; ENA_study=Zaire ebolavirus Genome sequencing
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR10307521_784_1 source=LOGAN NEW=1
+>SRR10307521_784_1 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Variation around the dominant viral genome sequence contributes to viral load and outcome in patients with Ebola virus disease
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRNNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR10083444_0_9 source=LOGAN NEW=1
+>SRR10083444_0_9 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Implementation of Genomic Variant Calling Using GATK4, SPARK, WDL, CROMWELL and DOCKER Over Simulated Ebola NGS Dataset.
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRDNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR10083445_3_2 source=LOGAN NEW=1
+>SRR10083445_3_2 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Implementation of Genomic Variant Calling Using GATK4, SPARK, WDL, CROMWELL and DOCKER Over Simulated Ebola NGS Dataset.
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRDNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR9016309_23356_2 source=LOGAN NEW=1
+>SRR9016309_23356_2 source=LOGAN NEW=1 ENA_sample_organism=leaf litter metagenome; ENA_study=Metatranscriptome of plant litter microbial communities from East Loma Ridge, Irvine, California - P3 T24
 -----IDLSRWNLRWRAMSVNPVARTLNDMFGVVGIFDFVHEFFAKSLILVRVQELEPAGI---DKEHPPESDLLWYNHLGGFEGICQKLWTICTYSMVAIAVSPLPISYVLVGQGDNQIlsitTSKDPLRSAYETLSELREEVTRRVSETCASVNQEVKPEECL-------------------------
->SRR10083440_0_4 source=LOGAN NEW=1
+>SRR10083440_0_4 source=LOGAN NEW=1 ENA_sample_organism=Ebola virus; ENA_study=Implementation of Genomic Variant Calling Using GATK4, SPARK, WDL, CROMWELL and DOCKER Over Simulated Ebola NGS Dataset.
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRDNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR1735728_7807_1 source=LOGAN NEW=1
+>SRR1735728_7807_1 source=LOGAN NEW=1 ENA_sample_organism=Macaca fascicularis; ENA_study=Next generation sequencing reveals a controlled immune response to Zaire Ebola virus challenge in cynomolgus macaques immunized with VSV?G/ZEBOVgp
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRDNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR13486579_34199_4 source=LOGAN NEW=1
+>SRR13486579_34199_4 source=LOGAN NEW=1 ENA_sample_organism=Mus musculus; ENA_study=RNAseq analysis of CC F2 female mice after infection with Ebola virus
 ------DLEKYNLAFRYEFTAPFIEYCNRCYGVKNVFNWMHYTIPQCYMHVSDYYNPPHNLTLENRDNPPEGPSSYRGHMGGIEGLQQKLWTSISCAQISLVEIKTGFKLRSAVMGDNQ-------------------------------------------------------------------
->SRR11679700_39313_5 source=LOGAN NEW=1
+>SRR11679700_39313_5 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Metatranscriptome of forest soil microbial communities from the Harvard Forest LTER site, Massachusetts, United States - Harvard_soil_liu_14
 -----IDFESWNLAWEEKSVAPIGARQDQIFGEPGTYTFVHEFFKNSLINVRVDGVVPPGLTKENMDSPPESDLLWYNHIGGFEGISQKLWTSATIGMIHWALWDLGIDYALSGQADNQvITLTVRYPNDIRDEnktgfiRTLVRKVKRQLATRCQKLGQIIKEEECIQSTS---------------------
->DRR127242_124416_1 source=LOGAN NEW=1
+>DRR127242_124416_1 source=LOGAN NEW=1 ENA_sample_organism=insect gut metagenome; ENA_study=Cockroach symbiont sequencing
 -----LDYSSWNIRWNWQGTHGVFSLIDELFGTPHLYTYTHEFFEDCLVYLSSSLNPPKTLTKENREDPPAeDGHILYNHTGGFEGLRQKGWTVATIAMIELAFLLSGTSGVITGQGDNQMIKLD--------------------------------------------------------------
->ERR4329576_9815_1 source=LOGAN NEW=1
+>ERR4329576_9815_1 source=LOGAN NEW=1 ENA_sample_organism=plant metagenome; ENA_study=Large-scale transcriptomics to dissect two years of life of a fungal phytopathogen in interaction(s) with its host plant
 -----IDFSKWNTMWRAETVHPIGRRMDQLYGKSGVFSVVHDFFESSLCLLRLPDYPPDHLTESNRHNPPEGRSLWYGHKGGFEGIAQKLWTACTVALIHMSLWEMGLSYRIIGQGDNQVCIVDvyvpSNLSEdqiKAHVRNIVDNASRNIADVSKTVGQEVKPEE---------------------------
->ERR4329588_75190_3 source=LOGAN NEW=1
+>ERR4329588_75190_3 source=LOGAN NEW=1 ENA_sample_organism=plant metagenome; ENA_study=Large-scale transcriptomics to dissect two years of life of a fungal phytopathogen in interaction(s) with its host plant
 -----IDFSKWNTMWRAETVHPIGRRMDQLYGKSGVFSVVHDFFESSLCLLRLPDYPPDHLTESNRHNPPEGRSLWYGHKGGFEGIAQKLWTACTVALIHMSLWEMGLSYRIIGQGDNQVCIVDvyvpSNLSEdqiKAHVRNIVDNASRNIADVSKTVGQEVKPEE---------------------------
->ERR2744267_6578_1 source=LOGAN NEW=1
+>ERR2744267_6578_1 source=LOGAN NEW=1 ENA_sample_organism=Nicrophorus vespilloides; ENA_study=Eukaryotic and Prokaryotic RNAseq of untended mouse carcass samples and mouse carcass samples tended by the beetle Nicrophorus vespilloides.
 -----VDLTRWNLRWHPEPINPIGYDLEDMFGLPGVYTAVHFFFRSCMILVRVAACEPEEINLPH---PKETSLLWYDHEVGFEGIAQKLWTCATYSMIDLGL--RGFTGRYYLIgqGDNQiiLTTIDCaGVVDRQEFLqTMSERVAQNINDECLKVGQEAKPDECL-------------------------
->SRR13871697_17036_1 source=LOGAN NEW=1
+>SRR13871697_17036_1 source=LOGAN NEW=1 ENA_sample_organism=Varroa destructor; ENA_study=Apis mellifera Apis cerana Varroa destructor clean sequence reads
 ------DLSRWNLRWRALTVHMVGDVVDDIFGLRGVFTFVHEFFAECLIMVRVPEIRPPGVELET---PPESPTLWYDHVGGFEGITQKLWSACTYSMVDLALHGLAVSYVLIGQGDNQVlaitAERPVNSTPQEIARYYCSVIMKRLDEECKKTNQNLKPEECL-------------------------
->SRR24154933_1359_4 source=LOGAN NEW=1
+>SRR24154933_1359_4 source=LOGAN NEW=1 ENA_sample_organism=metagenome; ENA_study=Lichina pygmaea metatranscriptome
 -----IDFSRWNLYWRAETVHPIGRRMDQMYGKEGVFSVVHDFFKESM--CLLRLPDYPPDFLDrsTRRAPPEGRTLWYGHQGGFEGIAQKLWTSCTIALIHTALWPLGLSYKIIGQGDNQVCILDCYvprelTTDQssAHVRSLVEKAAKSISEVSKTMGHTVKLEE---------------------------
->ERR103043_181153_2 source=LOGAN NEW=1
+>ERR103043_181153_2 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=The genome sequence of the murine whipworm Trichuris muris
 -----IDFEKWNLRWRESTTQGIFEMVDRLFDTPHLYTFSHEFFRRSMFYLVSRLCPPGGVSRDNRSNPPASDTVWYDDESGKEGIRQKGWT----MITISTLIYVGlITGTPSIItgqGDNQV------------------------------------------------------------------
->SRR7007219_37679_2 source=LOGAN NEW=1
+>SRR7007219_37679_2 source=LOGAN NEW=1 ENA_sample_organism=freshwater sediment metagenome; ENA_study=Metatranscriptome of groundwater sediment microbial communities from an aquifer in East River, Colorado, USA - PLM0_5
 ----------------------------QIFGVIALFTYIHQYFKESMINVRVRGFVPDGLAEGNRLHPPESDLLWYDHLAGFEGIAQKLWTLLTAAMIHSILWPLGLDYIITGQGDNQV------------------------------------------------------------------
->SRR15257194_126268_1 source=LOGAN NEW=1
+>SRR15257194_126268_1 source=LOGAN NEW=1 ENA_sample_organism=Callophrys augustinus croesioides; ENA_study=Genomics-guided refinement of butterfly taxonomy
 ----NLDLSKWNQLQRNDFNKHVFIELDRLHGRKNLYSDSHYWFNRCIVLLGSRL-TPPKIGINGEPE-PGDFCN-YDQFGGFEGMRQKAWTLTTIMIIKLALEDCNLEGETMGQADNQVVH----------------------------------------------------------------
->SRR14710916_259312_5 source=LOGAN NEW=1
+>SRR14710916_259312_5 source=LOGAN NEW=1 ENA_sample_organism=termite gut metagenome; ENA_study=Gut metagenomes from 48 lower and higher termites
 ----HIDFSNWNTGHTRPLTEPFFTVFDQLFGTPGLFFNTHWFFEQCIVIMASYLNPPPTLFSSREGDPPACNEIWYNHTGGFEGLRQKGWTIITIALLLYVESLTGMKSYILGQGDNQV------------------------------------------------------------------
->ERR3442100_2_2 source=LOGAN NEW=1
+>ERR3442100_2_2 source=LOGAN NEW=1 ENA_sample_organism=Mus musculus; ENA_study=Single-cell RNA-seq (smartseq2) of mouse T cells during N.Brasiliensis infection, and RORA KO
 -----IDFSKWNTMWRAETVHPIGRRMDQLYGKPGVFSVVHDFFESSMCLLRLPEYPPDHLTAANRSDPPEGRSLWYGHKGGFEGIAQKLWTACTVALVHMSLWEMGLSYRIIGQGDNQVCIVDiyippgLSEEDIQTHVrDIVDKAALNISKVSQTVGQEVKTEE---------------------------
->SRR14039562_77398_1 source=LOGAN NEW=1
+>SRR14039562_77398_1 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=RNA Virome Composition is Shaped by Sampling Ecotype
 ----------------------------QIHGTSSLFTFIHQFFNEAMINVRVDGFIPDGLTVLTRESPPESPLLWYGHHSGFEGIAQKLWTAATAAMIHSVLWPMGLDYSISGQGDNQM------------------------------------------------------------------
->SRR10393244_28164_1 source=LOGAN NEW=1
+>SRR10393244_28164_1 source=LOGAN NEW=1 ENA_sample_organism=plant metagenome; ENA_study=Metatranscriptome of Populus detached leaves inoculated with Melampsora medusae f. sp. deltoidae from Quebec, Canada - MmdJ4J
 -----VDLSRWNLRWRELTVHLVGSDLNDIFGTPNVFTTVHTFFEKSLIVVRVADLEPPGV---HDETPPESDLLWYNHKGGFEGIAQKMWTACTYSMIDLALAPFNASYTLIGQGDNQVismrVKRDLMSTEKDQLYALRSQVTERIAHQCSLVNQEVKPEECL-------------------------
->SRR12381746_32348_2 source=LOGAN NEW=1
+>SRR12381746_32348_2 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=The effect of environmental stress on ageing in Cryptotermes secundus
 -VLDHIDFSNWNVGHTRPITAVFFKVIDKLFGTPGLYENTHWFFEQCLVVLASHLNPPPTILTCKSGDPPACNEVWYNHAGGFEGLRQKGWTIITIAMLLYVEHLIGMKSYIIGQGDNQVCKVLIPVPEEYESVenylALGgddlenkiQLFLKTLTDVATDLGLMVKPDE---------------------------
->SRR12381745_7534_1 source=LOGAN NEW=1
+>SRR12381745_7534_1 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=The effect of environmental stress on ageing in Cryptotermes secundus
 -VLDHIDFSNWNVGHTRPITAVFFKVIDKLFGTPGLYENTHWFFEQCLVVLASHLNPPPTILTCKSGDPPACNEVWYNHAGGFEGLRQKGWTIITIAMLLYVEHLIGMKSYIIGQGDNQVCKVLIPVPEEYESVenylALGgddlenkiQLFLKTLTDVATDLGLMVKPDE---------------------------
->SRR1636584_0_3 source=LOGAN NEW=1
+>SRR1636584_0_3 source=LOGAN NEW=1 ENA_sample_organism=Orthomarburgvirus marburgense; ENA_study=Marburg marburgvirus strain:Angola Transcriptome or Gene expression
 ------DLEKYNLAFRYEFTRHFIDYCNRCYGVKNLFDWMHFLIPLCYMHVSDFYSPPHCVTEDNRNNPPDCANAYHYHLGGIEGLQQKLWTCISCAQITLVELKTKLKLKSSVMGDNQCITTlslfpvDA-PNDYQENEAelNAARVAVELAITTGYSGIFLKPEE---------------------------
->SRR13364002_375035_1 source=LOGAN NEW=1
+>SRR13364002_375035_1 source=LOGAN NEW=1 ENA_sample_organism=Diabrotica undecimpunctata howardi; ENA_study=Diabrotica undecimpunctata howardi Raw sequence reads
 -----IDFKSWNIHWQYASTYEIFKCFDDLFGTPSLYTYSHIFFEQALVTISSRYNPPYTLTTEGGYNhrktekPESCELLWYNHSGGFEGIRQKGWTVITIVLLLMVELETGIKCFIIGQGDNQLLKLMLPTKSY--------------------------------------------------------
->SRR15808433_85828_1 source=LOGAN NEW=1
+>SRR15808433_85828_1 source=LOGAN NEW=1 ENA_sample_organism=plant metagenome; ENA_study=Drought stress in Picea abies - Heterobasidion parviporum pathosystem
 -----VDLSRWNLRWRASAVDPVGRSLNDMFGVVGVF-DYCHTFFASCMIC-VRVGDlrPEGI---ERPHPPESDLLWYNHLGGFEGICQKLWTICTYSMISLAINDLPLGFTLIGQADNQVLSlvTARKSNKTAEEILVAlrDQVVHRVSSQCARVNQEVKEEECL-------------------------
->ERR274442_18365_1 source=LOGAN NEW=1
+>ERR274442_18365_1 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=The genome sequence of the murine whipworm Trichuris muris
 ----------------------------------------------------SRYRFPPGVTQGNRLNPLESAYIWYQDSSGKEGIRQKGWTLATVGGLLYVETLTGVYGTITGQGDNQV------------------------------------------------------------------
->ERR12120040_1178197_1 source=LOGAN NEW=1
+>ERR12120040_1178197_1 source=LOGAN NEW=1 ENA_sample_organism=Pollenia griseotomentosa; ENA_study=Pollenia griseotomentosa (little clusterfly), genomic and transcriptomic data
 ----NIDLSKWNLHFRDSTVRPLGRVLDQLFGFKNLYteTHRWFLL--AKIFCNSRLCS-PDYNIHTKEPIPGPFFI-NDHQGGGEGMCQKLWTLINIGVIRLVSDNMGLRATVMGQGDNQVDLLHLTLEQSKRKNQLREEFMQRLEEGFSDIGLKLKMQE---------------------------
->SRR19158456_80007_2 source=LOGAN NEW=1
+>SRR19158456_80007_2 source=LOGAN NEW=1 ENA_sample_organism=Branchinecta lindahli; ENA_study=Branchinecta lindahli Genome sequencing and assembly
 ---------------------------------GTIYYKYaLNTFSDSVFISGNRF-PPPG--------SPGEFTTWSNHACGNQGILQKLWTLGTILGIKMVLNDEPWNSLLIGAGDNQVPVIELPLDDNTKMLI--ERINTRIADTLGDIGLELKLEETL-------------------------
->SRR19085854_2029_3 source=LOGAN NEW=1
+>SRR19085854_2029_3 source=LOGAN NEW=1 ENA_sample_organism=Monochamus notatus; ENA_study=Monochamus notatus, Monochamus mutator, Monochamus scutellatus Antennal transcriptomics
 -----IDFKSWNLHWQYHSTVKIQSQLDDLFGTPNLFTYPHIFFKNAIVSLSSRF-NPPNLLRDNAKCRKWSYAnyrdntniyhddlIWSNHCGGLEGIIQKLWTLITITMLLLLEIDTGIKGHIIGQGDNQflkvlIPRTDnnkyegreeyikCNQKYLSDKI---EEYVGRLADLAFDFQLVIKTDE---------------------------
->ERR279682_21850_1 source=LOGAN NEW=1
+>ERR279682_21850_1 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=Trichuris_muris_transcriptomics
 ----------------------------------AVYLHQFFS--SAMFYLVSRYQIPEGLTKDNRAQPPEGAFVWYNDGSGKEEIRQKGWTLATVGALLLVESKGGVYGTITGQGDDQV------------------------------------------------------------------
->SRR14710884_20323_2 source=LOGAN NEW=1
+>SRR14710884_20323_2 source=LOGAN NEW=1 ENA_sample_organism=termite gut metagenome; ENA_study=Gut metagenomes from 48 lower and higher termites
 -VIGNLDFSSWNLTWIKEATEQIFEFIDDVHGTPNLFTYTHDFFSESLISLASNMNPPHSLFSSKSGDPPPCNELWYNHQSGFEGLRQKGWTLCTIGLLLLVEQETGIKSYIIGQGDNQVckllipVPRDANDSDsymetnqhvVTEKTKIFMSVlEKRASEL----GLMVKACE---------------------------
->SRR7495878_160189_4 source=LOGAN NEW=1
+>SRR7495878_160189_4 source=LOGAN NEW=1 ENA_sample_organism=rhizosphere metagenome; ENA_study=Corn rhizosphere microbial communities from Kellogg Biological Station, Michigan, USA - Diel MetaT C5am-2 metatranscriptome
 -----VDLTRWNLRWRDMPIRMIGMDLDDIFGTSGRYTLVHSFFRRCMILVRVAGYPPEGFDQD---PPPQSSLLWYNHEGGFEGITQKHWTIATYAMVDLGMANYDLEYSLVGQGDNQVILASLNiPADQEEQpylVEVSEGIKRDIAASCAKVGQETREEECL-------------------------
->SRR25391810_116207_1 source=LOGAN NEW=1
+>SRR25391810_116207_1 source=LOGAN NEW=1 ENA_sample_organism=leaf litter metagenome; ENA_study=Litter and soil microbiomics data Genome sequencing and assembly
 -IANHIDYTKWNNHQRHEANEPVFRVMGQFLGLPNLISRTHEFFKNSLIYYNGRTDqlTVKNGTLDNKHG--VRFC-WNGQDGGLEGLRQKSWSVVNLLVIRRESLNTNTRVKVLAQGDNQVICTQYKTQktrDHAELYTALENI----------------------------------------------
->ERR021973_48631_1 source=LOGAN NEW=1
+>ERR021973_48631_1 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=The genome sequence of the murine whipworm Trichuris muris
 ----------------------------------------------------SRYKFPAVVNAENRIDPPEGPFMWYEKGSGKEGIRQKGWTLATVDALLYVETLTGVYGTITGQGDNQV------------------------------------------------------------------
->SRR12393528_7661_2 source=LOGAN NEW=1
+>SRR12393528_7661_2 source=LOGAN NEW=1 ENA_sample_organism=Kalotermes flavicollis; ENA_study=The evolution of termite immunity
 -IVNAIDFSHWNLGHTRPLTERFFKLLDDLFGTPGLFSNtHWFFEQ--CLICLASYFNPP-TTLINvpEGDPEECNELWYGHCGGFEGLRQKGWTLITIALLLYVEQLVGLKSYIIGQGDNQV------------------------------------------------------------------
->ERR7123976_466980_1 source=LOGAN NEW=1
+>ERR7123976_466980_1 source=LOGAN NEW=1 ENA_sample_organism=Pollenia angustigena; ENA_study=Pollenia angustigena (narrow-cheeked clusterfly), genomic and transcriptomic data
 ----NIDFSKWNLYFRDSTVRPLGRVLDQLFGFKHLYAETHRFFLLAKIFCGSR-MCPPDYNVHTKEPIPGPFFI-NDHKGGGEGVCQKLWTLINIGVIRLVSDNMGLRATVMGQGDNQVVMLQLTLEQSKTKNQLRDEFMERLEQGFSDIGLKLKPQE---------------------------
->SRR20067947_3517_1 source=LOGAN NEW=1
+>SRR20067947_3517_1 source=LOGAN NEW=1 ENA_sample_organism=Betula platyphylla; ENA_study=Betula platyphylla cultivar:Transcriptome or Gene expression
 -----IDFSRWNLLWRDKTVHPVGTRLDQIYGKTRVFSVVHDFFKSSLCLLRLPDYPPEGLTTHSRRNPPEGKTLWYNHRGGFEGITQKLWTACTISLIHTSLWPLGLSYKIIGQGDNQVCILDCyvpatlppsEVNLYIRELV--DKAAKSISAKGRQVGQEVKPEE---------------------------
->SRR23523730_61736_2 source=LOGAN NEW=1
+>SRR23523730_61736_2 source=LOGAN NEW=1 ENA_sample_organism=manure metagenome; ENA_study=Bovine manure composting metatranscriptomic raw sequence reads
 -----IDLTRWNLNWRGSTVEPVSRVVDSIFGLAGAFSRGHQIFENSTVVVRIADETPPGITPGSM---PSTWpesdYVWRNHRGGFEGIIQGQWTACTQAAIHATLAPMGLNKYELLgQGDNQILAIEVDSEDCTSE---WEQVAK--------------------------------------------
->SRR8466792_866_7 source=LOGAN NEW=1
+>SRR8466792_866_7 source=LOGAN NEW=1 ENA_sample_organism=Sphaeridiotrema pseudoglobulus; ENA_study=Sphaeridiotrema pseudoglobulus and Psilotrema simillimum Raw sequence reads
 ----HLDYEKWNNHQRSESTKPVFQVLDRAFGYSNVISRTHEFFQSAFYY----YADSPENVTPGRDNIP--YC-WKGQGGGIEGLRQKGWSVVGALMLRLVASEMKMDYSVLLQGDNQVIilkynreyHSDspMGRKESLRLLKITQAILERICNVSAQMGLRTKREE---------------------------
->SRR8466776_1112_6 source=LOGAN NEW=1
+>SRR8466776_1112_6 source=LOGAN NEW=1 ENA_sample_organism=Sphaeridiotrema pseudoglobulus; ENA_study=Sphaeridiotrema pseudoglobulus and Psilotrema simillimum Raw sequence reads
 ----HLDYEKWNNHQRSESTKPVFQVLDRAFGYSNVISRTHEFFQSAFYY----YADSPENVTPGRDNIP--YC-WKGQGGGIEGLRQKGWSVVGALMLRLVASEMKMDYSVLLQGDNQVIilkynreyHSDspMGRKESLRLLKITQAILERICNVSAQMGLRTKREE---------------------------
->SRR10728590_6966_2 source=LOGAN NEW=1
+>SRR10728590_6966_2 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Analysis of second time step of populations of Zymoseptoria tritici in Switzerland and Oregon
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR10728621_577_43 source=LOGAN NEW=1
+>SRR10728621_577_43 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Analysis of second time step of populations of Zymoseptoria tritici in Switzerland and Oregon
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR10728593_5055_2 source=LOGAN NEW=1
+>SRR10728593_5055_2 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Analysis of second time step of populations of Zymoseptoria tritici in Switzerland and Oregon
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR10728626_250_1 source=LOGAN NEW=1
+>SRR10728626_250_1 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Analysis of second time step of populations of Zymoseptoria tritici in Switzerland and Oregon
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR3452700_4613_2 source=LOGAN NEW=1
+>SRR3452700_4613_2 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Zymoseptoria tritici strain:IPO-92034.MS1 Genome sequencing
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR10728723_3745_1 source=LOGAN NEW=1
+>SRR10728723_3745_1 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Analysis of second time step of populations of Zymoseptoria tritici in Switzerland and Oregon
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR16762605_2123_1 source=LOGAN NEW=1
+>SRR16762605_2123_1 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Unravelling the genetic architecture of host adaptation in a collection of isolates from the wheat fungal pathogen Zymoseptoria tritici, collected in France between 2009 and 2010
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR21602017_207_1 source=LOGAN NEW=1
+>SRR21602017_207_1 source=LOGAN NEW=1 ENA_sample_organism=Zymoseptoria tritici; ENA_study=Unravelling the genetic architecture of fungicide resistance and cultivars linked aggressiveness in a collection of isolates from the wheat fungal pathogen Zymoseptoria tritici, collected in France in 2018
 ---------------------------------------------------------PEGL---DQNPPPSSSLLWYNHEGGFEGIAQKHWTIATYSMIDLGMAPFDLNYQIFGQGDNQIILCEVDVEGIPDRkehlRTLVEAVKISISESCTRVGQEAKPEECL-------------------------
->SRR24154933_42525_2 source=LOGAN NEW=1
+>SRR24154933_42525_2 source=LOGAN NEW=1 ENA_sample_organism=metagenome; ENA_study=Lichina pygmaea metatranscriptome
 -------------------------------------------------------------------EPPASDLLWYGHEGGFEGISQKHWTIATYSMIDLGMASYELEYSLVGQGDNQVILSTVTTPPDVDTTThlraLASDIKRSIAESCAEVGQEAKEEECL-------------------------
->ERR10750212_349318_3 source=LOGAN NEW=1
+>ERR10750212_349318_3 source=LOGAN NEW=1 ENA_sample_organism=Hermetia illucens; ENA_study=Phylogenetic structure, genetic basis of domestication, population genetics and patterns of gene flow in the black soldier fly, Hermetia illucens, an agricultural important insect
 -------------------------------------SHHWFNSCTVIL--GSRLTPPePG---EDGMPLPGPYC-HYDQFGGFEGMRQKCWTTTTIMIIKLALSEHNLKGDIMGQGDNQIVH----------------------------------------------------------------
->SRR22179980_35703_1 source=LOGAN NEW=1
+>SRR22179980_35703_1 source=LOGAN NEW=1 ENA_sample_organism=Compsilura concinnata; ENA_study=Major and minor gene rearrangement in mitogenomes of tachinid flies and phylogenetic implications for Tachinidae (Diptera: Calyptratae)
 ---------------------------------GLLYTNNHFWFLKANVFCNSRLAPP---DYDINLEPIPGPYFYNNHLGGMEGMRQKLWTIVTICLIKLSAELENLKINIMCQGDNQVVMVTYPTSCPIEKLARRQRFLNTLSDILNKVNLVLKKEE---------------------------
->SRR3928010_6929_12 source=LOGAN NEW=1
+>SRR3928010_6929_12 source=LOGAN NEW=1 ENA_sample_organism=Pseudocercospora fijiensis CIRAD86; ENA_study=WGS sequencing, assembly, and annotation
 -----IDFERWNLYWRKEVVHRVGFRMDQIYGTAGVFSVVHDFFESSLCMLRMPDYPPDNLNEMNRRDPPEGRTLWYNHKGGFEGIAQKLWTTCTICLVHMALWPMNLSYRIIGQGDNQVcllnIYIPRNTSEKQQQELVRGTVrraSQSISVIGAKVGQQVKPEE---------------------------
->SRR15808423_31079_3 source=LOGAN NEW=1
+>SRR15808423_31079_3 source=LOGAN NEW=1 ENA_sample_organism=plant metagenome; ENA_study=Drought stress in Picea abies - Heterobasidion parviporum pathosystem
 -----IDFSKWNTMWRKETVHPIGRRMDQMYGKPGVFSVVHDFFEESMCLLRLPEYPPEHLSANNRHSPPEGRSLWYKHKGGFEGIAQKLWTAATIALIHLALWKLGLSYRIVGQGDNQV----CIIEVYVPP-TVGEdkvkeyvrDLATKASEAIAEVGRTV-------------------------------
->SRR8302181_34125_4 source=LOGAN NEW=1
+>SRR8302181_34125_4 source=LOGAN NEW=1 ENA_sample_organism=Glycine max; ENA_study=RNA-seq in shoots and roots of Glycine max in different periods of rhizobial infection
 -----VDFTRWNLRWRAASVNPIARSLEHIFGLRGVFSQAHYFFQSSTVCVTDKHTLPKGVRPNVPANLwPNSDLVWRNHVGGFEGIQQTLWTICTITMMYYSLKDENCSFQMAGQGDNQVFYV---TFDLHKR-SLQDSLQRFLDNMernCERLNHEVKPEE---------------------------
->SRR5237189_6956_5 source=LOGAN NEW=1
+>SRR5237189_6956_5 source=LOGAN NEW=1 ENA_sample_organism=Centaurea dealbata; ENA_study=Asteraceae dry seed transcriptomics
 -----VDFSRWNLRWRACSVNPISRSLEKIFGLPGVFSQAHSFFTQSTIVMTDKNTLPPGVTPNSHASTwPESNLVWRNHLGGFEGIQQTLWTICTLAMMYYAIQDEQCSFQMAGQGDNQVFFLSFNTKKQSLSLAL-QSFLYSVERRCERLNHEVKPEE---------------------------
->SRR6001689_1214_1 source=LOGAN NEW=1
+>SRR6001689_1214_1 source=LOGAN NEW=1 ENA_sample_organism=Picea abies; ENA_study=Metatranscriptomic profiling of asymptomatic and symptomatic Norway spruce trees naturally infected by root and butt rot pathogen (Heterobasidion annosum s.l.)
 -----IDLTRWNLRWHPEVIDPIGQDINDMFGLPGTYTAIHHFFKRCMILIRVPVCKPPGIELEH---PPESDLLFYDHEVGFEGIGQKLWT-----LATYSMIDLGAGAFAynyHLIGqaDNQivLMSIDCsdatNQEDHLRG--ISETIKSNIQKECQNVGQEAKPEECL-------------------------
->SRR25293884_102362_1 source=LOGAN NEW=1
+>SRR25293884_102362_1 source=LOGAN NEW=1 ENA_sample_organism=Hermetia illucens; ENA_study=Genome sequencing Hermetia illucens raw sequence reads
 -------------------------------------SHHWFNRCTVIL--GSRLTPPePG---EDGMPLPGPYC-HYDQFEGFEGMRQKCWTTTTIMIIKLALSEHNLKGDIMGQGDNQVVH----------------------------------------------------------------
->SRR7976619_47953_1 source=LOGAN NEW=1
+>SRR7976619_47953_1 source=LOGAN NEW=1 ENA_sample_organism=freshwater sediment metagenome; ENA_study=Metatranscriptome of soil microbial communities from meander-bound floodplain in the East River, Colorado, USA - East River metaT ERMLT466_16_1Ra
 -----IDFSRWNLMWRDEVIAPIGLRLNQIYGVIGIF-DYVHEFFSQALINLRLYGLPPDhLDSSNRDNPPEGDILWYNHKGGFEGITQKLWTAATLAMVHTALWPLGI--LYHIVGqaDNQVlvvdyyppqDMTNSQRNRYARHIV--AQVKEALETSCLRVGQEVKAEECI----ESTTLLTY-------------
->SRR26031763_13188_2 source=LOGAN NEW=1
+>SRR26031763_13188_2 source=LOGAN NEW=1 ENA_sample_organism=Cephalothrix simula; ENA_study=Cephalothrix simula
 -----------------------------------------------------RYSAPPNLAEMDRLNPLECDVIWYGHKGGFEGIRHKGWTIVTMVVILIVIIICGIKVQGVGQGDNQ-------------------------------------------------------------------
->ERR386523_16644_5 source=LOGAN NEW=1
+>ERR386523_16644_5 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=The genome sequence of the murine whipworm Trichuris muris
 ----------------------------------------------------SRYKFPAVVNAENRIDPPEGPFMWYEKGSGKEGIRQKGWTLATVDALLYVETLTGAYGTITGQGDNQV------------------------------------------------------------------
->SRR13336963_202148_4 source=LOGAN NEW=1
+>SRR13336963_202148_4 source=LOGAN NEW=1 ENA_sample_organism=Cryptophyllium westwoodii; ENA_study=Phyllium westwoodii genome DNA
 -----------------------------------LFSYTRVFVEESLIALGSNLNSPESIIHNQRGDVVTCKNHWYGHKGGFEGLRQKIWTIETIGILLLAEYKTRVKCLIIVQGDNQVCKvyhfisgaSEQSAEDYrvnhpAGIINRNEAFIDTLSEISSNVGLIVKPEE---------------------------
->ERR12055565_465051_1 source=LOGAN NEW=1
+>ERR12055565_465051_1 source=LOGAN NEW=1 ENA_sample_organism=Odontomyia ornata; ENA_study=Odontomyia ornata, genomic and transcriptomic data
 -------------------------------------SHLWFSRTVVLL---NSKMTPPRVG-DNGMPEPGLYC-HYNQKGGFEGMRQKPWTITTIMLIEICLDFNNLKGEIMVQGDNQVIHLMLTPEQNLNPISCINNFIKSLDELFTKAGLKLKLAE---------------------------
->SRR24503129_222_1 source=LOGAN NEW=1
+>SRR24503129_222_1 source=LOGAN NEW=1 ENA_sample_organism=Athetis dissimilis; ENA_study=Comparative transcriptome analysis of differentially expressed genes in the ovary and testis of Athetis dissimilis
 ----NLDLSKWNQLQRHDLNKWIFNELDQLHGRENLYSDSHTWFNRCVVLLSSRL-TPPRIG-DNGEPEPGDFC-HYDQLGGFEGMRQKAWTLTTIMIIKLALDDCNLTGETMGQGDNQVIHLKLTKSQQAD------------------------------------------------------
->ERR11641051_517327_1 source=LOGAN NEW=1
+>ERR11641051_517327_1 source=LOGAN NEW=1 ENA_sample_organism=Subacronicta megacephala; ENA_study=Subacronicta megacephala (poplar grey), genomic and transcriptomic data
 ----NLDLSKWNQLQRHDLNKHIFIELDNLHGRHNLYSDSHLWFNRCVVLLGSRL-TPPRISSTGEPE-PGDFCHYNQY-GGFEGMRQKAWTISTIMIIKIALEDCNLEGETMGQGDNQVIH----------------------------------------------------------------
->SRR8416075_5935_4 source=LOGAN NEW=1
+>SRR8416075_5935_4 source=LOGAN NEW=1 ENA_sample_organism=bovine gut metagenome; ENA_study=Rumen microbiomes and their associations with feed efficiency in various beef cattle breeds
 -----VDFARWNLRWRASTVNPIARTLERIFGLPGVFSQAHYFFESSTIVLTDKHTLPEGV---NRGVPawkwPSGPLIWRGHKGGFEGIQQTLWTICTVTMMYFALKDEKCTFKMAGQGDNQVFH----------------------------------------------------------------
->SRR9171795_8207_4 source=LOGAN NEW=1
+>SRR9171795_8207_4 source=LOGAN NEW=1 ENA_sample_organism=Heliozelidae sp. B.algidaAusVIC; ENA_study=Phylotranscriptomics of Heliozelidae (Adeloidea, Lepidoptera)
 -----IDFKSWNLHWSESSTFEIFAWLDEIFGTNNLYTFTHEFFQRSLVSLTSSLNPPEGL---KRGKNPSDWeeseTLWLNHMGGFEGLRQKGWTLITIGILLLVEHRTGIRSQIIGQGDNQvckitvpkirpeLTHKDYMEIYHREVKEQLDLFDKVLNEICDEIGLVVKIEE---------------------------
->SRR14039896_87482_3 source=LOGAN NEW=1
+>SRR14039896_87482_3 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=RNA Virome Composition is Shaped by Sampling Ecotype
 -----VDLSRWNLRWRDLPIRLIGLDLDDIFGTDGRYTFVHEFFQQCMIVVRVAGYPPEGLEQD---PPPQSDLIWYNHEGGFEGIVQKDWTIATYAMVDLGMEPFDLEYSLLGQGDNQvILATVSVPSEITDRkqylRDLAARIKKSISEACASVGQEAKEEECL-------------------------
->SRR13396084_13055_1 source=LOGAN NEW=1
+>SRR13396084_13055_1 source=LOGAN NEW=1 ENA_sample_organism=Macrotermes natalensis; ENA_study=Macrotermes natalensis RNAseq
 -----IDFSSWNICWTFLSTLDVFQFLDDLFGTPGLYIRTHLFFEECLIALASHHNPPTSLVGCPEGEPRECNELWYHHKGGFEGLRQKGWTLCTIGLLLLVEATTGLKSYIIGQGDNQVCKlmipipDECESVEsyiYSEQQEISQKIDKFIStlrDLAGKIGLHVKMEE---------------------------
->SRR13396096_1405_5 source=LOGAN NEW=1
+>SRR13396096_1405_5 source=LOGAN NEW=1 ENA_sample_organism=Macrotermes natalensis; ENA_study=Macrotermes natalensis RNAseq
 -----IDFSSWNICWTFLSTLDVFQFLDDLFGTPGLYIRTHLFFEECLIALASHHNPPTSLVGCPEGEPRECNELWYHHKGGFEGLRQKGWTLCTIGLLLLVEATTGLKSYIIGQGDNQVCKlmipipDECESVEsyiYSEQQEISQKIDKFIStlrDLAGKIGLHVKMEE---------------------------
->SRR13396094_1045_5 source=LOGAN NEW=1
+>SRR13396094_1045_5 source=LOGAN NEW=1 ENA_sample_organism=Macrotermes natalensis; ENA_study=Macrotermes natalensis RNAseq
 -----IDFSSWNICWTFLSTLDVFQFLDDLFGTPGLYIRTHLFFEECLIALASHHNPPTSLVGCPEGEPRECNELWYHHKGGFEGLRQKGWTLCTIGLLLLVEATTGLKSYIIGQGDNQVCKlmipipDECESVEsyiYSEQQEISQKIDKFIStlrDLAGKIGLHVKMEE---------------------------
->SRR25297610_70746_1 source=LOGAN NEW=1
+>SRR25297610_70746_1 source=LOGAN NEW=1 ENA_sample_organism=Carterocephalus mandan mandan; ENA_study=Genomic evidence suggests further changes of butterfly names
 ----NLGITKWNQLQRNYLNKYLFAELDELHGRENIYSDSYHWFNRCIVLLGSRL-TPPKIGPDG--NPEEGDYCHYDQLGGFEGMRQKAWTISTIMIIKLALKEGHMKVNTVGQGDNQVIHLKLNKEQQSD------------------------------------------------------
->SRR1145748_100894_1 source=LOGAN NEW=1
+>SRR1145748_100894_1 source=LOGAN NEW=1 ENA_sample_organism=Mesocapnia arizonensis; ENA_study=We are sequencing multiple species to identify microsatellite repeats and design primers. The species range across classes and Kingdoms. Genome sequencing
 ------------------------------------FSHTFYSL---ACFCYSDRTAPP-LTRNDGCPMVGDRCHVF-QEGGCEGLRQKGWTIATVIMVLLAIRRSGINATVIGQGDNQVILANMKTKSYARARVVLSNLMVSVTDVFRRAGMPLKELE---------------------------
->ERR10750204_144406_1 source=LOGAN NEW=1
+>ERR10750204_144406_1 source=LOGAN NEW=1 ENA_sample_organism=Hermetia illucens; ENA_study=Phylogenetic structure, genetic basis of domestication, population genetics and patterns of gene flow in the black soldier fly, Hermetia illucens, an agricultural important insect
 -------------------------------------SHHWFNRCTVIL--GSRLTPPePG---EDGMPLPGPYC-HYDQFGGFEGMRQKCWTTTTIMIIKLALGEHNLKGDIMGQGDNQVVH----------------------------------------------------------------
->ERR10802375_74110_2 source=LOGAN NEW=1
+>ERR10802375_74110_2 source=LOGAN NEW=1 ENA_sample_organism=Idaea dimidiata; ENA_study=Idaea dimidiata (single dot wave), genomic and transcriptomic data
 -IANHIDYTKWNNHQRDEANKPVFYVMDQFLGFGDLISRTHEFFQNSLIYYNGR---PDLMKIENGMvqNKTDKIVCWNGQLGGLEGLRQKGWSVVNLLVIRRESLNRNTKVSLLAQGDNQVICT---------------------------------------------------------------
->SRR23523730_24743_4 source=LOGAN NEW=1
+>SRR23523730_24743_4 source=LOGAN NEW=1 ENA_sample_organism=manure metagenome; ENA_study=Bovine manure composting metatranscriptomic raw sequence reads
 -----VDLSRWNLRWHPEVVDPVGEDLNDMFGMEGVFNTIHHFFKRCLILVRVNSAPPDGI----MQDPiPESDLCFYNHEVGFEGIAQKLWSFLTFGMIDLAMIDH--EGPYYLVgqGDNQVLLMTVSLEGVVDReyhvKELTKELTRRIEDECARVGQEAKPEECLQSTS---------------------
->SRR7535304_129962_1 source=LOGAN NEW=1
+>SRR7535304_129962_1 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Metatranscriptome of forest soil microbial communities from Barre Woods Harvard Forest LTER site, Petersham, Massachusetts, United States - Native-BW-C-4-M
 ---------------------------------------------------------PEGIDKD---EPPVSDLHWIRHLGGFEGICQKLWSLCTVAMIDMAIHDLNLAYTLTIQGDNVTVAVtvprDPSVSERDQTYSLKEEITKRCAAACASVNQDLKPEECL-------------------------
->SRR19993376_14603_1 source=LOGAN NEW=1
+>SRR19993376_14603_1 source=LOGAN NEW=1 ENA_sample_organism=Phlebotomus chinensis; ENA_study=Total RNAome investigation of sandfly
 ----NIDLTKWCLRQRVNNTSFGGKIYDELFGLKGIYENshhFFYKVPAA---CNSRFSPP---DYDENGDPiPGP--FYMDNFIgGCEGMKQKAWTHITSSVLLLALEDLHMSGNVMGQGDNQIVILHVKKSDNAGEIT---------------------------------------------------
->SRR11744827_12951_1 source=LOGAN NEW=1
+>SRR11744827_12951_1 source=LOGAN NEW=1 ENA_sample_organism=Bactrocera dorsalis; ENA_study=Bactrocera dorsalis Raw sequence reads
 --TINIDLSKWNLKFRYNTVHRLGVFLDQLFGFNKFYSEAHRWFLRAKIFCNSRLCPP---DYDDNYNPIPGKFFINNHKGGGEGMCQKFWTLINIGVIRLTEKQVGVRVNVMGQGDNQVVVLKYRKSQIIDKTWLREQFMQSLDNNFSRIGLKLKLEE---------------------------
->SRR9945658_1342_5 source=LOGAN NEW=1
+>SRR9945658_1342_5 source=LOGAN NEW=1 ENA_sample_organism=Bactrocera dorsalis; ENA_study=Bactrocera dorsalis Raw sequence reads
 --TINIDLSKWNLKFRYNTVHRLGVFLDQLFGFNKFYSEAHRWFLRAKIFCNSRLCPP---DYDDNYNPIPGKFFINNHKGGGEGMCQKFWTLINIGVIRLTEKQVGVRVNVMGQGDNQVVVLKYRKSQIIDKTWLREQFMQSLDNNFSRIGLKLKLEE---------------------------
->ERR10786003_92357_3 source=LOGAN NEW=1
+>ERR10786003_92357_3 source=LOGAN NEW=1 ENA_sample_organism=Idaea dimidiata; ENA_study=Idaea dimidiata (single dot wave), genomic and transcriptomic data
 -IANHIDYTKWNNHQRDEANKPVFYVMDQFLGFGNLISRTHEFFQNSLIYYNGR---PDLMKIENGMvqNKTAKIVCWNGQLGGLEGLRQKGWSVVNLLVIRRESLNSKTKVSLLAQGDNQVICT---------------------------------------------------------------
->SRR18094668_183778_1 source=LOGAN NEW=1
+>SRR18094668_183778_1 source=LOGAN NEW=1 ENA_sample_organism=Psephenothrips eriobotryae; ENA_study=Psephenothrips eriobotryae mitochondrion complete genome sequencing
 -----LDFLKFN-NQWQVST-LFHILESldRLFASGEFFQelHFWFPHSHYLASSRTR---PPATNRLTGLPIPGDRC-HNDHQGGLEGMGQKLWTIVIQVMIERAMIRASVRGSIIGQGDNQTVVMRL-TAD--QRATTREAVlgfLQVLDRVTGDKGIPIKVTE---------------------------
->ERR9285342_144315_2 source=LOGAN NEW=1
+>ERR9285342_144315_2 source=LOGAN NEW=1 ENA_sample_organism=Fraxinus excelsior; ENA_study=Whole genome sequence read data from British ash exposed to ADB infection in natural woodland
 --------------------------------------------------------------------PPQSNLLWYDHEGGFEGIAQKTWTLATYSMIDLGLIRINMNYHIVGQGDNQIILIRVKNPEHLDKIFYFEKlktyLVARITEECDKVEQEAKAEECLESSS---------------------
->ERR11641071_652001_2 source=LOGAN NEW=1
+>ERR11641071_652001_2 source=LOGAN NEW=1 ENA_sample_organism=Tetragnatha montana; ENA_study=Tetragnatha montana (silver stretch spider), genomic and transcriptomic data
 -IVNSLDYEKWNNAQRLDSNKPVFDVMGKFLGLPNLFSRTHQFFEESLVY----YNDHPDLmyiknnSLENK--DPSKFVVWNGQKGGFEGLRQKGWSVLNYLVLRREAFTRNTGTKFLAQGDNQLVITqysltssrnpDTLSRELDKIVSNNEAIMLRIARATGALGLSINRDEVM-------------------------
->SRR6337274_52425_2 source=LOGAN NEW=1
+>SRR6337274_52425_2 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=soil metatranscriptome Raw sequence reads
 -----VDLSRWNLRWRELSIHRIGDDLDDIFGVHGVYTFVHEFFSESMIVVRVPGVRPEGI---ERKSPPESDLLWYNHLGGFEGIAQKHWTLATYSMVDLALQQFPVSYVLIGQGDNQIASIRAIAPGDVERDTFLLDLSKRITARIEEESLFVNQE----------------------------
->SRR11902799_1219_1 source=LOGAN NEW=1
+>SRR11902799_1219_1 source=LOGAN NEW=1 ENA_sample_organism=Plantago lanceolata; ENA_study=Phenotypic resistance diversity underpinned by a diverse repertoire of candidate NLR loci and genotype-specific expression patterns
 -----IDFSKWNLRMCQENTwpvfRSIDDFmgtPGLVERTHNIFAAMTNLVQDP-------YNPPPQPVAETESD-----TIWRNHTKGWEGQRQKGWTCLTSALLASVERMTGIKSVICGQGDNQTLLSSFpipsmyrNASDWIEN--DKETVKKMLDDyyakldqMCSELGLKVKVAE---------------------------
->SRR11902787_621_1 source=LOGAN NEW=1
+>SRR11902787_621_1 source=LOGAN NEW=1 ENA_sample_organism=Plantago lanceolata; ENA_study=Phenotypic resistance diversity underpinned by a diverse repertoire of candidate NLR loci and genotype-specific expression patterns
 -----IDFSKWNLRMCQENTwpvfRSIDDFmgtPGLVERTHNIFAAMTNLVQDP-------YNPPPQPVAETESD-----TIWRNHTKGWEGQRQKGWTCLTSALLASVERMTGIKSVICGQGDNQTLLSSFpipsmyrNASDWIEN--DKETVKKMLDDyyakldqMCSELGLKVKVAE---------------------------
->SRR14039797_14159_3 source=LOGAN NEW=1
+>SRR14039797_14159_3 source=LOGAN NEW=1 ENA_sample_organism=sediment metagenome; ENA_study=RNA Virome Composition is Shaped by Sampling Ecotype
 -----VDFTRWNLRWRAASVNPIARTLESIFGLRGVFSQAHYFFQSSTVCVTDKHTLPRGIKPGLPAHKwPDSDLVWRNHVGGFEGIQQTLWTICTISMMYYSLKDENCSFQMAGQGDNQVFYV---TFDLHKK-TLQQSLQDFLDNMernCERLNHEVKPEE---------------------------
->SRR1174379_51689_1 source=LOGAN NEW=1
+>SRR1174379_51689_1 source=LOGAN NEW=1 ENA_sample_organism=Oryza glaberrima; ENA_study=One organism in the OMAP project to determine genome sequence of genome relatives of Oryza sativa
 -----VDFTRWNLRWRAASVNPIARTLESIFGLRGVFSQAHYFFQSSTVCVTDKHTLPRGIKPGLPAHKwPDSDLVWRNHVGGFEGIQQTLWTICTISMMYYSLKDENCSFQMAGQGDNQVFYV---TFDLHKK-TLQQSLQDFLDNMernCERLNHEVKPEE---------------------------
->SRR11364893_13094_3 source=LOGAN NEW=1
+>SRR11364893_13094_3 source=LOGAN NEW=1 ENA_sample_organism=fungus metagenome; ENA_study=Analysis of the virome associated to downy mildew lesions
 -----VDFTRWNLRWRAASVNPISRSLERIFGLQGVFSQAHNFFSSSTVVLTDKHTLPPGVKKNMPAHLwPNSKLVWRNHVGGFEGIQQTLWTICTTAMMYYSLRDENCSFQMAGQGDNQV------------------------------------------------------------------
->SRR21047623_13309_1 source=LOGAN NEW=1
+>SRR21047623_13309_1 source=LOGAN NEW=1 ENA_sample_organism=Medicago truncatula; ENA_study=Medicago truncatula Raw sequence reads
 ---------------------------------------HWF-FENALINVRVPFCPPDDYKNPN---PPESDLLWYNHKGGFEGIAQKLWTIATYCMIDLAVTDLPLSYTLYGQGDNQVVAIRMQRVDGEDPAVtlrkLRETLNKRVPQECERVNQEVKPEECL-------------------------
->ERR10677842_305247_2 source=LOGAN NEW=1
+>ERR10677842_305247_2 source=LOGAN NEW=1 ENA_sample_organism=Diaphora mendica; ENA_study=Diaphora mendica (muslin), genomic and transcriptomic data
 -------------------------------------SHLWFN----LVLIGLRLTPP---MVDNNGDPVEGDYCHYDQKGGFEAMRQKVWTITTIMIIKLALDDCNLEGETMGQGDNQVIH----------------------------------------------------------------
->ERR10687058_405888_1 source=LOGAN NEW=1
+>ERR10687058_405888_1 source=LOGAN NEW=1 ENA_sample_organism=Cerastoderma edule; ENA_study=Genomic characterisation of transmissible cancer in common cockles
 ----HIDYQKWNNHQRHESTNAVFKVLDKIIGFRDLISRTHRMYESMIVF----YGDNPTMLLKN----PFRMYRWTDHVGGFEGLRQKGWSVIGCLLLRHVSVRCNQKFELLIQGDNQV------------------------------------------------------------------
->SRR18094668_29820_4 source=LOGAN NEW=1
+>SRR18094668_29820_4 source=LOGAN NEW=1 ENA_sample_organism=Psephenothrips eriobotryae; ENA_study=Psephenothrips eriobotryae mitochondrion complete genome sequencing
 -----LDFLKFN-NQWQVTTlyHVLESLD-QLFASGEFFQdlHYWFTHSHYLASSRTR---PPATNRFTGLPIPGDRC-HNDHQGGLEGMGQKLWTIVIQVMIERAMIRASVRGSIIGQGDNQ-------------------------------------------------------------------
->SRR5809284_65409_2 source=LOGAN NEW=1
+>SRR5809284_65409_2 source=LOGAN NEW=1 ENA_sample_organism=Gynaikothrips ficorum; ENA_study=Hemipteroid Insect Assembling the Tree of Life Project
 -----LDYKKYNYHQYL--KQHLPTLRelGKLHGHQDLFTDLhaWFM---RSVFVASSRTRPPRIDYSTGLPTPGARCP-NDHMGGVEGMGQKFWTVITQLIITQALIECGLRGSILGQGDNQVIIVRLTAEQTSQAAVVIQNFNSRLAEICDRKNSPLNETNCLMKANK--------------------
->SRR21023582_273959_1 source=LOGAN NEW=1
+>SRR21023582_273959_1 source=LOGAN NEW=1 ENA_sample_organism=insect metagenome; ENA_study=Japanese beetle metagenome
 -----IDFKSWNLHWSQMSTEPfFEVVDDLFATPGLISSTHkFFSV---CLIALASHNNPPEFFKDNQTDheiPPGEPFLWTNHKGGFEGLRQKGWTLITICLLLYVEFQTGIKSVIIGQGDNQV------------------------------------------------------------------
->SRR8549914_16171_5 source=LOGAN NEW=1
+>SRR8549914_16171_5 source=LOGAN NEW=1 ENA_sample_organism=rhizosphere metagenome; ENA_study=Metatranscriptome of rhizosphere microbial communities from Maridalen valley, Oslo, Norway - NZA6
 -----VDLTRWNLRWHPEVVDPVACDLDEMFGLPGVFTTIHHFFEKCLILVRVPACEPEGIDLD---PIPETNLAFYKHRVGFEGIGQKQWSFLTYGVLDLGIGD--LAGRFYLIGqaDNQTVTTTISCRDVVDRTAHIRAIAKRIAagieEECSKVGHEAKSEE---------------------------
->SRR7609608_9145_2 source=LOGAN NEW=1
+>SRR7609608_9145_2 source=LOGAN NEW=1 ENA_sample_organism=seawater metagenome; ENA_study=Metatranscriptome of seawater microbial communities from Monterey Bay, California, United States - 18R
 ------DLSRWNLRWRALTVHMVGDVIDDIFGLRGVFTFVHEFFAECLILVRTPDVRPPHVEQET---PPETDTLWYNHVGGFEGITQKLWSACTYSMVDLALHNAPLTYILIGQGDNQVlaITVECPPSSSPQEVArfYCEKIMSQLDIECKKTNQNLKPEECL-------------------------
->SRR7609653_10620_5 source=LOGAN NEW=1
+>SRR7609653_10620_5 source=LOGAN NEW=1 ENA_sample_organism=seawater metagenome; ENA_study=Metatranscriptome of seawater microbial communities from Monterey Bay, California, United States - 22R
 ------DLSRWNLRWRALTVHMVGDVIDDIFGLRGVFTFVHEFFAECLILVRTPDVRPPHVEQET---PPETDTLWYNHVGGFEGITQKLWSACTYSMVDLALHNAPLTYILIGQGDNQVlaITVECPPSSSPQEVArfYCEKIMSQLDIECKKTNQNLKPEECL-------------------------
->SRR13577801_113426_3 source=LOGAN NEW=1
+>SRR13577801_113426_3 source=LOGAN NEW=1 ENA_sample_organism=Sesamia nonagrioides; ENA_study=Sesamia nonagrioides isolate:SR2018 Genome sequencing and assembly
 ----NLDLSKWNQLQRHDLNKWIFCELDNLHGRENLYadSHTWFN--RCVVLLSSRL-TPPKIGPDGEPE-PGDFC-HYDQLGGFEGMRQKAWTLVTIMIIKLALDDCNLTGNTMGQGDNQVVHLKLNKQQQSDPNYYIKLLVNTLNHYFSLGGLKLKTEE---------------------------
->ERR1881871_72754_1 source=LOGAN NEW=1
+>ERR1881871_72754_1 source=LOGAN NEW=1 ENA_sample_organism=Anopheles gambiae; ENA_study=Anopheles natural genome variation
 ----NIDLTKWCLRQRVNNTSFGGKIYDELFGLRGIYENshhFFYRVPAA---CNSRFSPP---DYDEFGKPKPGPFFMDDFKGGCEGMKQKAWTHITSSVLLLALEDLGMSGNVMGQGDNQI------------------------------------------------------------------
->SRR22298027_1549_3 source=LOGAN NEW=1
+>SRR22298027_1549_3 source=LOGAN NEW=1 ENA_sample_organism=Gossypium hirsutum; ENA_study=strand-specific RNA sequencing to identify NAT in cotton under cold stress
 -----VDFTRWNLRWRAASVNPIARTLESIFGLRGVFSQAHYFFQSSTVCVTDKHTLPRGIKPGLPAHKwPDSDLVWRNHVGGFEGIQQTLWTICTISMMYYSLKDENCSFQMAGQGDNQVFYV---TFDLHKK-TLQRSLQDFLDNMernCERLNHEVKPEE---------------------------
->SRR11364880_15963_1 source=LOGAN NEW=1
+>SRR11364880_15963_1 source=LOGAN NEW=1 ENA_sample_organism=fungus metagenome; ENA_study=Analysis of the virome associated to downy mildew lesions
 -----IDLTRWNLKWRELVIHMLGHDFNQMFGVQGTFTvTHWFftVAQILVRVPGLR---PEGVELPN---PPETNLAWRNHKGGFEGLNQKLWTAATYAMVEMALapiLDQNIISEYEVIgqGDNQVVRVSIPNSGRTR-----EDIIPEVRDMlnealertCASVNQEVKPEE---------------------------
->SRR23446688_4816_1 source=LOGAN NEW=1
+>SRR23446688_4816_1 source=LOGAN NEW=1 ENA_sample_organism=Amphimallon solstitiale; ENA_study=Transcriptome-based phylogeny of Scarabaeoidea
 -----IDFKSWNLHWSQMSTDPFFTQLDNLFGTPNLYRSSHKIFQQALVALAS-HCRPPAFYIDNPDNdniPEDDPCVWTDHKGGFEGLRQKGWTLITICMLLYVEYQTGMKSIIVGQGDNQVIKlhipvTEKGMSKECYIIKHKEEILHHVhtyldclNKTATDLGLSVKLEE---------------------------
->SRR13349626_2852_2 source=LOGAN NEW=1
+>SRR13349626_2852_2 source=LOGAN NEW=1 ENA_sample_organism=Donacia provostii; ENA_study=transcriptome from Donacia provosti larvae
 -IANHIDYTKWNNHQRDEANNPVFKVMGQFLGYPNLISRTHEFFQKSLVY----YAGRPDLmkVEDNiLVNKGKSRVCWNGQDGGMEGLRQKGWSVVNLLVIRRESLDCNTKIKILAQGDNQVICTQYKLQKY--------------------------------------------------------
->ERR3219432_1594_2 source=LOGAN NEW=1
+>ERR3219432_1594_2 source=LOGAN NEW=1 ENA_sample_organism=Bactrocera tryoni; ENA_study=Raspberry ketone induced transcriptomic changes in sterile male Queensland fruit fly (Bactrocera tryoni (Froggatt): identification of genes differentially expressed in response to olfaction of cuelure
 --TINIDLSKWNLKFRYNTVHRLGVFLDQLFGFTKFYSEAHRWFLRAKIFCNSRLCPP---DYDSSYHPIPGKFFINNHKGGGEGMCQKFWTLINIGVIRLTEKQVGVRVNVMGQGDNQVVVLKYRKSQIIDKALLREQFMQSLDSNFSKIGLKLKLEE---------------------------
->SRR14460585_1332_3 source=LOGAN NEW=1
+>SRR14460585_1332_3 source=LOGAN NEW=1 ENA_sample_organism=metagenome; ENA_study=Metatranscriptomes from an Oxygen Deficient Zone in the Eastern Tropical North Pacific Ocean, raw sequence reads
 --------------------------------------------KDAILVSADRY-CPPGLT--------DKFAGWTGHAGGNQGIFQKFWTLITLVAIKKVLLDHGLEHRMTGAGDNQVIVV--NTKGKTNPTRVISALKQRLSNVFTSIGLELKPEE---------------------------
->SRR14739626_10005_1 source=LOGAN NEW=1
+>SRR14739626_10005_1 source=LOGAN NEW=1 ENA_sample_organism=Papaver somniferum subsp. setigerum; ENA_study=Three Papaver genomes, including Papaver somniferum, Papaver setigerum, and Papaver rhoeas Genome sequencing and assembly
 -----IDFSKWNLRMCNENTRKIfESMdrflgrENLISATHDIFFRLKNVVQDAF--------NPPPDGVENT----TSDTIWTGHKRGWEGQRQKGWTALTSALLAAIFEDTGIFSQIIGQGDNQVLCSEFpipekykNAAEWIEH--EGDIVTEQLQafydhlvKSCEEMGLPVK-------KSESCRSLTF-------------
->ERR11892486_2030301_2 source=LOGAN NEW=1
+>ERR11892486_2030301_2 source=LOGAN NEW=1 ENA_sample_organism=Pyrrhosoma nymphula; ENA_study=Pyrrhosoma nymphula (large red dragonfly), genomic and transcriptomic data
 -VVKHLDIDQWNYVFREWVTLPTAQKLDQIFGVRHFEKNAWI-FRDSWLISAGKF-SPPGT--------PGQFTGWKDHLGGNQGICQKFWTILTIMVIKIVMESTGLHYIATGAGDNQIIAI---TVPYGKSVpDTTKAIKEQLSLGFSKLGLTLKQEE---------------------------
->ERR11458821_233071_3 source=LOGAN NEW=1
+>ERR11458821_233071_3 source=LOGAN NEW=1 ENA_sample_organism=Agrotis clavis; ENA_study=Agrotis clavis (heart and club), genomic and transcriptomic data
 -------------------------------------SHLWFN--RCMVLLGSRLTSP---KISENGEPYGDYC-HYDQLGGFEGMRQKAWTLTTIMIIKLALDDCHLEGETMGQGDNQVIH----------------------------------------------------------------
->SRR13255034_14489_3 source=LOGAN NEW=1
+>SRR13255034_14489_3 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Transcriptomic analyses of the termite, Cryptotermes secundus, reveal a gene network underlying a long lifespan and high fecundity [JH manipulation experiment]
 -ILNQTDFSNWNVGHTHPITEVFFKVLDRLFGTPGLFENmHWFFEQCLIVLAS--YLNPPLTVLTYKGDPPPCNEVWYHHAGGFEGLRQKGWTLITVALLLYVEHLIGMKSYIIGRGDNQV------------------------------------------------------------------
->ERR11606289_7228_3 source=LOGAN NEW=1
+>ERR11606289_7228_3 source=LOGAN NEW=1 ENA_sample_organism=Orthosia gracilis; ENA_study=Orthosia gracilis (powdered quaker), genomic and transcriptomic data
 ----NLDLTKWNQLQRHDLNKYIFTELDNLHGRNNLYSDSHLWFNRCMVLLSSRL-TPPKIGKEG-LPEEGDYC-HYDQLGGFEGMRQKAWTLTTIMIIKLALDDCGLDGETMGQGDNQVIH----------------------------------------------------------------
->SRR23192852_2435853_1 source=LOGAN NEW=1
+>SRR23192852_2435853_1 source=LOGAN NEW=1 ENA_sample_organism=Polionemobius taprobanensis; ENA_study=Complete mitochondrial genome sequences of two ground crickets, Dianemobius fascipes nigrofasciatus and Polionemobius taprobanensis (Orthoptera: Grylloidea: Trigonidiidae)
 -----IDIKSWNICWTYLSTYHIFEFIDDIFGTPGL-----YLISHLFFESCTRslasYFNPPKTLVDNQSGPYAD-CVtfWHNHRGGLEGIRHKCWTLVTIVMLLYVESEVGIKSYIIGQGDNQLVklvlpiSTDCQSSE---------------------------------------------------------
->SRR14340186_55331_2 source=LOGAN NEW=1
+>SRR14340186_55331_2 source=LOGAN NEW=1 ENA_sample_organism=Timema podura; ENA_study=Timema sp male genome sequencing
 -----IDFSSWNLCWTFLSTCLIfEFLDDVFGTPGLYFRTHLYF--ESCLVALASHQNPLSSLIGNRLDHPlECESLWYHHRGGFEGLRQKGWTLCNIGLLLLVEAETGF--TSYILgqGDNQVCKlifplpEDFSDSDsylSAEKEDLSRKIDRFLNDLAEtslDIGLKVKPEE---------------------------
->SRR5885339_40048_1 source=LOGAN NEW=1
+>SRR5885339_40048_1 source=LOGAN NEW=1 ENA_sample_organism=Microplitis mediator; ENA_study=Microplitis mediator four tissues transcriptome
 ----NLDLSKWNMRFRHALVCWFGAILDKLFGFKRLYRDNHIWFLRAKVFINSRLAPPP---IGPNGEPEECDFFYLGHLGGMEGMRQKLWTIITICLIKLAAERLGLKISIMCQGDNQVVMIKYNTEDREKRKEIRSEFLDVLSNILLSVNLVLKREE---------------------------
->ERR6363275_1520038_1 source=LOGAN NEW=1
+>ERR6363275_1520038_1 source=LOGAN NEW=1 ENA_sample_organism=Pyrgus malvae; ENA_study=Pyrgus malvae (grizzled skipper), genomic and transcriptomic data
 ---QRHDLNKYLFNELDALHGRKNLYSD---------SHLWFN--RCMVLLSSRL-TPPKIGLDG--EPEEGEYCHYDQLGGFEGMRQKAWTLSTIMIIKLALDECNIQGECMGQGDNQVIH--IQLRDYEE------------------------------------------------------
->SRR12929040_3163_1 source=LOGAN NEW=1
+>SRR12929040_3163_1 source=LOGAN NEW=1 ENA_sample_organism=Timema podura; ENA_study=Genome evolution under sexual and asexual reproduction (Timema resequencing data)
 -----IDFSSWNLCWTFLSTCLVfEFLDDVFGTPGLYFRTHLYF--ESCLVALASHQNPLSSLIGNRLDHPlECESLWYHHRGGFEGLRQKGWTLCNIGLLLLVEAETGF--TSYILgqGDNQVCKlifplpEDFSDSDsylSAEKEDLSRKIDRFLNDLAEtslDIGLKVKPEE---------------------------
->SRR10708494_52351_3 source=LOGAN NEW=1
+>SRR10708494_52351_3 source=LOGAN NEW=1 ENA_sample_organism=Golovinomyces magnicellulatus; ENA_study=Phlox species show quantitative and qualitative resistance to a population of powdery mildew isolates from the eastern United States
 -----IDLSRWNLKWRDQLIKMIGEDLNDMFGMKVAFSTVHEFFKKCLIVVRHSQYPPPGL-YEN--PPPQSDLLWYNHEGGFEGIAQKTWSLATFSMIDLGIRPFGLNYRILGQGDNQVilayvkvpLHEE--ASSYIKNLT--SRITHDVERECKKVGQDAKTDECL-------------------------
->SRR9615777_2281_3 source=LOGAN NEW=1
+>SRR9615777_2281_3 source=LOGAN NEW=1 ENA_sample_organism=Golovinomyces magnicellulatus; ENA_study=Whole Genome Sequencing and Annotation of Golovinomyces magnicellulatus FPH2017-1, Causal Agent of Powdery Mildew on Phlox
 -----IDLSRWNLKWRDQLIKMIGEDLNDMFGMKVAFSTVHEFFKKCLIVVRHSQYPPPGL-YEN--PPPQSDLLWYNHEGGFEGIAQKTWSLATFSMIDLGIRPFGLNYRILGQGDNQVilayvkvpLHEE--ASSYIKNLT--SRITHDVERECKKVGQDAKTDECL-------------------------
->SRR7066906_55305_2 source=LOGAN NEW=1
+>SRR7066906_55305_2 source=LOGAN NEW=1 ENA_sample_organism=Erysiphe pisi; ENA_study=Transcriptome analysis of enriched pea powdery mildew Erysiphe pisi haustoria
 ---------------------------------------------------------PPGL----HDTPPQSDLLWYDHEGGFEGIAQKTWSLATFSMIDLGIRSFGLNYHVIGQGDNQVT-----------------------------------------------------------------
->SRR14340155_168006_1 source=LOGAN NEW=1
+>SRR14340155_168006_1 source=LOGAN NEW=1 ENA_sample_organism=Timema podura; ENA_study=Timema sp male genome sequencing
 -----IDFSSWNLCWTFLSTCLVfEFLDDVFGTPGLYFRTHLYF--ESCLVALASHQNPLSSLIGNRLDHPlECESLWYHHRGGFEGLRQKGWTLCNIGLLLLVEAETGF--TSYILgqGDNQVCKlifplpEDFSDSDsylSAEKEDLSRKIDRFLNDLAEtslDIGLKVKPEE---------------------------
->ERR2654913_124079_1 source=LOGAN NEW=1
+>ERR2654913_124079_1 source=LOGAN NEW=1 ENA_sample_organism=Anopheles gambiae; ENA_study=Anopheles natural genome variation
 ----NIDLTKWCLRQRVNNTSFGGKIYDELFGLRGIYENshhFFYRVPAA---CNSRFSPP---DYDEFGKPKPGPFFMDDFIGGCEGMKQKAWTHITSSVLLLALEDLGMSGNVMGQGDNQI------------------------------------------------------------------
->ERR2690527_119687_1 source=LOGAN NEW=1
+>ERR2690527_119687_1 source=LOGAN NEW=1 ENA_sample_organism=Anopheles gambiae; ENA_study=Anopheles natural genome variation
 ----NIDLTKWCLRQRVNNTSFGGKIYDELFGLRGIYENshhFFYRVPAA---CNSRFSPP---DYDEFGKPKPGPFFMDDFIGGCEGMKQKAWTHITSSVLLLALEDLGMSGNVMGQGDNQI------------------------------------------------------------------
->ERR1881901_85470_1 source=LOGAN NEW=1
+>ERR1881901_85470_1 source=LOGAN NEW=1 ENA_sample_organism=Anopheles gambiae; ENA_study=Anopheles natural genome variation
 ----NIDLTKWCLRQRVNNTSFGGKIYDELFGLRGIYENshhFFYRVPAA---CNSRFSPP---DYDEFGKPKPGPFFMDDFIGGCEGMKQKAWTHITSSVLLLALEDLGMSGNVMGQGDNQI------------------------------------------------------------------
->SRR4022162_2500_4 source=LOGAN NEW=1
+>SRR4022162_2500_4 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Forest soil microbial communities from Harvard Forest Long Term Ecological Research site in Petersham, Massachusetts, USA - MetaT HF115 Metatranscriptome
 -----LDFSRWNLKFEQRTMNPLGRRFDQIFGTNRLY-DVVHEFYETCMVVLRHSSFTPKLTKRTGGHIPDQPGIWNGHPTGMEGIFQKGWTLATICIIQAAIWPLGLRYNIVGQGDNQVLFIECNRNpgesdpEFADRVrELYKSVSRSCSEFAAAVGHELKPEE---------------------------
->SRR7206631_1611_2 source=LOGAN NEW=1
+>SRR7206631_1611_2 source=LOGAN NEW=1 ENA_sample_organism=Tetrastichus brontispae; ENA_study=Tetrastichus brontispae Transcriptome or Gene expression
 ----HIDYEKWNSKQRGEANNPVFKVMGQFLGYPKLIERTHEFFYDCVFYYNQRPDLMTVVNgeLENRTDKIVTW----KHQLgGQEGIRQKGWSVVSALAIERESKDRNTKVNLLAQGDNQIICCNYRLQNYrtegelklnLERIKInNDLIMKNITKGVTKLGLVINRDETMQSA----------------------
->SRR13068795_5281_2 source=LOGAN NEW=1
+>SRR13068795_5281_2 source=LOGAN NEW=1 ENA_sample_organism=Tetrastichus brontispae; ENA_study=transcriptome of Tetrastichus brontispae
 ----HIDYEKWNSKQRGEANNPVFKVMGQFLGYPKLIERTHEFFYDCVFYYNQRPDLMTVVNreLENRTDKIVTW----KHQLgGQEGIRQKGWSVVSALAIERESKDRNTKVNLLAQGDNQIICCNYRLQNYrtegelklnLERIKInNDLIMKNITKGVTKLGLVINRDETMQSA----------------------
->SRR2089960_1037_1 source=LOGAN NEW=1
+>SRR2089960_1037_1 source=LOGAN NEW=1 ENA_sample_organism=Nicrophorus vespilloides; ENA_study=Nicrophorus vespilloides Transcriptome or Gene expression
 -IANHIDYTKWNNHQRHEANYPVFKVMGQFLGYPSLISRTHEFFQKSLVYYNGR---PDLMKVDGNtlVNTTGRTVCWNGQDGGLEGLRQKGWSVVNLLVIRRESMNQNTKIGLLAQGDNQVICT---------------------------------------------------------------
->SRR25825314_1487755_1 source=LOGAN NEW=1
+>SRR25825314_1487755_1 source=LOGAN NEW=1 ENA_sample_organism=Hoplothrips longisetis; ENA_study=Mitogenome skimming and gene fishing in Thysanoptera and it's taxonomic and systematic applications
 -----LDFKKFNLHWTLAILLAVCRFLDTIFGLDNFFTelHQWFGRSFVI---GNFRTRPPRID-HNDLPTPGPYC-HTGHMGGMEGMGQKLWTLMVQVMIRVAMMTCGVRGTIIEQGDNQV------------------------------------------------------------------
->SRR8280776_34172_3 source=LOGAN NEW=1
+>SRR8280776_34172_3 source=LOGAN NEW=1 ENA_sample_organism=Pleomothra apletocheles; ENA_study=Pancrustacea evolution using Transcriptome data
 ---------------------------------------------NCFIYLVSQLDPPEGLTIENFKDPleATGKIIRFFRE-GPEGQRQKWWTATTICMILVPVIRQLTKFILNGQGDNQtikasltriaqnldaLDDISTNSAYYAQKL---EEIVKDIRDFAALIGQKVKPEE---------------------------
->SRR15257507_246416_1 source=LOGAN NEW=1
+>SRR15257507_246416_1 source=LOGAN NEW=1 ENA_sample_organism=Erebia pawloskii alaskensis; ENA_study=Genomics-guided refinement of butterfly taxonomy
 -IANHIDYEKWNNHQRHEANKYVFEVMGKFLGYPNLIARTHEFFQKSLIY----YNGRPdlmrvvGERVENKTD---SIVSWEGQDGGLEGLRQKGWSVVNLLVIRRESMNRNTKVNVLAQGDNQVICTQfkiqkCRTNEELTE-SIGSIIRenKRIMD----------------------------------------
->SRR14074421_224524_1 source=LOGAN NEW=1
+>SRR14074421_224524_1 source=LOGAN NEW=1 ENA_sample_organism=pond metagenome; ENA_study=mitogenomic phylogeny of cladocera
 GIANHLDYEKWNNHQRKESTSPVFKVMGQFLGYPQLIERTHQFFEESLVYYKERpdLMSVQGNTLVNR---GPHRVTWDGQKGGLEGLRQKGWSVLNLLIINREAVRKNVQVSVLAQGDNQVICT---------------------------------------------------------------
->SRR6301231_3375_1 source=LOGAN NEW=1
+>SRR6301231_3375_1 source=LOGAN NEW=1 ENA_sample_organism=Ceracris kiangsu; ENA_study=Ceracris kiangsu Raw sequence reads
 -LTAGIDFSSWNICWTESVMWWVQRIFDELHGTSGVFTWPHRFFKECMIVLASRLNPPDSIRSETRGRPPrrdrrghviideSLECdtLWFNHTGGLEGILQKDWTIATIGLLSLVERQTGVKALIMGQGDNQIIKMFIpipdgipSPEDYflqrpVEVNSIIDEYFKVLEEKAADIGLIVKPDE---------------------------
->SRR2029384_1598_2 source=LOGAN NEW=1
+>SRR2029384_1598_2 source=LOGAN NEW=1 ENA_sample_organism=viral metagenome; ENA_study=Genome survey of RNA viruses within arthropods and fish liver tissue
 -ISNHLDYEKWNNHQRKESNDPVFRVMGQFLGKPNLFTRTHEFFEKSLIYYVDR---PDLIRVDeeNRVYCPAELVAWEGQPGGMEGLRQGGWTMTGGLNIKRSSRVRNTAVQAMIQGDNQVistkyklrkVHGDEDLVDALQEIIRNNNmIIQHIRDNAAKLGLIVNESETLKSA----------------------
->ERR6054803_296420_1 source=LOGAN NEW=1
+>ERR6054803_296420_1 source=LOGAN NEW=1 ENA_sample_organism=Chrysoteuchia culmella; ENA_study=Chrysoteuchia culmella (garden grass-veneer), genomic and transcriptomic data
 ------------------------------------------------------YSDSHSVLLGSRLTPPeigrngepmeGDYC-HYDQLGGFEGMRQKAWTITTIMIIKLALEDCNLSGETMGQGDNQVIH----------------------------------------------------------------
->ERR021973_401_1 source=LOGAN NEW=1
+>ERR021973_401_1 source=LOGAN NEW=1 ENA_sample_organism=Trichuris muris; ENA_study=The genome sequence of the murine whipworm Trichuris muris
 -------------------------------GTPGLFSYTHEFFSSAMFYLVSPYCVPSGINQEDLMHPPESATLWYNDGSGKEciRQKGSTLATVGALLLVESLTD--VFGAITGQGDNQVIvamfeippgHS-REIYVQSERETIRnrvEAYMNRLSSIFNSVGLPVKKEE---------------------------
->SRR5871972_47_1 source=LOGAN NEW=1
+>SRR5871972_47_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5802976_10_1 source=LOGAN NEW=1
+>SRR5802976_10_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR3180631_5320_2 source=LOGAN NEW=1
+>SRR3180631_5320_2 source=LOGAN NEW=1 ENA_sample_organism=Dryadaula visaliella; ENA_study=Leptree II: non-ditrysia transcriptomes
 ----NLDLTKWNQLQRHDLNKYVFTDFDLLHGVTNLYSDSHTWFNRCVVLLSSRL-TPPKIGEDG-MPLPGPFC-HYDQFGGFEGMRQKAWTVVTIMIILIALEECHIKGNIMGQGDNQVIHLVLTKEQSSRPTYFIKLLLNTLEHMFNSAGLKLKTQE---------------------------
->SRR23198706_4384_5 source=LOGAN NEW=1
+>SRR23198706_4384_5 source=LOGAN NEW=1 ENA_sample_organism=Citrullus lanatus; ENA_study=Studies on the regulation of male sterility in watermelon
 -VSNHIDYSKWCNTQSHEGTYQIFEIMDKFLGYKNLISRTHKIFQECLFYYKDDCSD---ITLNNKKFKIETNTLWFGQNGGLEGLRQKGWSVTSLLNIERKLGKRNTKTKILAQGDNQV------------------------------------------------------------------
->SRR23198704_3429_7 source=LOGAN NEW=1
+>SRR23198704_3429_7 source=LOGAN NEW=1 ENA_sample_organism=Citrullus lanatus; ENA_study=Studies on the regulation of male sterility in watermelon
 -VSNHIDYSKWCNTQSHEGTYQIFEIMDKFLGYKNLISRTHKIFQECLFYYKDDCSD---ITLNNKKFKIETNTLWFGQNGGLEGLRQKGWSVTSLLNIERKLGKRNTKTKILAQGDNQV------------------------------------------------------------------
->ERR11447880_11_1 source=LOGAN NEW=1
+>ERR11447880_11_1 source=LOGAN NEW=1 ENA_sample_organism=mixed sample; ENA_study=Sequence hybridisation for respiratory viruses using the Twist Bioscience Respiratory panel
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR21856524_0_1 source=LOGAN NEW=1
+>SRR21856524_0_1 source=LOGAN NEW=1 ENA_sample_organism=human blood metagenome; ENA_study=Characterization of febrile disease landscape in Cambodia via metagenomic pathogen sequencing
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5803004_0_1 source=LOGAN NEW=1
+>SRR5803004_0_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR21530036_16362_4 source=LOGAN NEW=1
+>SRR21530036_16362_4 source=LOGAN NEW=1 ENA_sample_organism=respiratory tract metagenome; ENA_study=Metagenomic sequencing of Bovine respiratory disease viruses
 ------DLKKYCLNWRYESTALFGDTCNQIFGLKELFNWLHPRLEKSTIYVGDPYCPPLDIEHLQLDDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVKIGVRVTAMVQGDNQaiaVTTRVPNNYDYrIKKEIVYKDVVKffdSLREVMDDLGHELKLNETIISS----------------------
->SRR5871939_4_6 source=LOGAN NEW=1
+>SRR5871939_4_6 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->ERR1360090_29_1 source=LOGAN NEW=1
+>ERR1360090_29_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=Detection of respiratory viruses in upper respiratory tract samples using RNA-seq
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5871894_0_1 source=LOGAN NEW=1
+>SRR5871894_0_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5803003_4_6 source=LOGAN NEW=1
+>SRR5803003_4_6 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5871887_0_2 source=LOGAN NEW=1
+>SRR5871887_0_2 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR22262248_133454_1 source=LOGAN NEW=1
+>SRR22262248_133454_1 source=LOGAN NEW=1 ENA_sample_organism=Mus musculus; ENA_study=Metformin promotes female germline stem cell proliferation by upregulating Gata-binding protein 2 with histone ß-hydroxybutyrylation [ChIP-seq]
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5802987_0_2 source=LOGAN NEW=1
+>SRR5802987_0_2 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5871970_0_2 source=LOGAN NEW=1
+>SRR5871970_0_2 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5871892_7_2 source=LOGAN NEW=1
+>SRR5871892_7_2 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR10018552_3_6 source=LOGAN NEW=1
+>SRR10018552_3_6 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=HPIV3 selection on GHP-88309
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5871891_1_1 source=LOGAN NEW=1
+>SRR5871891_1_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR16192683_56_5 source=LOGAN NEW=1
+>SRR16192683_56_5 source=LOGAN NEW=1 ENA_sample_organism=Severe acute respiratory syndrome coronavirus 2; ENA_study=SARS-CoV-2 Genome Sequencing from the Greater Houston Metropolitan Area
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR8861325_169_6 source=LOGAN NEW=1
+>SRR8861325_169_6 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=Viral growth in in lung bud organoid model
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5803005_0_1 source=LOGAN NEW=1
+>SRR5803005_0_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5871941_13_2 source=LOGAN NEW=1
+>SRR5871941_13_2 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5802998_1_1 source=LOGAN NEW=1
+>SRR5802998_1_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR5872001_2_1 source=LOGAN NEW=1
+>SRR5872001_2_1 source=LOGAN NEW=1 ENA_sample_organism=Human respirovirus 3; ENA_study=viral discovery and whole genome sequencing at University of Washington Virology
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->DRR328236_73873_2 source=LOGAN NEW=1
+>DRR328236_73873_2 source=LOGAN NEW=1 ENA_sample_organism=Human bocavirus 1; ENA_study=Thirteen nearly complete genome sequences of human bocavirus 1 isolated from pediatric inpatients in Fukushima, Japan
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR15692846_265_7 source=LOGAN NEW=1
+>SRR15692846_265_7 source=LOGAN NEW=1 ENA_sample_organism=rhinovirus A1B; ENA_study=Human Rhinovirus NGS
 ------DLKKYCLNWRYESTALFGETCNQIFGLNKLFNWLHPRLEGSTIYVGDPYCPPSDKEHISLEDHPDSGFYVHNPRGGIEGFCQKLWTLISISAIHLAAVRIGVRVTAMVQGDNQ-------------------------------------------------------------------
->SRR8881088_871373_2 source=LOGAN NEW=1
+>SRR8881088_871373_2 source=LOGAN NEW=1 ENA_sample_organism=Nothobranchius pienaari; ENA_study=De novo assembly of 4 killifish species and resequencing of additional Nothobranchiidae species and populations.
 ------DIKKYCLSFRGEVMGRISIASDEIYGIESFF-NWQHSVlEGSIIYVADPFCLPSGLTdRKEKAPPPQSDISIADPLGGTEGFQPKSWNLFSIAMLQLAATLVRARITAIDQGDNQV------------------------------------------------------------------
->ERR11867194_95267_2 source=LOGAN NEW=1
+>ERR11867194_95267_2 source=LOGAN NEW=1 ENA_sample_organism=Subcoccinella vigintiquattuorpunctata; ENA_study=Subcoccinella vigintiquattuorpunctata (24-pointed ladybird beetle), genomic and transcriptomic data
 -----IDFQSWNIHWLYLTTFRIFSILDDLFGTPNLYTFTHIFFQQSIICLSSRYNVPQFLienkkffetnkiydlkrlqdAIRNSNDPN----IWTDHTGGFEGIRQKGWTLITILLLLLLELDEGIRSYIIGQGDNQF------------------------------------------------------------------
->SRR25825296_403786_1 source=LOGAN NEW=1
+>SRR25825296_403786_1 source=LOGAN NEW=1 ENA_sample_organism=Cephalothrips monilicornis; ENA_study=Mitogenome skimming and gene fishing in Thysanoptera and it's taxonomic and systematic applications
 ---------------------------------------------------GTR---PPRIDPDTNLPTFGDFCHMYQF-GGQEGMFQKVWTLAVQLLINDAMETFGVRGKIIGQGDNQLLLLQLNKEQATEPSIVAENFLDHLSSRMSEAGLPLNREE---------------------------
->ERR11872537_88550_3 source=LOGAN NEW=1
+>ERR11872537_88550_3 source=LOGAN NEW=1 ENA_sample_organism=Subcoccinella vigintiquattuorpunctata; ENA_study=Subcoccinella vigintiquattuorpunctata (24-pointed ladybird beetle), genomic and transcriptomic data
 -----IDFQSWNIHWLYLTTFRIFSILDDLFGTPNLYTFTHIFFQQSIICLSSRYNVPQFLienkkffetnkiydlkrlqdAIRNSNDPN----IWTDHTGGFEGIRQKGWTLITILLLLLLELDEGIRSYIIGQGDNQF------------------------------------------------------------------
->ERR11872536_84836_2 source=LOGAN NEW=1
+>ERR11872536_84836_2 source=LOGAN NEW=1 ENA_sample_organism=Subcoccinella vigintiquattuorpunctata; ENA_study=Subcoccinella vigintiquattuorpunctata (24-pointed ladybird beetle), genomic and transcriptomic data
 -----IDFQSWNIHWLYLTTFRIFSILDDLFGTPNLYTFTHIFFQQSIICLSSRYNVPQFLienkkffetnkiydlkrlqdAIRNSNDPN----IWTDHTGGFEGIRQKGWTLITILLLLLLELDEGIRSYIIGQGDNQF------------------------------------------------------------------
->SRR6256837_4194_1 source=LOGAN NEW=1
+>SRR6256837_4194_1 source=LOGAN NEW=1 ENA_sample_organism=fungus metagenome; ENA_study=Metatranscriptome of Mortierella sp. nov. GBAus27b & Mollicutes-related endobacteria (MRE) phylotype 2 - GBAus27b_WT_rep-3 metatranscriptome
 ------DLSRWNLRWRSLTVHMVGDVIDDIFGLRGVFTFVHEFFAKCLILVRTPDIRPPHVEQET---PPESDTLWYNHVGGFEGITQKLWSVCTYSMVDLALHGFPVSYVLLGQGDNQILAI---TVEILPGLSAQQTAAkyckdimKRLDEECKKTNQNLKPEECL-------------------------
->SRR22226867_778_1 source=LOGAN NEW=1
+>SRR22226867_778_1 source=LOGAN NEW=1 ENA_sample_organism=Ischnura elegans; ENA_study=Ischnura elegans transcriptomic response to warming and predator cues.
 ----HWDIVQYNYTFRVWVTTYISLKLNQIFGVPYFSQNSWI-FRDSWLFSAGKFSPPAS---------PEEFTGWVNHLGGNQGICQKFWTLITIVVIKVIMEEIGLDYVSTGSGDNQI------------------------------------------------------------------
->SRR22226915_590_1 source=LOGAN NEW=1
+>SRR22226915_590_1 source=LOGAN NEW=1 ENA_sample_organism=Ischnura elegans; ENA_study=Ischnura elegans transcriptomic response to warming and predator cues.
 ----HWDIVQYNYTFRVWVTTYISLKLNQIFGVPYFSQNSWI-FRDSWLFSAGKFSPPAS---------PEEFTGWVNHLGGNQGICQKFWTLITIVVIKVIMEEIGLDYVSTGSGDNQI------------------------------------------------------------------
->SRR25297601_426739_1 source=LOGAN NEW=1
+>SRR25297601_426739_1 source=LOGAN NEW=1 ENA_sample_organism=Boloria frigga saga; ENA_study=Genomic evidence suggests further changes of butterfly names
 ----------------------------------------WFN--RCLVLLGSRH-TPPKIG-PTKIEPLEGEFCHYDQYGGFEGMRQKAWTLTTIMIIKLALEDCNLQGDTMGQGDNQVIH----------------------------------------------------------------
->SRR5218454_34945_2 source=LOGAN NEW=1
+>SRR5218454_34945_2 source=LOGAN NEW=1 ENA_sample_organism=Symmerus nobilis; ENA_study=Symmerus nobilis
 -IANHVDYEKWNNHQRKEATDPIFKVMGQFFGYPQLFTRTHEFFQKSFIYYKER---PDLLTLDqdgNVKNKTDARVCWQGQDGGMEGLRQKGWSILNLLIIEREARKTNTKVKVLAQGDNQIICT---------------------------------------------------------------
->SRR8550274_1812_4 source=LOGAN NEW=1
+>SRR8550274_1812_4 source=LOGAN NEW=1 ENA_sample_organism=leaf litter metagenome; ENA_study=Metatranscriptome of plant litter microbial communities from East Loma Ridge, Irvine, California - P3 T19
 -----VDFSRWNLRWRAAAVNPIARSLEHIFGLPGVFSQAHKFFSSCTFVLTDKHTLPEGVKSGmHAKDWPTSDLVWRNHYGGIEGIQQTVWTICTVAMMFFALQDEDCSFHMAGQGDNQvfyvsfdISKTDLQTS----------------------------------------------------------
->SRR15808433_25680_1 source=LOGAN NEW=1
+>SRR15808433_25680_1 source=LOGAN NEW=1 ENA_sample_organism=plant metagenome; ENA_study=Drought stress in Picea abies - Heterobasidion parviporum pathosystem
 -----IDLSRWNLRWRQLAIGMIGRTLNDMFGVVGIFDYVHEFFSSAMILVRVPGLRPDGIELDL---PPESDILWYNHLGGFEGIAQKVWSIPTYMTMSLSLSDLPLSYILQGQADNQIASlLIAREPDVSPRDTLyryRDVVTELIKDRFAEVNQEVKPEE---------------------------
->SRR26950129_340_7 source=LOGAN NEW=1
+>SRR26950129_340_7 source=LOGAN NEW=1 ENA_sample_organism=Durio zibethinus; ENA_study=Durio zibethinus Genome sequencing and assembly
 ----NMDFEKWNLNMRRESTYFVFLQLGRIFGLSSLYNKTYDIFENSIIYLADG-SYVPKLRDDLSLEEDNENLAYIGHKGGFEGLRQKGWTIFTVVLITYVCKTLGIKHNLMGQGDNQV------------------------------------------------------------------
->ERR2615953_14440_1 source=LOGAN NEW=1
+>ERR2615953_14440_1 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Transcript expression differences between old and young in the termite Cryptotermes secundus
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPSLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->ERR4315176_1404_4 source=LOGAN NEW=1
+>ERR4315176_1404_4 source=LOGAN NEW=1 ENA_sample_organism=Puccinia striiformis f. sp. tritici; ENA_study=RNA-Seq of field samples of Wheat Yellow Rust uploaded into the Rust Expression Browser
 -----VDFSRWNLKWRASTINPVARTLESIFGLPGVFSRAHYFFSSSTIVLTDKHSIPDGVVAGLHASKwPESKLVWRNHLGGFEGIQQTLWTIGTIAMMYYALQEEEVTFQMAGQGDNLVAY----------------------------------------------------------------
->SRR15446682_878_1 source=LOGAN NEW=1
+>SRR15446682_878_1 source=LOGAN NEW=1 ENA_sample_organism=Artemia sinica; ENA_study=Transcriptome of sexual and asexual Artemia brine shrimp
 --TANLDFKSWNIHWTKEAVESIFVQIGCLFGMPTLYT-FTHEFFEMAMHFLSSFCSPPECWKGGSFssDQACDCHLWFGHHGGLEGLRQKGWTLVTIAMLELVRIETDIESIITGQGDNQV------------------------------------------------------------------
->SRR13340379_866649_1 source=LOGAN NEW=1
+>SRR13340379_866649_1 source=LOGAN NEW=1 ENA_sample_organism=Ephestia elutella; ENA_study=Ephestia elutella strain:GZZY Genome sequencing and assembly
 ------------------------------------------------------------VLLSSRLTPPmigpngepleGDYC-HYDQFGGFEGMRQKAWTLSTIMIIKLALDECNIKGECMGQGDNQVIH----------------------------------------------------------------
->SRR25297476_32121_1 source=LOGAN NEW=1
+>SRR25297476_32121_1 source=LOGAN NEW=1 ENA_sample_organism=Argynnis laodice; ENA_study=Genomic evidence suggests further changes of butterfly names
 -----LDFVKWNSNMREQDTRGIFKMIDNLFGMTRCISRTYEMFENAIIYLADSFFLPP-VRDENLVECPQ---VWTGHLGGIEGLRQKGWTVWTVCLLLLTA--EKITGRLEIMgqGDNQI------------------------------------------------------------------
->SRR15145213_31489_2 source=LOGAN NEW=1
+>SRR15145213_31489_2 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Remoulding of dietary effects on the fecundity / longevity trade-off in a social insect
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->SRR13255050_92359_2 source=LOGAN NEW=1
+>SRR13255050_92359_2 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Transcriptomic analyses of the termite, Cryptotermes secundus, reveal a gene network underlying a long lifespan and high fecundity [JH manipulation experiment]
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->SRR12381737_14896_1 source=LOGAN NEW=1
+>SRR12381737_14896_1 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=The secret of a long fecund life: Why social insect queens can live so long: Cryptotermes secundus (Blattodea, Isoptera)
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->ERR2615945_5473_1 source=LOGAN NEW=1
+>ERR2615945_5473_1 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Transcript expression differences between old and young in the termite Cryptotermes secundus
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->SRR12381740_6562_1 source=LOGAN NEW=1
+>SRR12381740_6562_1 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=The secret of a long fecund life: Why social insect queens can live so long: Cryptotermes secundus (Blattodea, Isoptera)
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->SRR15145207_31015_1 source=LOGAN NEW=1
+>SRR15145207_31015_1 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Remoulding of dietary effects on the fecundity / longevity trade-off in a social insect
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->ERR2615948_9464_2 source=LOGAN NEW=1
+>ERR2615948_9464_2 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Transcript expression differences between old and young in the termite Cryptotermes secundus
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->SRR12381741_13205_2 source=LOGAN NEW=1
+>SRR12381741_13205_2 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=The effect of environmental stress on ageing in Cryptotermes secundus
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->SRR13426402_10322_2 source=LOGAN NEW=1
+>SRR13426402_10322_2 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Disentangling the aging network of a termite queen
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->SRR13426401_42723_2 source=LOGAN NEW=1
+>SRR13426401_42723_2 source=LOGAN NEW=1 ENA_sample_organism=Cryptotermes secundus; ENA_study=Disentangling the aging network of a termite queen
 -ILNEIDFSNRNVGHTRPITEVFIKVFDKLFGTPGLLENTHWFFEQCIIVLASYLNPPPTVLTCKTGDPPPCNEVWYNHAGGFEGLRQKGWTLITIALLLYAEQLTGMKSYIISQCDNQV------------------------------------------------------------------
->ERR9285342_41851_1 source=LOGAN NEW=1
+>ERR9285342_41851_1 source=LOGAN NEW=1 ENA_sample_organism=Fraxinus excelsior; ENA_study=Whole genome sequence read data from British ash exposed to ADB infection in natural woodland
 ----------------------------------------------------------------NTRPPPQSDFLWFNHEGGFEGIAQKTWILATYSMIDLGMRKFNIIYNLIGQGDNQIILSDvlIRKSDDVSMLEYLTELKNRLTDSisqeCSLVGQKAKPEEYL-------------------------
->ERR9285342_175612_3 source=LOGAN NEW=1
+>ERR9285342_175612_3 source=LOGAN NEW=1 ENA_sample_organism=Fraxinus excelsior; ENA_study=Whole genome sequence read data from British ash exposed to ADB infection in natural woodland
 -----VDFSRWNLRWRDLPIRMIGNNLKNIFGMKSAFSYVHEYFKKCLILVRVFNYEPSGI--DER-PPPQSDLLWYNHEGGFEGIAQKTWTLATYSMIDLGMRKFIIKYHLIGQGDNQIILSDVPVSrrgslsmlEYLSE--VKNHLTNSISRECSIVGQKAKHEQCL-------------------------
->SRR6425922_7797_1 source=LOGAN NEW=1
+>SRR6425922_7797_1 source=LOGAN NEW=1 ENA_sample_organism=Zora sp. ATS20; ENA_study=A transcriptome-based study of higher level phylogenomic relationships in spiders
 ----NLDFEKWNLQWRYVSVRGIAKKIDQLFGTPGLYTYTHIFFEKCHIFSSHRFSIPEGYKT-GMIYPPESDLHWLNHQGGFEGLRQKLWTLITVTLLITVSNKCKMRFIITGQGDNQIikvyipkIDTSVTNEEYllrhdtlvSEQI---DSILEEIVSLSAHIGLPVKRDE---------------------------
->SRR19745777_955_2 source=LOGAN NEW=1
+>SRR19745777_955_2 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Biotic interactions explain seasonal dynamics of the alpine soil microbiome
 ----------------------------------------------------TRVSGypPDGLNEKTRLNPPESDLAWTGHLGGFEGISQKPWTGCTAALLHHVLWPLGLDYSISGQGDNQVVVI---TVRFPEEVKTKEQEKKFIRDL---------------------------------------
->SRR12074573_5654_2 source=LOGAN NEW=1
+>SRR12074573_5654_2 source=LOGAN NEW=1 ENA_sample_organism=Glycine max; ENA_study=Soybean (Glycine max) AALK1 modulated transcriptome under drought stress
 -----IDFSRWNLQWRKETVHPVGRRMDEMYGKPGAFSVVHDFFQESV--CLLRLPDYPPDFLDksNRHNPPEGRTLWYNHKGGFEGIAQKLWTSCTIALIHMSLWHLDLSYRIIGQGDNQV------------------------------------------------------------------
->SRR7754471_2085_2 source=LOGAN NEW=1
+>SRR7754471_2085_2 source=LOGAN NEW=1 ENA_sample_organism=Cleistogenes songorica; ENA_study=transcription analysis of Cleistogenes songorica under drought stress
 -----VDFSRWNLKWRAETVNPISRSLEHIFGLPGVFSQAHTFFSSSVIVLTDKHSLPKGVKPGMHAHQwPDSDLVWRNHRGGAEGIQQTLWTIDTIALMFYVLQDEKCSFIMAGQGDNQVFYVSFDT-----------------------------------------------------------
->ERR2195693_745_3 source=LOGAN NEW=1
+>ERR2195693_745_3 source=LOGAN NEW=1 ENA_sample_organism=Streptomyces coelicolor A3(2); ENA_study=Differential gene expression in the model Actinomycete Streptomyces coelicolor A3(2) during soil organic carbon priming
 -----VDYSRWNLRWRASTVNPIARTLEKIFGLPGVFSQAHYFFSSSTVVITDKHTLPPGVKKGMPAHRwPESPLVWRNHLGGFEGIQQTLWTICTIAMMYFSLEEELCTFKMAGQGDNQV------------------------------------------------------------------
->SRR14614708_3484_2 source=LOGAN NEW=1
+>SRR14614708_3484_2 source=LOGAN NEW=1 ENA_sample_organism=Glycine max; ENA_study=Identification of plant viruses in soybean by metagenomic sequencing
 -----VDFSRWNLRWRGYTVNPISRTLEKIFGLPGVFSQAHSFFQSATVVLTDKHTLPRGVKSGVHASLwPESDLVWRNHRGGFEGIQQTLWTICTLSMMYFSLRDENCSFKMAGQGDNQV------------------------------------------------------------------
->SRR11565179_126876_1 source=LOGAN NEW=1
+>SRR11565179_126876_1 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Metatranscriptome of soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_RNA_194
 -----IDLSRWNLKWRELLIHKVGECVDDLFGLPGVFTYVHEFFSQCLIVVRVAGLEPEGIRDD---PPPESELVWQDHLGGMEGITQKLWTIPTIMEVKLSLQDLPVSYMLMGQADNQVLalsyKRDLSVSRKEQATDLRREVLTRVESGFASIGHEAKPEE---------------------------
->SRR11783510_2479_2 source=LOGAN NEW=1
+>SRR11783510_2479_2 source=LOGAN NEW=1 ENA_sample_organism=Botrytis cinerea; ENA_study=RNA-seq of Botrytis cinerea isolates from Spain and Italy
 -----VDFSRWNLRWRACTVNPISRSLEYIFGLPGVFSQAHPFFSSSTIVLTDKHTLPKGV--ENGMHAskwPESDVVWRNHRGGFEGIQQTLWSVCTIAMMYYSLEEEQCSFQMAGQGDNQV------------------------------------------------------------------
->SRR12964097_2134_1 source=LOGAN NEW=1
+>SRR12964097_2134_1 source=LOGAN NEW=1 ENA_sample_organism=Lentinula edodes; ENA_study=Transcriptomics analysis of selenium-enriched Lentinus edodes fruiting body
 --------------------------------------------------------------------PPESDLLWYNHHGGFEGIIQKLWSIATVAMIDLALHKKNIAFKLTGQGDNVILSI---LEEKDPNLTVQEQV-KRLRDV---------------------------------------
->ERR1301806_100_2 source=LOGAN NEW=1
+>ERR1301806_100_2 source=LOGAN NEW=1 ENA_sample_organism=viral metagenome; ENA_study=Virus_Discovery_for_Vietnam_Initiative_on_Zoonotic_Infections__VIZIONS_
 -----LDFTKWNQRWRFESTHPIFKAIDDLFGTKDLYTFSHKFFKASLFYLSSRYNPPEFVkkTEANEQRVITDWkenfeeteTMWIGQEGGCEGLRQKGWTAVTIAALKVAEHKTGISSKIIGQGDNQVlslslpkkekiprpdyiaTHANHIETQISEYMTI-------LSDIMKGLGMEIKIQE---------------------------
->SRR12465150_5168_1 source=LOGAN NEW=1
+>SRR12465150_5168_1 source=LOGAN NEW=1 ENA_sample_organism=Lentinula edodes; ENA_study=Transcriptome analysis of oxalate metabolism in Lentinula edodes under different pH conditions
 --------------------------------------------------------------------PPESDLLWYNHHGGFEGIIQKLWSIATVAMIDLALHKKNIAFKLTGQGDNVILSI---LEEKDPSLTVQEQV-KRLRDV---------------------------------------
->SRR19257390_64695_2 source=LOGAN NEW=1
+>SRR19257390_64695_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Nilaparvata lugens Raw sequence reads
 -----LDFTKLNQIWRYESTYPIFKAIDDMFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR16947296_52461_2 source=LOGAN NEW=1
+>SRR16947296_52461_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=The sequence of brown planthopper
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR16947290_13426_2 source=LOGAN NEW=1
+>SRR16947290_13426_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=The sequence of brown planthopper
 -----LDFTKLNQIWHYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR17648135_11663_2 source=LOGAN NEW=1
+>SRR17648135_11663_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Transcriptome of brown planthopper
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR19257396_10846_1 source=LOGAN NEW=1
+>SRR19257396_10846_1 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Nilaparvata lugens Raw sequence reads
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->DRR464623_266124_3 source=LOGAN NEW=1
+>DRR464623_266124_3 source=LOGAN NEW=1 ENA_sample_organism=Oryza sativa temperate japonica subgroup; ENA_study=in silico mutant screening induced by Use of N-methyl-N-nitrosourea treatment of fertilized egg cells in rice
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->DRR464583_122562_3 source=LOGAN NEW=1
+>DRR464583_122562_3 source=LOGAN NEW=1 ENA_sample_organism=Oryza sativa temperate japonica subgroup; ENA_study=in silico mutant screening induced by Use of N-methyl-N-nitrosourea treatment of fertilized egg cells in rice
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13481224_12759_1 source=LOGAN NEW=1
+>SRR13481224_12759_1 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Effects of different biological and environmental factors on the transcriptional expression of cuticular lipid biosynthetic genes in three rice planthopper species
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13958494_3091_2 source=LOGAN NEW=1
+>SRR13958494_3091_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=RNA-seq of different tissues in BPH
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13958481_12756_5 source=LOGAN NEW=1
+>SRR13958481_12756_5 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=RNA-seq of different tissues in BPH
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR1576759_6758_3 source=LOGAN NEW=1
+>SRR1576759_6758_3 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Nilaparvata lugens Genome sequencing and assembly
 -----LDFTKLNQIWRYESTYPIFKAIDDMFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13479618_29132_1 source=LOGAN NEW=1
+>SRR13479618_29132_1 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Transcriptome of Nilaparvata lugens under different population densities
 -----LDFTKLNQIWRYESTYPIFKAIDDMFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->DRR464635_111352_1 source=LOGAN NEW=1
+>DRR464635_111352_1 source=LOGAN NEW=1 ENA_sample_organism=Oryza sativa temperate japonica subgroup; ENA_study=in silico mutant screening induced by Use of N-methyl-N-nitrosourea treatment of fertilized egg cells in rice
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR15312415_344079_1 source=LOGAN NEW=1
+>SRR15312415_344079_1 source=LOGAN NEW=1 ENA_sample_organism=Sogatella furcifera; ENA_study=Sogatella furcifera Genome sequencing and assembly
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR16947302_1065_2 source=LOGAN NEW=1
+>SRR16947302_1065_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=The sequence of brown planthopper
 -----LDFTKLNQIWHYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR21675714_2169_2 source=LOGAN NEW=1
+>SRR21675714_2169_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Nilaparvata lugens Raw sequence reads6
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENEISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13945189_10443_1 source=LOGAN NEW=1
+>SRR13945189_10443_1 source=LOGAN NEW=1 ENA_sample_organism=fungus metagenome; ENA_study=Sclerotinia sclerotiorum virome Raw sequence reads
 -----VDFSRWNLRWRACTVNPISRSLEYIFGLPGVFSQAHPFFSSSTIVLTDKHTLPKGV--QNGMHAskwPESDVVWRNHRGGFEGIQQTLWSICTIAMMYYSLEEEQCSFQMAGQGDNQV------------------------------------------------------------------
->SRR16947288_15668_2 source=LOGAN NEW=1
+>SRR16947288_15668_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=The sequence of brown planthopper
 -----LDFTKLNQIWHYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYSSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQV------------------------------------------------------------------
->SRR16947292_2251_4 source=LOGAN NEW=1
+>SRR16947292_2251_4 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=The sequence of brown planthopper
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR10090685_17093_2 source=LOGAN NEW=1
+>SRR10090685_17093_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Comparative analysis of different host adaptation in two rice planthopper species
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR8247782_52953_2 source=LOGAN NEW=1
+>SRR8247782_52953_2 source=LOGAN NEW=1 ENA_sample_organism=Oryza sativa Japonica Group; ENA_study=A combined small RNA and transcriptome sequencing analysis illuminates the response of resistance to brown planthopper in rice [RNA-seq]
 -----LDFTKLNQIWRYESTYPIFKAIDDLFGTKDLYTFSHKFFKESLFYLSSRYNPPEftgksesterKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQV------------------------------------------------------------------
->SRR13481227_2924_1 source=LOGAN NEW=1
+>SRR13481227_2924_1 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Effects of different biological and environmental factors on the transcriptional expression of cuticular lipid biosynthetic genes in three rice planthopper species
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR3948313_10135_2 source=LOGAN NEW=1
+>SRR3948313_10135_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Transcriptome of Nilaparvata lugens exposed to fiproles
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR14308778_2189_3 source=LOGAN NEW=1
+>SRR14308778_2189_3 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=functional analysis of insulin receptor 1 (InR1) and insulin receptor 2 (InR2) in the brown planthopper, Nilaparvata lugens
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13481225_12542_2 source=LOGAN NEW=1
+>SRR13481225_12542_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Effects of different biological and environmental factors on the transcriptional expression of cuticular lipid biosynthetic genes in three rice planthopper species
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR22096586_52347_4 source=LOGAN NEW=1
+>SRR22096586_52347_4 source=LOGAN NEW=1 ENA_sample_organism=Oryza sativa Indica Group; ENA_study=Oryza sativa Raw sequence reads
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR19225956_2145_2 source=LOGAN NEW=1
+>SRR19225956_2145_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Transcriptome of Nilaparvata lugens
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13958486_12923_2 source=LOGAN NEW=1
+>SRR13958486_12923_2 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=RNA-seq of different tissues in BPH
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR13958492_44163_1 source=LOGAN NEW=1
+>SRR13958492_44163_1 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=RNA-seq of different tissues in BPH
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR12474159_27406_3 source=LOGAN NEW=1
+>SRR12474159_27406_3 source=LOGAN NEW=1 ENA_sample_organism=Nilaparvata lugens; ENA_study=Nilaparvata lugens Transcriptome or Gene expression
 -------------------------------------------------FTGKSESTERKVTTDWKENFEETETMWVGQDGGCEGLRQKGWTAVTIAALKVAEHKTSISSKIIGQGDNQvlslslpkkekMSRSDYIISTYANHIENQISDYMTIlSDIMRGLGMEIKIQE---------------------------
->SRR11470081_426766_2 source=LOGAN NEW=1
+>SRR11470081_426766_2 source=LOGAN NEW=1 ENA_sample_organism=Dasineura ulmaria; ENA_study=Raw sequence reads from Danish species
 -----IDFKSWDLHWTRQSMFRIVTFFDQIFGLHEVYT-YAHEHFASCRIALTSYLNPPESMIrpsKSQEQPLECEILWYGHTGGFEGICQKVWTLATIAILLVVEKQTSIKAVKIGQGDNQI------------------------------------------------------------------
->SRR24234805_3422_3 source=LOGAN NEW=1
+>SRR24234805_3422_3 source=LOGAN NEW=1 ENA_sample_organism=Avena longiglumis; ENA_study=Transcriptome sequencing of Avena
 -----IDFSRWNLRWRAEIVNAVAHVIEDIYGMPGTFSQAHEFFERSTIVLTEQDNAPPGSSRGSSVhNWPESDLVWRGHRGGFEGIQQKLWTICTIGMIHNAVAGMNCTFSLTGQGDNQV------------------------------------------------------------------
->SRR6291364_4629_1 source=LOGAN NEW=1
+>SRR6291364_4629_1 source=LOGAN NEW=1 ENA_sample_organism=metagenome; ENA_study=Chordata metatranscriptomics
 -------------------------------------------------WCPPDYANP----QDLRESPDDG--IFIHNPRGSiEGYQQKIWTIISISQLHVAAVLSNTRITGMVQGDNQ-------------------------------------------------------------------
->SRR15402201_369021_2 source=LOGAN NEW=1
+>SRR15402201_369021_2 source=LOGAN NEW=1 ENA_sample_organism=Trithemis aurora; ENA_study=Trithemis aurora Raw sequence reads
 ---------------------------------------------------------PPRMNMDSM--PEEGDSCQYGQEGGFEGMSQKLWTLITVLIIQNAARKLNIKISQLGQGDNQV------------------------------------------------------------------
->SRR11563891_13674_2 source=LOGAN NEW=1
+>SRR11563891_13674_2 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Metatranscriptome of soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_RNA_143
 ---------------------------------------------------------------------PVSDLVWRGHLGGFEGIQQKLWTLVTIAMIFAAMRGLHVSFLLAGQGDNHI------------------------------------------------------------------
->SRR11564272_28175_3 source=LOGAN NEW=1
+>SRR11564272_28175_3 source=LOGAN NEW=1 ENA_sample_organism=soil metagenome; ENA_study=Metatranscriptome of soil microbial communities from the East River watershed near Crested Butte, Colorado, United States - ER_RNA_158
 ---------------------------------------------------------------------PVSDLVWRGHLGGFEGIQQKLWTLVTIAMIFAAMRGLRVSFLLAGQGDNHI------------------------------------------------------------------
->SRR13871687_1009_1 source=LOGAN NEW=1
+>SRR13871687_1009_1 source=LOGAN NEW=1 ENA_sample_organism=Apis mellifera; ENA_study=Apis mellifera Apis cerana Varroa destructor clean sequence reads
 ---------------------------------------------------------------------------WSGHLGGMEGLRQKGWTLFTVCEIDDVMSEYDYDFYLMGQGDNQI------------------------------------------------------------------
->SRR26324965_75_1 source=LOGAN NEW=1
+>SRR26324965_75_1 source=LOGAN NEW=1 ENA_sample_organism=pollen metagenome; ENA_study=Bee and pollen metagenomics of plant viruses in BC apple orchards
 ---------------------------------------------------------------------------WSGHLGGMEGLRQKGWTLFTVCEIDDVMSEYDYDFYLMGQGDNQI------------------------------------------------------------------
->SRR1255153_6986_1 source=LOGAN NEW=1
+>SRR1255153_6986_1 source=LOGAN NEW=1 ENA_sample_organism=Apis mellifera; ENA_study=Apis mellifera Tissue Study
 ---------------------------------------------------------------------------WSGHLGGMEGLRQKGWTLFTVCEIDDVMSEYDYDFYLMGQGDNQI------------------------------------------------------------------
->SRR22803408_1349_5 source=LOGAN NEW=1
+>SRR22803408_1349_5 source=LOGAN NEW=1 ENA_sample_organism=insect metagenome; ENA_study=Honey bee virome analysis in Korea
 ---------------------------------------------------------------------------WSGHLGGMEGLRQKGWTLFTVCEIDDVMSEYDYDFYLMGQGDNQI------------------------------------------------------------------

@@ -46,7 +46,7 @@ def hit_bit_scores(folder):
     scores[key]=value
  return scores
 
-def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None,figure_title=None,query_length=None,second_query=None,new_ids=None,render_dpi=None,show_new_column=None,source_caption=None,query_caption=None,subject_summary=None,source_flags=None,show_new_label=True):
+def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None,figure_title=None,query_length=None,second_query=None,new_ids=None,render_dpi=None,show_new_column=None,source_caption=None,query_caption=None,subject_summary=None,source_flags=None,show_new_label=True,lineage_caption=None):
  from matplotlib.lines import Line2D
  from matplotlib.patches import Rectangle
  family_by_tip=family_by_tip or {};family_colors=family_colors or {};protein_names=protein_names or {};new_ids=new_ids or set();queries={x for x in (query_id,second_query) if x is not None}
@@ -119,7 +119,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='white',markeredgecolor='#b7c1c8',label='Outlined square — absent'))
  fig.legend(handles=handles,loc='upper left',bbox_to_anchor=(.03,1-1.05/height),ncol=6,frameon=False,fontsize=9,handletextpad=.55,columnspacing=2)
  fig.text(.035,1-1.57/height,source_caption or ('R/D/C/N use first-day flags for original/shared proteins, second-day flags for NEW proteins. Queries have no source cells; ★ = outside R.' if second_query is not None else 'R/D/C/N use first-day source flags. Query has no source cells; ★ = outside R. No second-day additions or second query.'),fontsize=10,va='top',color='#425463')
- fig.text(.035,1-1.95/height,'Viral lineage starts at family; nonviral labels show organism and broad group. Cached NCBI protein names follow the lineage.',fontsize=10,va='top',color='#425463')
+ fig.text(.035,1-1.95/height,lineage_caption or 'Viral lineage starts at family; nonviral labels show organism and broad group. Cached NCBI protein names follow the lineage.',fontsize=10,va='top',color='#425463')
  fig.text(.035,1-2.33/height,query_caption or (f'QUERY 1: yellow/red star, row {tips.index(query_tip)+1:,}; QUERY 2: lavender/purple diamond, row {[t.name for t in tips].index(second_query)+1:,}. Both motif-exempt. Unrooted; {query_length} columns.' if second_query is not None else f'QUERY: yellow/red star, row {tips.index(query_tip)+1:,}. Unrooted; {query_length} columns; xD[DN]x at query positions 116–119.'),fontsize=10,va='top',color='#425463')
  family_handles=[Line2D([],[],color=color,lw=3,label=family) for family,color in family_colors.items()]
  family_handles.append(Line2D([],[],color='#59636D',lw=3,label='Family unassigned / unavailable / nonviral'))
@@ -134,7 +134,7 @@ def main(config):
  c=json.loads(Path(config).read_text());o=Path(c['output']);p=c['prefix'];data=json.loads((o/'plot_data.json').read_text());rows=data['members'];queries={data['query1'],data.get('query2')}
  groups={k:{r['protein_id'] for r in rows if r['role']=='protein' and r[k]=='1'} for k in 'RDCN'}
  tree=Phylo.read(o/(p+'.tree.nwk'),'newick')
- draw_tree(tree,*(groups[k] for k in 'RDCN'),data['query1'],{r['protein_id']:r['display_taxonomy'] for r in rows if r['display_taxonomy']},[],o/(p+'.tree.png'),data['families'],c['family_colors'],{r['protein_id']:r['protein_name'] for r in rows if r['protein_name']},data['scores'],figure_title=c.get('figure_title','Combined days — first-query alignment; xD[DN]x, both queries retained'),query_length=data['query_length'],second_query=data.get('query2'),new_ids={r['protein_id'] for r in rows if r['new_day2']},render_dpi=c.get('render_dpi'),show_new_column=c.get('show_new_column'),source_caption=c.get('source_caption'),query_caption=c.get('query_caption'),subject_summary=c.get('subject_summary'),source_flags=c.get('source_flags'),show_new_label=c.get('show_new_label',True))
+ draw_tree(tree,*(groups[k] for k in 'RDCN'),data['query1'],{r['protein_id']:r['display_taxonomy'] for r in rows if r['display_taxonomy']},[],o/(p+'.tree.png'),data['families'],c['family_colors'],{r['protein_id']:r['protein_name'] for r in rows if r['protein_name']},data['scores'],figure_title=c.get('figure_title','Combined days — first-query alignment; xD[DN]x, both queries retained'),query_length=data['query_length'],second_query=data.get('query2'),new_ids={r['protein_id'] for r in rows if r['new_day2']},render_dpi=c.get('render_dpi'),show_new_column=c.get('show_new_column'),source_caption=c.get('source_caption'),query_caption=c.get('query_caption'),subject_summary=c.get('subject_summary'),source_flags=c.get('source_flags'),show_new_label=c.get('show_new_label',True),lineage_caption=c.get('lineage_caption'))
  from combined_days_plot_alignment import append_alignment
  append_alignment(c,o)
 if __name__=='__main__':main(sys.argv[1])
