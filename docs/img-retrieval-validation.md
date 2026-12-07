@@ -1038,3 +1038,11 @@ Both fixtures passed on 2026-12-07. They do not establish the runtime or storage
 requirements for a full-scale cleanup.
 The broader layout suite also ran; one check failed because ten unrelated,
 already-present helper files are not registered in the checkout's layout map.
+
+## LOGAN indexed cluster retrieval fixture
+
+A synthetic, mocked HTTP fixture exercises a two-member cluster in compressed
+membership and FASTA frames, including the publisher's end-of-file index
+sentinel. It verifies the recovered membership, sequence output and completion
+receipt. This fixture tests the retrieval mechanics on a small example; it does
+not establish completeness or performance for the live LOGAN data.

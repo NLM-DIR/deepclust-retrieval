@@ -101,6 +101,35 @@ sh "$QUERY_ZST" \
 
 The first query returns membership rows; the second returns the cluster's FASTA records. For a batch, retrieve a selected cluster only once and retain the relationship between each query and the cluster it selected. Compare the retrieved protein IDs with the membership rows and report missing records.
 
+The same indexed data are available from `https://s3.amazonaws.com/logan-pub/p/`.
+The two indexes are small enough to cache separately: the nonhuman protein index
+is 2,171,903 bytes and the nonhuman cluster-to-protein index is 460,706 bytes in
+the observed source release. Each index row gives the first key in a compressed
+frame and its byte offset. For a cluster ID, locate the rightmost index key no
+greater than it; the next offset, or the source object length for the last frame,
+defines the required compressed byte range. Merge requests for clusters in the
+same frame, fetch that frame using an HTTP `Range` request, verify `206`, the
+`Content-Range` and the source object's identity, then decompress and select the
+exact cluster ID. The publisher's `query_zst.sh` implements the corresponding
+lookup for local files; it does not itself retrieve remote byte ranges.
+Although the mapping filename ends in `.tsv.zst`, an inspected nonhuman frame
+used spaces between the cluster and protein IDs; parse the two fields as
+whitespace-separated, and do not assume tab characters. One sampled selected
+cluster yielded the same single member ID from the mapping and protein frames;
+this does not validate the other selected clusters.
+
+For the S_EVE/I_EVE LOGAN representative search, the verified 168 alignment rows
+select 139 distinct clusters. Their indexes identify 129 protein frames and 124
+membership frames, about 4.78 GiB and 7.08 GiB compressed respectively. These
+are estimates for the selected ranges, not a completed retrieval. Cache the
+indexes in the shared LOGAN protein-index location, retain the source identity
+and requested offsets, and avoid downloading either full archive merely to fetch
+these clusters. Validate the exact representative-to-member mappings against
+the IDs and full sequences extracted from the corresponding protein frames;
+report any missing records. Search every recovered member against both query
+proteins using the specified settings, preserving raw hit fields. A representative
+hit does not itself establish a member hit.
+
 These are large assets; availability of the representative archive does not imply that the full membership and protein stores are already local. Do not claim cluster expansion is complete until the needed mappings and sequences have actually been recovered. The [publisher's indexed lookup script](https://github.com/RolandFaure/zstd_block_compress/blob/master/query_zst.sh) shows the supported file interface; use the appropriate published index for each file.
 
 **Source contigs.** LOGAN50 protein IDs encode an SRA run, contig number and protein number. [`retrieve_logan50_contigs.py`](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py) groups exact IDs by run, uses the corresponding original **c1.0** contig collection, reuses or constructs the shared nucleotide BLAST database, and extracts full matching contigs with `blastdbcmd`. Do not substitute a same-named contig from the later `c/` assembly: its sequence and coordinates can differ. Keep the protein-to-contig relationship in the output; the FASTA alone does not represent every protein association.
