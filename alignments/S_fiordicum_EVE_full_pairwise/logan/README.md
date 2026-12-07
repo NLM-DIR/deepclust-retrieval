@@ -34,6 +34,6 @@ The metadata table links each protein to its run and the ENA run and sample
 annotations. All 261 runs returned records; missing individual fields remain
 blank or as supplied by ENA. Sample taxonomy does not establish the taxonomy
 of an individual LOGAN protein. The figure and alignment label each of the 269
-LOGAN proteins with the ENA sample organism and study; the protein ID retains
+LOGAN proteins with the study title; the protein ID retains
 the original SRA run accession. The tree was inferred again from the same
 motif-filtered alignment with the same FastTree settings after annotation.
