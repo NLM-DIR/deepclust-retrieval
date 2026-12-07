@@ -214,6 +214,14 @@ both live and final configurations, including any waiting plot-only process.
 
 ## Representative-to-member follow-up
 
+For concatenated raw `hmmsearch --tblout` representatives, the extractor accepts
+`--hits-format hmmsearch`. The Parquet runner supports explicit
+`hmmsearch_multimodel` and `hmmsearch_settings` (`E`, `domE`, `Z`, `domZ`),
+streaming the same selected cluster partition once per HMM. It verifies cluster
+sizes and filter counts for each pass; it does not hash each member stream.
+See the repository's `scripts/deepclust/README.md` for configuration and the
+performance/storage tradeoff. This is distinct from GA-cutoff hmmscan.
+
 Use `scripts/deepclust/hmm/plan_hmm_cluster_members.py --mode census|audit|pilot|followup
 --config CONFIG` for the requested member-scan procedure. Count distinct hit
 representative IDs once across models, join the cluster-ID index and sum
