@@ -21,6 +21,7 @@ The E-value 10 search cutoff is permissive and does not itself prove homology.
 - [Query-anchored alignment](query_anchored.a3m)
 - [Newick tree](query_anchored.tree.nwk)
 - [LOGAN positions in tree order](logan_positions.tsv)
+- [SRA run and sample metadata for all 269 proteins](logan_protein_sra_metadata.tsv)
 - [Exact-sequence accession groups](logan_hit_sequence_groups.tsv)
 - [Motif decisions](motif_decisions.tsv)
 
@@ -28,3 +29,8 @@ The 269 full LOGAN protein sequences and their full source contigs are saved
 separately outside this repository. Contig retrieval streams the original c1.0
 run archives and keeps a checkpoint and protein-to-contig mapping; its progress
 and completion must be checked independently of this tree.
+
+The metadata table links each protein to its run and the ENA run and sample
+annotations. All 261 runs returned records; missing individual fields remain
+blank or as supplied by ENA. Sample taxonomy does not establish the taxonomy
+of an individual LOGAN protein.
