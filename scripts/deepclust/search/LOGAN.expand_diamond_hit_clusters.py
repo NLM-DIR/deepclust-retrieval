@@ -28,6 +28,10 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 COLUMNS = 'qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore'.split()
+HMMSEARCH_COLUMNS = ('target target_accession model model_accession sequence_evalue sequence_score '
+                     'sequence_bias best_domain_independent_evalue best_domain_score best_domain_bias '
+                     'expected_domains regions clusters overlaps envelopes domains reported_domains '
+                     'included_domains description').split()
 
 
 def report(message):
@@ -39,18 +43,26 @@ def fingerprint(path):
     return dict(path=str(path.resolve()), bytes=stat.st_size, mtime_ns=stat.st_mtime_ns)
 
 
-def expand(hits, sequences, index, output, index_database=None,threads=None,memory_limit=None,hits_manifest=None,hits_format=None,fasta_output=None,stream_fasta=False,plan_tasks=None,plan_file=None,plan_task=None,plan_balance='clusters'):
+def file_sha256(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as handle:
+        for chunk in iter(lambda:handle.read(1024*1024),b''):digest.update(chunk)
+    return digest.hexdigest()
+
+
+def expand(hits, sequences, index, output, index_database=None,threads=None,memory_limit=None,hits_manifest=None,hits_format=None,fasta_output=None,stream_fasta=False,plan_tasks=None,plan_file=None,plan_task=None,plan_balance='clusters',reuse_stream_receipt=False):
     started = time.monotonic()
     hits_format=hits_format or default_value(__file__,'hits_format')
     if stream_fasta and fasta_output:raise ValueError('Choose stdout streaming or a FASTA output, not both')
     receipt = Path(str(output) + '.json')
     partial = Path(str(output) + '.partial')
     fasta_partial = Path(str(fasta_output)+'.partial') if fasta_output else None
-    paths=[output,partial,receipt]+([fasta_output,fasta_partial] if fasta_output else [])
+    if reuse_stream_receipt and not stream_fasta:raise ValueError('Receipt reuse requires FASTA streaming')
+    paths=[output,partial]+([] if reuse_stream_receipt else [receipt])+([fasta_output,fasta_partial] if fasta_output else [])
     if any(p.exists() for p in paths):
         raise FileExistsError('Output, partial output, or receipt already exists')
-    if hits_format not in ('diamond','hmmer'):raise ValueError('Unsupported hit format')
-    if hits_format=='hmmer' and hits_manifest:raise ValueError('HMMER input uses its own header, not a DIAMOND manifest')
+    if hits_format not in ('diamond','hmmer','hmmsearch'):raise ValueError('Unsupported hit format')
+    if hits_format in ('hmmer','hmmsearch') and hits_manifest:raise ValueError('HMMER input does not use a DIAMOND manifest')
     columns=list(COLUMNS)
     if hits_manifest is not None:
         columns=json.loads(Path(hits_manifest).read_text())['columns']
@@ -59,19 +71,29 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
     plan=None;selected_targets=None
     if plan_file:
         plan=json.loads(plan_file.read_text())
-        if plan['status']!='planned' or plan['sequences']!=fingerprint(sequences) or plan['index']!=fingerprint(index) or plan['hits_sha256']!=hashlib.sha256(hits.read_bytes()).hexdigest():
+        if plan['status']!='planned' or plan['sequences']!=fingerprint(sequences) or plan['index']!=fingerprint(index) or plan['hits_sha256']!=file_sha256(hits):
             raise ValueError('Cluster plan does not match source inputs')
         if not plan_task or not 1<=plan_task<=len(plan['tasks']):raise ValueError('Invalid cluster plan task')
         selected_targets=set(plan['tasks'][plan_task-1])
     rows = []
     by_cluster = collections.defaultdict(list)
     with hits.open(newline='') as handle:
-        reader=csv.reader(handle,delimiter='\t')
+        reader=csv.reader(handle,delimiter='\t') if hits_format!='hmmsearch' else None
         if hits_format=='hmmer':
             columns=next(reader)
             if len(columns)!=len(set(columns)) or not {'target','model_accession','sequence_evalue','sequence_score'}.issubset(columns):
                 raise ValueError('Require merged HMMER hits.tsv header')
-        target_column=columns.index('target') if hits_format=='hmmer' else 1
+        elif hits_format=='hmmsearch':
+            columns=list(HMMSEARCH_COLUMNS)
+            def raw_rows():
+                for line in handle:
+                    if not line.strip() or line.startswith('#'):continue
+                    if not line.endswith('\n'):raise ValueError('Incomplete HMMER output row')
+                    row=line.rstrip('\n').split(maxsplit=18)
+                    if len(row)==18:row.append('')
+                    yield row
+            reader=raw_rows()
+        target_column=columns.index('target') if hits_format in ('hmmer','hmmsearch') else 1
         for number, row in enumerate(reader, 1):
             if len(row) != len(columns):
                 raise ValueError('Expected %s declared hit columns at row %s' % (len(columns),number))
@@ -124,8 +146,9 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
         con = duckdb.connect(str(index_database), read_only=True) if index_database else duckdb.connect()
         con.execute('SET threads = ?', [threads if threads is not None else default_value(__file__,'threads')])
         con.execute('SET memory_limit = ?', [memory_limit if memory_limit is not None else default_value(__file__,'memory_limit')])
-        con.execute('CREATE TEMP TABLE requested(cluster_id VARCHAR)')
-        con.executemany('INSERT INTO requested VALUES (?)', [(x,) for x in targets])
+        # Register all cluster IDs in one Arrow batch: per-row inserts are too
+        # slow for large representative-hit sets and do not add information.
+        con.register('requested',pa.table({'cluster_id':pa.array(targets,type=pa.string())}))
         if index_database:
             indexed = con.execute('SELECT i.CLUSTER, i.NMEMBER, i.RowGroup FROM clust_idx i '
                                   'JOIN requested r ON i.CLUSTER=r.cluster_id').fetchall()
@@ -177,7 +200,7 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
             boundaries.append(len(targets));tasks=[targets[a:b] for a,b in zip(boundaries,boundaries[1:])]
         else:raise ValueError('Unsupported cluster-plan balance')
         result=dict(status='planned',sequences=fingerprint(sequences),index=fingerprint(index),
-            hits_sha256=hashlib.sha256(hits.read_bytes()).hexdigest(),hits_format=hits_format,
+            hits_sha256=file_sha256(hits),hits_format=hits_format,
             targets=targets,tasks=tasks,expected=expected,indexed_groups={k:sorted(v) for k,v in indexed_groups.items()},candidates=candidates,
             balance=plan_balance,task_estimated_member_rows=[sum(expected.get(k,1) for k in task) for task in tasks],unindexed_weight_policy='One estimated member for scheduling only; actual membership is checked during streaming')
         receipt.parent.mkdir(parents=True,exist_ok=True);receipt.write_text(json.dumps(result)+'\n')
@@ -250,7 +273,7 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
         fasta_info=dict(path=str(fasta_output),records=fasta_records,bytes=fasta_output.stat().st_size,sha256=digest_fasta.hexdigest(),policy='One original sequence per selected Parquet row, without multiplying by repeated search hits; cluster_id in description')
     result = dict(status='complete',plan_sha256=hashlib.sha256(plan_file.read_bytes()).hexdigest() if plan_file else None,plan_task=plan_task,hits_format=hits_format,fasta=fasta_info,streamed_fasta=stream_fasta,streamed_records=fasta_records if stream_fasta else None, hits=fingerprint(hits),hit_columns=columns,
                   hits_manifest=fingerprint(Path(hits_manifest)) if hits_manifest is not None else None,
-                  hits_sha256=hashlib.sha256(hits.read_bytes()).hexdigest(),
+                  hits_sha256=file_sha256(hits),
                   sequences=fingerprint(sequences), index=fingerprint(index),
                   index_database=fingerprint(index_database) if index_database else None,
                   duckdb_version=duckdb.__version__, pyarrow_version=pa.__version__,
@@ -269,12 +292,13 @@ def expand(hits, sequences, index, output, index_database=None,threads=None,memo
 if __name__ == '__main__':
     parser = ArgumentParser(source_id=__file__, description=__doc__)
     parser.add_argument('--hits', required=True, type=Path)
-    parser.add_argument('--hits-format',choices=['diamond','hmmer'],default=default_value(__file__,'hits_format'),help='hmmer reads the labeled hits.tsv from search_hmm_shards.py')
+    parser.add_argument('--hits-format',choices=['diamond','hmmer','hmmsearch'],default=default_value(__file__,'hits_format'),help='hmmer reads labeled hits.tsv; hmmsearch reads raw --tblout, including concatenated shard tables')
     parser.add_argument('--prepare-plan-tasks',type=int,help='Write shared metadata-only extraction plan with this task count')
     parser.add_argument('--plan-balance',choices=['clusters','members'],default='clusters',help='Balance by cluster count or indexed member count while retaining source locality')
     parser.add_argument('--plan-file',type=Path,help='Reuse validated shared extraction plan')
     parser.add_argument('--plan-task',type=int,help='One-based task in shared extraction plan')
     parser.add_argument('--stream-fasta',action='store_true',help='Stream full member FASTA to stdout; write only completion JSON at --output.json')
+    parser.add_argument('--reuse-stream-receipt',action='store_true',help='Allow replacement of this task\'s extraction receipt for repeated streams')
     parser.add_argument('--fasta-output',type=Path,help='Optional consolidated full-member FASTA; .gz enables gzip')
     parser.add_argument('--hits-manifest',type=Path,help='Explicit DIAMOND manifest declaring every input column, including appended coverage fields')
     parser.add_argument('--sequences', required=True, type=Path)
@@ -284,4 +308,4 @@ if __name__ == '__main__':
     parser.add_argument('--threads',type=int,default=default_value(__file__,'threads'))
     parser.add_argument('--memory-limit',default=default_value(__file__,'memory_limit'))
     args = parser.parse_args()
-    expand(args.hits, args.sequences, args.index, args.output, args.index_database,args.threads,args.memory_limit,args.hits_manifest,args.hits_format,args.fasta_output,args.stream_fasta,args.prepare_plan_tasks,args.plan_file,args.plan_task,args.plan_balance)
+    expand(args.hits, args.sequences, args.index, args.output, args.index_database,args.threads,args.memory_limit,args.hits_manifest,args.hits_format,args.fasta_output,args.stream_fasta,args.prepare_plan_tasks,args.plan_file,args.plan_task,args.plan_balance,args.reuse_stream_receipt)

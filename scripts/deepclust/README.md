@@ -161,6 +161,14 @@ fields. Its explicit configuration and receipt are preserved with each run.
 
 Use `LOGAN.expand_diamond_hit_clusters.py --hits-format hmmer` with labeled
 `hits.tsv` from `search_hmm_shards.py`. The `target` column is the cluster key.
+For unmodified `hmmsearch --tblout` output, including concatenated tables from
+several shards, use `--hits-format hmmsearch`. This reads the protein identifier
+from the target column, ignores HMMER comments, retains the original model and
+score fields, and rejects an incomplete final row. The plan and each stream are
+checked against the input hash and the Parquet/index fingerprints.
+Requested cluster IDs are registered with DuckDB in one Arrow batch; this avoids
+individual inserts when a search returns many representatives. The HMMER input
+checksum is calculated incrementally instead of loading the full table into RAM.
 Pass sequence Parquet, cluster index, output prefix, threads and memory limit
 explicitly. First use `--prepare-plan-tasks N` to write a shared JSON plan. This
 reads cluster-index metadata and Parquet rowgroup bounds, not protein sequences.
@@ -178,6 +186,19 @@ Each farm worker calls the expander with `--plan-file`, `--plan-task` and
 No FASTA or member-sequence TSV is written during this streaming route. Preserve
 X; exclude only the explicitly configured length limit. Whole-cluster member
 counts and rowgroup membership are validated before successful completion.
+
+For a multi-model raw `hmmsearch` follow-up, set `representative_hits_format` to
+`hmmsearch`, `hmmsearch_multimodel` to `true`, `model_storage.mode` to `shared`,
+and provide `hmmsearch_settings` with explicit positive `E`, `domE`, `Z`, and
+`domZ`. A verified concatenation receipt is accepted when it records the input
+table's matching SHA-256. Each task re-streams its identical Parquet partition
+once per model, retaining one consolidated hit table and one domain table.
+The extractor receipt's cluster sizes and filter QC counts are compared across
+every pass; differing counts fail the task. This does not independently hash
+the members of each repeated stream. This approach preserves
+`hmmsearch` statistics but reads the selected Parquet data once per model and
+can be expensive. It does not save a member FASTA; use the extractor's explicit
+`--fasta-output` only when a retained FASTA and its storage are authorized.
 
 The final merge checks that every requested cluster was processed exactly once,
 that indexed member counts agree, and that extractor/filter/HMMER counts reconcile.

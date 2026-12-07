@@ -1014,3 +1014,14 @@ as supplied by GLink; an independent nucleotide accession lookup returned
 `KP004229.1`. The unlinked GI was omitted from the successful linkset response.
 This validates the service request and response parser, not the entire BFVD
 ID-to-GLink-to-ID pipeline or its performance at scale.
+## Raw HMMER and multi-model Parquet streaming fixture
+
+Automated fixtures exercise an unmodified `hmmsearch --tblout` row, including a
+multiword target description, against a two-member Parquet cluster. The expected
+and observed behavior is preservation of the protein target, model, description,
+and both original member IDs. A separate two-model HMMER 3.4 fixture builds a
+shared cluster plan, streams both members independently for each model using
+`-E 0.01 --domE 0.01 -Z 8 --domZ 8`, checks the member and filter counts across
+passes, and verifies the merged model names and cluster-member count. Both
+fixtures passed on 2026-12-07. These are small synthetic checks, not proof of
+whole-database performance, biological accuracy, or a completed production run.

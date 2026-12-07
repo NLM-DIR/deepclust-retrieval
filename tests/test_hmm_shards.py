@@ -1,4 +1,7 @@
 import json
+import importlib.util
+import shutil
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -8,10 +11,36 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from search_hmm_shards import (merge, sha, normalize_scan, rows, model_records,
                                validate_config, model_location, estimated_file_count,
-                               require_file_count_approval)
+                               require_file_count_approval, prepare_parquet, worker)
 
 
 class HmmMergeTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('hmmsearch') and shutil.which('hmmbuild') and shutil.which('c++'), 'HMMER and compiler required')
+    def test_multimodel_raw_hmmsearch_parquet_stream(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        repo=Path(__file__).resolve().parents[1]
+        spec=importlib.util.spec_from_file_location('fixture_expander',repo/'scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py')
+        expander=importlib.util.module_from_spec(spec);spec.loader.exec_module(expander)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); seq=root/'seq.parquet'; index=root/'index.parquet'; hits=root/'hits.tbl'
+            sequence='ACDEFGHIKLMNPQRSTVWYACDEFGHIKLMNPQRSTVWY'
+            pq.write_table(pa.table(dict(f0=['memberA','memberB'],f1=[sequence,sequence],f2=['clusterA','clusterA'])),seq)
+            pq.write_table(pa.table(dict(CLUSTER=['clusterA'],NMEMBER=[2],RowGroup=['0'])),index)
+            hits.write_text('# source\nclusterA - modelA - 1e-20 75 0 1e-20 75 0 1 1 1 0 1 1 1 1 test sequence\n# [ok]\n')
+            plan=root/'plan';expander.expand(hits,seq,index,plan,threads=1,memory_limit='128MB',hits_format='hmmsearch',plan_tasks=1)
+            alignment=root/'alignment.fa';alignment.write_text('>a\n'+sequence+'\n>b\n'+sequence+'\n')
+            models=[]
+            for name in ('modelA','modelB'):
+                path=root/(name+'.hmm');subprocess.run([shutil.which('hmmbuild'),'-n',name,str(path),str(alignment)],check=True,stdout=subprocess.DEVNULL);models.append(path.read_text())
+            library=root/'library.hmm';library.write_text(''.join(models))
+            filter_bin=root/'filter';subprocess.run(['c++','-O2','-std=c++17',str(repo/'src/deepclust/filter_fasta_length.cpp'),'-lz','-o',str(filter_bin)],check=True)
+            receipt=root/'representatives.json';receipt.write_text(json.dumps({'status':'verified','outputs':{'hits':{'sha256':sha(hits)}}}))
+            run=root/'run'; cfg={'model':str(library),'output':str(run),'python':sys.executable,'hmmsearch':shutil.which('hmmsearch'),'hmm_threads':0,'hmmsearch_multimodel':True,'hmmsearch_settings':{'E':0.01,'domE':0.01,'Z':8,'domZ':8},'model_storage':{'mode':'shared'},'scheduler':{'slots':3},'sequence_filter':'exclude_length_gt','filter_executable':str(filter_bin),'length_limit':100000,'sequences':str(seq),'cluster_index':str(index),'representative_hits':str(hits),'representative_hits_format':'hmmsearch','representative_search_receipt':str(receipt),'search_space_sequences':8,'parquet_threads':1,'parquet_memory_limit':'128MB','cluster_plan':str(root/'plan.json')}
+            config=root/'config.json';config.write_text(json.dumps(cfg));prepare_parquet(config);worker(run,1);merge(run)
+            result=json.loads((run/'summary.json').read_text());self.assertEqual(result['status'],'complete');self.assertEqual(result['cluster_expansion']['cluster_member_records'],2)
+            data=(run/'hits.tsv').read_text();self.assertIn('modelA',data);self.assertIn('modelB',data)
+
     def test_serial_configuration_requires_producer_filter_and_search_slots(self):
         with tempfile.TemporaryDirectory() as tmp:
             model=Path(tmp)/'model.hmm';model.write_text('HMMER3/f\nNAME a\nLENG 10\nGA 20 20;\n//')

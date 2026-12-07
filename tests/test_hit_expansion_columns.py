@@ -59,6 +59,19 @@ class ExpansionSchemaTests(unittest.TestCase):
             self.assertEqual({r['sequence_score'] for r in rows},{'49','50'})
             self.assertEqual(gzip.open(fasta,'rt').read(),'>member_a cluster_id=clusterA\nACX*F\n>member_b cluster_id=clusterA\nACDEF\n')
 
+    def test_raw_hmmsearch_target_is_expanded_and_descriptions_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);hits,seq,index,_,_,_=self.fixture(root,False)
+            hits.write_text('# hmmsearch table\nclusterA - RVT_1 PF00078.34 1e-20 75.0 0.0 1e-20 75.0 0.0 1.0 1 1 0 1 1 1 1 protein description here\n# [ok]\n')
+            output=root/'expanded.tsv'
+            receipt=expand_hits.expand(hits,seq,index,output,threads=1,memory_limit='128MB',hits_format='hmmsearch')
+            with output.open() as f:rows=list(csv.DictReader(f,delimiter='\t'))
+            self.assertEqual(receipt['cluster_members'],2)
+            self.assertEqual({r['target'] for r in rows},{'clusterA'})
+            self.assertEqual({r['model'] for r in rows},{'RVT_1'})
+            self.assertEqual({r['description'] for r in rows},{'protein description here'})
+            self.assertEqual({r['member_id'] for r in rows},{'member_a','member_b'})
+
     def test_streams_complete_members_without_sequence_files(self):
         import io,contextlib
         with tempfile.TemporaryDirectory() as directory:

@@ -15,6 +15,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import threading
 import time
 
 from search_diamond_shards import leaf_volumes
@@ -85,6 +86,72 @@ def worker(run,task):
         return run_worker(run,task,model,placement)
 
 
+def run_hmmsearch_multimodel(run,task,placement):
+    """Search each model against the same freshly streamed Parquet partition."""
+    m=json.loads((run/'manifest.json').read_text());cfg=m['config'];volume=m['volumes'][task-1]
+    prefix=run/('shard_%03d'%task);started=time.monotonic()
+    state=dict(status='running',task=task,started=now(),volume=volume['prefix'],
+               hostname=socket.getfqdn(),manifest_sha256=sha(run/'manifest.json'),
+               job_id=os.environ.get('JOB_ID'),model_storage=placement,completed_models=[])
+    save(prefix.with_suffix('.status.json'),state)
+    try:
+        previous_qc=None;previous_clusters=None;last_extraction=None
+        with prefix.with_suffix('.hits.partial').open('xb') as hits, prefix.with_suffix('.domains.partial').open('xb') as domains, prefix.with_suffix('.extract.log').open('wb') as elog, prefix.with_suffix('.hmm.log').open('w+') as hlog:
+            for i,record in enumerate(m['models'],1):
+                extract=volume['extract_command']+['--reuse-stream-receipt']
+                exclusion=str(prefix.with_suffix('.excluded.tsv.gz')) if i==1 else '-'
+                filtering=[str(run/'filter_fasta_length'),str(cfg['length_limit']),str(prefix.with_suffix('.qc.json')),exclusion]
+                settings=cfg['hmmsearch_settings']
+                read_hits,write_hits=os.pipe();read_domains,write_domains=os.pipe();errors=[]
+                def copy_pipe(fd,out):
+                    try:
+                        with os.fdopen(fd,'rb') as stream:shutil.copyfileobj(stream,out)
+                    except BaseException as error:errors.append(error)
+                threads=[threading.Thread(target=copy_pipe,args=(read_hits,hits)),threading.Thread(target=copy_pipe,args=(read_domains,domains))]
+                for thread in threads:thread.start()
+                command=[cfg['hmmsearch'],'--tformat','fasta','--cpu',str(cfg['hmm_threads']),'--noali',
+                         '-E',str(settings['E']),'--domE',str(settings['domE']),'-Z',str(settings['Z']),'--domZ',str(settings['domZ']),
+                         '--tblout',f'/dev/fd/{write_hits}','--domtblout',f'/dev/fd/{write_domains}',
+                         str(run/'models'/f'{i:03d}.hmm'),'-']
+                hlog.flush();offset=hlog.tell();processes=[]
+                try:
+                    producer=subprocess.Popen(extract,stdout=subprocess.PIPE,stderr=elog);processes.append(producer)
+                    filtered=subprocess.Popen(filtering,stdin=producer.stdout,stdout=subprocess.PIPE,stderr=elog);processes.append(filtered);producer.stdout.close()
+                    consumer=subprocess.Popen(command,stdin=filtered.stdout,stdout=hlog,stderr=elog,pass_fds=(write_hits,write_domains));processes.append(consumer);filtered.stdout.close()
+                    os.close(write_hits);os.close(write_domains);write_hits=write_domains=None
+                    search_rc=consumer.wait();filter_rc=filtered.wait();extract_rc=producer.wait()
+                except BaseException:
+                    for process in reversed(processes):
+                        if process.poll() is None:process.terminate()
+                    for process in processes:process.wait()
+                    raise
+                finally:
+                    for fd in (write_hits,write_domains):
+                        if fd is not None:os.close(fd)
+                    for thread in threads:thread.join()
+                if errors or search_rc or filter_rc or extract_rc:raise RuntimeError(f'Model {record["NAME"]} pipeline failed: {search_rc}, {filter_rc}, {extract_rc}, {errors}')
+                qc=json.loads(prefix.with_suffix('.qc.json').read_text())
+                extracted=json.loads((run/volume['extraction_receipt']).read_text())
+                if not extracted.get('streamed_fasta') or extracted.get('status')!='complete' or extracted['streamed_records']!=extracted['cluster_members'] or qc['input_records']!=extracted['cluster_members'] or qc['input_records']!=qc['retained_records']+qc['excluded_records'] or qc['length_limit']!=cfg['length_limit']:raise RuntimeError('Extraction/filter counts disagree')
+                if previous_qc is not None and (qc!=previous_qc or extracted['cluster_sizes']!=previous_clusters):raise RuntimeError('Repeated model streams differ')
+                hlog.flush();hlog.seek(offset);output=hlog.read();hlog.seek(0,os.SEEK_END)
+                count=re.search(r'Target sequences:\s+(\d+)',output)
+                if not count or int(count[1])!=qc['retained_records'] or '[ok]' not in output:raise RuntimeError('HMMER target count/completion mismatch')
+                hits.flush();domains.flush();previous_qc=qc;previous_clusters=extracted['cluster_sizes'];last_extraction=extracted
+                state['completed_models'].append(record['NAME']);save(prefix.with_suffix('.status.json'),state)
+        outputs={}
+        for name,nfields in [('hits',18),('domains',22)]:
+            partial=prefix.with_suffix('.'+name+'.partial');count=sum(1 for _ in rows(partial,nfields));final=prefix.with_suffix('.'+name+'.tbl');partial.replace(final)
+            outputs[name]=dict(path=final.name,sha256=sha(final),rows=count)
+        for name,suffix in [('qc','.qc.json'),('excluded','.excluded.tsv.gz')]:
+            path=prefix.with_suffix(suffix);outputs[name]=dict(path=path.name,sha256=sha(path))
+        state.update(status='complete',outputs=outputs,qc=previous_qc,extraction=last_extraction,target_sequences=previous_qc['retained_records'],finished=now(),elapsed_seconds=time.monotonic()-started)
+        save(prefix.with_suffix('.complete.json'),state)
+    except BaseException as error:
+        state.update(status='failed',error=str(error),finished=now(),elapsed_seconds=time.monotonic()-started);raise
+    finally:save(prefix.with_suffix('.status.json'),state)
+
+
 def run_worker(run,task,model,placement):
     m=json.loads((run/'manifest.json').read_text());cfg=m['config'];volume=m['volumes'][task-1]
     for name,digest in m['frozen_files'].items():
@@ -98,6 +165,8 @@ def run_worker(run,task,model,placement):
     prefix=run/('shard_%03d'%task)
     receipt=prefix.with_suffix('.complete.json')
     if receipt.exists():raise ValueError('Refusing to overwrite completed shard')
+    if cfg.get('hmmsearch_multimodel'):
+        return run_hmmsearch_multimodel(run,task,placement)
     extract=volume['extract_command'] if 'extract_command' in volume else [cfg['blastdbcmd'],'-db',volume['prefix'],'-entry','all','-outfmt','%f']
     filter_command=[str(run/'filter_fasta_length'),str(cfg['length_limit']),str(prefix.with_suffix('.qc.json')),
                     str(prefix.with_suffix('.excluded.tsv.gz'))]
@@ -230,7 +299,7 @@ def merge(run):
     else:qc=None
     save(run/'summary.json',dict(status='complete',finished=now(),model=m['model'],shards=len(receipts),qc=qc,cluster_expansion=expansion,
         searched_sequences=sum(r['target_sequences'] for r in receipts),outputs=outputs,
-        threshold='Model-specific GA sequence and domain bit-score cutoffs',
+        threshold=(m.get('config',{}).get('hmmsearch_settings') if m.get('config',{}).get('hmmsearch_multimodel') else 'Model-specific GA sequence and domain bit-score cutoffs'),
         evalue_policy=m.get('evalue_policy','Sequence and independent-domain E-values use the original unfiltered global sequence count, a conservative search space. Conditional domain E-values remain explicitly shard-local.'),
         wall_seconds=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(m['created'])).total_seconds(),
         summed_worker_seconds=sum(r['elapsed_seconds'] for r in receipts)))
@@ -254,8 +323,13 @@ def validate_config(cfg):
     model=Path(cfg['model']).read_text()
     engine=cfg.get('engine','hmmsearch');models=model_records(model)
     if engine not in ('hmmsearch','hmmscan'):raise ValueError('Unsupported HMMER engine')
-    if engine=='hmmsearch' and len(models)!=1:raise ValueError('hmmsearch stdin requires one model; use a pressed library with hmmscan for multiple models')
-    if not models or any(not m.get('GA') for m in models):raise ValueError('All models require GA cutoffs')
+    multi=cfg.get('hmmsearch_multimodel',False)
+    if multi:
+        if engine!='hmmsearch' or cfg.get('model_storage',{'mode':'shared'})['mode']!='shared':raise ValueError('Multi-model hmmsearch requires shared model storage')
+        settings=cfg.get('hmmsearch_settings',{})
+        if set(settings)!={'E','domE','Z','domZ'} or any(not isinstance(x,(int,float)) or x<=0 for x in settings.values()):raise ValueError('Explicit positive E, domE, Z and domZ required')
+    elif engine=='hmmsearch' and len(models)!=1:raise ValueError('hmmsearch stdin requires one model; use a pressed library with hmmscan for multiple models')
+    if not models or (not multi and any(not m.get('GA') for m in models)):raise ValueError('All models require GA cutoffs unless explicit multi-model E-value settings are configured')
     if cfg['hmm_threads']<0 or cfg['scheduler']['slots']<cfg['hmm_threads']+3:
         raise ValueError('Allocate HMM workers plus master, length filter and sequence producer slots')
     storage=cfg.get('model_storage',{'mode':'shared'})
@@ -270,7 +344,8 @@ def estimated_file_count(cfg, tasks):
     per_task=16 if cfg.get('engine')=='hmmscan' else 13
     if cfg.get('model_storage',{}).get('mode')=='node_local':
         per_task += 5 if cfg.get('engine')=='hmmscan' else 1
-    return tasks*per_task+35+(4 if 'representative_hits' in cfg else 0)
+    models=len(model_records(Path(cfg['model']).read_text())) if cfg.get('hmmsearch_multimodel') else 0
+    return tasks*per_task+35+(4 if 'representative_hits' in cfg else 0)+models
 
 
 def require_file_count_approval(cfg,tasks):
@@ -317,7 +392,7 @@ def prepare_parquet(config):
     cfg=json.loads(config.read_text());model=validate_config(cfg)
     source=Path(cfg['sequences']);index=Path(cfg['cluster_index']);hits=Path(cfg['representative_hits'])
     search_receipt=Path(cfg['representative_search_receipt']);receipt=json.loads(search_receipt.read_text())
-    if receipt['status']!='complete' or sha(hits)!=receipt['outputs']['hits']['sha256']:
+    if receipt['status'] not in ('complete','verified') or sha(hits)!=receipt['outputs']['hits']['sha256']:
         raise ValueError('Representative hits do not match completed search')
     total=cfg['search_space_sequences']
     if not isinstance(total,int) or total<1:raise ValueError('Explicit positive statistical search-space size required')
@@ -335,7 +410,7 @@ def prepare_parquet(config):
     for i,targets in enumerate(plan['tasks'],1):
         prefix=run/('shard_%03d.extraction'%i)
         extract=[cfg['python'],'-u',str(run/'scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py'),
-            '--hits',str(run/'representative_hits.tsv'),'--hits-format','hmmer',
+            '--hits',str(run/'representative_hits.tsv'),'--hits-format',cfg.get('representative_hits_format','hmmer'),
             '--sequences',str(source),'--index',str(index),'--output',str(prefix),
             '--threads',str(cfg['parquet_threads']),'--memory-limit',cfg['parquet_memory_limit'],'--stream-fasta',
             '--plan-file',str(run/'cluster_plan.json'),'--plan-task',str(i)]
@@ -343,7 +418,7 @@ def prepare_parquet(config):
             extraction_receipt=prefix.name+'.json',fingerprints=fingerprints,clusters=len(targets)))
     freeze_run(config,cfg,run,model,volumes,total,[cfg.get('engine','hmmsearch'),'python'],extra,
         'Sequence/index Parquet sizes and mtimes; frozen hit SHA256 and representative completion receipt',
-        'Sequence and independent-domain E-values use explicit -Z '+str(total)+'. Conditional domain E-values remain explicitly shard-local.')
+        ('Sequence E-values use -Z '+str(cfg['hmmsearch_settings']['Z'])+' and conditional domain E-values use --domZ '+str(cfg['hmmsearch_settings']['domZ']) if cfg.get('hmmsearch_multimodel') else 'Sequence and independent-domain E-values use explicit -Z '+str(total)+'. Conditional domain E-values remain explicitly shard-local.'))
 
 
 def freeze_run(config,cfg,run,model,volumes,total,executable_keys,extra_files,fingerprint_policy,evalue_policy):
@@ -354,11 +429,15 @@ def freeze_run(config,cfg,run,model,volumes,total,executable_keys,extra_files,fi
     for source,name in sources:
         (run/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(source,run/name)
+    split_files=[]
+    if cfg.get('hmmsearch_multimodel'):
+        for i,block in enumerate((x for x in model.split('//') if x.strip()),1):
+            name='models/%03d.hmm'%i;path=run/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(block.lstrip()+'//\n');split_files.append(name)
     manifest=dict(created=now(),config=cfg,total_sequences=total,volumes=volumes,
         model=model_records(model)[0] if len(model_records(model))==1 else dict(library=Path(cfg['model']).name,count=len(model_records(model))),
         models=model_records(model),
         executables={key:dict(path=cfg[key],sha256=sha(cfg[key])) for key in executable_keys},
-        frozen_files={name:sha(run/name) for _,name in sources},
+        frozen_files={name:sha(run/name) for name in [*(name for _,name in sources),*split_files]},
         input_fingerprint_policy=fingerprint_policy,evalue_policy=evalue_policy)
     save(run/'manifest.json',manifest)
     for mode in ['worker','merge']:
