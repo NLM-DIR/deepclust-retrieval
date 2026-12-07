@@ -1025,3 +1025,16 @@ shared cluster plan, streams both members independently for each model using
 passes, and verifies the merged model names and cluster-member count. Both
 fixtures passed on 2026-12-07. These are small synthetic checks, not proof of
 whole-database performance, biological accuracy, or a completed production run.
+
+## HMM post-merge cleanup fixture
+
+Two automated fixtures exercise the cleanup with one synthetic shard. The
+successful fixture verifies that the merged result and shard hashes are checked,
+that raw hit and domain data remain readable in consolidated gzip archives,
+that shard tables and a recognized temporary file are removed, and that logs and
+completion receipts remain. Repeating cleanup is safe. The failure fixture
+corrupts a final result and verifies that no shard or temporary input is deleted.
+Both fixtures passed on 2026-12-07. They do not establish the runtime or storage
+requirements for a full-scale cleanup.
+The broader layout suite also ran; one check failed because ten unrelated,
+already-present helper files are not registered in the checkout's layout map.

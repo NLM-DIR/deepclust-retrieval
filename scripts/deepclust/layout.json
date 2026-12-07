@@ -16,6 +16,7 @@
   "analyze_shared_retrieval_gaps.py": "audit/analyze_shared_retrieval_gaps.py",
   "assembly_tblastn.py": "search/assembly_tblastn.py",
   "assembly_tblastn_batch.py": "search/assembly_tblastn_batch.py",
+  "cleanup_hmm_run.py": "hmm/cleanup_hmm_run.py",
   "audit_img_restoration.py": "providers/img/audit_img_restoration.py",
   "audit_mgnify_occurrences.py": "providers/mgnify/audit_mgnify_occurrences.py",
   "audit_report_evidence.py": "audit/audit_report_evidence.py",

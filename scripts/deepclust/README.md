@@ -204,7 +204,14 @@ The final merge checks that every requested cluster was processed exactly once,
 that indexed member counts agree, and that extractor/filter/HMMER counts reconcile.
 HMM member scores are calculated independently of representative scores. Raw
 HMMER outputs, labeled hit/domain tables, compressed length exclusions, logs and
-completion receipts are retained. A failure at any pipeline stage prevents a
+completion receipts are retained until the user requests cleanup. For an authorized
+post-merge cleanup, run `scripts/deepclust/hmm/cleanup_hmm_run.py --run RUN` after
+the merge. It verifies the final output checksums and each shard receipt, writes
+and verifies consolidated compressed raw hit and domain archives, then deletes
+the corresponding per-shard tables and recognized run-owned temporary files.
+Final labeled tables, raw archives, configuration, logs, exclusions and receipts
+remain. The cleanup receipt records source hashes and offsets. A missing or
+failed merge prevents deletion. A failure at any pipeline stage prevents a
 successful result. The November 13 request uses 50 parallel tasks and fewer than
 1,000 files across the run, including logs and receipts.
 

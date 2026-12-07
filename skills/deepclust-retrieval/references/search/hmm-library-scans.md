@@ -214,6 +214,16 @@ both live and final configurations, including any waiting plot-only process.
 
 ## Representative-to-member follow-up
 
+When the user requests automatic post-run cleanup, schedule
+`scripts/deepclust/hmm/cleanup_hmm_run.py --run RUN` dependent on the merge job.
+The cleanup checks the successful merge, final-output hashes and every shard
+receipt; it preserves raw hit/domain data in validated consolidated gzip
+archives before removing the corresponding per-shard tables. It removes only
+recognized run-owned temporary files, keeps final tables, logs, exclusions,
+configuration and receipts, and records a cleanup receipt. A failed or missing
+merge must cause no source deletion. Confirm the exact run and retention policy
+before scheduling; do not alter or cancel active scan jobs.
+
 For concatenated raw `hmmsearch --tblout` representatives, the extractor accepts
 `--hits-format hmmsearch`. The Parquet runner supports explicit
 `hmmsearch_multimodel` and `hmmsearch_settings` (`E`, `domE`, `Z`, `domZ`),
