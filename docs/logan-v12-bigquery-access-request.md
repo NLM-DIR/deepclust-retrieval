@@ -1,17 +1,16 @@
-# BigQuery access for LOGAN v1.2 analysis
+# Suggestion: BigQuery access for LOGAN v1.2
 
-Hi,
+It would be useful to get access to NCBI’s SRA data in BigQuery for the LOGAN
+v1.2 search.
 
-I’m working in the NCBI environment and need access to run BigQuery jobs against
-public NCBI SRA metadata and taxonomic profiles. Please provide a Google Cloud
-project for this work and grant my Google account the **BigQuery Job User** role,
-or equivalent permission to create query jobs.
+The idea is to look at runs where we already found hits and find other runs with
+similar sample descriptions or taxonomic profiles. We could then search those
+runs for related proteins, including runs added in LOGAN v1.2. This would help us
+prioritize which assemblies to search; the sequence search would still be needed
+to confirm any hits.
 
-The goal is to identify LOGAN v1.2 sequencing runs that may contain proteins
-related to our query. We will use sample descriptions and taxonomic profiles
-of runs with known hits to prioritize similar runs for a subsequent sequence
-search.
+To try this, we need an NCBI Google Cloud project where my account can run
+BigQuery jobs. The current login can see the STAT table’s schema, but it cannot
+create query jobs in the configured project.
 
 [Full analysis plan and access details](logan-v12-candidate-selection.md)
-
-Thank you.
