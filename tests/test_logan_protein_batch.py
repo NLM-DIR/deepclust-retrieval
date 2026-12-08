@@ -14,7 +14,7 @@ import unittest
 
 REPO=Path(__file__).resolve().parents[1]
 from blast_fixture import install_taxonomy_fixture
-spec=importlib.util.spec_from_file_location('logan_batch',REPO/'search_logan_proteins.py')
+spec=importlib.util.spec_from_file_location('logan_batch',REPO/'scripts/deepclust/providers/logan/search_logan_proteins.py')
 batch=importlib.util.module_from_spec(spec);spec.loader.exec_module(batch)
 
 
@@ -40,7 +40,7 @@ class LoganBatchTests(unittest.TestCase):
         return cfg,config,compressed,dna
 
     def call(self,config,action='run'):
-        return subprocess.run([sys.executable,str(REPO/'search_logan_proteins.py'),action,'--config',str(config)],capture_output=True,text=True,timeout=60)
+        return subprocess.run([sys.executable,str(REPO/'scripts/deepclust/providers/logan/search_logan_proteins.py'),action,'--config',str(config)],capture_output=True,text=True,timeout=60)
 
     def test_multi_query_stop_symbols_full_contigs_and_resume(self):
         with tempfile.TemporaryDirectory() as tmp:

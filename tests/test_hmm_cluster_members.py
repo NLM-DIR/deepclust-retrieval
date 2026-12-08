@@ -47,7 +47,7 @@ class ClusterMemberTests(unittest.TestCase):
     def test_followup_requires_file_count_approval_before_preparation(self):
         from unittest.mock import patch
         from scripts.deepclust.hmm.plan_hmm_cluster_members import followup
-        from search_hmm_shards import sha
+        from scripts.deepclust.search.search_hmm_shards import sha
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=root/'source';source.mkdir();out=root/'out';out.mkdir()
             hits=source/'hits.tsv';hits.write_text('fixture')
@@ -57,7 +57,7 @@ class ClusterMemberTests(unittest.TestCase):
             (out/'member_plan.json').write_text(json.dumps(plan))
             control=root/'control.json';control.write_text(json.dumps({'tasks':50,'submit':True,'file_count_explicitly_approved':False}))
             cfg=dict(output=str(out),representative_run=str(source),control=str(control),sequences='fixture',cluster_index='fixture',parquet_threads=1,parquet_memory_limit='1GB',scan_overrides={'model_storage':{'mode':'node_local'},'scheduler':{'max_parallel_jobs':50}})
-            with patch('search_hmm_shards.prepare_parquet') as prepare,patch('search_hmm_shards.submit') as submit:
+            with patch('scripts.deepclust.search.search_hmm_shards.prepare_parquet') as prepare,patch('scripts.deepclust.search.search_hmm_shards.submit') as submit:
                 result=followup(cfg)
                 self.assertEqual(result['stage'],'prepared_not_submitted')
                 self.assertEqual(result['estimated_file_count'],1089)
@@ -84,7 +84,7 @@ class ClusterMemberTests(unittest.TestCase):
             root=Path(tmp);source=root/'source';source.mkdir()
             (source/'manifest.json').write_text(json.dumps({'volumes':[{}],'frozen_files':{}}))
             cfg=dict(output=str(root/'out'),representative_run=str(source),wait_timeout_seconds=0,poll_seconds=0)
-            with patch('search_hmm_shards.prepare_parquet') as prepare,patch('search_hmm_shards.submit') as submit:
+            with patch('scripts.deepclust.search.search_hmm_shards.prepare_parquet') as prepare,patch('scripts.deepclust.search.search_hmm_shards.submit') as submit:
                 with self.assertRaises(TimeoutError):followup(cfg)
                 prepare.assert_not_called();submit.assert_not_called()
             self.assertEqual(json.loads((root/'out/followup.status.json').read_text())['completed_shards'],0)

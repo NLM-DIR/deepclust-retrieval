@@ -95,15 +95,15 @@ Run these lightweight checks from the checkout:
 
 ```bash
 .venv/bin/python -m pip check
-.venv/bin/python retrieve_nucleotides.py --help
-.venv/bin/python search_diamond_shards.py --help
+.venv/bin/python scripts/deepclust/retrieval/retrieve_nucleotides.py --help
+.venv/bin/python scripts/deepclust/search/search_diamond_shards.py --help
 git rev-parse HEAD
 git status --short
 ```
 
 These checks do not submit jobs or contact sequence providers. If the user also
 supplied retrieval inputs and a configuration, inspect them using
-`retrieve_nucleotides.py --plan` with explicit input/output/cache/config paths.
+`scripts/deepclust/retrieval/retrieve_nucleotides.py --plan` with explicit input/output/cache/config paths.
 Do not manufacture a scientific test dataset or report remote retrieval as
 validated by `--help` or `--plan`. DIAMOND's `submit` command is a real submission,
 not a dry run; use it only when the user requests the search.

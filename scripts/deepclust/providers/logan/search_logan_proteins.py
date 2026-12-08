@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Search SRC/MERC proteins against same-run LOGAN contigs in parallel."""
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
+
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
@@ -18,7 +23,7 @@ import sys
 import time
 from types import SimpleNamespace
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[4]
 from scripts.deepclust.providers.logan.merc_logan_tblastn import FIELDS, prepare_database, fasta_records, sha256, save, stamp
 
 

@@ -5,6 +5,11 @@ The original manifest and scientific parameters are immutable. A complete query
 prefix is retained and the boundary query is searched again. No live job is
 cancelled by this tool. Only hmmscan (independent protein queries) is supported.
 """
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
+
 import argparse
 from array import array
 import datetime
@@ -19,7 +24,7 @@ import sys
 import time
 
 from scripts.deepclust.search.compare_hit_sequence_duplicates import Volume
-from search_hmm_shards import now, sha, save, normalize_scan, rows
+from scripts.deepclust.search.search_hmm_shards import now, sha, save, normalize_scan, rows
 
 
 def table_snapshot(path, fields, query_column):

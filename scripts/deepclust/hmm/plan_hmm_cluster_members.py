@@ -20,7 +20,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from scripts.deepclust.hmm.report_hmm_progress import choose_tables
-from search_hmm_shards import normalize_scan, now, save, sha
+from scripts.deepclust.search.search_hmm_shards import normalize_scan, now, save, sha
 
 HEADER='target target_accession model model_accession sequence_evalue sequence_score sequence_bias best_domain_independent_evalue best_domain_score best_domain_bias expected_domains regions clusters overlaps envelopes domains reported_domains included_domains description'.split()
 
@@ -149,7 +149,7 @@ def census(cfg):
 
 def pilot(cfg):
     """Use the existing frozen Parquet-to-filter-to-hmmscan runner on one cluster."""
-    from search_hmm_shards import prepare_parquet,worker,merge
+    from scripts.deepclust.search.search_hmm_shards import prepare_parquet,worker,merge
     started=time.monotonic();root=Path(cfg['output']);root.mkdir(exist_ok=False)
     if cfg.get('census_receipt'):
         c=json.loads(Path(cfg['census_receipt']).read_text())
@@ -203,7 +203,7 @@ def pilot(cfg):
 
 def followup(cfg):
     """Wait for the complete representative scan, then plan and submit its member scan."""
-    from search_hmm_shards import prepare_parquet,submit,estimated_file_count
+    from scripts.deepclust.search.search_hmm_shards import prepare_parquet,submit,estimated_file_count
     from scripts.deepclust.hmm.report_hmm_progress import scheduler_rows
     root=Path(cfg['output']);root.mkdir(parents=True,exist_ok=True)
     source=Path(cfg['representative_run']);manifest=json.loads((source/'manifest.json').read_text())

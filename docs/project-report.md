@@ -100,12 +100,12 @@ alignment of every expanded member. No coverage cutoff is added.
 
 | Stage | Implementation and inputs | Durable result |
 |:--|:--|:--|
-| Query and search | Protein FASTA with stable query IDs; `search_diamond_shards.py`; explicit engine, database-volume list, thresholds and resources | Copied `query.faa`, SHA-256, run manifest, one receipt per shard; merged `diamond.tsv` and labeled `diamond.with_headers.tsv` |
+| Query and search | Protein FASTA with stable query IDs; `scripts/deepclust/search/search_diamond_shards.py`; explicit engine, database-volume list, thresholds and resources | Copied `query.faa`, SHA-256, run manifest, one receipt per shard; merged `diamond.tsv` and labeled `diamond.with_headers.tsv` |
 | Cluster expansion | `LOGAN.expand_diamond_hit_clusters.py`, hit manifest, full sequence Parquet and cluster index; `sseqid` is verified as the representative/cluster key | Every input hit column plus `cluster_id`, `member_id`, `member_sequence`; Available index counts/row groups checked; keys missing from the index confirmed in sequence Parquet |
 | Source jobs | `prepare_nucleotide_jobs.py`; route by member accession, retain source provenance and source-specific identifier rules | All expanded rows in provider `hits.tsv`; unique accession/AA retrieval tasks in `proteins.tsv`; source manifest and checksums |
 | Resolve and retrieve | Provider-specific official mappings, cached source metadata and full-sequence records; cache misses use the routes in Figure 2/table below | Supported one-to-many protein-to-parent links, source release/version, full records, evidence and typed unresolved reasons |
 | Export relationships | Common provider task exporters and `export_nucleotide_hit_rows.py`; IMG/VR and IMG-specific mapping exporters retain their native evidence columns | Mapping TSV, full nucleotide FASTA, original hit rows with sequences or paths and status/reason; unresolved rows are preserved |
-| ID-list retrieval | `retrieve_nucleotides.py`; mixed protein IDs, explicit provider configuration and common cache | Combined nucleotide FASTA, protein-to-nucleotide table, unresolved reasons and completion report; no supplied AA sequence required |
+| ID-list retrieval | `scripts/deepclust/retrieval/retrieve_nucleotides.py`; mixed protein IDs, explicit provider configuration and common cache | Combined nucleotide FASTA, protein-to-nucleotide table, unresolved reasons and completion report; no supplied AA sequence required |
 | Final FASTA pairing | Link expanded AA sequences to recovered full nucleotide records by exact identifiers | Add protein sequences and original HSP fields to the ID relationship table; the ID-only entry point does not reconstruct those missing inputs |
 
 
@@ -123,7 +123,7 @@ The main ID-list entry point now provides consolidated nucleotide FASTA and
 protein-to-nucleotide relationships in one command:
 
 ```bash
-python retrieve_nucleotides.py --input proteins.txt --output results \
+python scripts/deepclust/retrieval/retrieve_nucleotides.py --input proteins.txt --output results \
   --cache /path/to/shared-cache --config /path/to/retrieval.json
 ```
 
@@ -761,7 +761,7 @@ The measured failure is sensitive to seed selection, before final alignment acce
 
 ## Profile-HMM searches against the existing BLAST database
 
-`search_hmm_shards.py` provides `prepare`, `submit`, `worker` and `merge` modes;
+`scripts/deepclust/search/search_hmm_shards.py` provides `prepare`, `submit`, `worker` and `merge` modes;
 all paths, worker counts and scheduler resources are external in
 `config/hmm-shard-search.example.json`. It streams `blastdbcmd -entry all
 -outfmt %f` into HMMER `hmmsearch`, retaining no extracted FASTA. The `hmmsearch` mode supports one HMM per streamed run. For a multi-model
@@ -809,7 +809,7 @@ exceeding the threshold. Its local sequence matches UniParc exactly (MD5
 `85d8ba50f72a8e22e15f8650ee7dfaa6`).
 
 The separate length count covers **19,388,011,922 sequence Parquet rows** using
-`count_parquet_lengths.py` and `config/parquet-length-audit.example.json`.
+`scripts/deepclust/audit/count_parquet_lengths.py` and `config/parquet-length-audit.example.json`.
 It reads only the configured sequence column, counts original lengths strictly
 above the threshold, and checkpoints nonoverlapping row groups. Validated
 length checkpoints from the stopped combined audit were retained; X counts
@@ -1214,7 +1214,7 @@ See `Recombinase_HMM_optimization` in the consolidated evidence.
 
 ### Continuing an interrupted shard by accession
 
-`resume_hmmscan.py` resumes stopped physical-BLAST hmmscan shards from an exact
+`scripts/deepclust/hmm/resume_hmmscan.py` resumes stopped physical-BLAST hmmscan shards from an exact
 protein accession. It finds the latest query present in complete rows of both
 hit and domain tables, verifies it in the original database, and retains only
 queries before that boundary. Original partial files remain unchanged. Repaired
@@ -1673,7 +1673,7 @@ IMG retrieval starts from the native gene ID. Metagenome identifiers normally al
 
 The current online batch table supplies the exact protein-to-scaffold relationship. Compatible cached GFF/FNA pairs can also supply that official relationship for requested IDs, without indexing unrelated genes. Exact scaffold headers locate the complete nucleotide record. Gene DNA/CDS-window exports are not full contigs.
 
-For protein IDs and scaffold lengths, use **`retrieve_nucleotides.py --mapping-only`**.
+For protein IDs and scaffold lengths, use **`scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only`**.
 This single entry point discovers missing taxa and calls the existing parallel
 expanded-table mapper. The external IMG configuration supplies
 `mapping_batch_size` and `mapping_workers`; each provider window feeds their
@@ -2491,7 +2491,7 @@ see `SRC_ERR1700690_515029_cutoff_retry_20261112`.
 
 
 An additional raw-read reconstruction route is now implemented in
-`assemble_sra_protein.py`: protein FASTA + SRA run + explicitly supplied genetic
+`scripts/deepclust/search/assemble_sra_protein.py`: protein FASTA + SRA run + explicitly supplied genetic
 code → **SAUTE_PROT nucleotide assembly candidates**. Official SAUTE 1.3.0
 binaries were installed; the real executable reconstructed a synthetic target
 with flanking sequence. Three fixture tests passed. **Live SRA access was subsequently validated for

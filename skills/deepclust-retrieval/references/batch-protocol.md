@@ -289,7 +289,7 @@ artifacts are retained under `figures/`. Keep the scheme current with actual
 entrypoints, release scope, resolver gaps and persistent cache roles. A cache
 inventory is not a completeness claim; run-based assets remain labeled as such.
 Final protein/nucleotide FASTAs require an explicit ID relationship manifest;
-the root `retrieve_nucleotides.py` now exports a consolidated nucleotide FASTA
+the `scripts/deepclust/retrieval/retrieve_nucleotides.py` now exports a consolidated nucleotide FASTA
 and ID relationship table from a mixed protein-ID list. It preserves duplicates,
 one-to-many mappings and typed unresolved/partial results. Its persistent
 protein_nucleotide.sqlite stores verified records independently of job outputs.

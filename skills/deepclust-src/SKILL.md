@@ -3,6 +3,8 @@ name: deepclust-src
 description: "Retrieve source nucleotide records from SRC protein accessions in DeepClust workflows; use for SRC mapping, cache, download, or source-availability questions."
 ---
 
+Before running any workflow, first read the applicable skills and inspect and reuse the existing scripts and documented procedures.
+
 # SRC retrieval
 
 ## Explicit actions; no silent changes
@@ -93,7 +95,7 @@ Use the shared [batch retrieval contract](../deepclust-retrieval/references/batc
 
 Current implementation boundary: LOGAN run presence checks and explicitly authorized same-run TBLASTN candidate searches are implemented. Use scripts/deepclust/providers/logan/merc_logan_tblastn.py for SRC or MERC, with a protein sequence table, explicit protein ID and common BLAST-cache/output paths. Reuse validated run databases and extract full contigs with blastdbcmd. Similarity candidates are not authoritative original protein-to-contig mappings.
 
-For an authorized batch use repository-root `search_logan_proteins.py` with an
+For an authorized batch use `scripts/deepclust/providers/logan/search_logan_proteins.py` with an
 external configuration. It groups queries by run and supports parallel processes,
 common candidate SQLite storage, delayed retries and resume. The November 12
 SRC batch has explicit approval for the estimated 2,050 BLAST files plus discussed
@@ -109,7 +111,7 @@ Check the selection manifest before starting or resuming a batch. A stopped
 batch with different selection rules must not be resumed as the current scope.
 
 Reuse the documented cache and original release. Check live receipts before reporting status.
-For explicitly requested raw-read reconstruction, use `assemble_sra_protein.py`
+For explicitly requested raw-read reconstruction, use `scripts/deepclust/search/assemble_sra_protein.py`
 and NCBI `saute_prot` as described in the memo. Require an explicit genetic code;
 retain complete graph/FASTA outputs as new assembly candidates. The installed
 binary passed a synthetic assembly test and live retrieval of ERR1700690. That

@@ -114,7 +114,7 @@ Canonical workflow: https://github.com/NLM-DIR/deepclust-retrieval/blob/main/doc
 
 ## Mixed-ID entry point
 
-`retrieve_nucleotides.py` accepts `providers.jgi.imgvr` with explicit completed
+`scripts/deepclust/retrieval/retrieve_nucleotides.py` accepts `providers.jgi.imgvr` with explicit completed
 protein/nucleotide index paths, release, samtools and resources. The existing
 cache resolver runs before configured IMG/M retrieval. Only exact unambiguous
 exports enter the combined sequence cache. Whole original viral records can be

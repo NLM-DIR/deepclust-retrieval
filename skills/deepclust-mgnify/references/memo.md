@@ -114,7 +114,7 @@ be treated as separate inventories. For misses, follow the
 [historical investigation](metadata-misses.md); do not apply previous miss counts
 to a newly selected HMM hit set.
 
-The ID-only entry point is `retrieve_nucleotides.py`; its MGnify adapter supports
+The ID-only entry point is `scripts/deepclust/retrieval/retrieve_nucleotides.py`; its MGnify adapter supports
 `--accessions-only`. Supplying no AA does not cause a sequence-mismatch failure.
 The global mapping planner, selected-occurrence retrieval and historical recovery
 are separate implementation paths; none proves all-release completeness.

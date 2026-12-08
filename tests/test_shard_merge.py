@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-spec = importlib.util.spec_from_file_location('shards', Path(__file__).parents[1] / 'search_diamond_shards.py')
+spec = importlib.util.spec_from_file_location('shards', Path(__file__).parents[1] / 'scripts/deepclust/search/search_diamond_shards.py')
 shards = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shards)
 

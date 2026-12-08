@@ -10,8 +10,8 @@ import sys
 import tempfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from resume_hmmscan import checkpoint, resume
-from search_hmm_shards import sha, merge
+from scripts.deepclust.hmm.resume_hmmscan import checkpoint, resume
+from scripts.deepclust.search.search_hmm_shards import sha, merge
 
 
 def main():

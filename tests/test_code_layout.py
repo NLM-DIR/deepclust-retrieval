@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from scripts.deepclust.paths import LOCATIONS, ROOT, script_path
-from search_hmm_shards import freeze_run, parquet_dependency_files
+from scripts.deepclust.search.search_hmm_shards import freeze_run, parquet_dependency_files
 
 
 class LayoutTests(unittest.TestCase):

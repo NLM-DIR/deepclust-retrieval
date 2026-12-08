@@ -18,7 +18,10 @@ import tempfile
 import threading
 import time
 
-from search_diamond_shards import leaf_volumes
+try:
+    from .search_diamond_shards import leaf_volumes
+except ImportError:
+    from search_diamond_shards import leaf_volumes
 
 
 def now():
@@ -380,7 +383,7 @@ def prepare(config):
 
 def parquet_dependency_files():
     """Freeze a closed package, not a namespace that could import another checkout."""
-    scripts=Path(__file__).parent/'scripts/deepclust'
+    scripts=Path(__file__).resolve().parents[1]
     names=['search/LOGAN.expand_diamond_hit_clusters.py','common/script_config.py',
            'runtime_defaults.json','source_releases.json','__init__.py',
            'common/__init__.py','search/__init__.py']

@@ -24,7 +24,7 @@ provider's checksum and transfer size separately from the BGZF size.
 
 ## Entry points and the actual retrieval contract
 
-`retrieve_nucleotides.py` accepts one protein ID per line, classifies its provider,
+`scripts/deepclust/retrieval/retrieve_nucleotides.py` accepts one protein ID per line, classifies its provider,
 checks the consolidated SQLite cache, prepares missing IDs, and runs providers
 with bounded concurrency. Its `--plan` mode shows routing and missing settings
 without downloading. It validates recovered nucleotide IDs, lengths and hashes,

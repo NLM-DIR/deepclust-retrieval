@@ -17,7 +17,7 @@ DuckDB **1.5.6** is pinned because the upstream code uses an API removed in 2.0.
 This repository does not vendor upstream software or the DeepClust data.
 
 The [publisher's inventory](https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/index.html)
-provides checksummed archives. `download_deepclust.py DATA_DIRECTORY --dry-run`
+provides checksummed archives. `scripts/deepclust/acquisition/download_deepclust.py DATA_DIRECTORY --dry-run`
 plans them, and `--extract` performs validated streaming extraction. Its external
 settings are in `config/downloader.json`; `--config FILE` overrides them. Record
 sizes and available storage before a full acquisition.
@@ -30,7 +30,7 @@ volumes; the SGE shard launcher reads that alias rather than guessing filenames.
 
 ## Protein IDs to nucleotide FASTA in one command
 
-`retrieve_nucleotides.py` is the main entry point for a mixed list of protein
+`scripts/deepclust/retrieval/retrieve_nucleotides.py` is the main entry point for a mixed list of protein
 accessions. It calls the provider adapters, joins their results, and writes one
 nucleotide FASTA plus an explicit protein-to-nucleotide relationship table. Run
 it from a checkout with the Python requirements installed; helper modules remain
@@ -41,7 +41,7 @@ Copy `config/protein-id-retrieval.example.json` outside the repository and edit
 your contact email, provider options, cache paths and parallelism. Then run:
 
 ```bash
-python retrieve_nucleotides.py --input /path/to/proteins.txt \
+python scripts/deepclust/retrieval/retrieve_nucleotides.py --input /path/to/proteins.txt \
   --output /path/to/results --cache /path/to/shared-cache \
   --config /path/to/retrieval.json
 ```
@@ -148,7 +148,7 @@ Use the same ID-list entry point with `--mapping-only` when only parent
 accessions and full nucleotide lengths are required:
 
 ```bash
-python retrieve_nucleotides.py --mapping-only \
+python scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only \
   --input /path/to/proteins.txt --output /path/to/results \
   --cache /path/to/common-metadata-cache --config /path/to/providers.json
 ```
@@ -205,14 +205,14 @@ uses consolidated SQLite/log/report files, not a file per protein or request.
 
 ## Authorized SRC/MERC searches against LOGAN
 
-`search_logan_proteins.py` runs the same-run LOGAN approach in batches. It requires
+`scripts/deepclust/providers/logan/search_logan_proteins.py` runs the same-run LOGAN approach in batches. It requires
 both protein IDs and AA sequences in a TSV and produces alignment candidates.
 Copy `config/logan-protein-batch.example.json` and supply a fresh LOGAN presence
 table, shared BLAST-cache path, common candidate SQLite path and output:
 
 ```bash
-python search_logan_proteins.py plan --config /path/to/logan-batch.json
-python search_logan_proteins.py run --config /path/to/logan-batch.json
+python scripts/deepclust/providers/logan/search_logan_proteins.py plan --config /path/to/logan-batch.json
+python scripts/deepclust/providers/logan/search_logan_proteins.py run --config /path/to/logan-batch.json
 ```
 
 The configuration requires an explicit selection mode. For this project use
@@ -258,7 +258,7 @@ Codex is optional; the scripts submit and merge jobs directly.
 1. Validate the representative database and query FASTA.
 2. Copy `config/shard-search.example.json` to an external job config and fill in
    query, database, output paths, executables and scheduler settings.
-3. Run `python search_diamond_shards.py submit --config /path/to/job.json`.
+3. Run `python scripts/deepclust/search/search_diamond_shards.py submit --config /path/to/job.json`.
    Each BLAST volume receives the same protein query. A held merge job validates
    every shard's status, checksum and row count; a finished SGE task alone is not
    accepted as success. Full-database letter counts preserve a common E-value
@@ -353,7 +353,7 @@ records of that deployment, not executable defaults for a new installation.
 
 ## Protein-guided assembly from raw SRA reads
 
-`assemble_sra_protein.py` accepts protein FASTA targets and one SRR/ERR/DRR run.
+`scripts/deepclust/search/assemble_sra_protein.py` accepts protein FASTA targets and one SRR/ERR/DRR run.
 It uses NCBI **saute_prot**, which assembles nucleotide paths from Illumina reads
 guided by protein sequences. `saute` itself takes nucleotide targets.
 See the [official documentation](https://github.com/ncbi/SKESA#saute---sequence-assembly-using-target-enrichment)
@@ -371,7 +371,7 @@ Copy [the external configuration](../config/saute-protein.example.json), set its
 executable path and resource/assembly settings, then plan:
 
 ```bash
-python assemble_sra_protein.py --protein-fasta /path/to/targets.faa \
+python scripts/deepclust/search/assemble_sra_protein.py --protein-fasta /path/to/targets.faa \
   --sra-accession "$SRA_RUN" --genetic-code "$GENETIC_CODE" \
   --config /path/to/saute.json --output /path/to/new-output --plan
 ```

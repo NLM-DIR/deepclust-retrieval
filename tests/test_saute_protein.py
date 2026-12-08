@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('saute_wrapper', REPO / 'assemble_sra_protein.py')
+spec = importlib.util.spec_from_file_location('saute_wrapper', REPO / 'scripts/deepclust/search/assemble_sra_protein.py')
 wrapper = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wrapper)
 

@@ -94,7 +94,7 @@ with your contact email and provider/cache configuration first. NR explicitly se
 access is unavailable:
 
 ```bash
-python retrieve_nucleotides.py --input /path/to/proteins.txt \
+python scripts/deepclust/retrieval/retrieve_nucleotides.py --input /path/to/proteins.txt \
   --output /path/to/results --cache /path/to/shared-cache \
   --config /path/to/retrieval.json
 ```
@@ -106,11 +106,11 @@ files. See [configuration, provider coverage and cache reuse](docs/workflow.md#p
 
 | Task | Entry point |
 |---|---|
-| Protein ID list → nucleotide ID mappings and combined nucleotide FASTA | `retrieve_nucleotides.py` |
-| Authorized SRC/MERC searches against same-run LOGAN contigs | `search_logan_proteins.py plan/run --config FILE`; shared run databases, parallel workers and combined candidate outputs |
-| Assemble nucleotide candidates from raw reads using protein targets | `assemble_sra_protein.py --protein-fasta FILE --sra-accession RUN --genetic-code CODE --config FILE --output DIR`; [SAUTE procedure](docs/workflow.md#protein-guided-assembly-from-raw-sra-reads) |
-| Download and verify the complete published DeepClust inventory | `download_deepclust.py` |
-| Search existing BLAST volumes as separate SGE jobs and merge | `search_diamond_shards.py` |
+| Protein ID list → nucleotide ID mappings and combined nucleotide FASTA | `scripts/deepclust/retrieval/retrieve_nucleotides.py` |
+| Authorized SRC/MERC searches against same-run LOGAN contigs | `scripts/deepclust/providers/logan/search_logan_proteins.py plan/run --config FILE`; shared run databases, parallel workers and combined candidate outputs |
+| Assemble nucleotide candidates from raw reads using protein targets | `scripts/deepclust/search/assemble_sra_protein.py --protein-fasta FILE --sra-accession RUN --genetic-code CODE --config FILE --output DIR`; [SAUTE procedure](docs/workflow.md#protein-guided-assembly-from-raw-sra-reads) |
+| Download and verify the complete published DeepClust inventory | `scripts/deepclust/acquisition/download_deepclust.py` |
+| Search existing BLAST volumes as separate SGE jobs and merge | `scripts/deepclust/search/search_diamond_shards.py` |
 | Cluster every protein in a FASTA using MPI DIAMOND-DeepClust | [`mpi_deepclust.py`](scripts/deepclust/search/mpi_deepclust.py); [usage guide](docs/mpi-deepclust.md) |
 | Run MPI HHpred, HHblits, HMMER or PSI-BLAST | [MPI sequence search guide](docs/mpi-search-tools.md) |
 | Expand all members of hit clusters | `scripts/deepclust/search/LOGAN.expand_diamond_hit_clusters.py` |

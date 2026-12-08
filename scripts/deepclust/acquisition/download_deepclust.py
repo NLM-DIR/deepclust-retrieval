@@ -25,7 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-SETTINGS = json.loads((Path(__file__).parent / "config/downloader.json").read_text())
+SETTINGS = json.loads((Path(__file__).resolve().parents[3] / "config/downloader.json").read_text())
 BASE = SETTINGS["base_url"]
 STOP = threading.Event()
 PRINT_LOCK = threading.Lock()

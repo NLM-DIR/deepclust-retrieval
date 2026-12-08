@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from search_hmm_shards import (merge, sha, normalize_scan, rows, model_records,
+from scripts.deepclust.search.search_hmm_shards import (merge, sha, normalize_scan, rows, model_records,
                                validate_config, model_location, estimated_file_count,
                                require_file_count_approval, prepare_parquet, worker)
 

@@ -31,7 +31,7 @@ def main():
     receipt=out/'submission.json'
     if receipt.exists() or (out/'followup.sh').exists():
         raise FileExistsError('Submission already exists; do not submit again')
-    root=Path(__file__).resolve().parents[3];runner=root/'search_diamond_shards.py';here=Path(__file__).resolve().parent
+    root=Path(__file__).resolve().parents[3];runner=root/'scripts/deepclust/search/search_diamond_shards.py';here=Path(__file__).resolve().parent
     rep=submission(c['python'],runner,c['representative_config'])
     receipt.write_text(json.dumps({'status':'representative_submitted','representative':rep},indent=2)+'\n')
     full=submission(c['python'],runner,c['full_config'])

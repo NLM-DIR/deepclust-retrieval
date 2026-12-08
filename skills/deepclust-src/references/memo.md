@@ -187,7 +187,7 @@ does not automatically invoke this AA-dependent candidate-search procedure.
 
 ## Parallel batch procedure
 
-`search_logan_proteins.py` uses the existing database builder and one multi-query
+`scripts/deepclust/providers/logan/search_logan_proteins.py` uses the existing database builder and one multi-query
 TBLASTN invocation per run. Configuration is external; `plan` is read-only and
 `run` supports ten processes. Terminal and internal stops are preserved, unlike
 the older single-protein helper's restrictive input check. Common candidate
@@ -225,7 +225,7 @@ of NCBI SAUTE first. Official release `skesa.2.4.0_saute.1.3.0_2` binaries
 `${SAUTE_ROOT}/`; installation.json records
 URLs and checksums. `saute_prot` is the protein-target executable and has native
 SRA support. Both version checks passed. No compilation or large test archive
-was needed. The wrapper is `assemble_sra_protein.py`; settings are in
+was needed. The wrapper is `scripts/deepclust/search/assemble_sra_protein.py`; settings are in
 `config/saute-protein.example.json`, and the full procedure is in
 `docs/workflow.md#protein-guided-assembly-from-raw-sra-reads`.
 

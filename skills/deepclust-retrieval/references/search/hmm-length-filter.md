@@ -14,7 +14,7 @@ Its arguments are LENGTH_LIMIT REPORT.json EXCLUDED.tsv.gz; the threshold is
 external configuration. Exactly 100,000 residues is retained. There is no
 X-specific counter or exclusion mode.
 
-`search_hmm_shards.py` freezes the filter/configuration/model, validates all
+`scripts/deepclust/search/search_hmm_shards.py` freezes the filter/configuration/model, validates all
 pipeline exit codes and record counts, and merges only one uniform run.
 A changed filter requires a fresh complete search, never mixed old/new shards.
 Runtime paths, workers and resources are external JSON. No extracted FASTA is
@@ -26,7 +26,7 @@ configuration for new HMM searches and retries unless another limit is requested
 This also applies to streamed cluster-member HMM searches. Completed shards are
 reusable; an interrupted shard currently has no within-shard resume checkpoint.
 
-`count_parquet_lengths.py` reads only the sequence column in nonoverlapping
+`scripts/deepclust/audit/count_parquet_lengths.py` reads only the sequence column in nonoverlapping
 rowgroup partitions. It counts original stored lengths, one count per row,
 without deduplication. Optional `resume_from_run` imports only length checkpoints
 after verifying source fingerprints, threshold, partitions, manifest and row
@@ -41,7 +41,7 @@ For HMM validation of every member in selected clusters, the user explicitly
 requires on-the-fly Parquet streaming, no intermediate FASTA, and allows 50–100
 parallel farm jobs. Set the task count explicitly and build one shared metadata plan with
 `LOGAN.expand_diamond_hit_clusters.py --hits-format hmmer --prepare-plan-tasks N`.
-Then use `search_hmm_shards.py prepare-parquet` with explicit configuration,
+Then use `scripts/deepclust/search/search_hmm_shards.py prepare-parquet` with explicit configuration,
 followed by `submit`. Workers select disjoint whole clusters, read the planned
 Parquet rowgroups, and pipe original full sequences through the length filter
 into HMMER. Only results, validation counts, exclusions and logs persist.

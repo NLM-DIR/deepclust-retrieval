@@ -17,7 +17,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import gc
 
-import download_deepclust as dl
+from scripts.deepclust.acquisition import download_deepclust as dl
 
 
 class DownloadTests(unittest.TestCase):

@@ -22,7 +22,7 @@ file requires a separate OAuth state file for renewal.
 
 ## One command for scaffold IDs and lengths
 
-Use `retrieve_nucleotides.py --mapping-only` with the protein list, shared cache,
+Use `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only` with the protein list, shared cache,
 output path and external configuration. It performs missing-taxon discovery and
 scaffold mapping within one command. The IMG configuration's `mapping_workers`
 controls the existing parallel expanded-table mapper; `mapping_batch_size`

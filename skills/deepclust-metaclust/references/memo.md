@@ -95,7 +95,7 @@ accessions from a protein identifier.
    `providers.metaclust.genbank_bridge: true`. For prefixed Metaclust IDs:
 
    ```bash
-   "${PYTHON}" "${REPOSITORY}/retrieve_nucleotides.py" \
+   "${PYTHON}" "${REPOSITORY}/scripts/deepclust/retrieval/retrieve_nucleotides.py" \
      --input "${PROTEIN_IDS}" --output "${OUTPUT}" \
      --cache "${COMMON_CACHE}" --config "${CONFIG}"
    ```
@@ -136,7 +136,7 @@ accessions from a protein identifier.
    headers, lengths, nucleotide validity and saved content fingerprints. Do not
    translate DNA or alter its symbols. Record any annotated-AA comparison as
    such, separately from the authoritative identifier relationship.
-7. Publish via the existing `Cache` API in `retrieve_nucleotides.py` and `Store`
+7. Publish via the existing `Cache` API in `scripts/deepclust/retrieval/retrieve_nucleotides.py` and `Store`
    API in `scripts/deepclust/retrieval/metadata_mapping.py`, including the
    appropriate provider/configuration scope. Store original protein and
    nucleotide IDs, full lengths, context kind, source URL, release/project,
@@ -345,7 +345,7 @@ The optional targeted-export route remains documented in docs/img-scaffold-retri
 
 ## ID-only external entry point
 
-The root `retrieve_nucleotides.py` runs direct official INSDC mappings and the
+The `scripts/deepclust/retrieval/retrieve_nucleotides.py` runs direct official INSDC mappings and the
 optional UniParc/GenBank/IPG bridge. For an ID-only UniParc task, the exact UPI
 record supplies the source AA for existing cross-reference checks; the code
 checks the returned UniParc ID. No nucleotide translation is introduced.
@@ -468,7 +468,7 @@ scaffold export. Do not request or download full assemblies for this route.
 ### FD protein sequence hash to official scaffold
 
 Use `metaclust_img_mapping.py`, dispatched by the single
-`retrieve_nucleotides.py` entry point when the Metaclust provider has
+`scripts/deepclust/retrieval/retrieve_nucleotides.py` entry point when the Metaclust provider has
 `img_mapping_config` set. See `config/metaclust-img-mapping.example.json`.
 Supply the actual protein FASTAs, private token/cookie paths, shared hash and
 mapping cache paths, and request/concurrency settings explicitly.

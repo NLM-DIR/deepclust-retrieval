@@ -3,6 +3,8 @@ name: deepclust-retrieval
 description: Find DeepClust clusters, retrieve protein clusters and nucleotide contigs, prepare sequence-search databases, and build S_EVE motif-filtered alignments and trees.
 ---
 
+Before running any workflow, first read the applicable skills and inspect and reuse the existing scripts and documented procedures.
+
 # DeepClust retrieval
 
 ## BFVD v3
@@ -169,7 +171,7 @@ workflow, all source-provider routes and cache locations. Diagram sources are
 `figures/query_to_contig_pairs.dot` and `figures/provider_cache_scheme.dot`;
 PNG images are embedded in the PDF and SVG copies permit detailed zooming.
 Keep both diagrams and the cache inventory aligned with implemented procedures.
-For a protein ID list, use the repository-root `retrieve_nucleotides.py` with
+For a protein ID list, use the `scripts/deepclust/retrieval/retrieve_nucleotides.py` with
 explicit --input, --output, --cache and --config. It dispatches configured providers
 and exports consolidated nucleotide FASTA, ID relationships and unresolved reasons.
 See docs/workflow.md and config/protein-id-retrieval.example.json. It does not
@@ -356,7 +358,7 @@ User instruction on 2026-11-12: **DO NOT PATCH search results.** When search
 settings change, produce a fresh complete run across all shards with identical
 settings. Merge only that run's validated outputs; diagnostic replays stay
 separate evidence. The mixed-result patching script was deleted. The canonical
-`search_diamond_shards.py` requires explicit `search_settings.no_ranking` and
+`scripts/deepclust/search/search_diamond_shards.py` requires explicit `search_settings.no_ranking` and
 its uniform-run merger rejects foreign or differently configured receipts.
 
 For many HMM profiles, distinguish database versions: PyHMMER `SequenceFile(format="ncbi")` supports direct BLAST access through Easel, whose checked reader supports v4 only. The first physical DeepClust all-member volume checked on November 12 has v5 format. For v5, use a compatible sequence reader or stream `blastdbcmd` output; do not assume native Easel compatibility. A possible approach is PyHMMER `hmmsearch`: read bounded sequence batches once, share each digital sequence block across model-search threads, and preserve the original IDs. Benchmark with the actual HMMs before selecting batch sizes or claiming a runtime. Use a consistent full-database search size for sequence E-values across batches, and handle domain search-space statistics when merging results. Multiple models in command-line `hmmsearch` cannot share a single non-rewindable target stdin stream; use batches or a seekable temporary FASTA if using that CLI.
@@ -374,7 +376,7 @@ hmmscan statistics, streaming, model cutoffs and the separate scan projects.
 ## Mapping-only requests
 
 When only scaffold/nucleotide accessions and full lengths are requested, use
-`retrieve_nucleotides.py --mapping-only` with explicit input, output, common
+`scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only` with explicit input, output, common
 metadata-cache and provider-config paths. This mode does not download nucleotide
 sequences. Its adapters currently cover IMG/M, NR, GTDB-derived AGNOSTOS IDs and
 MGnify; other providers are explicitly reported as unsupported in this mode.

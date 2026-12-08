@@ -189,7 +189,7 @@ def finish(config):
 
 
 def submit(config):
-    runner = Path(__file__).resolve().parents[3] / 'search_diamond_shards.py'
+    runner = Path(__file__).resolve().parents[3] / 'scripts/deepclust/search/search_diamond_shards.py'
     output = Path(config['output_dir'])
     output.mkdir(parents=True, exist_ok=True)
     receipt = output / 'submission.json'

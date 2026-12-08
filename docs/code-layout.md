@@ -1,6 +1,6 @@
 # Code layout
 
-The root commands are stable user entry points. Maintained helpers are grouped below `scripts/deepclust/`; imports use their explicit package names. Each helper can still be run by its file path from any working directory.
+Commands and helpers are grouped by purpose under `scripts/deepclust/`. The paths below are the maintained entry points; update external job configurations that still refer to the former root paths.
 
 Register each thematic Python helper in `scripts/deepclust/layout.json` under its unique filename, with the path relative to `scripts/deepclust/`. The layout test checks this mapping against the checkout, including local untracked helpers.
 
@@ -8,9 +8,6 @@ Register each thematic Python helper in `scripts/deepclust/layout.json` under it
 
 ```text
 deepclust-retrieval/
-├── retrieve_nucleotides.py     Protein IDs → nucleotide records or parent metadata
-├── search_diamond_shards.py   Farm DIAMOND search and validated shard merging
-├── search_hmm_shards.py       Farm HMM search and validated shard merging
 ├── scripts/deepclust/
 │   ├── acquisition/           Download and verify published DeepClust assets
 │   ├── indexing/              DeepClust accession and cluster indexes
@@ -40,21 +37,37 @@ outputs live outside the repository. Their paths are supplied through explicit
 configuration. The repository stores the code and evidence needed to reproduce
 and interpret results; it does not contain copies of the multi-terabyte data.
 
+## Relocated command-line scripts
+
+These paths replace the former repository-root commands. Existing external job configurations must be updated to use the paths below; no compatibility links are installed.
+
+| Command | Current repository path |
+|---|---|
+| DeepClust download | `scripts/deepclust/acquisition/download_deepclust.py` |
+| Verified archive extraction | `scripts/deepclust/acquisition/extract_verified.py` |
+| Parquet length count | `scripts/deepclust/audit/count_parquet_lengths.py` |
+| HMM scan resume | `scripts/deepclust/hmm/resume_hmmscan.py` |
+| LOGAN protein search | `scripts/deepclust/providers/logan/search_logan_proteins.py` |
+| Protein-to-nucleotide retrieval | `scripts/deepclust/retrieval/retrieve_nucleotides.py` |
+| Protein-guided SRA assembly | `scripts/deepclust/search/assemble_sra_protein.py` |
+| DIAMOND shard search | `scripts/deepclust/search/search_diamond_shards.py` |
+| HMM shard search | `scripts/deepclust/search/search_hmm_shards.py` |
+
 ## Where to start
 
 | Task | Entry point or guide |
 |---|---|
-| Retrieve nucleotide records from a list of protein IDs | Root [`retrieve_nucleotides.py`](../retrieve_nucleotides.py); see [workflow](workflow.md) |
+| Retrieve nucleotide records from a list of protein IDs | [`scripts/deepclust/retrieval/retrieve_nucleotides.py`](../scripts/deepclust/retrieval/retrieve_nucleotides.py); see [workflow](workflow.md) |
 | Retrieve only parent accessions and full scaffold lengths | Same command with `--mapping-only`; implementation in `retrieval/metadata_mapping.py` |
-| Search DeepClust with DIAMOND | Root [`search_diamond_shards.py`](../search_diamond_shards.py) |
-| Search with an HMM library | Root [`search_hmm_shards.py`](../search_hmm_shards.py) |
+| Search DeepClust with DIAMOND | [`scripts/deepclust/search/search_diamond_shards.py`](../scripts/deepclust/search/search_diamond_shards.py) |
+| Search with an HMM library | [`scripts/deepclust/search/search_hmm_shards.py`](../scripts/deepclust/search/search_hmm_shards.py) |
 | Look up MGnify proteins in local release metadata | Build with `providers/mgnify/mgnify_first_scaffolds.py`; read with `mgnify_scaffold_index.py`; benchmark with `benchmark_mgnify_index.py` |
 | Run or resume HMM searches | `hmm/`; see [HMM library procedure](../skills/deepclust-retrieval/references/search/hmm-library-scans.md) |
 | Understand provider access and limitations | The matching directory under `providers/` and memo under `skills/deepclust-*/references/` |
 | Read project results | [Report source](project-report.md), [master PDF](../reports/project_report.pdf), and [consolidated evidence](../data/project-evidence.json) |
 | Review validation performed | [Validation description](img-retrieval-validation.md) and [validation PDF](../reports/img-retrieval-validation.pdf) |
 
-The root retrieval command separates provider routing from database-specific
+The retrieval command separates provider routing from database-specific
 access. `retrieval/` coordinates batches and exports results; `providers/` resolves
 identifiers and uses persistent caches; `common/` supplies shared operations.
 Provider-specific indexes belong with their provider, while general DeepClust

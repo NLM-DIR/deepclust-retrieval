@@ -243,7 +243,7 @@ cd "$DEEPCLUST_WORKSPACE/deepclust-retrieval"
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python retrieve_nucleotides.py --help
+python scripts/deepclust/retrieval/retrieve_nucleotides.py --help
 git rev-parse HEAD
 ```
 
@@ -312,7 +312,7 @@ an example accession is not a guarantee of successful recovery.
 **Inspect the plan first:**
 
 ```bash
-python retrieve_nucleotides.py \
+python scripts/deepclust/retrieval/retrieve_nucleotides.py \
   --input "$DEEPCLUST_WORK/proteins.txt" \
   --output "$DEEPCLUST_WORK/results" \
   --cache "$DEEPCLUST_WORK/cache" \
@@ -368,7 +368,7 @@ Codex or this repository does not itself provide farm or database access.
 **Without Codex:** all commands above are ordinary shell commands. For a protein
 FASTA → representative hits on SGE, follow the [manual farm walkthrough](search-representatives.md):
 copy `config/shard-search.example.json`, set your paths and queue/resources, then
-run `python search_diamond_shards.py submit --config /absolute/path/job.json`.
+run `python scripts/deepclust/search/search_diamond_shards.py submit --config /absolute/path/job.json`.
 The launcher submits and merges the jobs; it does not need an AI session.
 
 | Task | Additional requirements and instructions |

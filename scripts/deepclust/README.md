@@ -9,7 +9,7 @@ configuration. All three HMM example configurations use this value. It applies
 to new submissions and retries, subject to queue acceptance; it does not change
 the limit of an existing job. Preserve original run manifests and receipts.
 Completed shards can be reused. The original worker restarts interrupted shards
-from the beginning; `resume_hmmscan.py` adds accession-based continuation for
+from the beginning; `scripts/deepclust/hmm/resume_hmmscan.py` adds accession-based continuation for
 stopped physical-BLAST hmmscan shards. Merge jobs retain their separate short
 resource request.
 
@@ -55,7 +55,7 @@ Resolve sampled accessions to source OIDs to estimate input throughput between
 probes. Small stdin read-ahead and tracing overhead remain; this is not an exact
 completed-query counter. Do not infer a stalled scan from an empty hit buffer.
 
-The repository-root `resume_hmmscan.py inspect --run RUN --task TASK` locates a
+The `scripts/deepclust/hmm/resume_hmmscan.py inspect --run RUN --task TASK` locates a
 safe common accession boundary in the raw hit/domain tables. Use `resume
 --config CONFIG --task TASK` only for a stopped shard. Original partial tables
 are preserved; repaired prefixes and new suffix outputs are separate. A verified
@@ -126,7 +126,7 @@ fields plus `qlen`, `slen`, `qcovhsp`, and `scovhsp`, retains partial-coverage
 hits, and validates the actual configured E-value cutoff. Adaptive ranking is
 disabled by the external default; `--ranking`/`--no-ranking` explicitly select
 and record the behavior. The canonical farm runner remains
-`search_diamond_shards.py`; this standalone entry point does not modify it.
+`scripts/deepclust/search/search_diamond_shards.py`; this standalone entry point does not modify it.
 
 ## Score every member of one cluster
 
@@ -160,7 +160,7 @@ fields. Its explicit configuration and receipt are preserved with each run.
 ## Stream HMM-hit cluster members directly into HMMER
 
 Use `LOGAN.expand_diamond_hit_clusters.py --hits-format hmmer` with labeled
-`hits.tsv` from `search_hmm_shards.py`. The `target` column is the cluster key.
+`hits.tsv` from `scripts/deepclust/search/search_hmm_shards.py`. The `target` column is the cluster key.
 For unmodified `hmmsearch --tblout` output, including concatenated tables from
 several shards, use `--hits-format hmmsearch`. This reads the protein identifier
 from the target column, ignores HMMER comments, retains the original model and
@@ -176,7 +176,7 @@ It partitions sorted cluster IDs into disjoint tasks, keeping each cluster whole
 Unindexed IDs are checked by exact `f2` matches during streaming; absence from the
 cluster index alone is not interpreted as absence from the sequence Parquet.
 
-Use `search_hmm_shards.py prepare-parquet --config /absolute/config.json`, then
+Use `scripts/deepclust/search/search_hmm_shards.py prepare-parquet --config /absolute/config.json`, then
 its `submit` mode. See `config/hmm-parquet-stream.example.json`. Explicit
 `search_space_sequences` sets the common HMMER `-Z`; do not use each task's count
 as a replacement for the chosen statistical search space. The frozen run includes
@@ -231,7 +231,7 @@ searches; it does not silently launch another multi-terabyte search or build a
 new accession index. The scientific question is how many direct hits are retained
 by representative selection and expansion, and why the remaining hits are missed.
 
-1. Use `search_diamond_shards.py` for a representative and all-member search of
+1. Use `scripts/deepclust/search/search_diamond_shards.py` for a representative and all-member search of
    the same query, engine version, sensitivity and reporting settings. Preserve
    all sixteen mandatory hit fields and completion receipts. The original runs
    use each database's full residue count for E-values, not a shard's size.
@@ -755,7 +755,7 @@ and project report contain the measured results and their scope.
 
 Final searches must be fresh complete runs, not mixed replay merges. The user
 explicitly prohibited patching search results on 2026-11-12; the patching tool
-and its tests were deleted. Use the repository-root `search_diamond_shards.py`
+and its tests were deleted. Use the `scripts/deepclust/search/search_diamond_shards.py`
 with `search_settings.no_ranking` explicitly set in external configuration.
 For the corrected full search this is `true`. Every worker pins the run manifest,
 query, executable and runner. The merger validates each receipt and exact command
@@ -780,7 +780,7 @@ from the source-selection manifest. It performs no new DIAMOND search.
 compact index over every protein ID in the local release. Use
 `config/mgnify-global-index.example.json`. Its one integer column contains unique
 protein-ID/source-block references; full metadata stays in the original Parquet.
-The root `retrieve_nucleotides.py --mapping-only` uses it through MGnify provider
+The `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only` uses it through MGnify provider
 settings `global_index`, `metadata_parquet` and `mapping_batch_size`. Both index
 and source identities must match a completed receipt. See the workflow guide for
 storage planning, failure reporting and occurrence scope.

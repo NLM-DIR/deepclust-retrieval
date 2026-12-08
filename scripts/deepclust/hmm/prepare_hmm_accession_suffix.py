@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 
-from search_hmm_shards import freeze_run, validate_config, sha
+from scripts.deepclust.search.search_hmm_shards import freeze_run, validate_config, sha
 from scripts.deepclust.search.compare_hit_sequence_duplicates import Volume
 
 

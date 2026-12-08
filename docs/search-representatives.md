@@ -54,7 +54,7 @@ or arrange the required representative assets first.
 From your own writable repository checkout, with your Python environment active:
 
 ```bash
-python search_diamond_shards.py --help
+python scripts/deepclust/search/search_diamond_shards.py --help
 command -v qsub
 qstat -u "$USER"
 
@@ -150,7 +150,7 @@ python -m json.tool "$DEEPCLUST_SEARCH/job.json" > /dev/null
 ## 3. Submit and monitor
 
 ```bash
-python search_diamond_shards.py submit --config "$DEEPCLUST_SEARCH/job.json"
+python scripts/deepclust/search/search_diamond_shards.py submit --config "$DEEPCLUST_SEARCH/job.json"
 qstat -u "$USER"
 ```
 

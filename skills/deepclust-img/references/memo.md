@@ -113,7 +113,7 @@ and full test inventory are in `docs/img-retrieval-validation.md` and
 
 ## Primary method and canonical procedure
 
-The main `retrieve_nucleotides.py --mapping-only` driver checkpoints each batch
+The main `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only` driver checkpoints each batch
 attempt and retries only transient failures. Set
 `mapping_only.batch_retry_delays_seconds` explicitly to override the provider's
 existing configured retry delays. Successful relationships persist before waits;
@@ -515,7 +515,7 @@ claim. Evidence: IMG_five_authenticated_retry_and_GFF_20261112. GFF acquisition
 remains a fallback when the online relationship is unavailable; Data Portal
 OAuth and IMG browser authentication remain separate.
 
-The root retrieve_nucleotides.py can dispatch an ID list through retrieve_img_batch
+The scripts/deepclust/retrieval/retrieve_nucleotides.py can dispatch an ID list through retrieve_img_batch
 using an explicit provider configuration and common caches. It also optionally
 imports verified whole IMG/VR records before mapping/downloading missing parents.
 It does not start whole-project acquisition or create a full-project gene index.
@@ -554,7 +554,7 @@ batches are checkpointed even when another batch fails authentication.
 
 ## Metadata-only batch entry point
 
-`retrieve_nucleotides.py --mapping-only` uses exact protein-ID taxon discovery
+`scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only` uses exact protein-ID taxon discovery
 and the expanded table to return scaffold IDs and full lengths. It reuses the
 permanent IMG mapping cache; it does not read/download sequence objects, invoke
 FASTA export or use a browser cart. Taxon lookup queries the provider/protein
@@ -632,7 +632,7 @@ The authenticated Data Portal route and tape staging remain independent.
 
 For model-selected length distributions, `plot_img_model_lengths.py` streams the
 completed full hit table once, maps the combined requested protein list with
-`retrieve_nucleotides.py --mapping-only`, reuses permanent caches, and counts each
+`scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only`, reuses permanent caches, and counts each
 unique protein/scaffold relationship per model. Reuse the MGnify plotting style;
 project-wide and hit-selected distributions have different denominators.
 

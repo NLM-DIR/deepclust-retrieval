@@ -6,7 +6,7 @@ locate a particular experiment. Scheduler IDs and live status belong in the
 run's `submission.json`, status files and completion receipts, not in this guide.
 
 For a multi-model library, `hmmpress` creates four binary indexes beside the HMM
-text. `search_hmm_shards.py` supports `engine: hmmscan`; use explicit settings in
+text. `scripts/deepclust/search/search_hmm_shards.py` supports `engine: hmmscan`; use explicit settings in
 `config/hmm-library-scan.example.json`. Stream BLAST volumes through the configured
 length filter into the pressed library, once per volume, without an intermediate
 FASTA. Select the model cutoff and input filter explicitly. A diagnostic test
@@ -22,7 +22,7 @@ retries, unless the user requests another limit. Verify that the selected queue
 accepts it. Preserve the actual original limits in frozen run manifests and
 submission receipts. A configuration edit does not extend a running job.
 The original runner checkpoints completed shards. For a stopped physical-BLAST
-`hmmscan` shard, `resume_hmmscan.py` can now continue from an accession checkpoint.
+`hmmscan` shard, `scripts/deepclust/hmm/resume_hmmscan.py` can now continue from an accession checkpoint.
 This does not apply to `hmmsearch` or streamed Parquet inputs.
 
 ## Accession checkpoints and timeout continuation
@@ -50,7 +50,7 @@ documented prior counts and timestamps, never guessed values.
 
 Never cancel a running shard to install checkpoint support. The user requested
 waiting for actual timeouts and preserving every original partial file.
-`resume_hmmscan.py inspect --run RUN --task TASK` finds the last accession present
+`scripts/deepclust/hmm/resume_hmmscan.py inspect --run RUN --task TASK` finds the last accession present
 in complete rows of both raw hit and domain tables. An explicit `--accession`
 can select an earlier common boundary. It verifies the exact accession in the
 original fingerprinted BLAST volume. The numeric OID is internal seek metadata,

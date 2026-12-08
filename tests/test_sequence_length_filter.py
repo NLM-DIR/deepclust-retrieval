@@ -10,7 +10,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from count_parquet_lengths import count_long, prepare, worker, merge
+from scripts.deepclust.audit.count_parquet_lengths import count_long, prepare, worker, merge
 
 
 class ParquetLengthTests(unittest.TestCase):

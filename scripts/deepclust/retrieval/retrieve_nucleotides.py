@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Protein IDs -> official nucleotide mappings; --mapping-only reports IDs/lengths."""
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
+
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -17,7 +22,7 @@ import sys
 import time
 import zlib
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[3]
 SCRIPTS = REPO / 'scripts' / 'deepclust'
 from scripts.deepclust.common.nucleotide_common import SOURCES, fasta_records, now, source_of, validate_nucleotide, write_json
 

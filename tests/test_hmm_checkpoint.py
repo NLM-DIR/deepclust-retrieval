@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from resume_hmmscan import table_snapshot, ensure_stopped, parse_accounting, timeout_record, recover_timeouts, resume
+from scripts.deepclust.hmm.resume_hmmscan import table_snapshot, ensure_stopped, parse_accounting, timeout_record, recover_timeouts, resume
 
 
 class CheckpointTests(unittest.TestCase):

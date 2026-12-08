@@ -3,6 +3,8 @@ name: deepclust-img
 description: "Retrieve source nucleotide records from JGI IMG protein accessions in DeepClust workflows; use for JGI IMG mapping, cache, download, or source-availability questions."
 ---
 
+Before running any workflow, first read the applicable skills and inspect and reuse the existing scripts and documented procedures.
+
 # JGI IMG retrieval
 
 ## Explicit actions; no silent changes
@@ -118,7 +120,7 @@ continuing; do not silently allow uncontrolled proliferation.
 ## Use the existing access scripts
 
 Start with the maintained retrieval entry points; do not replace them with
-ad hoc cache-only SQL checks. `retrieve_nucleotides.py` dispatches protein IDs;
+ad hoc cache-only SQL checks. `scripts/deepclust/retrieval/retrieve_nucleotides.py` dispatches protein IDs;
 `retrieve_img_batch.py` combines common caches, online mapping and full-scaffold
 retrieval. `map_img_requested_proteins.py` obtains scaffold IDs and lengths from
 IMG for known-taxon proteins. For missing project metadata,
@@ -140,7 +142,7 @@ input protein has a mapped scaffold. Read the memo for current coverage and limi
 
 ## Automatic discovery when the taxon is missing
 
-Use `retrieve_img_batch.py` (also dispatched by `retrieve_nucleotides.py`).
+Use `retrieve_img_batch.py` (also dispatched by `scripts/deepclust/retrieval/retrieve_nucleotides.py`).
 Composite Ga/J identifiers first use the indexed public GOLD catalogue to obtain
 candidate taxa; exact unchanged gene-detail identity and taxon must verify each
 candidate before caching. Other missing cached taxa trigger authenticated IMG
@@ -234,7 +236,7 @@ batches are checkpointed even when another batch fails authentication.
 ## Scaffold identifiers and lengths only
 
 For a protein list requiring only parent identifiers and full scaffold lengths,
-use `retrieve_nucleotides.py --mapping-only`. Its IMG adapter calls the existing
+use `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only`. Its IMG adapter calls the existing
 taxon discovery and expanded-table mapper, persists common mappings and exports
 metadata without calling scaffold export/download code. Supply the same common
 IMG mapping/project/catalogue paths and browser settings. No sequence cache or

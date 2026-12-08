@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('protein_id_entrypoint',ROOT/'retrieve_nucleotides.py')
+spec=importlib.util.spec_from_file_location('protein_id_entrypoint',ROOT/'scripts/deepclust/retrieval/retrieve_nucleotides.py')
 entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
 
 
@@ -146,7 +146,7 @@ class ProteinIdEntrypointTests(unittest.TestCase):
         return ids,config,mapping,fasta
 
     def call(self,root,ids,config,output='out',extra=()):
-        return subprocess.run([sys.executable,str(ROOT/'retrieve_nucleotides.py'),
+        return subprocess.run([sys.executable,str(ROOT/'scripts/deepclust/retrieval/retrieve_nucleotides.py'),
             '--input',str(ids),'--config',str(config),'--output',str(root/output),
             '--cache',str(root/'cache'),*extra],capture_output=True,text=True,timeout=60)
 

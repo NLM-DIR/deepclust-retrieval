@@ -92,7 +92,7 @@ nuccore EFetch for the same exact accession/version if needed. Do not reuse or
 create a persistent NCBI nucleotide sequence cache. Preserve full records in the requested output and
 source evidence. Never replace a complete contig with CDS coordinates.
 
-The root `retrieve_nucleotides.py` accepts NR `mapping_mode: public_then_internal`
+The `scripts/deepclust/retrieval/retrieve_nucleotides.py` accepts NR `mapping_mode: public_then_internal`
 and an explicit `internal_config` pointing to the NR route configuration. It
 prepares its own requested-ID list and output directory, preserving configured
 cache, credential and executable paths. `mapping_mode: public_only` is an explicit
@@ -377,7 +377,7 @@ protein equality, nucleotide byte integrity, and translation validation.
 
 ## ID-only external entry point
 
-`retrieve_nucleotides.py` accepts mixed protein IDs without supplied AA sequences.
+`scripts/deepclust/retrieval/retrieve_nucleotides.py` accepts mixed protein IDs without supplied AA sequences.
 Its NR adapter uses public coded_by/IPG/ELink mapping and full-record retrieval,
 so it can run outside NIH. `--accessions-only` stores expected AA as NULL;
 identifier relationships are authoritative evidence, not supplied-AA validation.

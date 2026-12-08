@@ -6,6 +6,8 @@ date: "1 December 2026"
 
 # Scope and outcome
 
+After relocating the command-line scripts, the path-registry checks passed and the eight commands with a help option ran from outside the checkout. The original extraction script has no help mode, so it was preserved without running an extraction. A broad fixture run was stopped after it started using system temporary space; the full suite was not completed.
+
 The compressed assembly cache is tested with two simultaneous readers, distinct
 contigs, a record spanning BGZF blocks, cache reuse after removal of the downloaded
 gzip, and the absence of a persistent uncompressed FASTA. A separate legacy-index
@@ -414,7 +416,7 @@ Source: [test_imgvr_retrieval.py](https://github.com/NLM-DIR/deepclust-retrieval
 
 ## IMG concurrency and local taxon lookup regression
 
-The single `retrieve_nucleotides.py --mapping-only` entry point uses the existing
+The single `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only` entry point uses the existing
 parallel expanded-table mapper. The IMG configuration supplies both
 `mapping_batch_size` and `mapping_workers`; the provider window is their product.
 Taxon discovery remains automatic within the same command. No nucleotide
