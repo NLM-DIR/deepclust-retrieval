@@ -841,6 +841,14 @@ Sources: [Pfam model](https://www.ebi.ac.uk/interpro/entry/pfam/PF03354/),
 
 ## Recombinase HMM-library scan project
 
+The user requested removal of the recombinase search results after this work.
+The representative and member run result tables, intermediates, and job
+outputs under `recombinase_hmm_reps_20261113` and
+`recombinase_hmm_members_20261114` were deleted. Model libraries, scripts,
+run configurations, and documentation were retained. The observations below
+are historical; the deleted underlying result tables are no longer available
+at their former paths.
+
 The recombinase example uses the supplied `bork.68subfam.hmm.gz`, with SHA-256
 `0df151d2e8793ea5e1861221ad8e6180ef618935b2c137e293a25068ddc5e805`.
 Local inspection found **68 distinct protein HMMs**, all with GA score cutoffs;
