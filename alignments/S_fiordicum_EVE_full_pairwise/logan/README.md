@@ -2,7 +2,7 @@
 
 ## Tree rebuilt with revalidated LOGAN proteins
 
-The tree was rebuilt from current-contig revalidation: 6 original LOGAN protein sequences were replaced, 14 unresolved or ambiguous proteins retained their original sequence, and 35 duplicate sequences were excluded. After applying the same S_EVE motif rule, 234 LOGAN proteins remain in the tree. [Replacement decisions](revalidation_tree_changes.tsv) record each accession.
+The tree was rebuilt from current-contig revalidation: 7 original LOGAN protein sequences were replaced, 14 unresolved or ambiguous proteins retained their original sequence, and 1 accession with an identical protein and full contig was excluded. Proteins with different or unverified nucleotide contexts are retained separately. After applying the same S_EVE motif rule, 268 LOGAN proteins remain in the tree. [Replacement decisions](revalidation_tree_changes.tsv) record each accession.
 
 The following historical section describes the original tree and search.
 

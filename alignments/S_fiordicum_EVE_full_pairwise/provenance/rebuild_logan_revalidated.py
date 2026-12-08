@@ -30,17 +30,23 @@ def run(cfg):
     if stage.exists():
         raise FileExistsError('Staging path already exists: ' + str(stage))
     target = Path(cfg['destination'])
-    old = proteins(cfg['old_proteins'])
+    original = proteins(cfg['old_proteins'])
+    retained = proteins(cfg['retained_proteins'])
     updated = proteins(cfg['updated_proteins'])
     with open(cfg['revalidation_table']) as handle:
         rows = list(csv.DictReader(handle, delimiter='\t'))
     groups = {}
     for row in rows:
-        if row['protein_id'] not in old:
+        if row['protein_id'] not in original:
             raise ValueError('Unexpected protein in revalidation table: ' + row['protein_id'])
         groups.setdefault(row['protein_id'], []).append(row)
-    if set(groups) != set(old):
-        raise ValueError('Revalidation table does not cover every original protein')
+    old = {identifier: original[identifier] for identifier in groups}
+    if not set(retained) <= set(old):
+        raise ValueError('Retained FASTA includes an unexpected protein')
+    with open(cfg['previous_tree_decisions']) as handle:
+        previous = {row['protein_id']: row for row in csv.DictReader(handle, delimiter='\t')}
+    if set(previous) != set(old):
+        raise ValueError('Previous decisions do not cover the revalidated proteins')
 
     chosen = {}
     changes = []
@@ -56,10 +62,17 @@ def run(cfg):
                 raise ValueError('Missing matched protein FASTA record: ' + key)
             newseq = updated[key]
             action = 'unchanged' if newseq == old[identifier] else 'replaced'
+        if identifier in retained:
+            if retained[identifier] != newseq:
+                raise ValueError('Retained protein differs from revalidation decision: ' + identifier)
+        else:
+            if not previous[identifier]['duplicate_of']:
+                raise ValueError('Excluded protein has no recorded duplicate: ' + identifier)
+            action = 'duplicate_excluded'
         chosen[identifier] = newseq
         changes.append(dict(protein_id=identifier, revalidation_status=row['status'],
                             action=action, old_length=len(old[identifier]),
-                            new_length=len(newseq), duplicate_of='', motif_retained=''))
+                            new_length=len(newseq), duplicate_of=previous[identifier]['duplicate_of'], motif_retained=''))
 
     # Compare complete sequences, not projected alignment rows. Prefer proteins
     # already present in the earlier tree, then the first LOGAN accession.
@@ -77,24 +90,9 @@ def run(cfg):
                     base_sequences.setdefault(sequence, candidate)
     if set(base_by_id) != base_ids:
         raise ValueError('Missing complete base proteins: ' + ', '.join(sorted(base_ids-set(base_by_id))))
-    known = dict(base_sequences)
-    filtered = {}
-    by_id = {row['protein_id']: row for row in changes}
-    for identifier, sequence in chosen.items():
-        if by_id[identifier]['action'] == 'original_unresolved':
-            # The user explicitly asked to keep unresolved accessions, even if
-            # another tree entry already has the same complete sequence.
-            if sequence in known:
-                by_id[identifier]['duplicate_of'] = known[sequence]
-            else:
-                known[sequence] = identifier
-            filtered[identifier] = sequence
-        elif sequence in known:
-            by_id[identifier]['action'] = 'duplicate_excluded'
-            by_id[identifier]['duplicate_of'] = known[sequence]
-        else:
-            known[sequence] = identifier
-            filtered[identifier] = sequence
+    # The selected FASTA was compared using both protein and full contig.
+    # Identical proteins with different or unverified contigs remain separate.
+    filtered = {identifier: chosen[identifier] for identifier in sorted(retained)}
     if not filtered:
         raise ValueError('No distinct LOGAN proteins remain for alignment')
 
@@ -191,8 +189,10 @@ def run(cfg):
         update=(f'## Tree rebuilt with revalidated LOGAN proteins\n\n'
                 f'The tree was rebuilt from current-contig revalidation: {replaced} original '
                 f'LOGAN protein sequences were replaced, {unresolved} unresolved or ambiguous '
-                f'proteins retained their original sequence, and {duplicates} duplicate '
-                f'sequences were excluded. After applying the same S_EVE motif rule, '
+                f'proteins retained their original sequence, and {duplicates} accession '
+                f'with an identical protein and full contig was excluded. Proteins with '
+                f'different or unverified nucleotide contexts are retained separately. '
+                f'After applying the same S_EVE motif rule, '
                 f'{count} LOGAN proteins remain in the tree. [Replacement decisions]'
                 f'(revalidation_tree_changes.tsv) record each accession.\n\n'
                 f'The following historical section describes the original tree and search.\n\n')

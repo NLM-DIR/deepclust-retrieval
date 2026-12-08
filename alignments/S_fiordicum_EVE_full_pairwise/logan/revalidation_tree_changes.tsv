@@ -36,7 +36,7 @@ ERR2615953_14440_1	matched	unchanged	507	507		1
 ERR2654913_124079_1	matched	unchanged	569	569		1
 ERR2690527_119687_1	matched	unchanged	725	725		1
 ERR2744267_6578_1	matched	unchanged	1943	1943		1
-ERR274442_18365_1	matched	duplicate_excluded	144	144	metaclust_all_UPI000602A2EA	
+ERR274442_18365_1	matched	unchanged	144	144	metaclust_all_UPI000602A2EA	1
 ERR279682_21850_1	matched	unchanged	175	175		1
 ERR279688_1970_3	matched	unchanged	2082	2082		1
 ERR3219432_1594_2	matched	unchanged	2150	2150		1
@@ -52,12 +52,12 @@ ERR9285342_144315_2	matched	unchanged	665	665		1
 ERR9285342_175612_3	matched	unchanged	421	421		1
 ERR9285342_41851_1	matched	unchanged	288	288		1
 SRR10018552_3_6	matched	unchanged	2258	2258		1
-SRR10083440_0_4	matched	duplicate_excluded	2212	2212	NR_NP_066251.1	
+SRR10083440_0_4	matched	unchanged	2212	2212	NR_NP_066251.1	1
 SRR10083444_0_9	matched	unchanged	760	760		1
 SRR10083445_3_2	matched	unchanged	782	782		1
 SRR10090685_17093_2	matched	unchanged	257	257		1
-SRR10307521_784_1	matched	duplicate_excluded	2212	2212	NR_AIE11922.1	
-SRR10307580_9_4	matched	duplicate_excluded	2212	2212	NR_AIZ68612.1	
+SRR10307521_784_1	matched	unchanged	2212	2212	NR_AIE11922.1	1
+SRR10307580_9_4	matched	unchanged	2212	2212	NR_AIZ68612.1	1
 SRR10393244_28164_1	matched	unchanged	1968	1968		1
 SRR10708494_52351_3	matched	unchanged	410	410		1
 SRR10728590_6966_2	matched	unchanged	563	563		1
@@ -73,7 +73,7 @@ SRR11563891_13674_2	matched	replaced	1718	1985		1
 SRR11564272_28175_3	matched	unchanged	1993	1993		1
 SRR11565175_757538_1	error	original_unresolved	1903	1903	Environmental_JGI_NON_Aquatic_Ga0308189_100000385	1
 SRR11565179_126876_1	matched	unchanged	1965	1965		1
-SRR11679700_39313_5	matched	duplicate_excluded	1857	1857	Environmental_JGI_NON_Aquatic_Ga0393175_000022_178_5751	
+SRR11679700_39313_5	matched	unchanged	1857	1857	Environmental_JGI_NON_Aquatic_Ga0393175_000022_178_5751	1
 SRR1174379_51689_1	matched	unchanged	1926	1926		1
 SRR11744827_12951_1	matched	unchanged	2150	2150		1
 SRR11783510_2479_2	matched	unchanged	1942	1942		1
@@ -83,8 +83,8 @@ SRR12074573_5654_2	matched	unchanged	1906	1906		1
 SRR12381737_14896_1	matched	unchanged	475	475		1
 SRR12381740_6562_1	matched	unchanged	475	475		1
 SRR12381741_13205_2	matched	unchanged	538	538		1
-SRR12381745_7534_1	matched	duplicate_excluded	2066	2066	GenBank_DBA56609.1	
-SRR12381746_32348_2	matched	duplicate_excluded	2066	2066	GenBank_DBA56615.1	
+SRR12381745_7534_1	matched	unchanged	2066	2066	GenBank_DBA56609.1	1
+SRR12381746_32348_2	matched	unchanged	2066	2066	GenBank_DBA56615.1	1
 SRR12393528_7661_2	matched	unchanged	605	605		1
 SRR12465150_5168_1	matched	unchanged	1969	1969		1
 SRR12474159_27406_3	matched	unchanged	537	537		1
@@ -101,7 +101,7 @@ SRR13349626_2852_2	matched	unchanged	2143	2143		1
 SRR13364002_375035_1	matched	unchanged	134	134		1
 SRR13396084_13055_1	matched	unchanged	2048	2048		1
 SRR13396094_1045_5	matched	replaced	2055	2048		1
-SRR13396096_1405_5	matched	duplicate_excluded	2048	2048	SRR13396094_1045_5	
+SRR13396096_1405_5	matched	unchanged	2048	2048	SRR13396094_1045_5	1
 SRR13426401_42723_2	matched	unchanged	604	604		1
 SRR13426402_10322_2	matched	unchanged	603	603		1
 SRR13452103_12973_1	matched	unchanged	2196	2196		1
@@ -109,11 +109,11 @@ SRR13479618_29132_1	matched	unchanged	336	336		1
 SRR13481224_12759_1	matched	unchanged	319	319		1
 SRR13481225_12542_2	matched	unchanged	319	319		1
 SRR13481227_2924_1	matched	unchanged	286	286		1
-SRR13486579_34199_4	matched	duplicate_excluded	2212	2212	NR_AAM76038.1	
+SRR13486579_34199_4	matched	unchanged	2212	2212	NR_AAM76038.1	1
 SRR13577801_113426_3	matched	unchanged	759	759		1
-SRR13871687_1009_1	matched	duplicate_excluded	2120	2124	NR_UCR92541.1	
+SRR13871687_1009_1	matched	replaced	2120	2124	NR_UCR92541.1	1
 SRR13871697_17036_1	matched	unchanged	1986	1986		1
-SRR13945189_10443_1	matched	duplicate_excluded	1933	1933	GenBank_QUE49142.1	
+SRR13945189_10443_1	matched	unchanged	1933	1933	GenBank_QUE49142.1	1
 SRR13958481_12756_5	matched	unchanged	319	319		1
 SRR13958486_12923_2	matched	unchanged	319	319		1
 SRR13958492_44163_1	matched	unchanged	336	336		1
@@ -138,21 +138,21 @@ SRR15257507_246416_1	matched	unchanged	375	375		1
 SRR15312415_344079_1	error	original_unresolved	336	336		1
 SRR15402201_369021_2	matched	unchanged	176	176		1
 SRR15446682_878_1	matched	unchanged	2073	2073		1
-SRR1553418_1_9	matched	duplicate_excluded	2212	2212	NR_AHX24654.2	
+SRR1553418_1_9	matched	unchanged	2212	2212	NR_AHX24654.2	1
 SRR15692846_265_7	matched	unchanged	2258	2258		1
 SRR1576759_6758_3	matched	unchanged	319	319		1
 SRR15808423_31079_3	matched	unchanged	1906	1906		1
 SRR15808433_25680_1	matched	unchanged	1987	1987		1
 SRR15808433_85828_1	matched	unchanged	1962	1962		1
 SRR16192683_56_5	matched	unchanged	2258	2258		1
-SRR1636584_0_3	matched	duplicate_excluded	2331	2331	NR_Q1PD54.1	
+SRR1636584_0_3	matched	unchanged	2331	2331	NR_Q1PD54.1	1
 SRR16762605_2123_1	matched	unchanged	1090	1090		1
 SRR16947288_15668_2	matched	unchanged	191	191		1
 SRR16947290_13426_2	matched	unchanged	238	238		1
 SRR16947292_2251_4	matched	unchanged	237	237		1
 SRR16947296_52461_2	matched	unchanged	238	238		1
 SRR16947302_1065_2	matched	unchanged	455	455		1
-SRR1735728_7807_1	matched	duplicate_excluded	2212	2212	NR_Q6V1Q2.1	
+SRR1735728_7807_1	matched	unchanged	2212	2212	NR_Q6V1Q2.1	1
 SRR17648135_11663_2	matched	unchanged	257	257		1
 SRR18094668_183778_1	matched	unchanged	622	622		1
 SRR18094668_29820_4	matched	unchanged	241	241		1
@@ -161,14 +161,14 @@ SRR19158456_80007_2	matched	unchanged	417	417		1
 SRR19225956_2145_2	matched	unchanged	319	319		1
 SRR19257390_64695_2	matched	unchanged	238	238		1
 SRR19257396_10846_1	matched	unchanged	286	286		1
-SRR1930001_3_1	matched	duplicate_excluded	2212	2212	NR_AJZ74569.1	
-SRR1930020_1_1	matched	duplicate_excluded	2212	2212	NR_AJZ74639.1	
-SRR1972615_29_1	matched	duplicate_excluded	2212	2212	NR_AIZ50396.1	
+SRR1930001_3_1	matched	unchanged	2212	2212	NR_AJZ74569.1	1
+SRR1930020_1_1	matched	unchanged	2212	2212	NR_AJZ74639.1	1
+SRR1972615_29_1	matched	unchanged	2212	2212	NR_AIZ50396.1	1
 SRR1972806_47_1	matched	unchanged	830	830		1
 SRR19745777_955_2	matched	unchanged	1867	1867		1
 SRR19993376_14603_1	matched	unchanged	2024	2024		1
 SRR20067947_3517_1	matched	unchanged	1920	1920		1
-SRR2029384_1598_2	matched	duplicate_excluded	2144	2144	GenBank_APG78787.1	
+SRR2029384_1598_2	matched	unchanged	2144	2144	GenBank_APG78787.1	1
 SRR2089960_1037_1	matched	unchanged	2131	2131		1
 SRR21023582_273959_1	matched	unchanged	392	392		1
 SRR21047623_13309_1	matched	unchanged	1998	1998		1
@@ -183,7 +183,7 @@ SRR22226915_590_1	matched	unchanged	2182	2182		1
 SRR22244171_2269_1	matched	unchanged	1971	1971		1
 SRR22262248_133454_1	matched	unchanged	2258	2258		1
 SRR22298027_1549_3	matched	unchanged	1921	1921		1
-SRR22390814_2554_7	matched	duplicate_excluded	2212	2212	NR_AHX24663.1	
+SRR22390814_2554_7	matched	unchanged	2212	2212	NR_AHX24663.1	1
 SRR22390947_692_3	matched	unchanged	2212	2212		1
 SRR22803408_1349_5	matched	unchanged	2120	2120		1
 SRR23192852_2435853_1	error	original_unresolved	414	414		1
@@ -208,11 +208,11 @@ SRR26031763_13188_2	matched	unchanged	108	108		1
 SRR26324965_75_1	matched	unchanged	2120	2120		1
 SRR26950129_340_7	matched	unchanged	2052	2052		1
 SRR3107824_2_2	matched	unchanged	761	761		1
-SRR3152950_1_1	matched	duplicate_excluded	2212	2212	NR_AJZ74587.1	
-SRR3152953_0_2	matched	duplicate_excluded	2212	2212	NR_ALG01311.1	
-SRR3152954_0_1	matched	duplicate_excluded	2212	2212	NR_ALG01329.1	
-SRR3152990_0_9	matched	duplicate_excluded	2212	2212	NR_ALG01302.1	
-SRR3153000_0_2	matched	duplicate_excluded	2212	2212	NR_ALG01608.1	
+SRR3152950_1_1	matched	unchanged	2212	2212	NR_AJZ74587.1	1
+SRR3152953_0_2	matched	unchanged	2212	2212	NR_ALG01311.1	1
+SRR3152954_0_1	matched	unchanged	2212	2212	NR_ALG01329.1	1
+SRR3152990_0_9	matched	unchanged	2212	2212	NR_ALG01302.1	1
+SRR3153000_0_2	matched	unchanged	2212	2212	NR_ALG01608.1	1
 SRR3180631_5320_2	matched	unchanged	1698	1698		1
 SRR3452700_4613_2	matched	unchanged	814	814		1
 SRR3928010_6929_12	matched	unchanged	1010	1010		1
@@ -224,7 +224,7 @@ SRR5802976_10_1	matched	unchanged	1578	1578		1
 SRR5802987_0_2	matched	unchanged	2258	2258		1
 SRR5802998_1_1	matched	unchanged	2258	2258		1
 SRR5803003_4_6	matched	unchanged	2258	2258		1
-SRR5803004_0_1	matched	duplicate_excluded	2233	2233	GenBank_ARQ32801.1	
+SRR5803004_0_1	matched	unchanged	2233	2233	GenBank_ARQ32801.1	1
 SRR5803005_0_1	matched	unchanged	2258	2258		1
 SRR5809284_65409_2	matched	unchanged	249	249		1
 SRR5871887_0_2	matched	unchanged	2258	2258		1
@@ -232,28 +232,28 @@ SRR5871891_1_1	matched	unchanged	2258	2258		1
 SRR5871892_7_2	matched	unchanged	2258	2258		1
 SRR5871894_0_1	matched	unchanged	2258	2258		1
 SRR5871939_4_6	matched	unchanged	2258	2258		1
-SRR5871941_13_2	matched	duplicate_excluded	2258	2258	GenBank_AXU38655.1	
+SRR5871941_13_2	matched	unchanged	2258	2258	GenBank_AXU38655.1	1
 SRR5871970_0_2	matched	unchanged	2258	2258		1
 SRR5871972_47_1	matched	unchanged	1578	1578		1
 SRR5872001_2_1	matched	unchanged	2258	2258		1
-SRR5885339_40048_1	matched	duplicate_excluded	2040	2040	GenBank_DBB32672.1	
+SRR5885339_40048_1	matched	unchanged	2040	2040	GenBank_DBB32672.1	1
 SRR6001689_1214_1	matched	unchanged	1944	1944		1
 SRR6256837_4194_1	matched	unchanged	1985	1985		1
-SRR6291364_4629_1	matched	duplicate_excluded	2180	2180	NR_AVM87369.1	
+SRR6291364_4629_1	matched	unchanged	2180	2180	NR_AVM87369.1	1
 SRR6301231_3375_1	matched	unchanged	2098	2098		1
 SRR6337274_52425_2	matched	unchanged	1091	1091		1
 SRR6425922_7797_1	matched	unchanged	2104	2104		1
-SRR7007219_37679_2	matched	duplicate_excluded	1878	1878	Environmental_JGI_Aquatic_Ga0184641_13761938	
+SRR7007219_37679_2	matched	unchanged	1878	1878	Environmental_JGI_Aquatic_Ga0184641_13761938	1
 SRR7066906_55305_2	matched	unchanged	459	459		1
 SRR7206631_1611_2	matched	unchanged	2119	2119		1
 SRR7495878_160189_4	matched	unchanged	1917	1917		1
-SRR7535304_129962_1	matched	duplicate_excluded	1973	1973	Environmental_JGI_NON_Aquatic_Ga0242655_100000205	
+SRR7535304_129962_1	matched	unchanged	1973	1973	Environmental_JGI_NON_Aquatic_Ga0242655_100000205	1
 SRR7609608_9145_2	matched	unchanged	1999	1999		1
 SRR7609653_10620_5	matched	unchanged	2002	2002		1
-SRR7621137_16_1	matched	duplicate_excluded	2210	2210	NR_AWK96630.1	
+SRR7621137_16_1	matched	unchanged	2210	2210	NR_AWK96630.1	1
 SRR7754471_2085_2	matched	unchanged	1931	1931		1
-SRR7976619_47953_1	matched	duplicate_excluded	1892	1892	Environmental_JGI_NON_Aquatic_Ga0180112_13800074	
-SRR7976667_57938_3	matched	duplicate_excluded	1945	1945	Environmental_JGI_NON_Aquatic_Ga0180117_11148171	
+SRR7976619_47953_1	matched	unchanged	1892	1892	Environmental_JGI_NON_Aquatic_Ga0180112_13800074	1
+SRR7976667_57938_3	matched	unchanged	1945	1945	Environmental_JGI_NON_Aquatic_Ga0180117_11148171	1
 SRR8247782_52953_2	matched	unchanged	272	272		1
 SRR8280776_34172_3	matched	unchanged	235	235		1
 SRR8302181_34125_4	matched	unchanged	1920	1920		1
@@ -264,7 +264,7 @@ SRR8549914_16171_5	matched	unchanged	1950	1950		1
 SRR8550274_1812_4	matched	unchanged	1933	1933		1
 SRR8861325_169_6	matched	unchanged	2258	2258		1
 SRR8881088_871373_2	matched	unchanged	222	222		1
-SRR9016309_23356_2	matched	duplicate_excluded	1970	1970	Environmental_JGI_NON_Aquatic_Ga0315861_1000191	
+SRR9016309_23356_2	matched	unchanged	1970	1970	Environmental_JGI_NON_Aquatic_Ga0315861_1000191	1
 SRR9171795_8207_4	matched	unchanged	2038	2038		1
 SRR9615777_2281_3	matched	unchanged	410	410		1
 SRR9945658_1342_5	matched	unchanged	2150	2150		1
