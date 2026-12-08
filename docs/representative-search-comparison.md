@@ -109,6 +109,64 @@ proteins requires an appropriate nucleotide or translated search, or a separate
 gene-calling and clustering workflow; those results are not automatically
 members of the published v1.0 LOGAN50 clusters.
 
+### Rechecking v1.0 proteins on current contigs
+
+The purpose is to determine whether a protein predicted from an original v1.0
+assembly is supported by the updated LOGAN contigs, recover a continuous ORF
+where one can be predicted, and show how the protein and its source contig
+changed. This is useful because the corrected assembly can change contig IDs,
+remove repeated sequence, and change or split an apparent coding region.
+
+[`revalidate_current_contigs.py`](../scripts/deepclust/providers/logan/revalidate_current_contigs.py)
+accepts a protein FASTA whose LOGAN IDs encode their SRA runs, a FASTA of the
+original c1.0 contigs, and a tab-separated `protein_id`, `contig_id` mapping.
+All paths, software, source URL, task count, BLAST settings and thresholds are
+supplied in an external JSON configuration. Proteins sharing a run are searched
+together. Each worker streams the current run assembly in bounded contig
+batches; neither full assemblies nor BLAST databases are stored on disk.
+Start from [`logan-revalidation.example.json`](../config/logan-revalidation.example.json)
+and replace every path and setting with the intended inputs and outputs. The
+protein ID must have the form `SRR..._contig_protein`, `ERR..._contig_protein`
+or `DRR..._contig_protein`. The mapping must identify the original full contig
+for each input protein; do not infer the newer contig from its old number.
+
+A task runs `python revalidate_current_contigs.py --config CONFIG --task
+TASK_ID`, where task IDs run from 1 through the configured `tasks`. Run tasks
+with explicit resource limits and concurrency. After all tasks exit, run
+`python revalidate_current_contigs.py --config CONFIG --merge`. The merge checks
+completion markers and marks proteins from incomplete tasks as `worker_failed`;
+an exited task alone does not prove successful processing.
+
+Translated BLAST compares the original proteins with current nucleotide
+contigs. A candidate must meet the configured per-alignment identity and query
+coverage thresholds. Selected full contigs are streamed a second time, and
+Prodigal predicts continuous ORFs on those contigs. A same-strand overlapping
+ORF is retained when its BLASTP alignment to the original protein also meets
+the configured identity and protein-coverage thresholds. All qualifying
+contig/ORF combinations are reported; multiple combinations are labeled
+ambiguous. Proteins with no qualifying match or no qualifying ORF are reported
+explicitly. The pipeline does not infer that a gene crosses a contig boundary
+or reconstruct a protein across one.
+
+The final outputs are protein and full-contig FASTAs and a tab-separated
+mapping/status table. The table includes original and new IDs, protein and
+contig lengths, BLAST alignment identity, alignment length, query coverage and
+coordinates, plus predicted ORF coordinates and strand. Contig comparison
+values describe the best single local BLASTN alignment, not necessarily the
+entire contig or a global alignment. Protein-coverage values likewise refer to
+the best reported local alignment. BLAST searches of bounded contig batches
+have batch-dependent E-values; the configured identity and coverage filters,
+not comparison of E-values across batches, determine reported candidates.
+
+Each task writes three temporary outputs and a completion marker. The explicit
+merge operation checks that every input protein is represented, then produces
+the three final files and deletes the task outputs. Run and worker failures are
+recorded in the final status table. Keep scheduler logs and runtime
+configuration in temporary locations and remove them after completion. This
+workflow uses the `c/` collection as currently published; record the source
+and date, and do not infer that a shared contig number identifies the same
+sequence as c1.0.
+
 We compared exact SRA accession strings in the publisher's v1 and v1.2
 statistics Parquet files, retaining an accession only when its recorded
 `seqstats_contigs_nbseq` was greater than zero. The v1 file contained
