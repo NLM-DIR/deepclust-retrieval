@@ -49,14 +49,17 @@ publishing regenerated data, and update output hashes afterward.
 | [clustered_nr_sequence_validation.json](clustered_nr_sequence_validation.json) | 249 ClusteredNR source-protein and retained-HSP checks, FASTA fingerprint, and PDB accession/chain representation note. |
 | [full_nr_sequence_validation.json](full_nr_sequence_validation.json) | 1,051 full-NR source-protein and retained-HSP checks and FASTA fingerprint. |
 
-For `rebuild_logan_revalidated.py`, supply `old_proteins`, `updated_proteins`,
-`revalidation_table`, `base_alignment`, and `base_full_fastas` (a list covering
+For `rebuild_logan_revalidated.py`, supply `old_proteins`, `retained_proteins`,
+`updated_proteins`, `revalidation_table`, `previous_tree_decisions`,
+`base_alignment`, and `base_full_fastas` (a list covering
 every base-alignment ID). Supply `stage` on the approved VAST filesystem and
 `destination` in the alignment directory, plus `repository`, `plot_data`,
 `plot_config`, `alignment_builder`, `plotter`, and the executable paths
 `python`, `mmseqs`, `fasttree`, and `diamond`. Set `threads`, `seed`, and
-`score_evalue` explicitly. The coordinator checks complete sequences for exact
-duplicates, uses the existing master and motif rule, recalculates LOGAN scores,
+`score_evalue` explicitly. The retained FASTA and previous decisions must already
+reflect the protein and full-contig duplicate comparison: the coordinator checks
+the retained sequences and recorded exclusion decisions but does not perform that
+contig comparison itself. It uses the existing master and motif rule, recalculates LOGAN scores,
 and removes its staging directory after success or failure. It refuses to
 overwrite existing tree files with uncommitted changes. A result marked
 `matched` must have exactly one revalidated ORF; ambiguous and unresolved

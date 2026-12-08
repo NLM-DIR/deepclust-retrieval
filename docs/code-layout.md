@@ -283,8 +283,10 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 |---|---|
 | [check_logan_accessions.py](../scripts/deepclust/providers/logan/check_logan_accessions.py) | Check SRA run presence in a local LOGAN catalogue and optional live S3 objects. |
 | [merc_logan_tblastn.py](../scripts/deepclust/providers/logan/merc_logan_tblastn.py) | Test one protein against a documented SRA run's LOGAN nucleotide database. |
+| [revalidate_current_contigs.py](../scripts/deepclust/providers/logan/revalidate_current_contigs.py) | Recheck original LOGAN proteins against streamed current contigs and report predicted ORF candidates. |
 | [retrieve_merc_contigs.py](../scripts/deepclust/providers/logan/retrieve_merc_contigs.py) | Retrieve full merc nucleotide records for the source-specific hit list. |
 | [retrieve_src_contigs.py](../scripts/deepclust/providers/logan/retrieve_src_contigs.py) | Retrieve full src nucleotide records for the source-specific hit list. |
+| [search_logan_proteins.py](../scripts/deepclust/providers/logan/search_logan_proteins.py) | Plan and run same-run LOGAN protein searches using shared databases. |
 
 ### providers/metaclust
 

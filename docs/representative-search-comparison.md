@@ -130,10 +130,10 @@ protein ID must have the form `SRR..._contig_protein`, `ERR..._contig_protein`
 or `DRR..._contig_protein`. The mapping must identify the original full contig
 for each input protein; do not infer the newer contig from its old number.
 
-A task runs `python revalidate_current_contigs.py --config CONFIG --task
+A task runs `python scripts/deepclust/providers/logan/revalidate_current_contigs.py --config CONFIG --task
 TASK_ID`, where task IDs run from 1 through the configured `tasks`. Run tasks
 with explicit resource limits and concurrency. After all tasks exit, run
-`python revalidate_current_contigs.py --config CONFIG --merge`. The merge checks
+`python scripts/deepclust/providers/logan/revalidate_current_contigs.py --config CONFIG --merge`. The merge checks
 completion markers and marks proteins from incomplete tasks as `worker_failed`;
 an exited task alone does not prove successful processing.
 
@@ -158,11 +158,14 @@ the best reported local alignment. BLAST searches of bounded contig batches
 have batch-dependent E-values; the configured identity and coverage filters,
 not comparison of E-values across batches, determine reported candidates.
 
-Each task writes three temporary outputs and a completion marker. The explicit
+Each task writes three worker outputs and a completion marker. The explicit
 merge operation checks that every input protein is represented, then produces
-the three final files and deletes the task outputs. Run and worker failures are
-recorded in the final status table. Keep scheduler logs and runtime
-configuration in temporary locations and remove them after completion. This
+the three final files and deletes the worker outputs and markers, including any
+existing files belonging to incomplete tasks. Obtain the required deletion
+authorization before running it. Run and worker failures are recorded in the
+final status table; a completion marker alone does not establish that every run
+succeeded. Preserve logs and runtime configuration according to the applicable
+retention instructions. This
 workflow uses the `c/` collection as currently published; record the source
 and date, and do not infer that a shared contig number identifies the same
 sequence as c1.0.
