@@ -35178,6 +35178,19 @@
       "N": "0"
     },
     {
+      "protein_id": "SRR11565175_757538_1",
+      "role": "protein",
+      "new_day2": 1,
+      "present_day1": 0,
+      "present_day2": 0,
+      "display_taxonomy": "",
+      "protein_name": "Metatranscriptome of soil microbial communities from the East River...",
+      "R": "0",
+      "D": "0",
+      "C": "0",
+      "N": "0"
+    },
+    {
       "protein_id": "SRR11565179_126876_1",
       "role": "protein",
       "new_day2": 1,
@@ -42099,6 +42112,7 @@
     "Mgnify_MGYP009743851191": 44.3,
     "I_unifasciatus_EVE": 63.2,
     "ERR103043_78327_1": 65.1,
+    "SRR11565175_757538_1": 58.9,
     "SRR3107824_2_2": 57.4,
     "ERR279688_1970_3": 57.0,
     "SRR22244171_2269_1": 56.2,

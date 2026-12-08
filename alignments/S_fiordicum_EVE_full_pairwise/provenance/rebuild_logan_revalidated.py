@@ -81,7 +81,15 @@ def run(cfg):
     filtered = {}
     by_id = {row['protein_id']: row for row in changes}
     for identifier, sequence in chosen.items():
-        if sequence in known:
+        if by_id[identifier]['action'] == 'original_unresolved':
+            # The user explicitly asked to keep unresolved accessions, even if
+            # another tree entry already has the same complete sequence.
+            if sequence in known:
+                by_id[identifier]['duplicate_of'] = known[sequence]
+            else:
+                known[sequence] = identifier
+            filtered[identifier] = sequence
+        elif sequence in known:
             by_id[identifier]['action'] = 'duplicate_excluded'
             by_id[identifier]['duplicate_of'] = known[sequence]
         else:
@@ -171,6 +179,12 @@ def run(cfg):
         if status.strip():
             raise RuntimeError('Existing tree outputs have uncommitted changes: '+status)
         previous=(target/'README.md').read_text()
+        historical_marker='The following historical section describes the original tree and search.\n\n'
+        if previous.split('\n',1)[1].lstrip().startswith('## Tree rebuilt with revalidated LOGAN proteins'):
+            if historical_marker not in previous:
+                raise ValueError('Cannot find the end of the earlier revalidation summary')
+            title=previous.split('\n',1)[0]
+            previous=title+'\n\n'+previous.split(historical_marker,1)[1]
         replaced=sum(r['action']=='replaced' for r in changes)
         unresolved=sum(r['action']=='original_unresolved' for r in changes)
         duplicates=sum(r['action']=='duplicate_excluded' for r in changes)

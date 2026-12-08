@@ -71,7 +71,7 @@ SRR1145748_100894_1	matched	unchanged	210	210		1
 SRR11470081_426766_2	matched	unchanged	242	242		1
 SRR11563891_13674_2	matched	replaced	1718	1985		1
 SRR11564272_28175_3	matched	unchanged	1993	1993		1
-SRR11565175_757538_1	error	duplicate_excluded	1903	1903	Environmental_JGI_NON_Aquatic_Ga0308189_100000385	
+SRR11565175_757538_1	error	original_unresolved	1903	1903	Environmental_JGI_NON_Aquatic_Ga0308189_100000385	1
 SRR11565179_126876_1	matched	unchanged	1965	1965		1
 SRR11679700_39313_5	matched	duplicate_excluded	1857	1857	Environmental_JGI_NON_Aquatic_Ga0393175_000022_178_5751	
 SRR1174379_51689_1	matched	unchanged	1926	1926		1

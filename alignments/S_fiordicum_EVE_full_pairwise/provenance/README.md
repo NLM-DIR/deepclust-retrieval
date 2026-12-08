@@ -60,8 +60,9 @@ duplicates, uses the existing master and motif rule, recalculates LOGAN scores,
 and removes its staging directory after success or failure. It refuses to
 overwrite existing tree files with uncommitted changes. A result marked
 `matched` must have exactly one revalidated ORF; ambiguous and unresolved
-accessions retain their original proteins. Results marked as replacements are
-recorded in `revalidation_tree_changes.tsv`.
+accessions retain their original proteins even if the sequence also occurs
+elsewhere in the tree; the duplicate relationship is recorded. Results marked
+as replacements are recorded in `revalidation_tree_changes.tsv`.
 
 `finish_logan_revalidation.py` accepts an external JSON configuration containing
 the original revalidation settings and controller PID, `poll_seconds`, retry
