@@ -1,5 +1,8 @@
 # LOGAN accession presence procedure and memo
 
+Do not run integrity checks unless the user explicitly requests them. Downloading
+or processing a LOGAN catalogue does not itself authorize an integrity check.
+
 ## Confirm proposals before changing the task
 
 **Do not invent requirements or change the user's instructions. Any new proposal

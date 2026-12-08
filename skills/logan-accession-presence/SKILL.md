@@ -5,6 +5,9 @@ description: Check whether SRA runs or SRA-derived protein accessions have LOGAN
 
 # LOGAN accession presence
 
+Do not run integrity checks unless the user explicitly requests them. Downloading
+or processing data does not itself authorize an integrity check.
+
 ## Confirm proposals before changing the task
 
 **Do not invent requirements or change the user's instructions. Any new proposal

@@ -7,6 +7,9 @@ Before running any workflow, first read the applicable skills and inspect and re
 
 # DeepClust retrieval
 
+Do not run integrity checks unless the user explicitly requests them. Downloading
+or processing data does not itself authorize an integrity check.
+
 ## BFVD v3
 
 For BFVD v3 protein sequences, A20 hashes and website cluster assignments,
