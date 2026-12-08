@@ -81,6 +81,34 @@ protein collection. See the publisher's
 [v1 statistics](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.md)
 and [v1.2 statistics](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.2.md).
 
+### LOGAN releases and protein compatibility
+
+| Release | SRA coverage and nucleotide data | Protein implications |
+|---|---|---|
+| **v1.0** | The original snapshot was taken on 10 December 2023. LOGAN assembled unitigs and contigs for approximately 27.3 million and 26.8 million runs, respectively. | The published LOGAN protein predictions and LOGAN50 clusters were made from these original **c1.0 contigs**. Their identifiers and coordinates refer to that assembly. |
+| **v1.1** | Released 29 January 2025. The authors recomputed the v1 contigs to correct two Minia bugs: some contigs looped through sequence two or three times, and some graph tips and bubbles were not removed properly. The unitigs and the 2023 SRA cutoff did not change. | The recomputed contigs can differ in sequence, length, numbering, and gene boundaries. A v1.0 protein identifier is not an established exact coordinate in a v1.1 contig with the same run and contig number. |
+| **v1.2** | Released 21 April 2026, adding unitigs and contigs for nearly all 2024–2025 SRA runs, with a 31 December 2025 cutoff. The publisher reports approximately 37.4 million runs with contigs. | The published protein page describes predictions from **v1.0**, not a corresponding complete v1.2 protein or cluster release. In particular, the local c1.0 LOGAN50 database cannot cover proteins found only in newly added runs. |
+
+The v1.1 release notes describe recomputing contigs from the original v1
+material; this does not mean that the underlying SRA experiments were newly
+sequenced. The v1.2 changelog describes adding later accessions; it does not
+state that all earlier runs were reassembled again. Sources: [v1](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.md), [v1.1](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.1.md), [v1.2](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.2.md), and [protein datasets](https://github.com/IndexThePlanet/Logan/blob/main/Proteins.md).
+
+The published `c/` contig location is the current collection, whereas the
+authors moved the original v1 contigs to `c1.0/` when v1.1 was released. The
+v1.1 notes described that older location as temporary; check availability for
+each required run. For an original LOGAN50 protein, retrieve its original c1.0
+contig where available. If only a later assembly is available, a shared SRA run
+or matching contig number does not prove that the sequence or coordinates are
+the same. A sequence-based mapping to the newer assembly must be validated and
+reported as a mapping, including any missing or ambiguous matches.
+
+The absence of a documented v1.2-wide protein catalogue does not mean that the
+v1.2 nucleotide assemblies contain no genes. Searching those assemblies for
+proteins requires an appropriate nucleotide or translated search, or a separate
+gene-calling and clustering workflow; those results are not automatically
+members of the published v1.0 LOGAN50 clusters.
+
 We compared exact SRA accession strings in the publisher's v1 and v1.2
 statistics Parquet files, retaining an accession only when its recorded
 `seqstats_contigs_nbseq` was greater than zero. The v1 file contained
@@ -123,16 +151,17 @@ clusters, and re-search those members before interpreting individual hits.
 
 Human-associated and nonhuman-associated proteins and their mapping files are separate cohorts. Use the matching cohort and release at every stage.
 
-**Representative database.** Search a completed sharded protein BLAST database built from the chosen LOGAN50 representative archive. The nonhuman archive is `logan50_c1.0_nonhuman_complete.fa.zst`. The original direct build encountered malformed FASTA records, so the filtered rebuild streams records through a filter, sends rejected records and their reasons to separate files, and builds 4 GB BLAST volumes from accepted sequences. It accepts nonempty uppercase amino-acid records using `ACDEFGHIKLMNPQRSTVWYBXZJUO`, with at most one terminal `*`. It does not silently repair invalid records. The source archive remains retained. The unfiltered streaming builder and its explicit arguments are in [`build_representative_blast.sh`](../scripts/deepclust/providers/logan/build_representative_blast.sh).
+**Representative database.** Search a completed sharded protein BLAST database built from the chosen LOGAN50 representative archive. The nonhuman archive is `logan50_c1.0_nonhuman_complete.fa.zst`. The original direct build encountered malformed FASTA records, so the filtered rebuild streams records through a filter, sends rejected records and their reasons to separate files, and builds 4 GB BLAST volumes from accepted sequences. It accepts nonempty uppercase amino-acid records using `ACDEFGHIKLMNPQRSTVWYBXZJUO`, with at most one terminal `*`. It does not silently repair invalid records. The nonhuman source archive was deleted after the database was built; the human representative archive remains separate. The unfiltered streaming builder and its explicit arguments are in [`build_representative_blast.sh`](../scripts/deepclust/providers/logan/build_representative_blast.sh).
 
-The completed nonhuman rebuild has **122 independently searchable physical shards**. Filtering counted 3,009,464,616 source records, accepted 3,009,461,468, and saved 3,148 rejected records separately. The per-shard `blastdbcmd -info` counts sum to the accepted total; `blastdbcheck -ends 1` passed on every shard. This is a sampled integrity check, not a full scan of every sequence. Aggregate BLAST metadata reports the accepted count as -1,285,505,828, consistent with signed 32-bit overflow, and sampled accession lookups through the aggregate alias failed. **Do not search or perform lookups through that aggregate alias.** Use the physical shard prefixes in `volumes.txt` or the two group aliases described below. No sequence rebuild was needed.
+The completed nonhuman rebuild has **122 independently searchable physical shards**. Filtering counted 3,009,464,616 source records, accepted 3,009,461,468, and saved 3,148 rejected records separately. The per-shard `blastdbcmd -info` counts sum to the accepted total; `blastdbcheck -ends 1` passed on every shard. This is a sampled integrity check, not a full scan of every sequence. Aggregate BLAST metadata reports the accepted count as -1,285,505,828, consistent with signed 32-bit overflow, and sampled accession lookups through the aggregate alias failed. **Do not search or perform lookups through that aggregate alias.** Use the physical shard prefixes in `volumes.txt`. No sequence rebuild was needed.
 
 Two additional BLAST aliases, `group01` and `group02`, each combine 61 physical
 shards without copying the sequences. Their counts are 1,510,512,620 and
 1,498,948,848, respectively, and add to the accepted total. `blastdbcmd -info`
 and one accession lookup per group succeeded. These checks do not validate every
 lookup or a full search. They provide two manageable alias targets, not a fixed
-single aggregate alias; searches must cover both groups or all physical shards.
+single aggregate alias. Use the physical shards for searches, as requested; the
+group aliases are recorded here as historical validation, not the search default.
 
 **Cluster members and proteins.** A representative hit identifies the cluster. LOGAN publishes both cluster-to-protein and protein-to-cluster mappings, as well as full protein FASTA files. Use the cluster-to-protein mapping to list members and the matching protein sequence store to retrieve their amino-acid sequences. The publisher's indexed lookup script can retrieve selected cluster blocks; use the corresponding index and compressed file from the same cohort. Its output must be interpreted with the publisher's file format in mind. Re-search the recovered member proteins against the query and retain their own alignment scores.
 
