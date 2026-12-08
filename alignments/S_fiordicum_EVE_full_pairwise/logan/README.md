@@ -1,5 +1,11 @@
 # S_EVE and I_EVE tree with LOGAN proteins
 
+## Tree rebuilt with revalidated LOGAN proteins
+
+The tree was rebuilt from current-contig revalidation: 6 original LOGAN protein sequences were replaced, 13 unresolved or ambiguous proteins retained their original sequence, and 36 duplicate sequences were excluded. After applying the same S_EVE motif rule, 233 LOGAN proteins remain in the tree. [Replacement decisions](revalidation_tree_changes.tsv) record each accession.
+
+The following historical section describes the original tree and search.
+
 For the LOGAN protein collection, its coverage, and the local representative
 database size, see the [LOGAN database overview](../../../docs/representative-search-comparison.md#logan).
 

@@ -34,6 +34,8 @@ publishing regenerated data, and update output hashes afterward.
 | File or directory | Contents and reason retained |
 |---|---|
 | [README.md](README.md) | Script order, external prerequisites, publication instructions and this inventory. |
+| [rebuild_logan_revalidated.py](rebuild_logan_revalidated.py) | Rebuild the LOGAN extension after current-contig revalidation. It replaces only uniquely matched proteins, keeps unresolved originals, calls the existing master-alignment, motif, tree and plotting procedures, and records replacement decisions. Supply all paths, tools and settings in an external JSON configuration. |
+| [finish_logan_revalidation.py](finish_logan_revalidation.py) | Wait for an active revalidation to merge, retry failed proteins using the same search settings and run grouping, then call the existing tree coordinator and publish the resulting files. Runtime paths and task limits are explicit configuration. |
 | [process_once.py](process_once.py) | Stage 1: validate/retrieve already selected full DeepClust hit sequences, export exhaustive DIAMOND tracebacks, construct the D-only A3M and receipt. It no longer renders an intermediate tree. |
 | [add_clustered_nr.py](add_clustered_nr.py) | Stage 2: union the D/R sets with completed C/N hits, validate sequence substrings, deduplicate exact accessions, infer the combined tree and render current family colors and official protein names. Contains draw_tree for presentation-only updates. |
 | [build_report_once.py](build_report_once.py) | Build the completed-results Markdown and PDF from external run evidence and the retained figures. Includes the intersection PNG, full alignment and final tree as consecutive plates; validates and writes its scoped report outputs for review. |
@@ -46,6 +48,29 @@ publishing regenerated data, and update output hashes afterward.
 | [full_nr_search.json](full_nr_search.json) | Equivalent command/schema/query provenance for the completed remote full-NR search against nr. |
 | [clustered_nr_sequence_validation.json](clustered_nr_sequence_validation.json) | 249 ClusteredNR source-protein and retained-HSP checks, FASTA fingerprint, and PDB accession/chain representation note. |
 | [full_nr_sequence_validation.json](full_nr_sequence_validation.json) | 1,051 full-NR source-protein and retained-HSP checks and FASTA fingerprint. |
+
+For `rebuild_logan_revalidated.py`, supply `old_proteins`, `updated_proteins`,
+`revalidation_table`, `base_alignment`, and `base_full_fastas` (a list covering
+every base-alignment ID). Supply `stage` on the approved VAST filesystem and
+`destination` in the alignment directory, plus `repository`, `plot_data`,
+`plot_config`, `alignment_builder`, `plotter`, and the executable paths
+`python`, `mmseqs`, `fasttree`, and `diamond`. Set `threads`, `seed`, and
+`score_evalue` explicitly. The coordinator checks complete sequences for exact
+duplicates, uses the existing master and motif rule, recalculates LOGAN scores,
+and removes its staging directory after success or failure. It refuses to
+overwrite existing tree files with uncommitted changes. A result marked
+`matched` must have exactly one revalidated ORF; ambiguous and unresolved
+accessions retain their original proteins. Results marked as replacements are
+recorded in `revalidation_tree_changes.tsv`.
+
+`finish_logan_revalidation.py` accepts an external JSON configuration containing
+the original revalidation settings and controller PID, `poll_seconds`, retry
+prefix, task and worker limits, `python`, `revalidation_script`,
+`tree_coordinator`, `tree_config`, `repository`, `git`, `git_email`, the exact
+`git_paths`, and a commit message. Its retry only replaces failed rows with
+results produced using the same search parameters; unresolved proteins remain
+unresolved. Temporary retry files are removed after the attempt. The tree
+coordinator then validates and publishes the rebuild using the existing scripts.
 
 ## Intersection figure
 
