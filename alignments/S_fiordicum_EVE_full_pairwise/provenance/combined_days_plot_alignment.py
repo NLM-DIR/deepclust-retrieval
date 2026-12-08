@@ -25,9 +25,14 @@ def append_alignment(config, directory):
     assert all(len(s) == columns for s in projected.values())
     statistics = []
     standard = set('ACDEFGHIKLMNPQRSTVWY')
-    n = len(order)-(2 if second is not None else 1)
+    consensus_rows = [projected[name] for name in order if name not in (query, second)]
+    if config.get('unique_alignment_consensus', False):
+        consensus_rows = list(dict.fromkeys(consensus_rows))
+    n = len(consensus_rows)
+    if not n:
+        raise ValueError('No protein rows for consensus')
     for j in range(columns):
-        column = [projected[name][j] for name in order if name not in (query,second)]
+        column = [sequence[j] for sequence in consensus_rows]
         counts = collections.Counter(c for c in column if c in standard)
         residue,count = min(counts.items(),key=lambda x:(-x[1],x[0])) if counts else ('-',0)
         covered = sum(c!='-' for c in column);known=sum(counts.values())
@@ -103,9 +108,9 @@ def append_alignment(config, directory):
     captions=[
         'Each row aligns with its tree label; all 186 reference positions are shown.',
         'Teal: consensus matches; gold: ten strongest conserved columns.',
-        ('Both queries excluded from consensus. Lowercase insertions remain in A3M.' if second is not None else 'Query excluded from consensus. Lowercase insertions remain in A3M.'),
+        ('Unique protein lines; queries excluded. Lowercase insertions remain in A3M.' if config.get('unique_alignment_consensus', False) else ('Both queries excluded from consensus. Lowercase insertions remain in A3M.' if second is not None else 'Query excluded from consensus. Lowercase insertions remain in A3M.')),
         'Consensus dash: no standard amino acid observed in that column.',
-        'Grey bars: coverage; teal bars: consensus frequency among all proteins.'
+        ('Grey bars: coverage; teal bars: consensus frequency among unique lines.' if config.get('unique_alignment_consensus', False) else 'Grey bars: coverage; teal bars: consensus frequency among all proteins.')
     ]
     for i,text in enumerate(captions):
         draw.text((left,header_y(60+i*23)),text,font=regular,fill='#243440')
