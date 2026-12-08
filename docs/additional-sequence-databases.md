@@ -5,6 +5,7 @@ They are not separate source labels in the [installed DeepClust census](project-
 
 | Source | Content | Access and relevance | Nucleotide mapping status |
 | --- | --- | --- | --- |
+| [SPIRE](https://spire.embl.de/) | Metagenomic sample assemblies, predicted proteins, metagenome-assembled genomes and genome species clusters. | [Downloads](https://spire.embl.de/downloads); assemblies are available by sample and in study-level collections. | The source assembly is part of the resource, but an exact protein-to-contig retrieval workflow has not been verified locally. See below. |
 | [GOPC: Global Ocean Microbiome Protein Catalog](https://www.nature.com/articles/s41586-024-07891-2) | More than 2.458 billion marine microbial gene representatives, clustered at 95% amino-acid identity and 99% coverage. | [CNGB dataset](https://db.cngb.org/maya/datasets/MDB0000002); [protein FASTA](https://ftp.cngb.org/pub/SciRAID/microbiomics/MDB0000002/GOPC.geneset.pep.fa.gz). | The public FASTA headers sampled do not identify the parent contig. Authors' pipeline generates GFFs, but their public availability and mapping of clustered members require investigation; see below. |
 | [GMGC: Global Microbial Gene Catalog](https://gmgc.embl.de/) | 302,655,267 nonredundant genes from metagenomes and isolate genomes across 14 habitats. | [Download page](https://gmgc.embl.de/download.cgi); provides clustered sequence and genome resources. | An accession-to-contig recovery procedure and coverage have not yet been verified for our workflow. |
 | [WVDB: wastewater virus database](https://zenodo.org/records/20276352) | 21,015 near-complete virus genomes and an RdRp protein FASTA. | Public download, particularly relevant to RNA-virus searches. | Genome and protein files are available; their exact identifier mapping needs to be checked. |
@@ -13,6 +14,64 @@ They are not separate source labels in the [installed DeepClust census](project-
 | [MGnify soil genome catalogue](https://www.ebi.ac.uk/metagenomics/api/v1/genome-catalogues/soil-v1-0?format=api) | Soil MAGs and isolate genomes with protein catalogues clustered at several identity levels. | [Protein-catalogue directory](https://ftp.ebi.ac.uk/pub/databases/metagenomics/mgnify_genomes/soil/v1.0/protein_catalogue/). | This is an MGnify catalogue; overlap with the MGnify protein release and the genome-to-protein mapping need review. |
 
 The [OM-RGC v2 archive](https://zenodo.org/records/24461645) provides an ocean gene catalogue and nucleotide gene sequences. OM-RGC is already relevant to our Metaclust source investigation, so this is an additional release to compare, not a new independent source.
+
+## SPIRE: metagenomic assemblies and genome clusters
+
+[SPIRE](https://spire.embl.de/) is the Searchable Planetary-scale mIcrobiome
+REsource. It is organized around consistently processed **metagenomic samples,
+their assemblies and derived genomes**, with environmental and study metadata.
+The assembly-oriented organization does not mean that its input is unrelated to
+metagenomics: the publisher states that the vast majority of samples are shotgun
+metagenomes from environmental samples. Some samples are enriched by cell
+sorting; those are flagged and need not represent the original community.
+[SPIRE FAQ](https://spire.embl.de/faqs).
+
+The [2024 publication](https://doi.org/10.1093/nar/gkad943) describes 99,146
+samples from 739 studies, approximately 16 terabase pairs of assembled contigs,
+35 billion predicted proteins, and 1.16 million medium- or high-quality
+metagenome-assembled genomes (MAGs). These are the paper's release-specific
+figures; the current website reports a different sample and study count for its
+present interface, so do not combine the two sets as a single census.
+
+For each sample, the assembly contains nucleotide contigs generated from its
+sequencing data. These are community assemblies, not necessarily complete
+genomes or assemblies of a single organism. Genes are predicted on the contigs;
+some contigs are grouped into MAGs. Thus assembly contigs, predicted protein
+sequences, and MAGs are related but distinct outputs. The publisher reports
+MEGAHIT for assembly, Prodigal in metagenomic mode for gene calling, and
+MetaBAT2 for binning. Multiple runs from a sample may be pooled before
+processing, so one SPIRE sample is not always one SRA run. See the
+[methods and sample definitions](https://spire.embl.de/faqs).
+
+SPIRE also groups MAGs and reference genomes into species-level **genome**
+clusters and provides a representative genome per cluster. These are not
+LOGAN50-style protein clusters: a genome representative and its member list do
+not automatically identify all proteins similar to a query, nor do they cover
+every gene on the complete set of sample assemblies. The SPIRE download page
+also offers HMM-extracted marker proteins; those markers are not a general
+representative set for all predicted proteins. See [SPIRE downloads](https://spire.embl.de/downloads).
+
+### Access and search implications
+
+The publisher describes sample-level assembly and genome downloads, bulk
+study-level downloads, gene calls, and genome and cluster metadata. Start with
+the [downloads page](https://spire.embl.de/downloads) and the
+[data-access FAQ](https://spire.embl.de/faqs); access, file formats, exact
+protein-to-contig relationships and completeness should be checked for the
+specific release and study before planning a download. The relationship between
+SPIRE IDs, original contigs, protein sequences and coordinates has not been
+validated in this project.
+
+The publisher reports approximately 35 billion predicted proteins, but a
+complete protein representative set and protein-cluster membership mapping have
+not been established for this workflow. Therefore a LOGAN/MGnify-style
+representative search followed by full **protein** cluster expansion is not
+ready for SPIRE. A full assembly-protein search would require the relevant
+published gene calls or reproducible gene prediction; alternatively, a new
+protein representative set and its membership mapping would need to be built
+and validated. Searching representative genomes alone is a narrower search,
+with different coverage, and must not be described as a search of all SPIRE
+proteins. No SPIRE database has been built or searched as part of this review.
 
 ## GOPC interface and storage
 
