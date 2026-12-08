@@ -17,6 +17,10 @@ and both queries. I_EVE is explicitly retained as a query despite its lack of
 motif coverage. The NEW square marks the two MGnify and 269 LOGAN additions.
 The E-value 10 search cutoff is permissive and does not itself prove homology.
 
+Green alignment cells mark residues matching the column consensus, including
+both query rows. The consensus is calculated from protein rows, excluding the
+queries.
+
 - [Tree and master alignment figure](query_anchored.tree.png)
 - [Query-anchored alignment](query_anchored.a3m)
 - [Newick tree](query_anchored.tree.nwk)

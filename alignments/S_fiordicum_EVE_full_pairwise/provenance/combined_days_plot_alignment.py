@@ -132,13 +132,12 @@ def append_alignment(config, directory):
         sequence=projected[name]
         if name in (query,second):
             draw.rectangle((base_width,y0,width-20,y1),fill='#FFE680' if name==query else '#EADCF8')
-        else:
-            for j,residue in enumerate(sequence):
-                r=statistics[j]
-                if residue in standard and residue==r['consensus_residue']:
-                    strength=.12+.65*int(r['consensus_count'])/int(r['proteins_total'])
-                    color=tuple(round(255*(1-strength)+base*strength) for base in (30,157,147))
-                    draw.rectangle((left+int(j*cell),y0,left+int((j+1)*cell)-1,y1),fill=color)
+        for j,residue in enumerate(sequence):
+            r=statistics[j]
+            if residue in standard and residue==r['consensus_residue']:
+                strength=.12+.65*int(r['consensus_count'])/int(r['proteins_total'])
+                color=tuple(round(255*(1-strength)+base*strength) for base in (30,157,147))
+                draw.rectangle((left+int(j*cell),y0,left+int((j+1)*cell)-1,y1),fill=color)
         face=bold if name in (query,second) else regular
         draw.text((left,center-text_offset),''.join('-' if c=='-' else ' ' for c in sequence),font=face,fill='#ABB8C2')
         draw.text((left,center-text_offset),''.join(' ' if c=='-' else c for c in sequence),font=face,fill='#8E001A' if name==query else '#7B1FA2' if name==second else '#243440')
