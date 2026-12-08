@@ -1,5 +1,8 @@
 # S_EVE and I_EVE tree with LOGAN proteins
 
+For the LOGAN protein collection, its coverage, and the local representative
+database size, see the [LOGAN database overview](../../../docs/representative-search-comparison.md#logan).
+
 The LOGAN50 nonhuman representative search returned 168 alignment rows and
 selected 139 clusters. Their indexed membership and protein frames yielded
 3,545 proteins. Re-search against both queries returned 905 alignment rows for

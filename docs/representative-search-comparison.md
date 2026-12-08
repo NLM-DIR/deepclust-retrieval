@@ -67,7 +67,49 @@ For nucleotide mapping, query the MGnify protein-to-scaffold metadata by the exa
 
 ## LOGAN
 
-LOGAN's protein collection is derived from its **c1.0** contigs using Prodigal. The publisher's LOGAN50 representative files contain proteins marked complete by Prodigal and clustered at 50% identity. Human-associated and nonhuman-associated proteins and their mapping files are separate cohorts. Use the matching cohort and release at every stage. [LOGAN protein files and format](https://github.com/IndexThePlanet/Logan/blob/main/Proteins.md)
+LOGAN assembles public Sequence Read Archive (SRA) datasets into nucleotide
+contigs and unitigs. Its scope is much broader than a curated microbial genome
+collection: the input includes human-associated and nonhuman-associated samples,
+including metagenomic, metatranscriptomic and transcriptomic experiments. The
+original release assembled contigs for about 26.8 million accessions from the
+SRA snapshot through 10 December 2023. That is the overall nucleotide-release
+coverage, not a count of nonhuman samples or proteins. The publisher's separate
+v1.2 nucleotide release extends the snapshot through December 2025. The c1.0
+protein collection does not comprehensively cover the additional 2024–2025 SRA
+runs in v1.2. The publisher's protein page does not specify a matching v1.2
+protein collection. See the publisher's
+[v1 statistics](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.md)
+and [v1.2 statistics](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.2.md).
+
+For the protein collection, the publisher ran Prodigal on the **c1.0 contigs**
+and separated the predictions into human-associated and nonhuman-associated
+files. It clustered proteins marked complete by Prodigal at 50% identity with
+MMseqs2; LOGAN50 supplies one representative for each resulting cluster. The
+full protein FASTAs also contain the underlying protein records, which can be
+retrieved through the cluster mappings. As published, the compressed full
+human and nonhuman protein FASTAs are approximately 283 GiB and 1.8 TiB,
+respectively; the corresponding complete-protein representative files are
+approximately 5.5 GiB and 253 GiB. The publisher's protein page does not state
+a total number of records in those full FASTAs, so their combined protein count
+is not established here. See [LOGAN protein datasets](https://github.com/IndexThePlanet/Logan/blob/main/Proteins.md).
+
+Our local **nonhuman LOGAN50 representative** BLAST build processed
+3,009,464,616 source records. It accepted **3,009,461,468 representative
+proteins** and rejected 3,148 invalid records, recorded separately. The accepted
+proteins contain 344,832,472,719 amino-acid residues and are distributed across
+122 independently searchable physical BLAST shards. These are representative
+counts, not counts of every predicted LOGAN protein or distinct species. The
+separate human-associated representative set is not included in this local
+nonhuman count. The source FASTA counts are from the local build's
+`logan50_c1.0_nonhuman.filter_counts.tsv` receipt.
+
+LOGAN proteins are computational gene predictions from assembled reads. The
+source SRA run and its sample description provide provenance, but do not by
+themselves establish the organism of an individual predicted protein or its
+function. Search representatives first, retrieve all members of selected
+clusters, and re-search those members before interpreting individual hits.
+
+Human-associated and nonhuman-associated proteins and their mapping files are separate cohorts. Use the matching cohort and release at every stage.
 
 **Representative database.** Search a completed sharded protein BLAST database built from the chosen LOGAN50 representative archive. The nonhuman archive is `logan50_c1.0_nonhuman_complete.fa.zst`. The original direct build encountered malformed FASTA records, so the filtered rebuild streams records through a filter, sends rejected records and their reasons to separate files, and builds 4 GB BLAST volumes from accepted sequences. It accepts nonempty uppercase amino-acid records using `ACDEFGHIKLMNPQRSTVWYBXZJUO`, with at most one terminal `*`. It does not silently repair invalid records. The source archive remains retained. The unfiltered streaming builder and its explicit arguments are in [`build_representative_blast.sh`](../scripts/deepclust/providers/logan/build_representative_blast.sh).
 
