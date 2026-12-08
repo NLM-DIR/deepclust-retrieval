@@ -81,6 +81,18 @@ protein collection. See the publisher's
 [v1 statistics](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.md)
 and [v1.2 statistics](https://github.com/IndexThePlanet/Logan/blob/main/Stats-v1.2.md).
 
+We compared exact SRA accession strings in the publisher's v1 and v1.2
+statistics Parquet files, retaining an accession only when its recorded
+`seqstats_contigs_nbseq` was greater than zero. The v1 file contained
+26,556,735 such accessions and the v1.2 file 37,290,916: **26,424,007** were
+in both positive-count sets, **132,728** only in v1's positive-count set, and
+**10,866,909** only in v1.2's positive-count set. The v1 file had 712,575
+rows with a missing count; v1.2 had 701,117 missing and 132,708 zero counts.
+These are comparisons of recorded positive counts, not proof that an accession
+with a missing count has no contigs in that release. Source files:
+[v1 statistics Parquet](https://s3.amazonaws.com/logan-pub/stats/logan-seqstats.parquet)
+and [v1.2 statistics Parquet](https://s3.amazonaws.com/logan-pub/stats/logan-seqstats-contigs-v1.2.parquet).
+
 For the protein collection, the publisher ran Prodigal on the **c1.0 contigs**
 and separated the predictions into human-associated and nonhuman-associated
 files. It clustered proteins marked complete by Prodigal at 50% identity with
