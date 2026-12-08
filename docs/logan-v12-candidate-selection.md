@@ -7,6 +7,78 @@ search of an explicitly supplied protein FASTA. Two independent methods use
 profiles of those runs. Similarity identifies candidates, not sequence hits.
 Neither method is expected to recover every run containing a homolog.
 
+## BigQuery access request
+
+The following text can be adapted for the administrator of an approved Google
+Cloud project. Confirm the Google account used for login and the project ID with
+the administrator; neither is assumed here.
+
+> **Subject: BigQuery access for LOGAN v1.2 metagenomic candidate selection**
+>
+> I request access for `[GOOGLE ACCOUNT]` to run read-only BigQuery queries in
+> `[APPROVED JOB/BILLING PROJECT]` against public NCBI SRA metadata and STAT
+> taxonomy tables. Please grant `roles/bigquery.jobUser`, or an equivalent
+> narrowly scoped permission including `bigquery.jobs.create`, on that project.
+> Please confirm the project ID, billing arrangement, applicable quota and
+> spending limit, and any institutional rules for querying and exporting public
+> SRA metadata. The source data is in the `US` BigQuery location.
+>
+> The purpose is to prioritize LOGAN v1.2 SRA runs for a protein-homology search.
+> We will compare the taxonomic profiles of runs with established query hits
+> to profiles of candidate runs, and separately compare sample descriptions.
+> Candidate runs will then require a sequence search to confirm hits. This
+> supports broader coverage of the 2024–2025 runs added to v1.2 without first
+> searching every LOGAN assembly. It does not claim complete recovery.
+>
+> We request a staged pilot: check access and query plans, obtain a dry-run
+> estimate, then run an explicitly cost-capped query after the estimate and
+> budget are approved. The full analysis and any export or storage would be
+> planned separately after the pilot. We will retain query provenance, report
+> actual usage, and follow the approved retention and cost controls.
+
+The specific source tables are `nih-sra-datastore.sra.metadata`,
+`nih-sra-datastore.sra_tax_analysis_tool.tax_analysis`, and
+`nih-sra-datastore.sra_tax_analysis_tool.tax_analysis_info`. Access to query
+the referenced public tables must also be available; successful schema access
+alone does not prove permission to read data. A writable dataset or export
+destination would require separately scoped permissions and a later explicit
+decision. [Google's query permissions](https://docs.cloud.google.com/bigquery/docs/running-queries)
+and [Job User role](https://docs.cloud.google.com/bigquery/docs/access-control)
+describe the requirements.
+
+### Why this can improve the scan
+
+LOGAN v1.2 spans millions of assembled runs, making a full protein-to-contig
+search expensive. The approach uses known hit-containing runs as examples, then
+identifies later candidate runs with similar sample descriptions or STAT
+taxonomic profiles. TBLASTN can then test the selected full contigs. The intended
+improvement is more promising runs searched for a given compute and storage
+budget, potentially including environments overlooked by a text-only search.
+The actual gain is unknown until a held-out comparison and sequence searches are
+performed; neither similarity method proves that a run contains the query.
+
+### Pilot and controls
+
+1. Confirm job project, account, permissions, billing, US location and a cost
+   ceiling. Verify the query FASTA and hit-run set; use only approved input.
+2. Inspect schema and estimate bytes with a dry run. On 2026-12-08 the STAT
+   table metadata reported approximately 18.7 billion rows and 1.65 TB logical
+   size; this is table size, not a predicted per-query charge. A `LIMIT` or a
+   small number of requested accessions does not by itself guarantee a small
+   scan. Estimate the actual proposed query, and compare batching approaches.
+3. With an agreed byte cap, test the positive-run metadata and STAT retrieval;
+   record job ID, bytes processed and billed, results, missing profiles and
+   any access or version differences. Then plan a separate candidate-run query
+   and compare the two ranking methods using the evaluation below.
+4. Select a candidate budget and TBLASTN settings explicitly. Compare hit
+   recovery against the agreed baseline, including held-out runs and an
+   appropriate background, and report compute, data volume and uncertainty.
+
+For on-demand billing, use `maximum_bytes_billed` to reject queries above the
+agreed limit and dry-run first. Capacity-based billing uses a different cost
+model. [Google's cost guidance](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
+explains both; no amount or budget is assumed in this plan.
+
 ## Shared inputs and release inventory
 
 1. Identify the exact query FASTA, its checksum and the completed search that
@@ -150,10 +222,11 @@ consistently and recorded. Do not merge search outputs with different settings.
   expected to create thousands of files. Prefer consolidated tables and bounded
   partitions when practical, without changing the agreed scope.
 
-No inventory, similarity ranking, BigQuery query or sequence search has been
-executed as part of this plan. On cbbdev12, a read-only `bq show` attempt for
-the STAT table failed because the configured Google credentials could not be
-refreshed (`invalid_grant`). The public schema documentation was accessible,
-but data access and the billing project remain unverified. Renew the intended
-Google login and recheck table access before attempting a bounded query. NCBI
-also documents Athena, but that route has not been verified in this session.
+No inventory, similarity ranking, successful BigQuery data query or sequence
+search has been executed as part of this plan. On cbbdev12, renewed Google
+credentials successfully read the STAT table metadata. A subsequent dry-run
+query using the configured project `research-sra-cloud-pipeline` failed because
+the account lacks `bigquery.jobs.create` in that project. This does not establish
+which project should be used or whether the account can query table data once
+job creation is granted. NCBI also documents Athena, but that route has not
+been verified in this session.
