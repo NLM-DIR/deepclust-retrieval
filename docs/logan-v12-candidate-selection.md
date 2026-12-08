@@ -9,19 +9,18 @@ Neither method is expected to recover every run containing a homolog.
 
 ## BigQuery access request
 
-The following text can be adapted for the administrator of an approved Google
-Cloud project. Confirm the Google account used for login and the project ID with
-the administrator; neither is assumed here.
+The following text can be adapted for the administrator of a Google Cloud
+project in the NCBI environment. Confirm the Google account used for login and
+the project ID with the administrator; neither is assumed here.
 
 > **Subject: BigQuery access for LOGAN v1.2 metagenomic candidate selection**
 >
-> I request access for `[GOOGLE ACCOUNT]` to run read-only BigQuery queries in
-> `[APPROVED JOB/BILLING PROJECT]` against public NCBI SRA metadata and STAT
+> I work in the NCBI environment and request access for `[GOOGLE ACCOUNT]` to
+> run read-only BigQuery queries in `[JOB PROJECT]` against public NCBI SRA metadata and STAT
 > taxonomy tables. Please grant `roles/bigquery.jobUser`, or an equivalent
 > narrowly scoped permission including `bigquery.jobs.create`, on that project.
-> Please confirm the project ID, billing arrangement, applicable quota and
-> spending limit, and any institutional rules for querying and exporting public
-> SRA metadata. The source data is in the `US` BigQuery location.
+> Please confirm the project ID and any institutional rules for querying and
+> exporting public SRA metadata. The source data is in the `US` BigQuery location.
 >
 > The purpose is to prioritize LOGAN v1.2 SRA runs for a protein-homology search.
 > We will compare the taxonomic profiles of runs with established query hits
@@ -30,11 +29,9 @@ the administrator; neither is assumed here.
 > supports broader coverage of the 2024–2025 runs added to v1.2 without first
 > searching every LOGAN assembly. It does not claim complete recovery.
 >
-> We request a staged pilot: check access and query plans, obtain a dry-run
-> estimate, then run an explicitly cost-capped query after the estimate and
-> budget are approved. The full analysis and any export or storage would be
-> planned separately after the pilot. We will retain query provenance, report
-> actual usage, and follow the approved retention and cost controls.
+> We will first test access and retrieval for runs with known hits, then compare
+> candidate runs and validate the rankings with sequence searches. We will retain
+> query provenance and follow institutional requirements for data handling.
 
 The specific source tables are `nih-sra-datastore.sra.metadata`,
 `nih-sra-datastore.sra_tax_analysis_tool.tax_analysis`, and
@@ -59,25 +56,20 @@ performed; neither similarity method proves that a run contains the query.
 
 ### Pilot and controls
 
-1. Confirm job project, account, permissions, billing, US location and a cost
-   ceiling. Verify the query FASTA and hit-run set; use only approved input.
-2. Inspect schema and estimate bytes with a dry run. On 2026-12-08 the STAT
+1. Confirm the NCBI job project, account, permissions and US location. Verify
+   the query FASTA and hit-run set; use only the intended input.
+2. Inspect schema and query plan. On 2026-12-08 the STAT
    table metadata reported approximately 18.7 billion rows and 1.65 TB logical
-   size; this is table size, not a predicted per-query charge. A `LIMIT` or a
+   size; this is table size, not a per-query scan estimate. A `LIMIT` or a
    small number of requested accessions does not by itself guarantee a small
    scan. Estimate the actual proposed query, and compare batching approaches.
-3. With an agreed byte cap, test the positive-run metadata and STAT retrieval;
-   record job ID, bytes processed and billed, results, missing profiles and
+3. Test the positive-run metadata and STAT retrieval; record job ID, results,
+   missing profiles and
    any access or version differences. Then plan a separate candidate-run query
    and compare the two ranking methods using the evaluation below.
 4. Select a candidate budget and TBLASTN settings explicitly. Compare hit
    recovery against the agreed baseline, including held-out runs and an
    appropriate background, and report compute, data volume and uncertainty.
-
-For on-demand billing, use `maximum_bytes_billed` to reject queries above the
-agreed limit and dry-run first. Capacity-based billing uses a different cost
-model. [Google's cost guidance](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
-explains both; no amount or budget is assumed in this plan.
 
 ## Shared inputs and release inventory
 
@@ -175,7 +167,7 @@ organism encoding the hit. A similar description is not evidence of the gene.
    score, together with profile coverage and versions. Where analyses are
    unaligned-only or database versions differ, flag the comparability limit.
    Use a scalable sparse/indexed or batched design; avoid a full pairwise
-   matrix and estimate BigQuery bytes scanned and charges before execution.
+   matrix; inspect the query plan before execution.
 
 STAT describes the taxonomic signal in a run, not the taxonomy of the query
 hit. Host-dominated samples, different sequencing methods, low classification
@@ -214,9 +206,9 @@ consistently and recorded. Do not merge search outputs with different settings.
   quality rules, evaluation grouping, ranking or selection budget, and
   downstream TBLASTN parameters. These are choices for review, not defaults.
 - Explicit VAST paths for inventory, output, caches and temporary work;
-  credentials, billing project and spending limit for BigQuery. Check existing
+  credentials and the NCBI BigQuery job project. Check existing
   copies, source sizes, free space, estimated retained and peak space, and
-  BigQuery dry-run bytes before any bulk work. Record permissions and expected
+  query plans before any bulk work. Record permissions and expected
   retention. Estimate total file count across all stages, including worker logs
   and cached per-run databases; obtain explicit approval before an operation
   expected to create thousands of files. Prefer consolidated tables and bounded
