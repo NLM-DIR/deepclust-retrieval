@@ -229,6 +229,7 @@
   "search_hmm_shards.py": "search/search_hmm_shards.py",
   "search_img_metadata.py": "providers/img/search_img_metadata.py",
   "search_logan_proteins.py": "providers/logan/search_logan_proteins.py",
+  "score_sra_stat_queries.py": "audit/score_sra_stat_queries.py",
   "search_selected_clusters.py": "providers/mgnify/search_selected_clusters.py",
   "site_config.py": "common/site_config.py",
   "smags_metadata.py": "providers/agnostos/smags_metadata.py",

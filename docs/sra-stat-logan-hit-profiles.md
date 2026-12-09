@@ -40,14 +40,14 @@ The first source object inspected has nine Parquet row groups, with roughly
 expose accession min/max statistics. Selective run lookups may therefore need
 to scan large parts of the source; this is an observation of one object, not a
 claim about every object. A separate accession-oriented index could make
-repeated lookups faster. An accession sort was started and then stopped at the
-user's request; its output is incomplete and must not be used as a complete
-database. No pilot was run. The requested full comparison is to scan the original
-STAT source once, group rows by run, compare each run with every selected query
-profile in parallel, and sort each query's results by distance. Restricting the
-target set to runs in the LOGAN v1.2 catalogue can reduce comparisons, although
-it does not eliminate the initial scan of the unsorted STAT source. Runs without
-usable profiles need explicit unresolved status. Retain the downloaded source.
+repeated lookups faster. An accession sort was started and stopped, then the
+user requested a restart using separate paths. The stopped output is incomplete
+and must not be used. No pilot was run. The requested full comparison is to
+scan the completed accession-sorted STAT source once, group rows by run, compare
+each run with every selected query profile in parallel, and sort each query's
+results by distance. The target set is restricted to runs in the LOGAN v1.2
+catalogue; runs without usable profiles need explicit unresolved status. Retain
+the downloaded source.
 
 NCBI documents the [tax_analysis schema](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/)
 and [STAT analysis information](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-information-table/).
@@ -175,6 +175,28 @@ BioProject `PRJNA564445`. `SRR12381740` and `SRR12381746`, annotated as
 0.0107. These comparisons describe whole-run profiles and do not identify the
 organism encoding a LOGAN protein. These examples are selected from the closest
 pairs; they are not evidence of generalized retrieval performance.
+
+## One-pass comparison against LOGAN v1.2
+
+[`score_sra_stat_queries.py`](../scripts/deepclust/audit/score_sra_stat_queries.py)
+is prepared to stream the completed accession-sorted STAT Parquet **once**,
+assemble each LOGAN v1.2 target run's self-count profile, and score it against
+all 256 usable hit-run query profiles in parallel. It collapses repeated records
+only when the six extracted fields match and reports conflicting or unusable
+target profiles separately. It writes a distance for every usable query–target
+pair, with no distance cutoff, and then sorts each query's output by distance.
+Unsorted intermediate outputs are retained; sorting them is separate from the
+single scan of the STAT source. The five hit runs lacking STAT profiles are
+listed as unresolved queries.
+
+All inputs, output and scratch directories, worker counts, batches, compression,
+and sorting resources are explicit command-line arguments. The sorted STAT
+file must be complete before the script runs. With 256 queries and tens of
+millions of target runs, output can reach billions of rows; plan storage, file
+counts, scratch and runtime before execution. The implementation has not yet
+been run end to end on the full source. Its distance calculation was compared
+with a previously calculated real hit-run pair; that is not a full workflow
+evaluation or a measurement of its performance at scale.
 
 ## Later candidate ranking
 

@@ -131,6 +131,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [cluster_sra_stat_profiles.py](../scripts/deepclust/audit/cluster_sra_stat_profiles.py) | Compare and cluster requested SRA runs using their STAT taxonomic profiles. |
 | [compare_src_mgnify_runs.py](../scripts/deepclust/audit/compare_src_mgnify_runs.py) | One comparison of full DeepClust SRC run provenance with a pinned MGnify mapping. |
 | [retrieval_live_status.py](../scripts/deepclust/audit/retrieval_live_status.py) | Read current IMG queue/index and MGnify retrieval totals without changing state. |
+| [score_sra_stat_queries.py](../scripts/deepclust/audit/score_sra_stat_queries.py) | Score LOGAN run STAT profiles against query profiles in one accession-sorted source scan. |
 
 ### common
 
