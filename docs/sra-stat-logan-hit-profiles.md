@@ -153,6 +153,19 @@ does not establish that the runs are withdrawn or lack sequence data. NCBI's
 describes the taxonomic analysis; the run records and endpoint responses should
 be rechecked before reporting current status.
 
+On 2026-12-09 UTC, NCBI's live `run_taxonomy` endpoint returned STAT version
+2.1.0 for all six PacBio runs with local profiles. The returned values below
+are the endpoint's reported spot counts, not abundance estimates:
+
+| Run | Taxon rows | Spots analyzed | Spots identified |
+|---|---:|---:|---:|
+| [ERR11641051](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/run_taxonomy?acc=ERR11641051&cluster_name=public) | 456 | 2,317,732 | 2,036,017 |
+| [ERR11641071](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/run_taxonomy?acc=ERR11641071&cluster_name=public) | 520 | 2,027,952 | 421,496 |
+| [ERR12055565](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/run_taxonomy?acc=ERR12055565&cluster_name=public) | 674 | 7,939,006 | 4,292,511 |
+| [ERR12120040](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/run_taxonomy?acc=ERR12120040&cluster_name=public) | 717 | 3,647,456 | 2,475,489 |
+| [ERR7123976](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/run_taxonomy?acc=ERR7123976&cluster_name=public) | 528 | 2,312,327 | 1,292,394 |
+| [SRR19158456](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/run_taxonomy?acc=SRR19158456&cluster_name=public) | 589 | 1,269,168 | 886,180 |
+
 The closest pair in this first tree was `SRR10083440` and `SRR10083445`
 (Jensen–Shannon distance 0.0087), both annotated as Ebola virus runs from
 BioProject `PRJNA564445`. `SRR12381740` and `SRR12381746`, annotated as
