@@ -27,7 +27,9 @@ def distance(a, b):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stat-glob', required=True, help='Explicit local Parquet glob; use only a complete source copy')
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--stat-glob', help='Explicit local Parquet glob; use only a complete source copy')
+    source.add_argument('--stat-tsv', type=Path, help='Previously extracted six-column STAT TSV')
     parser.add_argument('--hit-table', type=Path, required=True, help='Headered TSV with run accessions')
     parser.add_argument('--run-column', required=True)
     parser.add_argument('--output-dir', type=Path, required=True, help='Fresh output directory')
@@ -36,6 +38,7 @@ def main():
     parser.add_argument('--memory-limit', required=True, help='DuckDB memory limit, for example 4GB')
     parser.add_argument('--distance', choices=['jensen-shannon'], required=True)
     parser.add_argument('--linkage', choices=['single', 'complete', 'average'], required=True)
+    parser.add_argument('--duplicate-policy', choices=['unresolved', 'collapse-identical'], required=True)
     args = parser.parse_args()
     if args.threads < 1:
         parser.error('--threads must be positive')
@@ -52,33 +55,52 @@ def main():
     if not runs:
         parser.error('no run accessions supplied')
     args.output_dir.mkdir()
-    con = duckdb.connect(':memory:')
-    con.execute('SET threads = ' + str(args.threads))
-    con.execute('SET memory_limit = ?', [args.memory_limit])
-    con.execute('SET temp_directory = ?', [str(args.temp_dir)])
-    con.register('requested_runs', pa.table({'acc': runs}))
-    sql = '''SELECT s.acc, s.tax_id, s.rank, s.name, s.self_count, s.total_count
-             FROM read_parquet(?) AS s JOIN requested_runs AS r ON s.acc = r.acc'''
-    batches = con.execute(sql, [args.stat_glob]).fetch_record_batch(rows_per_batch=65536)
+    def source_rows():
+        if args.stat_tsv:
+            with args.stat_tsv.open(newline='') as source_handle:
+                for row in csv.DictReader(source_handle, delimiter='\t'):
+                    if row['acc'] not in entries:
+                        continue
+                    yield (row['acc'], int(row['tax_id']) if row['tax_id'] else None,
+                           row['rank'], row['name'],
+                           int(row['self_count']) if row['self_count'] else None,
+                           int(row['total_count']) if row['total_count'] else None)
+        else:
+            con = duckdb.connect(':memory:')
+            try:
+                con.execute('SET threads = ' + str(args.threads))
+                con.execute('SET memory_limit = ?', [args.memory_limit])
+                con.execute('SET temp_directory = ?', [str(args.temp_dir)])
+                con.register('requested_runs', pa.table({'acc': runs}))
+                sql = '''SELECT s.acc, s.tax_id, s.rank, s.name, s.self_count, s.total_count
+                         FROM read_parquet(?) AS s JOIN requested_runs AS r ON s.acc = r.acc'''
+                batches = con.execute(sql, [args.stat_glob]).to_arrow_reader(65536)
+                for batch in batches:
+                    columns = [batch.column(i).to_pylist() for i in range(batch.num_columns)]
+                    yield from zip(*columns)
+            finally:
+                con.close()
     raw = args.output_dir / 'stat_rows.tsv'
     entries = {run: {} for run in runs}
     problems = {run: [] for run in runs}
     seen = set()
+    identical_duplicates = 0
     with raw.open('x', newline='') as handle:
         writer = csv.writer(handle, delimiter='\t', lineterminator='\n')
         writer.writerow(['acc', 'tax_id', 'rank', 'name', 'self_count', 'total_count'])
-        for batch in batches:
-            columns = [batch.column(i).to_pylist() for i in range(batch.num_columns)]
-            for acc, tax_id, rank, name, count, total in zip(*columns):
-                writer.writerow([acc, tax_id, rank, name, count, total])
-                seen.add(acc)
-                if tax_id is None or count is None or count < 0:
-                    problems[acc].append('missing_tax_id_or_invalid_self_count')
-                elif tax_id in entries[acc]:
-                    problems[acc].append('duplicate_run_tax_id')
-                else:
-                    entries[acc][tax_id] = (count, rank, name)
-    con.close()
+        for acc, tax_id, rank, name, count, total in source_rows():
+            writer.writerow([acc, tax_id, rank, name, count, total])
+            seen.add(acc)
+            if tax_id is None or count is None or count < 0:
+                problems[acc].append('missing_tax_id_or_invalid_self_count')
+            elif tax_id in entries[acc]:
+                same = entries[acc][tax_id] == (count, rank or '', name or '', total)
+                if same:
+                    identical_duplicates += 1
+                if not same or args.duplicate_policy == 'unresolved':
+                    problems[acc].append('duplicate_run_tax_id' if same else 'conflicting_run_tax_id')
+            else:
+                entries[acc][tax_id] = (count, rank or '', name or '', total)
     profiles = {}
     with (args.output_dir/'runs.tsv').open('x', newline='') as out, (args.output_dir/'profiles.tsv').open('x', newline='') as prof:
         run_writer = csv.writer(out, delimiter='\t', lineterminator='\n')
@@ -98,7 +120,7 @@ def main():
             vector = {tax: value[0]/total for tax, value in entries[run].items() if value[0] > 0}
             profiles[run] = vector
             run_writer.writerow([run, 'included', total, ''])
-            for tax, (count, rank, name) in sorted(entries[run].items()):
+            for tax, (count, rank, name, _total) in sorted(entries[run].items()):
                 if count > 0:
                     prof_writer.writerow([run, tax, rank, name, count, count/total])
     included = sorted(profiles)
@@ -125,7 +147,9 @@ def main():
         for index, run in enumerate(order):
             out.write(f'{index}\t{run}\n')
     with (args.output_dir/'summary.json').open('x') as out:
-        json.dump({'stat_glob': args.stat_glob, 'hit_table': str(args.hit_table),
+        json.dump({'stat_glob': args.stat_glob, 'stat_tsv': str(args.stat_tsv) if args.stat_tsv else None,
+                   'duplicate_policy': args.duplicate_policy, 'identical_duplicates': identical_duplicates,
+                   'hit_table': str(args.hit_table),
                    'run_column': args.run_column, 'input_rows': len(hits),
                    'requested_runs': len(runs), 'runs_with_stat_rows': len(seen),
                    'included_runs': len(included), 'unresolved_runs': len(runs)-len(included),

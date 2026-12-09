@@ -78,25 +78,51 @@ in the `tax_analysis/` copy; obtain it separately if needed and authorized.
    project are not independent evidence. The sample taxonomy is not necessarily
    the taxonomy of the organism encoding a hit.
 
-The initial implementation is
+The implementation is
 [`cluster_sra_stat_profiles.py`](../scripts/deepclust/audit/cluster_sra_stat_profiles.py).
-It requires explicit `--stat-glob`, `--hit-table`, `--run-column`, a fresh
+It requires either an explicit `--stat-glob` or a previously extracted
+`--stat-tsv`, plus `--hit-table`, `--run-column`, a fresh
 `--output-dir`, an existing VAST `--temp-dir`, `--threads`, `--memory-limit`,
-`--distance` and `--linkage`. Use the complete downloaded source only after the
+`--distance`, `--linkage` and `--duplicate-policy`. Use the complete downloaded source only after the
 copy process has finished; a glob over an active copy could include incomplete
 objects. The program joins exact run accessions using DuckDB and writes only the
 selected runs' raw STAT rows, normalized self-count profiles, unresolved run
 reasons, pairwise distances, linkage, leaf order and a settings summary. It does
 not build a second copy of the full STAT database. Duplicate run/tax ID rows,
 missing tax IDs and invalid self-counts cause that run to be reported as
-unresolved rather than silently combined; zero-total or missing profiles are
-also unresolved. The output leaf order is not a cut into a selected number of
-clusters. Do not run an integrity check unless explicitly requested.
+unresolved. With `collapse-identical`, repeated records matching across all
+six extracted fields count once; conflicting repeated records remain unresolved.
+With `unresolved`, any repeated run/tax-ID is unresolved. Zero-total or missing
+profiles are also unresolved. The output leaf order is not a cut into a selected
+number of clusters. Linkage leaf node numbers refer to the zero-based order of
+included runs sorted by accession in `runs.tsv`. Do not run an integrity check
+unless explicitly requested.
 
 The program supports Jensen–Shannon distance and single, complete or average
 linkage, with the choices supplied on the command line. The user confirmed
-average linkage for the first hit-run analysis. Its behavior on the requested
-cohort remains to be established using the completed source data.
+average linkage for the first hit-run analysis.
+
+The first full-source run completed with STAT rows for **256 of 261** hit runs.
+It clustered 36 runs and reported the other 225 as unresolved: five had no
+STAT rows, and 220 had repeated run/tax-ID records. In the six extracted
+fields (`acc`, `tax_id`, `rank`, `name`, `self_count`, `total_count`), all
+3,139 repeated rows were identical to their first occurrence; tree-coordinate
+fields were not compared. The initial clustering therefore covers only 36 runs
+and must not be interpreted as clustering the whole hit set. A subsequent
+analysis could count identical extracted records once and retain conflicting
+records as unresolved, subject to user confirmation. The user approved that
+rerun: it included **256 runs**, counted the 3,139 repeated six-field records
+once, and left five runs with no STAT rows unresolved: `ERR10677842`,
+`ERR10802375`, `ERR11458821`, `ERR11867194` and `ERR11892486`. Original raw
+rows and the first output were retained.
+
+The closest pair in this first tree was `SRR10083440` and `SRR10083445`
+(Jensen–Shannon distance 0.0087), both annotated as Ebola virus runs from
+BioProject `PRJNA564445`. `SRR12381740` and `SRR12381746`, annotated as
+*Cryptotermes secundus* and belonging to different BioProjects, had distance
+0.0107. These comparisons describe whole-run profiles and do not identify the
+organism encoding a LOGAN protein. These examples are selected from the closest
+pairs; they are not evidence of generalized retrieval performance.
 
 ## Later candidate ranking
 
