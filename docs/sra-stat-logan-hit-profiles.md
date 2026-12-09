@@ -30,7 +30,22 @@ contained `acc`, `tax_id`, `rank`, `name`, `total_count`, `self_count`,
 `ilevel`, `ileft` and `iright`. A copy to the user-approved shared VAST
 location was started with four transfers. This is a snapshot of a changing
 public dataset; retain source object names, observed dates and acquisition
-provenance. A successful partial copy is not the complete snapshot.
+provenance. A successful partial copy is not the complete snapshot. A read-only
+query of the first downloaded object found STAT rows for hit runs including
+`SRR10708494`, `SRR14039562` and `SRR6001689`; it is not a count of coverage
+across the complete source.
+
+The first source object inspected has nine Parquet row groups, with roughly
+10 million rows in each of its first six groups. Those six groups did not
+expose accession min/max statistics. Selective run lookups may therefore need
+to scan large parts of the source; this is an observation of one object, not a
+claim about every object. A separate accession-oriented index could make
+repeated lookups faster. The user selected a full accession-sorted Parquet
+build with Zstandard compression and 122,880-row groups, and explicitly declined
+a pilot. Run the full sort with explicitly supplied source, output, scratch and
+resource settings. Sorting by accession can make row-group min/max ranges useful
+for selective scans, but lookup speed and storage requirements have not yet
+been measured for this dataset. Keep the downloaded source snapshot.
 
 NCBI documents the [tax_analysis schema](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/)
 and [STAT analysis information](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-information-table/).
@@ -52,9 +67,9 @@ in the `tax_analysis/` copy; obtain it separately if needed and authorized.
    unclassified signal, mixed sequencing methods and changes in the STAT
    reference database can still affect comparisons. Record those limits and do
    not call the resulting fractions measured organism abundances.
-3. A proposed first clustering uses Jensen–Shannon distance between normalized
-   profiles and hierarchical clustering. The user must confirm the method and
-   linkage settings before those choices are used. Preserve the underlying
+3. The first clustering uses Jensen–Shannon distance between normalized
+   profiles and average-linkage hierarchical clustering, as confirmed by the
+   user. Preserve the underlying
    run-by-taxon values and pairwise distances, not only a dendrogram or labels;
    report runs with zero or unusable profiles separately. Do not impose an
    unapproved clustering cutoff.
@@ -78,11 +93,10 @@ unresolved rather than silently combined; zero-total or missing profiles are
 also unresolved. The output leaf order is not a cut into a selected number of
 clusters. Do not run an integrity check unless explicitly requested.
 
-The program's implementation is prepared for Jensen–Shannon distance and
-single, complete or average linkage, with the choices supplied on the command
-line. Its behavior on the requested cohort remains to be established using the
-completed source data. The user has not yet selected a linkage or authorized
-analysis output and temporary paths.
+The program supports Jensen–Shannon distance and single, complete or average
+linkage, with the choices supplied on the command line. The user confirmed
+average linkage for the first hit-run analysis. Its behavior on the requested
+cohort remains to be established using the completed source data.
 
 ## Later candidate ranking
 
