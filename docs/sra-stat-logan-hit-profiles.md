@@ -133,8 +133,21 @@ The runs are:
 | [ERR11867194](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=ERR11867194) | *Subcoccinella vigintiquattuorpunctata* | PacBio Sequel IIe |
 | [ERR11892486](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=ERR11892486) | *Pyrrhosoma nymphula* | PacBio Revio |
 
-All five are PacBio WGS runs. That shared characteristic is an observation, not
-an established explanation for missing STAT profiles. Missing taxonomy output
+All five are PacBio WGS runs. Of the 261 hit runs, 11 are labeled PacBio in the
+saved SRA/ENA metadata; the other six **do** have STAT profiles and were included
+in the clustering:
+
+| Run | Instrument | Organism |
+|---|---|---|
+| ERR11641051 | Sequel IIe | *Subacronicta megacephala* |
+| ERR11641071 | Sequel IIe | *Tetragnatha montana* |
+| ERR12055565 | Revio | *Odontomyia ornata* |
+| ERR12120040 | Revio | *Pollenia griseotomentosa* |
+| ERR7123976 | Sequel IIe | *Pollenia angustigena* |
+| SRR19158456 | Sequel II | *Branchinecta lindahli* |
+
+The shared PacBio platform is not an established explanation for missing STAT
+profiles; PacBio runs can have STAT output. Missing taxonomy output
 does not establish that the runs are withdrawn or lack sequence data. NCBI's
 [STAT method](https://www.ncbi.nlm.nih.gov/sra/docs/sra-taxonomy-analysis-tool/)
 describes the taxonomic analysis; the run records and endpoint responses should
