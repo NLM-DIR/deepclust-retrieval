@@ -116,6 +116,30 @@ once, and left five runs with no STAT rows unresolved: `ERR10677842`,
 `ERR10802375`, `ERR11458821`, `ERR11867194` and `ERR11892486`. Original raw
 rows and the first output were retained.
 
+### Runs without STAT rows
+
+On 2026-12-09 UTC, NCBI's run-record endpoint returned `is_public=true` and
+`static_data_available=1` for all five runs. NCBI's live
+`run_taxonomy?acc=...&cluster_name=public` endpoint returned HTTP 200 with an
+empty response for each of them; the same endpoint returned a STAT profile for
+control run `SRR10708494`. The endpoints checked did not explain the absence.
+The runs are:
+
+| Run | Organism | Platform in saved SRA/ENA metadata |
+|---|---|---|
+| [ERR10677842](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=ERR10677842) | *Diaphora mendica* | PacBio Sequel IIe |
+| [ERR10802375](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=ERR10802375) | *Idaea dimidiata* | PacBio Sequel IIe |
+| [ERR11458821](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=ERR11458821) | *Agrotis clavis* | PacBio Sequel IIe |
+| [ERR11867194](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=ERR11867194) | *Subcoccinella vigintiquattuorpunctata* | PacBio Sequel IIe |
+| [ERR11892486](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=ERR11892486) | *Pyrrhosoma nymphula* | PacBio Revio |
+
+All five are PacBio WGS runs. That shared characteristic is an observation, not
+an established explanation for missing STAT profiles. Missing taxonomy output
+does not establish that the runs are withdrawn or lack sequence data. NCBI's
+[STAT method](https://www.ncbi.nlm.nih.gov/sra/docs/sra-taxonomy-analysis-tool/)
+describes the taxonomic analysis; the run records and endpoint responses should
+be rechecked before reporting current status.
+
 The closest pair in this first tree was `SRR10083440` and `SRR10083445`
 (Jensen–Shannon distance 0.0087), both annotated as Ebola virus runs from
 BioProject `PRJNA564445`. `SRR12381740` and `SRR12381746`, annotated as
