@@ -128,6 +128,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [audit_report_evidence.py](../scripts/deepclust/audit/audit_report_evidence.py) | Read saved DeepClust receipts and reconcile report counting units; no downloads. |
 | [audit_shared_hit_retrieval.py](../scripts/deepclust/audit/audit_shared_hit_retrieval.py) | Audit cached nucleotide recovery for exact-accession shared search hits. |
 | [build_result_manifest.py](../scripts/deepclust/audit/build_result_manifest.py) | Fingerprint explicitly configured result artifacts; never infer missing validation. |
+| [cluster_sra_stat_profiles.py](../scripts/deepclust/audit/cluster_sra_stat_profiles.py) | Compare and cluster requested SRA runs using their STAT taxonomic profiles. |
 | [compare_src_mgnify_runs.py](../scripts/deepclust/audit/compare_src_mgnify_runs.py) | One comparison of full DeepClust SRC run provenance with a pinned MGnify mapping. |
 | [retrieval_live_status.py](../scripts/deepclust/audit/retrieval_live_status.py) | Read current IMG queue/index and MGnify retrieval totals without changing state. |
 

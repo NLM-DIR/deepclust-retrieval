@@ -49,6 +49,7 @@
   "check_logan_accessions.py": "providers/logan/check_logan_accessions.py",
   "cleanup_hmm_run.py": "hmm/cleanup_hmm_run.py",
   "cluster_cog1061_similarity.py": "plots/cluster_cog1061_similarity.py",
+  "cluster_sra_stat_profiles.py": "audit/cluster_sra_stat_profiles.py",
   "clustered_nr_accession_map.py": "indexing/clustered_nr_accession_map.py",
   "clustered_nr_compare.py": "search/clustered_nr_compare.py",
   "clustered_nr_expand.py": "search/clustered_nr_expand.py",

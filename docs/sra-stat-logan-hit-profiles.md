@@ -1,0 +1,96 @@
+# SRA STAT profiles for LOGAN hit runs
+
+## Purpose
+
+Compare the taxonomic profiles of SRA runs containing hits to the S. fiordicum
+EVE queries. The first cohort is the 261 distinct run accessions in the
+[LOGAN hit metadata](../alignments/S_fiordicum_EVE_full_pairwise/logan/logan_protein_sra_metadata.tsv).
+These runs correspond to 269 protein rows in the metadata table; preserve the many-to-one
+protein-to-run links and do not interpret all cluster-expanded proteins as
+independently confirmed hits. The historical search used a permissive E-value;
+see the [hit-set description](../alignments/S_fiordicum_EVE_full_pairwise/logan/README.md).
+
+The goal is to understand how hit runs group by their SRA STAT profiles and,
+later, to rank other LOGAN v1.2 runs with similar profiles. A similar profile
+does not establish that a run contains the query protein; a subsequent sequence
+search is necessary.
+
+## Source and access
+
+NCBI's public SRA STAT `tax_analysis` Parquet objects are available without a
+BigQuery account at:
+
+```text
+s3://sra-pub-metadata-us-east-1/sra_tax_analysis_tool/tax_analysis/
+```
+
+The user-provided listing reported **236 objects, 211.2 GiB**. On 2026-12-08,
+one object's Parquet schema was inspected using public HTTP range reads and
+contained `acc`, `tax_id`, `rank`, `name`, `total_count`, `self_count`,
+`ilevel`, `ileft` and `iright`. A copy to the user-approved shared VAST
+location was started with four transfers. This is a snapshot of a changing
+public dataset; retain source object names, observed dates and acquisition
+provenance. A successful partial copy is not the complete snapshot.
+
+NCBI documents the [tax_analysis schema](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/)
+and [STAT analysis information](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-information-table/).
+The latter provides analyzed and identified spots, unaligned-only flags and
+analysis version information. It is a **separate table** and is not included
+in the `tax_analysis/` copy; obtain it separately if needed and authorized.
+
+## First analysis
+
+1. Extract exact `run_accession` values from the supplied hit table, retaining
+   the original protein-to-run rows and their provenance. Read the complete
+   local `tax_analysis` snapshot and collect rows matching those exact runs.
+   Report hit runs with no STAT records separately; a missing profile does not
+   mean the query or the taxa are absent.
+2. A proposed representation uses `self_count` by tax ID, normalized within
+   each run, and keeps the original rank and name alongside the counts. NCBI
+   describes `total_count` as including descendants, so summing parent and
+   child `total_count` values double-counts. Assignments at different ranks,
+   unclassified signal, mixed sequencing methods and changes in the STAT
+   reference database can still affect comparisons. Record those limits and do
+   not call the resulting fractions measured organism abundances.
+3. A proposed first clustering uses Jensen–Shannon distance between normalized
+   profiles and hierarchical clustering. The user must confirm the method and
+   linkage settings before those choices are used. Preserve the underlying
+   run-by-taxon values and pairwise distances, not only a dendrogram or labels;
+   report runs with zero or unusable profiles separately. Do not impose an
+   unapproved clustering cutoff.
+4. Review whether groups correspond to biological settings, samples or studies
+   using the retained metadata. Closely related runs from the same BioSample or
+   project are not independent evidence. The sample taxonomy is not necessarily
+   the taxonomy of the organism encoding a hit.
+
+The initial implementation is
+[`cluster_sra_stat_profiles.py`](../scripts/deepclust/audit/cluster_sra_stat_profiles.py).
+It requires explicit `--stat-glob`, `--hit-table`, `--run-column`, a fresh
+`--output-dir`, an existing VAST `--temp-dir`, `--threads`, `--memory-limit`,
+`--distance` and `--linkage`. Use the complete downloaded source only after the
+copy process has finished; a glob over an active copy could include incomplete
+objects. The program joins exact run accessions using DuckDB and writes only the
+selected runs' raw STAT rows, normalized self-count profiles, unresolved run
+reasons, pairwise distances, linkage, leaf order and a settings summary. It does
+not build a second copy of the full STAT database. Duplicate run/tax ID rows,
+missing tax IDs and invalid self-counts cause that run to be reported as
+unresolved rather than silently combined; zero-total or missing profiles are
+also unresolved. The output leaf order is not a cut into a selected number of
+clusters. Do not run an integrity check unless explicitly requested.
+
+The program's implementation is prepared for Jensen–Shannon distance and
+single, complete or average linkage, with the choices supplied on the command
+line. Its behavior on the requested cohort remains to be established using the
+completed source data. The user has not yet selected a linkage or authorized
+analysis output and temporary paths.
+
+## Later candidate ranking
+
+After the first cohort's groups and data coverage have been reviewed, compare
+eligible v1.2 candidate runs to those groups. Establish the v1.0 and v1.2
+assembly membership separately from STAT: the taxonomic table itself does not
+prove that a LOGAN contig exists in either release. Keep missing STAT profiles,
+unknown release membership and sample metadata gaps explicit. Evaluate ranking
+against held-out hit runs grouped by BioSample or BioProject and report recovery
+at the agreed candidate budget, along with limitations from incompletely known
+positives. See the [broader two-method plan](logan-v12-candidate-selection.md).
