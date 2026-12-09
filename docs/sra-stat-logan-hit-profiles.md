@@ -40,12 +40,14 @@ The first source object inspected has nine Parquet row groups, with roughly
 expose accession min/max statistics. Selective run lookups may therefore need
 to scan large parts of the source; this is an observation of one object, not a
 claim about every object. A separate accession-oriented index could make
-repeated lookups faster. The user selected a full accession-sorted Parquet
-build with Zstandard compression and 122,880-row groups, and explicitly declined
-a pilot. Run the full sort with explicitly supplied source, output, scratch and
-resource settings. Sorting by accession can make row-group min/max ranges useful
-for selective scans, but lookup speed and storage requirements have not yet
-been measured for this dataset. Keep the downloaded source snapshot.
+repeated lookups faster. An accession sort was started and then stopped at the
+user's request; its output is incomplete and must not be used as a complete
+database. No pilot was run. The requested full comparison is to scan the original
+STAT source once, group rows by run, compare each run with every selected query
+profile in parallel, and sort each query's results by distance. Restricting the
+target set to runs in the LOGAN v1.2 catalogue can reduce comparisons, although
+it does not eliminate the initial scan of the unsorted STAT source. Runs without
+usable profiles need explicit unresolved status. Retain the downloaded source.
 
 NCBI documents the [tax_analysis schema](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/)
 and [STAT analysis information](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-information-table/).
