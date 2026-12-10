@@ -28,9 +28,9 @@ The user-provided listing reported **236 objects, 211.2 GiB**. On 2026-12-08,
 one object's Parquet schema was inspected using public HTTP range reads and
 contained `acc`, `tax_id`, `rank`, `name`, `total_count`, `self_count`,
 `ilevel`, `ileft` and `iright`. A copy to the user-approved shared VAST
-location was started with four transfers. This is a snapshot of a changing
+location completed with four transfers. This is a snapshot of a changing
 public dataset; retain source object names, observed dates and acquisition
-provenance. A successful partial copy is not the complete snapshot. A read-only
+provenance. A read-only
 query of the first downloaded object found STAT rows for hit runs including
 `SRR10708494`, `SRR14039562` and `SRR6001689`; it is not a count of coverage
 across the complete source.
@@ -39,15 +39,11 @@ The first source object inspected has nine Parquet row groups, with roughly
 10 million rows in each of its first six groups. Those six groups did not
 expose accession min/max statistics. Selective run lookups may therefore need
 to scan large parts of the source; this is an observation of one object, not a
-claim about every object. A separate accession-oriented index could make
-repeated lookups faster. An accession sort was started and stopped, then the
-user requested a restart using separate paths. The stopped output is incomplete
-and must not be used. No pilot was run. The requested full comparison is to
-scan the completed accession-sorted STAT source once, group rows by run, compare
-each run with every selected query profile in parallel, and sort each query's
-results by distance. The target set is restricted to runs in the LOGAN v1.2
-catalogue; runs without usable profiles need explicit unresolved status. Retain
-the downloaded source.
+claim about every object. The completed workflow sorted STAT by accession to
+assemble each run's top taxa, then sorted the reduced profiles by taxon ID for
+a one-pass comparison against the selected queries. The target set is restricted
+to runs in the LOGAN v1.2 unitig catalogue; runs without usable profiles are
+reported separately. The downloaded source was retained.
 
 NCBI documents the [tax_analysis schema](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/)
 and [STAT analysis information](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-information-table/).
@@ -176,27 +172,195 @@ BioProject `PRJNA564445`. `SRR12381740` and `SRR12381746`, annotated as
 organism encoding a LOGAN protein. These examples are selected from the closest
 pairs; they are not evidence of generalized retrieval performance.
 
-## One-pass comparison against LOGAN v1.2
+## Top-100 taxon search: method and attribution
 
+The user proposed reducing each run to its 100 most abundant taxa, sorting the
+reduced records by taxon ID, looking up all runs for a taxon together, and
+scoring all query profiles during one pass. The user also specified zero padding
+for profiles with fewer than 100 taxa and the smaller taxon ID as the tie
+breaker. This workflow combines those ideas with the established Jensen–Shannon
+distance; Jensen–Shannon distance itself is not a new invention.
+
+The procedure used for this snapshot is:
+
+1. Start with the deduplicated, usable STAT profiles of the 256 S. fiordicum
+   EVE hit runs. These **query profiles are whole SRA runs**, not the S_EVE and
+   I_EVE protein sequences. The five hit runs without STAT rows do not have a
+   query profile. The S_EVE and I_EVE protein sequences are used later in
+   TBLASTN.
+2. Read the copied STAT records and group them by exact run accession. For
+   each run, collapse identical records in the six fields `acc`, `tax_id`,
+   `rank`, `name`, `self_count` and `total_count`. Do not add identical copies
+   together. If records for the same run and taxon conflict in those fields,
+   or a required taxon ID or count is invalid, mark the profile unresolved.
+   The deduplication does not compare STAT tree-coordinate fields.
+3. Use positive `self_count` values, not `total_count`, to rank taxa within a
+   run. `total_count` includes descendants and would double-count if summed
+   across the hierarchy. Sort by descending `self_count`; break equal counts by
+   ascending numeric taxon ID. Retain at most 100 taxa. A profile with fewer
+   than 100 has zero-filled positions with no taxon ID; those positions do not
+   contribute to the distance. Zero-total profiles are unresolved.
+4. For each retained taxon, divide its `self_count` by the sum of the retained
+   top-100 counts. Thus the retained fractions sum to 1. Counts outside the
+   top 100 are discarded before renormalization. Apply the same procedure to
+   each query and each target; the result is an approximation to comparison of
+   their full STAT profiles.
+5. Sort the reduced target records by taxon ID. Build a lookup from each query
+   taxon to the query profiles containing it. Scan the reduced target records
+   once: for each shared taxon, update the appropriate query–target distance
+   accumulators in parallel. Taxa that occur in no query need no distance
+   update. The user requested this taxon-first organization to avoid repeatedly
+   scanning the full database.
+6. Complete the distance for each usable target and each query, then write a
+   separate ascending-distance result for each query. The candidate target
+   universe is the LOGAN v1.2 **unitig metadata catalogue**, intersected with
+   usable STAT profiles; this choice does not by itself establish that the run
+   has contigs. Unresolved targets and query runs are listed separately.
+
+### Distance calculation
+
+Let `p_i` and `q_i` be the normalized top-100 `self_count` fractions for a
+target run and a query run, respectively, at taxon `i`; an absent taxon has
+fraction zero. Let `m_i = (p_i + q_i) / 2`. With base-2 logarithms:
+
+```text
+JSD(p, q) = 1/2 * Σ p_i log2(p_i / m_i)
+          + 1/2 * Σ q_i log2(q_i / m_i)
+
+distance(p, q) = sqrt(JSD(p, q))
+```
+
+Terms with zero numerator contribute zero. This is **distance**, not the
+unsquared Jensen–Shannon divergence: it ranges from 0 for identical normalized
+profiles to 1 for profiles with no shared taxon IDs. For example, profiles
+`p = (0.6, 0.3, 0.1)` and `q = (0.5, 0.5, 0)` have divergence approximately
+0.07151 and distance approximately **0.26741**.
+
+The implemented sparse update is mathematically equivalent for normalized
+profiles. Start with divergence 1 and, for each shared taxon with `p_i > 0` and
+`q_i > 0`, subtract:
+
+```text
+1/2 * [p_i log2(1 + q_i/p_i) + q_i log2(1 + p_i/q_i)]
+```
+
+After summing the shared-taxon corrections, clip floating-point rounding to
+the interval [0, 1] and take the square root. Taxa not shared by a query and a
+target require no update. This is exact for the **top-100 renormalized**
+profiles, not necessarily for the original full profiles.
+
+### Why reduce the full profiles?
+
+Comparing every taxon in every full STAT profile was a poor fit for the
+intended first-pass search across tens of millions of runs. The original sorted
+STAT snapshot contained **18.7 billion rows**, including long tails of
+low-count taxa. Comparing every full target with all 256 queries requires
+processing many entries and maintaining billions of query–target results.
+Before it was stopped, the original full-profile comparison had taken over an
+hour including catalogue loading and had scored only a small fraction of the
+target population. No completed full-profile runtime or direct full-scale
+speedup measurement is available.
+
+Low-count assignments can also reflect sampling depth, classification and
+reference-database differences, and sample-specific noise. Giving every rare
+taxon a role in an initial whole-run similarity calculation can make the ranking
+sensitive to details that do not describe the dominant sample composition.
+This is a reason to test a reduced representation, not proof that every rare
+assignment is noise or that full-profile Jensen–Shannon distance is invalid.
+
+The user's top-100 approach bounds each run to at most 100 nonzero taxa and
+allows taxon-oriented lookup and a single comparison pass. In this particular
+snapshot, the accession-sorted full STAT Parquet was approximately **225 GiB**;
+the taxon-sorted top-100 Parquet was approximately **32 GiB**, including
+zero-padded positions. These files have different columns and layouts, so the
+size difference is not a controlled compression benchmark. The reduction also
+does not by itself guarantee any particular search speedup.
+
+The tradeoff is that top-100 renormalization discards all remaining taxa and
+can inflate the relative contribution of the retained taxa. In an exploratory
+comparison of the 256 query profiles before the final numeric taxon-ID tie
+rule, the top 100 retained a median **99.96%** of their positive self-count
+mass, but the least-concentrated profile retained only **78.5%**. This result
+does not establish retention across all LOGAN targets or quantify the effect
+of the later tie rule. Rare but biologically meaningful taxa can be lost, so
+the top-100 distance is a candidate-ranking approximation, not a replacement
+for full-profile analysis in every research question.
+
+The scorer is
+[`score_top100_taxid.py`](../scripts/deepclust/audit/score_top100_taxid.py).
+It accepts explicit input paths and operational settings, accumulates one
+correction per query–target pair in memory, reads the taxon-sorted Parquet
+once, and emits the distance-sorted query files and unresolved lists. The
+top-100 extraction and taxon sort in this run were one-time procedures; their
+original temporary build scripts were not retained. The older
 [`score_sra_stat_queries.py`](../scripts/deepclust/audit/score_sra_stat_queries.py)
-is prepared to stream the completed accession-sorted STAT Parquet **once**,
-assemble each LOGAN v1.2 target run's self-count profile, and score it against
-all 256 usable hit-run query profiles in parallel. It collapses repeated records
-only when the six extracted fields match and reports conflicting or unusable
-target profiles separately. It writes a distance for every usable query–target
-pair, with no distance cutoff, and then sorts each query's output by distance.
-Unsorted intermediate outputs are retained; sorting them is separate from the
-single scan of the STAT source. The five hit runs lacking STAT profiles are
-listed as unresolved queries.
+describes the earlier full-profile accession-sorted approach and was not the
+scorer used for the finished top-100 results.
 
-All inputs, output and scratch directories, worker counts, batches, compression,
-and sorting resources are explicit command-line arguments. The sorted STAT
-file must be complete before the script runs. With 256 queries and tens of
-millions of target runs, output can reach billions of rows; plan storage, file
-counts, scratch and runtime before execution. The implementation has not yet
-been run end to end on the full source. Its distance calculation was compared
-with a previously calculated real hit-run pair; that is not a full workflow
-evaluation or a measurement of its performance at scale.
+The completed comparison read 4,212,906,300 padded target-profile rows and
+compared **256 queries** with **36,269,891 usable** runs from a catalogue of
+38,072,291 distinct runs. The catalogue also contained 1,802,400 runs without
+a usable profile. The scorer reported a finished run and wrote one sorted file
+per query. [The global histogram](../figures/sra_stat_global_nearest_query_distances.png)
+uses each usable target's minimum distance to any of the 256 queries; it is a
+distribution of runs, not all query–target pairs. It includes the query runs
+themselves where present. The 1,802,400 unresolved runs have no distance in
+that histogram.
+
+### Candidate selection and sequence search
+
+For the follow-up contig search, merge the per-query rankings by distance,
+exclude a query's match to itself, and retain each target only at its closest
+eligible query. Restrict that list to runs with a positive v1.2 **contig**
+count and no positive v1.0 contig count in the published statistics. A missing
+v1.0 count or missing v1.0 record is **unknown**, not proof of absence from
+v1.0. A contig-statistics record also does not prove current object availability.
+
+The first follow-up searched ten runs, then proceeded through the ranking until
+ten consecutive runs had no TBLASTN hit. It stopped at distance **0.0173541**.
+This was an operational stopping rule, not a demonstrated biological cutoff:
+the subsequent continuation found a hit beyond it. The user then requested
+continuation through distance **0.05**. The
+[`search_ranked_to_distance.py`](../scripts/deepclust/providers/logan/search_ranked_to_distance.py)
+implementation merges the sorted query streams and searches eligible runs up to
+the supplied limit; the two staged searches do not imply that more distant runs
+cannot contain a hit.
+
+The search streams each run's current public LOGAN contigs to TBLASTN with the
+S_EVE and I_EVE protein queries, E-value 0.01, SEG enabled and a limit of
+10,000 target sequences. These settings are recorded in the run configuration;
+they are not universal significance criteria, and reported E-values depend on
+the searched subject. Full LOGAN assemblies are not retained. When a contig
+has an HSP, it is retrieved and Prodigal is run in metagenomic mode. A predicted
+protein is retained when its predicted ORF overlaps a TBLASTN HSP on the same
+strand; overlap is candidate evidence and does not by itself establish the
+function or complete structure of the protein. Preserve hit coordinates,
+alignment statistics, full hit contigs, predicted sequences and run provenance.
+
+The run-to-protein helpers are
+[`run_to_proteins.py`](../scripts/deepclust/providers/logan/run_to_proteins.py)
+and [`continue_ranked_runs.py`](../scripts/deepclust/providers/logan/continue_ranked_runs.py).
+The public `c/` object paths are current objects, not immutable version-pinned
+snapshots; record the retrieval time and source when interpreting results.
+
+### Interpretation and limits
+
+- A low distance means similar **top-100 STAT assignments for the whole run**.
+  It does not prove a query protein, a common host, or sequence homology.
+- The normalization discards the relative mass below the top 100, which can be
+  substantial for diverse samples. Different ranks, unclassified reads,
+  sequencing methods and STAT reference versions affect profiles.
+- Duplicate and conflicting-record policies and the released STAT snapshot
+  change the population eligible for comparison. Missing rows can include runs
+  whose online STAT summary exists but contains no taxon entries.
+- A full-profile versus top-100 exploratory comparison of the 256 query runs
+  found the same connected groups at cutoff 0.10 before the numeric taxon-ID
+  tie rule was added. This is not a validation across all LOGAN targets or of
+  the final tie-adjusted profiles; the cutoff is exploratory.
+- The contig candidate list depends on incomplete release statistics. The
+  v1.0 missing/absent statuses cannot be interpreted as confirmed v1.2-only.
+- Description embeddings and their FAISS search are a separate semantic
+  method; they do not compute this taxonomic distance.
 
 ## Later candidate ranking
 

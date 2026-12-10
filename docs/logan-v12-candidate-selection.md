@@ -144,6 +144,11 @@ organism encoding the hit. A similar description is not evidence of the gene.
 
 ## Method 2: similar NCBI STAT profiles
 
+For the subsequently implemented top-100, taxon-sorted search, its exact
+distance formula and user-proposed workflow, see the
+[STAT profile method](sra-stat-logan-hit-profiles.md#top-100-taxon-search-method-and-attribution).
+The steps below describe the broader BigQuery-based plan.
+
 1. Use BigQuery's [`nih-sra-datastore.sra_tax_analysis_tool.tax_analysis`](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/)
    joined by `acc` to the release inventory and positive runs. Capture
    `tax_id`, `rank`, `name`, `self_count`, `total_count` and tree coordinates.
