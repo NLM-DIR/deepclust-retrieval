@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import subprocess
+import textwrap
 import time
 from pathlib import Path
 
@@ -25,6 +26,8 @@ def main():
     args = parser.parse_args()
     with open(args.config) as handle:
         cfg = json.load(handle)
+    with open(cfg['protein_metadata'], newline='') as handle:
+        metadata = {row['protein_id']: row for row in csv.DictReader(handle, delimiter='\t')}
     if not Path(cfg['search_summary']).exists():
         raise RuntimeError('The distance-limited search has not finished')
     stage = Path(cfg['output']); stage.mkdir()
@@ -109,9 +112,12 @@ def main():
         if ident in targets:
             data['scores'][ident] = max(data['scores'].get(ident, float('-inf')), float(value))
     for record in new_aligned:
+        title = metadata.get(record.id, {}).get('study_title', '')
+        if not title:
+            raise RuntimeError('Missing ENA study title for '+record.id)
         data['members'].append({'protein_id':record.id,'role':'protein','new_day2':1,'new_stat_hit':1,
-                                'R':'0','D':'0','C':'0','N':'0','display_taxonomy':'LOGAN STAT-search candidate',
-                                'protein_name':''})
+                                'R':'0','D':'0','C':'0','N':'0','display_taxonomy':'',
+                                'protein_name':textwrap.shorten(title, width=75, placeholder='...')})
     (stage/'plot_data.json').write_text(json.dumps(data, indent=2)+'\n')
     plot = json.loads(Path(cfg['base_plot_config']).read_text())
     plot.update(output=str(stage), distinguish_stat_new=True, allow_missing_hit_scores=True,
