@@ -112,10 +112,15 @@ def main():
         if ident in targets:
             data['scores'][ident] = max(data['scores'].get(ident, float('-inf')), float(value))
     for record in new_aligned:
-        title = metadata.get(record.id, {}).get('study_title', '')
+        info = metadata.get(record.id, {})
+        title = info.get('study_title', '')
         if not title:
             raise RuntimeError('Missing ENA study title for '+record.id)
+        run, separator, display_id = record.id.partition('|')
+        if not separator or run != info.get('run_accession') or not display_id.startswith(run+'_'):
+            raise RuntimeError('Unexpected new protein identifier: '+record.id)
         data['members'].append({'protein_id':record.id,'role':'protein','new_day2':1,'new_stat_hit':1,
+                                'display_id':display_id,
                                 'R':'0','D':'0','C':'0','N':'0','display_taxonomy':'',
                                 'protein_name':textwrap.shorten(title, width=75, placeholder='...')})
     (stage/'plot_data.json').write_text(json.dumps(data, indent=2)+'\n')

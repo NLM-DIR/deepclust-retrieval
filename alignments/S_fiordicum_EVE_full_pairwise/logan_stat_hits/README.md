@@ -5,8 +5,10 @@ This tree retains the existing **2,907 proteins** and both query rows, and adds
 Green squares in the NEW column mark previous MGnify and LOGAN additions; red
 squares mark the proteins from this STAT-guided search. The original tree and
 alignment are retained separately in the [LOGAN tree directory](../logan/).
-As in that tree, each LOGAN protein label uses its unchanged protein ID followed
-by the ENA study title, shortened to 75 characters. The
+As in that tree, each LOGAN protein label shows the protein identifier once,
+followed by the ENA study title shortened to 75 characters. For the new
+proteins, the rendering omits the redundant `run|` prefix; the complete stored
+identifier remains unchanged in the tree, alignment and sequence files. The
 [protein-to-SRA metadata table](logan_protein_sra_metadata.tsv) retains the full
 study titles and other available sample annotations.
 
