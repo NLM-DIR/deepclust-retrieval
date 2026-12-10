@@ -15,6 +15,51 @@ later, to rank other LOGAN v1.2 runs with similar profiles. A similar profile
 does not establish that a run contains the query protein; a subsequent sequence
 search is necessary.
 
+## How the first 261 runs were selected
+
+The 261 runs were derived from a prior **protein search**, not selected by
+STAT similarity or randomly sampled from SRA. The historical sequence of
+selection was:
+
+1. Search the two protein queries **S_EVE and I_EVE** against LOGAN50
+   nonhuman protein-cluster representatives using DIAMOND `blastp` in
+   ultra-sensitive mode. The representative search used E-value **10**, a
+   deliberately permissive threshold. It returned 168 alignment rows
+   (112 for S_EVE and 56 for I_EVE), identifying **139 distinct clusters**.
+2. Retrieve the indexed membership and protein sequences of those 139 clusters:
+   **3,545 proteins**. Search these member sequences against both queries. That
+   re-search yielded **905 alignment rows for 803 protein IDs**. A cluster
+   being selected does not mean that every member independently matched a query.
+3. Collapse identical full protein sequences for the representative alignment.
+   The 803 matching IDs represented **373 distinct sequences**; four were
+   already present in earlier combined or MGnify data, leaving **369 new
+   distinct candidates**. The representative for an identical-sequence group
+   was its lexicographically first accession. The
+   [sequence-group table](../alignments/S_fiordicum_EVE_full_pairwise/logan/logan_hit_sequence_groups.tsv)
+   preserves the associated hit IDs.
+4. Align the 369 candidates to the S_EVE master and retain those with the
+   `xD[DN]x` motif at S_EVE-projected positions 116–119. **269 protein
+   representatives** passed this filter; 100 did not. The motif is a
+   query-specific selection rule, not an independent proof of homology.
+5. Extract the SRA run accession from each retained representative's LOGAN
+   protein ID and join those IDs to run and sample metadata. The resulting
+   [269-row protein-to-run metadata table](../alignments/S_fiordicum_EVE_full_pairwise/logan/logan_protein_sra_metadata.tsv)
+   contains **261 distinct run accessions**: some runs contributed more than
+   one retained representative. This exact table is the seed list for the
+   STAT analysis. Of those 261 runs, 256 had usable profiles after the approved
+   duplicate handling; five had no STAT rows in the downloaded snapshot.
+
+This selection deliberately works through **representative protein IDs after
+sequence deduplication and motif filtering**. Consequently, the 261 runs are
+not necessarily all SRA runs represented by the 803 matching protein IDs or
+all members of the 139 selected clusters. In particular, runs represented only
+by a non-representative ID in an identical-sequence group are not automatically
+included in the 261-run table. The permissive E-value and motif filtering can
+introduce both uncertain positives and selection bias; describe these as
+candidate-associated seed runs, not a complete set of confirmed EVE-positive
+runs. The source sequence-search and selection counts are recorded in the
+[LOGAN search description](../alignments/S_fiordicum_EVE_full_pairwise/logan/README.md).
+
 ## Source and access
 
 NCBI's public SRA STAT `tax_analysis` Parquet objects are available without a
