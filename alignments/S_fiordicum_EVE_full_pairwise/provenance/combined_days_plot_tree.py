@@ -46,14 +46,15 @@ def hit_bit_scores(folder):
     scores[key]=value
  return scores
 
-def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None,figure_title=None,query_length=None,second_query=None,new_ids=None,render_dpi=None,show_new_column=None,source_caption=None,query_caption=None,subject_summary=None,source_flags=None,show_new_label=True,lineage_caption=None):
+def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,family_colors=None,protein_names=None,bit_scores=None,figure_title=None,query_length=None,second_query=None,new_ids=None,render_dpi=None,show_new_column=None,source_caption=None,query_caption=None,subject_summary=None,source_flags=None,show_new_label=True,lineage_caption=None,newest_ids=None,allow_missing_scores=False):
  from matplotlib.lines import Line2D
  from matplotlib.patches import Rectangle
  family_by_tip=family_by_tip or {};family_colors=family_colors or {};protein_names=protein_names or {};new_ids=new_ids or set();queries={x for x in (query_id,second_query) if x is not None}
  if show_new_column is None:show_new_column=second_query is not None
  tip_color=lambda name: family_colors.get(family_by_tip.get(name,''),'#59636D')
  tree.ladderize();tips=tree.get_terminals();depth=tree.depths();maxx=max(depth.values());labelx=maxx*1.025
- if bit_scores is None or set(bit_scores)!={t.name for t in tips if t.name!=query_id}:raise ValueError('Exactly one bit score required for each non-query tip')
+ expected_scores={t.name for t in tips if t.name!=query_id}
+ if bit_scores is None or set(bit_scores)-expected_scores or (not allow_missing_scores and set(bit_scores)!=expected_scores):raise ValueError('Unexpected or missing bit scores for tree tips')
  score_min=min(bit_scores.values());score_max=max(bit_scores.values())
  if score_max<=score_min:raise ValueError('Min-max normalization requires a nonzero score range')
  strengths={key:(value-score_min)/(score_max-score_min) for key,value in bit_scores.items()}
@@ -93,13 +94,16 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
    strength_ax.barh(ys[t],1,height=.70,color='#C5162E',edgecolor='none',zorder=2)
   else:
    strength_ax.barh(ys[t],1,height=.70,color='#DDE4EA',edgecolor='none',zorder=1)
-   strength_ax.barh(ys[t],strengths[t.name],height=.70,color='#355E7C',edgecolor='none',zorder=2)
-   strength_ax.plot([strengths[t.name]]*2,[ys[t]-.35,ys[t]+.35],color='#213C50',lw=.65,zorder=3)
+   if t.name in strengths:
+    strength_ax.barh(ys[t],strengths[t.name],height=.70,color='#355E7C',edgecolor='none',zorder=2)
+    strength_ax.plot([strengths[t.name]]*2,[ys[t]-.35,ys[t]+.35],color='#213C50',lw=.65,zorder=3)
   if t.name not in queries:
    for i,(key,group) in enumerate(sets.items()):
     present=t.name in group
     marks.scatter(i,ys[t],s=42,marker='s',facecolors=palette[key] if present else 'white',edgecolors=palette[key] if present else '#b7c1c8',linewidths=.75,zorder=3)
-   if show_new_column:marks.scatter(len(sets),ys[t],s=45,marker='s',facecolors='#00A6A6' if t.name in new_ids else 'white',edgecolors='#00A6A6' if t.name in new_ids else '#b7c1c8',linewidths=.75,zorder=3)
+   if show_new_column:
+    mark_color=('#C5162E' if t.name in newest_ids else '#16803C') if newest_ids is not None and t.name in new_ids else '#00A6A6' if t.name in new_ids else None
+    marks.scatter(len(sets),ys[t],s=45,marker='s',facecolors=mark_color or 'white',edgecolors=mark_color or '#b7c1c8',linewidths=.75,zorder=3)
  ax.set_xlim(-maxx*.015,labelx);ax.set_ylim(y,-1);ax.set_yticks([]);ax.set_xlabel('Estimated substitutions per site',fontsize=10)
  for side in ['top','right','left']:ax.spines[side].set_visible(False)
  mark_labels=list(sets)+(['NEW'] if show_new_column else []);marks.set_xlim(-.55,max(.55,len(mark_labels)-.45));marks.set_ylim(y,-1);marks.set_xticks(range(len(mark_labels)),mark_labels);marks.xaxis.tick_top();marks.tick_params(axis='x',length=0,pad=9,labelsize=11);marks.set_yticks([])
@@ -115,7 +119,11 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  fig.text(.035,1-.68/height,subject_summary or (f'{len(R|D|C|N):,} unique proteins + {len(queries)} quer'+('ies' if second_query is not None else 'y')+f'; R={len(R):,}, D={len(D):,}, C={len(C):,}, N={len(N):,}.'+(f' New day-2 proteins: {len(new_ids):,}.' if second_query is not None else '')),fontsize=12,va='top',color='#425463')
  descriptions={'R':'R — representative-derived hits','D':'D — full DeepClust hits','C':'C — ClusteredNR hits','N':'N — full NR hits'}
  handles=[Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor=palette[k],markeredgecolor=palette[k],label=descriptions[k]) for k in sets]
- if show_new_column:handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='#00A6A6',markeredgecolor='#00A6A6',label='NEW — absent from first-day set'))
+ if show_new_column:
+  if newest_ids is None:handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='#00A6A6',markeredgecolor='#00A6A6',label='NEW — absent from first-day set'))
+  else:
+   handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='#16803C',markeredgecolor='#16803C',label='NEW — previous additions'))
+   handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='#C5162E',markeredgecolor='#C5162E',label='NEW — current STAT-search proteins'))
  handles.append(Line2D([],[],marker='s',markersize=9,linestyle='None',markerfacecolor='white',markeredgecolor='#b7c1c8',label='Outlined square — absent'))
  fig.legend(handles=handles,loc='upper left',bbox_to_anchor=(.03,1-1.05/height),ncol=6,frameon=False,fontsize=9,handletextpad=.55,columnspacing=2)
  fig.text(.035,1-1.57/height,source_caption or ('R/D/C/N use first-day flags for original/shared proteins, second-day flags for NEW proteins. Queries have no source cells; ★ = outside R.' if second_query is not None else 'R/D/C/N use first-day source flags. Query has no source cells; ★ = outside R. No second-day additions or second query.'),fontsize=10,va='top',color='#425463')
@@ -125,7 +133,7 @@ def draw_tree(tree,R,D,C,N,query_id,display,prefix,output,family_by_tip=None,fam
  family_handles.append(Line2D([],[],color='#59636D',lw=3,label='Family unassigned / unavailable / nonviral'))
  fig.legend(handles=family_handles,loc='upper left',bbox_to_anchor=(.03,1-2.75/height),ncol=5,frameon=False,fontsize=11,columnspacing=2)
  fig.text(.035,1-3.45/height,'Family colors: accession/taxonomy text, terminal branches and row guides. Grey does not imply a shared family.'+(' R/D/C/N colors encode sources only.' if sets else ''),fontsize=10,va='top',color='#425463')
- fig.text(.035,1-3.79/height,f'Hit strength = (bit score − {score_min:g}) / ({score_max:g} − {score_min:g}); 0 = weakest, 1 = strongest. All scores against query 1; query 1 fixed at 1.0'+(', query 2 uses its measured score.' if second_query is not None else '.'),fontsize=10,va='top',color='#355E7C')
+ fig.text(.035,1-3.79/height,f'Hit strength = (bit score − {score_min:g}) / ({score_max:g} − {score_min:g}); 0 = weakest, 1 = strongest. All scores against query 1; query 1 fixed at 1.0'+(', query 2 uses its measured score.' if second_query is not None else '.')+(' Grey-only bars indicate no available score.' if allow_missing_scores else ''),fontsize=10,va='top',color='#355E7C')
  dpi=render_dpi if render_dpi is not None else min(150,60000/height);fig.savefig(output,dpi=dpi,facecolor='white');plt.close(fig)
  return dpi,height
 
@@ -134,7 +142,7 @@ def main(config):
  c=json.loads(Path(config).read_text());o=Path(c['output']);p=c['prefix'];data=json.loads((o/'plot_data.json').read_text());rows=data['members'];queries={data['query1'],data.get('query2')}
  groups={k:{r['protein_id'] for r in rows if r['role']=='protein' and r[k]=='1'} for k in 'RDCN'}
  tree=Phylo.read(o/(p+'.tree.nwk'),'newick')
- draw_tree(tree,*(groups[k] for k in 'RDCN'),data['query1'],{r['protein_id']:r['display_taxonomy'] for r in rows if r['display_taxonomy']},[],o/(p+'.tree.png'),data['families'],c['family_colors'],{r['protein_id']:r['protein_name'] for r in rows if r['protein_name']},data['scores'],figure_title=c.get('figure_title','Combined days — first-query alignment; xD[DN]x, both queries retained'),query_length=data['query_length'],second_query=data.get('query2'),new_ids={r['protein_id'] for r in rows if r['new_day2']},render_dpi=c.get('render_dpi'),show_new_column=c.get('show_new_column'),source_caption=c.get('source_caption'),query_caption=c.get('query_caption'),subject_summary=c.get('subject_summary'),source_flags=c.get('source_flags'),show_new_label=c.get('show_new_label',True),lineage_caption=c.get('lineage_caption'))
+ draw_tree(tree,*(groups[k] for k in 'RDCN'),data['query1'],{r['protein_id']:r['display_taxonomy'] for r in rows if r['display_taxonomy']},[],o/(p+'.tree.png'),data['families'],c['family_colors'],{r['protein_id']:r['protein_name'] for r in rows if r['protein_name']},data['scores'],figure_title=c.get('figure_title','Combined days — first-query alignment; xD[DN]x, both queries retained'),query_length=data['query_length'],second_query=data.get('query2'),new_ids={r['protein_id'] for r in rows if r['new_day2']},render_dpi=c.get('render_dpi'),show_new_column=c.get('show_new_column'),source_caption=c.get('source_caption'),query_caption=c.get('query_caption'),subject_summary=c.get('subject_summary'),source_flags=c.get('source_flags'),show_new_label=c.get('show_new_label',True),lineage_caption=c.get('lineage_caption'),newest_ids={r['protein_id'] for r in rows if r.get('new_stat_hit')} if c.get('distinguish_stat_new') else None,allow_missing_scores=c.get('allow_missing_hit_scores',False))
  from combined_days_plot_alignment import append_alignment
  append_alignment(c,o)
 if __name__=='__main__':main(sys.argv[1])
