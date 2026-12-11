@@ -1,0 +1,18 @@
+S_EVE (target) versus orf001948 (query), read ERR14209166.1.791161
+Local alignment: BLOSUM62, gap-open 11, gap-extension 1.
+Reference residues 5–166; ORF residues 3–164; 161/162 identical.
+The displayed coordinates below are zero-based; end coordinates are exclusive.
+The supplied S_EVE X at residue 167 corresponds to reference codon TAA.
+
+target            4 HIDITKFNLNQCAASTKRLELLEGQVTGAGALFSNYWYSIQDAIMFCGTRYSSPPGVTLD
+                  0 .|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query             2 NIDITKFNLNQCAASTKRLELLEGQVTGAGALFSNYWYSIQDAIMFCGTRYSSPPGVTLD
+
+target           64 NRMDPPSSWCLWFDHDVGTEGHKNDEWSANSAMMIRLAMIDEGVKGTSNIMGDNQLTHTD
+                 60 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query            62 NRMDPPSSWCLWFDHDVGTEGHKNDEWSANSAMMIRLAMIDEGVKGTSNIMGDNQLTHTD
+
+target          124 CNTSDYAERITIGESVAKRVSDMCGDTGLTVKAEEILLEASE 166
+                120 |||||||||||||||||||||||||||||||||||||||||| 162
+query           122 CNTSDYAERITIGESVAKRVSDMCGDTGLTVKAEEILLEASE 164
+
