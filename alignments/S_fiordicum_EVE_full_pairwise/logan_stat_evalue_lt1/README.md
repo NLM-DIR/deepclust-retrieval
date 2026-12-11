@@ -5,3 +5,5 @@ The previous tree is retained and 131 new protein accessions are added in blue. 
 [Tree and alignment](query_anchored.tree.png) · [Newick](query_anchored.tree.nwk) · [Alignment](query_anchored.a3m) · [New proteins](new_proteins.faa) · [Decisions](accession_decisions.tsv)
 
 The search covered all 2,600 first-round and all 402 second-round candidate runs. Of the 131 blue proteins, 128 came from 112 second-round runs and three from first-round runs. The E-value criterion is the best overlapping hit to either S_EVE or I_EVE.
+
+Blue protein hit-strength bars use DIAMOND bit scores against S_EVE, using the same 13.9–72.8 scale as the previous tree. One score, 13.1, falls below the scale and is displayed at zero. Exact scores are in [new_protein_scores.tsv](new_protein_scores.tsv).
