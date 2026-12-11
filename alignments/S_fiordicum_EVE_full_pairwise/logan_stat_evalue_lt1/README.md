@@ -7,3 +7,5 @@ The previous tree is retained and 131 new protein accessions are added in blue. 
 The search covered all 2,600 first-round and all 402 second-round candidate runs. Of the 131 blue proteins, 128 came from 112 second-round runs and three from first-round runs. The E-value criterion is the best overlapping hit to either S_EVE or I_EVE.
 
 Blue protein hit-strength bars use DIAMOND bit scores against S_EVE, using the same 13.9–72.8 scale as the previous tree. One score, 13.1, falls below the scale and is displayed at zero. Exact scores are in [new_protein_scores.tsv](new_protein_scores.tsv).
+
+Blue protein labels include ENA study titles, shortened to 75 characters using the same format as the earlier red entries. Full study and sample descriptions for all 131 blue proteins are in [blue_protein_sra_metadata.tsv](blue_protein_sra_metadata.tsv).
