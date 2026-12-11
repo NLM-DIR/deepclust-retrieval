@@ -248,6 +248,13 @@ def nr(proteins, settings, client, cfg, sources):
     return results
 
 
+def img_export_sequence_kind(row):
+    analysis = (row.get('analysis_type') or '').lower()
+    if 'metatranscriptome' in analysis:return 'transcript_contig'
+    if 'metagenome' in analysis:return 'genomic_scaffold'
+    return 'original_scaffold'
+
+
 def img(proteins, settings, client, cfg, sources):
     from scripts.deepclust.providers.img.img_mapping_cache import MappingCache
     from scripts.deepclust.providers.img.img_project_cache import ProjectCache
@@ -265,7 +272,24 @@ def img(proteins, settings, client, cfg, sources):
             elapsed_seconds=round(time.monotonic()-started, 3), **counts)), flush=True)
     try:
         resolved = resolve_taxa(proteins, cache, projects, options['catalogue'])
-        unknown = [r for r in resolved.values() if not r['taxon'] and r['reason'] != 'taxon_ambiguous']
+        local = {'matches': {}}
+        if options.get('local_metadata_export'):
+            from scripts.deepclust.providers.img.img_local_metadata import cache_export_mappings
+            needed = [p for p in proteins if not resolved[p]['taxon'] or
+                not cache.lookup(resolved[p]['taxon'], resolved[p]['native'])]
+            progress('local_export_mapping', pending=len(needed))
+            local = cache_export_mappings(needed, resolved, cache, options['local_metadata_export'])
+            progress('local_export_mapping_finished', matched=len(local['matches']),
+                stored=local['stored'], ambiguous=local['ambiguous'])
+            resolved = resolve_taxa(proteins, cache, projects, options['catalogue'])
+            for protein in local['stored_proteins']:
+                records = [record(r['scaffold_id'], r['scaffold_length'], img_export_sequence_kind(r),
+                    dict(method='IMG_local_protein_metadata_export', row=r,
+                         source_directory=options['local_metadata_export']['protein_directory'],
+                         release=options['local_metadata_export']['release']),
+                    taxon=str(r['taxon_id'])) for r in local['matches'][protein]]
+                results[protein] = outcome(records)
+        unknown = [r for p,r in resolved.items() if p not in results and not r['taxon'] and r['reason'] != 'taxon_ambiguous']
         progress('local_taxa_resolved', unknown_taxa=len(unknown))
         if unknown:
             try:
@@ -280,6 +304,7 @@ def img(proteins, settings, client, cfg, sources):
             progress('taxon_discovery_finished')
         pending = []
         for p, row in resolved.items():
+            if p in results: continue
             if row['taxon']: pending.append(row)
             else: results[p] = outcome(reason=row['reason'], complete=False)
         mapper = ParallelBatchMapper(mapping_cfg, controls)
@@ -311,6 +336,18 @@ def img(proteins, settings, client, cfg, sources):
                 results[row['protein']] = outcome(records, failure(e), False)
         finally:
             mapper.close()
+        # Preserve an observed scaffold even if its length is absent and the
+        # established remote lookup could not fill it in.
+        for protein, rows in local['matches'].items():
+            if results.get(protein, {}).get('records'):
+                continue
+            records = [record(r['scaffold_id'], r['scaffold_length'], img_export_sequence_kind(r),
+                dict(method='IMG_local_protein_metadata_export', row=r,
+                     source_directory=options['local_metadata_export']['protein_directory'],
+                     release=options['local_metadata_export']['release']),
+                taxon=str(r['taxon_id'])) for r in rows]
+            prior = results.get(protein, {})
+            results[protein] = outcome(records, prior.get('reason') or 'full_contig_length_missing', False)
     finally:
         cache.close(); projects.db.close()
     return results
@@ -466,12 +503,17 @@ def worker(provider, proteins, cfg, sources, defaults, cache_root, scope, output
     delays = cfg['mapping_only'].get('batch_retry_delays_seconds', [])
     try:
         if provider == 'jgi' and settings and settings.get('enabled', True):
-            mapping = json.loads(Path(settings['config']).read_text())['mapping']
+            img_options = json.loads(Path(settings['config']).read_text())
+            mapping = img_options['mapping']
             for key in ('mapping_batch_size', 'mapping_workers'):
                 if type(mapping[key]) is not int or mapping[key] < 1:
                     raise ValueError('IMG ' + key + ' must be a positive integer')
             # One provider window must feed all configured HTTP batch workers.
             size = mapping['mapping_batch_size'] * mapping['mapping_workers']
+            # One scan across the requested set avoids rereading the 511-GiB
+            # export for each HTTP window; the remote mapper still batches.
+            if img_options.get('local_metadata_export'):
+                size = max(1, len(proteins))
             delays = cfg['mapping_only'].get('batch_retry_delays_seconds',
                 mapping.get('retry_delays_seconds', defaults['img_request_retry.py']['retry_delays_seconds']))
         if not isinstance(delays, (list, tuple)) or any(type(v) not in (int,float) or v < 0 for v in delays):

@@ -1,5 +1,10 @@
 # IMG/M: batch protein-to-scaffold mapping and full-contig retrieval
 
+For the optional local public IMG protein-to-scaffold metadata export, its
+configuration and limitations, see [local IMG export](img-local-metadata.md).
+The export supplies mappings, not nucleotide sequence: the existing full
+scaffold cache and remote IMG retrieval remain the sequence sources.
+
 ## Credentials for JGI project files
 
 Sign in at the [JGI Data Portal](https://data.jgi.doe.gov/). Pass the private

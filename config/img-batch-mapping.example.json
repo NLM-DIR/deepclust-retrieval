@@ -19,6 +19,13 @@
   "request_log": "/absolute/path/job/request_events.jsonl",
   "mapping_cache": "/absolute/path/shared/IMG_cache/protein_contig_mappings.sqlite",
   "mapping_cache_timeout_seconds": 30,
+  "local_metadata_export": {
+    "protein_directory": "/ABS/IMG_EXPORT/proteins",
+    "samples_parquet": "/ABS/IMG_EXPORT/samples.parquet",
+    "release": "EXPLICIT_IMG_EXPORT_RELEASE",
+    "batch_rows": 65536,
+    "use_threads": false
+  },
   "read_mapping_cache": true,
   "mapping_method": "expanded_table",
   "mapping_batch_size": 50,

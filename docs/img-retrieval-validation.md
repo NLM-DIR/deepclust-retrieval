@@ -6,6 +6,26 @@ date: "1 December 2026"
 
 # Scope and outcome
 
+## Local IMG metadata export mapping (10 December 2026)
+
+`test_img_local_metadata.py` uses an in-memory Arrow dataset and mapping cache;
+one direct-entry-point fixture also uses an explicitly configured VAST scratch
+directory. Seven automated cases passed: exact native-ID matching while
+preserving the original input ID, an explicit input native ID, disambiguation
+by known taxon, refusal to cache ambiguous taxa or missing/conflicting lengths,
+metadata-only and direct mapper results without an online lookup, and fallback
+to the prior mapper when a local scaffold length is missing. Two existing
+tests also passed: the IMG taxon/index ambiguity test and the metadata-only
+invalid-length test. The fixtures did not download nucleotide sequences or
+perform data-integrity checks. They do not establish performance or coverage
+on the full 511-GiB export, and they do not validate remote IMG retrieval.
+
+A separate exact-ID lookup read one already-downloaded export Parquet file.
+`JGI24215J29973_10000032` resolved to taxon `3300002345`, scaffold
+`JGI24215J29973_1000003`, length 981 nt, coordinates 832–957 on the plus
+strand. This demonstrates a local metadata lookup for one record; it is not a
+full-export scan, performance benchmark, sequence download, or integrity check.
+
 After relocating the command-line scripts, the path-registry checks passed and the eight commands with a help option ran from outside the checkout. The original extraction script has no help mode, so it was preserved without running an extraction. A broad fixture run was stopped after it started using system temporary space; the full suite was not completed.
 
 The compressed assembly cache is tested with two simultaneous readers, distinct

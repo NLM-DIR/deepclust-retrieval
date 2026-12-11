@@ -371,12 +371,16 @@ Results and the live-probe receipts are recorded under
 separate from production retrieval counts until integrated.
 
 `map_img_requested_proteins.py --config /absolute/job.json` is the primary
-known-taxon mapper: Expanded Gene List HTML → paginated JSON, 50 proteins per
-batch and three concurrent batches in the verified configuration. It reuses
+known-taxon mapper. When explicitly configured, it first resolves exact IDs
+against the local IMG metadata export; unresolved records use Expanded Gene
+List HTML → paginated JSON. The documented HTTP configuration uses 50 proteins
+per batch and three concurrent batches. The mapper reuses
 the permanent relationship cache, skips and reports unmappable proteins, and resumes
 with `--resume`. It modifies neither cart and does not download DNA. See the
 [current procedure](../../docs/img-scaffold-retrieval.md) and
 [complete external configuration](../../config/img-batch-mapping.example.json).
+The [local export guide](../../docs/img-local-metadata.md) describes coverage,
+null lengths and the remaining remote nucleotide retrieval step.
 
 Project acquisition now stops at verified source files. Bundle extraction and
 ranked/restoration workers do not initiate gene indexing. The retained

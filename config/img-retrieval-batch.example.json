@@ -8,6 +8,13 @@
   "project_cache": "/ABS/IMG_CACHE",
   "catalogue": "/ABS/IMG_CACHE/catalogue/metadata.sqlite",
   "metadata_directory": "/ABS/IMG_CACHE/scaffolds/metadata",
+  "local_metadata_export": {
+    "protein_directory": "/ABS/IMG_EXPORT/proteins",
+    "samples_parquet": "/ABS/IMG_EXPORT/samples.parquet",
+    "release": "EXPLICIT_IMG_EXPORT_RELEASE",
+    "batch_rows": 65536,
+    "use_threads": false
+  },
   "cache_timeout_seconds": 30,
   "prior_exports": [
     {

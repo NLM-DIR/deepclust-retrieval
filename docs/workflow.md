@@ -162,7 +162,7 @@ for validation or retained in the mapping report.
 
 | Adapter | Mapping and full-length source | Limits |
 |---|---|---|
-| IMG/M | Permanent mapping cache; automatic exact Gene ID search if the taxon is absent; expanded-table metadata and paginated JSON | Browser authentication required for uncached lookups; taxon ambiguity remains unresolved |
+| IMG/M | Permanent mapping cache; optional local IMG protein metadata export; automatic exact Gene ID search and expanded-table metadata for unresolved records | The export covers public unrestricted metagenome, metatranscriptome and combined-assembly datasets only. Browser authentication remains necessary for unresolved remote lookups; taxon ambiguity remains unresolved. |
 | AGNOSTOS, GTDB-derived IDs | Exact versioned nucleotide accession encoded in the protein ID, checked against NCBI nuccore ESummary | Other AGNOSTOS source namespaces need another metadata adapter; no newer accession version is substituted |
 | NR | Public IPG/coded-by/ELink first; configured internal ID links second; public ESummary and internal full-record lengths | Internal mapping supports versioned WP accessions; public-only operation must be explicitly configured |
 | MGnify | Two-table SQLite after publication; existing selected-occurrence cache and protein API fallback | Current SQLite integrity/publication pending. API-only parents may lack full lengths; historical recovery remains separate |
@@ -173,6 +173,10 @@ SQLite route once its publication receipt is complete, with `sqlite_index` and
 `sqlite_cache_kib` configured explicitly. The current copy is on VAST and has
 supported direct batch analyses, but full integrity/publication checks are pending.
 See [database structure](mgnify-database-structure.md) for the exact state and SQL.
+
+For IMG, configure `local_metadata_export` in the IMG batch configuration
+referenced by the JGI provider. See [local IMG export](img-local-metadata.md)
+for the exact fields, snapshot coverage, batching and sequence-retrieval limits.
 
 The original occurrence Parquet and older protein/block index are not the
 current local lookup route. `prepare_metadata` remains an optional selected-ID

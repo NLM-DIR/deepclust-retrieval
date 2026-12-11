@@ -210,12 +210,21 @@ def run(cfg):
             with work:work.execute('insert or replace into failures values (?,?,?)',(key,reason,now()))
         def links():
             data=defaultdict(dict)
-            for r in mappings.db.execute('select * from relationships where quality="verified" and kind="original_scaffold"'):
-                if r['protein'] in proteins:data[r['protein']][(r['taxon'],r['contig'],r['length'])]=dict(r)
+            for protein in proteins:
+                for r in mappings.db.execute('select * from relationships where provider=? and protein=? and quality="verified" and kind="original_scaffold"',('IMG',protein)):
+                    data[protein][(r['taxon'],r['contig'],r['length'])]=dict(r)
             return data
         try:
             import_exports(cfg['prior_exports'],proteins,mappings,sequences,report,cfg['progress_interval'])
             existing=links();taxa=resolve_taxa(proteins,mappings,projects,cfg['catalogue'])
+            if cfg.get('local_metadata_export'):
+                from scripts.deepclust.providers.img.img_local_metadata import cache_export_mappings
+                pending_local=proteins-set(existing)
+                report('local_export_mapping',mapping_pending=len(pending_local))
+                local=cache_export_mappings(pending_local,taxa,mappings,cfg['local_metadata_export'])
+                report('local_export_mapping_finished',local_matched_proteins=len(local['matches']),
+                    local_stored_proteins=local['stored'],local_ambiguous_proteins=local['ambiguous'])
+                existing=links();taxa=resolve_taxa(proteins,mappings,projects,cfg['catalogue'])
             settings=json.loads(Path(cfg['mapping']['source_settings']).read_text())['img_scaffold_retrieval.py']['queries']
             unknown=[taxa[p] for p in sorted(proteins-set(existing))
                      if not taxa[p]['taxon'] and taxa[p]['reason']!='taxon_ambiguous']

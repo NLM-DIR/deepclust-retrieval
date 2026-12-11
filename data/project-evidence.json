@@ -2,6 +2,14 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "IMG_local_export_mapping_20261210": {
+      "scope": "Local public IMG protein-to-scaffold metadata lookup; no nucleotide retrieval",
+      "fixture": "In-memory Arrow dataset with exact, ambiguous, missing-length and conflicting-length protein records; in-memory mapping cache and a direct-entry-point fixture on configured VAST scratch",
+      "new_fixture_tests": {"executed": 7, "passed": 7},
+      "existing_tests": ["IMG taxon/index ambiguity: passed", "metadata-only invalid lengths: passed"],
+      "local_export_lookup": {"protein": "JGI24215J29973_10000032", "taxon": "3300002345", "scaffold": "JGI24215J29973_1000003", "length": 981, "coordinates": "832-957", "strand": "+", "scope": "one downloaded Parquet file"},
+      "limits": "No full-export mapping benchmark, remote IMG test, nucleotide retrieval or data-integrity check was performed."
+    },
     "hmm_cleanup_fixture_20261207": {"scope":"Synthetic one-shard cleanup; not full-run performance", "cleanup_tests":2, "cleanup_result":"passed", "layout_suite_result":"failed on ten pre-existing unregistered helpers unrelated to cleanup", "sha256":{"cleanup_hmm_run.py":"49443221c2a4f3b1665a409d60e408cd2f5a1d934b174ea4e370ca0560a01720","test_hmm_cleanup.py":"09ffc632623bb13f6b5174bc1132482b533e425706b36927a80c4d878303a02d"}},
     "raw_hmmsearch_multimodel_parquet_fixture_20261207": {"scope":"Synthetic raw HMMER extraction and two-model Parquet member-search fixture; not a production run", "tests":"tests.test_hit_expansion_columns, tests.test_hmm_shards, tests.test_hmm_cluster_members", "cases":21, "result":"passed", "settings":{"E":0.01,"domE":0.01,"Z":8,"domZ":8}, "sha256":{"search_hmm_shards.py":"390720ce59f81565a509e47db59f22bb524fed0af3b6ac15a851d040066a8725","LOGAN.expand_diamond_hit_clusters.py":"ce3056bbf5faaa2b382a930cbd795ce5910401d286eacb753c5fd295684b71ff","test_hmm_shards.py":"1d972dfa1acf00f8cf856ff2d77da7ef6bd402e4ba4849df983c9daa3f69c36f","test_hit_expansion_columns.py":"a58fc401f987f6c0282f828cb26faad971443f641d20bcd2c68825eaf635d2d0"}},
     "test_inventory_20261201": {"scope": "DeepClust checkout after test cleanup", "modules": 88, "methods": 303, "discovered_cases": 306, "discovery_errors": 0, "removed_methods_since_previous_commit": 149, "full_suite_completed_after_cleanup": false},

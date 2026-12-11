@@ -241,6 +241,7 @@ Frozen running-job copies, manifests and historical receipts are not rewritten. 
 | [img_file_selection.py](../scripts/deepclust/providers/img/img_file_selection.py) | Select CDS annotations and matching full assemblies before considering readiness. |
 | [img_html_table.py](../scripts/deepclust/providers/img/img_html_table.py) | Read IMG paginated JSON tables from their HTML data-source controls. |
 | [img_mapping_cache.py](../scripts/deepclust/providers/img/img_mapping_cache.py) | Permanent, provenance-preserving IMG protein-to-nucleotide relationships. |
+| [img_local_metadata.py](../scripts/deepclust/providers/img/img_local_metadata.py) | Batch exact-ID lookups in the configured IMG export and cache unambiguous protein-to-scaffold relationships. |
 | [img_missing_fasta.py](../scripts/deepclust/providers/img/img_missing_fasta.py) | Durable reports for explicit per-scaffold missing-FASTA provider responses. |
 | [img_parallel_mapping.py](../scripts/deepclust/providers/img/img_parallel_mapping.py) | Bounded read-only IMG mapping with independent HTTP sessions per thread. |
 | [img_project_cache.py](../scripts/deepclust/providers/img/img_project_cache.py) | Persistent IMG project/file cache; downloaded content is checksum-addressed. |
