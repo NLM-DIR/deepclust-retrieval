@@ -8,6 +8,8 @@ For case 391, ESMFold predicted the 379-aa oyster hit `XP_062578651.1`. Mean con
 
 In case 412 a cellular kinase scored 468 bits against 103 bits for the viral kinase. Case **447** retains evidence of iridovirus similarity (76.6 bits, E = 4.82 × 10⁻¹³, 95% worm-fragment coverage).
 
+Of 693 cases, 4 have a stronger viral match, 686 have a stronger cellular match, and 3 remain unresolved. Identical query sequences were searched once; the counts include repeated segments and the original chromosome 7 control. The review uses a winning E-value ≤ 10 and requires the two strongest opposing alignments to overlap at least 50% of the shorter aligned worm interval when both groups are represented. At E ≤ 0.001, all four viral winners persist and 29 cellular winners fall below the evidence threshold. The viral leaders are cases 259, 342 (original control), 447 and 685. Case 259 leads by only 0.7 bits. Each row includes both scores, query and subject coordinates, the subject length, and the reason for its classification. [Download all 693 ClusteredNR case calls](clustered_nr_case_review.tsv)
+
 [Full report with all 693 sequence alignments (PDF)](../../reports/s_fiordicum_rt_assembly_comparison.pdf) · [All reference hits (compressed TSV)](../../reports/s_fiordicum_rt_all_viral_hits.tsv.gz)
 
 
