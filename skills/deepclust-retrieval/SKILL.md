@@ -7,7 +7,7 @@ Before running any workflow, first read the applicable skills and inspect and re
 
 Use only the target database the user explicitly names or approves for the current search. If the database is unspecified, ask which database to use and wait for the answer before running the search. Ask again before adding or substituting a database, including Swiss-Prot. Approval of an E-value or a request for the best possible annotation does not authorize a database choice.
 
-For every sequence search, ask the user for the E-value threshold unless they have explicitly provided it for that search. Never silently reuse an earlier threshold.
+Use the E-value the user specifies. If the user leaves it open, choose an E-value appropriate to the search and state the value and reason. Database selection still requires the user’s explicit approval.
 
 # DeepClust retrieval
 
