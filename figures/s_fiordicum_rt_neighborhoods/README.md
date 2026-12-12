@@ -15,6 +15,13 @@ Of 693 cases, 4 have a stronger viral match, 686 have a stronger cellular match,
 
 ## Case 458 in the periwinkle
 
+**The integrase-like gene is on periwinkle LG6 at 49,775,010–49,776,089 (+). No RT was detected in this 21,080-bp window** using the project’s 462-aa RT as a TBLASTN query (E ≤ 0.001). A more divergent RT could escape this single-query search. The RT in the fly Pol diagram below belongs to the fruit fly protein.
+
+![Periwinkle genomic map with the integrase-like gene labeled and no RT detected in the tested window.](case_458_periwinkle_neighborhood.png)
+
+The upstream region at 49,774,102–49,774,854 (−) matches residues 109–359 of the integrase-like protein (94.4% identity, E = 2.03 × 10⁻¹⁵⁸). This is an unannotated partial match. A nucleotide self-alignment pairs 49,769,489–49,774,804 with the reverse complement of 49,775,384–49,780,698 (99.91% identity over 5,316 alignment columns). The arms contain the oppositely oriented proteins KAK7097947.1 and KAK7097949.1, identical at 434 of 436 amino acid positions. Their function and the boundaries of any mobile element remain unresolved. [NCBI nucleotide interval](https://www.ncbi.nlm.nih.gov/nuccore/JBAMIC010000013.1?from=49765010&to=49786089)
+
+
 KAK7097948.1 is a **likely retrotransposon-related integrase** in the periwinkle genome. Its fold occurs in both retrotransposons and retroviruses; its evolutionary origin remains unresolved. Of the 135 periwinkle residues in the case 458 interval, 131 pair with the annotated integrase catalytic domain of fly transposon 412. None pair with its RT domain. The tracks use separate residue scales. The shaded band connects the endpoints of the Foldseek alignment. [UniProt domain annotations](https://www.uniprot.org/uniprotkb/P10394/entry) · [Foldseek alignments](https://search.foldseek.com/result/dS42WIjqNpI277GdptG0tUKPqAn_5UGSyicDzw/0)
 
 ![Fly Pol and periwinkle protein with their aligned intervals. The worm-matched segment overlaps fly integrase, while reverse transcriptase is outside the alignment.](case_458_periwinkle_integrase.png)
