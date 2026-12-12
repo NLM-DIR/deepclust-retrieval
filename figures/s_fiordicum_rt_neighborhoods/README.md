@@ -13,6 +13,12 @@ Of 693 cases, 4 have a stronger viral match, 686 have a stronger cellular match,
 [Full report with all 693 sequence alignments (PDF)](../../reports/s_fiordicum_rt_assembly_comparison.pdf) · [All reference hits (compressed TSV)](../../reports/s_fiordicum_rt_all_viral_hits.tsv.gz)
 
 
+## Case 458 in the periwinkle
+
+KAK7097948.1 is a **likely retrotransposon-related integrase** in the periwinkle genome. Its fold occurs in both retrotransposons and retroviruses; its evolutionary origin remains unresolved. Of the 135 periwinkle residues in the case 458 interval, 131 pair with the annotated integrase catalytic domain of fly transposon 412. None pair with its RT domain. The tracks use separate residue scales. The shaded band connects the endpoints of the Foldseek alignment. [UniProt domain annotations](https://www.uniprot.org/uniprotkb/P10394/entry) · [Foldseek alignments](https://search.foldseek.com/result/dS42WIjqNpI277GdptG0tUKPqAn_5UGSyicDzw/0)
+
+![Fly Pol and periwinkle protein with their aligned intervals. The worm-matched segment overlaps fly integrase, while reverse transcriptase is outside the alignment.](case_458_periwinkle_integrase.png)
+
 ## Primary chromosome 1
 
 - [Segments 1–16](primary_chromosome_1_001-016.png)
