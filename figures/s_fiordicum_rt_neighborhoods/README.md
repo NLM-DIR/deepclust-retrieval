@@ -1,6 +1,8 @@
 # Reverse transcriptase neighborhoods in *Siboglinum fiordicum*
 
-693 flanking segments across 475 RT neighborhoods had matches to viral reference proteins, including the chromosome 7 control. These counts describe sequence similarity. For example, case 412 is a likely host casein kinase and should be excluded from EVE rankings. The original chromosome 7 EVE (case 342) has independent viral L-polymerase domain evidence. Each panel gives the full BLASTX alignment to the highest-scoring viral reference for its segment. The arrows show the focal RT and the aligned flank as separate genomic features.
+The original BLASTX screen selected 693 segments near 475 reverse-transcriptase loci because each aligned to a protein labeled viral in Swiss-Prot. The counts include the chromosome 7 control (case 342), which has independent L-polymerase domain evidence. The panels document those alignments. The screen did not establish viral ancestry for the other segments or show that the neighboring RT integrated them.
+
+Cases **391** and **412** are excluded from the viral candidate list. In case 391 the closest ClusteredNR match was an oyster nuclease-like protein (176.8 bits), well above the Swiss-Prot baculovirus hit (50.4 bits). All 140 member records of the top 100 reported clusters were assigned to animals. In case 412 a cellular kinase scored 468 bits against 103 bits for the viral kinase. Case **447** retains evidence of iridovirus similarity (76.6 bits, E = 4.82 × 10⁻¹³, 95% worm-fragment coverage).
 
 [Full report with all 693 sequence alignments (PDF)](../../reports/s_fiordicum_rt_assembly_comparison.pdf) · [All reference hits (compressed TSV)](../../reports/s_fiordicum_rt_all_viral_hits.tsv.gz)
 
