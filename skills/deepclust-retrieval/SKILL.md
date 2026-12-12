@@ -5,6 +5,10 @@ description: Find DeepClust clusters, retrieve protein clusters and nucleotide c
 
 Before running any workflow, first read the applicable skills and inspect and reuse the existing scripts and documented procedures.
 
+Use only the target database the user explicitly names or approves for the current search. If the database is unspecified, ask which database to use and wait for the answer before running the search. Ask again before adding or substituting a database, including Swiss-Prot. Approval of an E-value or a request for the best possible annotation does not authorize a database choice.
+
+For every sequence search, ask the user for the E-value threshold unless they have explicitly provided it for that search. Never silently reuse an earlier threshold.
+
 # DeepClust retrieval
 
 Do not run integrity checks unless the user explicitly requests them. Downloading
