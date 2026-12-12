@@ -316,8 +316,7 @@ directory. Its consolidated export is at the configured IMG output, while the
 other source workers retain their documented per-provider output contracts.
 
 Use the source-specific memo and matching release. NR supports internal mapping
-with public fallbacks. IMG uses the verified **Expanded Gene List → JSON table** batch route for
-known-taxon proteins, with saved relationships checked first. Use
+with public fallbacks. IMG uses the configured local JGI protein export for exact native-ID mappings. The **Expanded Gene List → JSON table** is the online fallback for unresolved known-taxon records. Use
 `map_img_requested_proteins.py` with the
 [external configuration example](../config/img-batch-mapping.example.json):
 50 proteins per batch and three concurrent batches were verified. Unmappable

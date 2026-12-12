@@ -59,7 +59,7 @@ a successful one-protein example is not sufficient. Follow the
 
 ## Check IMG connections first
 
-Before mapping/downloading, check the intended IMG browser route with the saved
+Before sending a remote mapping or scaffold request, check the intended IMG browser route with the saved
 cookie jar and validate its returned content. Use the existing `ImgWeb` client;
 inspect sanitized response diagnostics if it reports a parser/identity error.
 Do not equate HTTP 200 with authentication: IMG can return JavaScript that
@@ -121,7 +121,7 @@ continuing; do not silently allow uncontrolled proliferation.
 
 Start with the maintained retrieval entry points; do not replace them with
 ad hoc cache-only SQL checks. `scripts/deepclust/retrieval/retrieve_nucleotides.py` dispatches protein IDs;
-`retrieve_img_batch.py` combines common caches, online mapping and full-scaffold
+`retrieve_img_batch.py` combines common caches, the configured Parquet export, online fallback and full-scaffold
 retrieval. `map_img_requested_proteins.py` obtains scaffold IDs and lengths from
 IMG for known-taxon proteins. For missing project metadata,
 `jgi_download_metadata.py` queries the JGI Data Portal and saves its inventory;
@@ -135,7 +135,7 @@ claim it performed an online lookup when it stopped at local taxon resolution.
 
 For an explicitly requested IMG protein/hit table, use the resumable
 `retrieve_img_batch.py` driver and `config/img-retrieval-batch.example.json`.
-It joins verified prior exports and both common caches with online mapping and
+It joins verified prior exports and both common caches with local export mapping, online fallback and
 direct downloads. Preserve all original columns/rows and report every unresolved
 protein or occurrence. Full completion of a scaffold queue does not mean every
 input protein has a mapped scaffold. Read the memo for current coverage and limits.
@@ -143,7 +143,7 @@ input protein has a mapped scaffold. Read the memo for current coverage and limi
 ## Automatic discovery when the taxon is missing
 
 Use `retrieve_img_batch.py` (also dispatched by `scripts/deepclust/retrieval/retrieve_nucleotides.py`).
-Composite Ga/J identifiers first use the indexed public GOLD catalogue to obtain
+For missing taxa still unresolved after the configured local export, composite Ga/J identifiers use the indexed public GOLD catalogue to obtain
 candidate taxa; exact unchanged gene-detail identity and taxon must verify each
 candidate before caching. Other missing cached taxa trigger authenticated IMG
 Gene ID search, exact returned-ID
@@ -152,9 +152,11 @@ scaffold mapper runs. No-match, ambiguity and service failures remain distinct.
 The standalone mapper still requires a known taxon. Read the automatic-discovery
 section of the IMG memo for the query, provenance and validation contract.
 
-## Current primary mapping method
+## Local protein metadata and online fallback
 
-For explicit IMG proteins with known native IDs and taxa, use the verified
+Use the installed JGI protein Parquet export through `local_metadata_export`. The unified mapping driver reuses verified cache links and scans the export for outstanding native IDs. Local lookup needs no IMG browser session. Keep the exact supplied ID, observed taxon, original scaffold, length and provenance. [Installation and mapper configuration](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/img-local-metadata.md).
+
+For records still unresolved locally with known native IDs and taxa, use the configured
 **Expanded Gene List → paginated JSON table** route in
 `map_img_requested_proteins.py`. The tested configuration is three concurrent
 batches of 50. Reuse the permanent mapping cache, skip/report proteins without a
@@ -236,8 +238,8 @@ batches are checkpointed even when another batch fails authentication.
 ## Scaffold identifiers and lengths only
 
 For a protein list requiring only parent identifiers and full scaffold lengths,
-use `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only`. Its IMG adapter calls the existing
-taxon discovery and expanded-table mapper, persists common mappings and exports
+use `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only`. Its IMG adapter checks verified relationships and configured Parquet records before remote
+taxon discovery and expanded-table mapping, persists common mappings and exports
 metadata without calling scaffold export/download code. Supply the same common
 IMG mapping/project/catalogue paths and browser settings. No sequence cache or
 FASTA output is needed for this mode.

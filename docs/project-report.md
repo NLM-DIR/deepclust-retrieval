@@ -1606,7 +1606,7 @@ A provider summary's retrieved-protein count means **at least one valid nucleoti
 | Provider / route | Occurrence selection and completeness boundary |
 |:--|:--|
 | NR | Current procedure queries public IPG first and then internal WP relationships, retaining their deduplicated union and all provenance. Earlier production counts used fallback mapping and are not an audited all-occurrence union. Internal mapping is WP-specific; request failures remain incomplete checks. |
-| IMG/M | Returns all complete locally indexed exact gene-to-contig/version relations. Other projects/versions outside the cache are not searched exhaustively. |
+| IMG/M | Returns verified locally indexed relations and exact original scaffold links from the configured JGI metadata export. Other projects/versions outside the cache are not searched exhaustively. |
 | IMG/VR | Uses all matching entries in the selected release's header index. Legacy/taxon/bin alternatives are labeled; candidate export was explicitly enabled for the recorded batch. |
 | MGnify | Completed-release lookup reads all listed occurrences per protein. Analysis queries follow links.next and select the first successful compatible analysis per location; exact ENA fallback preserves the original versioned parent. Partial outcomes retain failed-occurrence diagnostics. The final audit establishes all 56,306 pinned occurrences recovered for 41,343 mapped proteins; it does not cover other releases or the 7,882 absent accessions. |
 | AGNOSTOS / MetaEuk / TOPAZ | Exact original source mapping within the selected source assets; success of the supplied parent relation is not a universal cross-database occurrence census. |
@@ -1671,11 +1671,10 @@ The complete suppressed list remains in machine-readable outputs, not this docum
 
 IMG retrieval starts from the native gene ID. Metagenome identifiers normally also require the **IMG taxon ID** and an unambiguous source project. A GOLD analysis label (`Ga...`), IMG taxon (`330...`), JGI analysis project and Data Portal file ID are different identifiers. A gene suffix must not be truncated or guessed to manufacture a scaffold ID.
 
-The current online batch table supplies the exact protein-to-scaffold relationship. Compatible cached GFF/FNA pairs can also supply that official relationship for requested IDs, without indexing unrelated genes. Exact scaffold headers locate the complete nucleotide record. Gene DNA/CDS-window exports are not full contigs.
+The configured 2026-12-09 JGI protein Parquet export supplies exact native-ID relationships, taxon, original scaffold, coordinates, strand and full length when available. The online batch table is available for unresolved records. [Installed export and configuration](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/img-local-metadata.md). Compatible cached GFF/FNA pairs can also supply that official relationship for requested IDs, without indexing unrelated genes. Exact scaffold headers locate the complete nucleotide record. Gene DNA/CDS-window exports are not full contigs.
 
 For protein IDs and scaffold lengths, use **`scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only`**.
-This single entry point discovers missing taxa and calls the existing parallel
-expanded-table mapper. The external IMG configuration supplies
+This entry point reuses verified mappings, scans the configured export for outstanding IDs, and uses taxon discovery and the configured remote mapper for remaining records. The external IMG configuration supplies
 `mapping_batch_size` and `mapping_workers`; each provider window feeds their
 product to the worker pool. The known-taxon entry point
 `map_img_requested_proteins.py` uses the same mapping implementation. Both reuse
@@ -1683,7 +1682,7 @@ permanent relationships, retain unresolved proteins with reasons, and leave the
 browser carts unchanged. Neither downloads nucleotide sequences in this mode.
 The earlier individual-page method is described in the appendix.
 
-The primary metadata route is Expanded Gene List followed by its actual
+The online metadata fallback is Expanded Gene List followed by its actual
 paginated JSON table. Live tests used batches of 50 with five and ten concurrent
 workers. The returned
 native ID, taxon, scaffold link and full length are checked; unmappable records

@@ -1,12 +1,12 @@
 # Source nucleotide retrieval capabilities
 
 Statuses below retain their provider-specific evidence dates; the IMG batch
-mapping/name-cache procedure was updated on 2026-11-13. They do not claim complete nucleotide coverage of each source.
+mapping/name-cache procedure was reviewed on 2026-12-12. They do not claim complete nucleotide coverage of each source.
 
 | Source | Verified route | Remaining limits |
 |---|---|---|
 | NR | Public IPG first, then internal protein-to-nucleotide relationships; union of both; cached/internal full-record fetch then public nuccore fallback | Explicit reasons for truly missing or failed links; suppressed public WP records can retain internal links |
-| IMG/M | [Expanded Gene List → JSON batch mapping](img-scaffold-retrieval.md), permanent relationships, cached full records and selected-scaffold DNA export | Requires native IDs and known taxa; absent/legacy records are skipped and reported. Mapping is separate from nucleotide download; authentication and file availability can still block retrieval. |
+| IMG/M | [Local JGI Parquet export](img-local-metadata.md) and shared verified mappings; [IMG/MER fallback and full-scaffold export](img-scaffold-retrieval.md) | An unambiguous export row can supply the taxon. Unresolved records follow the configured fallback. Mapping is separate from nucleotide download; authentication and file availability can still block retrieval. |
 | MGnify | Full release occurrence Parquet, assembly/analysis mapping, exact source contig | v5 individual-contig endpoint; v4.1 processed assembly download; current-release misses have a completed historical assembly-link investigation; exact legacy gene-to-contig recovery remains unresolved |
 | TOPAZ | Public OSF original MAG GFF/FNA/FAA; exact gene IDs and original parent records | Both example proteins resolved; general source-MAG discovery is not fully automated |
 | MetaEuk | Original 2019_11 Tara nucleotide catalogue, exact encoded source scaffold | Source and release identity must be preserved |

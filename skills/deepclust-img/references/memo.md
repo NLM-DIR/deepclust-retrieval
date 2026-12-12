@@ -1,5 +1,15 @@
 # IMG/M: current batch mapping and full-contig retrieval
 
+The 2026-12-09 public unrestricted IMG metagenome, metatranscriptome and
+combined-assembly metadata export is available under the configured IMG cache.
+When `local_metadata_export` is explicitly supplied, the current batch and
+metadata-only entry points scan exact requested native protein IDs once, cache
+unambiguous original scaffold relationships with source provenance, and retain
+existing remote lookup for unresolved mappings. Missing scaffold lengths and
+ambiguous taxa do not become complete local mappings. The export contains no DNA
+sequences: retain the existing cached and remote full-scaffold sequence route.
+See the [export guide](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/img-local-metadata.md) and [configuration example](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/config/img-retrieval-batch.example.json).
+
 Shared project objects are addressed through `cache.sqlite` and `project_files`;
 project-file links are not created. Job inputs, plans, transfer results and logs
 live in the configured search output. Do not create links in the cache.
@@ -85,7 +95,7 @@ implementation decision as a user request.
 
 ## Automatic discovery when the taxon is missing
 
-`retrieve_img_batch.py` now resolves a requested protein with no cached taxon
+`retrieve_img_batch.py` can resolve a requested protein still missing its taxon after local lookup
 through IMG Gene ID search before invoking the existing expanded-table mapper.
 It first checks the authenticated IMG/MER page, submits the documented
 `GeneSearch` / `quickSearch` form with `g.gene_oid_list`, and reads all pages of
@@ -126,7 +136,9 @@ Model-length plotting accepts a completed mapping report with unresolved inputs
 and plots only verified positive lengths. Missing proteins remain counted and
 reported; they do not abort every model's figure.
 
-Use the cart-independent **Expanded Gene List → paginated JSON table** route
+Use the configured 2026-12-09 JGI Parquet export for local protein-to-scaffold mapping. See the [installed export guide](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/img-local-metadata.md) for exact keys, taxon conflicts, missing lengths, cache provenance and examples. The shared sequence cache and remote full-scaffold export supply DNA.
+
+For unresolved mappings use the cart-independent **Expanded Gene List → paginated JSON table** route
 for requested IMG proteins whose exact native ID and taxon are known.
 `map_img_requested_proteins.py --config /absolute/job.json` implements it;
 `--resume` continues checkpoints. The verified production configuration uses

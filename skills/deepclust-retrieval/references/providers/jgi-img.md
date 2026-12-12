@@ -6,6 +6,8 @@ downloads. The user selected the persistent cache location below.
 
 ## Full-contig retrieval
 
+For protein-to-scaffold IDs, set `local_metadata_export` in the IMG batch configuration. The shared `providers/img/img_local_metadata.py` reader uses exact native IDs and taxon context, and caches unambiguous scaffold relationships with known lengths. Keep the online IMG/MER mapper as fallback. Metadata contains no DNA. [Installed Parquet and mapping examples](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/img-local-metadata.md).
+
 The requested workflow retrieves full original nucleotide contigs for TBLASTN.
 Keep source files, provider metadata, restoration records, full-contig exports and
 contig byte locations. Process the supplied protein IDs. Ask before an unspecified

@@ -28,9 +28,7 @@ for 54,651 of them. The protein Parquet footers report **54,296,647,870 protein
 records**, including 24,735,657 records without a scaffold length. These are
 record counts, not a deduplicated count of protein sequences. The sample table
 reports **29,395,966,143 assembled scaffolds** across 41,511 datasets; 13,456
-datasets have no scaffold count there, so this is not a complete total. The
-independent count of distinct taxon-scaffold identifiers represented in the
-protein table is not yet complete.
+datasets have no scaffold count there, so this is not a complete total. No deduplicated total of taxon/scaffold pairs is reported here.
 
 The 54,967 dataset rows comprise 42,921 metagenome analyses, 11,321
 metatranscriptome analyses and 725 combined assemblies. The sample table has
@@ -99,6 +97,8 @@ tables; it does not automatically assert an IMG/VR overlap.
 
 ## Configure and use
 
+For example, a recorded lookup mapped native protein `JGI24215J29973_10000032` to IMG taxon `3300002345`, original scaffold `JGI24215J29973_1000003` (981 nt), gene coordinates 832–957 (+). Use the taxon/scaffold pair to request the complete DNA. [Validation record](img-retrieval-validation.md#local-img-metadata-export-mapping-10-december-2026)
+
 Set `local_metadata_export` in the IMG batch configuration, with the fields
 shown in [the example](../config/img-retrieval-batch.example.json):
 
@@ -116,6 +116,8 @@ without the export. `retrieve_img_batch.py` and the `jgi` adapter of
 direct `map_img_requested_proteins.py` entry point accepts the same section in
 [its own configuration](../config/img-batch-mapping.example.json) and preserves
 the explicitly supplied `protein`, `native` and `taxon` identities.
+
+The unified adapter and full retrieval driver consult existing relationships to select records needing local lookup. The direct mapper tries the configured export for all remaining input rows at its checkpoint before constructing its fallback mapper. A missing or malformed configured export can stop the command; omitting the section explicitly selects the older pipeline.
 
 The adapter scans the export once for the requested batch of native IMG
 protein IDs, retaining each original input ID. Arrow can skip Parquet row

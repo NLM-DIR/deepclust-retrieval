@@ -1,7 +1,6 @@
 # IMG/M: batch protein-to-scaffold mapping and full-contig retrieval
 
-For the optional local public IMG protein-to-scaffold metadata export, its
-configuration and limitations, see [local IMG export](img-local-metadata.md).
+For this installation, configure the [local JGI Parquet export](img-local-metadata.md) in the IMG batch configuration. Exact native protein IDs resolve to IMG taxon and original scaffold IDs; a scaffold ID can be local to IMG. The archived mapping observations include coordinates, strand and release.
 The export supplies mappings, not nucleotide sequence: the existing full
 scaffold cache and remote IMG retrieval remain the sequence sources.
 
@@ -28,8 +27,7 @@ file requires a separate OAuth state file for renewal.
 ## One command for scaffold IDs and lengths
 
 Use `scripts/deepclust/retrieval/retrieve_nucleotides.py --mapping-only` with the protein list, shared cache,
-output path and external configuration. It performs missing-taxon discovery and
-scaffold mapping within one command. The IMG configuration's `mapping_workers`
+output path and external configuration. It reuses verified relationships and scans the configured Parquet export for unresolved IDs. For outstanding records it can discover missing taxa and request remote mappings. The IMG configuration's `mapping_workers`
 controls the existing parallel expanded-table mapper; `mapping_batch_size`
 controls proteins per request batch. The provider window is their product,
 so a 50-protein batch with five workers can map 250 proteins concurrently.
@@ -46,7 +44,7 @@ unresolved outcomes. Exhausted retries are logged with their actual reason.
 
 ## Automatic discovery when the taxon is missing
 
-`retrieve_img_batch.py` now resolves a requested protein with no cached taxon
+`retrieve_img_batch.py` can resolve a requested protein still missing its taxon after local lookup
 through IMG Gene ID search before invoking the existing expanded-table mapper.
 It first checks the authenticated IMG/MER page, submits the documented
 `GeneSearch` / `quickSearch` form with `g.gene_oid_list`, and reads all pages of
@@ -93,7 +91,7 @@ the replacement database is built beside the old one and published after success
 Project-type counts and coverage limits are in the IMG topic PDF and canonical
 project report. Metadata-only exports distinguish confirmed transcript contigs.
 
-## Current method: Expanded Gene List followed by its JSON table
+## Online fallback: Expanded Gene List followed by its JSON table
 
 Use `map_img_requested_proteins.py --config /absolute/job.json` for an explicit
 list of IMG proteins with known taxon IDs. The verified configuration is **50
@@ -101,7 +99,7 @@ proteins per batch and three concurrent batches**. Each worker owns its own HTTP
 session and shared-cache connection. This mapping pass changes neither Gene Cart
 nor Scaffold Cart and does not download nucleotide sequences.
 
-The method makes two kinds of read-only request:
+With `local_metadata_export` configured, this direct mapper first scans the unprocessed input rows. Only rows without a usable result reach its configured fallback. The expanded-table fallback makes two kinds of read-only request:
 
 **First request:** build the expanded protein table from `main.cgi`, repeating
 `gene_oid` for every requested protein. Ask only for scaffold information:

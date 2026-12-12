@@ -1,5 +1,7 @@
 # Persistent caches, authentication and recovery
 
+IMG protein mappings can be repopulated from the [installed JGI metadata Parquet](img-local-metadata.md). Keep this provider snapshot separate from the verified mapping cache and full-scaffold sequence cache. An unresolved metadata lookup can use the configured IMG/MER fallback.
+
 ## Cached nucleotide FASTA
 
 Store sequence files in BGZF. Plain FASTA is a run output. Keep protein-to-contig
