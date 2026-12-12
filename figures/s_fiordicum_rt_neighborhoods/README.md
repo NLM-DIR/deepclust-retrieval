@@ -2,7 +2,7 @@
 
 693 flanking segments across 475 RT neighborhoods had matches to viral reference proteins, including the chromosome 7 control. Each panel gives the full BLASTX alignment to the highest-scoring viral reference for its segment. The arrows show the focal RT and the aligned flank as separate genomic features.
 
-[Full report](../../reports/s_fiordicum_rt_assembly_comparison.pdf) · [Alignment atlas (PDF)](../../reports/s_fiordicum_rt_case_atlas.pdf) · [All reference hits (compressed TSV)](../../reports/s_fiordicum_rt_all_viral_hits.tsv.gz)
+[Full report with all 693 sequence alignments (PDF)](../../reports/s_fiordicum_rt_assembly_comparison.pdf) · [All reference hits (compressed TSV)](../../reports/s_fiordicum_rt_all_viral_hits.tsv.gz)
 
 
 ## Primary chromosome 1
