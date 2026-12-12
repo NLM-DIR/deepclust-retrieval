@@ -1,6 +1,6 @@
 # Reverse transcriptase neighborhoods in *Siboglinum fiordicum*
 
-693 flanking segments across 475 RT neighborhoods had matches to viral reference proteins, including the chromosome 7 control. Each panel gives the full BLASTX alignment to the highest-scoring viral reference for its segment. The arrows show the focal RT and the aligned flank as separate genomic features.
+693 flanking segments across 475 RT neighborhoods had matches to viral reference proteins, including the chromosome 7 control. These counts describe sequence similarity. For example, case 412 is a likely host casein kinase and should be excluded from EVE rankings. The original chromosome 7 EVE (case 342) has independent viral L-polymerase domain evidence. Each panel gives the full BLASTX alignment to the highest-scoring viral reference for its segment. The arrows show the focal RT and the aligned flank as separate genomic features.
 
 [Full report with all 693 sequence alignments (PDF)](../../reports/s_fiordicum_rt_assembly_comparison.pdf) · [All reference hits (compressed TSV)](../../reports/s_fiordicum_rt_all_viral_hits.tsv.gz)
 
