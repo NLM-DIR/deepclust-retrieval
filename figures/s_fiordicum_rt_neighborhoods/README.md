@@ -13,6 +13,12 @@ Of 693 cases, 4 have a stronger viral match, 686 have a stronger cellular match,
 [Full report with all 693 sequence alignments (PDF)](../../reports/s_fiordicum_rt_assembly_comparison.pdf) · [All reference hits (compressed TSV)](../../reports/s_fiordicum_rt_all_viral_hits.tsv.gz)
 
 
+## Chromosome 7 comparison with *Spirobrachia grandis*
+
+[Open the interactive nucleotide alignment](https://raw.githack.com/NLM-DIR/deepclust-retrieval/main/figures/s_fiordicum_rt_neighborhoods/s_fiordicum_spirobrachia_alignment.html) · [Alignment coordinates (TSV)](s_fiordicum_spirobrachia_alignments.tsv)
+
+The 200,519-bp chromosome 7 interval produced 48 local DNA alignments against the primary *S. grandis* assembly. None crossed the 519-bp ORF. The nearest upstream match ended 77.2 kb before the ORF on the query and mapped to *S. grandis* chromosome 1. The nearest downstream match began 42.8 kb beyond the ORF and mapped to chromosome 5. The corresponding site remains unresolved. Select a match to see the two genomic intervals and their base-by-base alignment.
+
 ## Case 458 in the periwinkle
 
 **The integrase-like gene is on periwinkle LG6 at 49,775,010–49,776,089 (+). No RT was detected in this 21,080-bp window** using the project’s 462-aa RT as a TBLASTN query (E ≤ 0.001). A more divergent RT could escape this single-query search. The RT in the fly Pol diagram below belongs to the fruit fly protein.
