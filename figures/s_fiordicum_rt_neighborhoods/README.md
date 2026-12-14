@@ -32,6 +32,12 @@ KAK7097948.1 is a **likely retrotransposon-related integrase** in the periwinkle
 
 ![Fly Pol and periwinkle protein with their aligned intervals. The worm-matched segment overlaps fly integrase, while reverse transcriptase is outside the alignment.](case_458_periwinkle_integrase.png)
 
+## Clipping at the chromosome 7 EVE
+
+[Clipping histogram with the HiFi cutoff](chr7_eve_clipping_histogram.png) · [Six-run clipping counts](chr7_eve_clipping_distribution.tsv)
+
+The histogram covers regional primary alignments overlapping the 519-bp EVE in the original six runs. Whole-genome placement was checked for each candidate. For nonsplit HiFi alignments, allowing at most 60 clipped bases across both ends and at most 1% of read length retained 71 of 127 candidates. All 71 placed back at the EVE at MAPQ ≥30. Five additional HiFi candidates placed there at MAPQ ≥30 and fell outside this screen. The downloadable EVE BAMs include all reported alignment flags and clipping levels.
+
 ## Primary chromosome 1
 
 - [Segments 1–16](primary_chromosome_1_001-016.png)

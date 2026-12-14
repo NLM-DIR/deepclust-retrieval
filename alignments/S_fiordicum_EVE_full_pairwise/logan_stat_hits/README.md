@@ -28,7 +28,7 @@ absence from v1.0. A TBLASTN hit and predicted ORF are candidate evidence, not
 proof of function. See the [STAT method and its limitations](../../../docs/sra-stat-logan-hit-profiles.md)
 for the ranking, source and search details.
 
-- [Tree and query-projected alignment](query_anchored.tree.png)
+- [Current tree with these STAT entries and the later filtered additions](../logan_stat_evalue_lt1/query_anchored.tree.png)
 - [Newick tree](query_anchored.tree.nwk)
 - [Query-anchored alignment](query_anchored.a3m)
 - [Motif decisions for all 151 predicted proteins](motif_decisions.tsv)
