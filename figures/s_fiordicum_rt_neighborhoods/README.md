@@ -34,9 +34,16 @@ KAK7097948.1 is a **likely retrotransposon-related integrase** in the periwinkle
 
 ## Clipping at the chromosome 7 EVE
 
-[Clipping histogram with the HiFi cutoff](chr7_eve_clipping_histogram.png) · [Six-run clipping counts](chr7_eve_clipping_distribution.tsv)
+[Clipping histogram with the 60-bp cutoff for both technologies](chr7_eve_clipping_histogram.png) · [Six-run clipping counts](chr7_eve_clipping_distribution.tsv)
 
-The histogram covers regional primary alignments overlapping the 519-bp EVE in the original six runs. Whole-genome placement was checked for each candidate. For nonsplit HiFi alignments, allowing at most 60 clipped bases across both ends and at most 1% of read length retained 71 of 127 candidates. All 71 placed back at the EVE at MAPQ ≥30. Five additional HiFi candidates placed there at MAPQ ≥30 and fell outside this screen. The downloadable EVE BAMs include all reported alignment flags and clipping levels.
+For each regional primary alignment, sum soft- and hard-clipped bases at both ends. At most 60 clipped bases are allowed for both HiFi and Hi-C, regardless of read length. The histogram includes split-tagged primaries. A separate whole-genome placement check measures how many of the passing reads map back to the 519-bp EVE.
+
+| Technology | Regional candidates | Pass ≤60 bp | Passing reads with genome primary at EVE | Of those, MAPQ ≥30 | MAPQ ≥30 EVE reads excluded by clipping |
+|---|---:|---:|---:|---:|---:|
+| PacBio HiFi | 127 | 71 | 71 | 71 | 5 |
+| Hi-C | 1,384 | 954 | 954 | 953 | 102 |
+
+The histogram uses the original six runs for which the whole-genome placement comparison was performed. ERR14209167 is included under its BioProject, and its BioSample identifies *Elysia crispata*. The downloadable EVE BAMs include all reported clipping levels and alignment flags.
 
 ## Primary chromosome 1
 
