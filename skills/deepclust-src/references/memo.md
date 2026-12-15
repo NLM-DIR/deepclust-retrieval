@@ -167,13 +167,7 @@ need an explicit --token-file for restoration/download. Check --help for each to
 
 ## Authorized LOGAN candidate retrieval
 
-The existing `merc_logan_tblastn.py` supports SRC and MERC. It needs a TSV with
-protein_id and sequence, an explicit protein ID, shared cache and output paths.
-The source run is parsed from the accession; its numeric protein suffix is not
-used as a contig ID. Pass settings explicitly or via the external runtime config.
-Use `--verify-cache` to rehash cached database files. The shared BLAST cache is
-`${LOGAN_CACHE}/blast/`; retained candidate search outputs
-are under `${LOGAN_CACHE}/searches/`.
+For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. Use the source run parsed from an SRC or MERC accession and record the actual matched contig ID.
 
 On November 12 the user explicitly requested another SRC example. The existing
 script reused SRR5574344 for SRC_SRR5574344_352795, searched with the previous

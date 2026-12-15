@@ -5,6 +5,10 @@ description: "Retrieve source nucleotide records from MERC protein accessions in
 
 # MERC retrieval
 
+## Remote LOGAN retrieval
+
+For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output.
+
 ## Explicit actions; no silent changes
 
 The user explicitly requires: **“nothing silent - everything should be explicit.”**

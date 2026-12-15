@@ -7,6 +7,10 @@ Before running any workflow, first read the applicable skills and inspect and re
 
 # SRC retrieval
 
+## Remote LOGAN retrieval
+
+For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output.
+
 ## Explicit actions; no silent changes
 
 The user explicitly requires: **“nothing silent - everything should be explicit.”**
@@ -93,7 +97,7 @@ to this repository, and keep installed source memos synchronized.
 Read [the SRC procedure and investigation memo](references/memo.md) before acting.
 Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
-Current implementation boundary: LOGAN run presence checks and explicitly authorized same-run TBLASTN candidate searches are implemented. Use scripts/deepclust/providers/logan/merc_logan_tblastn.py for SRC or MERC, with a protein sequence table, explicit protein ID and common BLAST-cache/output paths. Reuse validated run databases and extract full contigs with blastdbcmd. Similarity candidates are not authoritative original protein-to-contig mappings.
+For SRC and MERC same-run TBLASTN, retain the full matched contig and label the result as a similarity candidate. Record the run accession, LOGAN release, query and search settings.
 
 For an authorized batch use `scripts/deepclust/providers/logan/search_logan_proteins.py` with an
 external configuration. It groups queries by run and supports parallel processes,

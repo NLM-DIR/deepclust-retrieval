@@ -11,6 +11,10 @@ Use the E-value the user specifies. If the user leaves it open, choose an E-valu
 
 # DeepClust retrieval
 
+## Remote LOGAN retrieval
+
+For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For LOGAN50 c1.0 protein IDs, pass `--stream` to `retrieve_logan50_contigs.py` with a fresh job-specific checkpoint. In this mode the required `--cache` argument is unused. For a whole-run search, process every contig in the selected remote run.
+
 Do not run integrity checks unless the user explicitly requests them. Downloading
 or processing data does not itself authorize an integrity check.
 

@@ -276,17 +276,9 @@ hit does not itself establish a member hit.
 
 These are large assets; availability of the representative archive does not imply that the full membership and protein stores are already local. Do not claim cluster expansion is complete until the needed mappings and sequences have actually been recovered. The [publisher's indexed lookup script](https://github.com/RolandFaure/zstd_block_compress/blob/master/query_zst.sh) shows the supported file interface; use the appropriate published index for each file.
 
-**Source contigs.** LOGAN50 protein IDs encode an SRA run, contig number and protein number. [`retrieve_logan50_contigs.py`](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py) groups exact IDs by run, uses the corresponding original **c1.0** contig collection, reuses or constructs the shared nucleotide BLAST database, and extracts full matching contigs with `blastdbcmd`. Do not substitute a same-named contig from the later `c/` assembly: its sequence and coordinates can differ. Keep the protein-to-contig relationship in the output; the FASTA alone does not represent every protein association.
+**Source contigs.** LOGAN50 protein IDs encode the run, contig and protein numbers. Fetch the original c1.0 run archive from LOGAN for a source-contig lookup. A later release can use different sequences and coordinates for the same contig number.
 
-When explicitly requested, the same script's `--stream` mode reads each original
-c1.0 compressed run archive over HTTPS and decompresses it as a stream. It saves
-only selected full contigs to a resumable SQLite checkpoint, then writes one FASTA
-and a protein-to-contig table. It checks source response length, selected IDs,
-and records the source ETag; it does not write the downloaded archive or build
-per-run databases. Supply `--cache`, `--checkpoint`, `--fasta`, and `--mapping`
-explicitly, and provide exact LOGAN protein IDs on standard input. This mode is
-for a user-authorized streaming retrieval; the default remains the shared BLAST
-cache workflow. A partially completed checkpoint is not a completed FASTA.
+Use [`retrieve_logan50_contigs.py`](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py) with `--stream` and the exact protein IDs on standard input. Set `--checkpoint`, `--fasta` and `--mapping` inside the job output. Start each new request with a fresh checkpoint. The CLI also requires `--cache`. In streaming mode that argument is unused and can point to the job directory. The script streams the remote archive, saves the full selected contigs and records their protein IDs. For a request to scan an entire run, search all contigs from the specified remote release and retain the matching full contigs.
 
 ## ClusteredNR and NR
 
