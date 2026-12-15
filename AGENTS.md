@@ -67,7 +67,7 @@ batch behavior and end-to-end performance; a single-ID test is insufficient.
 - The requested search is TBLASTN against full nucleotide contigs. Process only
   the supplied protein IDs. Preserve downloaded project files, provider metadata,
   restoration records, full-contig exports and contig-location data.
-- For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output.
+- For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results.
 - Read the relevant source memo before changes; document verified findings and
   source-specific limitations. Historical notes do not override this contract.
 - Keep secrets, cookies, token responses, database credentials, live caches and

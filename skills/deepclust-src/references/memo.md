@@ -167,7 +167,7 @@ need an explicit --token-file for restoration/download. Check --help for each to
 
 ## Authorized LOGAN candidate retrieval
 
-For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. Use the source run parsed from an SRC or MERC accession and record the actual matched contig ID.
+For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results. Use the source run parsed from an SRC or MERC accession and record the actual matched contig ID.
 
 On November 12 the user explicitly requested another SRC example. The existing
 script reused SRR5574344 for SRC_SRR5574344_352795, searched with the previous
