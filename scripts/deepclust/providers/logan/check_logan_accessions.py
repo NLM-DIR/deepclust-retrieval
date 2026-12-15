@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check SRA run presence in a local LOGAN catalogue and optional live S3 objects.
+"""Check live LOGAN contig and unitig objects or an explicitly supplied catalogue.
 
 This never downloads assemblies or maps protein sequences to LOGAN contigs.
 """
@@ -88,7 +88,7 @@ def run(args):
         if not runs:invalid.add(protein)
     if not input_count:raise ValueError('No input accessions')
     identity=dict(input=str((args.accessions or args.blast).resolve()),input_sha256=digest_file(args.accessions or args.blast),
-                  protein_column=column,fields=fields,catalogue=str(args.catalogue),verify_http=args.verify_http)
+                  protein_column=column,fields=fields,catalogue=str(args.catalogue) if args.catalogue is not None else None,verify_http=args.verify_http)
     manifest=args.output/'request.json'
     if args.output.exists() and any(args.output.iterdir()):
         if not args.resume or not manifest.exists() or json.loads(manifest.read_text())!=identity:
@@ -96,7 +96,9 @@ def run(args):
     args.output.mkdir(parents=True,exist_ok=True);write_json(manifest,identity)
     print(now(),'Checking',len(wanted),'unique SRA runs for',len(proteins),'protein/input IDs',flush=True)
     listed,method=scan_catalogue(args.catalogue,wanted)
-    print(now(),'Local LOGAN catalogue contains',len(listed),'/',len(wanted),'requested runs',flush=True)
+    catalogue_checked = method in ('local_catalogue_rg', 'local_catalogue_stream')
+    if catalogue_checked:
+        print(now(),'Local LOGAN catalogue contains',len(listed),'/',len(wanted),'requested runs',flush=True)
     checks_file=args.output/'http_checks.json'
     checks=json.loads(checks_file.read_text()) if args.resume and checks_file.exists() else {}
     if args.verify_http:
@@ -113,7 +115,7 @@ def run(args):
     run_rows={}
     for accession in sorted(wanted):
         pair=[checks[accession+'/'+kind] for kind in ['contigs','unitigs'] if accession+'/'+kind in checks]
-        row=dict(sra_accession=accession,local_catalogue_listed=accession in listed,logan_presence=presence(pair))
+        row=dict(sra_accession=accession,local_catalogue_listed=accession in listed if catalogue_checked else None,logan_presence=presence(pair))
         for kind in ['contigs','unitigs']:
             item=checks.get(accession+'/'+kind,{})
             row.update({kind+'_status':item.get('status','not_checked'),kind+'_bytes':item.get('bytes'),
@@ -134,9 +136,9 @@ def run(args):
                 row=run_rows[accession] if accession else dict(sra_accession='',logan_presence='no_sra_accession')
                 writer.writerow(dict(original,**{'logan_'+k:v for k,v in row.items()}))
                 if row.get('logan_presence')=='present':covered.add(protein)
-    stat=args.catalogue.stat() if args.catalogue.exists() else None
+    stat=args.catalogue.stat() if catalogue_checked else None
     summary=dict(updated=now(),input_rows=input_count,unique_input_ids=len(proteins),unique_sra_runs=len(wanted),
-                 catalogue_listed_runs=len(listed),live_present_runs=sum(r['logan_presence']=='present' for r in run_rows.values()),
+                 catalogue_listed_runs=len(listed) if catalogue_checked else None,live_present_runs=sum(r['logan_presence']=='present' for r in run_rows.values()),
                  live_not_found_runs=sum(r['logan_presence']=='not_found' for r in run_rows.values()),
                  live_unknown_runs=sum(r['logan_presence']=='unknown' for r in run_rows.values()),
                  contigs_available_runs=sum(r['contigs_status']=='available' for r in run_rows.values()),
@@ -155,10 +157,12 @@ def main():
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--accessions',type=Path);group.add_argument('--blast',type=Path)
     parser.add_argument('--protein-column',default=default_value(__file__, 'protein_column'));parser.add_argument('--headerless',action='store_true');parser.add_argument('--fields')
-    parser.add_argument('--catalogue',type=Path,required=True)
+    parser.add_argument('--catalogue',type=Path,help='Optional listing for an explicit snapshot comparison')
     parser.add_argument('--verify-http',action='store_true');parser.add_argument('--workers',type=int,default=default_value(__file__, 'workers'))
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--resume',action='store_true')
     args=parser.parse_args()
+    if args.catalogue is None and not args.verify_http:
+        parser.error('Choose --verify-http for live S3 checks or supply --catalogue for a snapshot')
     if not 1<=args.workers<=32:parser.error('workers must be from1 to32')
     run(args)
 

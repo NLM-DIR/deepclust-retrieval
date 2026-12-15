@@ -1,6 +1,6 @@
 ---
 name: logan-accession-presence
-description: Check whether SRA runs or SRA-derived protein accessions have LOGAN contig or unitig objects, using the local catalogue and optional live HTTP checks without downloading assemblies.
+description: Check whether SRA runs or SRA-derived protein accessions have LOGAN contig or unitig objects, using live S3 HEAD requests without downloading assemblies.
 ---
 
 # LOGAN accession presence
@@ -44,8 +44,7 @@ unexpectedly grows into thousands, stop the affected producer and ask before
 continuing; do not silently allow uncontrolled proliferation.
 
 Read [the procedure and evidence memo](references/memo.md).
-Reuse the local catalogue before acquiring metadata. Distinguish contig/unitig
-availability, old catalogue evidence, live404, forbidden access and network errors.
+Use the live S3 object checks for current availability. Supply a local catalogue only for an explicitly requested snapshot comparison. Report contig and unitig availability separately, distinguishing HTTP 404, forbidden access and network errors.
 Preserve input rows and report run and protein counts separately. Presence alone
 is not a protein-to-contig mapping. Update the memo after new verified findings.
 

@@ -45,8 +45,8 @@ Do not use a local-scratch database for a VAST performance comparison.
 ## First requirement: efficient batch processing
 
 Design and validate this workflow for thousands of protein IDs and scaffold
-sequences. Batch input/output, grouped provider requests, indexed lookups, shared
-cache reuse, bounded concurrency and resumable per-item errors are required;
+sequences. Group provider requests, bound concurrency, and record per-item errors.
+For LOGAN, group the queries by run and stream each run from the remote release;
 a successful one-protein example is not sufficient. Follow the
 [batch-first contract](../deepclust-retrieval/references/batch-protocol.md#first-requirement-efficient-batch-processing).
 
@@ -99,12 +99,7 @@ Use the shared [batch retrieval contract](../deepclust-retrieval/references/batc
 
 For SRC and MERC same-run TBLASTN, retain the full matched contig and label the result as a similarity candidate. Record the run accession, LOGAN release, query and search settings.
 
-For an authorized batch use `scripts/deepclust/providers/logan/search_logan_proteins.py` with an
-external configuration. It groups queries by run and supports parallel processes,
-common candidate SQLite storage, delayed retries and resume. The November 12
-SRC batch has explicit approval for the estimated 2,050 BLAST files plus discussed
-provenance/log handling. Delete owned LOGAN downloads after validated database
-construction and clean successful logs. This approval is specific to that batch.
+For a same-run SRC/MERC batch, use `scripts/deepclust/providers/logan/search_logan_proteins.py` with the streaming batch configuration. It groups queries by run and stores results and resume state in the job directory.
 
 For the current retrieval scope, select only proteins passing member-level
 E-value < 0.01 in either refined representative or fresh full DIAMOND search.
@@ -114,7 +109,7 @@ or substitute its representative's HSP score for a measured member alignment.
 Check the selection manifest before starting or resuming a batch. A stopped
 batch with different selection rules must not be resumed as the current scope.
 
-Reuse the documented cache and original release. Check live receipts before reporting status.
+Use the remote release for LOGAN. Check the job receipt before reporting status.
 For explicitly requested raw-read reconstruction, use `scripts/deepclust/search/assemble_sra_protein.py`
 and NCBI `saute_prot` as described in the memo. Require an explicit genetic code;
 retain complete graph/FASTA outputs as new assembly candidates. The installed

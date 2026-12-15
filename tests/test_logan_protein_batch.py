@@ -13,14 +13,12 @@ import tempfile
 import unittest
 
 REPO=Path(__file__).resolve().parents[1]
-from blast_fixture import install_taxonomy_fixture
 spec=importlib.util.spec_from_file_location('logan_batch',REPO/'scripts/deepclust/providers/logan/search_logan_proteins.py')
 batch=importlib.util.module_from_spec(spec);spec.loader.exec_module(batch)
 
 
-@unittest.skipUnless(all(shutil.which(x) for x in ['zstd','makeblastdb','blastdbcmd','blastdbcheck','tblastn']), 'BLAST tools required')
+@unittest.skipUnless(all(shutil.which(x) for x in ['curl','zstd','tblastn']), 'BLAST tools required')
 class LoganBatchTests(unittest.TestCase):
-    def setUp(self):install_taxonomy_fixture(self)
 
     def fixture(self,root,failed=False):
         rng=random.Random(31)
@@ -28,14 +26,16 @@ class LoganBatchTests(unittest.TestCase):
         aa='M'+''.join(rng.choice(list(codons)) for _ in range(119))
         dna='ACGTACGTACGT'+''.join(codons[a] for a in aa)+'TAACCGGTT'
         original=root/'source.fna';original.write_text('>ERR00001_7\n'+dna+'\n')
-        compressed=root/'source.zst';subprocess.run(['zstd','-q',str(original),'-o',str(compressed)],check=True)
+        run_dir=root/'ERR00001';run_dir.mkdir()
+        compressed=run_dir/'ERR00001.contigs.fa.zst';subprocess.run(['zstd','-q',str(original),'-o',str(compressed)],check=True)
         table=root/'proteins.tsv';table.write_text('protein_id\tsequence\nSRC_ERR00001_1\t'+aa+'*\nSRC_ERR00001_2\t'+aa[:50]+'*'+aa[50:]+'\nSRC_ERR00002_1\tMKKK\n'+('SRC_ERR00003_1\tMKKK\n' if failed else ''))
         presence=root/'presence.tsv';presence.write_text('sra_accession\tcontigs_status\tcontigs_bytes\nERR00001\tavailable\t1\nERR00002\tnot_found\t0\nERR00003\tavailable\t1\n')
         cfg=json.loads((REPO/'config/logan-protein-batch.example.json').read_text())
-        cfg.update(selection={'mode':'explicit_input'},proteins_tsv=str(table),presence_tsv=str(presence),cache=str(root/'cache'),mapping_cache=str(root/'candidates.sqlite'),output=str(root/'out'),
-                   sources_file=str(REPO/'scripts/deepclust/source_releases.json'),defaults_file=str(REPO/'scripts/deepclust/runtime_defaults.json'),
-                   workers=2,threads_per_worker=1,progress_seconds=1,run_attempts=2,run_retry_delay_seconds=0.01,tblastn=shutil.which('tblastn'),blastdbcmd=shutil.which('blastdbcmd'),
-                   existing_contigs={'ERR00001':str(compressed),'ERR00003':str(root/'missing.zst')})
+        sources=root/'sources.json'
+        sources.write_text(json.dumps({'merc_logan_tblastn.py':{'LOGAN_CONTIGS_BASE':root.as_uri()}}))
+        cfg.update(selection={'mode':'explicit_input'},proteins_tsv=str(table),presence_tsv=str(presence),output=str(root/'out'),
+                   sources_file=str(sources),defaults_file=str(REPO/'scripts/deepclust/runtime_defaults.json'),
+                   workers=2,threads_per_worker=1,progress_seconds=1,run_attempts=2,run_retry_delay_seconds=0.01,tblastn=shutil.which('tblastn'),curl=shutil.which('curl'),zstd=shutil.which('zstd'))
         config=root/'config.json';config.write_text(json.dumps(cfg))
         return cfg,config,compressed,dna
 
@@ -53,11 +53,9 @@ class LoganBatchTests(unittest.TestCase):
             self.assertEqual(summary['matching_full_contigs'],1)
             self.assertEqual(list(batch.fasta_records(root/'out/matching_full_contigs.fna'))[0][1],dna)
             self.assertTrue(compressed.exists())
-            self.assertFalse(list((root/'cache').rglob('*.fna')))
-            self.assertFalse(list((root/'cache').rglob('*.zst')))
-            self.assertFalse((root/'cache/ERR00001/makeblastdb.log').exists())
+            self.assertFalse((root/'cache').exists())
             self.assertFalse((root/'out/workers').exists())
-            with closing(sqlite3.connect(root/'candidates.sqlite')) as db:
+            with closing(sqlite3.connect(root/'out/results.sqlite')) as db:
                 self.assertEqual(db.execute('SELECT count(*) FROM proteins').fetchone()[0],3)
                 best=json.loads(db.execute('SELECT best FROM proteins WHERE protein="SRC_ERR00001_2"').fetchone()[0])
                 self.assertEqual(best['qlen'],'121')
@@ -73,7 +71,7 @@ class LoganBatchTests(unittest.TestCase):
             self.assertEqual(summary['runs'],{'complete':1,'failed':1})
             self.assertEqual(summary['proteins'],{'candidate_found':2,'run_failed':1,'unavailable':1})
             with (root/'out/unresolved.tsv').open() as f:missing={r['protein_id']:r for r in csv.DictReader(f,delimiter='\t')}
-            self.assertIn('missing.zst',missing['SRC_ERR00003_1']['reason'])
+            self.assertIn('ERR00003.contigs.fa.zst',missing['SRC_ERR00003_1']['reason'])
 
     def test_search_selection_excludes_weak_members_and_different_queries(self):
         with tempfile.TemporaryDirectory() as tmp:

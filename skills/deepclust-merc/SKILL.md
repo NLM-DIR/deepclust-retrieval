@@ -5,6 +5,8 @@ description: "Retrieve source nucleotide records from MERC protein accessions in
 
 # MERC retrieval
 
+Use `scripts/deepclust/providers/logan/merc_logan_tblastn.py` for one query or `search_logan_proteins.py` in the same directory for a batch. For each new LOGAN run search, stream the requested release from S3 through zstd into TBLASTN with `-subject -`. Check all three exit codes and save the full matching contigs, source IDs and alignments in the job output.
+
 ## Remote LOGAN retrieval
 
 For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results.
@@ -43,8 +45,8 @@ Do not use a local-scratch database for a VAST performance comparison.
 ## First requirement: efficient batch processing
 
 Design and validate this workflow for thousands of protein IDs and scaffold
-sequences. Batch input/output, grouped provider requests, indexed lookups, shared
-cache reuse, bounded concurrency and resumable per-item errors are required;
+sequences. Group provider requests, bound concurrency, and record per-item errors.
+For LOGAN, group the queries by run and stream each run from the remote release;
 a successful one-protein example is not sufficient. Follow the
 [batch-first contract](../deepclust-retrieval/references/batch-protocol.md#first-requirement-efficient-batch-processing).
 
@@ -97,7 +99,7 @@ Use the shared [batch retrieval contract](../deepclust-retrieval/references/batc
 
 Current implementation boundary: All10 source SRA runs for the example14 MERC proteins are present in LOGAN (9 contig,1 unitig-only). A protein-to-specific-LOGAN-record map is not yet established.
 
-Reuse the documented cache and original release. Check live receipts before reporting status.
+Use the remote release for LOGAN. Check the job receipt before reporting status.
 Preserve all BLAST rows and official identifier mappings. Do not replace full source records with CDS. The user authorized the documented one-protein same-run LOGAN TBLASTN trial; report similarity/coverage and distinguish candidates from exact matches. Record new verified steps and
 failed approaches in this source's memo and synchronize the installed and repository copies.
 

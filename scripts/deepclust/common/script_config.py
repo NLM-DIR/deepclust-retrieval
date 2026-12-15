@@ -34,8 +34,8 @@ def default_value(script,option):
     return _load('runtime_defaults.json',_option_path('--defaults-file'))[Path(script).name][option]
 
 
-def source_setting(script,key):
-    return _load('source_releases.json',_option_path('--sources-file'))[Path(script).name][key]
+def source_setting(script,key,*,overrides=None):
+    return _load('source_releases.json',overrides or _option_path('--sources-file'))[Path(script).name][key]
 
 
 def configuration_arguments(args):

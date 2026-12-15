@@ -14,6 +14,27 @@ FIELDS = ['qseqid', 'sseqid', 'pident', 'length', 'mismatch', 'gapopen',
           'qstart', 'qend', 'sstart', 'send', 'evalue', 'bitscore', 'qlen', 'slen', 'sframe']
 
 
+def stream_tblastn(url, cfg, command, hits, error):
+    """Run curl, zstd and TBLASTN as one pipeline and report every exit status."""
+    with subprocess.Popen([cfg['curl'], '--fail', '--location', '--silent', '--show-error',
+                           '--retry', str(cfg['retries']), '--max-time', str(cfg['download_timeout']), url],
+                          stdout=subprocess.PIPE, stderr=error) as fetch:
+        try:
+            with subprocess.Popen([cfg['zstd'], '-d', '-c'], stdin=fetch.stdout,
+                                  stdout=subprocess.PIPE, stderr=error) as decode:
+                fetch.stdout.close()
+                try:
+                    blast = subprocess.run(command, stdin=decode.stdout, stdout=hits, stderr=error)
+                finally:
+                    decode.stdout.close()
+        finally:
+            fetch.stdout.close()
+    codes = {'curl': fetch.returncode, 'zstd': decode.returncode, 'tblastn': blast.returncode}
+    if any(codes.values()):
+        raise RuntimeError(f'{url}: streaming pipeline failed: {codes}')
+    return codes
+
+
 def process_run(run, cfg, root):
     start = time.monotonic()
     out = root / run
@@ -26,17 +47,7 @@ def process_run(run, cfg, root):
            '-num_threads', str(cfg['threads_per_run']), '-outfmt', '6 ' + ' '.join(FIELDS)]
     hits_path = out / 'tblastn.tsv'
     with (out/'search.log').open('x') as error, hits_path.open('x') as hits:
-        fetch = subprocess.Popen([cfg['curl'], '--fail', '--location', '--silent', '--show-error',
-                                  '--retry', str(cfg['retries']), '--max-time', str(cfg['download_timeout']), url],
-                                 stdout=subprocess.PIPE, stderr=error)
-        decode = subprocess.Popen([cfg['zstd'], '-d', '-c'], stdin=fetch.stdout,
-                                  stdout=subprocess.PIPE, stderr=error)
-        fetch.stdout.close()
-        blast = subprocess.Popen(cmd, stdin=decode.stdout, stdout=hits, stderr=error)
-        decode.stdout.close()
-        blast_code = blast.wait(); decode_code = decode.wait(); fetch_code = fetch.wait()
-    if blast_code or decode_code or fetch_code:
-        raise RuntimeError(f'{run}: pipeline failed: curl={fetch_code}, zstd={decode_code}, tblastn={blast_code}')
+        stream_tblastn(url, cfg, cmd, hits, error)
     with hits_path.open() as handle:
         rows = list(csv.DictReader(handle, fieldnames=FIELDS, delimiter='\t'))
     wanted = {row['sseqid'] for row in rows}

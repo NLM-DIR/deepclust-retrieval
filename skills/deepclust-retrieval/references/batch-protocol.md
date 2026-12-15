@@ -152,7 +152,7 @@ metadata response as proof of a valid authenticated scaffold session.
 Follow the cache-miss rule in the retrieval skill: continue to the documented
 source access scripts when requested mappings, records or lengths are missing
 locally. Report a verified source result or actual remote/discovery blocker,
-not a cache miss as the final outcome. Save verified new data in common caches.
+not a cache miss as the final outcome. For LOGAN, save results in the job directory. Use the common provider cache where the other provider workflows require it.
 
 Select retrieval inputs using the user's stated search rule. For the current
 SRC LOGAN batch, a protein qualifies when its own E-value is strictly < 0.01
@@ -180,7 +180,7 @@ Numerical results and measured validation limits are maintained in the one
 - Similarity remapping requires task-specific authorization and stays labeled
   candidate evidence. The authorized SRC/MERC and HMP trials do not become
   original parent mappings automatically or authorize substitutions elsewhere.
-- Query persistent caches first. Pin release/file IDs, source URLs, size,
+- For providers other than LOGAN, query their applicable persistent caches first. Pin release/file IDs, source URLs, size,
   publisher checksums and local hashes. Reuse completed compatible indexes;
   do not infer readiness from a script's existence or sparse file size.
 - Use explicit job inputs, IDs, cache/output paths, executable paths and private
@@ -217,12 +217,7 @@ contig byte locations; do not create all-project gene indexes. The downstream
 search is TBLASTN against full contigs. Do not delete local IMG cache contents
 to address JGI staging failures.
 
-**LOGAN and authorized HMP assembly searches:** retain validated BLAST databases
-and provenance; stream construction without a decompressed full assembly FASTA.
-After successful construction/validation, delete owned temporary compressed
-inputs or the specifically named source authorized for removal. Extract full
-matching records from the database with blastdbcmd. Selected result FASTAs are
-outputs, not a retained whole-assembly cache.
+**LOGAN, including authorized HMP same-run searches.** For each new LOGAN run search, stream the requested release from S3 through zstd into TBLASTN with `-subject -`. Check all three exit codes and save the full matching contigs, source IDs and alignments in the job output.
 
 **AGNOSTOS full release:** retain inspected metadata and any verified nucleotide
 components according to the external retention policy. Discard inspected bundled

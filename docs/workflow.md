@@ -212,7 +212,7 @@ uses consolidated SQLite/log/report files, not a file per protein or request.
 `scripts/deepclust/providers/logan/search_logan_proteins.py` runs the same-run LOGAN approach in batches. It requires
 both protein IDs and AA sequences in a TSV and produces alignment candidates.
 Copy `config/logan-protein-batch.example.json` and supply a fresh LOGAN presence
-table, shared BLAST-cache path, common candidate SQLite path and output:
+table, the requested release configuration, tool paths and a fresh output directory.
 
 ```bash
 python scripts/deepclust/providers/logan/search_logan_proteins.py plan --config /path/to/logan-batch.json
@@ -230,20 +230,15 @@ and writes the actual `selected_proteins.tsv`. An omitted selection configuratio
 fails before downloads. `explicit_input` is available only as an explicit choice
 for an independently supplied protein list.
 
-Each process handles all queries from one source run. Existing databases are
-validated and reused. New downloaded assemblies are streamed from zstd into
-`makeblastdb`, validated, and retained as BLAST databases; owned compressed input
-is then deleted. No decompressed whole-assembly FASTA is retained. Successful
-logs can be removed with `delete_success_logs`. Database receipts and candidate
-evidence remain. Fixed worker scratch paths avoid per-protein output folders.
+Each process streams one remote run into TBLASTN for all its queries. For runs with
+hits, a second stream recovers the full matching contigs. The driver keeps those
+sequences and the per-run outcomes in `results.sqlite` inside the job directory.
+Use a fresh directory for a new search. An identical interrupted job can resume
+from its own completed runs.
 
 The script uppercases AA and preserves all stop symbols. E-value, SEG, target
 limit, worker count and threads are explicit configuration. No coverage filter is
-added. Matching full contigs are extracted with `blastdbcmd` and checked for
-identifier, length, alphabet and SHA-256. Similarity does not establish an original
-catalogue parent, even when a candidate alignment is exact.
-
-Common SQLite storage retains candidate links and run/protein outcomes. After all
+added. The driver records source identifiers, subject lengths and per-stage outcomes. A same-run hit is a candidate for the original parent, including when its alignment is exact. After all
 attempts, the driver exports `proteins.tsv`, `hits.tsv`, `unresolved.tsv`,
 `matching_full_contigs.fna` and `summary.json`. Unitig-only runs remain unavailable
 for this contig workflow. Failed runs get configured delayed retries while other

@@ -495,13 +495,12 @@ Run parameters and complete commands are saved with the run in
 `${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
 Older case notes are historical; consult `--help` for newly required arguments.
 
-The one-protein LOGAN driver is `merc_logan_tblastn.py`; pass `--proteins-tsv`,
-`--protein-id`, `--cache` and `--output`. It downloads at most the selected run,
-streams decompression into makeblastdb, validates the DB, deletes its owned
-compressed temporary input, and retains no full decompressed FASTA. Repeat queries
-reuse the shared DB without a network request and extract full hits with blastdbcmd.
-Results record alignment identity/coverage and per-stage wall timings; similar
-candidates are distinguished from full-length exact protein matches.
+For one protein, run [merc_logan_tblastn.py](providers/logan/merc_logan_tblastn.py) with
+`--proteins-tsv`, `--protein-id`, `--evalue` and `--output`. Supply
+`--sra-accession` if the identifier does not encode the run. It streams the
+configured S3 object through zstd into TBLASTN and records each exit status.
+On a hit, it streams the source again and writes `matching_full_contigs.fna`,
+`best_contig.fna` and the alignments in the job output.
 
 
 [agnostos_metadata.py](providers/agnostos/agnostos_metadata.py) caches and checksum-verifies the

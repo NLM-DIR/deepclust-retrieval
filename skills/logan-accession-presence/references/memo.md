@@ -42,9 +42,7 @@ python3 scripts/deepclust/providers/logan/check_logan_accessions.py --accessions
 python3 scripts/deepclust/providers/logan/check_logan_accessions.py --blast hits.tsv --protein-column member_id --verify-http --workers 8 --output new_presence_output
 ```
 
-The default catalogue is the existing1.6GB
-`${LOGAN_CATALOGUE}`. rg performs an exact-run
-boundary search in one pass; absent catalogue is allowed when using live checks.
+Use `--verify-http` alone for live checks. Supply `--catalogue` only to compare against a specified historical listing. An unchecked listing has no presence count.
 The filtered WGS/metagenome CSV is not a complete LOGAN availability catalogue and
 must not be used to declare arbitrary SRA runs missing. Neither a full11GB SRA
 annotation download nor assembly downloads are required for presence checks.
@@ -108,7 +106,7 @@ were preserved rather than rewritten. Code audit record is
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
---inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+--inventory,--release,--token-file; live LOGAN presence uses --verify-http; JGI workers
 need an explicit --token-file for restoration/download. Check --help for each tool.
 
 
@@ -125,7 +123,7 @@ No TBLASTN was run for HMP and no global HMP absence claim is justified.
 merc_logan_tblastn.py now accepts explicit --sra-accession for protein IDs without
 an encoded run; preserve the original protein accession and the authoritative
 SRS/run mapping separately. A supplied run conflicting with an embedded MERC/SRC
-run is rejected. Cached database reuse and input cleanup are unchanged. Evidence:
+run is rejected. The original trial used a local database. New searches stream the remote release. Evidence:
 the configured AGNOSTOS LOGAN trial output, summarized in the single project evidence
 file and PDF. The default original-parent policy for other sources is unchanged;
 this similarity exploration was explicitly requested for these HMP examples.

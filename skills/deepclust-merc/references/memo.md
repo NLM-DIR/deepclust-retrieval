@@ -146,7 +146,7 @@ were preserved rather than rewritten. Code audit record is
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
---inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+--inventory,--release,--token-file; live LOGAN presence uses --verify-http; JGI workers
 need an explicit --token-file for restoration/download. Check --help for each tool.
 
 
@@ -160,12 +160,9 @@ MERC/SRC proteins automatically.
 
 One driver script:
 `scripts/deepclust/providers/logan/merc_logan_tblastn.py`.
-Required arguments: --proteins-tsv,--protein-id,--cache,--output. Runtime controls
---threads,--evalue,--seg,--max-target-seqs are CLI parameters with externally stored
-generic defaults. The script never silently chooses the historical example protein.
-Use --existing-contigs to ingest an already available same-run compressed file;
-external user-supplied files are not deleted. A valid shared BLAST DB is reused
-before any HEAD/GET call, even when no source FASTA/zstd remains.
+For current searches, pass `--proteins-tsv`, `--protein-id`, `--output` and the agreed search settings. The driver streams the remote object into TBLASTN, then retrieves the full matching contigs from the same source.
+
+Historical storage and measurements for the November 2026 trial follow.
 
 Shared BLAST cache used for the trial:
 `${LOGAN_CACHE}/blast/ERR1712091/`.
@@ -215,7 +212,7 @@ NCBI CMetaDataTest unconditionally calls GetTaxInfo(9606), even without the
 The test now constructs a minimal, correctly formatted taxdb.bti/taxdb.btd fixture
 for Homo sapiens and supplies its directory through test-local BLASTDB/NCBI
 environment settings. It downloads no taxonomy data and changes no production
-cache or search settings. The full blastdbcheck -full gate remains mandatory.
+cache or search settings. The historical database build used blastdbcheck -full.
 Validator failures now include their log tail in the exception, so a temporary
 fixture directory disappearing cannot erase the error explanation. A regression
 checks that validation failure preserves supplied source data and publishes no

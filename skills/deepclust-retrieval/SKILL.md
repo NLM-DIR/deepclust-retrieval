@@ -13,7 +13,7 @@ Use the E-value the user specifies. If the user leaves it open, choose an E-valu
 
 ## Remote LOGAN retrieval
 
-For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results. For LOGAN50 c1.0 protein IDs, pass `--stream` to `retrieve_logan50_contigs.py` with a fresh job-specific checkpoint. In this mode the required `--cache` argument is unused. For a whole-run search, process every contig in the selected remote run.
+For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results. For LOGAN50 c1.0 protein IDs, pass `--stream` to `retrieve_logan50_contigs.py` with explicit `--fasta` and `--mapping` outputs. A job-local `--checkpoint` is optional for resuming an interrupted retrieval. For a whole-run search, process every contig in the selected remote run.
 
 Do not run integrity checks unless the user explicitly requests them. Downloading
 or processing data does not itself authorize an integrity check.
@@ -92,8 +92,8 @@ Do not use a local-scratch database for a VAST performance comparison.
 ## First requirement: efficient batch processing
 
 Design and validate this workflow for thousands of protein IDs and scaffold
-sequences. Batch input/output, grouped provider requests, indexed lookups, shared
-cache reuse, bounded concurrency and resumable per-item errors are required;
+sequences. Group provider requests, bound concurrency, and record per-item errors.
+For LOGAN, group the queries by run and stream each run from the remote release;
 a successful one-protein example is not sufficient. Follow the
 [batch-first contract](references/batch-protocol.md#first-requirement-efficient-batch-processing).
 
@@ -115,7 +115,7 @@ not repeatedly send data requests with a session already known to be invalid.
 ## Cache misses require source lookup
 
 For a requested protein-to-nucleotide mapping, nucleotide record or scaffold
-length, query compatible permanent caches first. If the requested information
+length from a provider other than LOGAN, query compatible permanent caches first. If the requested information
 is missing, continue directly to the source database using its documented
 access method and available credentials; do not stop at "not cached" or ask
 permission merely to perform that lookup. If a taxon/project identifier is

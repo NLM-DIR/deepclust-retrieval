@@ -54,6 +54,11 @@
     "failure_backoff_seconds": 300
   },
   "merc_logan_tblastn.py": {
+    "curl": "curl",
+    "zstd": "zstd",
+    "tblastn": "tblastn",
+    "download_timeout": 0,
+    "retries": 0,
     "threads": 8,
     "evalue": 1e-05,
     "seg": "yes",

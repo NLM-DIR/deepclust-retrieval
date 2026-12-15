@@ -331,7 +331,7 @@ were preserved rather than rewritten. Code audit record is
 
 Example: `img_cached_contigs.py` needs --cache as well as input/output;
 `metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
---inventory,--release,--token-file; LOGAN presence needs --catalogue; JGI workers
+--inventory,--release,--token-file; live LOGAN presence uses --verify-http; JGI workers
 need an explicit --token-file for restoration/download. Check --help for each tool.
 
 

@@ -1,10 +1,16 @@
 ---
 title: "DeepClust: tests and validation"
 author: "DeepClust retrieval project"
-date: "1 December 2026"
+date: "14 December 2026"
 ---
 
 # Scope and outcome
+
+## LOGAN run streaming (14 December 2026)
+
+The focused suite passed nine tests across the single-protein MERC driver, the SRC/MERC batch driver and CLI configuration. The streaming fixtures use real curl, zstd and TBLASTN executables with a small compressed FASTA. They check retrieval of a full matching contig, failure when the source disappears on a new search, publication of successful runs alongside failed runs, and resumption of a completed run from its own output. The missing-arguments test checks that a cache path is absent from the required inputs.
+
+Separately, the LOGAN50 contig retriever streamed two public c1.0 objects and recovered both requested source contigs (17,633 and 11,715 nt) with the original identifiers. These lengths describe identifier-based retrieval. The fixture search used a local file URL and does not establish biological hits for those two runs.
 
 ## Local IMG metadata export mapping (10 December 2026)
 

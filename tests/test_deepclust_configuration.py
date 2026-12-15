@@ -20,7 +20,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertEqual(result.returncode,2)
             self.assertIn('--protein-id',result.stderr)
             self.assertIn('--proteins-tsv',result.stderr)
-            self.assertIn('--cache',result.stderr)
+            self.assertNotIn('--cache',result.stderr)
             self.assertFalse(output.exists())
 
     def test_external_defaults_override_and_cli_precedence(self):

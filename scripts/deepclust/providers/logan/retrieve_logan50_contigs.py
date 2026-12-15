@@ -5,17 +5,13 @@ import hashlib
 import io
 import json
 import sqlite3
-import subprocess
 import sys
-from contextlib import redirect_stdout
 from pathlib import Path
-from types import SimpleNamespace
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 from scripts.deepclust.common.script_config import ArgumentParser, source_setting
-from scripts.deepclust.providers.logan.merc_logan_tblastn import prepare_database
 
 
 def stream_selected(by_run, base, checkpoint, fasta, mapping):
@@ -23,7 +19,7 @@ def stream_selected(by_run, base, checkpoint, fasta, mapping):
     import requests
     import zstandard
     identity = hashlib.sha256(json.dumps(by_run, sort_keys=True).encode()).hexdigest()
-    db = sqlite3.connect(checkpoint)
+    db = sqlite3.connect(checkpoint if checkpoint is not None else ':memory:')
     db.execute('CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT)')
     db.execute('CREATE TABLE IF NOT EXISTS contigs (run TEXT, id TEXT, header TEXT, sequence TEXT, PRIMARY KEY(run,id))')
     db.execute('CREATE TABLE IF NOT EXISTS completed (run TEXT PRIMARY KEY, etag TEXT, bytes INTEGER)')
@@ -88,11 +84,10 @@ def stream_selected(by_run, base, checkpoint, fasta, mapping):
 
 def main():
     parser = ArgumentParser(source_id=__file__, description=__doc__)
-    parser.add_argument('--cache', type=Path, required=True, help='LOGAN nucleotide BLAST cache root')
     parser.add_argument('--stream', action='store_true', help='Stream source archives without building databases')
-    parser.add_argument('--checkpoint', type=Path)
-    parser.add_argument('--fasta', type=Path)
-    parser.add_argument('--mapping', type=Path)
+    parser.add_argument('--checkpoint', type=Path, help='Optional job-local checkpoint to resume this request')
+    parser.add_argument('--fasta', type=Path, required=True)
+    parser.add_argument('--mapping', type=Path, required=True)
     args = parser.parse_args()
     by_run = {}
     for line_number, line in enumerate(sys.stdin, 1):
@@ -105,18 +100,9 @@ def main():
         run, number = match.groups()
         by_run.setdefault(run, {}).setdefault(f'{run}_{number}', []).append(protein)
     base = source_setting(__file__, 'LOGAN_CONTIGS_BASE')
-    if args.stream:
-        if not all((args.checkpoint, args.fasta, args.mapping)):
-            parser.error('--stream requires --checkpoint, --fasta and --mapping')
-        stream_selected(by_run, base, args.checkpoint, args.fasta, args.mapping)
-        return
-    options = SimpleNamespace(cache=args.cache / 'c1.0', existing_contigs=None, verify_cache=False)
-    for run, contigs in by_run.items():
-        with redirect_stdout(sys.stderr):
-            prefix, _, _ = prepare_database(options, run, {}, contigs_base=base)
-        subprocess.run(['blastdbcmd', '-db', str(prefix), '-dbtype', 'nucl',
-                        '-entry_batch', '-', '-outfmt', '%f'],
-                       input='\n'.join(contigs) + '\n', text=True, check=True)
+    if not by_run:
+        parser.error('Supply at least one LOGAN50 protein ID on standard input')
+    stream_selected(by_run, base, args.checkpoint, args.fasta, args.mapping)
 
 
 if __name__ == '__main__':
