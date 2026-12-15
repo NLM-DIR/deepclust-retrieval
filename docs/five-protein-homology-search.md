@@ -2,7 +2,7 @@
 
 The aim was to find proteins longer than 2,000 amino acids and recover enough DNA on **both** sides of each gene to study its neighbors. These are separate questions. A local alignment can identify a conserved domain in a long protein, while the parent contig can still end at the gene boundary.
 
-One useful candidate was `Ga0116241_100076223`, a 2,784-aa IMG protein found through DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. This was the only long DeepClust subject remaining after full-sequence duplicates of the five queries were excluded. For comparison, an IMG copy of query RLI63054.1 has only 2 bp of flanking sequence on either side.
+One useful candidate was `Ga0116241_100076223`, a 2,783-aa IMG protein found through DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. This was the only long DeepClust subject remaining after full-sequence duplicates of the five queries were excluded. For comparison, an IMG copy of query RLI63054.1 has only 2 bp of flanking sequence on either side.
 
 ## 1. Start with the full proteins and the conserved-domain alignment
 
@@ -27,7 +27,7 @@ Run DIAMOND BLASTP with ultra-sensitive scoring on **all DeepClust protein recor
 
 **Exact-sequence exclusion.** Compare the complete subject against all five complete query proteins, ignoring only an optional terminal stop. Remove every alignment to an identical subject, even when another query produced the alignment or the subject has a different accession. A short 100%-identity segment alone does not qualify. Four subject accessions were exact copies: `NR_WP_147661429.1`, `NR_MCF2141045.1`, and both `NR_RLI63054.1` and `Environmental_JGI_Aquatic_Ga0164318_100163671` for RLI63054.1. This removed 23 of the 3,498 original HSPs.
 
-**Remaining long subject.** `Engineered_Metagenomes_JGI_Ga0116241_100076223` (2,784 aa) had six HSPs from four queries. Its lowest E-value was 0.00428 against MHA1613029.1, outside the seed domain. A second hit, to RLI63054.1 residues 2,046–2,222 within the seed domain, had E = 0.00431.
+**Remaining long subject.** `Engineered_Metagenomes_JGI_Ga0116241_100076223` (2,783 residues plus a terminal stop, reported as `slen=2784`) had six HSPs from four queries. Its lowest E-value was 0.00428 against MHA1613029.1, outside the seed domain. A second hit, to RLI63054.1 residues 2,046–2,222 within the seed domain, had E = 0.00431.
 
 ## 3. Expand clusters and locate the parent contigs
 
@@ -43,7 +43,13 @@ The retained DeepClust hit seeded one cluster of **59 proteins**. The seed was i
 
 For `Ga0116241_100076223`, the annotated gene spans bases 2,847–11,198 on scaffold `Ga0116241_10007622`. Seven MGnify members have a parent identifier but lack a verified length. The historical mapping file also includes clusters expanded before the exact-sequence exclusion (130 proteins across four cluster IDs). To reproduce the 59-member result from that file, select rows whose `cluster_id` is `Engineered_Metagenomes_JGI_Ga0116241_100076223`.
 
-The DIAMOND search found 299 distinct LOGAN50 representatives at E < 10. Two exceeded 2,000 aa and seeded the first cluster expansion. The other 297 were below or at the representative length cutoff. Their member lengths cannot be inferred from the representative length. `DRR438494_73236_7` matched three queries, best E = 2.12 × 10⁻¹⁰, in the conserved region. The only hit to `SRR26425196_478450_1` was to WP_147661429.1 residues 896–1,124 (E = 5.88), outside the seed domain. Both were retained under the requested discovery threshold.
+The DIAMOND search found 299 distinct LOGAN50 representatives at E < 10. Two exceeded 2,000 aa and seeded the first cluster expansion. The longest of the other 297 representatives had a reported subject length of 1,619. In this LOGAN50 release, the representative length bounds the length of its members, so these 297 clusters can be omitted when selecting proteins longer than 2,000 aa. `DRR438494_73236_7` matched three queries, best E = 2.12 × 10⁻¹⁰, in the conserved region. The only hit to `SRR26425196_478450_1` was to WP_147661429.1 residues 896–1,124 (E = 5.88), outside the seed domain. Both were retained under the requested discovery threshold.
+
+### Can the representative length be used as an upper bound?
+
+**LOGAN50 nonhuman c1.0.** The published pipeline uses MMseqs2 Linclust with target coverage (`--cov-mode 1 -c 0.9`) in both the 90% and 50% identity stages. The MMseqs2 version used by LOGAN selects greedy, length-ordered clustering for this setting. Each round therefore keeps a longest member as representative, with ties possible. Passing those representatives to the next round preserves the upper bound. In a separate completed expansion of 361 LOGAN50 clusters containing 18,747 proteins, all 228 multi-member clusters had a longest representative. In 89 of those clusters, another member tied it. The other 133 clusters were singletons. [LOGAN methods §3.13](https://rolandfaure.github.io/docs/logan.pdf#page=27) · [LOGAN50 clustering command](https://github.com/leejoey0921/cluster-logan/blob/master/batch/logan-cluster-shuffled.sh#L146) · [MMseqs2 mode selection](https://github.com/soedinglab/MMseqs2/blob/62a2ad/src/workflow/Linclust.cpp#L67-L75) · [MMseqs2 clustering modes](https://github.com/soedinglab/MMseqs2/wiki#clustering-modes)
+
+**DeepClust.** All four clusters expanded in this five-query study had a longest representative. The released member database contains counterexamples. In a 14-member cluster, representative `AGNOSTOS_GB_GCA_000276965.1_AKKQ01000013.1_39_+_28421_34387_orf-39` has **1,988 aa** and member `Environmental_JGI_Aquatic_Ga0499479_0002_216169_222306` has **2,045 aa**. The records share the same cluster ID in row group 5 (zero-based) of `joined_with_index_RowGroupFinal.parquet`; `clust_index_RowGroup.parquet` lists 14 members. Lengths here exclude a terminal stop. A 2,000-aa representative filter would miss this member. Step 2 searched all DeepClust records and applied its length filter to the subjects themselves. [DeepClust release files](https://objectstore.hpccloud.mpcdf.mpg.de/deepclust/index.html) · [DeepClust methods](https://doi.org/10.1038/s41592-026-03030-z)
 
 ## 4. Search with the conserved-domain profile
 
