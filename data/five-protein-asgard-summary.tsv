@@ -1,0 +1,27 @@
+source	query	match	subject	bits	evalue	top_hsp_identity	qstart	qend	query_aa	subject_aa	coverage_pct	hsp_intervals	taxids	name	title	blast_staxids	representative_taxids	example_asgard_member	member_taxid	count
+LOGAN50	DRR438494_73236_7	direct	MCF2141045.1	85.1	1.44e-11	47.674	3264	3349	3742	2926	2.3	3264-3349	3049170	Candidatus Harpocratesius repetitus	hypothetical protein [Candidatus Harpocratesius repetitus]	3049170	3049170			8
+LOGAN50	DRR438494_73236_7	member_only																		0
+LOGAN50	SRR26425196_478450_1	direct	MGB1594067.1	175	4.51e-43	40.351	1242	1467	3556	383	6.36	1242-1467	3067280	Promethearchaeia archaeon	ATP-binding protein [Promethearchaeia archaeon]	3067280	3067280			10
+LOGAN50	SRR26425196_478450_1	member_only																		0
+LOGAN50	DRR438509_15730_2	direct	MHA1776181.1	60.5	1.49e-04	21.343	1484	1893	2014	1008	20.36	1484-1893	2053489	Promethearchaeota archaeon	hypothetical protein [Promethearchaeota archaeon]	2053489	2053489			1
+LOGAN50	DRR438509_15730_2	member_only																		0
+DeepClust SRC	SRC_SRR6266851_7975810	direct																		0
+DeepClust SRC	SRC_SRR6266851_7975810	member_only																		0
+IMG	Ga0558119_00262_133712_139876	direct	MIY7228458.1	102	1.23e-17	25.366	351	930	2054	614	28.24	351-930	3107234	Candidatus Sigynarchaeales archaeon	glycogen debranching protein [Candidatus Sigynarchaeales archaeon]	3107234	3107234			9
+IMG	Ga0558119_00262_133712_139876	member_only																		0
+IMG	Ga0558119_00235_229343_252730	direct	MHA2096193.1	150	1.33e-31	26.323	876	1600	7795	1008	23.64	876-1600,3427-3783,3934-4336,4619-4976	3069329	Candidatus Hodarchaeales archaeon	DUF2341 domain-containing protein [Candidatus Hodarchaeales archaeon]	3069329	3069329			1850
+IMG	Ga0558119_00235_229343_252730	member_only	NIQ07135.1	78.6	1.41e-09	27.362	2664	2948	7795	671	3.66	2664-2948	2056631	Thermoproteota archaeon	S8 family peptidase [Thermoproteota archaeon]	2056631;3107201	2056631	NIU84942.1	3107201	1
+IMG	Ga0558119_17768_2279_13495	direct	MIZ1925747.1	132	3.67e-26	23.976	2106	2884	3738	1661	20.84	2106-2884	3107201	Candidatus Njordarchaeia archaeon	hypothetical protein [Candidatus Njordarchaeia archaeon]	3107201	3107201			6
+IMG	Ga0558119_17768_2279_13495	member_only																		0
+IMG	Ga0558119_00234_149240_155767	direct	MHA2428357.1	828	0.0	43.883	619	1597	2175	998	48.14	519-586,619-1597	3107132	Candidatus Hermodarchaeia archaeon	beta-ketoacyl synthase N-terminal-like domain-containing protein [Candidatus Hermodarchaeia archaeon]	3107132	3107132			6157
+IMG	Ga0558119_00234_149240_155767	member_only	RLG16130.1	235	1.17e-57	36.441	619	1053	2175	2001	33.01	619-1053,1142-1424	2026773	Candidatus Pacearchaeota archaeon	MAG: hypothetical protein DRN69_01595, partial [Candidatus Pacearchaeota archaeon]	2026773;3456187	2026773	MHA1864860.1	3456187	43
+IMG	Ga0558119_15869_100_15969	direct	MIZ1925747.1	80.9	3.21e-10	23.848	2283	2768	5290	1661	11.57	2283-2768,3058-3183	3107201	Candidatus Njordarchaeia archaeon	hypothetical protein [Candidatus Njordarchaeia archaeon]	3107201	3107201			1
+IMG	Ga0558119_15869_100_15969	member_only																		0
+IMG	Ga0558119_14664_521_14806	direct	MGB1594067.1	296	1.33e-84	43.251	1809	2170	4761	383	7.6	1809-2170	3067280	Promethearchaeia archaeon	ATP-binding protein [Promethearchaeia archaeon]	3067280	3067280			24
+IMG	Ga0558119_14664_521_14806	member_only																		0
+IMG	Ga0558119_00255_280025_286126	direct	MJB7782941.1	424	3.70e-120	38.858	552	1238	2033	1226	33.79	552-1238	3107201	Candidatus Njordarchaeia archaeon	SNF2-related protein [Candidatus Njordarchaeia archaeon]	3107201	3107201			580
+IMG	Ga0558119_00255_280025_286126	member_only	HUU78166.1	200	1.43e-47	28.172	713	1230	2033	1034	25.48	713-1230	2053527	Candidatus Zixiibacteriota bacterium	DEAD/DEAH box helicase [Candidatus Zixiibacteriota bacterium]	2026747;2053527	2053527	MHD7169159.1	2026747	3
+IMG	Ga0558119_10807_12105_21551	direct	MJB7780924.1	120	1.73e-22	23.785	1871	2747	3148	3374	27.86	1871-2747	3107201	Candidatus Njordarchaeia archaeon	DUF3638 domain-containing protein [Candidatus Njordarchaeia archaeon]	3107201	3107201			5
+IMG	Ga0558119_10807_12105_21551	member_only																		0
+IMG	Ga0558119_00195_157026_163550	direct	MHA2428357.1	837	0.0	44.088	612	1596	2174	998	48.39	520-586,612-1596	3107132	Candidatus Hermodarchaeia archaeon	beta-ketoacyl synthase N-terminal-like domain-containing protein [Candidatus Hermodarchaeia archaeon]	3107132	3107132			5772
+IMG	Ga0558119_00195_157026_163550	member_only	RLG16130.1	235	8.93e-58	36.653	618	1052	2174	2001	33.03	618-1052,1141-1423	2026773	Candidatus Pacearchaeota archaeon	MAG: hypothetical protein DRN69_01595, partial [Candidatus Pacearchaeota archaeon]	2026773;3456187	2026773	MHA1864860.1	3456187	41

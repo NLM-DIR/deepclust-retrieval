@@ -118,9 +118,7 @@ The one domain overlap spans 57 query residues (2.4% of the full query) at E = 1
 
 Search the nine complete proteins against NCBI `clustered_nr` with BLASTP 2.17.0+, E ≤ 10. The December 11, 2026 build contained 584,286,262 representatives across 160 physical volumes. Use the full database length (185,535,049,686 amino acids) for every shard. Retain the subject accession, bit score, E-value, identity, query and subject coordinates and lengths, taxids and title. These searches ask which reference proteins resemble each IMG protein. Step 6 separately tests its similarity to the original five queries.
 
-For each query, compare the best bacterial and eukaryotic alignments. Record how much of the query each covers and whether their coordinates overlap. A high score over a shared domain has a different interpretation from coverage of an entire multidomain protein. ClusteredNR aligns a representative; a cluster can include organisms other than the one named in the representative's title. [NCBI ClusteredNR documentation](https://blast.ncbi.nlm.nih.gov/doc/blast-help/FAQ.html)
-
-The taxonomy search was submitted on December 15, 2026. The completed comparison will be reported here.
+The Asgard comparison includes the nine IMG proteins, the three earlier LOGAN50 proteins and the newly recovered DeepClust SRC protein. All nine IMG and all three LOGAN proteins matched at least one Asgard representative. The SRC protein had zero direct or member-only Asgard matches. For the one IMG protein whose original hit overlapped the seed domain, all six Asgard alignments occurred elsewhere in the protein. The LOGAN profile hit `DRR438509_15730_2` had an Asgard alignment covering 301 of the 306 seed-matching residues. [All 13 results and downloadable accession tables](five-protein-asgard-hits.md)
 
 ## Finding the outputs
 
