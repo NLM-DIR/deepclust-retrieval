@@ -43,7 +43,7 @@ The retained DeepClust hit seeded one cluster of **59 proteins**. The seed was i
 
 For `Ga0116241_100076223`, the annotated gene spans bases 2,847–11,198 on scaffold `Ga0116241_10007622`. Seven MGnify members have a parent identifier but lack a verified length. The historical mapping file also includes clusters expanded before the exact-sequence exclusion (130 proteins across four cluster IDs). To reproduce the 59-member result from that file, select rows whose `cluster_id` is `Engineered_Metagenomes_JGI_Ga0116241_100076223`.
 
-The two initial LOGAN50 representatives each yielded one cluster member. `DRR438494_73236_7` matched three queries, best E = 2.12 × 10⁻¹⁰, in the conserved region. The only hit to `SRR26425196_478450_1` was to WP_147661429.1 residues 896–1,124 (E = 5.88), outside the seed domain. Both were retained under the requested discovery threshold.
+The DIAMOND search found 299 distinct LOGAN50 representatives at E < 10. Two exceeded 2,000 aa and seeded the first cluster expansion. The other 297 were below or at the representative length cutoff. Their member lengths cannot be inferred from the representative length. `DRR438494_73236_7` matched three queries, best E = 2.12 × 10⁻¹⁰, in the conserved region. The only hit to `SRR26425196_478450_1` was to WP_147661429.1 residues 896–1,124 (E = 5.88), outside the seed domain. Both were retained under the requested discovery threshold.
 
 ## 4. Search with the conserved-domain profile
 
@@ -64,6 +64,18 @@ For this pass, the first filter was **target protein length >1,800 aa**. This br
 | SRC_SRR6266851_7975810 | 2,225 | 26.2 | 5.8 | 2 × 10⁸ | 4–18 |
 
 Only the SRC protein passed the requested >2,000-aa selection. The 15-position domain alignment provides little evidence for membership in the seed family. The [Asgard comparison](five-protein-asgard-hits.md) includes its independent ClusteredNR result.
+
+### Full membership of the three selected LOGAN50 clusters
+
+For both long DIAMOND representatives and the additional long HMMER representative, retrieve every member from the LOGAN50 nonhuman c1.0 cluster-to-protein mapping. Fetch the protein records independently from the matching c1.0 FASTA and compare their IDs with the mapping. Apply no length filter during expansion. [Indexed remote cluster retrieval](../scripts/deepclust/providers/logan/retrieve_indexed_clusters.py)
+
+| Discovery | Representative | All members, including representative | Additional members |
+|---|---|---:|---:|
+| DIAMOND | DRR438494_73236_7 | 1 | 0 |
+| DIAMOND | SRR26425196_478450_1 | 1 | 0 |
+| HMMER | DRR438509_15730_2 | 1 | 0 |
+
+The two source files agreed on all three accessions. The retrieved amino-acid sequences also matched the three inputs to the Asgard search exactly. Its results therefore cover every member of these three clusters. The original LOGAN50 search statistics in step 2 count representatives.
 
 Retrieve full parent contigs for the three LOGAN proteins using the release that produced the IDs. Protein lengths below exclude a terminal stop. Use the explicit c1.0 contig source for these IDs and use v1.2 explicitly for the new run searches in step 5. [Streaming contig retrieval](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py)
 
