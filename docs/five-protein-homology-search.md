@@ -2,7 +2,7 @@
 
 The aim was to find proteins longer than 2,000 amino acids and recover enough DNA on **both** sides of each gene to study its neighbors. These are separate questions. A local alignment can identify a conserved domain in a long protein, while the parent contig can still end at the gene boundary.
 
-One useful candidate was `Ga0116241_100076223`, a 2,784-aa IMG protein found through DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. Another 2,401-aa hit, `Ga0164318_100163671`, has only 2 bp on each side. The second protein passes the same length filter and offers essentially no neighboring sequence.
+One useful candidate was `Ga0116241_100076223`, a 2,784-aa IMG protein found through DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. This was the only long DeepClust subject remaining after full-sequence duplicates of the five queries were excluded. For comparison, an IMG copy of query RLI63054.1 has only 2 bp of flanking sequence on either side.
 
 ## 1. Start with the full proteins and the conserved-domain alignment
 
@@ -22,23 +22,26 @@ Run DIAMOND BLASTP with ultra-sensitive scoring on **all DeepClust protein recor
 
 | Database | Records searched | Volumes | HSPs at E < 10 | Distinct subjects | HSPs on subjects >2,000 aa | Distinct long subjects |
 |---|---:|---:|---:|---:|---:|---:|
-| DeepClust, all records | 22,788,145,167 | 896 | 3,498 | 3,338 | 29 | 5 |
+| DeepClust, all records searched; exact query copies excluded from hits | 22,788,145,167 | 896 | 3,475 | 3,334 | 6 | **1** |
 | LOGAN50 representatives | 3,009,461,468 | 122 | 305 | 299 | 4 | 2 |
 
-Three of the five long DeepClust subjects carry the original NR query accessions `MCF2141045.1`, `RLI63054.1` and `WP_147661429.1`. The two other subject IDs are the IMG proteins in the opening example. Comparing their full sequences with the queries showed that the 2,401-aa IMG protein is identical to RLI63054.1. Its IMG accession supplies a genomic placement for a known sequence. The 2,784-aa IMG protein differs from all five queries.
+**Exact-sequence exclusion.** Compare the complete subject against all five complete query proteins, ignoring only an optional terminal stop. Remove every alignment to an identical subject, even when another query produced the alignment or the subject has a different accession. A short 100%-identity segment alone does not qualify. Four subject accessions were exact copies: `NR_WP_147661429.1`, `NR_MCF2141045.1`, and both `NR_RLI63054.1` and `Environmental_JGI_Aquatic_Ga0164318_100163671` for RLI63054.1. This removed 23 of the 3,498 original HSPs.
+
+**Remaining long subject.** `Engineered_Metagenomes_JGI_Ga0116241_100076223` (2,784 aa) had six HSPs from four queries. Its lowest E-value was 0.00428 against MHA1613029.1, outside the seed domain. A second hit, to RLI63054.1 residues 2,046–2,222 within the seed domain, had E = 0.00431.
 
 ## 3. Expand clusters and locate the parent contigs
 
 Use the selected subject IDs to retrieve cluster members, including short members. Keep protein accession, source, parent nucleotide ID, observed parent length, and gene coordinates where available. Preserve multiple parent records for a protein. Measure flanks directly from the annotation: for gene endpoints `lo ≤ hi` on a scaffold of length `L`, the left and right flanks are `lo − 1` and `L − hi` bp. For a minus-strand gene, the right flank is upstream. [Cluster retrieval workflow](workflow.md) · [IMG protein-to-scaffold mapping](img-local-metadata.md)
 
-| Source | DeepClust members retrieved | Members >2,000 aa |
-|---|---:|---:|
-| JGI IMG | 113 | 2 |
-| MGnify | 13 | 0 |
-| NR | 4 | 2 |
-| **Total** | **130** | **4** |
+The retained DeepClust hit seeded one cluster of **59 proteins**. The seed was its only member longer than 2,000 aa.
 
-The saved membership table contains four cluster IDs. Of the five original search subjects, `NR_RLI63054.1` has a search hit but no entry under that ID in the recovered member FASTA. Parent lengths were resolved for 123 of 130 proteins. Seven MGnify members still lack a verified length. The mapping table has 135 rows because some NR proteins have several nucleotide records.
+| Source | Members of the retained cluster | Parent lengths resolved |
+|---|---:|---:|
+| JGI IMG | 46 | 46 |
+| MGnify | 13 | 6 |
+| **Total** | **59** | **52** |
+
+For `Ga0116241_100076223`, the annotated gene spans bases 2,847–11,198 on scaffold `Ga0116241_10007622`. Seven MGnify members have a parent identifier but lack a verified length. The historical mapping file also includes clusters expanded before the exact-sequence exclusion (130 proteins across four cluster IDs). To reproduce the 59-member result from that file, select rows whose `cluster_id` is `Engineered_Metagenomes_JGI_Ga0116241_100076223`.
 
 The two initial LOGAN50 representatives each yielded one cluster member. `DRR438494_73236_7` matched three queries, best E = 2.12 × 10⁻¹⁰, in the conserved region. The only hit to `SRR26425196_478450_1` was to WP_147661429.1 residues 896–1,124 (E = 5.88), outside the seed domain. Both were retained under the requested discovery threshold.
 
