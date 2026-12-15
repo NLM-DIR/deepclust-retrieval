@@ -25,6 +25,7 @@ cache contents are external inputs.
 - [Already installed Codex? Ask it to set up and use this repository](docs/getting-started.md#let-codex-perform-the-setup)
 - [Without Codex: search a protein FASTA against representatives on the farm](docs/search-representatives.md)
 - [Search representative clusters and retrieve proteins and source DNA](docs/representative-search-comparison.md)
+- [Worked use case: finding long homologs from five divergent proteins](docs/five-protein-homology-search.md)
 - [SRA STAT taxonomic profiles for LOGAN hit runs](docs/sra-stat-logan-hit-profiles.md)
 - [COG workflows: membership, trees and gene neighborhoods](docs/cog-mcp.md)
 - [BFVD v3: protein sequences, A20 hashes and clusters](docs/bfvd-v3.md)
