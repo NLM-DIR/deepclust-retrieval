@@ -39,6 +39,10 @@ The farm test used the 2,014,239-bp chromosome of *Halobacterium salinarum* NRC-
 
 Both witnesses span the cuts **after bases 400,000, 500,000, 600,000, 1,000,000, 1,500,000 and 1,600,000** in the correct orientation. Of the other 14 native joins, six had just one qualifying witness and eight had none. The evidence rule thus withheld eight correct ntJoin proposals with no qualifying bridge. Neither backend introduced a false adjacency. The AGP and FASTA agreed base-for-base, with all 21 input pieces present once per output.
 
+![NRC-1 pieces aligned to the R1 and 91-R6 chromosomes, with detailed alignments across the 500-kb and 900-kb cuts](../figures/archaeal-refseq-contig-alignment.png)
+
+At the 500-kb cut both witnesses meet the filters. At the 900-kb cut the 91-R6 alignments reach the boundary, but their identities are 95.4% and 91.4%. Only R1 qualifies under the 98% identity requirement. The overview shows chromosomal alignments after placing the shuffled NRC-1 pieces back in their known positions for display. The scaffolder never saw that order.
+
 These are controlled breaks in one complete chromosome. Actual draft breaks are often harder to place. R1 and NRC-1 are closely related laboratory strains. A precision estimate based on six accepted joins is too small to generalize to the archaeal collection. [Comparison of the strains](https://pubmed.ncbi.nlm.nih.gov/31797576/)
 
 ## How taxonomic distance changes a decision
