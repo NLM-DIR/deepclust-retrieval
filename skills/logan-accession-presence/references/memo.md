@@ -83,31 +83,9 @@ installed and repository copies of this memo.
 MERC production check at2026-11-06:14 proteins ->10 unique runs;9 have contigs and all10 have unitigs. The unitig-only run is ERR1711965. All14 proteins have an available source run. No nucleotide download/mapping was attempted. Detailed evidence is in the sibling deepclust-merc memo.
 
 
-## Explicit parameters and external settings (2026-11-06)
+## Explicit parameters and external settings
 
-Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
-executable paths are now explicit CLI arguments. Earlier bare commands in dated
-investigation notes describe the older interface; supply the required arguments
-shown by --help. Do not reintroduce a personal run or accession as a script default.
-
-All44 original Python modules/entrypoints in scripts/deepclust were audited.
-Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
-release IDs, checksums and expected sizes/counts live in `source_releases.json`.
-Both are beside the scripts. CLI options override runtime defaults; --defaults-file
-and --sources-file accept external overrides. Job-specific inputs remain required
-and are not silently selected from these bundled generic files. Launchers propagate
-configuration-file overrides to child workers.
-
-Current explicit job parameters and30 complete example invocations are in
-`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
-This is data for review/reuse, not an automatic launcher. Executed launch histories
-were preserved rather than rewritten. Code audit record is
-`scripts/deepclust/configuration_audit.json`.
-
-Example: `img_cached_contigs.py` needs --cache as well as input/output;
-`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
---inventory,--release,--token-file; live LOGAN presence uses --verify-http; JGI workers
-need an explicit --token-file for restoration/download. Check --help for each tool.
+Use the checkout’s shared [CLI configuration guide](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/scripts/deepclust/README.md#job-inputs-and-source-releases) for input paths, executable paths and release overrides.
 
 
 ### 2026-11-09: HMP SRS-to-run trial and empty-object caveat

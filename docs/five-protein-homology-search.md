@@ -2,7 +2,7 @@
 
 The aim was to find proteins longer than 2,000 amino acids and recover enough DNA on **both** sides of each gene to study its neighbors. These are separate questions. A local alignment can identify a conserved domain in a long protein, while the parent contig can still end at the gene boundary.
 
-One useful candidate was `Ga0116241_100076223`, a 2,783-aa IMG protein found through DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. This was the only long DeepClust subject remaining after full-sequence duplicates of the five queries were excluded. For comparison, an IMG copy of query RLI63054.1 has only 2 bp of flanking sequence on either side.
+DIAMOND identified the 2,783-aa IMG protein `Ga0116241_100076223` in DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. It was the only DeepClust subject over 2,000 aa in that search after exclusion of exact query copies. For comparison, an IMG copy of query RLI63054.1 has only 2 bp of flanking sequence on either side.
 
 ## 1. Start with the full proteins and the conserved-domain alignment
 
@@ -73,17 +73,7 @@ Only the SRC protein passed the requested >2,000-aa selection. The 15-position d
 
 ### Full membership of the three selected LOGAN50 clusters
 
-For both long DIAMOND representatives and the additional long HMMER representative, retrieve every member from the LOGAN50 nonhuman c1.0 cluster-to-protein mapping. Fetch the protein records independently from the matching c1.0 FASTA and compare their IDs with the mapping. Apply no length filter during expansion. [Indexed remote cluster retrieval](../scripts/deepclust/providers/logan/retrieve_indexed_clusters.py)
-
-| Discovery | Representative | All members, including representative | Additional members |
-|---|---|---:|---:|
-| DIAMOND | DRR438494_73236_7 | 1 | 0 |
-| DIAMOND | SRR26425196_478450_1 | 1 | 0 |
-| HMMER | DRR438509_15730_2 | 1 | 0 |
-
-The two source files agreed on all three accessions. The retrieved amino-acid sequences also matched the three inputs to the Asgard search exactly. Its results therefore cover every member of these three clusters. The original LOGAN50 search statistics in step 2 count representatives.
-
-Retrieve full parent contigs for the three LOGAN proteins using the release that produced the IDs. Protein lengths below exclude a terminal stop. Use the explicit c1.0 contig source for these IDs and use v1.2 explicitly for the new run searches in step 5. [Streaming contig retrieval](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py)
+All three selected c1.0 nonhuman LOGAN50 clusters were singletons. For each one, the cluster-to-protein index returned only the representative, and the matching c1.0 protein FASTA returned the same ID and sequence used in the Asgard comparison. Retrieve each parent from c1.0 to retain its coordinates. Step 5 uses v1.2 for new run searches. Lengths below exclude a terminal stop. [Indexed cluster retrieval](../scripts/deepclust/providers/logan/retrieve_indexed_clusters.py) · [Source contig retrieval](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py)
 
 | Recovery | Protein | Length (aa) | Parent contig length (bp) | Gene coordinates (bp) | Left / right flank (bp) |
 |---|---|---:|---:|---|---:|
@@ -139,11 +129,15 @@ blastp -query queries.faa -subject Ga0558119_gt2000.faa -seg yes -evalue 10 \
 
 The one domain overlap spans 57 query residues (2.4% of the full query) at E = 1.7. This provides limited support for membership in the seed family. The nine full proteins were saved separately for characterization. JGI accepted a tape-restoration request for the full assembly FASTA, `Ga0558119_contigs.fna`. The nine proteins still require locus-level assessment of their flanks.
 
-## 7. Characterize the nine IMG proteins against ClusteredNR
+## 7. Compare the candidates with Asgard proteins
 
-Search the nine complete proteins against NCBI `clustered_nr` with BLASTP 2.17.0+, E ≤ 10. The December 11, 2026 build contained 584,286,262 representatives across 160 physical volumes. Use the full database length (185,535,049,686 amino acids) for every shard. Retain the subject accession, bit score, E-value, identity, query and subject coordinates and lengths, taxids and title. These searches ask which reference proteins resemble each IMG protein. Step 6 separately tests its similarity to the original five queries.
+ClusteredNR BLASTP found a direct Asgard match for 12 of the 13 candidates. Only one of the nine IMG candidates matched the original seed domain, and its six Asgard alignments fell elsewhere in the protein. For LOGAN50 protein `DRR438509_15730_2`, the Asgard alignment overlapped 301 of the 306 seed-matching residues. The companion report gives the database build, scores, coordinates, taxonomy and member-only matches. [Asgard results for all 13 candidates](five-protein-asgard-hits.md)
 
-The Asgard comparison includes the nine IMG proteins, the three earlier LOGAN50 proteins and the newly recovered DeepClust SRC protein. All nine IMG and all three LOGAN proteins matched at least one Asgard representative. The SRC protein had zero direct or member-only Asgard matches. For the one IMG protein whose original hit overlapped the seed domain, all six Asgard alignments occurred elsewhere in the protein. The LOGAN profile hit `DRR438509_15730_2` had an Asgard alignment covering 301 of the 306 seed-matching residues. [All 13 results and downloadable accession tables](five-protein-asgard-hits.md)
+## Screening additional runs by direct Asgard counts
+
+A separate search ranked runs by the sum of positive direct STAT `self_count` values over Asgard taxon IDs (NCBI 1935183 and descendants), counting repeated identical run–taxon records once. The full local STAT snapshot yielded **56,946 runs**. Restricting each run to its 100 most abundant taxa retained **4,723**. This ranking measures absolute Asgard assignments. Step 5 instead ranks runs by the similarity of their normalized taxonomic profiles.
+
+For the ten highest-ranked runs, Prodigal screened v1.2 contigs long enough to encode a protein over 2,000 aa (at least 6,003 nt). HHsearch scored all 111 predictions over 2,000 aa, including partial CDSs. The known 2,090-aa query copy recovered in DRR915101 passed the positive control. None of the other 110 predictions had an alignment satisfying both ≥90% HHsearch probability and ≥50% coverage of the 334-position profile. The score table includes proteins below those thresholds. [Streaming Prodigal and HHsearch implementation](../scripts/deepclust/providers/logan/search_prodigal_profile.py)
 
 ## Finding the outputs
 
@@ -155,3 +149,4 @@ The Asgard comparison includes the nine IMG proteins, the three earlier LOGAN50 
 | `profile_gt1800/seed.afa`, `conserved_domain.hmm`, `exclude_ids.txt` | Conserved-domain input, model and previous-hit exclusions |
 | `profile_gt1800/stat_neighbors/nearest.tsv` and `tblastn_v12_e10/<run>/hits.tsv` | STAT-ranked runs and their TBLASTN evidence |
 | `Ga0558119_gt2000_blastp_Elt10_hits.faa` | The nine full IMG proteins in increasing order of their original BLASTP E-values |
+| `whole_sra_asgard_full_stat.tsv.gz` | All Asgard-positive runs in the full STAT snapshot, ranked by direct assignments |

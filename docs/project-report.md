@@ -2462,24 +2462,7 @@ No assembly download was required. This is a significant partial match, not an
 exact protein match or a verified original parent. Evidence and output hashes:
 `SRC_LOGAN_cached_trial_20261112`.
 
-The current ten-process SRC batch uses the user's **union** rule: a protein
-qualifies when its own E-value is strictly **< 0.01 in either search**. This gives
-**645 proteins**: 625 qualify in the member-refined representative results and
-645 in the fresh full DIAMOND results, including **20 full-search-only proteins**.
-Their AA sequences were recovered from saved exact-ID sequence exports and
-verified source-record caches. LOGAN contigs are available for **634 proteins
-across 50 runs**; **11 proteins across five runs** lack contigs.
-
-The original expanded input included **1,311 members without a qualifying hit**;
-these are excluded. The initial unfiltered job was stopped, and the subsequent
-intersection-only job was superseded by the requested union. Completed nucleotide
-databases are reused, while the current candidate search has a fresh request and
-selection audit. The script's configuration explicitly records the selection
-mode and cutoff. No qualifying protein is excluded merely because the other
-search lacks a qualifying hit. The earlier provider table describes its frozen
-shared-search scope; it is not the eligibility rule for this broader SRC batch.
-This is a launch snapshot, not completed bulk recovery. See
-`SRC_LOGAN_union_batch_20261112` and `data/src-logan-selection.tsv`.
+The November SRC batch selected **645 proteins** with a member-level DIAMOND E-value < 0.01 in either search. The member-refined search identified 625 and the full search identified all 645, including 20 unique to the full search. The other 1,311 expanded members had no qualifying alignment. The selection and accession-level evidence are in `SRC_LOGAN_union_batch_20261112` and `data/src-logan-selection.tsv`. The completed search outcomes are reported below.
 
 A requested single-query retry of **SRC_ERR1700690_515029** (114 aa),
 previously without a LOGAN hit at 1e-5, also returned **zero hits at E-value
@@ -2562,11 +2545,7 @@ MERC derives from RNA sequencing. Recovering a corresponding transcript assembly
 
 ### Reusable LOGAN procedure and limits
 
-The shared script `merc_logan_tblastn.py` now accepts either SRC or MERC protein IDs, one protein per invocation. It parses the source run, reuses a validated run-specific BLAST database, or streams the downloaded compressed assembly into `makeblastdb`. After full validation, owned temporary compressed input is deleted; no complete decompressed FASTA is retained. Matching **full contigs** are extracted using `blastdbcmd`.
-
-Cache: `${LOGAN_CACHE}/blast/<SRA>/`.
-
-Inputs, protein ID, cache/output paths and machine-specific paths are explicit parameters. Runtime defaults and pinned source settings reside in external JSON configuration. Two SRC proteins from one run and one MERC protein/run were tested; these results do not establish batch success for all runs. Unitig-only runs need a separately verified unitig retrieval/search path.
+For a single SRC or MERC protein, supply the amino-acid sequence, source run, LOGAN release and TBLASTN settings. The driver streams the requested S3 contig object through zstd into TBLASTN with `-subject -`. All three processes must succeed. On a hit, a second stream retrieves the full contig. Batch searches group queries by run and keep their results and resume state in the job directory. A same-run alignment identifies a candidate nucleotide sequence. Unitig-only runs have no contig input for this search. [Current commands and outputs](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/workflow.md#authorized-srcmerc-searches-against-logan).
 
 ## Other source-specific routes
 
@@ -2646,7 +2625,7 @@ relationships for later retrieval.
 | MetaEuk: `C/MetaEuk_cache/` | Original2019_11 Tara source inventory, exact target IDs, immutable assembly objects and `cache.sqlite` | Complete original Tara contigs. A protein ID can contain more than one run accession; use the parsed target-source identifier |
 | TOPAZ: `C/TOPAZ_cache/` | Official OSF inventories/checksums, selected assemblies in `assemblies/`, annotations in `annotations/`, and catalogues | Exact original contigs where local source mappings are supplied; a general automatic all-source resolver remains incomplete |
 | NovelFams: `C/NovelFams_cache/`; state in `R/novh3ahu/` and `R/nov2m07a/` | Selected official release metadata and immutable objects; original-name assets, assemblies and recovered contigs. NOVH3AHU uses UHGG/GMGB; NOV2M07A uses GEM | Exact parent mapping is required. Selected UHGG recovery is implemented; GMGB/GEM gene-to-contig gaps are not fixed by knowing a genome accession |
-| SRC / MERC: state and presence results in `R/src/`, `R/merc/`; shared `C/LOGAN_cache/blast/` | SRA run IDs and the LOGAN contig/unitig presence catalogue. Validated per-run BLAST databases are reused | Protein-level assemblies provide no supplied original nucleotide parent. Authorized same-run TBLASTN yields candidates only, with score/coverage evidence; it does not create an authoritative original mapping |
+| SRC / MERC job outputs | Live contig and unitig presence checks and SRA run IDs. The batch search streams remote contigs and saves run outcomes in the job’s `results.sqlite` | Record the full matching contig, release and alignment. Original nucleotide parentage requires independent evidence |
 
 The infrastructure and subcaches below complete the cache inventory relevant to
 this workflow. The source table names every provider root; the following table
@@ -2660,13 +2639,11 @@ explains which files supply each shared lookup or reusable sequence layer.
 | IMG metadata/mapping cache: the configured IMG/GOLD metadata SQLite index; `protein_contig_mappings.sqlite`; `scaffolds/metadata/` | Searchable project/environment descriptors and permanent accession/native ID/taxon/scaffold relationships with context, quality, release and evidence; exact official original-scaffold aliases are retained in `scaffolds/metadata/`. These stores are independent of search batches |
 | IMG sequence cache: `G/IMG_cache/scaffolds/sequences.sqlite`, `scaffolds/objects/` | Complete verified scaffold FASTA objects, exact taxon/scaffold identity, lengths and checksums; `scaffolds/fasta_not_found.tsv` retains dated explicit missing-file observations |
 | IMG/VR indexes: the configured IMG/VR protein-membership index and `indexes/IMG_VR_2022-12-19_7/` | Protein-header membership Parquet and completion receipts; full-release nucleotide BGZF plus FAI/GZI and record metadata. Indexed viral catalogue extraction and IMG parent-context retrieval are separate joins |
-| LOGAN catalogue: `L/data/catalogs/LOGAN.dir.list.txt` | Local run-presence inventory; optional live contig/unitig checks distinguish available, missing, forbidden and network-unknown. A run's presence is not a protein-to-contig mapping |
-| Validated nucleotide BLAST stores: `C/LOGAN_cache/blast/<run>/`; `C/AGNOSTOS_cache/blastdb/HMP_AWS/<sample>/<source_md5>/` | Reusable complete source-assembly BLAST databases, source fingerprints, build/validation receipts and indexes. After successful construction/validation, owned raw compressed/decompressed FASTA inputs are removed; `blastdbcmd` retrieves selected full matching contigs |
+| LOGAN availability | Check the requested release’s contig and unitig S3 objects separately. Use a saved catalogue for historical snapshot comparisons. HTTP 404, forbidden access and network errors have distinct meanings |
+| AGNOSTOS HMP nucleotide BLAST store at `C/AGNOSTOS_cache/blastdb/HMP_AWS/<sample>/<source_md5>/` | Reusable assembly BLAST databases, source fingerprints and build receipts for the HMP workflow. `blastdbcmd` retrieves selected complete contigs |
 | HTTP, transfer and per-search state: provider `cache/`/`http/`, `R/cache/`, per-provider `state.sqlite`, manifests and receipts | Reusable URL-response objects; exact accession/occurrence tasks; fsynced range journals for large downloads; source checksums, restored/ready states, extraction offsets, attempt logs and output checksums. They are durable artifacts; query-specific state is not a complete global accession index |
 
-Source assets are retained once and reused across proteins and searches. Only
-explicitly owned construction inputs are removed under the LOGAN/HMP retention
-policy. Complete source-file presence, target-ID presence, extraction completion
+Persistent provider caches follow the policies in the table. LOGAN run searches read the requested release anew and keep selected records in the job output. Complete source-file presence, target-ID presence, extraction completion
 and final pair export must be checked separately. Named global caches above
 are independent of batches; remaining run-based caches are identified as such,
 not advertised as new provider-wide databases. Private cookies/tokens are

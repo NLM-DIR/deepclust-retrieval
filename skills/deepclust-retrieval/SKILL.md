@@ -13,7 +13,7 @@ Use the E-value the user specifies. If the user leaves it open, choose an E-valu
 
 ## Remote LOGAN retrieval
 
-For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results. For LOGAN50 c1.0 protein IDs, pass `--stream` to `retrieve_logan50_contigs.py` with explicit `--fasta` and `--mapping` outputs. A job-local `--checkpoint` is optional for resuming an interrupted retrieval. For a whole-run search, process every contig in the selected remote run.
+For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results. For LOGAN50 c1.0 protein IDs, `scripts/deepclust/providers/logan/retrieve_logan50_contigs.py` streams by default. Supply `--fasta` and `--mapping`. A job-local `--checkpoint` is optional for resuming an interrupted retrieval. For a whole-run search, process every contig in the selected remote run.
 
 Do not run integrity checks unless the user explicitly requests them. Downloading
 or processing data does not itself authorize an integrity check.
@@ -36,7 +36,7 @@ Page through `next_offset`, preserve the full membership rows and separately
 count distinct exact protein IDs. Membership rows do not include FASTA
 sequences; retrieve those separately from a protein source when requested and
 report accession-level misses. For COG trees and neighborhoods, use the
-[COG workflow](../../docs/cog-mcp.md); supply the COG ID, sequences or existing
+[COG workflow](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/cog-mcp.md); supply the COG ID, sequences or existing
 tree data, paths, and analysis settings explicitly. Use the best-hit tree when
 requested; it is distinct from the FastME phylogram.
 

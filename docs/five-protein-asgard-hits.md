@@ -1,6 +1,6 @@
 # Asgard archaeal hits for 13 candidate proteins
 
-**12 of 13 proteins matched an Asgard representative** in NCBI ClusteredNR at BLASTP E ≤ 10. The query set included the three earlier LOGAN50 proteins, the latest DeepClust SRC protein and the nine proteins recovered from IMG dataset 3300056825. Direct matches by source were 3 of 3 LOGAN50, 0 of 1 DeepClust SRC, 9 of 9 IMG. The SRC query had zero additional clusters with an Asgard member.
+**12 of 13 proteins matched an Asgard representative** in NCBI ClusteredNR at BLASTP E ≤ 10. All nine IMG proteins and all three LOGAN50 proteins had direct matches. The DeepClust SRC protein had neither a direct match nor a hit cluster containing an Asgard member.
 
 | Protein | Asgard representatives | Best Asgard accession | Bits | E-value | Query coverage | Best-hit annotation |
 |---|---:|---|---:|---:|---:|---|
@@ -18,7 +18,7 @@
 | `Ga0558119_10807_12105_21551` | 5 | [MJB7780924.1](https://www.ncbi.nlm.nih.gov/protein/MJB7780924.1) | 120 | 1.73e-22 | 27.9% | DUF3638 domain-containing protein [Candidatus Njordarchaeia archaeon] |
 | `Ga0558119_00195_157026_163550` | 5,772 | [MHA2428357.1](https://www.ncbi.nlm.nih.gov/protein/MHA2428357.1) | 837 | 0 | 48.4% | beta-ketoacyl synthase N-terminal-like domain-containing protein [Candidatus Hermodarchaeia archaeon] |
 
-A count is the number of distinct matching representative accessions for that query. The table ranks by the highest single alignment bit score, then the lowest E-value. Ties use accession order. Query coverage is the union of the aligned intervals for that representative, including multiple local alignments. A BLAST E-value displayed as 0 is below the program’s reporting precision.
+A count is the number of distinct matching representative accessions for that query. Each row shows one query. Its best Asgard representative is selected by highest single-alignment bit score, then lowest E-value, then accession. Query coverage is the union of the aligned intervals for that representative, including multiple local alignments. A BLAST E-value displayed as 0 is below the program’s reporting precision.
 
 ## Which hits overlap the original seed match?
 
@@ -40,7 +40,7 @@ Two LOGAN proteins previously matched the conserved seed region. The following i
 | `DRR438494_73236_7` | 3,265–3,524 | MCF2141045.1 | 85 / 260 |
 | `DRR438509_15730_2` | 1,593–1,898 | MHA1776181.1 | 301 / 306 |
 
-For `DRR438509_15730_2`, the sole Asgard match covers 301 of the 306 seed-matching residues. For `DRR438494_73236_7`, the best hit is MCF2141045.1, one of the five original seed proteins. All six Asgard alignments to the IMG candidate lie outside its seed-matching interval.
+MCF2141045.1, the best Asgard hit for `DRR438494_73236_7`, was itself one of the five seeds.
 
 ## Asgard cluster members
 

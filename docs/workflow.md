@@ -219,35 +219,18 @@ python scripts/deepclust/providers/logan/search_logan_proteins.py plan --config 
 python scripts/deepclust/providers/logan/search_logan_proteins.py run --config /path/to/logan-batch.json
 ```
 
-The configuration requires an explicit selection mode. For this project use
-`search_union`: a protein must have its own E-value strictly < 0.01 in either
-the member-refined representative results or the fresh full search. A qualifying
-hit in one source is sufficient; do not require both. Raw
-cluster-expanded `proteins.tsv` supplies AA sequences only; membership or a
-representative's score does not qualify a member. The driver records source
-checksums, emits `selection_audit.tsv` with the measured qualifying E-values,
-and writes the actual `selected_proteins.tsv`. An omitted selection configuration
-fails before downloads. `explicit_input` is available only as an explicit choice
-for an independently supplied protein list.
+Choose the input mode in the configuration. The November SRC search used
+`search_union` with a strict E < 0.01 on each protein’s own alignment in either
+the member-refined search or the full search. Cluster membership supplied the
+sequence. For a user-supplied list of proteins, choose `explicit_input` instead.
+The planner writes `selected_proteins.tsv` and, for a search-derived selection,
+`selection_audit.tsv` with the qualifying E-values.
 
-Each process streams one remote run into TBLASTN for all its queries. For runs with
-hits, a second stream recovers the full matching contigs. The driver keeps those
-sequences and the per-run outcomes in `results.sqlite` inside the job directory.
-Use a fresh directory for a new search. An identical interrupted job can resume
-from its own completed runs.
+Each worker streams one remote run through zstd into TBLASTN with `-subject -` for all queries assigned to that run. Confirm that the transfer, decompression and TBLASTN all succeeded. If there are hits, a second stream retrieves their full contigs. The job’s `results.sqlite` holds the sequences, candidate mappings and run outcomes. Even an exact amino-acid match alone cannot establish the original SRC or MERC parent.
 
-The script uppercases AA and preserves all stop symbols. E-value, SEG, target
-limit, worker count and threads are explicit configuration. No coverage filter is
-added. The driver records source identifiers, subject lengths and per-stage outcomes. A same-run hit is a candidate for the original parent, including when its alignment is exact. After all
-attempts, the driver exports `proteins.tsv`, `hits.tsv`, `unresolved.tsv`,
-`matching_full_contigs.fna` and `summary.json`. Unitig-only runs remain unavailable
-for this contig workflow. Failed runs get configured delayed retries while other
-runs continue. Repeat the identical command to resume; input/configuration/code
-fingerprints must match. It can run under `nohup`; inspect `status.json` for progress.
+Set E-value, SEG, reporting limit, worker count and threads in the configuration. The driver preserves stop symbols and applies no coverage filter. It reports unitig-only runs separately and retries failed runs according to the configuration. Inspect `status.json` for progress. Resume with identical input, configuration and code in the same directory. Use a fresh directory for a new search.
 
-The November 12 SRC batch has explicit user approval for the per-run database file
-count and deletion of downloaded LOGAN inputs after validation. This does not
-authorize unspecified bulk file creation for future projects.
+The final exports are `proteins.tsv`, `hits.tsv`, `unresolved.tsv`, `matching_full_contigs.fna` and `summary.json`.
 
 ## Search and cluster expansion
 

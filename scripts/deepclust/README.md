@@ -481,6 +481,8 @@ same configuration under nohup; completed chunks and sorted files are reused.
 Monitor `status.json`, `sort_status.json`, comparison progress and the launcher
 log. A hash-stage completion alone does not mean sorting/comparison finished.
 
+## Job inputs and source releases
+
 All job-specific inputs, run/protein IDs, cache/output paths, token-file paths and
 machine-specific executable paths must be passed explicitly. Scripts no longer
 select a saved experiment by default. Generic tunable defaults are in

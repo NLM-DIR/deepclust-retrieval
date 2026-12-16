@@ -7,25 +7,7 @@ Before running any workflow, first read the applicable skills and inspect and re
 
 # JGI IMG retrieval
 
-## Explicit actions; no silent changes
-
-The user explicitly requires: **“nothing silent - everything should be explicit.”**
-Before acting, state the concrete change, affected files/data/paths and reason.
-Use authorization already given; ask before an unspecified choice or any new
-proposal, scope, method, parameter, storage location, deletion or fallback.
-Announcing a proposal is not approval. Pass inputs, cache/output paths and
-settings explicitly; if required configuration is missing, report it rather
-than silently selecting a location or behavior. Explain failures and any change
-in approach. Afterward, report what actually changed, the checks performed and
-what remains unresolved. Never claim a fix based only on updated documentation.
-
-## Confirm proposals before changing the task
-
-**Do not invent requirements or change the user's instructions. Any new proposal
-must receive the user's explicit confirmation before implementation. A proposal
-is not authorization.** Execute the already authorized scope as stated. Ask
-before changing its method, parameters, filtering, data selection or outputs;
-do not describe an assistant choice as something the user requested.
+Read the [shared batch contract](../deepclust-retrieval/references/batch-protocol.md) before acting. It covers explicit decisions, storage and reporting.
 
 ## Protein IDs remain unchanged
 
@@ -36,17 +18,6 @@ map, or substitute another accession. “Old mapping” means an older mapping f
 for the same protein IDs, not an identifier conversion. Identify the actual
 file and provider before using it; do not apply an MGnify map to IMG IDs. A
 missing mapping does not establish that a protein ID changed or was deleted.
-
-## First rule: user decisions and database storage
-
-The user explicitly requires: **Never decide anything without asking. Never guess.**
-Follow choices already authorized; ask before any unspecified choice or change.
-**Never create, build, stage, copy or benchmark a database in `/tmp` or another
-system temporary directory.** A database is not temporary because it is being
-built or tested. Use the explicitly configured VAST location. Ask before choosing
-any other non-temporary location. This applies to database files and indexes of
-any size. Configure database-test temporary paths explicitly on VAST as well.
-Do not use a local-scratch database for a VAST performance comparison.
 
 ## First requirement: efficient batch processing
 
@@ -174,7 +145,7 @@ rule](../deepclust-retrieval/references/batch-protocol.md#cache-directory-names)
 
 ## Source-controlled workspace
 
-Project repository: https://github.com/NLM-DIR/deepclust-retrieval (public).
+Project repository: https://github.com/NLM-DIR/deepclust-retrieval.
 Use the configured repository checkout (`REPOSITORY`).
 Use the checkout's themed `scripts/deepclust/` directories for new edits and future jobs;
 see `docs/code-layout.md` and `scripts/deepclust/layout.json` for current paths. Older
@@ -184,7 +155,6 @@ their source files until completion. Commit substantive procedure/code updates
 to this repository, and keep installed source memos synchronized.
 
 Read [the JGI IMG procedure and investigation memo](references/memo.md) before acting.
-Use the shared [batch retrieval contract](../deepclust-retrieval/references/batch-protocol.md).
 
 Current scope: retrieve full original nucleotide contigs for downstream TBLASTN.
 Process only requested protein IDs. Preserve source files, official identifiers,

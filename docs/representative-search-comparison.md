@@ -123,19 +123,24 @@ original c1.0 contigs, and a tab-separated `protein_id`, `contig_id` mapping.
 All paths, software, source URL, task count, BLAST settings and thresholds are
 supplied in an external JSON configuration. Proteins sharing a run are searched
 together. Each worker streams the current run assembly in bounded contig
-batches; neither full assemblies nor BLAST databases are stored on disk.
+batches. The TBLASTN reporting E-value applies separately to each batch. This
+driver supplies neither a whole-run database size nor an effective search
+space. It screens candidates by alignment identity and query coverage.
 Start from [`logan-revalidation.example.json`](../config/logan-revalidation.example.json)
 and replace every path and setting with the intended inputs and outputs. The
 protein ID must have the form `SRR..._contig_protein`, `ERR..._contig_protein`
 or `DRR..._contig_protein`. The mapping must identify the original full contig
 for each input protein; do not infer the newer contig from its old number.
 
-A task runs `python scripts/deepclust/providers/logan/revalidate_current_contigs.py --config CONFIG --task
-TASK_ID`, where task IDs run from 1 through the configured `tasks`. Run tasks
-with explicit resource limits and concurrency. After all tasks exit, run
-`python scripts/deepclust/providers/logan/revalidate_current_contigs.py --config CONFIG --merge`. The merge checks
-completion markers and marks proteins from incomplete tasks as `worker_failed`;
-an exited task alone does not prove successful processing.
+Run one task for each ID from 1 through the configured task count. Run the merge
+once after all workers finish. It labels proteins from incomplete tasks
+`worker_failed`.
+
+```bash
+python scripts/deepclust/providers/logan/revalidate_current_contigs.py --config "$CONFIG" --task "$TASK_ID"
+# After all tasks have exited
+python scripts/deepclust/providers/logan/revalidate_current_contigs.py --config "$CONFIG" --merge
+```
 
 Translated BLAST compares the original proteins with current nucleotide
 contigs. A candidate must meet the configured per-alignment identity and query
@@ -154,9 +159,7 @@ contig lengths, BLAST alignment identity, alignment length, query coverage and
 coordinates, plus predicted ORF coordinates and strand. Contig comparison
 values describe the best single local BLASTN alignment, not necessarily the
 entire contig or a global alignment. Protein-coverage values likewise refer to
-the best reported local alignment. BLAST searches of bounded contig batches
-have batch-dependent E-values; the configured identity and coverage filters,
-not comparison of E-values across batches, determine reported candidates.
+the best reported local alignment.
 
 Each task writes three worker outputs and a completion marker. The explicit
 merge operation checks that every input protein is represented, then produces
@@ -212,9 +215,7 @@ clusters, and re-search those members before interpreting individual hits.
 
 Human-associated and nonhuman-associated proteins and their mapping files are separate cohorts. Use the matching cohort and release at every stage.
 
-**Representative database.** Search a completed sharded protein BLAST database built from the chosen LOGAN50 representative archive. The nonhuman archive is `logan50_c1.0_nonhuman_complete.fa.zst`. The original direct build encountered malformed FASTA records, so the filtered rebuild streams records through a filter, sends rejected records and their reasons to separate files, and builds 4 GB BLAST volumes from accepted sequences. It accepts nonempty uppercase amino-acid records using `ACDEFGHIKLMNPQRSTVWYBXZJUO`, with at most one terminal `*`. It does not silently repair invalid records. The nonhuman source archive was deleted after the database was built; the human representative archive remains separate. The unfiltered streaming builder and its explicit arguments are in [`build_representative_blast.sh`](../scripts/deepclust/providers/logan/build_representative_blast.sh).
-
-The completed nonhuman rebuild has **122 independently searchable physical shards**. Filtering counted 3,009,464,616 source records, accepted 3,009,461,468, and saved 3,148 rejected records separately. The per-shard `blastdbcmd -info` counts sum to the accepted total; `blastdbcheck -ends 1` passed on every shard. This is a sampled integrity check, not a full scan of every sequence. Aggregate BLAST metadata reports the accepted count as -1,285,505,828, consistent with signed 32-bit overflow, and sampled accession lookups through the aggregate alias failed. **Do not search or perform lookups through that aggregate alias.** Use the physical shard prefixes in `volumes.txt`. No sequence rebuild was needed.
+**Searching the nonhuman representative database.** The build from `logan50_c1.0_nonhuman_complete.fa.zst` wrote malformed records to a rejection file and split accepted sequences into 4 GB BLAST volumes. Search the physical shard prefixes listed in `volumes.txt`. The aggregate alias returned a negative record count (−1,285,505,828) and sampled accession lookups failed. Per-shard record counts summed to the accepted total above.
 
 Two additional BLAST aliases, `group01` and `group02`, each combine 61 physical
 shards without copying the sequences. Their counts are 1,510,512,620 and
@@ -245,40 +246,13 @@ sh "$QUERY_ZST" \
 
 The first query returns membership rows; the second returns the cluster's FASTA records. For a batch, retrieve a selected cluster only once and retain the relationship between each query and the cluster it selected. Compare the retrieved protein IDs with the membership rows and report missing records.
 
-The same indexed data are available from `https://s3.amazonaws.com/logan-pub/p/`.
-The two indexes are small enough to cache separately: the nonhuman protein index
-is 2,171,903 bytes and the nonhuman cluster-to-protein index is 460,706 bytes in
-the observed source release. Each index row gives the first key in a compressed
-frame and its byte offset. For a cluster ID, locate the rightmost index key no
-greater than it; the next offset, or the source object length for the last frame,
-defines the required compressed byte range. Merge requests for clusters in the
-same frame, fetch that frame using an HTTP `Range` request, verify `206`, the
-`Content-Range` and the source object's identity, then decompress and select the
-exact cluster ID. The publisher's `query_zst.sh` implements the corresponding
-lookup for local files; it does not itself retrieve remote byte ranges.
-Although the mapping filename ends in `.tsv.zst`, an inspected nonhuman frame
-used spaces between the cluster and protein IDs; parse the two fields as
-whitespace-separated, and do not assume tab characters. One sampled selected
-cluster yielded the same single member ID from the mapping and protein frames;
-this does not validate the other selected clusters.
+For remote retrieval, supply the release-matched indexes, object URLs and sizes to the [indexed cluster retriever](../scripts/deepclust/providers/logan/retrieve_indexed_clusters.py). It groups requested clusters by compressed frame, reads the corresponding byte ranges and compares protein IDs with the membership rows. The two nonhuman indexes were 2,171,903 bytes for sequences and 460,706 bytes for membership in the observed release. Parse membership rows as whitespace-separated fields.
 
-For the S_EVE/I_EVE LOGAN representative search, the verified 168 alignment rows
-select 139 distinct clusters. Their indexes identify 129 protein frames and 124
-membership frames, about 4.78 GiB and 7.08 GiB compressed respectively. These
-are estimates for the selected ranges, not a completed retrieval. Cache the
-indexes in the shared LOGAN protein-index location, retain the source identity
-and requested offsets, and avoid downloading either full archive merely to fetch
-these clusters. Validate the exact representative-to-member mappings against
-the IDs and full sequences extracted from the corresponding protein frames;
-report any missing records. Search every recovered member against both query
-proteins using the specified settings, preserving raw hit fields. A representative
-hit does not itself establish a member hit.
-
-These are large assets; availability of the representative archive does not imply that the full membership and protein stores are already local. Do not claim cluster expansion is complete until the needed mappings and sequences have actually been recovered. The [publisher's indexed lookup script](https://github.com/RolandFaure/zstd_block_compress/blob/master/query_zst.sh) shows the supported file interface; use the appropriate published index for each file.
+The S_EVE/I_EVE planning example selected 139 clusters from 168 alignment rows. Their indexes identified 129 protein frames (4.78 GiB) and 124 membership frames (7.08 GiB). These figures measure planned reads. A completed example with both membership and protein records is in the [five-protein use case](five-protein-homology-search.md#full-membership-of-the-three-selected-logan50-clusters).
 
 **Source contigs.** LOGAN50 protein IDs encode the run, contig and protein numbers. Fetch the original c1.0 run archive from LOGAN for a source-contig lookup. A later release can use different sequences and coordinates for the same contig number.
 
-Use [`retrieve_logan50_contigs.py`](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py) with `--stream` and the exact protein IDs on standard input. Set `--fasta` and `--mapping` inside the job output. For resumable retrieval, add a fresh job-local `--checkpoint` and reuse it only for that interrupted request. The script streams the remote archive, saves the full selected contigs and records their protein IDs. For a whole-run TBLASTN search, stream the specified release from the public `logan-pub` S3 bucket through zstd decompression directly into `tblastn -query QUERIES.faa -subject -`. Pass the selected E-value and record the exit status of each stage. Stream the same object again to extract the reported full hit contigs and retain their source IDs with the results.
+Pass exact LOGAN50 protein IDs on standard input to the [c1.0 contig retriever](../scripts/deepclust/providers/logan/retrieve_logan50_contigs.py) and supply `--fasta` and `--mapping`. It streams by default. A job-local `--checkpoint` can resume an interrupted request. To test the proteins on a later release, use the [v1.2 revalidation procedure](#rechecking-v10-proteins-on-current-contigs).
 
 ## ClusteredNR and NR
 

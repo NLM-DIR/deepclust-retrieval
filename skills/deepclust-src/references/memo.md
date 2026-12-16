@@ -59,9 +59,9 @@ Recorded: 2026-11-06. Dated observations require a live refresh before a status 
 
 No original nucleotide contig defined by the protein-level catalogue accession alone.
 
-## Local implementation and cache
+## Identifier-only retrieval
 
-Original identifier-only run state and assets: ` ${SEARCH_OUTPUT}/nucleotide_by_db/src/`.
+Identifier-only run output: `${SEARCH_OUTPUT}/nucleotide_by_db/src/`.
 
 Scripts:
 - `scripts/deepclust/providers/logan/retrieve_src_contigs.py`: identifier-only retrieval.
@@ -104,8 +104,7 @@ LOGAN record, which this presence-only task does not attempt.
 
 The local catalogue `${LOGAN_CATALOGUE}`
 (1630143843bytes, PRE accession directories) was reused; no bulk metadata or LOGAN
-assemblies were downloaded. Search it once with rg for exact run boundaries, then
-optionally verify both public S3 objects by HEAD. A listing-only miss is not proof
+assemblies were downloaded. The November check compared exact run identifiers in that snapshot with live S3 HEAD responses. For current availability, check both remote objects. A listing-only miss is not proof
 that a unitig object is absent. Full source SRA annotation metadata is unnecessary
 for this accession-availability question.
 
@@ -138,31 +137,9 @@ The11GB all-LOGAN SRA metadata CSV and full stats Parquet are available if later
 work needs annotations; this check used the already-local catalogue plus HEAD.
 
 
-## Explicit parameters and external settings (2026-11-06)
+## Explicit parameters and external settings
 
-Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
-executable paths are now explicit CLI arguments. Earlier bare commands in dated
-investigation notes describe the older interface; supply the required arguments
-shown by --help. Do not reintroduce a personal run or accession as a script default.
-
-All44 original Python modules/entrypoints in scripts/deepclust were audited.
-Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
-release IDs, checksums and expected sizes/counts live in `source_releases.json`.
-Both are beside the scripts. CLI options override runtime defaults; --defaults-file
-and --sources-file accept external overrides. Job-specific inputs remain required
-and are not silently selected from these bundled generic files. Launchers propagate
-configuration-file overrides to child workers.
-
-Current explicit job parameters and30 complete example invocations are in
-`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
-This is data for review/reuse, not an automatic launcher. Executed launch histories
-were preserved rather than rewritten. Code audit record is
-`scripts/deepclust/configuration_audit.json`.
-
-Example: `img_cached_contigs.py` needs --cache as well as input/output;
-`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
---inventory,--release,--token-file; live LOGAN presence uses --verify-http; JGI workers
-need an explicit --token-file for restoration/download. Check --help for each tool.
+Use the checkout’s shared [CLI configuration guide](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/scripts/deepclust/README.md#job-inputs-and-source-releases) for input paths, executable paths and release overrides.
 
 
 ## Authorized LOGAN candidate retrieval
@@ -179,37 +156,9 @@ protein match or an authoritative original SRC nucleotide parent. Preserve this
 status when combining with identifier-based retrieval. The ID-only main driver
 does not automatically invoke this AA-dependent candidate-search procedure.
 
-## Parallel batch procedure
+## Batch searches of source runs
 
-`scripts/deepclust/providers/logan/search_logan_proteins.py` uses the existing database builder and one multi-query
-TBLASTN invocation per run. Configuration is external; `plan` is read-only and
-`run` supports ten processes. Terminal and internal stops are preserved, unlike
-the older single-protein helper's restrictive input check. Common candidate
-mappings/outcomes are in `LOGAN_cache/candidate_mappings.sqlite`.
-Keep the configuration, launch receipt and outputs in the configured search
-directory. Pin the presence snapshot and input-selection fingerprints. Do not
-resume a batch whose scope differs from the requested selection; its validated
-run databases can still be reused.
-
-The driver requires selection configuration. Use search_union and the measured
-member-refinement/full-search tables at strict E-value < 0.01. A protein qualifies
-if either search passes; requiring both is incorrect for this requested scope.
-The original protein table is
-only an AA source; representative scores do not qualify all cluster members.
-Selection checksums and included/excluded IDs are saved before processing.
-Counts and the scope correction are recorded in the consolidated evidence.
-
-The user approved the estimated 2,050 BLAST database files, deletion of downloaded
-LOGAN inputs after validation, and cleanup of successful logs. Keep database
-receipts and structured failure evidence. Fixed scratch paths avoid per-protein
-directories. Contig availability is checked before scheduling; unitig-only runs
-are reported separately. The production configuration allows three run attempts
-with delayed retries. Failed runs do not stop other runs.
-
-Exported complete contigs are checked for ID, length, alphabet and SHA-256.
-Candidate links remain distinct from official original-parent mappings. Resume
-requires identical inputs/configuration/code. Consolidated evidence records
-launch counts; read the live status/summary before claiming completion.
+For a batch, group the selected proteins by SRA run. The driver streams each run’s contigs from the requested LOGAN release and records candidate alignments in the job’s `results.sqlite`. Use the same output directory only to resume an identical request. The November SRC experiment selected measured member hits with E < 0.01 in either of its two DIAMOND searches. Its cutoff applies to that experiment. The current configuration and export names are in the [batch workflow](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/docs/workflow.md#authorized-srcmerc-searches-against-logan).
 
 ## Protein-guided assembly from raw reads (2026-11-12)
 
@@ -232,7 +181,7 @@ Live SRA access was later tested as documented below. A real-binary synthetic as
 test recovered the target sequence plus flanks; mocked tests cover failures,
 provenance and output overwrite protection. All results are assembly candidates,
 not original SRC mappings. Preserve complete FASTA/GFA outputs, with the configured
-variant cap and extension limitations. Do not change LOGAN candidate caches.
+variant cap and extension limitations. Keep raw-read assembly outputs in their own job directory.
 Numerical validation/provenance is in the canonical project-evidence.json record
 `SAUTE_installation_20261112`.
 

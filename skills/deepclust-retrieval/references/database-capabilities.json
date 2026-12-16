@@ -5,7 +5,7 @@
       "key": "img",
       "skill": "deepclust-img",
       "title": "JGI IMG",
-      "status": "Cached source files, exact requested-protein ID lookup and full-contig extraction. Source/project resolution and provider file availability remain boundaries.",
+      "status": "The local IMG Parquet export supplies protein-to-scaffold identifiers and available coordinates and lengths. Retrieve requested scaffold DNA from the remote provider. Coverage depends on dataset and release.",
       "cache": "{{site.paths.gp_root}}/IMG_cache",
       "memo": "../../deepclust-img/references/memo.md"
     },
@@ -77,16 +77,16 @@
       "key": "src",
       "skill": "deepclust-src",
       "title": "SRC",
-      "status": "Protein-level assembly has no supplied original nucleotide parent. LOGAN presence checked; one authorized alignment trial yields a partial candidate, not an official parent.",
-      "cache": "No dedicated global cache yet; existing run state and assets: {{site.paths.cbb_root}}/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/src/",
+      "status": "SRC accessions identify source runs. Same-run LOGAN TBLASTN recovers candidate contigs and alignment evidence. Original nucleotide parentage requires independent evidence.",
+      "cache": "Job-local search results in the configured output directory. New LOGAN searches stream the selected release.",
       "memo": "../../deepclust-src/references/memo.md"
     },
     {
       "key": "merc",
       "skill": "deepclust-merc",
       "title": "MERC",
-      "status": "Protein-level assembly has no supplied original nucleotide parent. LOGAN presence checked; one authorized alignment trial yields a transcript candidate, not an official parent.",
-      "cache": "No dedicated global cache yet; existing run state and assets: {{site.paths.cbb_root}}/deepclust/searches/XPO98011_shards_20261105_201248/nucleotide_by_db/merc/",
+      "status": "MERC accessions identify source runs. Same-run LOGAN TBLASTN recovers transcript candidates. Original nucleotide parentage and genomic flanks require independent evidence.",
+      "cache": "Job-local search results in the configured output directory. New LOGAN searches stream the selected release.",
       "memo": "../../deepclust-merc/references/memo.md"
     },
     {

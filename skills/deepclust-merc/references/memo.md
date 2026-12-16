@@ -59,9 +59,9 @@ Recorded: 2026-11-06. Dated observations require a live refresh before a status 
 
 No original nucleotide contig defined by the protein-level catalogue accession alone.
 
-## Local implementation and cache
+## Identifier-only retrieval
 
-Cache: `Per-search state and assets: ${SEARCH_OUTPUT}/nucleotide_by_db/merc/`.
+Job output: `${SEARCH_OUTPUT}/nucleotide_by_db/merc/`.
 
 Scripts:
 - `scripts/deepclust/providers/logan/retrieve_merc_contigs.py`
@@ -118,128 +118,20 @@ protein-to-specific-LOGAN-contig mapping was attempted.
 MERC Plass protein IDs identify their source SRA run, not a nucleotide contig.
 LOGAN offers nucleotide assemblies of those same runs, so nucleotide availability
 is established. Selecting the full LOGAN nucleotide record encoding an individual
-MERC protein still needs a verified mapping method. The current user instruction
-authorizes only this presence check; do not silently begin sequence searches,
-assembly downloads, or claim the MERC protein suffix is a LOGAN contig ID.
+MERC protein still needs a verified mapping method. The November presence survey stopped at the run level. A separate same-run search requires the amino-acid sequence.
+
+## Explicit parameters and external settings
+
+Use the checkout’s shared [CLI configuration guide](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/scripts/deepclust/README.md#job-inputs-and-source-releases) for input paths, executable paths and release overrides.
 
 
-## Explicit parameters and external settings (2026-11-06)
+## Same-run TBLASTN
 
-Job inputs, run/protein IDs, cache/output paths, token-file paths and machine-specific
-executable paths are now explicit CLI arguments. Earlier bare commands in dated
-investigation notes describe the older interface; supply the required arguments
-shown by --help. Do not reintroduce a personal run or accession as a script default.
+Supply the protein sequence, run accession, LOGAN release and search settings to the [single-protein driver](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/scripts/deepclust/README.md#job-inputs-and-source-releases). It searches the remote contigs and retrieves the full matching records. An independently supplied SRA accession must agree with any run encoded in the protein ID.
 
-All44 original Python modules/entrypoints in scripts/deepclust were audited.
-Generic runtime defaults now live in `runtime_defaults.json`; pinned provider URLs,
-release IDs, checksums and expected sizes/counts live in `source_releases.json`.
-Both are beside the scripts. CLI options override runtime defaults; --defaults-file
-and --sources-file accept external overrides. Job-specific inputs remain required
-and are not silently selected from these bundled generic files. Launchers propagate
-configuration-file overrides to child workers.
+In the November 2026 trial, `MERC_ERR1712091_495698` (108 aa) matched two contigs in ERR1712091. The best match, `ERR1712091_314941` (985 nt), covered 106 residues at 97.17% identity in frame −3, positions 338–21 (212 bits, E = 6.63 × 10⁻⁶⁹). This identifies a candidate in the source run. The original MERC nucleotide parent remains unresolved.
 
-Current explicit job parameters and30 complete example invocations are in
-`${SEARCH_OUTPUT}/nucleotide_by_db/execution_parameters.json`.
-This is data for review/reuse, not an automatic launcher. Executed launch histories
-were preserved rather than rewritten. Code audit record is
-`scripts/deepclust/configuration_audit.json`.
-
-Example: `img_cached_contigs.py` needs --cache as well as input/output;
-`metaeuk_source_contigs.py` needs --root and --cache; IMG/VR needs --cache,
---inventory,--release,--token-file; live LOGAN presence uses --verify-http; JGI workers
-need an explicit --token-file for restoration/download. Check --help for each tool.
-
-
-## Authorized one-protein TBLASTN mapping: 2026-11-06
-
-The user explicitly authorized one MERC protein -> same-SRA LOGAN contig TBLASTN
-trial, overriding the earlier presence-only restriction for this specific test.
-They then required DB-only cache retention and explicit parameters. This does not
-change the identifier-only policy for other sources or authorize searching all
-MERC/SRC proteins automatically.
-
-One driver script:
-`scripts/deepclust/providers/logan/merc_logan_tblastn.py`.
-For current searches, pass `--proteins-tsv`, `--protein-id`, `--output` and the agreed search settings. The driver streams the remote object into TBLASTN, then retrieves the full matching contigs from the same source.
-
-Historical storage and measurements for the November 2026 trial follow.
-
-Shared BLAST cache used for the trial:
-`${LOGAN_CACHE}/blast/ERR1712091/`.
-The script streamed `zstd -dc` directly into makeblastdb with -parse_seqids, validated
-all DB records with blastdbcheck -full, saved source SHA256/ETag/size and DB file
-checksums, then deleted its owned248742626-byte temporary download. It never wrote
-a full decompressed assembly FASTA. Keep only DB/provenance; matching full contigs
-are extracted with blastdbcmd into the requested output directory.
-
-Observed trial: MERC_ERR1712091_495698,108aa, one source run ERR1712091.
-The DB contains6025907 contigs. TBLASTN found2 significant candidate contigs.
-Best: ERR1712091_314941,985nt;97.170% identity over106/108 query residues,
-98% qcovhsp,E-value6.63e-69,bitscore212,reverse frame-3,subject338->21.
-This is a strong same-run sequence candidate, NOT an exact full-length protein
-match and NOT an inferred original MERC nucleotide-parent ID. Full-length exact
-match flag is false. Preserve these distinctions in reports and downstream data.
-
-First-run observed wall time was about187seconds:
-network transfer about4seconds, makeblastdb109.479seconds, with validation/hash/
-startup/search/extraction making up the remainder. Cached search function took
-2.727seconds (cache check0.404,TBLASTN1.981,extraction/reporting0.309). After the
-explicit-configuration refactor, a complete CLI invocation including Python startup
-took4.937seconds and returned the same best candidate without downloading anything.
-Use timings_seconds and whole_process_wall_seconds receipts rather than equating
-function timing with process startup/total wall time.
-
-Full contig and alignment outputs for the current explicit-parameter test:
-`${CANDIDATE_SEARCH_OUTPUT}/`.
-Files: query.faa,hits.tsv,tblastn.raw.tsv,best_contig.fna,
-matching_full_contigs.fna,summary.json. Source version and search command are recorded.
-Only one real SRA run was downloaded. Repeated benchmarks reused its DB.
-
-A real-tool local fixture verified a full-length translated match, extraction of
-the complete flanked contig (not only CDS), retention of DB/provenance only, and
-repeat execution with network requests prohibited. The broader configuration
-regression suite also passed (26 tests at the audit checkpoint).
-
-
-## Hermetic BLAST validation fixture (2026-11-09)
-
-GitHub's fixture failed in blastdbcheck MetaData, not in the sequence/search step.
-Reproduction with the official BLAST 2.16 binary, NCBI_DONT_USE_NCBIRC=1 and an
-empty BLASTDB path revealed Taxid 9606 not found; every sequence OID passed. The
-NCBI CMetaDataTest unconditionally calls GetTaxInfo(9606), even without the
--must_have_taxids flag. An NCBI-configured workstation can conceal this dependency.
-
-The test now constructs a minimal, correctly formatted taxdb.bti/taxdb.btd fixture
-for Homo sapiens and supplies its directory through test-local BLASTDB/NCBI
-environment settings. It downloads no taxonomy data and changes no production
-cache or search settings. The historical database build used blastdbcheck -full.
-Validator failures now include their log tail in the exception, so a temporary
-fixture directory disappearing cannot erase the error explanation. A regression
-checks that validation failure preserves supplied source data and publishes no
-cache receipt or completed database.
-
-Format/source references: https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/lxr/source/src/objtools/blast/seqdb_reader/seqdbtax.cpp
-and https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/doxyhtml/blastdbcheck_8cpp_source.html .
-
-
-### 2026-11-09: HMP SRS-to-run trial and empty-object caveat
-
-User-authorized HMP exploration resolved two SRS samples to eight exact
-single-sample WGS runs, none present as LOGAN contig/unitig objects. Expanded
-checks covered six HMP samples / 16 runs. No contig objects were available; one
-unitig object (SRR8391862, 55 compressed bytes, HTTP200) decompressed to an empty
-file. The other fifteen lacked unitigs. HEAD200 establishes object presence,
-not a nonempty usable assembly. Inspect suspicious objects before building a DB.
-No TBLASTN was run for HMP and no global HMP absence claim is justified.
-
-merc_logan_tblastn.py now accepts explicit --sra-accession for protein IDs without
-an encoded run; preserve the original protein accession and the authoritative
-SRS/run mapping separately. A supplied run conflicting with an embedded MERC/SRC
-run is rejected. Cached database reuse and input cleanup are unchanged. Evidence:
-the configured AGNOSTOS LOGAN trial output, summarized in the single project evidence
-file and PDF. The default original-parent policy for other sources is unchanged;
-this similarity exploration was explicitly requested for these HMP examples.
-
+A separate HMP survey found no contig objects for 16 runs. The only available unitig object, for SRR8391862, decompressed to zero sequence records. HTTP 200 alone establishes that the object exists. The [presence memo](../../logan-accession-presence/references/memo.md) records the survey scope and checks.
 
 ## Test documentation maintenance
 
