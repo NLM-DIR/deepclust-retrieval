@@ -43,7 +43,7 @@ For each regional primary alignment, sum soft- and hard-clipped bases at both en
 | PacBio HiFi | 127 | 71 | 71 | 71 | 5 |
 | Hi-C | 1,384 | 954 | 954 | 953 | 102 |
 
-The histogram uses the original six runs for which the whole-genome placement comparison was performed. ERR14209167 is included under its BioProject, and its BioSample identifies *Elysia crispata*. The downloadable EVE BAMs include all reported clipping levels and alignment flags.
+The histogram uses the original six runs for which the whole-genome placement comparison was performed. ERR14209167 is included under its BioProject, and its BioSample identifies *Elysia crispata*. The separate nine-run BAM release retains alignments overlapping the EVE with **fewer than 60** clipped bases summed over both ends (CIGAR S + H). An alignment at exactly 60 bp contributes to the historical ≤60 histogram group and is excluded from the FTP BAMs. [Nine-run release notes](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/tolstoy_PRJEB85183_chr7_55839189_55959755/README.txt)
 
 ## Primary chromosome 1
 
