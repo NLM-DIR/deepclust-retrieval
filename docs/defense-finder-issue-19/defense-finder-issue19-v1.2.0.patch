@@ -1,0 +1,249 @@
+diff --git a/README.md b/README.md
+index ab3be99..1f86e70 100644
+--- a/README.md
++++ b/README.md
+@@ -132,7 +132,7 @@ All the files are described below.
+ 
+ `defense_finder_genes.tsv` : In this file, each line corresponds to a gene found in a system.
+ For each gene, there is several information such as the replicon, the position, the system..
+-All the information comes from MacSyFinder and follows MacSyFinder nomenclature (best_solution.tsv) and more can be found in the MacSyFinder Ma [documentation](https://macsyfinder.readthedocs.io/en/latest/user_guide/outputs.html).
++For ordered inputs the source is MacSyFinder's `best_solution.tsv`. With `--db-type unordered` on protein FASTA input, DefenseFinder reads `all_systems.tsv`. Each system row then represents a model whose component requirements are met across the input proteins. A protein can support more than one model. The gene table preserves the FASTA record position in `hit_pos`. Genomic boundaries (`sys_beg` and `sys_end`) and fields specific to ordered solutions are blank. See the [MacSyFinder output documentation](https://macsyfinder.readthedocs.io/en/latest/user_guide/outputs.html#output-files-for-the-unordered-replicon-search-mode).
+ 
+ `defense_finder_hmmer.tsv` : In this file, each line corresponds to an HMM hit. This file show all hit of HMM regardless if they are in a complete system or not. Those results have to be used cautiously for deep inspection. Indeed, biologically, it was shown that only a full system will be anti phage. This function can be used to found defense gene in small portion of genomes.
+ Beware, a single protein can have several hits. The output is a part of the result of HMMer results table.
+diff --git a/defense_finder_cli/main.py b/defense_finder_cli/main.py
+index 8128b5c..ef06e50 100644
+--- a/defense_finder_cli/main.py
++++ b/defense_finder_cli/main.py
+@@ -142,7 +142,7 @@ def run(file: str, outdir: str, dbtype: str, workers: int, coverage: float, pres
+     logger.info("Running DefenseFinder")
+     defense_finder.run(protein_file_name, dbtype, workers, coverage, tmp_dir, models_dir, no_cut_ga, loglevel)
+     logger.info("Post-treatment of the data")
+-    defense_finder_posttreat.run(tmp_dir, outdir, os.path.splitext(os.path.basename(filename))[0])
++    defense_finder_posttreat.run(tmp_dir, outdir, os.path.splitext(os.path.basename(filename))[0], dbtype=dbtype)
+ 
+     if not preserve_raw:
+         shutil.rmtree(tmp_dir)
+@@ -156,4 +156,4 @@ Systematic and quantitative view of the antiviral arsenal of prokaryotes
+ DefenseFinder relies on MacSyFinder : 
+ 
+ {get_version_message().split("and don't")[0]}
+-""")
+\ No newline at end of file
++""")
+diff --git a/defense_finder_posttreat/__init__.py b/defense_finder_posttreat/__init__.py
+index c4289d5..85ba0f0 100644
+--- a/defense_finder_posttreat/__init__.py
++++ b/defense_finder_posttreat/__init__.py
+@@ -6,12 +6,12 @@ from datetime import datetime
+ import colorlog
+ 
+ logger = colorlog.getLogger("Defense_Finder")
+-def run(tmp_dir, outdir, filename):
++def run(tmp_dir, outdir, filename, dbtype="ordered_replicon"):
+     # Run analysis
+-    bs = best_solution.get(tmp_dir)
++    bs = best_solution.get(tmp_dir, dbtype)
+ 
+     df_genes.export_defense_finder_genes(bs, outdir, filename)
+-    df_systems.export_defense_finder_systems(bs, outdir, filename)
++    df_systems.export_defense_finder_systems(bs, outdir, filename, ordered=dbtype != "unordered")
+     df_hmmer.export_defense_finder_hmmer_hits(tmp_dir, outdir, filename)
+ 
+     logger.info("Analysis results were written to {}".format(outdir))
+diff --git a/defense_finder_posttreat/best_solution.py b/defense_finder_posttreat/best_solution.py
+index 70b2e04..4bff1f0 100644
+--- a/defense_finder_posttreat/best_solution.py
++++ b/defense_finder_posttreat/best_solution.py
+@@ -1,16 +1,16 @@
+ import os
+ import csv
+ 
+-from macsypy.serialization import TsvSystemSerializer
++from macsypy.serialization import TsvLikelySystemSerializer, TsvSystemSerializer
+ from macsypy.registries import split_def_name
+ 
+-def get(tmp_dir):
++def get(tmp_dir, dbtype="ordered_replicon"):
+     results = os.listdir(tmp_dir)
+     acc = []
+ 
+     for family_dir in results:
+         family_path = os.path.join(tmp_dir, family_dir)
+-        acc = acc + parse_best_solution(family_path)
++        acc.extend(parse_best_solution(family_path, dbtype))
+ 
+     return format_best_solution(acc)
+ 
+@@ -22,27 +22,32 @@ def uncomment(csvfile):
+     :type cvsfile: file object
+     """
+     for line in csvfile:
+-        uncommented = line.split('#')[0].strip()
+-        if uncommented:
+-            yield uncommented
++        if line.strip() and not line.lstrip().startswith('#'):
++            yield line
+ 
+ 
+-def parse_best_solution(dir):
++def parse_best_solution(dir, dbtype="ordered_replicon"):
+     """
+     :param dir: the macsyfinder result directory path
+     :type dir: str
+     """
+-    delimiter = '\t'
+-    with open(os.path.join(dir, 'best_solution.tsv')) as tsv_file:
+-        tsv = csv.DictReader(uncomment(tsv_file),
+-                             fieldnames=get_best_solution_keys(delimiter=delimiter),
+-                             delimiter=delimiter)
+-        try:
+-            next(tsv)
+-        except StopIteration:
++    unordered = dbtype == "unordered"
++    report_name = "all_systems.tsv" if unordered else "best_solution.tsv"
++    serializer = TsvLikelySystemSerializer if unordered else TsvSystemSerializer
++    expected_columns = serializer.header.split("\t")
++    path = os.path.join(dir, report_name)
++    with open(path, newline="") as tsv_file:
++        reader = csv.DictReader(uncomment(tsv_file), delimiter="\t")
++        if reader.fieldnames is None:  # MacSyFinder writes only comments for zero systems.
+             return []
+-        data = list(tsv)
+-    return data
++        if sorted(reader.fieldnames) != sorted(expected_columns):
++            raise ValueError(f"Unexpected MacSyFinder header in {path}: {reader.fieldnames}")
++        data = []
++        for row in reader:
++            if None in row or None in row.values():
++                raise ValueError(f"Wrong number of fields in {path} for hit {row.get('hit_id')!r}")
++            data.append(row)
++        return data
+ 
+ 
+ def get_best_solution_keys(delimiter='\t'):
+@@ -57,7 +62,7 @@ def format_best_solution(p):
+         type = gene_ref_elements[-2]
+         subtype = gene_ref_elements[-1]
+         native_keys = list(filter(lambda i: i not in ['type', 'subtype'], get_best_solution_keys()))
+-        new_line = { key: l[key] for key in native_keys }
++        new_line = {key: l.get(key, '') for key in native_keys}
+         new_line['type'] = type
+         new_line['subtype'] = subtype
+         out.append(new_line)
+diff --git a/defense_finder_posttreat/df_systems.py b/defense_finder_posttreat/df_systems.py
+index 5a19717..5aabf7b 100644
+--- a/defense_finder_posttreat/df_systems.py
++++ b/defense_finder_posttreat/df_systems.py
+@@ -3,8 +3,8 @@ import csv
+ from itertools import groupby
+ from functools import reduce
+ 
+-def export_defense_finder_systems(defense_finder_genes, outdir, filename):
+-    systems = build_defense_finder_systems(defense_finder_genes)
++def export_defense_finder_systems(defense_finder_genes, outdir, filename, ordered=True):
++    systems = build_defense_finder_systems(defense_finder_genes, ordered=ordered)
+     systems_list = systems_to_list(systems)
+     write_defense_finder_systems(systems_list, outdir, filename)
+ 
+@@ -30,7 +30,7 @@ def get_system_keys():
+ def projection(val):
+     return val['sys_id']
+ 
+-def build_defense_finder_systems(defense_finder_genes):
++def build_defense_finder_systems(defense_finder_genes, ordered=True):
+     system_goups = [list(it) for k, it in groupby(defense_finder_genes, projection)]
+     out = []
+     for system_group in system_goups:
+@@ -38,8 +38,8 @@ def build_defense_finder_systems(defense_finder_genes):
+         first_item = system_group[0]
+         last_item = system_group[-1]
+         item['sys_id'] = first_item['sys_id']
+-        item['sys_beg'] = first_item['hit_id']
+-        item['sys_end'] = last_item['hit_id']
++        item['sys_beg'] = first_item['hit_id'] if ordered else ''
++        item['sys_end'] = last_item['hit_id'] if ordered else ''
+         item['type'] = first_item['type']
+         item['subtype'] = first_item['subtype']
+         item['protein_in_syst'] = reduce(lambda acc, s: acc + ',' + s['hit_id'], system_group, '')[1:]
+diff --git a/test/test_unordered.py b/test/test_unordered.py
+new file mode 100644
+index 0000000..41f4a9d
+--- /dev/null
++++ b/test/test_unordered.py
+@@ -0,0 +1,75 @@
++import csv
++import tempfile
++import unittest
++from pathlib import Path
++
++from macsypy.serialization import TsvLikelySystemSerializer, TsvSystemSerializer
++
++from defense_finder_posttreat import run
++
++
++class ReportTest(unittest.TestCase):
++    def setUp(self):
++        temporary = tempfile.TemporaryDirectory()
++        self.addCleanup(temporary.cleanup)
++        self.root = Path(temporary.name)
++        self.family = self.root / "raw" / "RM"
++        (self.family / "hmmer_results").mkdir(parents=True)
++
++    def report(self, filename, serializer):
++        fields = serializer.header.split("\t")
++        with (self.family / filename).open("w", newline="") as report:
++            report.write("# MacSyFinder\n")
++            writer = csv.DictWriter(report, fieldnames=fields, delimiter="\t")
++            writer.writeheader()
++            for hit in ("first#1", "second"):
++                writer.writerow(dict(hit_id=hit, model_fqn="test/RM/model", sys_id="system1",
++                                     hit_score="32.1", hit_seq_cov="0.875", sys_wholeness="1.000"))
++
++    def rows(self, report):
++        with (self.root / f"sample_defense_finder_{report}.tsv").open(newline="") as output:
++            return list(csv.DictReader(output, delimiter="\t"))
++
++    def process(self, mode):
++        run(str(self.family.parent), str(self.root), "sample", dbtype=mode)
++
++    def test_unordered_preserves_scores_and_omits_boundaries(self):
++        self.report("all_systems.tsv", TsvLikelySystemSerializer)
++        self.process("unordered")
++        first, second = self.rows("genes")
++        self.assertEqual((first["hit_id"], second["hit_id"]), ("first#1", "second"))
++        self.assertEqual((first["hit_score"], first["hit_seq_cov"], first["sys_wholeness"]),
++                         ("32.1", "0.875", "1.000"))
++        self.assertEqual((first["sys_score"], first["used_in"]), ("", ""))
++        system, = self.rows("systems")
++        self.assertEqual((system["sys_beg"], system["sys_end"], system["genes_count"]), ("", "", "2"))
++
++    def test_ordered_modes_read_best_solution_and_keep_boundaries(self):
++        self.report("best_solution.tsv", TsvSystemSerializer)
++        for mode in ("ordered_replicon", "gembase"):
++            with self.subTest(mode=mode):
++                self.process(mode)
++                system, = self.rows("systems")
++                self.assertEqual((system["sys_beg"], system["sys_end"]), ("first#1", "second"))
++
++    def test_missing_report_is_an_error(self):
++        self.report("all_systems.tsv", TsvLikelySystemSerializer)
++        with self.assertRaises(FileNotFoundError):
++            self.process("ordered_replicon")
++        (self.family / "all_systems.tsv").unlink()
++        with self.assertRaises(FileNotFoundError):
++            self.process("unordered")
++
++    def test_comment_only_unordered_report(self):
++        (self.family / "all_systems.tsv").write_text("# No Likely Systems found\n")
++        self.process("unordered")
++        for report in ("genes", "systems", "hmmer"):
++            self.assertEqual(self.rows(report), [])
++
++    def test_malformed_unordered_report(self):
++        path = self.family / "all_systems.tsv"
++        for content in ("unexpected\theader\n", TsvLikelySystemSerializer.header + "\ntruncated\n"):
++            with self.subTest(content=content):
++                path.write_text(content)
++                with self.assertRaisesRegex(ValueError, "all_systems.tsv"):
++                    self.process("unordered")
