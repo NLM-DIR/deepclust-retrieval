@@ -5,7 +5,7 @@ Each draft gets its own scaffold layout. To join two contigs, at least one origi
 ## From alignments to scaffolds
 
 1. **Treat each draft as a target.** Align its input contigs against each of the other assemblies in the chosen set with minimap2. Keep the direction of the alignment because the mapping quality and primary alignment assignment are query-specific. A chromosome can serve as a witness just as a draft contig can.
-2. **Locate the facing ends.** On one original reference contig, look for consecutive alignments to two different target contigs. Use the strand to identify the two ends that face each other. Project any unaligned terminal bases onto the interval between them. In the example settings, each alignment must cover at least 1,000 query bases at ≥98% identity and primary MAPQ ≥30. Each facing end may overhang by at most 200 bp. The projected gap must be 0–2,000 bp. A reference N within the spanning interval disqualifies this observation.
+2. **Locate the facing ends.** On one original reference contig, look for consecutive alignments to two different target contigs. Use the strand to identify the two ends that face each other. Project any unaligned terminal bases onto the interval between them. In the current RefSeq benchmark, each primary alignment must cover at least 1,000 query bases at ≥90% identity and MAPQ ≥30. Identity is the number of matching bases divided by the alignment block length in minimap2’s PAF output. Each facing end may overhang by at most 200 bp. The projected gap must be 0–2,000 bp. A reference N within the spanning interval disqualifies this observation.
 3. **Choose which joins to consider.** The minimap2 backend proposes all qualifying bridges. The ntJoin backend uses a minimizer graph to propose an order with contig cutting disabled. It submits the resulting full-contig adjacencies to the same minimap2 evidence and contradiction checks. Qualified alternative placements can block a join even if ntJoin did not propose the alternative. [minimap2](https://github.com/lh3/minimap2) · [ntJoin](https://github.com/BirolLab/ntJoin)
 4. **Count distinct supporting assemblies.** A reference assembly contributes at most one vote to a given oriented join. Every qualifying source contig and alignment interval remains in the evidence table. The original three-draft fixture used a minimum of one. The taxonomy-aware run requires two distinct witness assemblies. Two assembly accessions can belong to closely related isolates or even the same biological material.
 5. **Write a separate layout for each target.** Accepted end-to-end joins form linear paths. The output preserves each original target contig once, reverse-complements it where appropriate, and inserts 100 Ns to represent an unknown gap. The scaffold FASTA and AGP carry the order and orientation. The 100 Ns are a convention. The reference-derived estimate is reported separately. [AGP specification](https://www.ncbi.nlm.nih.gov/genbank/genome_agp_specification/)
@@ -32,18 +32,22 @@ The first known-answer test used three different fragmentations of an 84,000-bp 
 
 The farm test used the 2,014,239-bp chromosome of *Halobacterium salinarum* NRC-1 (NC_002607.1). We cut it every 100,000 bases into 21 pieces, shuffled the records and reversed a subset. Only the pieces entered the alignment. The scoring step used the withheld native order and orientation, counting the 20 internal boundaries. All five original R1 replicons and all three 91-R6 replicons were available as witnesses. The test excludes the circular origin adjacency. [NRC-1 RefSeq assembly](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000006805.1/) · [R1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000069025.1/) · [91-R6](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_004799605.1/)
 
-| Backend | Native joins proposed | Correct joins accepted | Incorrect joins accepted | Native joins unresolved | Output scaffolds |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| minimap2 | 12 of 20 | 6 | 0 | 14 | 15 |
-| ntJoin with minimap2 evidence | 20 of 20 | 6 | 0 | 14 | 15 |
+The original 98% identity cutoff came from the near-identical draft fixture. It had not been calibrated on these strains. We repeated the benchmark at 90%, changing only the minimum alignment identity. Both runs used the same minimap2 `asm5` alignment settings and required two distinct witness assemblies.
 
-Both witnesses span the cuts **after bases 400,000, 500,000, 600,000, 1,000,000, 1,500,000 and 1,600,000** in the correct orientation. Of the other 14 native joins, six had just one qualifying witness and eight had none. The evidence rule thus withheld eight correct ntJoin proposals with no qualifying bridge. Neither backend introduced a false adjacency. The AGP and FASTA agreed base-for-base, with all 21 input pieces present once per output.
+| Minimum identity | Backend | Native joins proposed | Correct joins accepted | Incorrect joins accepted | Native joins unresolved | Output scaffolds |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 98% | minimap2 | 12 of 20 | 6 | 0 | 14 | 15 |
+| 98% | ntJoin with minimap2 evidence | 20 of 20 | 6 | 0 | 14 | 15 |
+| 90% | minimap2 | 18 of 20 | 14 | 0 | 6 | 7 |
+| 90% | ntJoin with minimap2 evidence | 20 of 20 | 14 | 0 | 6 | 7 |
+
+At 90%, both methods retained the six previously accepted joins and recovered eight more, after bases **900,000, 1,100,000, 1,200,000, 1,400,000, 1,700,000, 1,800,000, 1,900,000 and 2,000,000**. Of the remaining boundaries, 300 kb had only 91-R6 support. The 700-, 800- and 1,300-kb cuts had only R1 support. Neither witness supplied a qualifying bridge at 100 or 200 kb. Both output FASTAs agreed with their AGPs and retained all 21 pieces exactly once.
 
 ![NRC-1 pieces aligned to the R1 and 91-R6 chromosomes, with detailed alignments across the 500-kb and 900-kb cuts](../figures/archaeal-refseq-contig-alignment.png)
 
-At the 500-kb cut both witnesses meet the filters. At the 900-kb cut the 91-R6 alignments reach the boundary, but their identities are 95.4% and 91.4%. Only R1 qualifies under the 98% identity requirement. The overview shows chromosomal alignments after placing the shuffled NRC-1 pieces back in their known positions for display. The scaffolder never saw that order.
+At 500 kb both witnesses pass at either threshold. At 900 kb the 91-R6 flanks have 95.35% and 91.39% identity. Both clear 90%, and R1 and 91-R6 each project a zero-base gap between the facing ends. The overview shows chromosomal alignments after placing the shuffled NRC-1 pieces back in their known positions for display. The scaffolder never saw that order.
 
-These are controlled breaks in one complete chromosome. Actual draft breaks are often harder to place. R1 and NRC-1 are closely related laboratory strains. A precision estimate based on six accepted joins is too small to generalize to the archaeal collection. [Comparison of the strains](https://pubmed.ncbi.nlm.nih.gov/31797576/)
+These are controlled breaks in one complete chromosome. Actual draft breaks are often harder to place. R1 and NRC-1 are closely related laboratory strains. Fourteen correct joins on one held-out chromosome do not establish an optimal identity cutoff across the archaeal collection. [Comparison of the strains](https://pubmed.ncbi.nlm.nih.gov/31797576/)
 
 ## How taxonomic distance changes a decision
 
