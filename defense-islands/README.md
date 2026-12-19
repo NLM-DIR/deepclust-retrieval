@@ -81,6 +81,48 @@ python3 generate_report.py \
 JSON
 ```
 
+## NZ_AP046305.1 from nucleotide FASTA alone
+
+[View HTML report on NCBI FTP](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/NZ_AP046305.1_fasta.html) · [Report source](NZ_AP046305.1_fasta.html) · [Download comparison tables](results/NZ_AP046305.1_fasta/) · [Comparison script](compare_fasta.py)
+
+The MK-D2 FASTA run used the same 4,325,792 bases with only the nucleotide ID in the header. Pyrodigal 3.3.0 predicted 3,904 coding loci using metagenomic models restricted to code 11. The predicted proteins formed a new chromosome-only search index. No native CDSs, public protein IDs or previous seed calls entered prediction. The baseline is the [previous native CDS run](results/NZ_AP046305.1/islands.tsv).
+
+| Measure | Native CDSs | FASTA only |
+|---|---:|---:|
+| Coding loci | 3,894 | 3,904 |
+| Seed genes | 102 | 101 |
+| Islands | 71 | 73 |
+| Genes within islands | 327 | 331 |
+
+Both calls agreed on coordinates and strand at 3,282 genes. Another 538 genes had the same unique stop and strand with a changed start. Of the original 102 seed loci, 86 matched exactly and 14 were retained at a different start. Two native seeds had no paired prediction, [WP_147661445.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661445.1) and [WP_147661458.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661458.1). The FASTA run added a seed at predicted gene 1473.
+
+Of 71 native islands, 52 had the same nucleotide span and 38 had exactly the same members and seed marks by coordinate. Allowing the changed-start pairs gave 56 islands with the same gene membership. Two native islands overlapped two predicted islands each. One island on either side had no overlap.
+
+| Native order | FASTA order | Observed result |
+|---|---|---|
+| 3812–3805 | 3822–3815 | Same eight genes and both seeds |
+| 3801–3797 | 3811–3807 | Five genes retained. The predicted counterpart of [WP_497583688.1](https://www.ncbi.nlm.nih.gov/protein/WP_497583688.1) starts 21 bases earlier |
+| 3788–3787 | 3798–3797 | Two paired genes and a shorter span |
+| 3734–3733 | 3744–3743 | Same two genes and seed |
+
+### Rebuild the FASTA comparison
+
+Run this from `defense-islands/` with Python 3.11. Keep `generate_report.py` next to `compare_fasta.py`. The following command reads the saved tables and creates a new directory and HTML file. It runs offline and does not repeat gene prediction. For a fresh pair of results, supply the corresponding annotation and island directories, the predicted domain table in the predicted directory, the DefenseFinder gene table and the correct data links. Both runs must use the same nucleotide sequence, accession and linear coordinates. The script checks accession and order. Sequence identity must be verified from the original FASTAs.
+
+```bash
+python3 compare_fasta.py \
+  --native results/NZ_AP046305.1 \
+  --predicted results/NZ_AP046305.1_fasta \
+  --finder-genes results/NZ_AP046305.1_fasta/defense_finder_genes.tsv \
+  --output NZ_AP046305.1_fasta.generated \
+  --html NZ_AP046305.1_fasta.generated.html \
+  --data-base 'https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1_fasta' \
+  --native-base 'https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1' \
+  --note 'The FASTA prediction used only the unchanged 4,325,792 nucleotide sequence of MK-D2 with an ID-only header. Pyrodigal 3.3.0 ran in metagenomic mode with code 11. Both chromosome-only analyses used the same 13,105 arCOG profiles, DefenseFinder settings, automatic seeds and linear grouping. The native baseline is the previous chromosome-only result.'
+```
+
+[Gene comparison](results/NZ_AP046305.1_fasta/comparison.loci.tsv) uses unique exact coordinates and strand first, then unique same-stop and strand pairs. Unpaired genes remain separate. The [island comparison](results/NZ_AP046305.1_fasta/comparison.islands.tsv) reports each span overlap and retains unmatched islands. Gene orders belong to their individual runs. The [summary](results/NZ_AP046305.1_fasta/summary.json) counts each native island once per measure.
+
 ## Generate an HTML comparison
 
 Use [generate_report.py](generate_report.py) with Python 3.11 and its standard library. From `defense-islands/`, render either saved comparison to a new file. The commands below use relative links so you can open the report directly from this checkout.
