@@ -12,9 +12,9 @@ The archive contains the profile ZIP, family lists, manifest and both system-mod
 
 ## NZ_AP046305.1 results
 
-[Download the HTML report](https://github.com/NLM-DIR/deepclust-retrieval/raw/refs/heads/main/defense-islands/NZ_AP046305.1.html) · [Report source](NZ_AP046305.1.html) · [Browse the preserved files](results/NZ_AP046305.1/)
+[View HTML report on NCBI FTP](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/NZ_AP046305.1.html) · [Download from GitHub](https://github.com/NLM-DIR/deepclust-retrieval/raw/refs/heads/main/defense-islands/NZ_AP046305.1.html) · [Report source](NZ_AP046305.1.html) · [Browse the preserved files](results/NZ_AP046305.1/)
 
-Open the downloaded report in a browser to see each changed island. The chromosome-only run recovered **all 101 reference seeds** and added one at gene 2286. Of 70 reference islands, 61 matched exactly, one gained a seed with unchanged boundaries, seven shortened and one split into two. The fresh run produced 71 islands containing 327 genes.
+The report shows each changed island. The chromosome-only run recovered **all 101 reference seeds** and added one at gene 2286. Of 70 reference islands, 61 matched exactly, one gained a seed with unchanged boundaries, seven shortened and one split into two. The fresh run produced 71 islands containing 327 genes.
 
 The original Perl scripts and Python both retained gene 3804 for arCOG00751 on this chromosome. That direct check covered one family. The reason the archived candidate table lacks the match remains unresolved.
 
