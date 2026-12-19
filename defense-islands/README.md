@@ -23,16 +23,18 @@ python islands.py --config islands.local.json \
 
 This route predicts genes on every record. Use the same command for nucleotide FASTA exported from LOGAN, IMG or MGnify. It does not require a GFF file or a protein accession.
 
-### NCBI nucleotide accession
+### NCBI nucleotide accession only
 
 ```bash
 python islands.py --config islands.local.json \
   --nucleotide NZ_AP046305.1 --out-dir runs/native
 ```
 
-This route requires network access and an exact versioned nucleotide accession. The program saves the full nucleotide FASTA and uses the annotated CDS translations when available.
+Supply only the versioned nucleotide accession. With network access, the program fetches the full GenBank flat file via NCBI EFetch (`db=nuccore`, `rettype=gbwithparts`, `retmode=text`). It reads the DNA and CDS features together. Each qualifying CDS provides its native `/protein_id` and `/translation`, with `/locus_tag` and `/product` when present. If there are no CDSs with protein IDs, the program runs Pyrodigal.
 
-### Saved gene order and protein FASTA
+The program writes `nucleotide.fna`, `proteins.faa`, `ordered.faa` and the annotation and island tables. You do not need a separate GenBank file, gene table, GFF or protein FASTA. See the [annotated record example](ALGORITHM.md#b-ncbi-accession-only).
+
+### Optional rerun from saved outputs
 
 ```bash
 python islands.py --config islands.local.json \

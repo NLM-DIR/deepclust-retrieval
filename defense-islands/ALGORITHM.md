@@ -156,7 +156,7 @@ The program validates executable paths, profile IDs, model paths and numerical s
 
 ## Choose one input route
 
-Each command below starts a separate run. The three routes converge on an ordered gene list and protein sequences. A protein accession alone is insufficient because the same protein can occur at several genomic loci.
+Choose one command. If you have a versioned NCBI nucleotide accession, use B. The program retrieves the sequence, annotation and protein translations together.
 
 ### A. Unannotated nucleotide FASTA
 
@@ -167,7 +167,7 @@ python islands.py --config islands.local.json \
 
 Use this for local FASTA from any source, including LOGAN, IMG and MGnify. The first token of each header is the contig ID. Use unique IDs, nonempty records and DNA sequences. No GFF file is required. This route always predicts genes and leaves the assembly field empty.
 
-### B. Versioned NCBI nucleotide accession
+### B. NCBI accession only
 
 ```bash
 python islands.py --config islands.local.json \
@@ -175,9 +175,18 @@ python islands.py --config islands.local.json \
   --out-dir runs/native
 ```
 
-The program requests a GenBank record with parts from NCBI EFetch, checks its exact accession and saves the full DNA as `nucleotide.fna`. It reads the assembly from the record if available. One request processes one nucleotide record. Additional chromosomes and plasmids require separate inputs.
+The accession is the only biological input. Python calls [NCBI EFetch](https://www.ncbi.nlm.nih.gov/books/NBK25499/) with `db=nuccore`, `rettype=gbwithparts` and `retmode=text`. This returns a GenBank flat file with both FEATURES and the DNA sequence. An abbreviated CDS from this record looks like this.
 
-### C. Saved genes and their proteins
+```text
+     CDS             complement(4227095..4229464)
+                     /locus_tag="AC6H68_RS19325"
+                     /protein_id="WP_147661566.1"
+                     /translation="..."
+```
+
+The translation has 789 amino acids, shortened here for display. Biopython reads these fields automatically. The program saves `nucleotide.fna` and creates the protein FASTAs. No separate annotation or protein files are needed. One accession retrieves one nucleotide record.
+
+### C. Optional rerun from saved outputs
 
 ```bash
 python islands.py --config islands.local.json \
@@ -194,7 +203,7 @@ The tab-separated header must contain `contig_id`, `gene_order`, `protein_id`, `
 
 ### Select the genes
 
-For annotated GenBank records, include only CDS features with a protein ID. Use the provided translations, tags and product descriptions. Other features do not consume a position in the ordered list. A multipart CDS occupies one row with its outer genomic coordinates.
+For the NCBI route, the program reads the downloaded GenBank record in memory. It counts only CDS features with a `/protein_id` qualifier, reads the protein sequence from `/translation`, and keeps the locus tag and product when present. Other features do not consume an order number. A multipart CDS occupies one row with its outer genomic coordinates.
 
 If no CDS has a protein ID, use the same prediction procedure as for raw DNA. If an individual retained CDS lacks a translation, stop with an error. The program also stops on inconsistent translations for the same protein ID, unsupported remote locations or an unknown strand.
 
