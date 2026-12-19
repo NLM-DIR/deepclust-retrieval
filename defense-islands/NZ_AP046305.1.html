@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NZ_AP046305.1 · Defense island comparison</title>
+<style>
+:root{--ink:#132e3c;--paper:#fafbf8;--teal:#00665e;--muted:#435e68;--line:#d1dedc;--yellow:#ffcd70;--red:#a3402a;--blue:#3a5690}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+a{color:var(--teal);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid #df8934;outline-offset:3px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:#102e3d;color:white;padding:24px 0 42px}
+header a{color:#b7eee4}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:.86rem;padding-bottom:20px;border-bottom:1px solid #45616a}
+nav div{display:flex;gap:1.25rem;flex-wrap:wrap}
+nav strong,.kicker{font-size:.75rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(2.25rem,5.6vw,4.5rem);margin:.24em 0}
+.kicker{margin-top:34px;color:#9ee0d2}h2{font-size:clamp(1.65rem,3.3vw,2.25rem);margin-bottom:14px}
+h3{font-size:1.12rem;margin:21px 0 6px}
+p{max-width:82ch;margin-bottom:.9em}
+.lead{font-size:clamp(1.08rem,2.2vw,1.35rem);max-width:66ch;color:#e3edee}
+.lead strong{color:var(--yellow)}
+.meta{color:#c4dbe0;font-size:.88rem;margin:20px 0 0}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.num,td,code,.meta{font-variant-numeric:tabular-nums}
+code,.mono{font: .93em ui-monospace,Consolas,monospace}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0 18px}
+.stat{padding:14px 0;border-top:3px solid var(--teal)}
+.stat b{display:block;font-size:2.15rem;line-height:1.2;letter-spacing:-.04em}
+.stat span,small,figcaption,.note{color:var(--muted);font-size:.9rem}
+.units{display:grid;grid-template-columns:repeat(70,1fr);gap:3px}
+.units i{background:var(--teal);height:28px;border-radius:2px}
+.units i.short{background:#be552f}.units i.split{background:var(--blue)}.units i.seed{background:#bc7b00}
+figcaption{margin-top:10px}
+.scroll{overflow-x:auto;margin:16px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:.94rem;text-align:left}
+th,td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead{background:#e2ece9}thead th{font-size:.83rem}
+tbody th{font-weight:600}tbody tr:nth-child(even){background:#f0f5f3}
+tbody tr:hover{background:#e5f2ef}
+.numbers td,.numbers thead th:not(:first-child){text-align:right}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.pair table{min-width:350px}
+.range{white-space:nowrap}
+.track{display:flex;gap:2px;min-width:150px;width:100%;max-width:260px}
+.track span{height:17px;flex:1;border-radius:2px;background:#177b70}
+.track .lost{background:repeating-linear-gradient(135deg,#e6e7e0 0 3px,#c6cfce 3px 5px)}
+.track .cut{background:var(--red)}
+.key{display:flex;gap:20px;flex-wrap:wrap;font-size:.875rem;margin-top:16px}
+.key i{display:inline-block;width:.86em;height:.86em;margin-right:.45em;background:#177b70}
+.key .cut{background:var(--red)}.key .lost{background:#c6cfce}
+.callout{border-left:4px solid var(--teal);padding:17px 22px;background:#e9f3ee;margin:22px 0 0}
+.callout p:last-child{margin:0}
+.files{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.file{padding:14px 0;border-top:1px solid var(--line);break-inside:avoid}
+.file a{font-weight:700}
+.file span,.file code{display:block;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+.file code{margin:.35rem 0}
+footer{padding:22px 0 34px;font-size:.9rem}
+@media(max-width:800px){.pair,.files{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:1fr 1fr}.units{gap:2px}.wide{min-width:705px}section{padding:27px 0}th,td{padding:9px 8px}}
+@media print{body{font-size:10pt;background:white}.wrap{width:100%}header{padding:0;background:white}header,header a,.lead,.kicker,.meta,.lead strong{color:#122e3b}nav{display:none}.kicker{margin:0}h1{font-size:26pt}h2{font-size:19pt}section{padding:16px 0}.scroll{overflow:visible}table{font-size:9pt}th,td{padding:5px}tr,figure,.callout{break-inside:avoid}h2,h3{break-after:avoid}.pair{display:block}.wide{min-width:0}.units,.track,.key{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap" id="top">
+<nav aria-label="Report sections"><strong>DeepClust &nbsp; / &nbsp; Defense islands</strong><div><a href="#counts">Counts</a><a href="#islands">Islands</a><a href="#evidence">Verification</a><a href="#files">Data files</a></div></nav>
+<div class="kicker">Single chromosome &nbsp; · &nbsp; NZ_AP046305.1</div>
+<h1>Defense island comparison</h1>
+<p class="lead">The fresh analysis recovered <strong>all 101 reference seeds</strong>. Seven islands were shorter and one split into two. One additional seed changed the label of an island whose boundaries stayed the same.</p>
+<p class="meta">Assembly GCF_059705015.1 &nbsp; · &nbsp; 4,325,792 bp &nbsp; · &nbsp; 3,894 coding loci &nbsp; · &nbsp; 3,888 distinct protein IDs</p>
+</div></header>
+<main class="wrap">
+<section id="counts">
+<h2>How the 70 reference islands compare</h2>
+<div class="stats">
+<div class="stat"><b>61</b><span>Exact matches</span></div>
+<div class="stat" style="border-color:#bc7b00"><b>1</b><span>Extra seed only</span></div>
+<div class="stat" style="border-color:#be552f"><b>7</b><span>Shorter islands</span></div>
+<div class="stat" style="border-color:#3a5690"><b>1</b><span>Split into two</span></div>
+</div>
+<figure><div class="units" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="seed"></i><i class="short"></i><i class="short"></i><i class="short"></i><i class="short"></i><i class="short"></i><i class="short"></i><i class="short"></i><i class="split"></i></div>
+<figcaption>Each mark represents one reference island, grouped by outcome. Of 70 islands, 62 retained the same genes (88.6%) and 61 matched in every field (87.1%).</figcaption></figure>
+<h3>Chromosome totals</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Chromosome counts">
+<table class="numbers"><thead><tr><th scope="col">Measure</th><th scope="col">Reference</th><th scope="col">Fresh run</th><th scope="col">Change</th></tr></thead><tbody>
+<tr><th scope="row">Distinct proteins assigned to arCOGs</th><td>2,567</td><td>2,698</td><td>+131</td></tr>
+<tr><th scope="row">arCOG domains</th><td>2,829</td><td>2,972</td><td>+143</td></tr>
+<tr><th scope="row">DefenseFinder loci</th><td>17</td><td>22</td><td>+5</td></tr>
+<tr><th scope="row">Housekeeping boundaries</th><td>1,821</td><td>1,923</td><td>+102</td></tr>
+<tr><th scope="row">Defense seeds</th><td>101</td><td>102</td><td>+1</td></tr>
+<tr><th scope="row">Islands</th><td>70</td><td>71</td><td>+1</td></tr>
+<tr><th scope="row">Genes in islands</th><td>347</td><td>327</td><td>−20</td></tr>
+</tbody></table></div>
+<p>All 327 genes in the fresh islands also appeared in the reference. Twenty reference genes fell outside the new boundaries. The additional island came from splitting the region at gene 3682.</p>
+</section>
+<section id="islands">
+<h2>Eight islands changed length</h2>
+<p>Ranges use descending gene order on NZ_AP046305.1. Each strip shows the genes in one reference island, from highest order on the left to lowest on the right. Counts include both endpoints.</p>
+<div class="key"><span><i></i>Retained</span><span><i class="cut"></i>New boundary</span><span><i class="lost"></i>Outside the new island</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Islands with changed lengths">
+<table class="wide"><thead><tr><th scope="col">Reference</th><th scope="col">Fresh run</th><th scope="col">Gene count</th><th scope="col">New boundaries</th><th scope="col">Gene order within each island</th></tr></thead><tbody>
+<tr><th scope="row" class="range">3812–3803</th><td class="range">3812–3805</td><td class="range">10 → 8</td><td>3804</td><td><div class="track" aria-hidden="true"><span title="3812" class="kept"></span><span title="3811" class="kept"></span><span title="3810" class="kept"></span><span title="3809" class="kept"></span><span title="3808" class="kept"></span><span title="3807" class="kept"></span><span title="3806" class="kept"></span><span title="3805" class="kept"></span><span title="3804" class="cut"></span><span title="3803" class="lost"></span></div></td></tr>
+<tr><th scope="row" class="range">3687–3679</th><td class="range">3687–3683<br>3681–3679</td><td class="range">9 → 5 + 3</td><td>3682</td><td><div class="track" aria-hidden="true"><span title="3687" class="kept"></span><span title="3686" class="kept"></span><span title="3685" class="kept"></span><span title="3684" class="kept"></span><span title="3683" class="kept"></span><span title="3682" class="cut"></span><span title="3681" class="kept"></span><span title="3680" class="kept"></span><span title="3679" class="kept"></span></div></td></tr>
+<tr><th scope="row" class="range">2653–2643</th><td class="range">2653–2649</td><td class="range">11 → 5</td><td>2648, 2643</td><td><div class="track" aria-hidden="true"><span title="2653" class="kept"></span><span title="2652" class="kept"></span><span title="2651" class="kept"></span><span title="2650" class="kept"></span><span title="2649" class="kept"></span><span title="2648" class="cut"></span><span title="2647" class="lost"></span><span title="2646" class="lost"></span><span title="2645" class="lost"></span><span title="2644" class="lost"></span><span title="2643" class="cut"></span></div></td></tr>
+<tr><th scope="row" class="range">2538–2533</th><td class="range">2535–2533</td><td class="range">6 → 3</td><td>2536</td><td><div class="track" aria-hidden="true"><span title="2538" class="lost"></span><span title="2537" class="lost"></span><span title="2536" class="cut"></span><span title="2535" class="kept"></span><span title="2534" class="kept"></span><span title="2533" class="kept"></span></div></td></tr>
+<tr><th scope="row" class="range">1628–1624</th><td class="range">1625–1624</td><td class="range">5 → 2</td><td>1626</td><td><div class="track" aria-hidden="true"><span title="1628" class="lost"></span><span title="1627" class="lost"></span><span title="1626" class="cut"></span><span title="1625" class="kept"></span><span title="1624" class="kept"></span></div></td></tr>
+<tr><th scope="row" class="range">1441–1435</th><td class="range">1441–1436</td><td class="range">7 → 6</td><td>1435</td><td><div class="track" aria-hidden="true"><span title="1441" class="kept"></span><span title="1440" class="kept"></span><span title="1439" class="kept"></span><span title="1438" class="kept"></span><span title="1437" class="kept"></span><span title="1436" class="kept"></span><span title="1435" class="cut"></span></div></td></tr>
+<tr><th scope="row" class="range">452–449</th><td class="range">452–451</td><td class="range">4 → 2</td><td>450</td><td><div class="track" aria-hidden="true"><span title="452" class="kept"></span><span title="451" class="kept"></span><span title="450" class="cut"></span><span title="449" class="lost"></span></div></td></tr>
+<tr><th scope="row" class="range">99–77</th><td class="range">99–79</td><td class="range">23 → 21</td><td>78</td><td><div class="track" aria-hidden="true"><span title="99" class="kept"></span><span title="98" class="kept"></span><span title="97" class="kept"></span><span title="96" class="kept"></span><span title="95" class="kept"></span><span title="94" class="kept"></span><span title="93" class="kept"></span><span title="92" class="kept"></span><span title="91" class="kept"></span><span title="90" class="kept"></span><span title="89" class="kept"></span><span title="88" class="kept"></span><span title="87" class="kept"></span><span title="86" class="kept"></span><span title="85" class="kept"></span><span title="84" class="kept"></span><span title="83" class="kept"></span><span title="82" class="kept"></span><span title="81" class="kept"></span><span title="80" class="kept"></span><span title="79" class="kept"></span><span title="78" class="cut"></span><span title="77" class="lost"></span></div></td></tr>
+</tbody></table></div>
+<p class="note">The ranges 3801–3797, 3788–3787 and 3734–3733 matched exactly. Gene 3797 retained its seed mark for <code>WP_497583688.1</code>.</p>
+<h3>One island changed its seed label</h3>
+<p>DefenseFinder detected five additional loci. Genes 1070, 1071, 1072 and 2287 already had seed marks from their arCOG assignments. Gene 2286 (<code>WP_342211884.1</code>) gained a seed mark from a MazE hit with E-value 4.8e−06. The seven genes at 2287–2281 stayed together. The closing row now names 2286, the lowest-order seed.</p>
+</section>
+<section id="boundaries">
+<h2>Nine new housekeeping boundaries</h2>
+<p>These nine genes had no arCOG assignment in the reference. Each received a housekeeping family assignment inside a reference island in the fresh run. The table shows the E-value of the accepted domain.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Gene assignments at changed boundaries">
+<table><thead><tr><th scope="col">Gene order</th><th scope="col">Protein accession</th><th scope="col">Fresh family</th><th scope="col">E-value</th></tr></thead><tbody>
+<tr><th scope="row">3804</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147661563.1"><code>WP_147661563.1</code></a></td><td><code>arCOG00751</code></td><td class="range">6.45e−05</td></tr>
+<tr><th scope="row">3682</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147661446.1"><code>WP_147661446.1</code></a></td><td><code>arCOG01648</code></td><td class="range">1.61e−05</td></tr>
+<tr><th scope="row">2648</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_497583517.1"><code>WP_497583517.1</code></a></td><td><code>arCOG02037</code></td><td class="range">4.00e−07</td></tr>
+<tr><th scope="row">2643</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147664208.1"><code>WP_147664208.1</code></a></td><td><code>arCOG00362</code></td><td class="range">4.43e−07</td></tr>
+<tr><th scope="row">2536</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_497583454.1"><code>WP_497583454.1</code></a></td><td><code>arCOG00373</code></td><td class="range">1.14e−05</td></tr>
+<tr><th scope="row">1626</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663205.1"><code>WP_147663205.1</code></a></td><td><code>arCOG00362</code></td><td class="range">5.52e−19</td></tr>
+<tr><th scope="row">1435</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663021.1"><code>WP_147663021.1</code></a></td><td><code>arCOG03003</code></td><td class="range">1.86e−05</td></tr>
+<tr><th scope="row">450</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147662031.1"><code>WP_147662031.1</code></a></td><td><code>arCOG00362</code></td><td class="range">3.56e−16</td></tr>
+<tr><th scope="row">78</th><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147661726.1"><code>WP_147661726.1</code></a></td><td><code>arCOG00362</code></td><td class="range">2.10e−15</td></tr>
+</tbody></table></div>
+</section>
+<section id="evidence">
+<h2>Why gene 3804 matters</h2>
+<p>Both seeds at 3808 and 3807 stayed in the island. The fresh run classified 3804 as a housekeeping boundary, which excluded 3804 and left 3803 without a seed on its side of the boundary. The island ended at 3805 and contained eight genes instead of ten.</p>
+<div class="pair">
+<div><h3>Independent check of arCOG00751</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Perl and Python results">
+<table class="numbers"><thead><tr><th scope="col">Stage</th><th scope="col">Perl</th><th scope="col">Python</th></tr></thead><tbody>
+<tr><th scope="row">Raw alignments</th><td>16</td><td>16</td></tr>
+<tr><th scope="row">Candidate paths</th><td>9</td><td>9</td></tr>
+<tr><th scope="row">Accepted domains</th><td>7</td><td>7</td></tr>
+<tr><th scope="row">3804 bit score</th><td>44.4</td><td>44.4</td></tr>
+<tr><th scope="row">3804 E-value</th><td>6.45e−05</td><td>6.45e−05</td></tr>
+</tbody></table></div></div>
+<div><h3>What the check establishes</h3>
+<p>The original Perl scripts and Python searched the same 3,888 proteins. Both retained <code>WP_147661563.1</code>. After standardizing query labels and accession formats, all rows matched under both tested settings.</p>
+<p class="note">The tests used <code>maxb=100000</code> with <code>saccver</code> and <code>maxb=10000</code> with <code>sseqid</code>. This direct comparison covered one family out of 13,105.</p></div>
+</div>
+<div class="callout"><p><strong>What remains unresolved</strong></p>
+<p>The archived candidate table lacks this match. The original raw search output was unavailable, so the reason for its absence is unconfirmed. In a separate replay using the archived candidate matches and DefenseFinder calls, Python reproduced the 70-island reference table byte for byte.</p></div>
+<h3>How the fresh result was produced</h3>
+<p>Native CDS translations came from <a href="https://www.ncbi.nlm.nih.gov/nuccore/NZ_AP046305.1">GenBank record NZ_AP046305.1</a>. Only this chromosome supplied target proteins. PSI-BLAST 2.17.0+ searched the 13,105 arCOG families. DefenseFinder 3.0.0 used the ordered loci with model release 3.1.0, gembase mode and 0.4 coverage.</p>
+<p>DefenseFinder calls take priority. Otherwise the first assigned arCOG determines whether a locus is a housekeeping boundary, defense seed or neighbor. The analysis used linear gene order and retained every block with a seed between boundaries or chromosome ends. All seeds were automatic. The fresh output files were checksummed before comparison with the archive.</p>
+<p class="note">The fresh search used a fixed effective database length of 20,000,000 residues and a reporting limit of 20,000 targets per query. Subject IDs used <code>sseqid</code> except for <code>arCOG00015</code>, which used <code>saccver</code>. These run-specific settings accompany the <a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/ALGORITHM.md">pipeline guide</a>.</p>
+</section>
+<section id="files"><h2>Preserved results</h2>
+<p>These links open the individual files on GitHub. In the comparison tables, <code>old</code> means reference and <code>new</code> means fresh. An island ends with an eight-field <code>===</code> row naming the lowest-order seed.</p>
+<div class="files">
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/reference.islands.tsv">Reference islands</a><code>reference.islands.tsv</code><span>70 islands from the archive, in the eight-column comparison format.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/islands.tsv">Fresh islands</a><code>islands.tsv</code><span>71 islands from the chromosome-only run.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/annotations.tsv">Gene annotations</a><code>annotations.tsv</code><span>Coordinates, family calls, seeds and boundaries for 3,894 loci.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/ArchProt.csv">arCOG domains</a><code>ArchProt.csv</code><span>2,972 domain assignments, with alignment spans and scores.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/defense_finder_genes.tsv">DefenseFinder genes</a><code>defense_finder_genes.tsv</code><span>System calls for 22 distinct loci.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/comparison.islands.tsv">Compare islands</a><code>comparison.islands.tsv</code><span>One row per distinct gene range in either analysis. A zero means that exact range was absent.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/comparison.loci.tsv">Compare loci</a><code>comparison.loci.tsv</code><span>Family, system, membership and seed changes at each gene.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/summary.json">Summary statistics</a><code>summary.json</code><span>Counts, changed seed IDs and island table digests.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/normalized_comparison.tsv">Perl verification</a><code>normalized_comparison.tsv</code><span>Six checks for arCOG00751 across two parameter sets.</span></div>
+<div class="file"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1/SHA256SUMS">Checksums</a><code>SHA256SUMS</code><span>SHA-256 digests for the nine data files.</span></div>
+</div></section></main>
+<footer class="wrap flex"><a href="https://github.com/NLM-DIR/deepclust-retrieval/tree/main/defense-islands">Defense islands on GitHub</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

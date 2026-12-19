@@ -1,0 +1,7 @@
+settings	stage	Perl_rows	Python_rows	same_after_query_label_and_accession_cleanup	gene_3804_protein	retained_in_both
+100000_accver	hsp	16	16	True	WP_147661563.1	True
+100000_accver	paths	9	9	True	WP_147661563.1	True
+100000_accver	domains	7	7	True	WP_147661563.1	True
+10000_seqid	hsp	16	16	True	WP_147661563.1	True
+10000_seqid	paths	9	9	True	WP_147661563.1	True
+10000_seqid	domains	7	7	True	WP_147661563.1	True

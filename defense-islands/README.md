@@ -10,6 +10,29 @@ The guide covers installation, model data, the three input routes, search parame
 
 The archive contains the profile ZIP, family lists, manifest and both system-model packages. Follow the [download and verification steps](INSTALL.md#2-download-the-model-bundle) before running the tool.
 
+## NZ_AP046305.1 results
+
+[Download the HTML report](https://github.com/NLM-DIR/deepclust-retrieval/raw/refs/heads/main/defense-islands/NZ_AP046305.1.html) · [Report source](NZ_AP046305.1.html) · [Browse the preserved files](results/NZ_AP046305.1/)
+
+Open the downloaded report in a browser to see each changed island. The chromosome-only run recovered **all 101 reference seeds** and added one at gene 2286. Of 70 reference islands, 61 matched exactly, one gained a seed with unchanged boundaries, seven shortened and one split into two. The fresh run produced 71 islands containing 327 genes.
+
+The original Perl scripts and Python both retained gene 3804 for arCOG00751 on this chromosome. That direct check covered one family. The reason the archived candidate table lacks the match remains unresolved.
+
+| Result | File |
+|---|---|
+| [Reference islands](results/NZ_AP046305.1/reference.islands.tsv) | `reference.islands.tsv` |
+| [Fresh islands](results/NZ_AP046305.1/islands.tsv) | `islands.tsv` |
+| [Gene annotations](results/NZ_AP046305.1/annotations.tsv) | `annotations.tsv` |
+| [arCOG domains](results/NZ_AP046305.1/ArchProt.csv) | `ArchProt.csv` |
+| [DefenseFinder genes](results/NZ_AP046305.1/defense_finder_genes.tsv) | `defense_finder_genes.tsv` |
+| [Compare islands](results/NZ_AP046305.1/comparison.islands.tsv) | `comparison.islands.tsv` |
+| [Compare loci](results/NZ_AP046305.1/comparison.loci.tsv) | `comparison.loci.tsv` |
+| [Summary statistics](results/NZ_AP046305.1/summary.json) | `summary.json` |
+| [Perl verification](results/NZ_AP046305.1/normalized_comparison.tsv) | `normalized_comparison.tsv` |
+| [Checksums](results/NZ_AP046305.1/SHA256SUMS) | `SHA256SUMS` |
+
+From the [results directory](results/NZ_AP046305.1/), run `sha256sum -c SHA256SUMS` to verify the nine data files.
+
 ## Run
 
 Run from this directory with the environment activated and `islands.local.json` configured as described in the installation guide. Use a **new directory** for each output. Its parent must already exist. Set `DB` to the prefix of a **full indexed protein database** as described in [installation](INSTALL.md#4-prepare-the-search-database). The public model archive contains no target protein database. Matching an earlier analysis requires the same target population and order, reporting limits and DefenseFinder input batch.
