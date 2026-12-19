@@ -33,6 +33,28 @@ The original Perl scripts and Python both retained gene 3804 for arCOG00751 on t
 
 From the [results directory](results/NZ_AP046305.1/), run `sha256sum -c SHA256SUMS` to verify the nine data files.
 
+## NZ_AP046306.1 results
+
+[View HTML report on NCBI FTP](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/NZ_AP046306.1.html) · [Download from GitHub](https://github.com/NLM-DIR/deepclust-retrieval/raw/refs/heads/main/defense-islands/NZ_AP046306.1.html) · [Report source](NZ_AP046306.1.html) · [Browse the preserved files](results/NZ_AP046306.1/)
+
+All **3,978 ordered coding loci** and **3,967 distinct protein sequences** matched the archive for *Promethearchaeum syntrophicum* MK-D3. The chromosome-only run recovered all 106 reference seeds and added gene 2294. Of 74 reference islands, 65 matched exactly, one gained that seed without changing length, seven shortened and one split in two. The fresh run produced 75 islands containing 346 genes.
+
+Replaying the grouping code with the archived seed and boundary lists recovered all 74 original ranges. Nine new housekeeping calls fell inside eight reference islands. One was `WP_147661563.1` at gene 3888, the same protein that shortened an island at gene 3804 on NZ_AP046305.1.
+
+| Result | File |
+|---|---|
+| [Reference islands](results/NZ_AP046306.1/reference.islands.tsv) | `reference.islands.tsv` |
+| [Fresh islands](results/NZ_AP046306.1/islands.tsv) | `islands.tsv` |
+| [Gene annotations](results/NZ_AP046306.1/annotations.tsv) | `annotations.tsv` |
+| [arCOG domains](results/NZ_AP046306.1/ArchProt.csv) | `ArchProt.csv` |
+| [DefenseFinder genes](results/NZ_AP046306.1/defense_finder_genes.tsv) | `defense_finder_genes.tsv` |
+| [Compare islands](results/NZ_AP046306.1/comparison.islands.tsv) | `comparison.islands.tsv` |
+| [Compare loci](results/NZ_AP046306.1/comparison.loci.tsv) | `comparison.loci.tsv` |
+| [Summary statistics](results/NZ_AP046306.1/summary.json) | `summary.json` |
+| [Checksums](results/NZ_AP046306.1/SHA256SUMS) | `SHA256SUMS` |
+
+From the [results directory](results/NZ_AP046306.1/), run `sha256sum -c SHA256SUMS` to verify the eight data files.
+
 ## Run
 
 Run from this directory with the environment activated and `islands.local.json` configured as described in the installation guide. Use a **new directory** for each output. Its parent must already exist. Set `DB` to the prefix of a **full indexed protein database** as described in [installation](INSTALL.md#4-prepare-the-search-database). The public model archive contains no target protein database. Matching an earlier analysis requires the same target population and order, reporting limits and DefenseFinder input batch.

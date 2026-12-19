@@ -1,0 +1,33 @@
+{
+  "reference": "reference.islands.tsv",
+  "reference_sha256": "5a7f71bfd24c5f19400a8b219f1c2f6e7d5437f407483c4079b016b96a84fb5f",
+  "fresh_sha256": "63a129d9e3b13e2d9f950cba6aaec989f3e5e1bac68d825aa4a99ba4371c3540",
+  "identical_bytes": false,
+  "reference_islands": 74,
+  "fresh_islands": 75,
+  "identical_memberships": 66,
+  "identical_blocks": 65,
+  "reference_genes": 365,
+  "fresh_genes": 346,
+  "reference_finder_loci": 15,
+  "fresh_finder_loci": 20,
+  "missing_finder_loci": [],
+  "extra_finder_loci": [
+    "NZ_AP046306.1_1070",
+    "NZ_AP046306.1_1071",
+    "NZ_AP046306.1_1072",
+    "NZ_AP046306.1_2294",
+    "NZ_AP046306.1_2295"
+  ],
+  "distinct_proteins": 3967,
+  "reference_domains": 2876,
+  "fresh_domains": 3019,
+  "exact_domain_rows_by_protein": 3725,
+  "identical_family_lists": 3733,
+  "identical_first_family": 3753,
+  "reference_seed_count": 106,
+  "fresh_seed_count": 107,
+  "changed_seed_marks": [
+    "2294"
+  ]
+}
