@@ -8,7 +8,7 @@
   "seg": "no",
   "composition": "d",
   "threshold": 9,
-  "maxb": 100000,
+  "maxb": 10000,
   "evalue": 0.0001,
   "prun": 3,
   "q300": 2,

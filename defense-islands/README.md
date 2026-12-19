@@ -12,22 +12,23 @@ The archive contains the profile ZIP, family lists, manifest and both system-mod
 
 ## Run
 
-Run from this directory with the environment activated and `islands.local.json` configured as described in the installation guide. Use a **new directory** for each output. Its parent must already exist. The paths below are examples.
+Run from this directory with the environment activated and `islands.local.json` configured as described in the installation guide. Use a **new directory** for each output. Its parent must already exist. Set `DB` to the prefix of a **full indexed protein database** as described in [installation](INSTALL.md#4-prepare-the-search-database). The public model archive contains no target protein database. Matching an earlier analysis requires the same target population and order, reporting limits and DefenseFinder input batch.
 
 ### Unannotated nucleotide FASTA
 
 ```bash
 python islands.py --config islands.local.json \
+  --database "$DB" --add-input-proteins \
   --fasta contigs.fna --out-dir runs/contigs
 ```
 
-This route predicts genes on every record. Use the same command for nucleotide FASTA exported from LOGAN, IMG or MGnify. It does not require a GFF file or a protein accession.
+This route predicts genes on every record. `--add-input-proteins` indexes missing sequences alongside the full database. An existing identifier with a different sequence stops the run. Use the same command for nucleotide FASTA exported from LOGAN, IMG or MGnify. It does not require a GFF file or a protein accession.
 
 ### NCBI nucleotide accession only
 
 ```bash
 python islands.py --config islands.local.json \
-  --nucleotide NZ_AP046305.1 --out-dir runs/native
+  --database "$DB" --nucleotide NZ_AP046305.1 --out-dir runs/native
 ```
 
 Supply only the versioned nucleotide accession. With network access, the program fetches the full GenBank flat file via NCBI EFetch (`db=nuccore`, `rettype=gbwithparts`, `retmode=text`). It reads the DNA and CDS features together. Each qualifying CDS provides its native `/protein_id` and `/translation`, with `/locus_tag` and `/product` when present. If there are no CDSs with protein IDs, the program runs Pyrodigal.
@@ -38,11 +39,15 @@ The program writes `nucleotide.fna`, `proteins.faa`, `ordered.faa` and the annot
 
 ```bash
 python islands.py --config islands.local.json \
-  --gene-table runs/native/annotations.tsv \
+  --database "$DB" --gene-table runs/native/annotations.tsv \
   --protein-fasta runs/native/proteins.faa --out-dir runs/reanalysis
 ```
 
 This reuses gene order and sequences. It recalculates the assignments and islands. Old seed and island columns are ignored.
+
+For a clean run start from nucleotide data, with the full reference database and models. Run both external searches. Keep earlier results separate until the new outputs have been saved and hashed.
+
+For diagnostic replays only, `--profile-paths DIR` reads one `FAMILY.p.tab` file per listed arCOG in place of PSI-BLAST. It cannot be combined with `--add-input-proteins`. The option `--finder-genes FILE` reads existing DefenseFinder calls for the input loci in place of a fresh system search. The program checks IDs and lengths. Verify the source database and batch independently before interpreting a replay.
 
 For all routes, add `--circular` to join island blocks across the origin. The default is linear even for a circular GenBank record. The flag applies to every contig in the run. Use separate runs for different topologies.
 
@@ -59,11 +64,11 @@ For all routes, add `--circular` to join island blocks across the origin. The de
 | `profiles.jsonl`, `paths.tsv` | Input fingerprints and retained alignments per profile, then candidate domain paths. |
 | `settings.json`, `defensefinder.log` | Run options, resolved paths, DefenseFinder invocation and log. Keep these private because they can contain local paths. |
 
-The output directory also retains BLAST database files and the DefenseFinder index. A run can take hours and DefenseFinder can create thousands of temporary files. Use a writable filesystem with adequate space and inodes. A failed run can leave partial outputs. The CLI refuses to overwrite or resume a directory. Treat a successful exit and the final tables as the completion signal.
+Fresh runs retain the DefenseFinder index and any additional BLAST volume. The full database stays in place. A run can take hours and DefenseFinder can create thousands of temporary files. Use a writable filesystem with adequate space and inodes. A failed run can leave partial outputs. The CLI refuses to overwrite or resume a directory. Treat a successful exit and the final tables as the completion signal.
 
 ## Verify a completed run
 
-The replay check reads a real run and the local model bundle. It checks the protein FASTA and profile hashes, reconstructs candidate paths and domain assignments, recalculates islands from the DefenseFinder genes, verifies closing rows and compares the island TSV byte for byte. It runs no new sequence searches. Pass `--circular` if used in the original run.
+The replay check reads a real run and the local model bundle. It checks the protein FASTA and either the alignment hashes or the retained path digests, reconstructs domain assignments, recalculates islands from the DefenseFinder genes, verifies closing rows and compares the island TSV byte for byte. It runs no new sequence searches. Pass `--circular` if used in the original run.
 
 ```bash
 run=runs/native

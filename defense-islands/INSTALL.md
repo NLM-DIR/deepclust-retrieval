@@ -101,3 +101,19 @@ python islands.py --help
 ```
 
 The example uses four one-thread PSI-BLAST jobs and four DefenseFinder workers. The stages run in sequence. Adjust `workers` and `defensefinder_workers` to your allocation. Keep input data, the local configuration, outputs and logs out of Git. Return to the [run examples](README.md#run).
+
+
+## 4. Prepare the search database
+
+The model archive supplies the queries and family lists. Supply the complete reference protein collection separately. Set `DB` to a BLAST protein index prefix without the file extension. To build it from a reference FASTA in a new directory, run the following once.
+
+```bash
+mkdir reference
+DB="$PWD/reference/ArchProt"
+makeblastdb -in ArchProt.fsa -dbtype prot -parse_seqids -out "$DB"
+blastdbcmd -db "$DB" -dbtype prot -info
+```
+
+Record the source FASTA checksum, sequence order, BLAST version, entry count and total residues. The historical collection had 15,424,150 proteins and 4,337,221,891 residues. Counts alone cannot establish identity. Keep the original collection and its order for a reproduction. Changing the population can change which proteins rank within the reporting limit.
+
+Pass `--database "$DB"` on every run. When new proteins are absent, explicitly add `--add-input-proteins` to index them in the new output directory and search both volumes. This changes the search population. A conflicting sequence under an existing ID stops the run.

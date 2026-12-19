@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Automatic defense islands from DNA or saved CDSs.
 
-Use --config islands.example.json and a new --out-dir for each genome.
+Use --config with local settings, --database FULL_PREFIX and a new --out-dir.
 The config resolves model_config relative to its own directory. Python 3.11,
 Biopython, BLAST+, HMMER and DefenseFinder are required. Pyrodigal is
 needed for DNA without annotated CDSs. Only --nucleotide uses the network.
 
-Every run writes proteins.faa, ordered.faa, a local BLAST database, a
-checkpoint, ArchProt.csv, DefenseFinder tables, annotations.tsv and islands.tsv.
+Every run writes proteins.faa, ordered.faa, a checkpoint, ArchProt.csv,
+annotations.tsv and islands.tsv. Saved paths and system calls are optional.
 DefenseFinder can create thousands of intermediate files under the run folder.
 The final TSV contains eight columns. Each === row closes the preceding block.
 """
@@ -285,20 +285,120 @@ def run(command, data):
     return result.stdout.decode("ascii"), warning
 
 
-def check_db(c):
-    records = {r.id: str(r.seq).removesuffix("*") for r in SeqIO.parse(c["fasta"], "fasta")}
-    data, warning = run([c["blastdbcmd"], "-db", c["database"], "-dbtype", "prot",
-                         "-entry", "all", "-outfmt", "%a\t%s"], b"")
-    if warning:
-        print(warning, file=sys.stderr)
-    if not records or len(records) != len(data.splitlines()) or dict(
-            row.split("\t") for row in data.splitlines()) != records:
-        raise ValueError("Database and FASTA do not match")
-    print(f"Verified database for {len(records)} proteins")
+def lookup_db(c, database, records):
+    """Require indexed identifiers, retaining an explicit list of absent accessions."""
+    args = [c["blastdbcmd"], "-db", database, "-dbtype", "prot",
+            "-entry_batch", "-", "-outfmt", "%a\t%s"]
+    result = subprocess.run(args, input=("\n".join(records) + "\n").encode(), capture_output=True)
+    found, missing = set(), set()
+    for line in result.stdout.decode("ascii").splitlines():
+        pid, seq = line.split("\t")
+        if pid not in records or seq != records[pid]:
+            raise ValueError(f"Reference sequence or ID mismatch: {pid}")
+        found.add(pid)
+    for line in result.stderr.decode(errors="replace").splitlines():
+        match = re.fullmatch(r"Error: \[blastdbcmd\] Skipped (\S+)", line)
+        if not match or match[1] not in records:
+            raise ValueError(f"Database query failed: {line}")
+        missing.add(match[1])
+    if result.returncode != int(bool(missing)) or missing != records.keys() - found:
+        raise ValueError("Could not verify all reference accessions")
+    return missing
+
+
+def check_db(c, out):
+    records = {r.id: str(r.seq).rstrip("*") for r in SeqIO.parse(c["fasta"], "fasta")}
+    if not records:
+        raise ValueError("No proteins in the input")
+    prefix = c["database"]
+    if any(x.isspace() for x in prefix):
+        raise ValueError("BLAST database prefixes must not contain whitespace")
+    args = [c["blastdbcmd"], "-db", prefix, "-dbtype", "prot", "-info"]
+    c["database_info"] = run(args, b"")[0]
+    missing = lookup_db(c, prefix, records)
+    if missing and not c["add_input_proteins"]:
+        raise ValueError(f"{len(missing)} proteins absent from the database including "
+                         f"{sorted(missing)[:3]}. For fresh searches use --add-input-proteins.")
+    if missing:
+        extra = out / "additional"
+        if any(x.isspace() for x in str(extra)):
+            raise ValueError("Choose an output path without whitespace for the additional index")
+        fasta = out / "additional.faa"
+        with fasta.open("x") as handle:
+            for pid, seq in records.items():
+                if pid in missing:
+                    handle.write(f">{pid}\n{seq}\n")
+        subprocess.run([c["makeblastdb"], "-in", str(fasta), "-dbtype", "prot",
+                        "-parse_seqids", "-out", str(extra)], check=True)
+        c["database"] = f"{prefix} {extra}"
+        if lookup_db(c, c["database"], records):
+            raise ValueError("Failed to verify full database plus additional proteins")
+    print(f"Verified {len(records)} input proteins, including {len(missing)} added to the search")
     return records
 
 
-def search(c, family, path):
+def bare_id(raw):
+    fields = raw.strip("|").split("|")
+    return fields[-1] if len(fields) > 1 else raw
+
+
+def saved_paths(c, families, records):
+    """Import every profile's candidate paths, keeping raw ID spelling through competition."""
+    folder = Path(c["profile_paths"])
+    targets = {key.encode("ascii") for key in records}
+    rows = io.StringIO()
+    signature = {"source": "paths", "settings": c,
+                 "fasta_sha256": sha256(Path(c["fasta"]).read_bytes()),
+                 "list_sha256": sha256(Path(c["list"]).read_bytes())}
+    with open(c["checkpoint"], "x", encoding="utf-8") as log:
+        print(json.dumps(signature), file=log)
+        for i, family in enumerate(families, 1):
+            source = folder / (family + ".p.tab")
+            raw = source.read_bytes()
+            selected = []
+            for line in raw.splitlines():
+                fields = line.split(b"\t")
+                if len(fields) != 11 or fields[9] != family.encode("ascii"):
+                    raise ValueError(f"{source}: malformed path or unexpected family")
+                pid = fields[8].strip(b"|").split(b"|")[-1]
+                if pid in targets:
+                    if int(fields[6]) != len(records[pid.decode("ascii")]):
+                        raise ValueError(f"{source}: invalid length for {pid!r}")
+                    selected.append(line.decode("ascii") + "\n")
+            data = "".join(selected)
+            rows.write(data)
+            print(json.dumps([family, sha256(raw), sha256(data.encode()), data]), file=log)
+            if i % 1000 == 0:
+                print(f"Read {i}/{len(families)} profile tables", flush=True)
+    return rows.getvalue()
+
+
+def resolve_paths(c, paths):
+    """Resolve competition per original subject key, then normalize output accessions."""
+    candidates = defaultdict(list)
+    for line in paths.splitlines():
+        score, code, p, q, np, nq, sl, ql, pid, family, e = line.split("\t")
+        if int(code) > c["mcod"] or float(e) > c["evalue"] * (300 / int(ql))**c["q300"]:
+            continue
+        pieces = []
+        for spans_text, size, aligned in ((q, ql, nq), (p, sl, np)):
+            parts = [tuple(map(int, part.split("-"))) for part in spans_text.split("=")]
+            if width(parts) != int(aligned) or not all(1 <= a <= b <= int(size) for a, b in parts):
+                raise ValueError(f"Invalid path for {pid} and {family}")
+            pieces.append(parts)
+        if len(pieces[0]) != len(pieces[1]):
+            raise ValueError(f"Unpaired path segments for {pid} and {family}")
+        candidates[pid].append(Domain(family, pid, int(ql), int(sl), float(score),
+                                      float(e), int(code), *pieces))
+    result = io.StringIO()
+    for pid in sorted(candidates):
+        for domain in choose_domains(c, candidates[pid]):
+            domain.protein = bare_id(pid)
+            result.write(domain.as_line())
+    return result.getvalue()
+
+
+def search(c, family, path, targets):
     start = time.monotonic()
     raw = path.read_bytes()
     if not raw.startswith(b">"):
@@ -332,12 +432,13 @@ def search(c, family, path):
             fields = line.split("\t")
             if len(fields) != 10 or int(fields[2]) != len(consensus):
                 raise ValueError(f"Inconsistent query length or fields: {line}")
-            if float(fields[8]) <= limit:
+            # Limit the report only after BLAST ranked the entire population.
+            if fields[1] in targets and float(fields[8]) <= limit:
                 lines.append(family + "\t" + "\t".join(fields[1:]) + "\n")
     return sha256(raw), "".join(lines), warnings, time.monotonic() - start
 
 
-def collect(c, families, directory):
+def collect(c, families, directory, targets):
     paths = {f: directory / (f + ".FASTA") for f in families}
     if not all(p.is_file() for p in paths.values()):
         raise ValueError("Missing FASTA profile")
@@ -348,7 +449,7 @@ def collect(c, families, directory):
     with open(c["checkpoint"], "x", encoding="utf-8") as out:
         print(json.dumps(signature), file=out, flush=True)
         with ThreadPoolExecutor(max_workers=c["workers"]) as pool:
-            jobs = {pool.submit(search, c, f, paths[f]): f for f in families}
+            jobs = {pool.submit(search, c, f, paths[f], targets): f for f in families}
             try:
                 for future in as_completed(jobs):
                     name = jobs[future]
@@ -581,19 +682,14 @@ def parse_hits(c, hits):
         if not (1 <= h.qb <= h.qe <= qlen and 1 <= h.sb <= h.se <= slen):
             raise ValueError(f"Invalid alignment for {family} and {pid}")
         grouped[family, pid, qlen, slen].append(h)
-    paths, candidates = io.StringIO(), defaultdict(list)
+    paths = io.StringIO()
     for key in sorted(grouped):
         for d in make_paths(c, key, grouped[key]):
             paths.write(d.as_line())
-            if d.code <= c["mcod"] and d.e <= c["evalue"] * (300 / d.qlen)**c["q300"]:
-                candidates[d.protein].append(d)
-    resolved = "".join(d.as_line() for pid in sorted(candidates)
-                       for d in choose_domains(c, candidates[pid]))
-    return paths.getvalue(), resolved
+    return paths.getvalue(), resolve_paths(c, paths.getvalue())
 
 
-def combine(c, hits, proteins):
-    text, resolved = parse_hits(c, hits)
+def combine(c, text, resolved, proteins):
     records = []
     for line in resolved.splitlines():
         score, code, pspan, qspan, plen, qlen, length, width, pid, family, evalue = line.split("\t")
@@ -693,7 +789,7 @@ def configuration(path, out):
     for k in ("seg", "composition", "q300", "prun", "mcod"):
         if k not in c:
             raise ValueError(f"Missing setting {k}")
-    for k, name in (("fasta", "proteins.faa"), ("database", "proteins"), ("csv", "ArchProt.csv"),
+    for k, name in (("fasta", "proteins.faa"), ("csv", "ArchProt.csv"),
                     ("paths", "paths.tsv"), ("checkpoint", "profiles.jsonl")):
         c[k] = str(out / name)
     return c
@@ -745,6 +841,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True, help="New directory with existing parent")
+    parser.add_argument("--database", type=Path, required=True, help="Full indexed BLAST protein database prefix")
+    parser.add_argument("--add-input-proteins", action="store_true",
+                        help="Include absent input proteins in a second volume for fresh searches")
+    parser.add_argument("--profile-paths", type=Path, help="Existing full-database FAMILY.p.tab directory")
+    parser.add_argument("--finder-genes", type=Path, help="Existing DefenseFinder genes TSV for these loci")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--fasta", type=Path, help="Nucleotide FASTA for Pyrodigal meta mode, code 11")
     source.add_argument("--nucleotide", help="Versioned NCBI nucleotide accession")
@@ -756,25 +857,33 @@ def main():
         parser.error("Use --gene-table and --protein-fasta together")
     out = args.out_dir.resolve()
     c = configuration(args.config.resolve(), out)
+    if args.profile_paths and args.add_input_proteins:
+        parser.error("--add-input-proteins requires a fresh search")
+    c["database"] = str(args.database.resolve())
+    c["add_input_proteins"] = args.add_input_proteins
+    c["profile_paths"] = str(args.profile_paths.resolve()) if args.profile_paths else None
     families = Path(c["list"]).read_text().split()
     if not families or len(set(families)) != len(families) or any(arcog_id(x) != x for x in families):
         raise ValueError("Expected a nonempty list of unique arCOGs")
     defense = read_families(c["defense_list"])
     house = read_families(c["housekeeping_list"])
     out.mkdir()
-    with (out / "settings.json").open("x") as f:
-        json.dump({"options": vars(args), "settings": c}, f, default=str, indent=2)
     data = input_data(args, out)
     loci = prepare(c, data, out)
-    subprocess.run([c["makeblastdb"], "-in", c["fasta"], "-dbtype", "prot",
-                    "-parse_seqids", "-out", c["database"]], check=True)
-    proteins = check_db(c)
-    finder = finder_ids(run_finder(c, out), loci)
-    with zipfile.ZipFile(c["alignment_zip"]) as z:
-        if len(z.namelist()) != len(set(z.namelist())):
-            raise ValueError("Duplicate alignment names in ZIP")
-        hits = collect(c, families, zipfile.Path(z))
-    combine(c, hits, proteins)
+    proteins = check_db(c, out)
+    with (out / "settings.json").open("x") as f:
+        json.dump({"options": vars(args), "settings": c}, f, default=str, indent=2)
+    finder = finder_ids(args.finder_genes or run_finder(c, out), loci)
+    if c["profile_paths"]:
+        paths = saved_paths(c, families, proteins)
+        resolved = resolve_paths(c, paths)
+    else:
+        with zipfile.ZipFile(c["alignment_zip"]) as z:
+            if len(z.namelist()) != len(set(z.namelist())):
+                raise ValueError("Duplicate alignment names in ZIP")
+            hits = collect(c, families, zipfile.Path(z), frozenset(proteins))
+        paths, resolved = parse_hits(c, hits)
+    combine(c, paths, resolved, proteins)
     first = first_domains(c["csv"], data.peptides)
     annotations, islands = classify(data, first, finder, defense, house, args.circular)
     for name, text in [("annotations.tsv", annotations), ("islands.tsv", islands)]:

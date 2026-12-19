@@ -25,10 +25,14 @@ def check_program():
         raise ValueError(f"Unexpected dependencies: {unexpected}")
 
 
-def verified_hits(c, checkpoint, families):
+def verified_paths(c, checkpoint, families):
     rows = {}
     with checkpoint.open() as f, zipfile.ZipFile(c["alignment_zip"]) as z:
         meta = json.loads(next(f))
+        source = meta.get("source", "search")
+        if source not in ("paths", "search"):
+            raise ValueError(f"Unknown checkpoint source {source}")
+        print("Checking", "imported paths" if source == "paths" else "fresh search hits")
         for key in ("dbsize", "evalue", "maxb", "composition", "threshold", "seg", "prun",
                     "q300", "othr", "cthr", "mind", "lgap", "mode", "mcod", "pthr"):
             if c[key] != meta["settings"][key]:
@@ -38,13 +42,25 @@ def verified_hits(c, checkpoint, families):
         if tool.sha256(Path(c["fasta"]).read_bytes()) != meta["fasta_sha256"]:
             raise ValueError("Changed protein FASTA")
         for line in f:
-            name, digest, hits = json.loads(line)
-            if name in rows or tool.sha256(z.read(name + ".FASTA")) != digest:
-                raise ValueError(f"Duplicate or changed profile {name}")
+            if source == "paths":
+                name, original, digest, hits = json.loads(line)
+                if len(bytes.fromhex(original)) != 32 or tool.sha256(hits.encode()) != digest:
+                    raise ValueError(f"Invalid imported path digest for {name}")
+                if any(row.split("\t")[9] != name for row in hits.splitlines()):
+                    raise ValueError(f"Wrong path family for {name}")
+            else:
+                name, digest, hits = json.loads(line)
+                if tool.sha256(z.read(name + ".FASTA")) != digest:
+                    raise ValueError(f"Changed profile {name}")
+            if name in rows:
+                raise ValueError(f"Duplicate profile {name}")
             rows[name] = hits
     if set(families) != set(rows) or len(families) != len(rows):
         raise ValueError("Incomplete or unexpected profiles")
-    return "".join(rows[x] for x in families)
+    text = "".join(rows[x] for x in families)
+    if source == "paths":
+        return text, tool.resolve_paths(c, text)
+    return tool.parse_hits(c, text)
 
 
 def verify_table(table):
@@ -90,7 +106,7 @@ def main():
             for ct, genes in data.contigs.items() for i, g in enumerate(genes, 1)}
     finder = tool.finder_ids(args.finder_genes, loci)
     families = Path(c["list"]).read_text().split()
-    paths, domains = tool.parse_hits(c, verified_hits(c, args.checkpoint, families))
+    paths, domains = verified_paths(c, args.checkpoint, families)
     if paths.encode() != args.paths.read_bytes():
         raise ValueError("Path table differs")
     calls = domains.splitlines()

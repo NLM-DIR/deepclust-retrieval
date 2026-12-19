@@ -13,7 +13,7 @@
 | 1. Read | Read nucleotide FASTA, fetch a nucleotide record or reuse saved genes. | One ordered list per contig |
 | 2. Translate | Keep native CDS translations or predict proteins with Pyrodigal. | Protein and locus FASTAs |
 | 3. Detect systems | Run DefenseFinder on proteins in genomic order. | System membership by locus |
-| 4. Assign families | Search arCOG profiles against the run’s protein database with PSI-BLAST. | Domains by protein ID |
+| 4. Assign families | Search arCOG profiles against the full reference protein database with PSI-BLAST. | Domains by protein ID |
 | 5. Classify | Combine the first domain, family lists and system calls. | Seeds, boundaries and neighbors |
 | 6. Group | Split at excluded genes and discard runs without a seed. | Annotated loci and island table |
 
@@ -156,12 +156,13 @@ The program validates executable paths, profile IDs, model paths and numerical s
 
 ## Choose one input route
 
-Choose one command. If you have a versioned NCBI nucleotide accession, use B. The program retrieves the sequence, annotation and protein translations together.
+Set `DB` to your full BLAST database prefix. The next database section explains how to build it. Choose one command below.
 
 ### A. Unannotated nucleotide FASTA
 
 ```bash
 python islands.py --config islands.local.json \
+  --database "$DB" --add-input-proteins \
   --fasta contigs.fna --out-dir runs/contigs
 ```
 
@@ -171,11 +172,11 @@ Use this for local FASTA from any source, including LOGAN, IMG and MGnify. The f
 
 ```bash
 python islands.py --config islands.local.json \
-  --nucleotide NZ_AP046305.1 \
+  --database "$DB" --nucleotide NZ_AP046305.1 \
   --out-dir runs/native
 ```
 
-The accession is the only biological input. Python calls [NCBI EFetch](https://www.ncbi.nlm.nih.gov/books/NBK25499/) with `db=nuccore`, `rettype=gbwithparts` and `retmode=text`. This returns a GenBank flat file with both FEATURES and the DNA sequence. An abbreviated CDS from this record looks like this.
+The accession identifies the query genome. Python calls [NCBI EFetch](https://www.ncbi.nlm.nih.gov/books/NBK25499/) with `db=nuccore`, `rettype=gbwithparts` and `retmode=text`. This returns a GenBank flat file with both FEATURES and the DNA sequence. An abbreviated CDS from this record looks like this.
 
 ```text
      CDS             complement(4227095..4229464)
@@ -190,7 +191,7 @@ The translation has 789 amino acids, shortened here for display. Biopython reads
 
 ```bash
 python islands.py --config islands.local.json \
-  --gene-table runs/native/annotations.tsv \
+  --database "$DB" --gene-table runs/native/annotations.tsv \
   --protein-fasta runs/native/proteins.faa \
   --out-dir runs/reanalysis
 ```
@@ -231,18 +232,17 @@ The island locus ID joins the ordered locus and the tag with a vertical bar. A m
 
 ## Verify the database and detect systems
 
-### Create the protein database
+### Supply the complete target collection
 
-The program runs the following commands internally. Here `$run` denotes the new output directory. These command templates explain the program’s actions and do not need to be run manually.
+The model bundle excludes the target database. For a fresh index use the full reference FASTA in its original order. Set `DB` before running any input command. Here `$run` denotes the new output directory.
 
 ```bash
-makeblastdb -in "$run/proteins.faa" -dbtype prot \
-  -parse_seqids -out "$run/proteins"
-blastdbcmd -db "$run/proteins" -dbtype prot \
-  -entry all -outfmt $'%a\t%s'
+DB="$PWD/ArchProt"
+makeblastdb -in ArchProt.fsa -dbtype prot -parse_seqids -out "$DB"
+blastdbcmd -db "$DB" -dbtype prot -info
 ```
 
-Python checks that the database and the protein FASTA contain the same IDs, sequence strings and number of records. A mismatch stops the run before either annotation stage. IDs must survive BLAST sequence-ID parsing.
+Python verifies all input accessions and sequences by indexed lookup. Missing IDs require `--add-input-proteins`, which builds an additional volume and searches both together. Conflicting sequences stop the run. Adding proteins changes the ranking population.
 
 ### Run DefenseFinder
 
@@ -268,7 +268,7 @@ The expected prefix is `ordered`. The resulting set of ordered locus IDs has pri
 
 ## Search arCOG profiles with PSI-BLAST
 
-**Search direction matters.** Each arCOG supplies the query. The target database contains the distinct protein IDs in this run. Python reads the aligned FASTA for each listed family from the ZIP and sends query data to standard input.
+**Search direction matters.** Each arCOG supplies the query. Search the full population and keep input proteins only after ranking. The historical index contained 15,424,150 proteins and 4,337,221,891 residues. Python reads the aligned FASTA for each listed family from the ZIP and sends query data to standard input.
 
 ### Two queries per eligible family
 
@@ -290,7 +290,7 @@ PSI-BLAST reporting E-value = 10 × P
 |---|---|---|
 | `evalue`, `q300`, `prun` | 0.0001, 2, 3 | At L = 300, T = 0.0001 and P = 0.1. The BLAST reporting threshold is 1. |
 | `dbsize` | 20,000,000 | Effective database length in residues. This does not change the actual proteins searched. |
-| `maxb` | 100,000 | Each query passes twice this value to `-max_target_seqs`, giving 200,000 targets per query. |
+| `maxb` | 10,000 | Each query passes twice this value to `-max_target_seqs`, giving 20,000 targets per query. |
 | `seg`, `composition` | no, d | Low-complexity masking and requested composition statistics. |
 | `threshold` | 9 | Word threshold for the alignment-based query. |
 
@@ -410,7 +410,9 @@ Here B is a boundary, + is a seed and a dot is a neighbor. In case B, a new boun
 
 `profiles.jsonl` begins with the search settings and SHA-256 digests for the protein FASTA, profile list and PSI-BLAST executable. Each later record contains one family ID, its alignment digest and the retained HSP lines. Those lines contain family ID, protein ID, both lengths, profile start and end, protein start and end, E-value and bit score.
 
-The run directory also contains the BLAST database, ordered FASTA index, `settings.json`, `defensefinder.log` and the DefenseFinder `results/` directory. Preserve these together when investigating a difference.
+Fresh runs retain `settings.json`, the ordered FASTA index, `defensefinder.log`, `results/` and any additional BLAST index. The full database remains external.
+
+**Diagnostic reuse.** `--profile-paths DIR` reads one 11-field `FAMILY.p.tab` per profile. Its checkpoint stores source and selected-path hashes and the selected rows. This option excludes `--add-input-proteins`. The independent option `--finder-genes FILE` reuses a genes TSV for these loci. Neither route verifies the original search population.
 
 ## Verify a run and compare island lengths
 
@@ -429,7 +431,7 @@ python test_islands.py --config islands.local.json \
   --islands "$run/islands.tsv"
 ```
 
-The test checks the saved FASTA, family list, alignment digests and key search settings. It rebuilds paths and domains, checks the closing rows and compares the final table byte for byte. It reuses the saved DefenseFinder genes. It does not rerun the external searches, validate every model release or establish biological accuracy.
+Replay checks the FASTA, family list, search settings and alignment or selected-path hashes. It repeats domain selection and island calling and compares the TSV byte for byte. For an independent reproduction, regenerate both searches on the same inputs and freeze the new files before opening historical results.
 
 ### Investigate a discrepancy in this order
 
