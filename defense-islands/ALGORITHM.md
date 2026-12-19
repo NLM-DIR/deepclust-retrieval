@@ -27,7 +27,7 @@
 
 ### Scope
 
-This guide describes the standalone [Python implementation](https://github.com/NLM-DIR/deepclust-retrieval/blob/47275165e5827e0f1caa30584ece8afe51b60feb/defense-islands/islands.py). It uses automatic seeds. It accepts nucleotide records or saved gene calls. Protein-to-contig discovery, manual seed lists, HHsearch and fixed flank windows are outside this workflow.
+This guide describes the standalone [Python implementation](https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/islands.py). It uses automatic seeds. It accepts nucleotide records or saved gene calls. Protein-to-contig discovery, manual seed lists, HHsearch and fixed flank windows are outside this workflow.
 
 ## Install the software
 
@@ -66,50 +66,50 @@ python islands.py --help
 
 The Python package pins are in `requirements.txt`. Pip resolves transitive dependencies. Existing installations can also be used. The executable paths and the environment passed to DefenseFinder must point to working installations.
 
-> The software installation does not supply the project’s arCOG alignments or family lists. Obtain the reference bundle before starting a run.
+> The software installation does not supply the project’s arCOG alignments or family lists. Download the matching reference bundle in the next step.
 
 ### Plan storage
 
 Choose a new output directory under an existing writable parent. Keep the reference bundle separate from job output. DefenseFinder can create thousands of intermediate files before normal cleanup. The program retains the BLAST database and checkpoint. Large analyses can run for hours.
 
-## Connect the model bundle
+## Download the model bundle
 
-The only reusable scientific input is the local bundle. The public repository supplies a layout example in `models.example.json`. Obtain the populated bundle from the data provider. A generic DefenseFinder update cannot reconstruct the arCOG selection or the classification lists.
+[Download the model bundle](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/islands-models-20261219.tar.gz) · [SHA-256 checksum](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/islands-models-20261219.tar.gz.sha256)
 
-### Expected layout
-
-```text
-data/islands/
-    models.json
-    SHA256SUMS
-    arcog.lst
-    arcog.zip
-    arCOGs_defense.lst
-    arCOGs_house_keeping.lst
-    defimo/
-        CasFinder/
-        defense-finder-models/
-```
-
-| Manifest field | Required contents |
-|---|---|
-| `alignment_zip` | One ZIP. Each member is a root-level alignment such as `arCOG11399.FASTA`. The first row is the consensus. Rows in an alignment must have the same length. |
-| `list` | Ordered, unique profile IDs without extensions. Each ID is `arCOG` followed by five digits. |
-| `defense_list` | One defense family ID per line. Blank lines and comment lines beginning with `#` are allowed. |
-| `housekeeping_list` | One family ID per line for genes that delimit islands. The same comment rules apply. |
-| `defensefinder_models` | Directory containing the two unpacked system model packages, including metadata, definitions and HMM profiles. |
-| `defensefinder_model_release` | Provenance label. The program does not validate the installed release against this text. |
-
-### Verify integrity
-
-The working bundle contains 13,105 alignments and DefenseFinder and CasFinder models at release 3.1.0. It occupies about 540 MB. Use the path to the directory containing `models.json`. Replace the example path and run the checksum check from the bundle root.
+The 2026-12-19 release is 248 MB compressed. It contains 2,610 files and occupies about 540 MB after extraction. Allow space for both copies. Start from a fresh project directory with curl, GNU tar and sha256sum.
 
 ```bash
-export ISLANDS_DATA=/absolute/path/to/data/islands
-(cd "$ISLANDS_DATA" && sha256sum --check --quiet SHA256SUMS)
+base=https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands
+file=islands-models-20261219.tar.gz
+mkdir -p data && (
+  cd data &&
+  curl -fSLO "$base/$file" &&
+  curl -fSLO "$base/$file.sha256" &&
+  sha256sum -c "$file.sha256" &&
+  tar -xzf "$file" --keep-old-files -C .. &&
+  cd islands &&
+  sha256sum --check --quiet SHA256SUMS
+) && export ISLANDS_DATA="$PWD/data/islands"
 ```
 
-All five manifest paths must resolve inside the bundle. Python reads the ZIP directly, without extracting one file per profile. DefenseFinder reads the unpacked packages. Only the NCBI input route requires network access during analysis.
+Stop on error. The first check verifies the archive and the second verifies its contents. The expected archive SHA-256 is
+
+```text
+d889c2f93ec65dfe39a0f2ce2a9ff9ad80212d3740c492ccb32e0726c5597bc1
+```
+
+### Contents of data/islands/
+
+| File or directory | Purpose |
+|---|---|
+| `models.json` | Manifest. Its data paths must resolve inside the bundle. |
+| `arcog.zip` | 13,105 aligned FASTAs, read directly from the ZIP. Each member has a consensus first, equal aligned row lengths and a name like `arCOG11399.FASTA`. |
+| `arcog.lst` | Unique ordered profile IDs without extensions. Each ID is `arCOG` followed by five digits. |
+| `arCOGs_defense.lst` | One defense family ID per line. Blank lines and comment lines starting with # are allowed. |
+| `arCOGs_house_keeping.lst` | The corresponding boundary families, one ID per line. |
+| `defimo/` | Unpacked CasFinder and DefenseFinder models, release 3.1.0. Preserve the bundled license and citation files. |
+
+If you already have the verified bundle, set `ISLANDS_DATA` to the absolute path of the folder containing `models.json`. The manifest’s release field records provenance. Use the checksums to verify the actual files.
 
 ## Configure a run
 
@@ -152,7 +152,7 @@ mkdir -p runs
 
 ### Before launching
 
-The program validates executable paths, profile IDs, model paths and numerical settings. It creates the output directory once and writes `settings.json`. Keep local configuration, input data and run files private. Settings may contain an email address and filesystem paths.
+The program validates executable paths, profile IDs, model paths and numerical settings. It creates the output directory once and writes `settings.json`. Keep local configuration, input data and run files private. Settings may contain local filesystem paths.
 
 ## Choose one input route
 
@@ -171,11 +171,11 @@ Use this for local FASTA from any source, including LOGAN, IMG and MGnify. The f
 
 ```bash
 python islands.py --config islands.local.json \
-  --nucleotide NZ_AP046305.1 --email "$NCBI_EMAIL" \
+  --nucleotide NZ_AP046305.1 \
   --out-dir runs/native
 ```
 
-Set `NCBI_EMAIL` to your contact email. The program requests a GenBank record with parts from NCBI EFetch, checks its exact accession and saves the full DNA as `nucleotide.fna`. It reads the assembly from the record if available. One request processes one nucleotide record. Additional chromosomes and plasmids require separate inputs.
+The program requests a GenBank record with parts from NCBI EFetch, checks its exact accession and saves the full DNA as `nucleotide.fna`. It reads the assembly from the record if available. One request processes one nucleotide record. Additional chromosomes and plasmids require separate inputs.
 
 ### C. Saved genes and their proteins
 
@@ -438,7 +438,7 @@ The test checks the saved FASTA, family list, alignment digests and key search s
 | Observation | Check or corrective action |
 |---|---|
 | The program rejects an output directory. | Use a fresh directory with an existing parent. The standalone CLI has no resume or overwrite option. |
-| An NCBI record is rejected. | Check that the accession includes its version and the email is supplied. Inspect the record for missing translations, multiple assembly IDs or unsupported CDS locations. |
+| An NCBI record is rejected. | Check that the accession includes its version. Inspect the record for missing translations, multiple assembly IDs or unsupported CDS locations. |
 | No ORFs are predicted. | Confirm that the input contains nonempty nucleotide sequences and that the installed Pyrodigal provides code-11 metagenomic models. |
 | FASTA and BLAST IDs disagree. | Check for duplicate IDs, whitespace, reserved separators and identifiers that BLAST parses differently. Verify that one ID always maps to one sequence. |
 | DefenseFinder fails. | Read `defensefinder.log`. Check package layout, coverage, `PATH`, executable versions, writable space and available inodes. |
@@ -448,7 +448,7 @@ The test checks the saved FASTA, family list, alignment digests and key search s
 
 ### What to preserve
 
-Keep the original DNA or ordered gene table and protein FASTA, software versions, model checksums, configuration and output directory. Check for a successful exit and completed output tables. A checkpoint alone is insufficient. Keep contact details and local paths out of public reports.
+Keep the original DNA or ordered gene table and protein FASTA, software versions, model checksums, configuration and output directory. Check for a successful exit and completed output tables. A checkpoint alone is insufficient. Keep local paths out of public reports.
 
 ### Methods and software
 

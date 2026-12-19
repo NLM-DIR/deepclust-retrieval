@@ -57,9 +57,9 @@ def orf_finder():
     return pyrodigal.GeneFinder(meta=True, metagenomic_bins=bins)
 
 
-def efetch(db, accession, report, email):
+def efetch(db, accession, report):
     params = dict(db=db, id=accession, rettype=report, retmode="text",
-                  tool="islands", email=email)
+                  tool="islands")
     print(f"NCBI EFetch {db} {accession} {report}", file=sys.stderr)
     # Space requests within NCBI's limit of three calls per second without a key.
     time.sleep(1 / 3)
@@ -67,8 +67,8 @@ def efetch(db, accession, report, email):
     return io.TextIOWrapper(urlopen(url + urlencode(params)), encoding="utf-8")
 
 
-def genbank_record(contig, email):
-    with efetch("nuccore", contig, "gbwithparts", email) as handle:
+def genbank_record(contig):
+    with efetch("nuccore", contig, "gbwithparts") as handle:
         record = SeqIO.read(handle, "genbank")
     if record.id != contig:
         raise ValueError(f"NCBI returned {record.id} for {contig}")
@@ -703,7 +703,7 @@ def input_data(args, out):
     if args.gene_table:
         return saved_genes(args.gene_table, args.protein_fasta)
     if args.nucleotide:
-        record = genbank_record(args.nucleotide, args.email)
+        record = genbank_record(args.nucleotide)
         with (out / "nucleotide.fna").open("x") as handle:
             SeqIO.write(record, handle, "fasta")
         return record_genes(record, record.id)
@@ -749,12 +749,9 @@ def main():
     source.add_argument("--fasta", type=Path, help="Nucleotide FASTA for Pyrodigal meta mode, code 11")
     source.add_argument("--nucleotide", help="Versioned NCBI nucleotide accession")
     source.add_argument("--gene-table", type=Path, help="Saved ordered gene annotation TSV")
-    parser.add_argument("--email", help="Required for NCBI")
     parser.add_argument("--protein-fasta", type=Path, help="Required for the gene table")
     parser.add_argument("--circular", action="store_true", help="Join blocks across coordinate 1, otherwise linear")
     args = parser.parse_args()
-    if bool(args.nucleotide) != bool(args.email):
-        parser.error("Use --email with --nucleotide only, supplying both together")
     if bool(args.gene_table) != bool(args.protein_fasta):
         parser.error("Use --gene-table and --protein-fasta together")
     out = args.out_dir.resolve()

@@ -6,6 +6,10 @@
 
 The guide covers installation, model data, the three input routes, search parameters, island boundaries, output formats and how to investigate differences in gene counts. For setup alone, see [installation](INSTALL.md). The program is a single Python file. Its reference data live in a separate local bundle. No other project scripts or user home directories are required.
 
+[Download the model bundle](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/islands-models-20261219.tar.gz) · [SHA-256 checksum](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/islands-models-20261219.tar.gz.sha256)
+
+The archive contains the profile ZIP, family lists, manifest and both system-model packages. Follow the [download and verification steps](INSTALL.md#2-download-the-model-bundle) before running the tool.
+
 ## Run
 
 Run from this directory with the environment activated and `islands.local.json` configured as described in the installation guide. Use a **new directory** for each output. Its parent must already exist. The paths below are examples.
@@ -23,10 +27,10 @@ This route predicts genes on every record. Use the same command for nucleotide F
 
 ```bash
 python islands.py --config islands.local.json \
-  --nucleotide NZ_AP046305.1 --email "$NCBI_EMAIL" --out-dir runs/native
+  --nucleotide NZ_AP046305.1 --out-dir runs/native
 ```
 
-Set `NCBI_EMAIL` to your contact email. This route requires network access and an exact versioned nucleotide accession. The program saves the full nucleotide FASTA and uses the annotated CDS translations when available.
+This route requires network access and an exact versioned nucleotide accession. The program saves the full nucleotide FASTA and uses the annotated CDS translations when available.
 
 ### Saved gene order and protein FASTA
 
@@ -51,7 +55,7 @@ For all routes, add `--circular` to join island blocks across the origin. The de
 | `ArchProt.csv` | All accepted domains, including additional domains beyond the first one. |
 | `results/ordered_defense_finder_genes.tsv` | DefenseFinder system-associated gene calls. The same directory contains systems and HMM matches. |
 | `profiles.jsonl`, `paths.tsv` | Input fingerprints and retained alignments per profile, then candidate domain paths. |
-| `settings.json`, `defensefinder.log` | Run options, resolved paths, DefenseFinder invocation and log. Keep these private because they can contain contact details and local paths. |
+| `settings.json`, `defensefinder.log` | Run options, resolved paths, DefenseFinder invocation and log. Keep these private because they can contain local paths. |
 
 The output directory also retains BLAST database files and the DefenseFinder index. A run can take hours and DefenseFinder can create thousands of temporary files. Use a writable filesystem with adequate space and inodes. A failed run can leave partial outputs. The CLI refuses to overwrite or resume a directory. Treat a successful exit and the final tables as the completion signal.
 

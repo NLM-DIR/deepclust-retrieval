@@ -1,6 +1,6 @@
 # Installation
 
-Use a Linux system with Conda, Python 3.11 and a writable project directory. The commands below start inside `defense-islands/`. They install the software and connect it to an existing local model bundle. They do not retrieve the research alignments or the family lists.
+Use a Linux system with Conda, Python 3.11 and a writable project directory. The commands below start inside `defense-islands/`. The instructions install the software and download the matching reference data from NCBI public FTP over HTTPS. The download step requires curl, GNU tar and sha256sum.
 
 ## 1. Install the software
 
@@ -28,9 +28,33 @@ defense-finder version
 
 The Python package names and direct version pins are in [requirements.txt](requirements.txt). Pip resolves the remaining dependencies. Existing installations can be used by setting absolute executable paths and the DefenseFinder search path in the local configuration.
 
-## 2. Connect the reference data
+## 2. Download the model bundle
 
-Obtain the prepared bundle from its data provider. The public repository contains only [a manifest example](models.example.json). The arCOG profile collection and classification lists must correspond to each other. Installing DefenseFinder alone will not supply them.
+[Download the model bundle](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/islands-models-20261219.tar.gz) · [SHA-256 checksum](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/islands-models-20261219.tar.gz.sha256)
+
+The 2026-12-19 archive is 248 MB compressed. It extracts 2,610 files into `data/islands/` and uses about 540 MB there. Keep space for both copies and your analysis output. Use a fresh destination. If you already have this verified bundle, set `ISLANDS_DATA` to the absolute path of the folder containing `models.json` and continue to step 3.
+
+```bash
+base=https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands
+file=islands-models-20261219.tar.gz
+mkdir -p data && (
+  cd data &&
+  curl -fSLO "$base/$file" &&
+  curl -fSLO "$base/$file.sha256" &&
+  sha256sum -c "$file.sha256" &&
+  tar -xzf "$file" --keep-old-files -C .. &&
+  cd islands &&
+  sha256sum --check --quiet SHA256SUMS
+) && export ISLANDS_DATA="$PWD/data/islands"
+```
+
+Stop on any error. The first check verifies the downloaded archive before extraction. The second checks every listed file. The archive SHA-256 is
+
+```text
+d889c2f93ec65dfe39a0f2ce2a9ff9ad80212d3740c492ccb32e0726c5597bc1
+```
+
+The extracted layout matches [models.example.json](models.example.json). Preserve the original license and citation information in each model package.
 
 ```text
 data/islands/
@@ -43,13 +67,6 @@ data/islands/
     defimo/
         CasFinder/
         defense-finder-models/
-```
-
-The bundle can live outside the checkout. Set `ISLANDS_DATA` to the absolute path of the directory containing `models.json`. Use a bundle you are authorized to access. If a checksum manifest is provided, validate it from the bundle root.
-
-```bash
-export ISLANDS_DATA=/absolute/path/to/data/islands
-(cd "$ISLANDS_DATA" && sha256sum --check --quiet SHA256SUMS)
 ```
 
 The reference layout uses one ZIP of 13,105 aligned protein FASTAs. Each entry is a root-level file named like `arCOG11399.FASTA` with the consensus first. Each `arcog.lst` entry names one alignment without its extension. The two classification files contain one `arCOG` ID with five digits per line. Blank lines and lines beginning with `#` are allowed in the classification files. Both DefenseFinder model packages use release 3.1.0 with their metadata, definitions and HMM profiles unpacked. Keep their internal directory structure. The reference bundle occupies about 540 MB.
