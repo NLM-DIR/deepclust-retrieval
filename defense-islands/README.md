@@ -83,6 +83,10 @@ JSON
 
 ## NZ_AP046305.1 from nucleotide FASTA alone
 
+[WP_147663042.1 start analysis](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/WP_147663042.1.html) · [New two-gene island](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/WP_147663042.1.html#island) · [Report source](WP_147663042.1.html)
+
+The 166-aa Pyrodigal translation matches [GenBank BHS54684.1](https://www.ncbi.nlm.nih.gov/protein/BHS54684.1) at the same MK-D2 locus. Homologs support the 28-residue extension relative to [RefSeq WP_147663042.1](https://www.ncbi.nlm.nih.gov/protein/WP_147663042.1). The longer protein passed the arCOG00719 threshold, giving the block at 1,562,145–1,563,014 its only seed.
+
 [View HTML report on NCBI FTP](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/NZ_AP046305.1_fasta.html) · [Report source](NZ_AP046305.1_fasta.html) · [Download comparison tables](results/NZ_AP046305.1_fasta/) · [Comparison script](compare_fasta.py)
 
 The MK-D2 FASTA run used the same 4,325,792 bases with only the nucleotide ID in the header. Pyrodigal 3.3.0 predicted 3,904 coding loci using metagenomic models restricted to code 11. The predicted proteins formed a new chromosome-only search index. No native CDSs, public protein IDs or previous seed calls entered prediction. The baseline is the [previous native CDS run](results/NZ_AP046305.1/islands.tsv).

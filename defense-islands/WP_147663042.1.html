@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP_147663042.1 · Translation start and two-gene island</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfa;color:#132e3c;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(940px,92%);margin:auto}
+header{background:#102e3d;color:#fff;padding:21px 0 25px}
+nav,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:.89rem}
+nav{border-bottom:1px solid #44606e;padding-bottom:15px}
+a{color:#00665e;text-underline-offset:.19em}
+header a{color:#b7eee4}
+a:focus-visible{outline:3px solid #da8720;outline-offset:3px}
+h1,h2{line-height:1.12;letter-spacing:-.035em;margin:.5em 0}
+h1{font-size:clamp(2rem,5vw,3.2rem)}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin-top:0}
+p{margin:10px 0;max-width:86ch}
+header p{color:#d9ebe8}header strong{color:#ffda86}
+section{padding:26px 0;border-bottom:1px solid #c9d9d6}
+figure{margin:16px 0}
+.row{display:grid;grid-template-columns:minmax(105px,22%) 1fr;align-items:center;margin:6px 0;gap:8px}
+.row b,figcaption,.note{font-size:.89rem;color:#405c66}
+.bar{color:white;display:flex;text-align:center;font-size:.87rem;line-height:30px}
+.bar span{display:block;flex:1;background:#176d69}
+.bar .extra{flex:0 0 16.86747%;color:#102e3d;background:#ffc864;font-weight:700}
+.bar .short{margin-left:16.86747%;background:#37597a}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.93rem}
+th,td{padding:9px;border-bottom:1px solid #cedddb;white-space:nowrap}
+thead{background:#e2eeeb}
+.gene-map{display:grid;grid-template-columns:345fr 24fr 501fr;margin:16px 0 8px}
+.gene-map b{padding:10px 0;text-align:center;background:#37597a;color:white;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%)}
+.gene-map b:last-child{grid-column:3;background:#00665e}
+#island{scroll-margin-top:12px}
+footer{padding:18px 0 26px}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:2px}.gene-map b{font-size:.85rem;padding-right:8px}}
+@media print{body{font-size:10pt}.wrap{width:100%}nav{display:none}header{padding:5px 0;background:white}header,header strong,header p,header a{color:#102e3d}section{padding:10px 0;break-inside:avoid}.bar,.gene-map{print-color-adjust:exact}th,td{padding:4px}.scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Sections"><a href="#start">Translation start</a><a href="#blast">BLAST evidence</a><a href="#island">Two-gene island</a></nav>
+<p><i>Promethearchaeum syntrophicum</i> MK-D2 · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NZ_AP046305.1">NZ_AP046305.1</a> · AC6H68_RS07455</p>
+<h1>Where does <a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663042.1">WP_147663042.1</a> start?</h1>
+<p>The sequence evidence favors the <strong>ATG at 1,562,514</strong> for this locus. The longer translation matches a deposited MK-D2 protein and includes 28 residues conserved in other homologs. Its arCOG assignment makes gene 1473 a seed.</p>
+</div></header>
+<main class="wrap">
+<section id="start">
+<h2>Two starts in the same reading frame</h2>
+<p>The GenBank CDS <a href="https://www.ncbi.nlm.nih.gov/protein/BHS54684.1">BHS54684.1</a> (MKD2_P1452) and Pyrodigal agree exactly. RefSeq gene 1458 starts 84 bases downstream. Both CDSs are on the plus strand and end at 1,563,014, including the stop codon.</p>
+<figure>
+<div class="row"><b>GenBank · Pyrodigal</b><div class="bar"><span class="extra">+28</span><span>ATG · 166 aa total</span></div></div>
+<div class="row"><b>RefSeq</b><div class="bar"><span class="short">GTG · 138 aa total</span></div></div>
+<figcaption>Bars share the same stop. Gold marks residues 1–28 of the longer translation.</figcaption>
+</figure>
+<p>The downstream GTG at 1,562,598 encodes valine at position 29 of the long protein and initiator methionine in the shorter translation under <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi#SG11">genetic code 11</a>. The remaining 137 residues are identical.</p>
+</section>
+<section id="blast">
+<h2>Does the extension align in other proteins?</h2>
+<p>Yes. Of 48 BLASTP hits against clustered nr, 32 aligned across all 28 extra positions. In 29 hits, the alignment began at residue 1 of both proteins. These counts include the exact GenBank match from the same locus.</p>
+<div class="scroll"><table>
+<thead><tr><th>Hit</th><th>Query positions</th><th>Identities in 1–28</th><th>BLAST E-value</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/protein/BHS54684.1">BHS54684.1</a></td><td>1–166</td><td>28 / 28</td><td>2.45 × 10<sup>−118</sup></td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663042.1">WP_147663042.1</a></td><td>29–166</td><td>Unaligned</td><td>2.37 × 10<sup>−95</sup></td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/protein/MHA1648397.1">MHA1648397.1</a></td><td>1–165</td><td>26 / 28</td><td>6.17 × 10<sup>−87</sup></td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/protein/MHA1727447.1">MHA1727447.1</a></td><td>1–166</td><td>17 / 28</td><td>3.02 × 10<sup>−49</sup></td></tr>
+</tbody></table></div>
+<p class="note">The query was the 166-aa Pyrodigal protein NZ_AP046305.1_1473. The two MHA hits support conservation beyond MK-D2. The alignments favor the longer model but cannot establish the exact translation start experimentally.</p>
+</section>
+<section id="island">
+<h2>The new two-gene island</h2>
+<p><strong>1,562,145–1,563,014 · 870 bp · one seed</strong></p>
+<figure>
+<div class="gene-map"><b>1472 · neighbor</b><b>1473 · seed +</b></div>
+<figcaption>Increasing chromosome coordinates. Both genes are on the plus strand, separated by 24 bp.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>FASTA order</th><th>Native order / protein</th><th>Predicted CDS</th><th>arCOG</th><th>Seed</th></tr></thead>
+<tbody>
+<tr><td>1473</td><td>1458 · <a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663042.1">WP_147663042.1</a></td><td>1562514..1563014</td><td>arCOG00719</td><td>+</td></tr>
+<tr><td>1472</td><td>1457 · <a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663041.1">WP_147663041.1</a></td><td>1562145..1562489</td><td>arCOG04629</td><td>–</td></tr>
+</tbody></table></div>
+<p>The arCOG00719 cutoff was <strong>3.19 × 10<sup>−4</sup></strong>. The 138-aa protein scored 39.3 bits (E = 4.04 × 10<sup>−4</sup>) and missed the cutoff. The 166-aa protein scored 45.0 bits (E = 3.83 × 10<sup>−6</sup>) and passed. These are profile-search results, separate from the BLASTP hits above.</p>
+<p>Neither gene had a DefenseFinder call. The accepted arCOG00719 assignment supplied the only seed between housekeeping genes 1471 and 1474. The native run had the same neighboring boundaries but no seed, so it reported no island here. The prediction alone does not establish defense activity.</p>
+</section>
+</main>
+<footer class="wrap"><a href="https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/NZ_AP046305.1_fasta.html">Full FASTA comparison</a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1_fasta/comparison.loci.tsv">Gene mapping</a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1_fasta/ArchProt.csv">Profile hits</a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046305.1_fasta/islands.tsv">Island table</a></footer>
+</body>
+</html>
