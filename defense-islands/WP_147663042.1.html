@@ -42,10 +42,10 @@ footer{padding:18px 0 26px}
 </head>
 <body>
 <header><div class="wrap">
-<nav aria-label="Sections"><a href="#start">Translation start</a><a href="#blast">BLAST evidence</a><a href="#island">Two-gene island</a></nav>
+<nav aria-label="Sections"><a href="#start">Translation start</a><a href="#refseq">RefSeq choice</a><a href="#blast">BLAST evidence</a><a href="#arcog">arCOG filter</a><a href="#island">Two-gene island</a></nav>
 <p><i>Promethearchaeum syntrophicum</i> MK-D2 · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NZ_AP046305.1">NZ_AP046305.1</a> · AC6H68_RS07455</p>
 <h1>Where does <a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663042.1">WP_147663042.1</a> start?</h1>
-<p>The sequence evidence favors the <strong>ATG at 1,562,514</strong> for this locus. The longer translation matches a deposited MK-D2 protein and includes 28 residues conserved in other homologs. Its arCOG assignment makes gene 1473 a seed.</p>
+<p>The sequence evidence favors the <strong>ATG at 1,562,514</strong> for this locus. The longer translation matches a deposited MK-D2 protein and includes an additional 28 residues that align in other homologs. Its arCOG assignment makes gene 1473 a seed.</p>
 </div></header>
 <main class="wrap">
 <section id="start">
@@ -57,6 +57,11 @@ footer{padding:18px 0 26px}
 <figcaption>Bars share the same stop. Gold marks residues 1–28 of the longer translation.</figcaption>
 </figure>
 <p>The downstream GTG at 1,562,598 encodes valine at position 29 of the long protein and initiator methionine in the shorter translation under <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi#SG11">genetic code 11</a>. The remaining 137 residues are identical.</p>
+</section>
+<section id="refseq">
+<h2>Why did RefSeq choose the shorter protein?</h2>
+<p><strong>NCBI predicted the start independently.</strong> The <a href="https://www.ncbi.nlm.nih.gov/nuccore/AP046305.1?report=genbank&amp;from=1562000&amp;to=1563400">GenBank</a> and <a href="https://www.ncbi.nlm.nih.gov/nuccore/NZ_AP046305.1?report=genbank&amp;from=1562000&amp;to=1563400">RefSeq</a> chromosome sequences match base for base. RefSeq lists MKD2_P1452 as the former locus tag of <a href="https://www.ncbi.nlm.nih.gov/gene/313133780">AC6H68_RS07455</a>, confirming that these annotations describe the same gene.</p>
+<p>The RefSeq CDS explicitly attributes its coordinates to an <i>ab initio</i> prediction by GeneMarkS-2+ in <a href="https://www.ncbi.nlm.nih.gov/refseq/annotation_prok/process/">NCBI PGAP</a> 6.11 (31 July 2026). The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6028130/">GeneMarkS-2 model</a> evaluates sequence signals around candidate starts. The record gives no scores for the competing ATG and GTG, so the specific signal that favored GTG is unknown.</p>
 </section>
 <section id="blast">
 <h2>Does the extension align in other proteins?</h2>
@@ -71,6 +76,20 @@ footer{padding:18px 0 26px}
 </tbody></table></div>
 <p class="note">The query was the 166-aa Pyrodigal protein NZ_AP046305.1_1473. The two MHA hits support conservation beyond MK-D2. The alignments favor the longer model but cannot establish the exact translation start experimentally.</p>
 </section>
+<section id="arcog">
+<h2>Why did the 138-aa protein get no arCOG?</h2>
+<p><strong>All three candidate hits failed the final E-value filter.</strong> Our pipeline assigns families after translation. The empty field describes this run only. It does not rule out homology.</p>
+<div class="scroll"><table>
+<thead><tr><th>Profile</th><th>Cutoff (E ≤)</th><th>RefSeq · 138 aa</th><th>Long form · 166 aa</th></tr></thead>
+<tbody>
+<tr><td>arCOG00717</td><td>3.11 × 10<sup>−4</sup></td><td>1.10 × 10<sup>−2</sup> · fails</td><td>4.02 × 10<sup>−5</sup> · passes</td></tr>
+<tr><td><strong>arCOG00719</strong></td><td>3.19 × 10<sup>−4</sup></td><td>4.04 × 10<sup>−4</sup> · fails</td><td><strong>3.83 × 10<sup>−6</sup> · selected</strong></td></tr>
+<tr><td>arCOG00721</td><td>3.65 × 10<sup>−4</sup></td><td>4.90 × 10<sup>−2</sup> · fails</td><td>6.00 × 10<sup>−2</sup> · fails</td></tr>
+</tbody></table></div>
+<p>The two translations faced the same cutoff for each family. The <a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/islands.py">assignment code</a> uses 10<sup>−4</sup> × (300 / profile length)<sup>2</sup>. For the 168-position arCOG00719 profile, the short hit exceeded that limit by 26.7%. A repeat PSI-BLAST search of this profile reproduced the result.</p>
+<p>The longer protein aligned to positions <strong>13–157</strong> of arCOG00719, compared with <strong>35–157</strong> for the shorter one. Its score rose from 39.3 to 45.0 bits. The longer form also passed the arCOG00717 cutoff, but the hits overlapped and arCOG00719 scored higher (45.0 versus 42.3 bits).</p>
+<p class="note">The table uses chromosome-only PSI-BLAST profile searches. The BLASTP comparison above asks a separate question about conservation across proteins.</p>
+</section>
 <section id="island">
 <h2>The new two-gene island</h2>
 <p><strong>1,562,145–1,563,014 · 870 bp · one seed</strong></p>
@@ -84,7 +103,6 @@ footer{padding:18px 0 26px}
 <tr><td>1473</td><td>1458 · <a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663042.1">WP_147663042.1</a></td><td>1562514..1563014</td><td>arCOG00719</td><td>+</td></tr>
 <tr><td>1472</td><td>1457 · <a href="https://www.ncbi.nlm.nih.gov/protein/WP_147663041.1">WP_147663041.1</a></td><td>1562145..1562489</td><td>arCOG04629</td><td>–</td></tr>
 </tbody></table></div>
-<p>The arCOG00719 cutoff was <strong>3.19 × 10<sup>−4</sup></strong>. The 138-aa protein scored 39.3 bits (E = 4.04 × 10<sup>−4</sup>) and missed the cutoff. The 166-aa protein scored 45.0 bits (E = 3.83 × 10<sup>−6</sup>) and passed. These are profile-search results, separate from the BLASTP hits above.</p>
 <p>Neither gene had a DefenseFinder call. The accepted arCOG00719 assignment supplied the only seed between housekeeping genes 1471 and 1474. The native run had the same neighboring boundaries but no seed, so it reported no island here. The prediction alone does not establish defense activity.</p>
 </section>
 </main>
