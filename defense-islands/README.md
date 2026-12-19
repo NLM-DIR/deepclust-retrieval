@@ -2,7 +2,9 @@
 
 `islands.py` finds defense islands in one prokaryotic genome or a collection of nucleotide contigs. It assigns arCOG domains with PSI-BLAST, runs DefenseFinder on proteins in gene order, and reports every stretch between housekeeping genes that contains at least one defense seed. There is no fixed flank length and no manual seed list.
 
-Start with [installation](INSTALL.md) and see the [algorithm and file formats](ALGORITHM.md) for the exact decision rules. The program is a single Python file. Its reference data live in a separate local bundle. No other project scripts or user home directories are required.
+**Full pipeline guide** · [Download the PDF](PIPELINE.pdf) · [Read on GitHub](ALGORITHM.md)
+
+The guide covers installation, model data, the three input routes, search parameters, island boundaries, output formats and how to investigate differences in gene counts. For setup alone, see [installation](INSTALL.md). The program is a single Python file. Its reference data live in a separate local bundle. No other project scripts or user home directories are required.
 
 ## Run
 
