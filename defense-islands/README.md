@@ -55,6 +55,39 @@ Replaying the grouping code with the archived seed and boundary lists recovered 
 
 From the [results directory](results/NZ_AP046306.1/), run `sha256sum -c SHA256SUMS` to verify the eight data files.
 
+## Generate an HTML comparison
+
+Use [generate_report.py](generate_report.py) with Python 3.11 and its standard library. From `defense-islands/`, render either saved comparison to a new file. The commands below use relative links so you can open the report directly from this checkout.
+
+```bash
+python3 generate_report.py \
+  --results results/NZ_AP046305.1 \
+  --data-base results/NZ_AP046305.1 \
+  --output NZ_AP046305.1.generated.html
+
+python3 generate_report.py \
+  --results results/NZ_AP046306.1 \
+  --data-base results/NZ_AP046306.1 \
+  --output NZ_AP046306.1.generated.html
+```
+
+For a report hosted separately from the data, set `--data-base` to the HTTPS directory containing the tables, such as `https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP046306.1`. The output path must be new. The generator runs offline, embeds its styles and links versioned protein accessions to NCBI.
+
+The input directory must contain one chromosome comparison with matching gene orders. It needs `SHA256SUMS` covering `reference.islands.tsv`, `islands.tsv`, `annotations.tsv`, `ArchProt.csv`, `defense_finder_genes.tsv`, `comparison.islands.tsv`, `comparison.loci.tsv` and `summary.json`. The optional `normalized_comparison.tsv` is linked when listed. A prediction directory alone lacks the reference and comparison tables.
+
+The generator verifies checksums, matches islands by shared gene positions and checks the summary against the tables. Expand **All island ranges** to see seed proteins for every range. A boundary inside a reference island identifies where grouping changed. The report cannot determine why an upstream assignment changed.
+
+To include separately verified context, pass `--notes notes.json` with either or both of these plain-text fields. The two original reports contain additional hand-written analysis.
+
+```json
+{
+  "organism": "Promethearchaeum syntrophicum MK-D3",
+  "verification": "All 3,978 ordered coding loci matched the archive."
+}
+```
+
+Run `python3 -B -m unittest -v test_generate_report` to test the renderer against the saved comparisons without writing reports.
+
 ## Run
 
 Run from this directory with the environment activated and `islands.local.json` configured as described in the installation guide. Use a **new directory** for each output. Its parent must already exist. Set `DB` to the prefix of a **full indexed protein database** as described in [installation](INSTALL.md#4-prepare-the-search-database). The public model archive contains no target protein database. Matching an earlier analysis requires the same target population and order, reporting limits and DefenseFinder input batch.
