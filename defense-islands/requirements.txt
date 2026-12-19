@@ -1,0 +1,6 @@
+# Python 3.11. BLAST+ and HMMER are separate executables.
+biopython==1.81
+pyrodigal==3.3.0
+mdmparis-defense-finder==3.0.0
+macsyfinder==2.1.4
+pyhmmer==0.12.0

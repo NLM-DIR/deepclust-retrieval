@@ -1,0 +1,6 @@
+/data/
+/runs/
+/.venv/
+/islands.local.json
+/__pycache__/
+*.pyc

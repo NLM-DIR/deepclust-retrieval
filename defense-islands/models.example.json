@@ -1,0 +1,8 @@
+{
+  "alignment_zip": "arcog.zip",
+  "list": "arcog.lst",
+  "defense_list": "arCOGs_defense.lst",
+  "housekeeping_list": "arCOGs_house_keeping.lst",
+  "defensefinder_models": "defimo",
+  "defensefinder_model_release": "3.1.0"
+}

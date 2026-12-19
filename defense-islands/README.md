@@ -1,0 +1,69 @@
+# Defense islands
+
+`islands.py` finds defense islands in one prokaryotic genome or a collection of nucleotide contigs. It assigns arCOG domains with PSI-BLAST, runs DefenseFinder on proteins in gene order, and reports every stretch between housekeeping genes that contains at least one defense seed. There is no fixed flank length and no manual seed list.
+
+Start with [installation](INSTALL.md) and see the [algorithm and file formats](ALGORITHM.md) for the exact decision rules. The program is a single Python file. Its reference data live in a separate local bundle. No other project scripts or user home directories are required.
+
+## Run
+
+Run from this directory with the environment activated and `islands.local.json` configured as described in the installation guide. Use a **new directory** for each output. Its parent must already exist. The paths below are examples.
+
+### Unannotated nucleotide FASTA
+
+```bash
+python islands.py --config islands.local.json \
+  --fasta contigs.fna --out-dir runs/contigs
+```
+
+This route predicts genes on every record. Use the same command for nucleotide FASTA exported from LOGAN, IMG or MGnify. It does not require a GFF file or a protein accession.
+
+### NCBI nucleotide accession
+
+```bash
+python islands.py --config islands.local.json \
+  --nucleotide NZ_AP046305.1 --email "$NCBI_EMAIL" --out-dir runs/native
+```
+
+Set `NCBI_EMAIL` to your contact email. This route requires network access and an exact versioned nucleotide accession. The program saves the full nucleotide FASTA and uses the annotated CDS translations when available.
+
+### Saved gene order and protein FASTA
+
+```bash
+python islands.py --config islands.local.json \
+  --gene-table runs/native/annotations.tsv \
+  --protein-fasta runs/native/proteins.faa --out-dir runs/reanalysis
+```
+
+This reuses gene order and sequences. It recalculates the assignments and islands. Old seed and island columns are ignored.
+
+For all routes, add `--circular` to join island blocks across the origin. The default is linear even for a circular GenBank record. The flag applies to every contig in the run. Use separate runs for different topologies.
+
+## Read the results
+
+| File | Contents |
+|---|---|
+| `islands.tsv` | Eight-column table with descending gene order within each block. A row beginning with `===` closes the preceding block. |
+| `annotations.tsv` | All loci, first arCOG, DefenseFinder membership, seed, boundary, island anchor and edge status. |
+| `proteins.faa` | One sequence per protein ID. |
+| `ordered.faa` | One sequence per locus, including repeated accessions, for DefenseFinder. |
+| `ArchProt.csv` | All accepted domains, including additional domains beyond the first one. |
+| `results/ordered_defense_finder_genes.tsv` | DefenseFinder system-associated gene calls. The same directory contains systems and HMM matches. |
+| `profiles.jsonl`, `paths.tsv` | Input fingerprints and retained alignments per profile, then candidate domain paths. |
+| `settings.json`, `defensefinder.log` | Run options, resolved paths, DefenseFinder invocation and log. Keep these private because they can contain contact details and local paths. |
+
+The output directory also retains BLAST database files and the DefenseFinder index. A run can take hours and DefenseFinder can create thousands of temporary files. Use a writable filesystem with adequate space and inodes. A failed run can leave partial outputs. The CLI refuses to overwrite or resume a directory. Treat a successful exit and the final tables as the completion signal.
+
+## Verify a completed run
+
+The replay check reads a real run and the local model bundle. It checks the protein FASTA and profile hashes, reconstructs candidate paths and domain assignments, recalculates islands from the DefenseFinder genes, verifies closing rows and compares the island TSV byte for byte. It runs no new sequence searches. Pass `--circular` if used in the original run.
+
+```bash
+run=runs/native
+python test_islands.py --config islands.local.json \
+  --gene-table "$run/annotations.tsv" --protein-fasta "$run/proteins.faa" \
+  --finder-genes "$run/results/ordered_defense_finder_genes.tsv" \
+  --checkpoint "$run/profiles.jsonl" --paths "$run/paths.tsv" \
+  --domains "$run/ArchProt.csv" --islands "$run/islands.tsv"
+```
+
+This checks computational consistency. Biological interpretation still depends on the reference families, model releases, protein calls and search context.
