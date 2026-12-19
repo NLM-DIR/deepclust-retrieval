@@ -55,6 +55,32 @@ Replaying the grouping code with the archived seed and boundary lists recovered 
 
 From the [results directory](results/NZ_AP046306.1/), run `sha256sum -c SHA256SUMS` to verify the eight data files.
 
+## NZ_AP043858.1 results
+
+[View HTML report on NCBI FTP](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/NZ_AP043858.1.html) · [Report source](NZ_AP043858.1.html) · [Browse the preserved files](results/NZ_AP043858.1/)
+
+*Haloarchaeobius amylolyticus* JCM 18642 had identical ordered coding annotations and protein sequences in both inputs. The chromosome-only analysis retained **all 25 seeds**. Of 23 reference islands, 21 matched exactly. Two new boundaries shortened islands, reducing total island membership from 64 genes to 58.
+
+| Reference gene order | Fresh gene order | Fresh boundary |
+|---|---|---|
+| 2564–2559 | 2559 alone | 2560 · [WP_267642060.1](https://www.ncbi.nlm.nih.gov/protein/WP_267642060.1) · arCOG01981 |
+| 2556–2551 | 2555–2551 | 2556 · [WP_267642055.1](https://www.ncbi.nlm.nih.gov/protein/WP_267642055.1) · arCOG03242 |
+
+Rebuild this report from the saved tables with the verification notes supplied on standard input.
+
+```bash
+python3 generate_report.py \
+  --results results/NZ_AP043858.1 \
+  --data-base 'https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1' \
+  --output NZ_AP043858.1.generated.html \
+  --notes /dev/stdin <<'JSON'
+{
+  "organism": "Haloarchaeobius amylolyticus JCM 18642",
+  "verification": "All 3,546 ordered coding loci and 3,544 distinct protein sequences matched the archive. The fresh search used 13,105 arCOG profiles against this chromosome alone and ran DefenseFinder on the ordered proteins. The chromosome is circular and grouping was linear. A boundary at 2560 left only the seed at 2559 in its island. A boundary at 2556 shortened the other island by one gene."
+}
+JSON
+```
+
 ## Generate an HTML comparison
 
 Use [generate_report.py](generate_report.py) with Python 3.11 and its standard library. From `defense-islands/`, render either saved comparison to a new file. The commands below use relative links so you can open the report directly from this checkout.

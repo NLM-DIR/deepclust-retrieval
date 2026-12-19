@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NZ_AP043858.1 · Defense island comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#132e3c;background:#fafbf8;font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:#102e3d;color:white;padding:24px 0}
+header a,.label{color:#a8ede3}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem;border-bottom:1px solid #45616a;padding-bottom:16px}
+h1,h2{letter-spacing:-.035em;line-height:1.15;margin:.4em 0}
+h1{font-size:clamp(2rem,5vw,4rem)}
+h2{font-size:clamp(1.6rem,4vw,2rem)}
+p{max-width:82ch}
+.lead{font-size:1.23rem}.lead strong{color:#ffcd70}
+a{color:#00665e;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid #da8720;outline-offset:2px}
+section{padding:24px 0;border-bottom:1px solid #d1dedc}
+.tiles,.files{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.tiles div,.files a{border-top:3px solid #00665e;padding:.6rem 0}
+.tiles b{display:block;font-size:2rem}
+.scroll{overflow:auto;margin:18px 0}
+table{width:100%;text-align:left;font-size:.94rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid #d1dedc}
+thead{background:#e2ece9}tbody tr:nth-child(even){background:#eff5f2}
+tbody tr:hover{background:#dfeee9}
+code{white-space:nowrap}
+.strip{display:flex;gap:2px;min-width:145px;max-width:320px}
+.strip i{flex:1;height:18px;border-radius:2px}
+.key i{display:inline-block;width:.85rem;height:.85rem;margin:0 .2rem 0 .8rem}
+.retained{background:#177b70}.cut{background:#ab4127}
+.lost{background:repeating-linear-gradient(135deg,#e6e7e0 0 3px,#b9bfb6 3px 5px)}
+.files{grid-template-columns:1fr 1fr}
+.files a{font-weight:650;overflow-wrap:anywhere;border-top-width:1px}
+small{display:block;font-weight:400;color:#435e68}
+summary{cursor:pointer;color:#00665e;font-weight:650}
+@media(max-width:680px){.tiles{grid-template-columns:1fr 1fr}.files{grid-template-columns:1fr}}
+@media print{header,header a,.label,.lead strong{background:white;color:#132e3c}nav{display:none}
+.scroll{overflow:visible}body,table{font-size:9pt}.strip,.key{print-color-adjust:exact}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="#changes">Island changes</a> <a href="#evidence">Evidence</a>
+<a href="#all">All islands</a> <a href="#files">Data files</a></nav>
+<p class="label"><a href="https://www.ncbi.nlm.nih.gov/nuccore/NZ_AP043858.1">NZ_AP043858.1</a> · GCF_055396915.1 · linear grouping</p>
+<h1>Defense island comparison</h1>
+<p><i>Haloarchaeobius amylolyticus JCM 18642</i> · 3,546 coding loci · 3,544 distinct protein IDs</p>
+<p class="lead"><strong>21 of 23</strong> reference islands matched exactly.
+The fresh analysis retained <strong>25 of 25</strong>
+reference seeds and added <strong>0</strong>.</p>
+</div></header>
+<main class="wrap">
+<section><h2>Reference and fresh results</h2>
+<div class="tiles"><div><b>21</b>Exact matches</div><div><b>2</b>Shorter</div><div><b>0</b>Split</div><div><b>0</b>Seed changes only</div></div>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Reference</th><th>Fresh</th></tr></thead><tbody><tr><td>Islands</td><td>23</td><td>23</td></tr><tr><td>Genes inside islands</td><td>64</td><td>58</td></tr><tr><td>Seed loci</td><td>25</td><td>25</td></tr><tr><td>DefenseFinder loci</td><td>2</td><td>2</td></tr><tr><td>arCOG domains</td><td>3609</td><td>3633</td></tr></tbody></table></div>
+<p>Exact matches include all eight columns and the closing row.
+21 islands had identical membership.
+6 genes left islands and 0 joined.</p>
+</section>
+<section id="changes"><h2>Island changes</h2>
+<p>Ranges follow gene order. Counts in parentheses include both ends.
+Each strip follows one reference island, one cell per gene. New islands have no reference strip.</p>
+<p class="key"><i class="retained"></i> Retained <i class="cut"></i> Fresh boundary
+<i class="lost"></i> Other excluded gene</p>
+<div class="scroll"><table><thead><tr><th>Change</th><th>Reference</th><th>Fresh</th><th>Reference genes</th><th>Boundary positions</th></tr></thead><tbody><tr><td>Shorter</td><td>2564–2559 (6)</td><td>2559–2559 (1)</td><td><div class="strip" aria-hidden="true"><i class="lost" title="Gene 2564"></i><i class="lost" title="Gene 2563"></i><i class="lost" title="Gene 2562"></i><i class="lost" title="Gene 2561"></i><i class="cut" title="Gene 2560"></i><i class="retained" title="Gene 2559"></i></div></td><td>2560</td></tr><tr><td>Shorter</td><td>2556–2551 (6)</td><td>2555–2551 (5)</td><td><div class="strip" aria-hidden="true"><i class="cut" title="Gene 2556"></i><i class="retained" title="Gene 2555"></i><i class="retained" title="Gene 2554"></i><i class="retained" title="Gene 2553"></i><i class="retained" title="Gene 2552"></i><i class="retained" title="Gene 2551"></i></div></td><td>2556</td></tr></tbody></table></div>
+<h3>Changed seed marks</h3>
+<p>None.</p>
+</section>
+<section id="evidence"><h2>Housekeeping boundaries inside reference islands</h2>
+<p>2 reference island genes were classified as boundaries in the fresh run.
+The E-values below come from the fresh domain table. A dash means no listed assignment.</p>
+<div class="scroll"><table><thead><tr><th>Gene</th><th>Protein</th><th>Reference families</th><th>Fresh first arCOG</th><th>E-value</th></tr></thead><tbody><tr><td>2560</td><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642060.1"><code>WP_267642060.1</code></a></td><td>arCOG10941,arCOG05559</td><td>arCOG01981</td><td>2.19e-35</td></tr><tr><td>2556</td><td><a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642055.1"><code>WP_267642055.1</code></a></td><td>—</td><td>arCOG03242</td><td>1.98e-04</td></tr></tbody></table></div>
+<p>Of 3,544 proteins, 3,483 had identical ordered family lists
+and 3,498 had the same first family, including proteins unassigned in both runs.
+The tables alone cannot establish why a family assignment changed.</p>
+<h3>Additional verification</h3><p>All 3,546 ordered coding loci and 3,544 distinct protein sequences matched the archive. The fresh search used 13,105 arCOG profiles against this chromosome alone and ran DefenseFinder on the ordered proteins. The chromosome is circular and grouping was linear. A boundary at 2560 left only the seed at 2559 in its island. A boundary at 2556 shortened the other island by one gene.</p></section>
+<section id="all"><h2>All island ranges</h2>
+<details><summary>Show gene orders and seed proteins</summary>
+<p>Each range appears once. When a range changes, its original and fresh versions occupy separate rows.</p>
+<div class="scroll"><table><thead><tr><th>Range</th><th>Genes</th><th>Reference seeds</th><th>Fresh seeds</th></tr></thead><tbody><tr><td>2841–2841</td><td>1</td><td>2841 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642431.1"><code>WP_267642431.1</code></a></td><td>2841 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642431.1"><code>WP_267642431.1</code></a></td></tr><tr><td>2626–2620</td><td>7</td><td>2623 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642155.1"><code>WP_267642155.1</code></a>, 2621 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642153.1"><code>WP_267642153.1</code></a>, 2620 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642152.1"><code>WP_267642152.1</code></a></td><td>2623 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642155.1"><code>WP_267642155.1</code></a>, 2621 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642153.1"><code>WP_267642153.1</code></a>, 2620 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642152.1"><code>WP_267642152.1</code></a></td></tr><tr><td>2564–2559</td><td>6</td><td>2559 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642058.1"><code>WP_267642058.1</code></a></td><td>—</td></tr><tr><td>2559–2559</td><td>1</td><td>—</td><td>2559 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642058.1"><code>WP_267642058.1</code></a></td></tr><tr><td>2556–2551</td><td>6</td><td>2555 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642053.1"><code>WP_267642053.1</code></a></td><td>—</td></tr><tr><td>2555–2551</td><td>5</td><td>—</td><td>2555 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642053.1"><code>WP_267642053.1</code></a></td></tr><tr><td>2547–2546</td><td>2</td><td>2547 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642042.1"><code>WP_267642042.1</code></a></td><td>2547 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642042.1"><code>WP_267642042.1</code></a></td></tr><tr><td>2544–2544</td><td>1</td><td>2544 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642038.1"><code>WP_267642038.1</code></a></td><td>2544 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642038.1"><code>WP_267642038.1</code></a></td></tr><tr><td>2536–2535</td><td>2</td><td>2535 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642027.1"><code>WP_267642027.1</code></a></td><td>2535 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267642027.1"><code>WP_267642027.1</code></a></td></tr><tr><td>2310–2309</td><td>2</td><td>2309 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641674.1"><code>WP_267641674.1</code></a></td><td>2309 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641674.1"><code>WP_267641674.1</code></a></td></tr><tr><td>2161–2161</td><td>1</td><td>2161 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641530.1"><code>WP_267641530.1</code></a></td><td>2161 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641530.1"><code>WP_267641530.1</code></a></td></tr><tr><td>1959–1959</td><td>1</td><td>1959 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641324.1"><code>WP_267641324.1</code></a></td><td>1959 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641324.1"><code>WP_267641324.1</code></a></td></tr><tr><td>1856–1856</td><td>1</td><td>1856 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641190.1"><code>WP_267641190.1</code></a></td><td>1856 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641190.1"><code>WP_267641190.1</code></a></td></tr><tr><td>1827–1824</td><td>4</td><td>1824 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641157.1"><code>WP_267641157.1</code></a></td><td>1824 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641157.1"><code>WP_267641157.1</code></a></td></tr><tr><td>1720–1720</td><td>1</td><td>1720 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641052.1"><code>WP_267641052.1</code></a></td><td>1720 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641052.1"><code>WP_267641052.1</code></a></td></tr><tr><td>1588–1585</td><td>4</td><td>1587 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640923.1"><code>WP_267640923.1</code></a></td><td>1587 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640923.1"><code>WP_267640923.1</code></a></td></tr><tr><td>1392–1391</td><td>2</td><td>1391 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640730.1"><code>WP_267640730.1</code></a></td><td>1391 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640730.1"><code>WP_267640730.1</code></a></td></tr><tr><td>1247–1246</td><td>2</td><td>1246 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640588.1"><code>WP_267640588.1</code></a></td><td>1246 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640588.1"><code>WP_267640588.1</code></a></td></tr><tr><td>1188–1180</td><td>9</td><td>1186 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640529.1"><code>WP_267640529.1</code></a></td><td>1186 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640529.1"><code>WP_267640529.1</code></a></td></tr><tr><td>1134–1134</td><td>1</td><td>1134 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640457.1"><code>WP_267640457.1</code></a></td><td>1134 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640457.1"><code>WP_267640457.1</code></a></td></tr><tr><td>1041–1039</td><td>3</td><td>1039 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640327.1"><code>WP_267640327.1</code></a></td><td>1039 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640327.1"><code>WP_267640327.1</code></a></td></tr><tr><td>933–932</td><td>2</td><td>932 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641709.1"><code>WP_267641709.1</code></a></td><td>932 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267641709.1"><code>WP_267641709.1</code></a></td></tr><tr><td>924–923</td><td>2</td><td>923 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640194.1"><code>WP_267640194.1</code></a></td><td>923 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267640194.1"><code>WP_267640194.1</code></a></td></tr><tr><td>191–189</td><td>3</td><td>190 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267639444.1"><code>WP_267639444.1</code></a></td><td>190 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267639444.1"><code>WP_267639444.1</code></a></td></tr><tr><td>1–1</td><td>1</td><td>1 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267639257.1"><code>WP_267639257.1</code></a></td><td>1 <a href="https://www.ncbi.nlm.nih.gov/protein/WP_267639257.1"><code>WP_267639257.1</code></a></td></tr></tbody></table></div></details>
+</section>
+<section id="files"><h2>Data files</h2>
+<p>The generator checked each input file against SHA256SUMS. In comparison tables,
+<code>old</code> refers to the reference and <code>new</code> to the fresh run.</p>
+<div class="files"><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/reference.islands.tsv">Reference islands<small>reference.islands.tsv</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/islands.tsv">Fresh islands<small>islands.tsv</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/annotations.tsv">Gene annotations<small>annotations.tsv</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/ArchProt.csv">arCOG domains<small>ArchProt.csv</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/defense_finder_genes.tsv">DefenseFinder genes<small>defense_finder_genes.tsv</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/comparison.islands.tsv">Compare islands<small>comparison.islands.tsv</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/comparison.loci.tsv">Compare loci<small>comparison.loci.tsv</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/summary.json">Summary statistics<small>summary.json</small></a><a href="https://github.com/NLM-DIR/deepclust-retrieval/blob/main/defense-islands/results/NZ_AP043858.1/SHA256SUMS">Checksums<small>SHA256SUMS</small></a></div></section>
+</main>
+</body>
+</html>
