@@ -83,7 +83,7 @@ JSON
 
 ## NZ_AP046305.1 from nucleotide FASTA alone
 
-[WP_147663042.1 start analysis](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/WP_147663042.1.html) · [New two-gene island](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/WP_147663042.1.html#island) · [Report source](WP_147663042.1.html)
+[WP_147663042.1 start analysis](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/WP_147663042.1_v2.html) · [New two-gene island](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/defense-islands/WP_147663042.1_v2.html#island) · [Report source](WP_147663042.1.html)
 
 The 166-aa Pyrodigal translation matches [GenBank BHS54684.1](https://www.ncbi.nlm.nih.gov/protein/BHS54684.1) at the same MK-D2 locus. Homologs support the 28-residue extension relative to [RefSeq WP_147663042.1](https://www.ncbi.nlm.nih.gov/protein/WP_147663042.1). The longer protein passed the arCOG00719 threshold, giving the block at 1,562,145–1,563,014 its only seed.
 
