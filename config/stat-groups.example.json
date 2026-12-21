@@ -1,0 +1,36 @@
+{
+  "source": "/absolute/path/to/stat_sorted.parquet",
+  "taxonomy": "/absolute/path/to/taxonomy/snapshot",
+  "output": "/absolute/path/to/group_top_taxa",
+  "compiler": "/absolute/path/to/g++",
+  "groups": [
+    {
+      "name": "Bacteria",
+      "root": 2,
+      "limit": 75
+    },
+    {
+      "name": "Archaea",
+      "root": 2157,
+      "limit": 10
+    },
+    {
+      "name": "Viruses",
+      "root": 10239,
+      "limit": 20
+    },
+    {
+      "name": "Eukaryota",
+      "root": 2759,
+      "limit": 30
+    }
+  ],
+  "workers": 8,
+  "ram_gib": 96,
+  "batch_rows": 1048576,
+  "log_batches": 64,
+  "row_group_size": 122880,
+  "compression": "zstd",
+  "compression_level": 1,
+  "reader_row_groups": 128
+}

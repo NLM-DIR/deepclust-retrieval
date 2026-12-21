@@ -217,6 +217,176 @@ BioProject `PRJNA564445`. `SRR12381740` and `SRR12381746`, annotated as
 organism encoding a LOGAN protein. These examples are selected from the closest
 pairs; they are not evidence of generalized retrieval performance.
 
+## Group-specific STAT indexes
+
+Use one of these files to compare the composition of a single group across
+runs. For example, the archaeal index ranks only archaeal taxa. An archaeal
+taxon can enter the top ten even when it is below rank 100 across the entire
+run. Filtering the historical top-100 file would lose that information.
+The original whole-taxonomy index remains available for whole-run comparisons.
+
+| Group | NCBI root | Maximum taxa per run | Taxon-sorted Parquet |
+| --- | ---: | ---: | --- |
+| Bacteria | 2 | 75 | `stat_bacteria_top75_taxid_sorted.parquet` |
+| Archaea | 2157 | 10 | `stat_archaea_top10_taxid_sorted.parquet` |
+| Viruses | 10239 | 20 | `stat_viruses_top20_taxid_sorted.parquet` |
+| Eukaryota | 2759 | 30 | `stat_eukaryota_top30_taxid_sorted.parquet` |
+
+**Interpret fractions within a group.** If a taxon has 12 of 20 retained
+archaeal counts, its fraction is 0.6 even if the run has millions of
+bacterial counts. The fraction cannot tell you what share of the sample is
+archaeal. A single positive taxon gives a fraction of 1 even with little
+evidence. Inspect `self_count` alongside fractions for low-count profiles.
+Use the full source when absolute group abundance or the discarded tail matters.
+
+### Choice of limits
+
+The pilot used 128 evenly spaced row groups from the accession-sorted source
+(zero-based indices from `numpy.linspace(0, 152274, 128, dtype=int)`). Both
+edge accessions of each row group were excluded to avoid incomplete runs.
+This left 35,882 runs. Each nonempty group in each usable run contributed
+one observation. For each candidate limit, retention is the sum of the selected
+positive counts divided by the sum of **all** positive counts in that group,
+before normalization.
+
+The tested limits were 5, 10, 20, 30, 50, 75 and 100. The smallest tested
+limit retaining ≥95% of the counts in ≥95% of nonempty pilot profiles was
+chosen separately for each group.
+
+| Pilot group | Nonempty runs | Median positive taxa | Selected limit | Mean retention | Runs retaining ≥95% | At next smaller limit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bacteria | 29,894 | 55 | 75 | 99.32% | 96.03% | 93.58% at 50 |
+| Archaea | 8,650 | 2 | 10 | 99.32% | 95.92% | 91.51% at 5 |
+| Viruses | 21,742 | 8 | 20 | 99.59% | 97.47% | 91.59% at 10 |
+| Eukaryota | 22,588 | 32 | 30 | 99.37% | 95.33% | 89.86% at 20 |
+
+The pilot samples file regions. It can underrepresent very large profiles
+that cross row-group boundaries. Count retention measures how much mass
+survives truncation. It gives no guarantee that the nearest-neighbor order
+or a particular rare taxon will survive.
+
+### Full source results
+
+The 2026-12-21 build covered **18,711,457,071 STAT rows** and
+**42,129,063 distinct run accessions**. The original global Parquet has
+4,212,906,300 rows including padding, or 100 positions per accession.
+The group indexes count each accession once as usable, empty or invalid.
+Each output row count below includes the single status row for each empty
+profile. A run may contribute to several groups.
+
+| Group | Nonempty runs | Empty runs | Output rows | Mean retention | Runs retaining ≥95% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bacteria | 36,324,256 | 5,804,807 | 1,621,997,103 | 99.221% | 95.335% |
+| Archaea | 11,168,050 | 30,961,013 | 70,143,074 | 99.113% | 94.988% |
+| Viruses | 26,884,208 | 15,244,855 | 255,546,299 | 99.552% | 97.601% |
+| Eukaryota | 28,419,793 | 13,709,270 | 586,069,913 | 99.519% | 96.574% |
+
+The four Zstandard-compressed Parquets contain 2,533,756,389 rows and occupy
+27.93 GiB in total. Every column was read back and compared with its
+validated postings. The schema matches the whole-taxonomy index.
+
+Both percentages use nonempty group profiles only. Mean retention gives
+each run equal weight. In the full data, **10,608,360 of 11,168,050**
+nonempty archaeal profiles retained at least 95% of their counts with
+ten taxa. This is 0.012 percentage points below the pilot target. The
+published limit remains ten so the full calculation evaluates the same
+choice made on the pilot.
+
+The builder collapsed 163,256,248 duplicate rows and found zero invalid
+runs. Among distinct positive run–taxon records, 32,244,422 mapped outside
+the four roots and 847,004 lacked a resolved ID in the taxonomy snapshot.
+A taxon present in multiple runs contributes once per run.
+
+### Construction and interpretation
+
+1. Read `stat_sorted.parquet` in accession order across all SRA runs.
+   Worker boundaries fall strictly between accessions. A run can span
+   multiple Arrow batches and reader windows.
+2. Collapse repeated identical records using the six STAT fields described
+   in the whole-run procedure. Conflicts for one taxon invalidate the run
+   across all groups. A missing or nonpositive taxon ID, or a missing or
+   negative self count, also invalidates it. Null ranks are permitted.
+3. Trace ancestry in the 2026-11-08 NCBI taxonomy snapshot using
+   `nodes.dmp` and `merged.dmp` (taxdump SHA-256
+   `3a71c070e0cf65e9a3b74d34e4dde6b1ae69f2a5923cd1e2a04843f56e0745f2`).
+   Include each root and all its descendants. Resolve merged IDs only
+   for lineage membership and retain the original STAT IDs for ranking
+   and scoring. Assignments above the four roots, such as cellular
+   organisms (131567), contribute to none of the four profiles. Unknown
+   IDs are counted separately. No count is distributed among descendants.
+4. For each group, rank positive `self_count` values in descending order.
+   Ties favor the smaller original numeric taxon ID. Divide each retained
+   count by the retained sum for that run and group. One run may have
+   a nonempty profile in more than one group.
+5. Write the same six columns as the global index, sorted by numeric
+   `tax_id`, then `acc`, with null taxa last. Positions are ranks
+   within the run and group, starting at 1. The sparse representation
+   omits unused zero positions.
+
+| Status | Rows for this run and group | Treatment |
+| --- | --- | --- |
+| `ok` | One row per retained taxon, fractions sum to one | Eligible for comparison |
+| `zero_self_count` | One position-1 row with null taxon, zero count and zero fraction | Group has no usable positive assignments |
+| `conflicting_or_invalid` | One position-1 row with null taxon, zero count and zero fraction | Exclude the entire run |
+
+An accession without any source rows has no record. Count profiles using
+`position = 1`, and require `status = 'ok'` for usable profiles.
+The physical columns are `acc` (string), `position` (int16), `tax_id`
+(int32), `self_count` (int64), `fraction` (float64) and `status` (string).
+
+### Querying one group
+
+Use the same group index for both query and target. The following DuckDB
+example takes an explicit index path and a list of exact SRA run accessions
+and returns only usable rows in the query format of
+[the taxon-sorted scorer](../scripts/deepclust/audit/score_top100_taxid.py).
+
+```python
+def query_profiles(connection, index_path, accessions):
+    return connection.execute("""
+        SELECT acc, tax_id, fraction
+        FROM read_parquet(?)
+        WHERE status = 'ok' AND acc IN (SELECT unnest(?))
+        ORDER BY acc, position
+    """, [str(index_path), list(accessions)]).fetchall()
+```
+
+Check missing queries separately by selecting `acc, status` at position 1
+without a status filter. Write the usable rows with the header
+`acc<TAB>tax_id<TAB>fraction` for `--queries`. Supply the same Parquet
+as `--stat`. The scorer's catalogue still limits its target universe.
+The index itself contains every source accession. Group-specific distances
+are conditional on group membership and should be interpreted separately
+from whole-run distances.
+
+### Rebuilding and validation
+
+Use the [Python builder](../scripts/deepclust/audit/build_stat_groups.py),
+its adjacent [C++ helper](../scripts/deepclust/audit/stat_groups.cpp) and
+[example configuration](../config/stat-groups.example.json). The build
+uses Python 3.11, NumPy, PyArrow 26 and a C++17 compiler with static
+libstdc++ support on 64-bit Linux. Keep the input Parquet and the taxonomy
+files unchanged throughout both stages. Set the source, taxonomy directory,
+compiler and a dedicated new output directory in your own configuration.
+Create the output directory before running the commands.
+
+```bash
+python -B scripts/deepclust/audit/build_stat_groups.py --config "$SETTINGS" --stage extract
+python -B scripts/deepclust/audit/build_stat_groups.py --config "$SETTINGS" --stage publish
+```
+
+Extraction uses eight workers and a 96 GiB process address-space limit in
+the example. Each worker closes its reader every 128 row groups while
+carrying forward the unfinished run. The intermediate files contain packed
+postings and an ordered accession inventory per worker. The publish stage
+validates run coverage, group membership, ranks, tie order, statuses and
+fraction sums. A stable counting sort puts postings in taxon and accession
+order. The builder reads back every output column and checks it against the
+validated postings before renaming each Parquet. It writes per-group JSON
+summaries and a final `complete.json` receipt, then removes the intermediate
+posting and accession files. Treat a directory without the final receipt
+as incomplete. The publish stage creates local files only.
+
 ## Top-100 taxon search: method and attribution
 
 The user proposed reducing each run to its 100 most abundant taxa, sorting the
