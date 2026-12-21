@@ -139,6 +139,17 @@ A separate search ranked runs by the sum of positive direct STAT `self_count` va
 
 For the ten highest-ranked runs, Prodigal screened v1.2 contigs long enough to encode a protein over 2,000 aa (at least 6,003 nt). HHsearch scored all 111 predictions over 2,000 aa, including partial CDSs. The known 2,090-aa query copy recovered in DRR915101 passed the positive control. None of the other 110 predictions had an alignment satisfying both ≥90% HHsearch probability and ≥50% coverage of the 334-position profile. Ranks 11–20 contributed another 350 predictions from nine available contig objects. Rank 19 (`SRR41237461`) returned HTTP 404. None of these 350 passed. The combined score table and paired protein/CDS FASTAs contain all 460 nonidentical predictions in the same descending HHsearch score order. [Streaming Prodigal and HHsearch implementation](../scripts/deepclust/providers/logan/search_prodigal_profile.py)
 
+### Effect of using only archaeal STAT assignments
+
+Among the 190 pairs of the 20 screened runs, 45 were closer using the
+Archaea top 10 than using the global top 100. The largest decrease was
+SRR31926139 / DRR915101, from 0.724229 to 0.179336. The distance remained
+low relative to the global comparison at 0.191405 with all positive archaeal
+taxa. None of the 190 pairs fell below 0.05. The earlier three query runs
+and their saved neighbors form a separate comparison. See the
+[Asgard distance tables and full archaeal control](sra-stat-logan-hit-profiles.md#asgard-run-distances-with-and-without-other-groups)
+and [group-specific index documentation](sra-stat-logan-hit-profiles.md#group-specific-stat-indexes).
+
 ## Finding the outputs
 
 | Output name in the search workspace | Contents |

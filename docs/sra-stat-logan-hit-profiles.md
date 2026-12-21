@@ -359,6 +359,109 @@ The index itself contains every source accession. Group-specific distances
 are conditional on group membership and should be interpreted separately
 from whole-run distances.
 
+### Asgard run distances with and without other groups
+
+**45 of 190 pairs got closer** when the 20 highest-ranked Asgard runs
+were compared using the Archaea top 10 instead of the global top 100.
+The other 145 moved farther apart. None fell below 0.05. These are
+distances between run-level taxonomic profiles. They do not measure
+nucleotide divergence between genomes.
+
+We defined the 20 runs by the [earlier direct Asgard count ranking](five-protein-homology-search.md#screening-additional-runs-by-direct-asgard-counts)
+in the full STAT snapshot, independent of both truncated indexes.
+The ranking sums positive direct counts for NCBI taxon 1935183 and its
+descendants. All comparisons used the same square root of base-2
+Jensen–Shannon divergence, with each profile normalized over its own
+retained positive counts. Smaller distances indicate greater similarity.
+The control includes every positive archaeal taxon from the full source.
+It separates the effect of restricting the profile to Archaea from the
+additional effect of the ten-taxon cutoff. All three profiles were nonempty
+for each of 56,969 distinct runs checked. Recomputing the archaeal top ten
+from full profiles reproduced the indexed IDs and counts for every run.
+
+| Pair among the 20 runs | Global top 100 | Archaea top 10 | All Archaea |
+| --- | ---: | ---: | ---: |
+| SRR31926139 / DRR915101 | 0.724229 | 0.179336 | 0.191405 |
+| DRR915101 / SRR31926144 | 0.809342 | 0.398146 | 0.416045 |
+| DRR915101 / SRR31926142 | 0.861108 | 0.473195 | 0.477921 |
+| SRR40548827 / SRR40548826 | 0.085369 | 0.086205 | 0.145070 |
+| SRR32478352 / SRR32478353 | 0.093287 | 0.138969 | 0.089447 |
+| **Median of all 190 pairs** | **0.636508** | **0.761171** | **0.750864** |
+
+The first pair had the largest decrease. Both runs assigned all their
+direct Asgard counts to *Promethearchaeum syntrophicum* (taxon 2594042).
+The counts were 4,205,155 in SRR31926139 and 3,863,837 in DRR915101.
+This taxon accounted for 17.18% and 76.94% of their global top-100 counts.
+Within the archaeal top ten, the shares rose to 93.59% and 99.97%.
+Using all archaeal taxa gave 92.74% and 99.97%. The common taxon has
+similar weight once the other groups are removed.
+
+Of the 45 decreases, 39 persisted with all archaeal taxa. In total, 44
+pairs were closer in the untruncated archaeal comparison than in the
+global comparison. The minimum also changed. SRR40548827 / SRR40548826
+was closest with both truncated indexes, whereas SRR32478352 / SRR32478353
+was closest using all archaeal taxa. Each minimum was unique.
+
+#### Three earlier queries against 56,946 Asgard-positive runs
+
+The [three earlier query runs](five-protein-homology-search.md#5-use-sra-stat-to-select-other-runs-then-search-their-dna)
+had no direct Asgard counts. Each was scored against the same 56,946
+Asgard-positive targets. The table gives the closest target **within that
+set** for each representation. The final column counts same-target distance
+decreases from global top 100 to Archaea top 10.
+
+| Query | Global top 100 | Archaea top 10 | All Archaea | Closer |
+| --- | --- | --- | --- | ---: |
+| DRR438494 | SRR30852966 (0.811296) | SRR22252635 (0.323333) | SRR22252641 (0.401630) | 178 |
+| SRR26425196 | ERR17627273 (0.455237) | SRR25366994 (0.631255) | SRR9852176 (0.639512) | 429 |
+| DRR438509 | SRR30852966 (0.790932) | SRR22252635 (0.314681) | SRR22252641 (0.390270) | 179 |
+
+Across 170,838 comparisons, 786 moved closer (600 distinct targets),
+170,048 moved farther apart and four stayed equal within 1e-12.
+Of the 786 decreases, 754 persisted with all archaeal taxa. None of
+the three methods produced a distance below 0.05. All nearest targets
+were unique, although 99,278 top-ten distances tied at 1 because no
+retained taxon was shared.
+
+A close archaeal match may come from other archaeal lineages. For example,
+DRR438509 / SRR22252635 changed from 0.924065 to 0.314681 and gave
+0.407227 with all Archaea. SRR22252635 had 81 direct Asgard counts,
+none in its ten retained archaeal taxa. SRR9852176 had just one direct
+Asgard count. Across the target set, 4,723 runs retained an Asgard taxon
+in the global top 100 and 15,448 in the archaeal top 10, with 3,574 in both.
+For complete Asgard detection, select targets from the full STAT counts
+before ranking by profile similarity.
+
+#### Reranking the saved neighbors
+
+The original global search selected ten neighbors per query across all
+usable SRA profiles. All 30 saved distances reproduced within 1e-11.
+We rescored those same pairs separately. Neither the queries nor these
+20 distinct previous neighbors had direct Asgard counts. The counts
+below use the strict distance threshold of less than 0.05.
+
+| Query | Pairs closer with Archaea top 10 | Below 0.05 globally | Below 0.05 with top 10 | Below 0.05 with all Archaea |
+| --- | ---: | ---: | ---: | ---: |
+| DRR438494 | 10/10 | 0 | 6 | 5 |
+| SRR26425196 | 0/10 | 0 | 0 | 0 |
+| DRR438509 | 10/10 | 1 | 6 | 6 |
+
+Eleven pairs newly crossed below 0.05. Ten of those stayed below it
+with all archaeal taxa. The exception was DRR438494 / DRR438500
+(0.108966 globally, 0.044909 with ten archaeal taxa and 0.050553
+with all archaeal taxa). DRR438494 / DRR438496 moved from 0.146587 to
+0.009889 and remained close at 0.022041 with all Archaea.
+SRR26425196 had only 441 positive archaeal counts, of which 320 were
+retained. Its distances are sensitive to the small number of observations.
+
+The comparison outputs are `top20.tsv` (190 unordered pairs),
+`asgard.tsv` (170,838 query–target pairs), `previous.tsv` (30 saved
+pairs), `profiles.tsv` (counts and taxon support) and `summary.json`.
+The distance columns are `global_100`, `archaea_10` and `full`, where
+`full` means all positive archaeal taxa. Negative changes indicate closer
+profiles. These results cover the stated target sets. A new search across
+all SRA runs would be required to establish global archaeal nearest neighbors.
+
 ### Rebuilding and validation
 
 Use the [Python builder](../scripts/deepclust/audit/build_stat_groups.py),
