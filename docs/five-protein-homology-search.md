@@ -50,6 +50,8 @@ On [SRR15988955](https://www.ncbi.nlm.nih.gov/sra/SRR15988955), Prodigal predict
 
 #### SRR15988955 results
 
+[Why a domain profile missed most of a long gene in LOGAN](logan-domain-vs-full-protein.md) compares the nine selected contigs with the complete GenBank coding sequence and a separate SPAdes assembly from the same run.
+
 **The search recovered nine domain-bearing contigs. SAUTE emitted no protein-coding paths.** This test establishes support for fragments. The full-length [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1) sequence remains unresolved in this experiment.
 
 The clean repeat used a fresh LOGAN stream. All 217,031 protein sequences, 13 PyHMMER results and nine selected contigs matched the benchmark. The PyHMMER search itself took 0.66 seconds. The following table gives sequence scores and E-values from PyHMMER, aligned columns in its best domain, and the lowest-E-value HHsearch alignment for each prediction. Column counts refer to the 334-position domain.

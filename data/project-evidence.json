@@ -2,6 +2,71 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "SRR15988955_logan_cds_coverage": {
+      "scope": "SRR15988955 paired Illumina. Compare LOGAN v1.2 subsets using the same BLASTN alignments. See SRR15988955_pyhmmer_saute for discovery.",
+      "protein": "MCF2141045.1",
+      "protein_aa": 2926,
+      "coded_by": "complement(JAIZWK010000001.1:3159382..3168162)",
+      "profile_source_interval_aa_1_based": [
+        2375,
+        2759
+      ],
+      "profile_match_positions": 334,
+      "genbank_recruitment": {
+        "reference_interval_1_based": [
+          3158382,
+          3169162
+        ],
+        "flank_bp_per_side": 1000,
+        "method": "minimap2 sr, retain both mates if either maps",
+        "input_pairs": 119786071,
+        "selected_pairs": 4570
+      },
+      "assembly": {
+        "method": "SPAdes 4.3.0 --only-assembler, recruited pairs only",
+        "query": "NODE_1_length_11708_cov_43.092769",
+        "length_bp": 11708,
+        "cds_interval_1_based": [
+          1523,
+          10303
+        ],
+        "strand": "-",
+        "exact_cds_bp": 8781,
+        "exact_protein_aa": 2926,
+        "query_sha256": "40b6d8104e0f04d9b6f97f912ed39d9e53dbdca6ef81ce90985f62c91d527bca"
+      },
+      "comparison": {
+        "method": "blastn: 2.17.0+",
+        "source": "https://logan-pub.s3.amazonaws.com/c/SRR15988955/SRR15988955.contigs.fa.zst",
+        "searched_contigs": 274974,
+        "reported_evalue_max": 10,
+        "strong_evalue_max": 1e-10,
+        "coverage": "Union of CDS positions paired with a subject base. Identical counts require a matching base in at least one qualifying alignment.",
+        "strong_previous_pyhmmer_contigs": {
+          "contigs": 7,
+          "contigs_overlapping_cds": 7,
+          "cds_bp": 8781,
+          "covered_bp": 2275,
+          "identical_bp": 2245
+        },
+        "strong": {
+          "contigs": 23,
+          "contigs_overlapping_cds": 21,
+          "cds_bp": 8781,
+          "covered_bp": 8780,
+          "identical_bp": 8747
+        }
+      },
+      "missed_fragment": {
+        "contig": "SRR15988955_5657",
+        "profile_selected": false,
+        "exact_cds_bp": 5834,
+        "complete_exact_residues_1_based": [
+          1,
+          1944
+        ]
+      }
+    },
     "SRR15988955_pyhmmer_saute": {
       "scope": "Paired Illumina SRR15988955, separate from the Nanopore run for the same BioSample",
       "release": "LOGAN v1.2",
