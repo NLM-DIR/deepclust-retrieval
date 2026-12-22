@@ -4,17 +4,17 @@
 
 **A long gene can be present in the reads even when no LOGAN contig is long enough to encode it.** In [DRR915102](https://www.ncbi.nlm.nih.gov/sra/DRR915102) (MK-D3), the 2,090-aa protein [WP_147661429.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661429.1) spans five LOGAN contigs. The longest is 4,476 bp. A screen requiring a predicted protein over 2,000 aa needs at least 6,003 bp on one contig. It discarded all five fragments before profile scoring.
 
-**Collect every LOGAN contig with any domain-profile hit. For long-read runs, evaluate the proteins predicted on those contigs and stop. For short-read runs, recruit reads and reassemble before evaluating the proteins.**
+**For paired Illumina runs, collect all protein predictions before searching.** Search one conserved-domain model against the complete set, retrieve each qualifying contig, and use the reads mapping to those contigs for assembly. The five full proteins serve as assembly bait. For long-read runs, evaluate LOGAN predictions directly and stop.
 
-### Workflow for the next scans
+### Choosing a search method
 
-1. **Search with the domain profile.** Predict proteins from LOGAN contigs with Prodigal in metagenomic mode. Include partial predictions and remove the 2,000-aa minimum and its 6,003-bp contig prefilter. Score the predictions with HHsearch against the 334-position profile built from the [conserved-domain alignment](../data/five-protein-domain.afa).
-2. **Collect every contig with at least one reported profile hit.** Save the complete nucleotide sequence and original header once per contig ID, including contigs with weak, partial or end hits. Apply no additional score, probability, E-value or coverage cutoff.
-3. **Check the sequencing platform for each SRA run.** Follow the appropriate procedure below. Keep runs separate even when they share a BioSample.
+1. **Keep short and partial predictions.** Stream the requested LOGAN release, run Prodigal in metagenomic mode and retain each prediction with its parent contig ID. A minimum contig or protein length would discard evidence at broken gene boundaries.
+2. **Keep each run separate.** Check the SRA platform and layout. A shared BioSample does not make the sequencing runs interchangeable.
+3. **Use the appropriate search and validation steps.** For [paired short reads](#short-read-runs), use PyHMMER for discovery and HHsearch for the final proteins. The [long-read screen](#long-read-runs) uses the LOGAN translations directly.
 
 ### Long-read runs
 
-Apply the [protein acceptance criteria](#protein-acceptance-criteria) directly to the LOGAN predictions using their HHsearch results from step 1. Retain the original contigs and report accepted and rejected proteins. **Stop here.** Skip raw-read download, read recruitment and reassembly, even when no protein qualifies.
+In the long-read workflow, score the LOGAN predictions with HHsearch and apply the [protein acceptance criteria](#protein-acceptance-criteria) directly. Retain the original contigs and report accepted and rejected proteins. **Stop here.** Skip raw-read download, read recruitment and reassembly, even when no protein qualifies.
 
 #### SRR15988949 test
 
@@ -31,13 +31,75 @@ The screen ended at the LOGAN contigs. We did not download or reassemble the Nan
 
 ### Short-read runs
 
-1. **Retrieve reads using those contigs.** Map all reads from the full SRA run to every contig collected in the initial screen. Keep every read that maps anywhere along any of those contigs, including outside the domain. For paired-end data, keep both mates if either maps. Retain each pair once even if it maps to multiple contigs.
-2. **Assemble the recruited reads.** Pass the recruited FASTQ files to `saute_prot` as `--reads`. Supply the [five full-length proteins](#assembly-inputs) as `--targets` only at this step. Save the assembly graph and all reported paths, including partial paths.
-3. **Validate the assembled proteins.** Translate each assembled path, search it against the same domain profile, and apply the criteria below. The [Illumina run SRR15988955](https://www.ncbi.nlm.nih.gov/sra/SRR15988955) follows this procedure even though it shares a BioSample with SRR15988949.
+The [`reassemble` command](../scripts/deepclust/providers/logan/search_prodigal_profile.py) takes a paired Illumina run. Its [implementation](../scripts/deepclust/providers/logan/reassemble_profile.py) keeps the following steps separate.
+
+1. **Build one protein database in memory.** Run Prodigal on batches of contigs. Collect all proteins from the run before searching. Keep the saved protein FASTA and the table linking each prediction to its contig, coordinates, strand and partial status.
+2. **Search once with the domain.** Convert the five aligned domain segments in `seed.a3m` to Stockholm format, marking the same 334 match positions as the HHsearch profile. Pad insertions within their original intervals. Build the PyHMMER model using the reference annotation and search the complete protein database in a single pass with default acceleration filters. Verify that the search space equals the total prediction count. The [HMMER guide](https://gensoft.pasteur.fr/docs/hmmer/3.4/Userguide.pdf#page=103) describes this search direction.
+3. **Select contigs by sequence E-value.** Save every reported PyHMMER prediction through E ≤ 10. Select a contig when at least one prediction has **sequence E ≤ 0.01**. This is the E-value for the whole predicted sequence, which can itself be a fragment. Use no additional bit score, probability, length or coverage threshold. Check selected predictions with HHsearch for comparison only. Retrieve the complete contig and original header once per ID from the same live LOGAN object, verifying the object ETag and both stream exit codes.
+4. **Recruit reads from the full run.** Stream all spots from the verified SRA file with `fastq-dump`. Map paired reads with minimap2 using the short-read preset against the selected contigs. A read can map anywhere on the contig, including outside the domain. Keep both mates in their original orientation once per spot if either has a reported alignment, including secondary or supplementary placements. Check both process exit codes and the expected spot, read and base counts before assembly.
+5. **Assemble with full-length baits.** Supply the recruited FASTQ pair to `saute_prot`, with the [five complete proteins](#assembly-inputs) as targets and genetic code 11. Retain the graph and all reported nucleotide paths.
+6. **Validate each assembled protein.** Translate every path, check the reading frame and score the translated protein against the original HHsearch domain profile. Use the single alignment covering the most profile positions. Apply the [final acceptance criteria](#protein-acceptance-criteria) independently of the discovery E-value.
+
+#### Why change the Illumina search?
+
+On [SRR15988955](https://www.ncbi.nlm.nih.gov/sra/SRR15988955), Prodigal predicted 217,031 proteins from 274,974 LOGAN v1.2 contigs. Of those predictions, 169,261 were partial. The earlier approach compared every prediction separately to a one-profile HHsearch database. Even with 12 CPUs, the restarted search completed only about 27 predictions per second in its first 182 seconds. It was stopped before completion. The one-CPU PyHMMER benchmark searched the entire protein set in 0.71 seconds, or 1.74 seconds including model building and loading. Those times exclude prediction, read mapping and assembly.
+
+**The E-values have different search spaces.** HHsearch tested individual predictions against one profile. PyHMMER tested the model against 217,031 predictions. Their scoring models also differ. In the first 7,540 predictions completed by HHsearch, 31 passed E ≤ 0.01 and none passed that threshold in the full-database PyHMMER search. The nine PyHMMER candidates came from elsewhere in the run. Direct HHsearch checks supported all nine at E ≤ 0.01. This verifies agreement on the selected candidates. It cannot tell us how many other fragments PyHMMER missed.
+
+**Why use E ≤ 0.01 alone?** It is a working recruitment threshold for this run. PyHMMER reported 13 predictions, of which nine passed, each from a different contig. A bit-score minimum of 20 would have removed a 62-aa fragment with a bit score of 19.53, sequence E = 0.00583 and an HHsearch E-value of 1.4 × 10⁻⁶. The strongest PyHMMER hit was only 138 aa long. A strong local match can identify a contig without establishing the length of the full protein.
+
+#### SRR15988955 results
+
+**The search recovered nine domain-bearing contigs. SAUTE emitted no protein-coding paths.** This test establishes support for fragments. The full-length [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1) sequence remains unresolved in this experiment.
+
+The clean repeat used a fresh LOGAN stream. All 217,031 protein sequences, 13 PyHMMER results and nine selected contigs matched the benchmark. The PyHMMER search itself took 0.66 seconds. The following table gives sequence scores and E-values from PyHMMER, aligned columns in its best domain, and the lowest-E-value HHsearch alignment for each prediction. Column counts refer to the 334-position domain.
+
+| Prediction | aa | PyHMMER bits | E-value | Columns | HHsearch score | E-value | Columns |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `SRR15988955_53049_1` | 138 | 134.44 | 6.49e-38 | 104 | 214.77 | 1.1e-34 | 104 |
+| `SRR15988955_52695_1` | 492 | 47.77 | 1.50e-11 | 48 | 97.95 | 3.9e-13 | 49 |
+| `SRR15988955_117868_1` | 58 | 47.46 | 1.86e-11 | 48 | 84.73 | 8.6e-15 | 44 |
+| `SRR15988955_66355_1` | 36 | 38.83 | 7.88e-9 | 36 | 82.07 | 1.5e-15 | 36 |
+| `SRR15988955_71529_1` | 36 | 36.50 | 4.04e-8 | 36 | 77.60 | 1.2e-14 | 36 |
+| `SRR15988955_78256_1` | 58 | 35.72 | 6.96e-8 | 48 | 65.33 | 3.7e-11 | 45 |
+| `SRR15988955_8213_1` | 392 | 29.33 | 0.00000610 | 109 | 75.08 | 5.0e-10 | 129 |
+| `SRR15988955_161993_1` | 94 | 27.47 | 0.0000224 | 41 | 43.29 | 0.0000018 | 39 |
+| `SRR15988955_40046_1` | 62 | 19.53 | 0.00583 | 48 | 41.38 | 0.0000014 | 49 |
+
+**Read recruitment.** Mapping the complete SRA Lite run to the nine contigs (4,629 nt total) took 910 seconds. Of 119,786,071 pairs, 1,209 were retained. Both mates mapped for 827 pairs and one mapped for 382. Both FASTQs have the same 1,209 distinct spot IDs.
+
+**Assembly.** SAUTE found 787 seed k-mers for MCF2141045.1 and zero for the other four targets. It completed with zero reported variants. Its cumulative extension counters showed 2,367 aligned nt and 2,443 total nt. These counters do not identify a single reconstructed sequence.
+
+**Two different 50% rules matter here.** SAUTE 1.3.0 uses [default target coverage of 0.5](https://github.com/ncbi/SKESA/blob/skesa.2.4.0_saute.1.3.0_2/saute_prot.cpp#L97-L98). With no minimum-length override, the [protein-target calculation](https://github.com/ncbi/SKESA/blob/skesa.2.4.0_saute.1.3.0_2/guidedassembler.hpp#L1015) requires 3 × 2,926 × 0.5 = **4,389 nt** for this bait. The observed extension work fell short of that threshold. The later HHsearch classification tests **167 of 334 domain positions**. No sequence reached that step, so the accepted and rejected sets are both empty. The result cannot establish whether the original full protein exists in the source organism.
+
+[Run measurements and settings](../data/project-evidence.json) are under `SRR15988955_pyhmmer_saute`. [Explore the score and E-value distributions](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/SRR15988955_profile_hits.html).
+
+#### Running the paired workflow
+
+From the repository root, point `RUN_CONFIG` to the JSON file for one run.
+
+```bash
+python3 -B scripts/deepclust/providers/logan/search_prodigal_profile.py \
+  reassemble --config "$RUN_CONFIG"
+```
+
+Use Python 3.11 with PyHMMER and Biopython. External programs are curl, zstd, Prodigal, HHsearch, SRA Toolkit, minimap2 and SAUTE. The command reads an existing local SRA file and streams LOGAN directly. Supply a fresh absolute output path for each run.
+
+| Input group | Required configuration |
+|---|---|
+| Run and reads | `run`, `platform` (ILLUMINA), `layout` (PAIRED), `sra_path`, `sra_bytes`, `sra_md5`, `expected_spots`, `expected_bases` |
+| LOGAN | `source_url`, `etag`, `curl`, `zstd`, `retries`, `download_timeout` |
+| Gene prediction | `prodigal`, `prodigal_mode`, `batch_nt`, `prediction_workers` |
+| Domain search | `domain_a3m`, `domain_a3m_sha256`, `profile_name`, `profile_columns`, `report_evalue`, `discovery_evalue` |
+| HHsearch | `hhsearch`, `hhlib`, `database` (prefix), `database_sha256` (the `_hhm.ffdata` file), `hhsearch_options`, `hh_padding` |
+| Mapping and assembly | `fastq` (fastq-dump), `minimap`, `mapper_preset`, `mapping_workers`, `saute`, `bait_fasta`, `bait_fasta_sha256`, `bait_count`, `genetic_code` |
+| Output and validation | `output`, `workers`, `memory_bytes`, `final_length_gt`, `final_min_coverage` (percent) |
+
+Use `discovery.json` to check the database size and `profile_hits.tsv.gz` to inspect the sequence scores, best-domain coordinates and retention flag. `hhsearch_check.tsv` records the independent scoring pass. The FASTA of complete contigs is `hit_contigs.fna`. Check `mapping.json` before interpreting the recruited mates. `assembly.fna` and `assembly.faa` contain the paths and translations. `classification.tsv` links each variant to its source header and records all rejection reasons. `summary.json` records completion, including a distinct outcome if no pairs or no assembly paths were recovered.
 
 ### Protein acceptance criteria
 
-Accept a protein if it is **longer than 2,000 aa** and covers **at least 50% of the profile**. For this 334-position profile, the minimum is 167 covered positions. Use these criteria only for final classification. Keep all initial profile hits.
+Accept a protein if it is **longer than 2,000 aa** and covers **at least 50% of the profile**. For this 334-position profile, the minimum is 167 covered positions. Use these criteria only for final classification. Count aligned columns in one HHsearch alignment. Do not add alternative alignments together.
 
 Keep every other evaluated protein in the rejected set. Retain its sequence and record its ID, length in amino acids, number of profile positions covered, total profile length, coverage percentage and every applicable rejection reason. If the search returns no profile hit, record zero covered positions and the reason “no profile hit.” If the protein also fails the length requirement, record both reasons.
 
@@ -49,7 +111,7 @@ Keep every other evaluated protein in the rejected set. Retain its sequence and 
 | ≤2,000 aa | 1–166 of 334 | Rejected | Length ≤2,000 aa and profile coverage below 50% |
 | Any length | No hit | Rejected | No profile hit, plus length ≤2,000 aa when applicable |
 
-**Descriptive plots.** Plot HHsearch scores and E-values for all reported hits in each run. These histograms describe the search results and never restrict which contigs enter read recruitment.
+**[Explore the SRR15988955 score and E-value distributions](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/SRR15988955_profile_hits.html).** The controls recalculate counts of reported predictions and unique contigs at alternative thresholds. Changing the display leaves the read selection unchanged.
 
 **What the MK-D3 example can test.** Only `DRR915102_1375` contains the known domain. The [earlier assembly test](#direct-read-reassembly-of-drr915102) recruited reads from five previously identified contigs. Whether reads recruited through profile hits alone recover the same full protein remains untested.
 

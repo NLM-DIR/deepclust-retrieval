@@ -2,6 +2,188 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "SRR15988955_pyhmmer_saute": {
+      "scope": "Paired Illumina SRR15988955, separate from the Nanopore run for the same BioSample",
+      "release": "LOGAN v1.2",
+      "run": "SRR15988955",
+      "sra_input": "SRA Lite",
+      "sra_md5": "945040f3eaf298718cf035e18d1fba34",
+      "logan_etag": "191a75f8f9a87c1244fcf37351fa878d",
+      "predictions": {
+        "contigs": 274974,
+        "bases": 108975466,
+        "proteins": 217031,
+        "partial": 169261
+      },
+      "profile_a3m_sha256": "aed7fdc64f19e2a8e55f79139c2932646bedd3ea54f449f0af53457174d7ce23",
+      "hhsearch_ffdata_sha256": "b2c82848750f55b34791d1fa3e92061c9a8f577572a5104287b4e4aef1570323",
+      "discovery": {
+        "engine": "PyHMMER",
+        "version": "0.10.4",
+        "profile_columns": 334,
+        "protein_predictions": 217031,
+        "Z": 217031,
+        "reported_predictions": 13,
+        "passing_predictions": 9,
+        "hit_contigs": 9,
+        "search_seconds": 0.6568535889964551,
+        "total_seconds": 2.334850300976541,
+        "maximum_evalue": 0.01
+      },
+      "report_evalue": 10,
+      "no_additional_score_cutoff": true,
+      "timing_scope": "Wall seconds for one run. search_seconds measures the PyHMMER search alone. total_seconds includes model construction, loading and writing the score table. Neither includes Prodigal or read mapping.",
+      "benchmark": {
+        "pyhmmer_cpus": 1,
+        "pyhmmer_search_seconds": 0.708,
+        "pyhmmer_model_load_and_search_seconds": 1.742,
+        "hhsearch_cpus": 12,
+        "hhsearch_elapsed_seconds": 182,
+        "hhsearch_completed_at_elapsed": 5026,
+        "hhsearch_completed_for_overlap": 7540,
+        "hhsearch_passing_in_overlap": 31,
+        "pyhmmer_passing_in_overlap": 0,
+        "hhsearch_complete": false
+      },
+      "contig_bases": 4629,
+      "selected_predictions": [
+        {
+          "prediction": "SRR15988955_53049_1",
+          "aa": 138,
+          "bit_score": 134.439,
+          "sequence_evalue": 6.486729004235786e-38,
+          "best_domain_columns": 104,
+          "hhsearch_score": 214.77,
+          "hhsearch_evalue": 1.1e-34,
+          "hhsearch_columns": 104
+        },
+        {
+          "prediction": "SRR15988955_52695_1",
+          "aa": 492,
+          "bit_score": 47.771,
+          "sequence_evalue": 1.4997823948342736e-11,
+          "best_domain_columns": 48,
+          "hhsearch_score": 97.95,
+          "hhsearch_evalue": 3.9e-13,
+          "hhsearch_columns": 49
+        },
+        {
+          "prediction": "SRR15988955_117868_1",
+          "aa": 58,
+          "bit_score": 47.463,
+          "sequence_evalue": 1.8616746366591405e-11,
+          "best_domain_columns": 48,
+          "hhsearch_score": 84.73,
+          "hhsearch_evalue": 8.6e-15,
+          "hhsearch_columns": 44
+        },
+        {
+          "prediction": "SRR15988955_66355_1",
+          "aa": 36,
+          "bit_score": 38.829,
+          "sequence_evalue": 7.876459558531525e-9,
+          "best_domain_columns": 36,
+          "hhsearch_score": 82.07,
+          "hhsearch_evalue": 1.5e-15,
+          "hhsearch_columns": 36
+        },
+        {
+          "prediction": "SRR15988955_71529_1",
+          "aa": 36,
+          "bit_score": 36.496,
+          "sequence_evalue": 4.036723826290709e-8,
+          "best_domain_columns": 36,
+          "hhsearch_score": 77.6,
+          "hhsearch_evalue": 1.2e-14,
+          "hhsearch_columns": 36
+        },
+        {
+          "prediction": "SRR15988955_78256_1",
+          "aa": 58,
+          "bit_score": 35.719,
+          "sequence_evalue": 6.958086503300475e-8,
+          "best_domain_columns": 48,
+          "hhsearch_score": 65.33,
+          "hhsearch_evalue": 3.7e-11,
+          "hhsearch_columns": 45
+        },
+        {
+          "prediction": "SRR15988955_8213_1",
+          "aa": 392,
+          "bit_score": 29.331,
+          "sequence_evalue": 0.0000061031197854960786,
+          "best_domain_columns": 109,
+          "hhsearch_score": 75.08,
+          "hhsearch_evalue": 5e-10,
+          "hhsearch_columns": 129
+        },
+        {
+          "prediction": "SRR15988955_161993_1",
+          "aa": 94,
+          "bit_score": 27.473,
+          "sequence_evalue": 0.000022423236655061228,
+          "best_domain_columns": 41,
+          "hhsearch_score": 43.29,
+          "hhsearch_evalue": 0.0000018,
+          "hhsearch_columns": 39
+        },
+        {
+          "prediction": "SRR15988955_40046_1",
+          "aa": 62,
+          "bit_score": 19.534,
+          "sequence_evalue": 0.005830121422457899,
+          "best_domain_columns": 48,
+          "hhsearch_score": 41.38,
+          "hhsearch_evalue": 0.0000014,
+          "hhsearch_columns": 49
+        }
+      ],
+      "hhsearch_comparison": "Lowest reported HHsearch E-value for each retained prediction. Different scoring and database sizes prevent direct comparison of numeric scores or E-values.",
+      "mapping": {
+        "spots": 119786071,
+        "primary": 239572142,
+        "bases": 35935821300,
+        "pairs_recruited": 1209,
+        "recruited_bases": 362700,
+        "both_mapped_primary": 827,
+        "one_mapped_primary": 382,
+        "other_alignment_only": 0,
+        "mapped_primary": 2036,
+        "additional_alignments": 177,
+        "map_exit": 0,
+        "read_exit": 0,
+        "elapsed_seconds": 910.13
+      },
+      "assembly_baits": 5,
+      "genetic_code": 11,
+      "final_aa_strictly_above": 2000,
+      "final_profile_columns_at_least": 167,
+      "outcome": {
+        "run": "SRR15988955",
+        "hit_contigs": 9,
+        "recruited_pairs": 1209,
+        "accepted": 0,
+        "rejected": 0,
+        "status": "no SAUTE variants"
+      },
+      "variant_counts": [],
+      "saute": {
+        "version": "1.3.0_2",
+        "seed_kmers": {
+          "WP_147661429.1": 0,
+          "RLI63054.1": 0,
+          "MHA1613029.1": 0,
+          "MCF2141045.1": 787,
+          "MHA1747002.1": 0
+        },
+        "default_target_coverage": 0.5,
+        "MCF2141045_1_minimum_alignment_nt": 4389,
+        "MCF2141045_1_cumulative_aligned_nt": 2367,
+        "MCF2141045_1_cumulative_total_nt": 2443,
+        "emitted_variants": 0,
+        "interpretation": "Cumulative extension counters are not individual sequences. No translated variant reached final screening."
+      }
+    },
     "IMG_local_export_mapping_20261210": {
       "scope": "Local public IMG protein-to-scaffold metadata lookup; no nucleotide retrieval",
       "fixture": "In-memory Arrow dataset with exact, ambiguous, missing-length and conflicting-length protein records; in-memory mapping cache and a direct-entry-point fixture on configured VAST scratch",

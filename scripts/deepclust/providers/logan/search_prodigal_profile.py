@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stream LOGAN contigs through Prodigal and score long predictions against one HH-suite profile."""
+"""Search LOGAN predictions or recruit Illumina pairs for profile-guided discovery and SAUTE."""
 import argparse
 from collections import Counter
 from contextlib import closing
@@ -353,10 +353,18 @@ def main():
     parser.add_argument('--config', type=Path, help='Search configuration JSON')
     add_identity_flags(parser)
     actions = parser.add_subparsers(dest='action')
+    rebuild = actions.add_parser('reassemble', help='Search all predictions once with PyHMMER and recruit read pairs')
+    rebuild.add_argument('--config', dest='reassembly_config', type=Path, required=True)
     build = actions.add_parser('build-profile', help='Build the one-profile HHsearch database')
     for arg in ('alignment', 'hmmer-model', 'hhmake', 'hhlib', 'output'):
         build.add_argument('--' + arg, type=Path, required=True)
     args = parser.parse_args()
+    if args.action == 'reassemble':
+        if args.config or args.include_identical is not None:
+            parser.error('use reassemble --config PATH without legacy filtering options')
+        from reassemble_profile import run_reassembly
+        run_reassembly(args.reassembly_config)
+        return
     if args.action == 'build-profile':
         if args.config or args.include_identical is not None:
             parser.error('build-profile uses explicit profile inputs')
