@@ -54,6 +54,25 @@ Reported 0.0      3  ███
 
 A reported E-value of 0.0 indicates a value below the reporting precision. Keep these rows separate on a logarithmic plot. E-values depend on the search space, so preserve the database size for each run.
 
+### Direct read reassembly of DRR915102
+
+**Completed result.** Using reads recruited by the five LOGAN contigs, SAUTE recovered one sequence matching all 2,090 amino acids of WP_147661429.1. The assembled 6,270 bases match the coding portion of [BHS60840.1](https://www.ncbi.nlm.nih.gov/protein/BHS60840.1) exactly. The assembly ends before the terminal TAA and contains no flanking DNA.
+
+We mapped 9,996,612 Illumina pairs to all 39,061 contigs in this run with minimap2 in short-read mode. We retained both mates when either had aligned bases on a selected contig. Of 7,929 distinct recruited pairs, 7,753 had a primary alignment on a selected contig and 176 qualified only through secondary or supplementary alignments. The selected contigs were known positives. GenBank supplied no mapping reference or sequence to the assembler in this test.
+
+SAUTE searched the recruited pairs with [all five full-length targets](#assembly-inputs). Only WP_147661429.1 produced a path. The other four targets had no seed k-mers in this read subset. This result applies to one selected locus. It does not establish that the other proteins are absent elsewhere in the run.
+
+Remapping the recruited pairs to the recovered sequence gave a median primary read depth of 321× and a minimum of 226×. Both mates count toward depth when they overlap. Every base had majority support. The following counts require one read matching the complete 30-base overlap plus at least one additional base on each side, without a gap or mismatch. Each pair counts once per join.
+
+| LOGAN contigs in coding order | Overlap in CDS (bp) | Supporting pairs |
+|---|---:|---:|
+| 323 to 25016 | 1,479–1,508 | 181 |
+| 25016 to 5 | 1,657–1,686 | 179 |
+| 5 to 5707 | 4,372–4,401 | 228 |
+| 5707 to 1375 | 4,590–4,619 | 178 |
+
+HHsearch then aligned 304 of 334 profile positions (91.02% coverage) with 100% reported probability. The agreement with the deposited CDS and reads supports the genomic sequence. Protein-guided assembly and profile scoring use related information, so their agreement alone cannot establish an independent discovery or expression.
+
 ### Workflow for the next scans
 
 1. **Collect all reported alignments.** Stream live LOGAN contigs from the requested release through zstd to TBLASTN with `-subject -`. Search with all [five full proteins](#1-start-with-the-full-proteins-and-the-conserved-domain-alignment), including exact copies. Preserve every HSP within the reporting threshold, original contig headers, complete hit contigs, query and subject coordinates, strand, frame, identities, gaps, bit scores and E-values. Distinguish unavailable runs, failed searches and completed searches with no matches.
