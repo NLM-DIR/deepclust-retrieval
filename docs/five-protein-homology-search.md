@@ -4,18 +4,33 @@
 
 **A long gene can be present in the reads even when no LOGAN contig is long enough to encode it.** In [DRR915102](https://www.ncbi.nlm.nih.gov/sra/DRR915102) (MK-D3), the 2,090-aa protein [WP_147661429.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661429.1) spans five LOGAN contigs. The longest is 4,476 bp. A screen requiring a predicted protein over 2,000 aa needs at least 6,003 bp on one contig. It discarded all five fragments before profile scoring.
 
-**Collect every LOGAN contig with any domain-profile hit. Search the entire corresponding SRA run for reads that map to those contigs. Use the five full-length proteins only as assembly bait for `saute_prot`.**
+**Collect every LOGAN contig with any domain-profile hit. For long-read runs, evaluate the proteins predicted on those contigs and stop. For short-read runs, recruit reads and reassemble before evaluating the proteins.**
 
 ### Workflow for the next scans
 
 1. **Search with the domain profile.** Predict proteins from LOGAN contigs with Prodigal in metagenomic mode. Include partial predictions and remove the 2,000-aa minimum and its 6,003-bp contig prefilter. Score the predictions with HHsearch against the 334-position profile built from the [conserved-domain alignment](../data/five-protein-domain.afa).
 2. **Collect every contig with at least one reported profile hit.** Save the complete nucleotide sequence and original header once per contig ID, including contigs with weak, partial or end hits. Apply no additional score, probability, E-value or coverage cutoff.
-3. **Retrieve reads using those contigs.** Map all reads from the full SRA run to the complete set of contigs collected in step 2. Keep every read that maps anywhere along any of those contigs, including outside the domain. For paired-end data, keep both mates if either maps. Retain each pair once even if it maps to multiple contigs. Process each run separately.
-4. **Assemble the recruited reads.** Pass the paired FASTQs from step 3 to `saute_prot` as `--reads`. Supply the [five full-length proteins](#assembly-inputs) as `--targets` only at this step. Save the assembly graph and all reported paths, including partial paths.
-5. **Validate every assembled protein against the domain profile.** Translate each assembled path and search the protein against the same profile used in step 1. Accept the protein if it is **longer than 2,000 aa** and covers **at least 50% of the profile**. For this 334-position profile, the minimum is 167 covered positions. Apply both requirements only after assembly.
-6. **Keep every other assembled protein in the rejected set.** Retain its sequence and record its ID, length in amino acids, number of profile positions covered, total profile length, coverage percentage and every applicable rejection reason. If the search returns no profile hit, record zero covered positions and the reason “no profile hit.” If the protein also fails the length requirement, record both reasons.
+3. **Check the sequencing platform for each SRA run.** Follow the appropriate procedure below. Keep runs separate even when they share a BioSample.
 
-| Assembled protein length | Profile coverage | Set | Rejection reason |
+### Long-read runs
+
+Apply the [protein acceptance criteria](#protein-acceptance-criteria) directly to the LOGAN predictions using their HHsearch results from step 1. Retain the original contigs and report accepted and rejected proteins. **Stop here.** Skip raw-read download, read recruitment and reassembly, even when no protein qualifies.
+
+For example, [SRR15988949](https://www.ncbi.nlm.nih.gov/sra/SRR15988949) is an Oxford Nanopore run associated with [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1). A negative result means no qualifying prediction was recovered on the LOGAN contigs. Fragmentation can still leave a gene unresolved.
+
+### Short-read runs
+
+1. **Retrieve reads using those contigs.** Map all reads from the full SRA run to every contig collected in the initial screen. Keep every read that maps anywhere along any of those contigs, including outside the domain. For paired-end data, keep both mates if either maps. Retain each pair once even if it maps to multiple contigs.
+2. **Assemble the recruited reads.** Pass the recruited FASTQ files to `saute_prot` as `--reads`. Supply the [five full-length proteins](#assembly-inputs) as `--targets` only at this step. Save the assembly graph and all reported paths, including partial paths.
+3. **Validate the assembled proteins.** Translate each assembled path, search it against the same domain profile, and apply the criteria below. The [Illumina run SRR15988955](https://www.ncbi.nlm.nih.gov/sra/SRR15988955) follows this procedure even though it shares a BioSample with SRR15988949.
+
+### Protein acceptance criteria
+
+Accept a protein if it is **longer than 2,000 aa** and covers **at least 50% of the profile**. For this 334-position profile, the minimum is 167 covered positions. Use these criteria only for final classification. Keep all initial profile hits.
+
+Keep every other evaluated protein in the rejected set. Retain its sequence and record its ID, length in amino acids, number of profile positions covered, total profile length, coverage percentage and every applicable rejection reason. If the search returns no profile hit, record zero covered positions and the reason “no profile hit.” If the protein also fails the length requirement, record both reasons.
+
+| Protein length | Profile coverage | Set | Rejection reason |
 |---|---|---|---|
 | >2,000 aa | 167–334 of 334 | Accepted | — |
 | ≤2,000 aa | 167–334 of 334 | Rejected | Length ≤2,000 aa |
