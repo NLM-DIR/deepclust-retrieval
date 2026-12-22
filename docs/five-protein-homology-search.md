@@ -4,6 +4,8 @@ The aim was to find proteins longer than 2,000 amino acids and recover enough DN
 
 DIAMOND identified the 2,783-aa IMG protein `Ga0116241_100076223` in DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. It was the only DeepClust subject over 2,000 aa in that search after exclusion of exact query copies. For comparison, an IMG copy of query RLI63054.1 has only 2 bp of flanking sequence on either side.
 
+[Download the five-protein SRA source map (PDF)](../reports/five-protein-sra-sources.pdf) to trace the query proteins through IPG, nucleotide records and BioSamples to the available sequencing runs.
+
 ## 1. Start with the full proteins and the conserved-domain alignment
 
 Retrieve the full-length protein FASTA by the five versioned accessions below. Use this FASTA as the sequence-search query. The supplied alignment covers one conserved region in each protein and serves as the input to a separate profile search. Coordinates throughout this use case are one-based and inclusive. [Download the five-sequence alignment](../data/five-protein-domain.afa)
