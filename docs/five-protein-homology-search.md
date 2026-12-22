@@ -16,7 +16,18 @@
 
 Apply the [protein acceptance criteria](#protein-acceptance-criteria) directly to the LOGAN predictions using their HHsearch results from step 1. Retain the original contigs and report accepted and rejected proteins. **Stop here.** Skip raw-read download, read recruitment and reassembly, even when no protein qualifies.
 
-For example, [SRR15988949](https://www.ncbi.nlm.nih.gov/sra/SRR15988949) is an Oxford Nanopore run associated with [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1). A negative result means no qualifying prediction was recovered on the LOGAN contigs. Fragmentation can still leave a gene unresolved.
+#### SRR15988949 test
+
+[SRR15988949](https://www.ncbi.nlm.nih.gov/sra/SRR15988949) is an Oxford Nanopore run associated with [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1). **No LOGAN prediction met both criteria.** One protein passed the length requirement and a different protein passed the profile coverage requirement.
+
+| LOGAN prediction | Length (aa) | Profile positions covered | Rejection reason |
+|---|---:|---:|---|
+| SRR15988949_23402_6 | 2,141 | 19/334 (5.69%) | Coverage below 50% |
+| SRR15988949_16145_2 | 529 | 218/334 (65.27%) | Length ≤2,000 aa |
+
+Prodigal processed all 8,588,429 LOGAN v1.2 contigs and returned 178,041 proteins, including 150,340 partial predictions. HHsearch reported 98,777 local alignments for 97,616 proteins. We retained all 73,275 distinct hit-bearing contigs. Alternative alignments count separately in the histograms. For classification we used the alignment covering the most profile positions for each protein.
+
+The screen ended at the LOGAN contigs. We did not download or reassemble the Nanopore reads. Contig fragmentation can leave a gene unresolved, so this result cannot establish whether the full gene is present in the reads.
 
 ### Short-read runs
 
