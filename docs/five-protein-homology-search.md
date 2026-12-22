@@ -1,5 +1,71 @@
 # Use case: finding long homologs from five divergent proteins
 
+## Recovering long proteins from fragmented LOGAN contigs
+
+**A long gene can be present in the reads even when no LOGAN contig is long enough to encode it.** In [DRR915102](https://www.ncbi.nlm.nih.gov/sra/DRR915102) (MK-D3), the 2,090-aa protein [WP_147661429.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661429.1) spans five LOGAN contigs. The longest is 4,476 bp. A screen requiring a predicted protein over 2,000 aa needs at least 6,003 bp on one contig. It discarded all five fragments before profile scoring.
+
+**Plan:** Start with protein queries, find matching nucleotide contigs, recruit the original reads and their mates, then reassemble the locus. Use recovered protein length to describe the result. Keep partial evidence even when the long-protein screen reports zero hits.
+
+### Pilot results from the five full-length queries
+
+A fresh LOGAN v1.2 search of all 39,061 MK-D3 contigs (14,610,381 bases) recovered **53 TBLASTN alignments on 32 distinct contigs**. The search used SEG on, E < 10, the full run size for E-value calculation and no contig-length cutoff. All 53 alignment records reproduced the previous run. An alignment is one local match, often called an HSP. Multiple queries can hit the same contig.
+
+| LOGAN contig | Full length (bp) | WP_147661429.1 residues | Strand | Bit score | E-value |
+|---|---:|---:|:---:|---:|---:|
+| DRR915102_323 | 4,476 | 1–502 | + | 887 | 0.0 |
+| DRR915102_25016 | 208 | 494–562 | − | 137 | 1.09e−38 |
+| DRR915102_5 | 2,745 | 553–1,450 | + | 1,509 | 0.0 |
+| DRR915102_5707 | 248 | 1,466–1,539 | + | 145 | 3.62e−41 |
+| DRR915102_1375 | 3,692 | 1,531–2,090 | − | 958 | 0.0 |
+
+All five alignments have 100% amino-acid identity. Their union covers 2,075 of 2,090 residues. TBLASTN leaves residues 1,451–1,465 unaligned. A separate nucleotide comparison to the [MK-D3 chromosome](https://www.ncbi.nlm.nih.gov/nuccore/AP046306.2) confirms that the five fragments together cover the full 6,273-bp CDS, including the stop codon, with four exact 30-bp overlaps.
+
+Only `DRR915102_1375` contains the conserved region at residues 1,647–1,984. Requiring every fragment to match this domain would lose the other four, including both short connecting fragments. In the earlier chromosome-based control, 4,799 read pairs recruited using GenBank and assembled with protein-guided SAUTE recovered all 2,090 amino acids. The direct test below recruits from LOGAN contigs instead.
+
+### Bit score and E-value distributions
+
+Each block represents one of the 53 alignments, including weak and repeated hits. Bins have different widths and show counts. The last five scores above 100 bits belong to the five confirmed fragments. This separation is specific to this run. It does not establish a universal score threshold.
+
+```text
+Bit score       HSPs
+20–<30           12  ████████████
+30–<40           27  ███████████████████████████
+40–<50            2  ██
+50–<60            4  ████
+60–<70            2  ██
+70–<80            1  █
+80–<100           0
+100–<200          2  ██
+200–<500          0
+500–<1,000        2  ██
+1,000–<2,000      1  █
+
+E-value         HSPs
+Reported 0.0      3  ███
+0 < E < 1e-20     2  ██
+1e-20–<1e-10      1  █
+1e-10–<1e-5       6  ██████
+1e-5–<1e-3        1  █
+1e-3–<1e-2        1  █
+1e-2–<1e-1        2  ██
+1e-1–<1           7  ███████
+1–<10            30  ██████████████████████████████
+```
+
+A reported E-value of 0.0 indicates a value below the reporting precision. Keep these rows separate on a logarithmic plot. E-values depend on the search space, so preserve the database size for each run.
+
+### Workflow for the next scans
+
+1. **Collect all reported alignments.** Stream live LOGAN contigs from the requested release through zstd to TBLASTN with `-subject -`. Search with all [five full proteins](#1-start-with-the-full-proteins-and-the-conserved-domain-alignment), including exact copies. Preserve every HSP within the reporting threshold, original contig headers, complete hit contigs, query and subject coordinates, strand, frame, identities, gaps, bit scores and E-values. Distinguish unavailable runs, failed searches and completed searches with no matches.
+2. **Locate the missing sequence.** Report query coverage, nucleotide coverage and distances to both physical contig ends. Orient each hit by strand. A whole short contig can align inside a long protein. An N-terminal or C-terminal fragment can have flanking DNA at one end and run into the other edge. Internal local matches can also be useful. Keep raw coordinates separate from any extension. Do not infer a real gene boundary from an alignment endpoint.
+3. **Evaluate profile evidence separately.** Keep the original HHsearch criterion of probability ≥90% and coverage >50% of the 334-position profile in the same alignment (at least 168 aligned columns). Record coverage of the available fragment separately. Label untested fragments, partial profile matches and matches outside the conserved region distinctly. Recheck the profile on the reconstructed protein.
+4. **Prioritize without discarding hits.** Plot bit scores and E-values by run and query, with separate totals for alignments and distinct contigs. Look for complementary query intervals, compatible orientations, overlaps, repeated support from several queries and fragments that could bridge gaps. Check low-complexity matches and competing loci. Keep alternatives separate until reads support a join.
+5. **Recruit reads within one run.** Map the original paired reads to the complete LOGAN assembly to expose competing placements. Retain both mates when either read aligns to a selected contig. Count each spot once, preserve raw read IDs and orientations, and report ambiguous placements. The direct MK-D3 test uses the five contigs above.
+6. **Reassemble locally.** Supply the recruited read pairs alone to SPAdes in assembly-only mode with automatic k-mer selection. Keep all contigs and graph branches. Search the new contigs again and report any extension, unresolved gaps and alternative paths. Keep each run separate. Never fill gaps with the target protein or reference DNA.
+7. **Verify each join and protein.** Map reads back, measure per-base depth and count read pairs spanning every proposed join. Check strand, frame, start, stop, protein length, identity, profile coverage and available flanks. Compare with the deposited sequence after assembly where one exists. Report complete, partial and ambiguous reconstructions separately. Genomic read support alone cannot establish expression.
+
+## Earlier protein database searches and source records
+
 The aim was to find proteins longer than 2,000 amino acids and recover enough DNA on **both** sides of each gene to study its neighbors. These are separate questions. A local alignment can identify a conserved domain in a long protein, while the parent contig can still end at the gene boundary.
 
 DIAMOND identified the 2,783-aa IMG protein `Ga0116241_100076223` in DeepClust. Its 13,421-bp scaffold has 2,846 bp before the annotated gene and 2,223 bp after it. It was the only DeepClust subject over 2,000 aa in that search after exclusion of exact query copies. For comparison, an IMG copy of query RLI63054.1 has only 2 bp of flanking sequence on either side.
