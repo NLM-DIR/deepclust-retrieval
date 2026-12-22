@@ -29,6 +29,26 @@ STAT_LINE = re.compile(r'^Probab=([\d.]+)\s+E-value=(\S+)\s+Score=(\S+)\s+Aligne
 CONSENSUS = re.compile(r'^([QT]) Consensus\s+(\d+)\s+\S+\s+(\d+)\s+\((\d+)\)', re.M)
 
 
+def add_identity_flags(parser):
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--include-identical', dest='include_identical', action='store_true',
+                       help='Keep qualifying exact query copies in the passing TSV and FASTAs')
+    group.add_argument('--exclude-identical', dest='include_identical', action='store_false',
+                       help='Count qualifying exact query copies but omit them from passing files')
+    parser.set_defaults(include_identical=None)
+
+
+def select_hit(counts, exact_query, include_identical):
+    """Count a profile hit once and apply the same output policy to all files."""
+    counts['pass_profile'] += 1
+    counts['identical_pass' if exact_query else 'nonidentical_pass'] += 1
+    if exact_query and not include_identical:
+        counts['identical_seeds_excluded'] += 1
+        return False
+    counts['passing_proteins'] += 1
+    return True
+
+
 def gene_batches(records, minimum_aa, batch_nt, counts):
     batch, total = [], 0
     for header, seq in records:
@@ -156,12 +176,12 @@ def scan_batch(cfg, run, batch, seeds, counts, controls, writer, proteins, conti
         hit = score_protein(cfg, protein, seq)
         if hit is None:
             continue
-        counts['pass_profile'] += 1
-        if seq in seeds:
-            counts['identical_seeds_excluded'] += 1
+        exact_query = ','.join(seeds.get(seq, []))
+        if exact_query:
             controls.append(
                 dict(run=run, protein=protein, protein_aa=len(seq), identical_to=seeds[seq], **hit)
             )
+        if not select_hit(counts, exact_query, cfg['include_identical']):
             continue
         writer.writerow(
             dict(
@@ -176,12 +196,12 @@ def scan_batch(cfg, run, batch, seeds, counts, controls, writer, proteins, conti
                 partial=partial,
                 left_flank_nt=start - 1,
                 right_flank_nt=len(dna) - end,
+                exact_query=exact_query,
                 **hit,
             )
         )
         proteins.write(f'>{header}\n{seq}\n')
         kept.add(contig)
-        counts['passing_proteins'] += 1
     for name in sorted(kept):
         header, seq = parents[name]
         contigs.write(f'>{header}\n{seq}\n')
@@ -203,6 +223,8 @@ def search_run(cfg, run, seeds, base):
                 'predictions_on_eligible_contigs',
                 'proteins_scored',
                 'pass_profile',
+                'identical_pass',
+                'nonidentical_pass',
                 'identical_seeds_excluded',
                 'passing_proteins',
                 'passing_contigs',
@@ -217,7 +239,7 @@ def search_run(cfg, run, seeds, base):
     with (work / OUTPUTS[0]).open('x') as table, (work / OUTPUTS[1]).open('x') as proteins, (
         work / OUTPUTS[2]
     ).open('x') as contigs:
-        writer = csv.DictWriter(table, fieldnames=FIELDS, delimiter='\t', lineterminator='\n')
+        writer = csv.DictWriter(table, fieldnames=FIELDS + ['exact_query'], delimiter='\t', lineterminator='\n')
         writer.writeheader()
         with closing(streamed_fasta(url, cfg)) as records:
             for batch in gene_batches(records, cfg['protein_aa_gt'], cfg['batch_nt'], counts):
@@ -233,7 +255,9 @@ def search_run(cfg, run, seeds, base):
         run=run,
         source=url,
         **counts,
-        excluded_controls=controls,
+        include_identical=cfg['include_identical'],
+        identical_matches=controls,
+        excluded_controls=[] if cfg['include_identical'] else controls,
         elapsed_seconds=round(time.monotonic() - start, 1),
     )
     (work / 'summary.json').write_text(json.dumps(receipt, indent=2) + '\n')
@@ -327,20 +351,27 @@ def build_profile(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, help='Search configuration JSON')
+    add_identity_flags(parser)
     actions = parser.add_subparsers(dest='action')
     build = actions.add_parser('build-profile', help='Build the one-profile HHsearch database')
     for arg in ('alignment', 'hmmer-model', 'hhmake', 'hhlib', 'output'):
         build.add_argument('--' + arg, type=Path, required=True)
     args = parser.parse_args()
     if args.action == 'build-profile':
-        if args.config:
+        if args.config or args.include_identical is not None:
             parser.error('build-profile uses explicit profile inputs')
         build_profile(args)
         return
     if not args.config:
         parser.error('search requires --config')
+    if args.include_identical is None:
+        parser.error('search requires --include-identical or --exclude-identical')
     raw = args.config.read_bytes()
     cfg = json.loads(raw)
+    if cfg.get('include_identical', args.include_identical) is not args.include_identical:
+        parser.error('identity flag conflicts with include_identical in the configuration')
+    cfg['include_identical'] = args.include_identical
+    raw = (json.dumps(cfg, indent=2, sort_keys=True) + '\n').encode()
     resource.setrlimit(resource.RLIMIT_AS, (cfg['memory_bytes'],) * 2)
     base = Path(cfg['output'])
     runs = cfg['runs']
@@ -350,12 +381,16 @@ def main():
         raise ValueError('Positive control run must be included')
     seeds = {}
     for name, seq in read_fasta(Path(cfg['seed_proteins'])).items():
-        seeds.setdefault(seq, []).append(name)
+        seeds.setdefault(seq.removesuffix('*'), []).append(name)
     with (base / 'search.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         record = base / 'executed_config.json'
         if record.exists() and record.read_bytes() != raw:
             raise ValueError('Choose a fresh output directory when changing the job configuration')
+        for run in runs:
+            summary = base / run / 'summary.json'
+            if summary.exists() and json.loads(summary.read_text()).get('include_identical') is not args.include_identical:
+                raise ValueError(f'Choose a fresh output directory: incompatible identity policy for {run}')
         if not record.exists():
             record.write_bytes(raw)
         (base / 'search.pid').write_text(str(os.getpid()) + '\n')
