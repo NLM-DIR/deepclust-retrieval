@@ -25,6 +25,14 @@ Using the nine contigs to recruit reads yielded 1,209 pairs. Providing five full
 
 For a separate check, we used the GenBank CDS plus 1,000 bp on each side to select 4,570 pairs from the same run. SPAdes received those pairs alone and assembled the 11,708-bp contig. Its translation matched **2,926 of 2,926 residues**. This supports the coding sequence. Expression remains untested. Both the read selection and assembler changed, so the comparison cannot isolate their individual effects.
 
-**For a known protein, use the full sequence during contig discovery.** A translated search such as TBLASTN can recognize fragments outside the domain. Keep the profile for finding conserved domains and checking reconstructed proteins. The 99.99% measurement above comes from nucleotide BLASTN. A full-protein TBLASTN search of this run would need its own measurement.
+## Proposed test with five full-length DIAMOND queries
+
+**Can we recover the missing N-terminal fragment before selecting reads?** Test this on the same Illumina run, `SRR15988955`. A full-length query can align locally to a fragment anywhere along the protein, including regions outside the conserved domain.
+
+1. Use [all five full-length proteins](five-protein-homology-search.md#assembly-inputs) as DIAMOND BLASTP queries against the same 217,031 Prodigal predictions from LOGAN v1.2.
+2. Keep every hit with **E-value < 10**, including identical matches and short or partial predictions. Collect each matching parent contig once. Reserve the domain profile for checking reconstructed proteins.
+3. Check whether DIAMOND finds `SRR15988955_5657`. Report how many contigs overlap the nine profile hits, how many each method finds alone and how much of the GenBank CDS each set covers. Use the same BLASTN alignments and counting rule as in the table.
+
+The permissive cutoff can admit chance matches. The key measure is how much additional CDS sequence the selected contigs cover. **The DIAMOND result is pending.** The 99.99% figure measures coverage across the entire LOGAN run.
 
 [Workflow and profile hits](five-protein-homology-search.md#srr15988955-results) · [Supporting counts](../data/project-evidence.json) under `SRR15988955_logan_cds_coverage` and `SRR15988955_pyhmmer_saute`.
