@@ -4,7 +4,7 @@
 
 **A long gene can be present in the reads even when no LOGAN contig is long enough to encode it.** In [DRR915102](https://www.ncbi.nlm.nih.gov/sra/DRR915102) (MK-D3), the 2,090-aa protein [WP_147661429.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661429.1) spans five LOGAN contigs. The longest is 4,476 bp. A screen requiring a predicted protein over 2,000 aa needs at least 6,003 bp on one contig. It discarded all five fragments before profile scoring.
 
-**Plan:** Start with protein queries, find matching nucleotide contigs, recruit the original reads and their mates, then reassemble the locus. Use recovered protein length to describe the result. Keep partial evidence even when the long-protein screen reports zero hits.
+**Plan:** Search LOGAN with the five full-length proteins, find matching nucleotide contigs, recruit the original reads and their mates, then run **SAUTE with all five full-length protein targets**. Use recovered protein length to describe the result. Keep partial evidence even when the long-protein screen reports zero hits.
 
 ### Pilot results from the five full-length queries
 
@@ -61,8 +61,19 @@ A reported E-value of 0.0 indicates a value below the reporting precision. Keep 
 3. **Evaluate profile evidence separately.** Keep the original HHsearch criterion of probability ≥90% and coverage >50% of the 334-position profile in the same alignment (at least 168 aligned columns). Record coverage of the available fragment separately. Label untested fragments, partial profile matches and matches outside the conserved region distinctly. Recheck the profile on the reconstructed protein.
 4. **Prioritize without discarding hits.** Plot bit scores and E-values by run and query, with separate totals for alignments and distinct contigs. Look for complementary query intervals, compatible orientations, overlaps, repeated support from several queries and fragments that could bridge gaps. Check low-complexity matches and competing loci. Keep alternatives separate until reads support a join.
 5. **Recruit reads within one run.** Map the original paired reads to the complete LOGAN assembly to expose competing placements. Retain both mates when either read aligns to a selected contig. Count each spot once, preserve raw read IDs and orientations, and report ambiguous placements. The direct MK-D3 test uses the five contigs above.
-6. **Reassemble locally.** Supply the recruited read pairs alone to SPAdes in assembly-only mode with automatic k-mer selection. Keep all contigs and graph branches. Search the new contigs again and report any extension, unresolved gaps and alternative paths. Keep each run separate. Never fill gaps with the target protein or reference DNA.
+6. **Reassemble with full-length targets.** For each run, give `saute_prot` the recruited paired FASTQs and the same five complete proteins used for TBLASTN. The MK-D3 test uses genetic code 11 and four CPUs. The 334-position profile is reserved for scoring. Only reads supply nucleotide sequence. Save the graph and all reported variants, including partial paths. Record target IDs, duplicate paths and targets without a recovered assembly. Keep each run separate.
 7. **Verify each join and protein.** Map reads back, measure per-base depth and count read pairs spanning every proposed join. Check strand, frame, start, stop, protein length, identity, profile coverage and available flanks. Compare with the deposited sequence after assembly where one exists. Report complete, partial and ambiguous reconstructions separately. Genomic read support alone cannot establish expression.
+
+### Assembly inputs
+
+The target file `queries.faa` contains [WP_147661429.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661429.1) (2,090 aa), [RLI63054.1](https://www.ncbi.nlm.nih.gov/protein/RLI63054.1) (2,401 aa), [MHA1613029.1](https://www.ncbi.nlm.nih.gov/protein/MHA1613029.1) (2,386 aa), [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1) (2,926 aa) and [MHA1747002.1](https://www.ncbi.nlm.nih.gov/protein/MHA1747002.1) (2,743 aa). The earlier domain alignment is unsuitable as the assembly target because it omits most of each protein.
+
+```bash
+saute_prot --reads mates_1.fastq,mates_2.fastq --targets queries.faa \
+  --genetic_code 11 --cores 4 --gfa assembly.gfa --all_variants assembly.fna
+```
+
+Different targets can guide assembly of the same locus. Count distinct nucleotide paths and compare each translation with all five queries before claiming additional homologs.
 
 ## Earlier protein database searches and source records
 
