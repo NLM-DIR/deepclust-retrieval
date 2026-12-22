@@ -12,7 +12,16 @@
 2. **Collect every contig with at least one reported profile hit.** Save the complete nucleotide sequence and original header once per contig ID, including contigs with weak, partial or end hits. Apply no additional score, probability, E-value or coverage cutoff.
 3. **Retrieve reads using those contigs.** Map all reads from the full SRA run to the complete set of contigs collected in step 2. Keep every read that maps anywhere along any of those contigs, including outside the domain. For paired-end data, keep both mates if either maps. Retain each pair once even if it maps to multiple contigs. Process each run separately.
 4. **Assemble the recruited reads.** Pass the paired FASTQs from step 3 to `saute_prot` as `--reads`. Supply the [five full-length proteins](#assembly-inputs) as `--targets` only at this step. Save the assembly graph and all reported paths, including partial paths.
-5. **Check the reconstruction.** Map the recruited reads back to the assembled sequences. Measure per-base depth and count read pairs supporting each join. Translate each path, check the reading frame and start and stop codons, and rescore the conserved domain. Report recovered length, domain coverage, flanking sequence and unresolved gaps. Compare with a deposited reference after assembly when available.
+5. **Validate every assembled protein against the domain profile.** Translate each assembled path and search the protein against the same profile used in step 1. Put the protein in the **accepted set** only if it is **longer than 2,000 aa** and covers **all 334 of 334 profile positions (100%)**. Apply both requirements only after assembly.
+6. **Keep every other assembled protein in the rejected set.** Retain its sequence and record its ID, length in amino acids, number of profile positions covered, total profile length, coverage percentage and every applicable rejection reason. If the search returns no profile hit, record zero covered positions and the reason “no profile hit.” If the protein also fails the length requirement, record both reasons.
+
+| Assembled protein length | Profile coverage | Set | Rejection reason |
+|---|---|---|---|
+| >2,000 aa | 334/334 | Accepted | — |
+| ≤2,000 aa | 334/334 | Rejected | Length ≤2,000 aa |
+| >2,000 aa | 1–333/334 | Rejected | Incomplete profile coverage |
+| ≤2,000 aa | 1–333/334 | Rejected | Length ≤2,000 aa and incomplete profile coverage |
+| Any length | No hit | Rejected | No profile hit, plus length ≤2,000 aa when applicable |
 
 **Descriptive plots.** Plot HHsearch scores and E-values for all reported hits in each run. These histograms describe the search results and never restrict which contigs enter read recruitment.
 
@@ -98,7 +107,7 @@ Remapping the recruited pairs to the recovered sequence gave a median primary re
 | 5 to 5707 | 4,372–4,401 | 228 |
 | 5707 to 1375 | 4,590–4,619 | 178 |
 
-HHsearch then aligned 304 of 334 profile positions (91.02% coverage) with 100% reported probability. The agreement with the deposited CDS and reads supports the genomic sequence. Protein-guided assembly and profile scoring use related information, so their agreement alone cannot establish an independent discovery or expression.
+**How the current rule classifies this control.** The 2,090-aa reconstruction passes the length requirement. HHsearch aligned 304 of 334 profile positions (91.02% coverage), leaving 30 uncovered. Under the current rule this protein belongs in the **rejected set for incomplete profile coverage**. The reported 100% HHsearch probability measures confidence in the match. It does not mean that the alignment covers the full profile.
 
 ## Earlier protein database searches and source records
 
