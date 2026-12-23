@@ -2,6 +2,66 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "LOGAN_five_protein_TBLASTN_SPAdes": {
+      "release": "LOGAN v1.2",
+      "queries": [
+        "WP_147661429.1",
+        "RLI63054.1",
+        "MHA1613029.1",
+        "MCF2141045.1",
+        "MHA1747002.1"
+      ],
+      "tblastn_evalue_strict_lt": 1,
+      "seg": "yes",
+      "mapping": "minimap2 sr, both mates retained once when either maps",
+      "assembly": "SPAdes 4.3.0 --only-assembler, automatic k-mers",
+      "prediction": "Prodigal meta",
+      "profile": {
+        "name": "five_protein_conserved_domain",
+        "length": 334,
+        "minimum_aligned_columns": 167,
+        "length_strict_gt_aa": 2000,
+        "unit": "Maximum aligned residue pairs in one HHsearch alignment per protein"
+      },
+      "runs": {
+        "SRR39104750": {
+          "note": "Initial experiment. Separate DIAMOND annotation and SAUTE comparison. All 23 TBLASTN contigs selected the reads used by both assemblers.",
+          "source_contigs": 44910004,
+          "source_bases": 7722871455,
+          "tblastn_alignments": 24,
+          "tblastn_contigs": 23,
+          "diamond_positive_contigs": 17,
+          "example_contig": "SRR39104750_22864854",
+          "tblastn_interval_nt": [
+            253,
+            453
+          ],
+          "predicted_start_nt": 488,
+          "saute_paths": 0,
+          "input_pairs": 401182059,
+          "recruited_pairs": 1152,
+          "spades_contigs": 69,
+          "total_bp": 36732,
+          "longest_bp": 2700,
+          "proteins": 75,
+          "profile_matches": 62,
+          "coverage_pass": 1,
+          "accepted": 0,
+          "widest_alignment": {
+            "variant": "NODE_2_length_1784_cov_4.440539_1",
+            "length_aa": "497",
+            "aligned_columns": "195",
+            "protein_from": "266",
+            "protein_to": "468",
+            "profile_from": "53",
+            "profile_to": "331",
+            "hh_probability": "97.15",
+            "hh_evalue": "4.7e-11",
+            "reasons": "length <= 2000 aa"
+          }
+        }
+      }
+    },
     "LOGAN_five_protein_DIAMOND_reassembly": {
       "SRR15988955_matched_assembly": {
         "SPAdes": {

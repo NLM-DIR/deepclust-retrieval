@@ -1,6 +1,10 @@
 # Why a domain profile missed most of a long gene in LOGAN
 
-**We recovered all 2,926 amino acids of MCF2141045.1 from SRR15988955.** Five full-length DIAMOND queries identified 27 LOGAN contigs. Reads selected by those contigs produced one exact protein with an HHsearch alignment covering 326 of 334 profile positions (97.60%). [Run the Python script or review the commands](logan-diamond-reassembly.md).
+[Current paired-read workflow](#workflow-from-contigs-to-a-validated-protein) · [SRR39104750 alignments](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/SRR39104750_profile_hits.html) · [Profile coverage plot](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/SRR39104750_profile_hits.png)
+
+**Use full-length proteins to find fragments and the conserved domain to evaluate assembled proteins.** The current paired Illumina workflow searches the translated LOGAN contigs with TBLASTN. It maps reads directly to every matching contig and uses SPAdes to assemble the selected pairs. Prodigal and HHsearch follow assembly.
+
+**Earlier recovery experiment.** We recovered all 2,926 amino acids of MCF2141045.1 from SRR15988955. Five full-length DIAMOND queries identified 27 LOGAN contigs. Reads selected by those contigs produced one exact protein with an HHsearch alignment covering 326 of 334 profile positions (97.60%). [Earlier DIAMOND and SAUTE commands](logan-diamond-reassembly.md).
 
 **One LOGAN contig encoded the first 1,944 amino acids of a 2,926-aa protein. The domain used for discovery starts at residue 2,375.** Even a perfect match to the first 1,944 residues gives that profile no evidence for the target domain.
 
@@ -20,7 +24,7 @@ PyHMMER searched all 217,031 predicted proteins, including partial predictions. 
 | 27 selected by full-length DIAMOND queries | 14 | 8,755 / 8,781 | 99.70% |
 | Entire run | 21 | 8,780 / 8,781 | 99.99% |
 
-Both rows count each CDS position once across BLASTN alignments with E ≤ 10⁻¹⁰, excluding gaps. Coverage includes mismatches. Across the entire run, 8,747 positions had at least one identical base.
+All three rows count each CDS position once across BLASTN alignments with E ≤ 10⁻¹⁰, excluding gaps. Coverage includes mismatches. Across the entire run, 8,747 positions had at least one identical base.
 
 ## Why the search query matters
 
@@ -78,17 +82,30 @@ All three paired Illumina runs yielded one exact full-length protein each. They 
 
 DRR915101 already contained a complete prediction. In DRR915102, five separate LOGAN predictions together matched the full protein. Both assemblies recovered one uninterrupted path identical to all 6,270 coding bases, excluding the stop codon.
 
-For [SRR15988949](https://www.ncbi.nlm.nih.gov/sra/SRR15988949), the Nanopore branch examined 32 DIAMOND-hit predictions on 26 LOGAN contigs. The longest prediction in that set was 423 aa. The best profile coverage was 85/334. None passed. We did not reassemble Nanopore reads. The LOGAN v1.2 contig object for [SRR6479061](https://www.ncbi.nlm.nih.gov/sra/SRR6479061) returned HTTP 404, so that run remains untested.
+For [SRR15988949](https://www.ncbi.nlm.nih.gov/sra/SRR15988949), the Nanopore branch examined 32 DIAMOND-hit predictions on 26 LOGAN contigs. The longest prediction in that set was 423 aa. The best profile coverage was 85/334. None passed. That initial screen stopped at the LOGAN predictions. The paired-read workflow below excludes Nanopore runs. The LOGAN v1.2 contig object for [SRR6479061](https://www.ncbi.nlm.nih.gov/sra/SRR6479061) returned HTTP 404, so that run remains untested.
+
+## What changed on SRR39104750?
+
+For [SRR39104750](https://www.ncbi.nlm.nih.gov/sra/SRR39104750), TBLASTN returned 24 qualifying alignments on 23 full contigs. A separate Prodigal and DIAMOND check found matches on just 17 of the 23. An example is `SRR39104750_22864854`, where the TBLASTN alignment spans nucleotides 253–453 and the predicted coding sequence begins at 488. Requiring a predicted protein before read recruitment would discard this match.
+
+We used all 23 contigs to select 1,152 pairs from 401,182,059 pairs. With these same reads, protein-guided SAUTE reported no starting k-mers for the five targets. SPAdes assembled 69 contigs totaling 36,732 bp. It warned that coverage estimates for distinguishing erroneous k-mers were uncertain. The longest contig was 2,700 bp, too short to encode a protein longer than 2,000 aa.
+
+Prodigal predicted 75 proteins. HHsearch reported alignments for 62, including weak matches. Only the first prediction on `NODE_2` reached the profile coverage threshold. Its 497-aa sequence starts at a contig edge. Residues 266–468 align across profile positions 53–331, with **195 aligned positions out of 334 (58.4%)**, probability 97.15% and E-value 4.7 × 10⁻¹¹. The span includes gaps. This fragment failed the length criterion. No full-length candidate passed in this run.
+
+[Inspect the 62 alignments against the profile consensus](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/SRR39104750_profile_hits.html) · [View the distribution of aligned positions](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/SRR39104750_profile_hits.png)
+
+These experiments test different questions. The earlier DIAMOND comparison measured recovery of a known protein. The SRR39104750 screen shows that short profile matches can persist even when a guided assembler produces no sequence. Neither result guarantees recovery of a distant homolog.
 
 ## Workflow from contigs to a validated protein
 
-1. **Retrieve the run.** Stream the complete LOGAN v1.2 contig FASTA for `SRR15988955` from the live source. Record the release and object identifier. Check the transfer and decompression status and compare the contig count with the original 274,974.
-2. **Predict proteins.** Run Prodigal in metagenomic mode on every contig. Collect all predictions before searching, including short and partial proteins. Link each prediction to its original contig ID, coordinates and strand. The previous run yielded 217,031 predictions.
-3. **Search with full-length queries.** Run DIAMOND BLASTP against the complete set of predicted proteins using [all five proteins](five-protein-homology-search.md#assembly-inputs) from `queries.faa` — `WP_147661429.1`, `RLI63054.1`, `MHA1613029.1`, `MCF2141045.1` and `MHA1747002.1`. Keep every alignment with **E-value < 10**, including exact matches. Apply no length, domain or coverage filter at this stage.
-4. **Collect whole contigs.** Save the query and prediction IDs, alignment coordinates, bit scores and E-values. Retrieve each matching parent contig once, preserving its original header. Check whether the set includes `SRR15988955_5657`. Keep all qualifying contigs regardless of their match to GenBank.
-5. **Recruit reads and mates.** Map all 119,786,071 read pairs from the same SRA run to the selected contigs with minimap2 in short-read mode. If either mate maps anywhere on a selected contig, retain both mates once in paired FASTQ files. Include secondary and supplementary placements. Verify the input and retained pair counts.
-6. **Reassemble the recruited reads.** Give the paired FASTQs to `saute_prot` with the same five full-length targets and genetic code 11. Match the SAUTE settings to the profile-based comparison. Save the graph and all nucleotide paths. Report an empty result explicitly if no reads or paths survive.
-7. **Translate and validate.** Translate each path using code 11. Reject paths with internal stops, record the stop positions and score the uninterrupted segments separately. Search with the original 334-position HHsearch profile. Count covered positions in the best single alignment without combining separate hits or segments.
-8. **Classify every reconstruction.** Accept an uninterrupted protein only if it is **longer than 2,000 aa** and covers **at least 167 of 334 profile positions (50%)**. Save accepted and rejected FASTAs and a table with each ID, length, covered positions, percentage and all rejection reasons. Record zero coverage for a missing profile hit.
-9. **Compare the two searches.** Report shared and method-specific contigs, score and E-value distributions, recruited pairs, assembly paths and accepted proteins. Compare with the nine profile-selected contigs and 1,209 pairs. Measure CDS coverage for both sets with the same BLASTN alignments and counting rule used above. The permissive DIAMOND cutoff can admit chance matches, so report how much CDS coverage the additional contigs contribute.
-10. **Check full-length recovery against GenBank.** Compare the reconstructed sequences with the 8,781-bp CDS and the 2,926-aa protein. Report exact matches, substitutions, missing intervals and whether a single path encodes the entire protein. Keep the reference-selected SPAdes assembly as a separate control. Passing the domain and length thresholds alone does not establish full-length recovery.
+Use one SRA run accession per analysis. The shared configuration supplies the LOGAN release, five full-length queries, domain profile, thresholds, executables, compute limits and output root. Each run has separate inputs and results.
+
+1. **Check the run.** Resolve the accession through NCBI SRA. Verify paired Illumina DNA, expected spots and bases, and the availability of live LOGAN v1.2 contigs. Report unavailable inputs separately from a successful search with zero hits.
+2. **Search translated contigs.** Stream the live compressed FASTA through zstd and TBLASTN with `-subject -`. Search with `WP_147661429.1`, `RLI63054.1`, `MHA1613029.1`, `MCF2141045.1` and `MHA1747002.1`. Use SEG and **E < 1**. Use the full run’s nucleotide count for every batch. Verify transfer, decompression and search exit codes.
+3. **Collect whole contigs.** Preserve each qualifying alignment and each distinct full matching contig with its original identifier. Include exact copies and short fragments. No protein prediction, DIAMOND or profile filter intervenes here. With zero hits, record the outcome and finish without downloading reads.
+4. **Get the reads.** Only after a hit, obtain or reuse the matching SRA Lite file and verify its size and checksum. Stream all read pairs from that run into minimap2 in short-read mode.
+5. **Recruit both mates.** Map against the selected contigs. Keep both reads once per spot if either mate maps, including secondary or supplementary placements. Check the total input, paired identifiers and retained counts. With no recruited pairs, record that outcome and finish.
+6. **Assemble the selected pairs together.** Use SPAdes in `--only-assembler` mode with automatic k-mer selection. Supply only the paired FASTQs, without protein baits or a reference. Save contigs, graph, parameters and warnings.
+7. **Predict and score every protein.** Run Prodigal in metagenomic mode on assembled contigs. Save coordinates, strand, partial status and protein sequences. Score all predictions with HHsearch against the 334-position profile before filtering by length.
+8. **Classify predictions.** Require an uninterrupted sequence **longer than 2,000 amino acids** and **at least 167 of 334 profile positions** in one alignment. Count residue pairs, excluding gaps. Use the alignment with the most aligned columns per prediction. Do not combine separate alignments. Record probabilities and E-values without an additional probability threshold.
+9. **Report results.** Keep accepted and rejected FASTAs, individual rejection reasons, a classification table, run summary, logs, a profile-position plot and an HTML alignment view. Distinguish no contigs, no reads, no predicted proteins and no passing proteins. An accepted sequence is a candidate. Confirming a particular full-length protein requires a separate sequence comparison.
