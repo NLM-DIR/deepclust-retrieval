@@ -2,6 +2,624 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "LOGAN_five_protein_DIAMOND_reassembly": {
+      "SRR15988955_matched_assembly": {
+        "SPAdes": {
+          "resources": {
+            "returncode": 0,
+            "seconds": 161.29948036302812,
+            "cpu_user_s": 160.579554,
+            "cpu_system_s": 8.140526,
+            "max_rss_KiB": 3035760,
+            "pairs": 63179
+          },
+          "contig_count": 29,
+          "longest_nt": 79776,
+          "exact_matches": [
+            {
+              "id": "NODE_7_length_12677_cov_40.061984",
+              "length_bp": 12677,
+              "strand": "-",
+              "coding_positions_excl_stop": [
+                428,
+                9205
+              ],
+              "upstream_bp": 3472,
+              "stop_codon_present": true,
+              "downstream_of_stop_bp": 424,
+              "protein_exact": true,
+              "coding_nt_exact": true,
+              "hhsearch": {
+                "hh_probability": "100.00",
+                "hh_evalue": "9.7e-83",
+                "hh_score": "655.64",
+                "aligned_columns": 326,
+                "protein_from": 2375,
+                "protein_to": 2759,
+                "profile_from": 1,
+                "profile_to": 334
+              }
+            }
+          ],
+          "pause_seconds": 79.09399010404013,
+          "active_seconds": 82.205490258988
+        },
+        "SAUTE": {
+          "resources": {
+            "returncode": 0,
+            "seconds": 8.79297923395643,
+            "cpu_user_s": 46.292223,
+            "cpu_system_s": 2.122959,
+            "max_rss_KiB": 3613760,
+            "pairs": 63179
+          },
+          "contig_count": 9,
+          "longest_nt": 8778,
+          "exact_matches": [
+            {
+              "id": "MCF2141045.1:1:1:711619",
+              "length_bp": 8778,
+              "strand": "+",
+              "coding_positions_excl_stop": [
+                1,
+                8778
+              ],
+              "upstream_bp": 0,
+              "stop_codon_present": false,
+              "downstream_of_stop_bp": null,
+              "protein_exact": true,
+              "coding_nt_exact": true,
+              "hhsearch": {
+                "hh_probability": "100.00",
+                "hh_evalue": "9.7e-83",
+                "hh_score": "655.64",
+                "aligned_columns": 326,
+                "protein_from": 2375,
+                "protein_to": 2759,
+                "profile_from": 1,
+                "profile_to": 334
+              }
+            }
+          ],
+          "active_seconds": 8.79297923395643
+        },
+        "ratio": 9.34899174349572,
+        "threads": 12,
+        "memory_gib": 64,
+        "order": [
+          "SPAdes",
+          "SAUTE"
+        ],
+        "timing_scope": "One sequential observation per assembler. Active elapsed time excludes the administrative pause, earlier read recruitment, validation and HHsearch.",
+        "spades_settings": "4.3.0 --only-assembler, automatic k = 21,33,55,77, no bait",
+        "saute_settings": "1.3.0, five complete baits, code 11, --min_hit_len 1, no end extension"
+      },
+      "scope": "LOGAN v1.2 per run, queries from the five-protein search. Each paired SRA run was mapped only against its own DIAMOND-selected contigs. Nanopore predictions were scored directly.",
+      "protein_accessions": [
+        "WP_147661429.1",
+        "RLI63054.1",
+        "MHA1613029.1",
+        "MCF2141045.1",
+        "MHA1747002.1"
+      ],
+      "search": "DIAMOND 2.1.0 blastp ultra-sensitive, no ranking, unlimited targets and HSPs, strict reported E < 10, include identical hits and fragments",
+      "validation": "HHsearch, one alignment covering >=167/334 positions and length >2000 aa, no internal stops. Only paired runs use SAUTE with --min_hit_len 1, code 11 and five protein baits.",
+      "control": "BLASTN E <= 1e-10, union of CDS positions aligned to a base across retained contigs, same frozen SPAdes alignment table for the two discovery methods.",
+      "unavailable": {
+        "SRR6479061": {
+          "http": 404,
+          "source": "https://logan-pub.s3.amazonaws.com/c/SRR6479061/SRR6479061.contigs.fa.zst"
+        }
+      },
+      "runs": {
+        "SRR15988955": {
+          "predictions": {
+            "contigs": 274974,
+            "bases": 108975466,
+            "proteins": 217031,
+            "partial": 169261
+          },
+          "source": "https://logan-pub.s3.amazonaws.com/c/SRR15988955/SRR15988955.contigs.fa.zst",
+          "etag": "191a75f8f9a87c1244fcf37351fa878d",
+          "platform": "ILLUMINA",
+          "discovery": {
+            "alignments": 34,
+            "predictions": 27,
+            "contigs": 27,
+            "contig_5657": true,
+            "alignments_per_query": {
+              "WP_147661429.1": 5,
+              "RLI63054.1": 6,
+              "MHA1613029.1": 2,
+              "MCF2141045.1": 16,
+              "MHA1747002.1": 5
+            }
+          },
+          "outcome": {
+            "run": "SRR15988955",
+            "recruited_pairs": 63179,
+            "saute_min_hit_len": 1,
+            "status": "classified",
+            "accepted": 1,
+            "rejected": 8
+          },
+          "selected_contigs": 27,
+          "accepted": [
+            {
+              "variant": "SRR15988955_variant_1",
+              "source_header": "MCF2141045.1:1:1:711619 1",
+              "length_aa": "2926",
+              "aligned_columns": "326",
+              "profile_length": "334",
+              "coverage_pct": "97.6048",
+              "hh_probability": "100.00",
+              "hh_evalue": "9.7e-83",
+              "hh_score": "655.64",
+              "protein_from": "2375",
+              "protein_to": "2759",
+              "profile_from": "1",
+              "profile_to": "334",
+              "exact_bait": "MCF2141045.1",
+              "set": "accepted",
+              "reasons": ""
+            }
+          ],
+          "maximum_profile_positions": 326,
+          "mapping": {
+            "spots": 119786071,
+            "pairs_recruited": 63179,
+            "recruited_bases": 18953700,
+            "elapsed_seconds": 907.74
+          },
+          "reference": {
+            "target": "MCF2141045.1",
+            "cds_nt": 8781,
+            "length_aa": 2926,
+            "exact_protein_paths": 1,
+            "exact_coding_paths": 1,
+            "exact_paths_with_stop": 0
+          },
+          "DIAMOND_search_seconds": 9.372,
+          "profile_control": {
+            "run": "SRR15988955",
+            "recruited_pairs": 1209,
+            "saute_min_hit_len": 1,
+            "status": "classified",
+            "accepted": 0,
+            "rejected": 3
+          },
+          "coverage": {
+            "profile": {
+              "contigs": [
+                "SRR15988955_117868",
+                "SRR15988955_161993",
+                "SRR15988955_40046",
+                "SRR15988955_52695",
+                "SRR15988955_53049",
+                "SRR15988955_66355",
+                "SRR15988955_71529",
+                "SRR15988955_78256",
+                "SRR15988955_8213"
+              ],
+              "selected": 9,
+              "overlapping_cds": 7,
+              "covered_bp": 2275,
+              "identical_bp": 2245,
+              "coverage_pct": 25.9082
+            },
+            "diamond": {
+              "contigs": [
+                "SRR15988955_104055",
+                "SRR15988955_10952",
+                "SRR15988955_117868",
+                "SRR15988955_13234",
+                "SRR15988955_1672",
+                "SRR15988955_18493",
+                "SRR15988955_197887",
+                "SRR15988955_2463",
+                "SRR15988955_268",
+                "SRR15988955_31066",
+                "SRR15988955_3244",
+                "SRR15988955_33615",
+                "SRR15988955_3968",
+                "SRR15988955_40046",
+                "SRR15988955_50984",
+                "SRR15988955_52695",
+                "SRR15988955_53049",
+                "SRR15988955_5657",
+                "SRR15988955_5676",
+                "SRR15988955_57648",
+                "SRR15988955_585",
+                "SRR15988955_6533",
+                "SRR15988955_66355",
+                "SRR15988955_71529",
+                "SRR15988955_78256",
+                "SRR15988955_8213",
+                "SRR15988955_82957"
+              ],
+              "selected": 27,
+              "overlapping_cds": 14,
+              "covered_bp": 8755,
+              "identical_bp": 8702,
+              "coverage_pct": 99.7039
+            },
+            "shared": {
+              "contigs": [
+                "SRR15988955_117868",
+                "SRR15988955_40046",
+                "SRR15988955_52695",
+                "SRR15988955_53049",
+                "SRR15988955_66355",
+                "SRR15988955_71529",
+                "SRR15988955_78256",
+                "SRR15988955_8213"
+              ],
+              "selected": 8,
+              "overlapping_cds": 7,
+              "covered_bp": 2275,
+              "identical_bp": 2245,
+              "coverage_pct": 25.9082
+            },
+            "diamond_only": {
+              "contigs": [
+                "SRR15988955_104055",
+                "SRR15988955_10952",
+                "SRR15988955_13234",
+                "SRR15988955_1672",
+                "SRR15988955_18493",
+                "SRR15988955_197887",
+                "SRR15988955_2463",
+                "SRR15988955_268",
+                "SRR15988955_31066",
+                "SRR15988955_3244",
+                "SRR15988955_33615",
+                "SRR15988955_3968",
+                "SRR15988955_50984",
+                "SRR15988955_5657",
+                "SRR15988955_5676",
+                "SRR15988955_57648",
+                "SRR15988955_585",
+                "SRR15988955_6533",
+                "SRR15988955_82957"
+              ],
+              "selected": 19,
+              "overlapping_cds": 7,
+              "covered_bp": 6724,
+              "identical_bp": 6681,
+              "coverage_pct": 76.5744
+            },
+            "profile_only": {
+              "contigs": [
+                "SRR15988955_161993"
+              ],
+              "selected": 1,
+              "overlapping_cds": 0,
+              "covered_bp": 0,
+              "identical_bp": 0,
+              "coverage_pct": 0.0
+            }
+          },
+          "additional_cds_bp": 6480,
+          "distributions": {
+            "diamond_hsps": {
+              "count": 34,
+              "sorted_bits": [
+                30.0,
+                32.7,
+                33.1,
+                33.1,
+                33.1,
+                33.5,
+                33.9,
+                33.9,
+                34.3,
+                35.4,
+                35.8,
+                36.6,
+                37.7,
+                39.7,
+                45.1,
+                48.1,
+                48.1,
+                50.8,
+                51.6,
+                65.5,
+                69.3,
+                73.2,
+                77.8,
+                83.6,
+                99.8,
+                123.0,
+                155.0,
+                258.0,
+                261.0,
+                279.0,
+                379.0,
+                394.0,
+                960.0,
+                3884.0
+              ],
+              "sorted_evalues": [
+                0.0,
+                0.0,
+                3.19e-110,
+                2.28e-105,
+                4.1e-80,
+                2.56e-79,
+                7.01e-75,
+                2.19e-43,
+                5.82e-33,
+                1.39e-24,
+                3.27e-18,
+                4.28e-17,
+                1.81e-15,
+                7.72e-14,
+                8.52e-13,
+                6.64e-07,
+                9.97e-07,
+                1.36e-06,
+                1.63e-06,
+                0.000885,
+                0.00477,
+                0.063,
+                0.261,
+                0.71,
+                1.1,
+                1.17,
+                1.92,
+                1.96,
+                4.18,
+                4.43,
+                5.47,
+                5.53,
+                6.24,
+                6.93
+              ]
+            },
+            "profile_predictions": {
+              "count": 9,
+              "sorted_bits": [
+                19.534313201904297,
+                27.473186492919922,
+                29.331018447875977,
+                35.718536376953125,
+                36.49586486816406,
+                38.828887939453125,
+                47.46286392211914,
+                47.77146530151367,
+                134.43907165527344
+              ],
+              "sorted_evalues": [
+                6.486729004235786e-38,
+                1.4997823948342736e-11,
+                1.8616746366591405e-11,
+                7.876459558531525e-09,
+                4.036723826290709e-08,
+                6.958086503300475e-08,
+                6.1031197854960786e-06,
+                2.2423236655061228e-05,
+                0.005830121422457899
+              ]
+            }
+          },
+          "diagnostic_hits": [
+            {
+              "qseqid": "RLI63054.1",
+              "sseqid": "SRR15988955_5657_4",
+              "qstart": "1",
+              "qend": "433",
+              "pident": "44.9",
+              "evalue": "3.19e-110",
+              "bitscore": "394"
+            },
+            {
+              "qseqid": "MHA1613029.1",
+              "sseqid": "SRR15988955_5657_4",
+              "qstart": "4",
+              "qend": "523",
+              "pident": "32.2",
+              "evalue": "7.01e-75",
+              "bitscore": "279"
+            },
+            {
+              "qseqid": "MCF2141045.1",
+              "sseqid": "SRR15988955_5657_4",
+              "qstart": "1",
+              "qend": "1944",
+              "pident": "100",
+              "evalue": "0.0",
+              "bitscore": "3884"
+            },
+            {
+              "qseqid": "MHA1747002.1",
+              "sseqid": "SRR15988955_5657_4",
+              "qstart": "135",
+              "qend": "837",
+              "pident": "33.4",
+              "evalue": "2.28e-105",
+              "bitscore": "379"
+            },
+            {
+              "qseqid": "MHA1747002.1",
+              "sseqid": "SRR15988955_5657_4",
+              "qstart": "77",
+              "qend": "112",
+              "pident": "47.2",
+              "evalue": "7.10e-01",
+              "bitscore": "36.6"
+            }
+          ]
+        },
+        "DRR915101": {
+          "predictions": {
+            "contigs": 8807,
+            "bases": 5618224,
+            "proteins": 8267,
+            "partial": 4519
+          },
+          "source": "https://logan-pub.s3.amazonaws.com/c/DRR915101/DRR915101.contigs.fa.zst",
+          "etag": "ae86079073fd73ef3912948fefbeac32",
+          "platform": "ILLUMINA",
+          "discovery": {
+            "alignments": 30,
+            "predictions": 18,
+            "contigs": 17,
+            "alignments_per_query": {
+              "WP_147661429.1": 7,
+              "RLI63054.1": 5,
+              "MHA1613029.1": 7,
+              "MCF2141045.1": 7,
+              "MHA1747002.1": 4
+            }
+          },
+          "outcome": {
+            "run": "DRR915101",
+            "hit_contigs": 17,
+            "recruited_pairs": 579445,
+            "saute_min_hit_len": 1,
+            "status": "classified",
+            "accepted": 1,
+            "rejected": 0
+          },
+          "selected_contigs": 17,
+          "accepted": [
+            {
+              "variant": "DRR915101_variant_1",
+              "source_header": "WP_147661429.1:1:1:3072903 1",
+              "length_aa": "2090",
+              "aligned_columns": "304",
+              "profile_length": "334",
+              "coverage_pct": "91.018",
+              "hh_probability": "100.00",
+              "hh_evalue": "1.5e-73",
+              "hh_score": "571.18",
+              "protein_from": "1651",
+              "protein_to": "1983",
+              "profile_from": "4",
+              "profile_to": "333",
+              "exact_bait": "WP_147661429.1",
+              "set": "accepted",
+              "reasons": ""
+            }
+          ],
+          "maximum_profile_positions": 304,
+          "mapping": {
+            "spots": 5254535,
+            "pairs_recruited": 579445,
+            "recruited_bases": 348825890,
+            "elapsed_seconds": 54.52
+          },
+          "reference": {
+            "target": "WP_147661429.1",
+            "cds_nt": 6273,
+            "length_aa": 2090,
+            "exact_protein_paths": 1,
+            "exact_coding_paths": 1,
+            "exact_paths_with_stop": 0
+          }
+        },
+        "DRR915102": {
+          "predictions": {
+            "contigs": 39061,
+            "bases": 14610381,
+            "proteins": 16272,
+            "partial": 6203
+          },
+          "source": "https://logan-pub.s3.amazonaws.com/c/DRR915102/DRR915102.contigs.fa.zst",
+          "etag": "13dfa9ff4fd28d53b4fd96b684ef4aaa",
+          "platform": "ILLUMINA",
+          "discovery": {
+            "alignments": 25,
+            "predictions": 15,
+            "contigs": 14,
+            "alignments_per_query": {
+              "WP_147661429.1": 8,
+              "RLI63054.1": 3,
+              "MHA1613029.1": 5,
+              "MCF2141045.1": 6,
+              "MHA1747002.1": 3
+            }
+          },
+          "outcome": {
+            "run": "DRR915102",
+            "hit_contigs": 14,
+            "recruited_pairs": 22807,
+            "saute_min_hit_len": 1,
+            "status": "classified",
+            "accepted": 1,
+            "rejected": 0
+          },
+          "selected_contigs": 14,
+          "accepted": [
+            {
+              "variant": "DRR915102_variant_1",
+              "source_header": "WP_147661429.1:1:1:1478818 1",
+              "length_aa": "2090",
+              "aligned_columns": "304",
+              "profile_length": "334",
+              "coverage_pct": "91.018",
+              "hh_probability": "100.00",
+              "hh_evalue": "1.5e-73",
+              "hh_score": "571.18",
+              "protein_from": "1651",
+              "protein_to": "1983",
+              "profile_from": "4",
+              "profile_to": "333",
+              "exact_bait": "WP_147661429.1",
+              "set": "accepted",
+              "reasons": ""
+            }
+          ],
+          "maximum_profile_positions": 304,
+          "mapping": {
+            "spots": 9996612,
+            "pairs_recruited": 22807,
+            "recruited_bases": 13729814,
+            "elapsed_seconds": 90.89
+          },
+          "reference": {
+            "target": "WP_147661429.1",
+            "cds_nt": 6273,
+            "length_aa": 2090,
+            "exact_protein_paths": 1,
+            "exact_coding_paths": 1,
+            "exact_paths_with_stop": 0
+          }
+        },
+        "SRR15988949": {
+          "predictions": {
+            "contigs": 8588429,
+            "bases": 362056796,
+            "proteins": 178041,
+            "partial": 150340
+          },
+          "source": "https://logan-pub.s3.amazonaws.com/c/SRR15988949/SRR15988949.contigs.fa.zst",
+          "etag": "6339d8c817d7bb837650607367b99b56-5",
+          "platform": "OXFORD_NANOPORE",
+          "discovery": {
+            "alignments": 41,
+            "predictions": 32,
+            "contigs": 26,
+            "alignments_per_query": {
+              "RLI63054.1": 4,
+              "MHA1613029.1": 4,
+              "MCF2141045.1": 27,
+              "MHA1747002.1": 6
+            }
+          },
+          "outcome": {
+            "run": "SRR15988949",
+            "hit_contigs": 26,
+            "status": "classified predictions",
+            "accepted": 0,
+            "rejected": 32
+          },
+          "selected_contigs": 26,
+          "accepted": [],
+          "maximum_profile_positions": 85
+        }
+      }
+    },
     "SRR15988955_logan_cds_coverage": {
       "scope": "SRR15988955 paired Illumina. Compare LOGAN v1.2 subsets using the same BLASTN alignments. See SRR15988955_pyhmmer_saute for discovery.",
       "protein": "MCF2141045.1",

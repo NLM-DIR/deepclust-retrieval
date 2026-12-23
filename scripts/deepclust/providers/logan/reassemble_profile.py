@@ -486,17 +486,32 @@ def crosscheck(cfg, out, selected):
     require(checked == selected.keys(), "Missing cross-check predictions")
 
 
-def assemble(cfg, out):
+def saute_length_args(cfg):
+    """Only override SAUTE's length floor when the run explicitly requests it."""
+    if "saute_min_hit_len" not in cfg:
+        return []
+    length = cfg["saute_min_hit_len"]
+    require(
+        type(length) is int and 0 < length <= 2147483647,
+        "saute_min_hit_len must be a positive 32-bit integer in nt",
+    )
+    return ["--min_hit_len", str(length)]
+
+
+def assemble(cfg, out, *, reads_dir=None):
+    if reads_dir is None:
+        reads_dir = out
     cmd = [
         cfg["saute"],
         "--reads",
-        str(out / "mates_1.fastq") + "," + str(out / "mates_2.fastq"),
+        str(reads_dir / "mates_1.fastq") + "," + str(reads_dir / "mates_2.fastq"),
         "--targets",
         cfg["bait_fasta"],
         "--genetic_code",
         str(cfg["genetic_code"]),
         "--cores",
         str(cfg["workers"]),
+        *saute_length_args(cfg),
         "--gfa",
         str(out / "assembly.gfa"),
         "--all_variants",
@@ -510,11 +525,34 @@ def assemble(cfg, out):
     )
 
 
+def path_hits(cfg, name, sequence):
+    """Score each stop-free stretch and retain one-based coordinates on the original path."""
+    for part in re.finditer(r"[^*]+", sequence):
+        identifier = name if "*" not in sequence else f"{name}_from_{part.start() + 1}"
+        for hit in hhsearch(cfg, identifier, part.group()):
+            hit["protein_from"] += part.start()
+            hit["protein_to"] += part.start()
+            yield hit
+
+
 def classify(cfg, out):
+    def translations():
+        with (out / "assembly.fna").open() as dna:
+            for i, (header, bases) in enumerate(fasta(dna), 1):
+                name = cfg["run"] + "_variant_" + str(i)
+                require(bases and len(bases) % 3 == 0, "SAUTE path not in frame: " + header)
+                seq = str(Seq(bases).translate(table=cfg["genetic_code"])).removesuffix("*")
+                yield name, header, seq
+
+    return classify_proteins(cfg, out, translations(), "assembly.faa")
+
+
+def classify_proteins(cfg, out, proteins, fasta_name):
+    """Score translated paths or original predicted proteins with the same profile rules."""
     baits = read_fasta(Path(cfg["bait_fasta"]))
     n = cfg["profile_columns"]
     counts = {"accepted": 0, "rejected": 0}
-    with (out / "assembly.fna").open() as dna, (out / "assembly.faa").open("x") as aa, (
+    with (out / fasta_name).open("x") as aa, (
         out / "accepted.faa"
     ).open("x") as ok, (out / "rejected.faa").open("x") as reject, (out / "classification.tsv").open(
         "x"
@@ -522,15 +560,16 @@ def classify(cfg, out):
         fields = "variant source_header length_aa aligned_columns profile_length coverage_pct hh_probability hh_evalue hh_score protein_from protein_to profile_from profile_to exact_bait set reasons".split()
         w = csv.DictWriter(table, fieldnames=fields, delimiter="\t", lineterminator="\n")
         w.writeheader()
-        for i, (header, bases) in enumerate(fasta(dna), 1):
-            name = cfg["run"] + "_variant_" + str(i)
-            require(bases and len(bases) % 3 == 0, "SAUTE path not in frame: " + header)
-            seq = str(Seq(bases).translate(table=cfg["genetic_code"])).removesuffix("*")
-            require(seq and "*" not in seq, "Unexpected internal stop: " + header)
-            hit = max(hhsearch(cfg, name, seq), key=itemgetter("aligned_columns"), default={})
+        for name, header, seq in proteins:
+            require(seq, "Empty translation: " + header)
+            stops = [str(i + 1) for i, aa_code in enumerate(seq) if aa_code == "*"]
+            longest = max(map(len, seq.split("*")))
+            hit = max(path_hits(cfg, name, seq), key=itemgetter("aligned_columns"), default={})
             cols = hit.get("aligned_columns", 0)
             reasons = []
-            if len(seq) <= cfg["final_length_gt"]:
+            if stops:
+                reasons.append("internal stops at codons " + ", ".join(stops))
+            if longest <= cfg["final_length_gt"]:
                 reasons.append(f"length <= {cfg['final_length_gt']} aa")
             if not hit:
                 reasons.append("no profile hit")
@@ -547,7 +586,7 @@ def classify(cfg, out):
                     hit,
                     variant=name,
                     source_header=header,
-                    length_aa=len(seq),
+                    length_aa=longest,
                     aligned_columns=cols,
                     profile_length=n,
                     coverage_pct=round(100 * cols / n, 4),
@@ -561,6 +600,7 @@ def classify(cfg, out):
 
 def run_reassembly(config):
     cfg = json.loads(config.read_text())
+    saute_length_args(cfg)  # Fail before downloading contigs or mapping reads.
     out = Path(cfg["output"])
     require(out.is_absolute() and not out.exists(), "Supply a fresh absolute output directory")
     require(
