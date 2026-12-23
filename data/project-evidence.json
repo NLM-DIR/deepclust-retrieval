@@ -2,6 +2,60 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Asgard_STAT_hit_histogram": {
+      "source": "Full local SRA STAT snapshot, positive direct counts in Asgard taxon 1935183 and descendants, one observation per run. Includes all library types.",
+      "unit": "direct STAT k-mer hits per run",
+      "positive_runs": 56946,
+      "minimum": 1,
+      "median": 3.0,
+      "maximum": 4205155,
+      "total_hits": 64116573,
+      "both_axes": "log10",
+      "bins": [
+        {
+          "low_inclusive": 1,
+          "high_exclusive": 10,
+          "runs": 39619,
+          "percent": 69.573
+        },
+        {
+          "low_inclusive": 10,
+          "high_exclusive": 100,
+          "runs": 9810,
+          "percent": 17.227
+        },
+        {
+          "low_inclusive": 100,
+          "high_exclusive": 1000,
+          "runs": 4354,
+          "percent": 7.646
+        },
+        {
+          "low_inclusive": 1000,
+          "high_exclusive": 10000,
+          "runs": 2241,
+          "percent": 3.935
+        },
+        {
+          "low_inclusive": 10000,
+          "high_exclusive": 100000,
+          "runs": 821,
+          "percent": 1.442
+        },
+        {
+          "low_inclusive": 100000,
+          "high_exclusive": 1000000,
+          "runs": 96,
+          "percent": 0.169
+        },
+        {
+          "low_inclusive": 1000000,
+          "high_exclusive": 10000000,
+          "runs": 5,
+          "percent": 0.009
+        }
+      ]
+    },
     "LOGAN_five_protein_TBLASTN_SPAdes": {
       "release": "LOGAN v1.2",
       "queries": [

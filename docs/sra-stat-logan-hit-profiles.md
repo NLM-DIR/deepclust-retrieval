@@ -359,6 +359,20 @@ The index itself contains every source accession. Group-specific distances
 are conditional on group membership and should be interpreted separately
 from whole-run distances.
 
+### Asgard hit distribution across SRA runs
+
+Of 56,946 runs with at least one direct Asgard STAT assignment, 39,619
+(69.57%) had one to nine hits. The median was three. Five runs reached
+one million hits. This full-snapshot count includes all library types.
+Each hit is a k-mer assignment. It cannot be interpreted as an individual
+sequencing read.
+
+[![Log–log histogram of direct Asgard STAT hits in 56,946 SRA runs](../figures/asgard-stat-counts.png)](../figures/asgard-stat-counts.png)
+
+Both axes are logarithmic. Bins include their lower bound and exclude
+their upper bound. The [supporting data](../data/project-evidence.json)
+are under `Asgard_STAT_hit_histogram`.
+
 ### Asgard run distances with and without other groups
 
 **45 of 190 pairs got closer** when the 20 highest-ranked Asgard runs
