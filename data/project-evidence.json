@@ -2,6 +2,395 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "Asgard_long_protein_recovery": {
+      "snapshot": "2026-12-24",
+      "source": "Saved direct STAT positive profile table, PebbleScout Summary returns, SRA run metadata, NCBI BioSample and Assembly links, and completed control alignments. No archive-wide protein prevalence estimate.",
+      "stat": {
+        "rule": "Positive direct STAT count at TaxID 1935183 or a descendant. Exclude zero-count comparator rows.",
+        "runs": 56946,
+        "one_to_nine": 39619
+      },
+      "pebble_scout": {
+        "collection_rows": {
+          "meta": 91162,
+          "meta_vol2": 93102,
+          "sra_microbe": 10051
+        },
+        "distinct_runs": 85895,
+        "hit_rows": 194315,
+        "overlap_with_positive_stat": 1081,
+        "mode": "Summary, forward GenBank CDS intervals with up to 5000 bp each side. PBS coverage concerns considered query k-mers. No downstream score threshold.",
+        "intervals": [
+          {
+            "query_id": "CP042905.2",
+            "protein": "WP_147661429.1",
+            "start": "4058406",
+            "end": "4074678",
+            "query_bp": "16273",
+            "sha256": "1066104660c9fe4f0d5a4b115b1c4af282fd826c93ecb758ea42417e8648b364"
+          },
+          {
+            "query_id": "AP046305.1",
+            "protein": "WP_147661429.1",
+            "start": "4062268",
+            "end": "4078540",
+            "query_bp": "16273",
+            "sha256": "1066104660c9fe4f0d5a4b115b1c4af282fd826c93ecb758ea42417e8648b364"
+          },
+          {
+            "query_id": "AP046306.2",
+            "protein": "WP_147661429.1",
+            "start": "4191621",
+            "end": "4207893",
+            "query_bp": "16273",
+            "sha256": "1066104660c9fe4f0d5a4b115b1c4af282fd826c93ecb758ea42417e8648b364"
+          },
+          {
+            "query_id": "QMYW01000183.1",
+            "protein": "RLI63054.1",
+            "start": "1",
+            "end": "7207",
+            "query_bp": "7207",
+            "sha256": "45e84de0fa19d8501aa37e11c6e2e2d7c72bc7d1d32c17a1bdbc7f2417e1b1f8"
+          },
+          {
+            "query_id": "JBQSGG010000398.1",
+            "protein": "MHA1613029.1",
+            "start": "1",
+            "end": "12294",
+            "query_bp": "12294",
+            "sha256": "f2d48d482a6daf21c0b9d27bcef3a2745a14690b48ff51e80d73b1003459c5ed"
+          },
+          {
+            "query_id": "JAIZWK010000001.1",
+            "protein": "MCF2141045.1",
+            "start": "3154382",
+            "end": "3173162",
+            "query_bp": "18781",
+            "sha256": "dab78533c0d0bc35b6a60d4603c46bb58617d5fc72d2650380c4259aca1098ef"
+          },
+          {
+            "query_id": "JBQSIJ010000441.1",
+            "protein": "MHA1747002.1",
+            "start": "1",
+            "end": "13526",
+            "query_bp": "13526",
+            "sha256": "f64f86a397255f44aa830c1694801bdf75488c1fc6681dd7167f65cfd1a4bd86"
+          }
+        ],
+        "hits_limit_per_query_per_collection": 1000000,
+        "collection_settings": {
+          "meta": {
+            "db": "meta",
+            "m": "2",
+            "g": "5663",
+            "c": "13000",
+            "_r": "1000000"
+          },
+          "meta_vol2": {
+            "db": "meta_vol2",
+            "m": "2",
+            "g": "6456",
+            "c": "7930",
+            "_r": "1000000"
+          },
+          "sra_microbe": {
+            "db": "sra_microbe",
+            "m": "2",
+            "g": "7539",
+            "c": "1760",
+            "_r": "1000000"
+          }
+        }
+      },
+      "controls": {
+        "DRR915101": {
+          "positive_stat_count": 3863837,
+          "best_reported_region": null
+        },
+        "DRR915102": {
+          "positive_stat_count": 1221476,
+          "best_reported_region": null
+        },
+        "SRR6479061": {
+          "positive_stat_count": null,
+          "best_reported_region": {
+            "query_id": "QMYW01000183.1",
+            "collection": "meta",
+            "biosample": "SAMN06269079",
+            "coverage_pct": 100,
+            "rank": 1
+          }
+        },
+        "SRR15988955": {
+          "positive_stat_count": null,
+          "best_reported_region": {
+            "query_id": "JAIZWK010000001.1",
+            "collection": "meta",
+            "biosample": "SAMN21379713",
+            "coverage_pct": 100,
+            "rank": 1
+          }
+        },
+        "SRR15988949": {
+          "positive_stat_count": null,
+          "best_reported_region": {
+            "query_id": "JAIZWK010000001.1",
+            "collection": "meta",
+            "biosample": "SAMN21379713",
+            "coverage_pct": 99.9,
+            "rank": 2
+          }
+        },
+        "SRR15988961": {
+          "positive_stat_count": null,
+          "best_reported_region": {
+            "query_id": "JAIZWK010000001.1",
+            "collection": "meta",
+            "biosample": "SAMN21379711",
+            "coverage_pct": 99.64,
+            "rank": 3
+          }
+        },
+        "SRR15988950": {
+          "positive_stat_count": null,
+          "best_reported_region": {
+            "query_id": "JAIZWK010000001.1",
+            "collection": "meta",
+            "biosample": "SAMN21379711",
+            "coverage_pct": 99.13,
+            "rank": 4
+          }
+        },
+        "SRR15988960": {
+          "positive_stat_count": null,
+          "best_reported_region": {
+            "query_id": "JAIZWK010000001.1",
+            "collection": "meta",
+            "biosample": "SAMN21379711",
+            "coverage_pct": 93.85,
+            "rank": 5
+          }
+        }
+      },
+      "missing": "Null means no entry in the corresponding saved list. Index membership is not inferred.",
+      "cohort": {
+        "scope": "69 selected LOGAN-positive Asgard-labelled accessions, not a random sample. Genome coverage not measured.",
+        "runs": 69,
+        "biosamples": 48,
+        "bioprojects": 21,
+        "strategies": {
+          "RNA-Seq": 22,
+          "WGS": 30,
+          "AMPLICON": 16,
+          "OTHER": 1
+        },
+        "WGS_biosamples": 21,
+        "WGS_bioprojects": 12,
+        "positive_STAT": 4,
+        "pebble_scout_matches": 6,
+        "both": 1,
+        "WGS_biosample_assembly_ELink_uids": {
+          "SAMN52385696": [],
+          "SAMN52385685": [],
+          "SAMN52385353": [],
+          "SAMN52385195": [],
+          "SAMN52385186": [],
+          "SAMN52385163": [],
+          "SAMN52385140": [],
+          "SAMN40527350": [
+            "61300888"
+          ],
+          "SAMN21379715": [
+            "11772501"
+          ],
+          "SAMN21379712": [
+            "11776141"
+          ],
+          "SAMN21379711": [
+            "11776151"
+          ],
+          "SAMN41374206": [],
+          "SAMN40176692": [
+            "55172748"
+          ],
+          "SAMN25001523": [],
+          "SAMN41374194": [],
+          "SAMN31609738": [],
+          "SAMN28933922": [
+            "14210851"
+          ],
+          "SAMN25001522": [],
+          "SAMN03002197": [
+            "329271"
+          ],
+          "SAMN18232677": [
+            "9686641"
+          ],
+          "SAMN09638378": [
+            "6085931"
+          ]
+        },
+        "WGS_no_direct_link": [
+          {
+            "Run": "SRR18214480",
+            "BioProject": "PRJNA797241",
+            "BioSample": "SAMN25001522",
+            "LibraryLayout": "SINGLE",
+            "spots": "126",
+            "bases": "1173505"
+          },
+          {
+            "Run": "SRR18214589",
+            "BioProject": "PRJNA797241",
+            "BioSample": "SAMN25001523",
+            "LibraryLayout": "SINGLE",
+            "spots": "460",
+            "bases": "4546288"
+          },
+          {
+            "Run": "SRR22220559",
+            "BioProject": "PRJNA898368",
+            "BioSample": "SAMN31609738",
+            "LibraryLayout": "SINGLE",
+            "spots": "523",
+            "bases": "5268557"
+          },
+          {
+            "Run": "SRR29036917",
+            "BioProject": "PRJNA1110634",
+            "BioSample": "SAMN41374194",
+            "LibraryLayout": "PAIRED",
+            "spots": "69109891",
+            "bases": "10366483650"
+          },
+          {
+            "Run": "SRR29036923",
+            "BioProject": "PRJNA1110634",
+            "BioSample": "SAMN41374206",
+            "LibraryLayout": "PAIRED",
+            "spots": "68756204",
+            "bases": "10313430600"
+          },
+          {
+            "Run": "SRR36037102",
+            "BioProject": "PRJNA1337911",
+            "BioSample": "SAMN52385685",
+            "LibraryLayout": "SINGLE",
+            "spots": "637",
+            "bases": "2976473"
+          },
+          {
+            "Run": "SRR36037126",
+            "BioProject": "PRJNA1337911",
+            "BioSample": "SAMN52385696",
+            "LibraryLayout": "SINGLE",
+            "spots": "352",
+            "bases": "2472976"
+          },
+          {
+            "Run": "SRR36037159",
+            "BioProject": "PRJNA1337902",
+            "BioSample": "SAMN52385353",
+            "LibraryLayout": "SINGLE",
+            "spots": "202",
+            "bases": "1452505"
+          },
+          {
+            "Run": "SRR36037296",
+            "BioProject": "PRJNA1337902",
+            "BioSample": "SAMN52385195",
+            "LibraryLayout": "SINGLE",
+            "spots": "201",
+            "bases": "2816164"
+          },
+          {
+            "Run": "SRR36037306",
+            "BioProject": "PRJNA1337902",
+            "BioSample": "SAMN52385186",
+            "LibraryLayout": "SINGLE",
+            "spots": "199",
+            "bases": "3265656"
+          },
+          {
+            "Run": "SRR36037331",
+            "BioProject": "PRJNA1337902",
+            "BioSample": "SAMN52385163",
+            "LibraryLayout": "SINGLE",
+            "spots": "434",
+            "bases": "3055462"
+          },
+          {
+            "Run": "SRR36037357",
+            "BioProject": "PRJNA1337902",
+            "BioSample": "SAMN52385140",
+            "LibraryLayout": "SINGLE",
+            "spots": "134",
+            "bases": "1060065"
+          }
+        ],
+        "interpretation": "Of 12 unlinked samples, two explicit peat MAG experiments, seven bin-labelled records, one single-end sediment record and two paired runs with soil BioSample metadata. No direct ELink to Assembly via their SRA or BioProject records. No conclusion about indirect deposits.",
+        "source_experiment_notes": "SRA EFetch for the 12 runs lacking a direct Assembly link. SRR18214480 and SRR18214589 explicitly described MAGs. The seven PRJNA1337902 and PRJNA1337911 records have bin labels. BioSample metadata describe cold seeps and a vent."
+      },
+      "SRR15988955": {
+        "method": "Union over CDS bases paired by BLASTN E <= 1e-10 to retained LOGAN v1.2 contigs. PyHMMER E <= 0.01 and TBLASTN E < 1 are separate workflows. Dropping one query from saved hit rows is a diagnostic only. See SRR15988955_logan_cds_coverage for reference construction.",
+        "CDS_bp": 8781,
+        "groups": {
+          "PyHMMER": {
+            "contigs": 9,
+            "covered_bp": 2275,
+            "longest_uncovered_bp": 5807
+          },
+          "TBLASTN": {
+            "contigs": 23,
+            "covered_bp": 8780,
+            "longest_uncovered_bp": 1
+          },
+          "TBLASTN_without_MCF_hit_rows": {
+            "contigs": 7,
+            "covered_bp": 8008,
+            "longest_uncovered_bp": 420
+          }
+        }
+      },
+      "candidate": {
+        "biosample": "SAMN21379711",
+        "inputs": [
+          "SRR15988960",
+          "SRR15988961",
+          "SRR15988950"
+        ],
+        "profile_positions": 334,
+        "acceptance": "Length > 2000 aa and at least 167 aligned positions in one alignment. Neither suffices for host assignment or novelty.",
+        "observations": [
+          {
+            "result": "SRR15988960/tblastn_spades/hybrid_spades",
+            "variant": "NODE_4_length_6932_cov_4.730416_1",
+            "aa": 2140,
+            "aligned_columns": 318,
+            "hh_evalue": 2.4e-41,
+            "sha256": "ad49ac87c278e9f63650164be09899b32f5d37c409654d770db2079d47cc71a5"
+          },
+          {
+            "result": "SRR15988961/tblastn_spades/spades",
+            "variant": "NODE_3_length_6932_cov_4.695259_1",
+            "aa": 2140,
+            "aligned_columns": 318,
+            "hh_evalue": 2.4e-41,
+            "sha256": "ad49ac87c278e9f63650164be09899b32f5d37c409654d770db2079d47cc71a5"
+          },
+          {
+            "result": "SRR15988961/tblastn_spades/hybrid_spades",
+            "variant": "NODE_3_length_6932_cov_4.695259_1",
+            "aa": 2140,
+            "aligned_columns": 318,
+            "hh_evalue": 2.4e-41,
+            "sha256": "ad49ac87c278e9f63650164be09899b32f5d37c409654d770db2079d47cc71a5"
+          }
+        ],
+        "interpretation": "Overlapping reads from a single BioSample. No independent host or novelty assignment."
+      }
+    },
     "Asgard_STAT_hit_histogram": {
       "source": "Full local SRA STAT snapshot, positive direct counts in Asgard taxon 1935183 and descendants, one observation per run. Includes all library types.",
       "unit": "direct STAT k-mer hits per run",

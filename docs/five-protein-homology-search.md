@@ -1,5 +1,7 @@
 # Use case: finding long homologs from five divergent proteins
 
+[Why long Asgard proteins are hard to recover from the SRA](asgard-long-protein-recovery.md) compares STAT, PebbleScout and sample metadata, with evidence from known genes and a plan for selecting independent samples.
+
 ## Recovering long proteins from fragmented LOGAN contigs
 
 **A long gene can be present in the reads even when no LOGAN contig is long enough to encode it.** In [DRR915102](https://www.ncbi.nlm.nih.gov/sra/DRR915102) (MK-D3), the 2,090-aa protein [WP_147661429.1](https://www.ncbi.nlm.nih.gov/protein/WP_147661429.1) spans five LOGAN contigs. The longest is 4,476 bp. A screen requiring a predicted protein over 2,000 aa needs at least 6,003 bp on one contig. It discarded all five fragments before profile scoring.
