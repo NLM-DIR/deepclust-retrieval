@@ -20,14 +20,13 @@
           "rows": 4459129
         }
       },
-      "scope": "Current GenBank WGS assemblies with explicit zero protein-coding genes. Require zero in all linked current RefSeq counterparts, excluding unresolved links. Each assembly evaluated independently.",
+      "scope": "Current GenBank WGS assemblies with zero reported protein-coding genes and no RefSeq link. Exclude any populated GenBank paired accession, including unresolved links, and reverse links from current RefSeq records. Allow noncoding annotations. Evaluate each versioned assembly independently.",
       "counts": {
         "wgs": 4091776,
         "zero_gb": 1502074,
-        "unresolved_rs": 36890,
         "positive_gb": 2588666,
-        "positive_rs": 152296,
-        "missing_gb": 1036
+        "missing_gb": 1036,
+        "linked_zero": 189186
       },
       "retained": {
         "assemblies": 1312888,
@@ -61,6 +60,17 @@
         "path": "data/unannotated-wgs.tsv.gz",
         "bytes": 30579310,
         "sha256": "a8f1ea76c4dd0919b5916b6a60bd20711605292dcbd9fe7b060e4c73a745e4d3"
+      },
+      "independent_check_link_first": {
+        "wgs": 4091776,
+        "linked": 595901,
+        "forward_linked": 595901,
+        "linked_zero": 189186,
+        "no_annotation_reported": 1312827,
+        "reverse_linked": 502429,
+        "positive_gb": 2181979,
+        "missing_gb": 1008,
+        "other_annotation": 61
       }
     },
     "Asgard_long_protein_recovery": {

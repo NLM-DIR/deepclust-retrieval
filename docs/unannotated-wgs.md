@@ -1,8 +1,8 @@
-# WGS assemblies with zero reported protein-coding genes
+# GenBank WGS assemblies without protein annotations or RefSeq links
 
 [Download the compressed TSV](https://raw.githubusercontent.com/NLM-DIR/deepclust-retrieval/main/data/unannotated-wgs.tsv.gz) · [Snapshot evidence](../data/project-evidence.json)
 
-On December 26, 2026, **1,312,888 GenBank WGS assemblies** met the filter. They span **48,971 assembly TaxIDs** and **37,294 BioProjects**. Each row represents one versioned GenBank assembly. Another assembly in the same BioProject may have protein annotations.
+On December 26, 2026, **1,312,888 GenBank WGS assemblies** had zero reported protein-coding genes and no RefSeq link. They span **48,971 assembly TaxIDs** and **37,294 BioProjects**. Each row represents one versioned GenBank assembly. Another assembly in the same BioProject may have protein annotations.
 
 ## How to use the list
 
@@ -20,15 +20,14 @@ The source tables are the current [GenBank](https://ftp.ncbi.nlm.nih.gov/genomes
 
 1. Select current GenBank rows with a populated `wgs_master`. This limits the scope to WGS projects represented in the Assembly catalogue.
 2. Require `protein_coding_gene_count` to equal zero. A missing count cannot qualify. Other annotation, including RNA, is allowed.
-3. Match exact versioned accessions through `gbrs_paired_asm` in both directions. Check every paired RefSeq record, including pairs whose assemblies differ. Exclude any positive count, missing count or unresolved pairing. Keep assemblies without a pair. In this snapshot all retained assemblies had no linked RefSeq counterpart.
+3. Exclude any GenBank record with a populated `gbrs_paired_asm`, even if that RefSeq accession is absent from the current report. Also exclude any GenBank accession and version named by a current RefSeq row in that field. RefSeq gene counts play no role in this decision.
 4. Keep one row per GenBank accession and version. Repeated WGS masters are possible. No filters on taxonomy, assembly size or completeness were applied.
 
 | Classification of current GenBank WGS assemblies | Assemblies |
 |---|---:|
 | Positive GenBank protein-coding count | 2,588,666 |
 | Missing GenBank protein-coding count | 1,036 |
-| GenBank zero, positive paired RefSeq count | 152,296 |
-| GenBank zero, unresolved RefSeq accession | 36,890 |
+| GenBank zero, RefSeq link present | 189,186 |
 | **Retained** | **1,312,888** |
 | **Total screened** | **4,091,776** |
 
