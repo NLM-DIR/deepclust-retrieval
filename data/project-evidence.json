@@ -2,6 +2,67 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "unannotated_wgs_20261226": {
+      "snapshot": "2026-12-26",
+      "source": {
+        "refseq": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/assembly_summary_refseq.txt",
+          "bytes": 261203022,
+          "sha256": "d6762d2f1c28661fedc17ea21208a7bc24243264b589f71a77e9cdc12a3a9d15",
+          "last_modified": "Sat, 26 Dec 2026 15:34:46 GMT",
+          "rows": 585499
+        },
+        "genbank": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/assembly_summary_genbank.txt",
+          "bytes": 2041685264,
+          "sha256": "adfcad7ea5dd34f075f0d9a0c76416b38c064e5d459897da01d3412e3779caf6",
+          "last_modified": "Sat, 26 Dec 2026 15:34:43 GMT",
+          "rows": 4459129
+        }
+      },
+      "scope": "Current GenBank WGS assemblies with explicit zero protein-coding genes. Require zero in all linked current RefSeq counterparts, excluding unresolved links. Each assembly evaluated independently.",
+      "counts": {
+        "wgs": 4091776,
+        "zero_gb": 1502074,
+        "unresolved_rs": 36890,
+        "positive_gb": 2588666,
+        "positive_rs": 152296,
+        "missing_gb": 1036
+      },
+      "retained": {
+        "assemblies": 1312888,
+        "distinct_taxids": 48971,
+        "distinct_bioproject_fields": 37294,
+        "missing_bioproject": 0,
+        "distinct_wgs_masters": 1312883
+      },
+      "refseq_status": {
+        "no_pair": 1312888
+      },
+      "genbank_annotation": {
+        "no_annotation_reported": 1312827,
+        "other_annotation": 61
+      },
+      "with_positive_noncoding_count": 10,
+      "by_group": {
+        "vertebrate_mammalian": 5189,
+        "invertebrate": 15123,
+        "protozoa": 2276,
+        "fungi": 20467,
+        "vertebrate_other": 8756,
+        "plant": 8891,
+        "bacteria": 1160604,
+        "metagenomes": 26005,
+        "archaea": 42771,
+        "viral": 13611,
+        "other": 9195
+      },
+      "artifact": {
+        "path": "data/unannotated-wgs.tsv.gz",
+        "bytes": 30579310,
+        "sha256": "a8f1ea76c4dd0919b5916b6a60bd20711605292dcbd9fe7b060e4c73a745e4d3"
+      }
+    },
     "Asgard_long_protein_recovery": {
       "snapshot": "2026-12-24",
       "source": "Saved direct STAT positive profile table, PebbleScout Summary returns, SRA run metadata, NCBI BioSample and Assembly links, and completed control alignments. No archive-wide protein prevalence estimate.",
