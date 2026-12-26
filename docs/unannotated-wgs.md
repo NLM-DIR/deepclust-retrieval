@@ -4,7 +4,17 @@
 
 On December 26, 2026, **1,312,888 GenBank WGS assemblies** had zero reported protein-coding genes and no RefSeq link. They span **48,971 assembly TaxIDs** and **37,294 BioProjects**. Each row represents one versioned GenBank assembly. Another assembly in the same BioProject may have protein annotations.
 
-## How to use the list
+## Asgard archaea across all assembly types
+
+[Download the Asgard TSV](https://raw.githubusercontent.com/NLM-DIR/deepclust-retrieval/main/data/asgard-unannotated.tsv) · [View on GitHub](../data/asgard-unannotated.tsv)
+
+The December 26, 2026 scan found **807 qualifying assemblies** across **63 TaxIDs** and **84 BioProjects**. Of these, 807 have a WGS master and 0 have none.
+
+This separate search checked all 2,202 current GenBank assemblies under [Promethearchaeati, TaxID 1935183](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1935183). It excluded 10 assemblies with a RefSeq link, then 1,385 with a positive protein-coding count and 0 with a missing count. The WGS subset agrees accession for accession with the larger TSV.
+
+The search followed parent links in `nodes.dmp` and resolved aliases in `merged.dmp` from [NCBI Taxonomy](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). The TSV preserves the assembly's original `taxid` alongside `current_taxid`. This identifies assemblies classified as Asgard. Mixed metagenomes assigned elsewhere may also contain Asgard DNA.
+
+## How to use the WGS list
 
 Use `assembly_accession` for the genome, `wgs_master` for the WGS project, and `taxid` for the organism assigned to that assembly. The TaxID can be more specific than `species_taxid`. For example, from the repository root, print the archaeal assemblies with the column header.
 

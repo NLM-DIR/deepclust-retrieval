@@ -2,6 +2,53 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "asgard_genbank_unannotated_20261226": {
+      "snapshot": "2026-12-26",
+      "source": {
+        "refseq": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/assembly_summary_refseq.txt",
+          "bytes": 261203022,
+          "sha256": "d6762d2f1c28661fedc17ea21208a7bc24243264b589f71a77e9cdc12a3a9d15",
+          "last_modified": "Sat, 26 Dec 2026 15:34:46 GMT",
+          "rows": 585499
+        },
+        "genbank": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/assembly_summary_genbank.txt",
+          "bytes": 2041685264,
+          "sha256": "adfcad7ea5dd34f075f0d9a0c76416b38c064e5d459897da01d3412e3779caf6",
+          "last_modified": "Sat, 26 Dec 2026 15:34:43 GMT",
+          "rows": 4459129
+        }
+      },
+      "taxonomy": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz",
+        "bytes": 89475858,
+        "last_modified": "Sat, 26 Dec 2026 21:30:01 GMT",
+        "sha256": "ecef671a178dec3ec7e22a9e6d61a9efbd3255679cbf6f7eae98eacfc387e462"
+      },
+      "root_taxid": 1935183,
+      "subtree_nodes": 336,
+      "merged_aliases": 10,
+      "scope": "Current GenBank assembly TaxID in the Asgard subtree including merged TaxIDs. All assembly types, zero protein-coding genes and no pairing in either direction.",
+      "filters": {
+        "asgard_current": 2202,
+        "positive_count": 1385,
+        "wgs": 807,
+        "refseq_link": 10
+      },
+      "assemblies": 807,
+      "taxids": 63,
+      "bioprojects": 84,
+      "assembly_levels": {
+        "Contig": 511,
+        "Scaffold": 296
+      },
+      "artifact": {
+        "path": "data/asgard-unannotated.tsv",
+        "bytes": 201887,
+        "sha256": "0c82a9b432b387c404ae16efc81382a646bd3a4fb747ec3e13cb8ac96675e6d2"
+      }
+    },
     "unannotated_wgs_20261226": {
       "snapshot": "2026-12-26",
       "source": {
