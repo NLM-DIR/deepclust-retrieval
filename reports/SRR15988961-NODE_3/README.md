@@ -4,6 +4,8 @@
 
 [Wu et al. (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8813620/) selected one 3.4-Mb contig from a 30-Mb metagenomic assembly to obtain the circular PR6 chromosome. Neither NODE_3 nor its predicted proteins matched PR6 at E ≤ 0.01.
 
+[**Interactive read map and coverage graph**](NODE_3_read_map.html) · Select **Download raw file** on GitHub, then open the HTML in a browser.
+
 [Joined contig](NODE_3.fna) · [Two proteins](NODE_3.faa) · [Annotations](island.tsv) · [HHsearch hits](arCOG_hits.tsv)
 
 The 903-bp SAUTE fragment B matched the last 805 bp of the 6,932-bp SPAdes contig A exactly. Appending B’s final 98 bp preserved the target and extended the predicted upstream gene.
