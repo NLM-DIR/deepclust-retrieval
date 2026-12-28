@@ -4,6 +4,11 @@
 
 [3 nucleotide sequences](NODE_3.fna) · [12 proteins](NODE_3.faa) · [Annotations](island.tsv) · [HHsearch hits](arCOG_hits.tsv)
 
-**Only 98 additional bases are supported.** Fragment B matches the last 805 bp of NODE_3 exactly. The longer path C differs from B at 10 of 200 overlapping bases. Both match the integrase–resolvase family arCOG03164, which also appears elsewhere on C. SAUTE shows no link between B and C. The ±5-gene neighborhood remains unresolved.
+### How the three sequences are related
+
+- **NODE_3 (A) → B.** The first 805 bp of B match the end of A exactly, including the first 164 amino acids of the target. B extends A by 98 bp.
+- **B → C.** The last 200 bp of B match the reverse complement of C at 190 positions. The overlap is in a neighboring integrase–resolvase gene (arCOG03164), where B2 and C8 share 63 of 66 amino acids.
+
+C also has a second, shorter match to this family. With 10 DNA differences and no SAUTE graph link, we cannot place C confidently next to NODE_3 or confirm five genes on each side.
 
 ![Contig overlaps, mismatches and predicted genes](island.png)
