@@ -104,6 +104,143 @@
           }
         }
       },
+      "node_8_arrangements": {
+        "reference": "hybrid SPAdes NODE_8",
+        "uninterrupted_bp": 6246,
+        "candidate_bp": 13709,
+        "net_gain_bp": 7463,
+        "coordinates": "1-based inclusive",
+        "candidate_segments": [
+          "NODE_8 1-2927",
+          "NODE_3_AB 1-7030",
+          "inferred bridge 1-441",
+          "NODE_8 2936-6246"
+        ],
+        "left_overlap_bp": 9,
+        "original_NODE_3_in_candidate": [
+          2928,
+          9957
+        ],
+        "bridge_in_candidate": [
+          9958,
+          10398
+        ],
+        "bridge": {
+          "hybrid_NODE_4_reverse_complement": [
+            5782,
+            5913
+          ],
+          "matches_end_of_NODE_3_bp": 83,
+          "reads": [
+            "SRR15988961.5204914/1 +",
+            "SRR15988961.42484827/1 +",
+            "SRR15988961.5204914/2 -"
+          ],
+          "exact_overlaps_bp": [
+            25,
+            18,
+            64,
+            34
+          ],
+          "exact_short_read_breadth_bp": 441,
+          "conflicting_illumina_plurality": [
+            311,
+            340,
+            376,
+            423,
+            439
+          ],
+          "provisional_poly_T": [
+            424,
+            429
+          ]
+        },
+        "blastn": {
+          "version": "2.17.0+",
+          "dust": true,
+          "evalue_max": 0.01,
+          "hybrid_contigs": 242,
+          "subjects": 30,
+          "hsps": 42,
+          "left_matches_ending_at_304_from_7_or_8": 4,
+          "other_contigs_intersecting_6436_7030": 20
+        },
+        "remap": {
+          "tool": "minimap2 2.26",
+          "reference": "242 hybrid contigs plus inserted candidate",
+          "presets": [
+            "map-ont",
+            "sr"
+          ],
+          "nanopore_reads": 308,
+          "illumina_pairs": 318758,
+          "spanning_both_insertion_junctions": 0,
+          "interior_NODE_3": [
+            305,
+            6435
+          ],
+          "crossing_windows": {
+            "left": [
+              2927,
+              2937
+            ],
+            "uninterrupted": [
+              2927,
+              2937
+            ],
+            "bridge_start": [
+              9957,
+              9958
+            ],
+            "right": [
+              10398,
+              10402
+            ]
+          },
+          "counts": {
+            "nanopore": {
+              "bridge_start": 15,
+              "bridge_start_exact": 0,
+              "bridge_start_core": 10,
+              "bridge_start_mq60": 13,
+              "left": 4,
+              "left_exact": 0,
+              "left_core": 4,
+              "left_mq60": 4,
+              "right": 10,
+              "right_exact": 0,
+              "right_core": 8,
+              "right_mq60": 10
+            },
+            "illumina": {
+              "bridge_start": 10,
+              "bridge_start_exact": 10,
+              "bridge_start_core": 0,
+              "bridge_start_mq60": 6,
+              "uninterrupted": 20,
+              "uninterrupted_exact": 17,
+              "uninterrupted_core": 0,
+              "uninterrupted_mq60": 19,
+              "right": 9,
+              "right_exact": 6,
+              "right_core": 0,
+              "right_mq60": 8,
+              "left": 3,
+              "left_exact": 3,
+              "left_core": 0,
+              "left_mq60": 3
+            }
+          },
+          "exact_uninterrupted_spots": 15,
+          "tsv_rows": 71,
+          "distinct_read_ids": 61
+        },
+        "files": [
+          "NODE_8_arrangements.fna",
+          "junction_support.tsv"
+        ],
+        "interpretation": "Local support for two arrangements. The insertion is not phased end to end. Host and mobility unresolved."
+      },
       "report": "reports/SRR15988961-NODE_3/README.md"
     },
     "asgard_genbank_unannotated_20261226": {
