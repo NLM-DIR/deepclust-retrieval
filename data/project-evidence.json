@@ -2,6 +2,63 @@
   "schema_version": 1,
   "description": "Supporting evidence for reports/project_report.pdf. Counts retain their individual source/release/snapshot scope.",
   "records": {
+    "srr15988961_node_3_extension": {
+      "record_lengths_bp": [
+        6932,
+        903,
+        8349
+      ],
+      "run": "SRR15988961",
+      "spades_pairs": 5197,
+      "saute_pairs": 95619094,
+      "saute_paths": 32,
+      "AB_exact_bp": 805,
+      "B_overhang_bp": 98,
+      "BC_overlap_bp": 200,
+      "BC_identical_bp": 190,
+      "BC_mismatch_positions_B": [
+        712,
+        736,
+        775,
+        787,
+        788,
+        808,
+        833,
+        844,
+        847,
+        881
+      ],
+      "B2_C8_aligned_aa": 66,
+      "B2_C8_identical_aa": 63,
+      "joined": false,
+      "genemark_cds_by_record": {
+        "A": 2,
+        "B": 2,
+        "C": 8
+      },
+      "protein_predictions": 12,
+      "target_aa": 2140,
+      "target_profile_columns": 318,
+      "target_profile_length": 334,
+      "target_hh_evalue": 2.4e-41,
+      "hhsearch": {
+        "arCOG_models": 13100,
+        "CDD_models": 51275,
+        "arCOG_queries": 12,
+        "CDD_queries": 5,
+        "probability_min_pct": 95,
+        "evalue_max": 0.001,
+        "alignments_by_database": {
+          "arCOG": 86,
+          "CDD": 0
+        },
+        "assignments": {
+          "unassigned": 5,
+          "arCOG": 7
+        }
+      },
+      "report": "reports/SRR15988961-NODE_3/README.md"
+    },
     "asgard_genbank_unannotated_20261226": {
       "snapshot": "2026-12-26",
       "source": {
