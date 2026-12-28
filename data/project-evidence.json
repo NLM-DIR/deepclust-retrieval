@@ -606,6 +606,242 @@
         },
         "conclusion": "Flanking extensions on two pieces. Host and chromosomal placement unresolved."
       },
+      "node_8_extended": {
+        "files": [
+          "NODE_8_extended.fna",
+          "NODE_8_extended.tsv",
+          "NODE_8_extended.faa",
+          "NODE_3_read_map.html"
+        ],
+        "length_bp": 7163,
+        "status": "Candidate reconstruction without insertion, preserving original NODE_8 bases",
+        "components": [
+          "new NODE_2 reverse complement bases 1-480",
+          "NODE_8_uninterrupted 1-6246",
+          "new NODE_1 11096-11532"
+        ],
+        "graph_path": [
+          "1701-",
+          "1647-"
+        ],
+        "overlap_bp": 77,
+        "overlap_coordinates": [
+          3416,
+          3492
+        ],
+        "new_NODE_1_source_interval": [
+          7785,
+          11532
+        ],
+        "original_interval_on_join": [
+          481,
+          6726
+        ],
+        "conflicts_original_to_graph": [
+          "G6568C / G630A",
+          "C6589T / A637V"
+        ],
+        "methods": "GeneMarkS-T 5.1 --prok --strand both --gcode 11, HHsearch 3.2.0 ar18.ar14, CDD 250308 fallback, probability >=95%, E <=0.001",
+        "genes": [
+          {
+            "gene": "A",
+            "protein_id": "NODE_8_extended_gene_1",
+            "contig": "NODE_8_extended",
+            "start_1based": 1,
+            "end_1based": 900,
+            "strand": "-",
+            "length_aa": 300,
+            "status": "partial (no stop)",
+            "original_length_aa": 140,
+            "added_aa": 160,
+            "annotation": "TauA-like ABC transporter binding protein",
+            "searched": "arCOG",
+            "assigned": "arCOG",
+            "family_id": "arCOG01803",
+            "probability_pct": "100.0",
+            "evalue": "2.5E-38",
+            "score": "260.5",
+            "aligned_columns": "269",
+            "query_start": "14",
+            "query_end": "288",
+            "model_start": "27",
+            "model_end": "299",
+            "model_length": "321",
+            "note": "160 additional C-terminal residues. Still partial."
+          },
+          {
+            "gene": "B",
+            "protein_id": "NODE_8_extended_gene_2",
+            "contig": "NODE_8_extended",
+            "start_1based": 1078,
+            "end_1based": 1719,
+            "strand": "+",
+            "length_aa": 213,
+            "status": "start and stop",
+            "original_length_aa": 213,
+            "added_aa": 0,
+            "annotation": "CopG/RHH DNA-binding family",
+            "searched": "arCOG",
+            "assigned": "arCOG",
+            "family_id": "arCOG06817",
+            "probability_pct": "99.8",
+            "evalue": "1.1E-24",
+            "score": "175.5",
+            "aligned_columns": "180",
+            "query_start": "9",
+            "query_end": "207",
+            "model_start": "2",
+            "model_end": "183",
+            "model_length": "188",
+            "note": "Identical to original NODE_8 protein."
+          },
+          {
+            "gene": "C",
+            "protein_id": "NODE_8_extended_gene_3",
+            "contig": "NODE_8_extended",
+            "start_1based": 1736,
+            "end_1based": 2539,
+            "strand": "+",
+            "length_aa": 267,
+            "status": "start and stop",
+            "original_length_aa": 267,
+            "added_aa": 0,
+            "annotation": "TauC family permease",
+            "searched": "arCOG",
+            "assigned": "arCOG",
+            "family_id": "arCOG00169",
+            "probability_pct": "100.0",
+            "evalue": "5.5E-50",
+            "score": "334.7",
+            "aligned_columns": "245",
+            "query_start": "10",
+            "query_end": "262",
+            "model_start": "12",
+            "model_end": "256",
+            "model_length": "259",
+            "note": "Identical to original NODE_8 protein."
+          },
+          {
+            "gene": "D",
+            "protein_id": "NODE_8_extended_gene_4",
+            "contig": "NODE_8_extended",
+            "start_1based": 2554,
+            "end_1based": 3393,
+            "strand": "+",
+            "length_aa": 279,
+            "status": "start and stop",
+            "original_length_aa": 279,
+            "added_aa": 0,
+            "annotation": "TauB family ATPase",
+            "searched": "arCOG",
+            "assigned": "arCOG",
+            "family_id": "arCOG00193",
+            "probability_pct": "100.0",
+            "evalue": "6.3E-79",
+            "score": "528.0",
+            "aligned_columns": "242",
+            "query_start": "3",
+            "query_end": "277",
+            "model_start": "6",
+            "model_end": "247",
+            "model_length": "252",
+            "note": "Identical to original NODE_8 protein."
+          },
+          {
+            "gene": "E",
+            "protein_id": "NODE_8_extended_gene_5",
+            "contig": "NODE_8_extended",
+            "start_1based": 3429,
+            "end_1based": 4349,
+            "strand": "+",
+            "length_aa": 306,
+            "status": "start and stop",
+            "original_length_aa": 306,
+            "added_aa": 0,
+            "annotation": "Glutaredoxin-like domain (aa 6\u201347)",
+            "searched": "arCOG",
+            "assigned": "arCOG",
+            "family_id": "arCOG02607",
+            "probability_pct": "96.5",
+            "evalue": "1.1E-05",
+            "score": "58.6",
+            "aligned_columns": "42",
+            "query_start": "6",
+            "query_end": "47",
+            "model_start": "4",
+            "model_end": "45",
+            "model_length": "86",
+            "note": "Local match only. GeneMark retains V at the GTG start."
+          },
+          {
+            "gene": "F",
+            "protein_id": "NODE_8_extended_gene_6",
+            "contig": "NODE_8_extended",
+            "start_1based": 4680,
+            "end_1based": 7163,
+            "strand": "+",
+            "length_aa": 828,
+            "status": "partial (no stop)",
+            "original_length_aa": 682,
+            "added_aa": 146,
+            "annotation": "Unassigned",
+            "searched": "arCOG,CDD",
+            "assigned": "unassigned",
+            "family_id": "",
+            "probability_pct": "",
+            "evalue": "",
+            "score": "",
+            "aligned_columns": "",
+            "query_start": "",
+            "query_end": "",
+            "model_start": "",
+            "model_end": "",
+            "model_length": "",
+            "note": "146 additional C-terminal residues. Still partial. Original NODE_8 residues G630 and A637 retained. The alternate graph path gives A630 and V637."
+          }
+        ],
+        "outer_ends": {
+          "reference": "38 hybrid SPAdes contigs, primary minimap2 2.26 alignments, map-ont and sr",
+          "illumina_reaching_end_left_right": [
+            1,
+            3
+          ],
+          "illumina_extending_left_right": [
+            0,
+            0
+          ],
+          "reads_containing_outward_terminal_77mer_with_next_base": [
+            0,
+            0
+          ],
+          "graph_links_left_right": [
+            0,
+            0
+          ],
+          "nanopore_clips_left": [
+            1084,
+            1131,
+            1967,
+            534,
+            1534,
+            230,
+            931,
+            483,
+            700
+          ],
+          "nanopore_clips_right": [
+            809,
+            615,
+            3941,
+            1354,
+            614,
+            1097,
+            2495,
+            651
+          ],
+          "consensus_beyond_join": false
+        }
+      },
       "report": "reports/SRR15988961-NODE_3/README.md"
     },
     "asgard_genbank_unannotated_20261226": {

@@ -4,11 +4,30 @@
 
 **Origin unresolved.** The uninterrupted NODE_8 has no convincing placement on the [PR6 chromosome](https://www.ncbi.nlm.nih.gov/nuccore/CP084167.1). Fresh reads extend both ends. They support a longer genomic region, with no evidence that the 6,246-bp sequence closes into a circle.
 
-[Download the joined NODE_8 FASTA without insertion](NODE_8_extended.fna) · Reconstruction preserving the original NODE_8 bases at both disagreements with the assembly graph.
+### Extended NODE_8 without the insertion
+
+[Joined FASTA](NODE_8_extended.fna) · [Six proteins](NODE_8_extended.faa) · [Annotations](NODE_8_extended.tsv) · [Interactive alignment · download HTML](NODE_3_read_map.html)
+
+**7,163 bp** = 480 bp + the original 6,246 bp + 437 bp. The reverse complement of new NODE_2 and bases 7,785–11,532 of new NODE_1 share 77 bp (SPAdes edges 1701− and 1647−). The reconstruction preserves the two original bases that differ from the graph. No single read confirms the complete sequence.
+
+| Gene | Joined coordinates | Original → joined aa | Annotation |
+|---|---:|---:|---|
+| A | 1–900 (-) | 140 → 300 | TauA-like ABC transporter binding protein · partial |
+| B | 1,078–1,719 (+) | 213 → 213 | CopG/RHH DNA-binding family |
+| C | 1,736–2,539 (+) | 267 → 267 | TauC family permease |
+| D | 2,554–3,393 (+) | 279 → 279 | TauB family ATPase |
+| E | 3,429–4,349 (+) | 306 → 306 | Glutaredoxin-like domain (aa 6–47) |
+| F | 4,680–7,163 (+) | 682 → 828 | Unassigned · partial |
+
+The two differences affect F. Joined positions 6,568 and 6,589 retain G and C (Gly630, Ala637). The graph has C and T (Ala630, Val637). A and F still lack stop codons.
+
+**Why extension stopped.** One Illumina read reaches the new left boundary and three reach the right. All stop there. No retained short read supplies a base beyond either outward-facing terminal 77-mer. Neither end has a graph link. Nine Nanopore reads continue beyond the left edge and eight beyond the right. Their longest overhangs are 1,967 and 3,941 bases. Further extension needs a verified consensus.
+
+### Original forms and insertion
 
 ![Aligned annotations of uninterrupted NODE_8 and the candidate insertion, with shared flanks A–F and inserted proteins T and R](NODE_8_genes.png)
 
-[NODE_8 without insertion](NODE_8_uninterrupted.fna) · [Both contigs](NODE_8_arrangements.fna) · [Proteins](NODE_8_proteins.faa) · [Gene annotations](NODE_8_genes.tsv) · [HHsearch hits](NODE_8_hits.tsv) · [Junction reads](junction_support.tsv) · [Combined HTML · download and open locally](NODE_3_read_map.html)
+[NODE_8 without insertion](NODE_8_uninterrupted.fna) · [Both contigs](NODE_8_arrangements.fna) · [Proteins](NODE_8_proteins.faa) · [Gene annotations](NODE_8_genes.tsv) · [HHsearch hits](NODE_8_hits.tsv) · [Junction reads](junction_support.tsv)
 
 | Arrangement | Length | GeneMark predictions, left to right |
 |---|---:|---|
