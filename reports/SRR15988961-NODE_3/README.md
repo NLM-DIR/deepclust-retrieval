@@ -1,14 +1,14 @@
-# [SRR15988961](https://www.ncbi.nlm.nih.gov/sra/SRR15988961) · NODE_3
+# [SRR15988961](https://www.ncbi.nlm.nih.gov/sra/SRR15988961) · NODE_3 · 7,030 bp
 
-**GeneMark confirmed the 2,140-aa protein** on NODE_3 (198–6,620, reverse strand). It covers 318/334 profile positions (95.2%, E = 2.4 × 10⁻⁴¹). Its function remains unknown.
+[Joined contig](NODE_3.fna) · [Two proteins](NODE_3.faa) · [Annotations](island.tsv) · [HHsearch hits](arCOG_hits.tsv)
 
-[3 nucleotide sequences](NODE_3.fna) · [12 proteins](NODE_3.faa) · [Annotations](island.tsv) · [HHsearch hits](arCOG_hits.tsv)
+The 903-bp SAUTE fragment B matched the last 805 bp of the 6,932-bp SPAdes contig A exactly. Appending B’s final 98 bp preserved the target and extended the predicted upstream gene.
 
-### How the three sequences are related
+| GeneMark prediction | Coordinates (− strand) | Evidence |
+|---|---:|---|
+| Target · 2,140 aa | 198–6,620 | Unchanged. Matches 318/334 positions of the five-protein profile (95.2%, E = 2.4 × 10⁻⁴¹). Function unknown. |
+| Upstream neighbor · 110 aa | 6,662–6,994 | Residues 1–67 match arCOG03164, site-specific integrase–resolvase family (99.3%, E = 2 × 10⁻¹⁶). |
 
-- **NODE_3 (A) → B.** The first 805 bp of B match the end of A exactly, including the first 164 amino acids of the target. B extends A by 98 bp.
-- **B → C.** The last 200 bp of B match the reverse complement of C at 190 positions. The overlap is in a neighboring integrase–resolvase gene (arCOG03164), where B2 and C8 share 63 of 66 amino acids.
+Both assemblies used reads from the same run. The join rests on sequence overlap. GeneMarkS-T 5.1 (code 11) recovered one neighbor. The ±5-gene region remains incomplete.
 
-C also has a second, shorter match to this family. With 10 DNA differences and no SAUTE graph link, we cannot place C confidently next to NODE_3 or confirm five genes on each side.
-
-![Contig overlaps, mismatches and predicted genes](island.png)
+![Exact overlap and predicted genes on the joined contig](island.png)
