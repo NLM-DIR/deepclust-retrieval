@@ -1,5 +1,7 @@
 # [SRR15988961](https://www.ncbi.nlm.nih.gov/sra/SRR15988961) · NODE_3 · 7,030 bp
 
+> **NODE_3’s host remains unknown.** [Wu et al. (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8813620/) selected one 3.4-Mb contig from a 30-Mb metagenomic assembly and circularized it to obtain the [PR6 chromosome](https://www.ncbi.nlm.nih.gov/nuccore/CP084167.1). Neither NODE_3 nor its two predicted proteins matched that chromosome at E ≤ 0.01.
+
 [Joined contig](NODE_3.fna) · [Two proteins](NODE_3.faa) · [Annotations](island.tsv) · [HHsearch hits](arCOG_hits.tsv)
 
 The 903-bp SAUTE fragment B matched the last 805 bp of the 6,932-bp SPAdes contig A exactly. Appending B’s final 98 bp preserved the target and extended the predicted upstream gene.
