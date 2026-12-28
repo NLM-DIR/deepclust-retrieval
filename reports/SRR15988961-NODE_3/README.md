@@ -4,7 +4,7 @@
 
 ![Aligned annotations of uninterrupted NODE_8 and the candidate insertion, with shared flanks A–F and inserted proteins T and R](NODE_8_genes.png)
 
-[Both contigs](NODE_8_arrangements.fna) · [Proteins](NODE_8_proteins.faa) · [Gene annotations](NODE_8_genes.tsv) · [HHsearch hits](NODE_8_hits.tsv) · [Junction reads](junction_support.tsv) · [Earlier NODE_3 coverage map](NODE_3_read_map.html)
+[Both contigs](NODE_8_arrangements.fna) · [Proteins](NODE_8_proteins.faa) · [Gene annotations](NODE_8_genes.tsv) · [HHsearch hits](NODE_8_hits.tsv) · [Junction reads](junction_support.tsv) · [Combined HTML · download and open locally](NODE_3_read_map.html)
 
 | Arrangement | Length | GeneMark predictions, left to right |
 |---|---:|---|
@@ -56,8 +56,6 @@ We remapped 308 [Nanopore reads](https://www.ncbi.nlm.nih.gov/sra/SRR15988950) a
 
 <details>
 <summary>Earlier NODE_3 assembly · 7,030 bp</summary>
-
-[Original coverage map · download HTML and open locally](NODE_3_read_map.html)
 
 [Wu et al. (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8813620/) selected the [PR6 chromosome](https://www.ncbi.nlm.nih.gov/nuccore/CP084167.1) from a mixed assembly. One long read split between PR6 and an internal NODE_3 segment. None of the 1,171 Illumina pairs mapped to NODE_3 also mapped to PR6. This does not establish chromosome membership.
 
