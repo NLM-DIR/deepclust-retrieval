@@ -435,7 +435,176 @@
             "F"
           ]
         },
-        "interpretation": "Candidate mobile element. Neither mobility nor host established. No supported outward extension in the retained reads. The complete runs have not been screened against the new ends."
+        "interpretation": "Candidate mobile element. Neither mobility nor host established. No supported outward extension in the original NODE_3 recruitment. See node_8_recruitment for the subsequent full scans."
+      },
+      "node_8_recruitment": {
+        "reference": "NODE_8_uninterrupted.fna",
+        "original_length_bp": 6246,
+        "targets": "NODE_8_arrangements.fna",
+        "mapper": "minimap2 2.26 map-ont and sr, both mates retained",
+        "reads": {
+          "SRR15988950": {
+            "spots": 11139186,
+            "bases": 25476896255,
+            "selected": 487,
+            "selected_bases": 1282584,
+            "both": 0,
+            "reader_exit": 0,
+            "mapper_exit": 0
+          },
+          "SRR15988961": {
+            "spots": 95619094,
+            "bases": 28685728200,
+            "selected": 2304,
+            "selected_bases": 691200,
+            "both": 1511,
+            "reader_exit": 0,
+            "mapper_exit": 0
+          }
+        },
+        "competitive_reference": "242 original hybrid contigs, insertion candidate, CP084167.1 with origin padding",
+        "original_edge_overhangs_left_right": {
+          "Nanopore": [
+            16,
+            5
+          ],
+          "Illumina": [
+            19,
+            14
+          ],
+          "Illumina_agreeing_with_assembly": [
+            17,
+            13
+          ],
+          "previously_recruited_short_reads_among_33": 0,
+          "PR6_connections": 0
+        },
+        "uninterrupted_site": {
+          "primary_nanopore": 10,
+          "also_extend_left": [
+            "SRR15988950.5381038/1",
+            "SRR15988950.10904911/1"
+          ],
+          "exact_Illumina": 17
+        },
+        "assembly": {
+          "tool": "SPAdes 4.3.0 hybrid --only-assembler, automatic k, 12 CPUs, 64 GiB",
+          "contigs": 38,
+          "left": [
+            "NODE_2_length_3492_cov_10.983895",
+            1,
+            3012,
+            "-",
+            480
+          ],
+          "right": [
+            "NODE_1_length_11532_cov_8.039895",
+            2936,
+            6246,
+            "+",
+            437
+          ],
+          "right_changes": [
+            "G6088C",
+            "C6109T"
+          ],
+          "shared_bp": 77,
+          "primary_alignments_across_old_boundaries_left_right": {
+            "Nanopore": [
+              20,
+              20
+            ],
+            "Illumina": [
+              18,
+              18
+            ]
+          },
+          "single_contig_spanning_uninterrupted_form": false
+        },
+        "end_tests": {
+          "exact_direct_overlap_bp": 0,
+          "exact_inverted_overlap_bp": 0,
+          "nonself_blastn_E_le_0.01": [
+            [
+              "NODE_55",
+              5346,
+              5380,
+              35
+            ]
+          ],
+          "rotation_bp": 3123,
+          "nanopore_aligned_shorter_side_bp": [
+            4,
+            12,
+            12,
+            12
+          ],
+          "illumina_crossings": 0,
+          "proper_flanking_pairs": 0
+        },
+        "PR6": {
+          "accession": "CP084167.1",
+          "length_bp": 3326783,
+          "blast": "2.17.0+, BLASTN DUST and TBLASTN SEG code 11, both strands, E <= 10, strong <= 0.01",
+          "exact_matches": 0,
+          "longest_strong_bp": 78,
+          "identity_pct": 74.359,
+          "significant_proteins": [
+            "D"
+          ]
+        },
+        "public_blast": {
+          "RID": "K5NZBPCM014",
+          "database": "core_nt",
+          "subjects_returned": 100,
+          "query": "NODE_8_uninterrupted",
+          "top_three": [
+            "CP042905.2",
+            "AP046306.2",
+            "AP046305.1"
+          ],
+          "union_bp_each": 2899,
+          "MK_D1_query_subject_intervals": [
+            [
+              1,
+              384,
+              871978,
+              871595
+            ],
+            [
+              623,
+              2256,
+              871376,
+              869681
+            ],
+            [
+              2383,
+              2885,
+              869628,
+              869127
+            ],
+            [
+              3378,
+              3700,
+              551087,
+              550765
+            ],
+            [
+              3490,
+              3687,
+              648962,
+              648765
+            ],
+            [
+              3977,
+              4031,
+              1496252,
+              1496198
+            ]
+          ],
+          "last_query_base_among_returned_hits": 4031
+        },
+        "conclusion": "Flanking extensions on two pieces. Host and chromosomal placement unresolved."
       },
       "report": "reports/SRR15988961-NODE_3/README.md"
     },

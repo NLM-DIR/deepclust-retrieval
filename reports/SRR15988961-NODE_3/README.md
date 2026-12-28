@@ -2,9 +2,11 @@
 
 **Candidate mobile element.** A 7,463-bp insertion between genes D and E carries the **2,140-aa target** next to a **predicted 242-aa site-specific recombinase** (arCOG03164, HHsearch probability 100%, E = 1.4 × 10⁻³⁷). The reads support both arrangements locally. No single read spans both insertion junctions, and neither mobility nor the host is established.
 
+**Origin unresolved.** The uninterrupted NODE_8 has no convincing placement on the [PR6 chromosome](https://www.ncbi.nlm.nih.gov/nuccore/CP084167.1). Fresh reads extend both ends. They support a longer genomic region, with no evidence that the 6,246-bp sequence closes into a circle.
+
 ![Aligned annotations of uninterrupted NODE_8 and the candidate insertion, with shared flanks A–F and inserted proteins T and R](NODE_8_genes.png)
 
-[Both contigs](NODE_8_arrangements.fna) · [Proteins](NODE_8_proteins.faa) · [Gene annotations](NODE_8_genes.tsv) · [HHsearch hits](NODE_8_hits.tsv) · [Junction reads](junction_support.tsv) · [Combined HTML · download and open locally](NODE_3_read_map.html)
+[NODE_8 without insertion](NODE_8_uninterrupted.fna) · [Both contigs](NODE_8_arrangements.fna) · [Proteins](NODE_8_proteins.faa) · [Gene annotations](NODE_8_genes.tsv) · [HHsearch hits](NODE_8_hits.tsv) · [Junction reads](junction_support.tsv) · [Combined HTML · download and open locally](NODE_3_read_map.html)
 
 | Arrangement | Length | GeneMark predictions, left to right |
 |---|---:|---|
@@ -13,19 +15,30 @@
 
 The six shared proteins are identical in both sequences. **T** matches the original target exactly (318/334 profile positions, E = 2.4 × 10⁻⁴¹). Neither arCOG nor CDD assigned it a function. **R** extends the earlier 110-aa prediction by 132 residues at its N-terminus. Its predicted start falls in the inferred bridge, so the full sequence is provisional.
 
-### Why NODE_8 stops here
+### Where does NODE_8 belong?
 
-Both arrangements have the same outer ends. NODE_8 is a single SPAdes graph edge (200355) with **no links at either end**. The two outer genes, A and F, both run off the contig without a stop codon.
+The three strongest matches in [BLASTN K5NZBPCM014](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Get&RID=K5NZBPCM014) were *Promethearchaeum syntrophicum* MK-D1, MK-D2 and MK-D3. Each matched **2,899 of 6,246 bp (46.4%)** across several loci. Three alignments in genes A–D map together on [MK-D1](https://www.ncbi.nlm.nih.gov/nuccore/CP042905.2) at 869,127–871,978 on the reverse strand. The downstream matches are elsewhere. No alignment among the 100 returned subjects extended past NODE_8 base 4,031. This supports a related gene cluster. It does not identify a host or a single chromosomal location.
 
-| Evidence in the retained reads | Left end | Right end |
+The longest PR6 alignment at E ≤ 0.01 was 78 bp with 74.4% identity. Only gene D, an ATPase, had significant translated matches, scattered around PR6. No read extending past either end linked NODE_8 to PR6.
+
+### What changed after recruiting against NODE_8
+
+The first search targeted NODE_3 and missed the outer flanks. Its NODE_8 graph edge had no links. We screened both full runs against both forms, retained **487 Nanopore reads and 2,304 Illumina pairs**, then ran hybrid SPAdes again.
+
+| Evidence | Left | Right |
 |---|---:|---:|
-| Closest primary Nanopore alignment stops short by | 326 bp | 467 bp |
-| Illumina reads reaching the terminal base | 1 | 1 |
-| Bases extending past the end in those reads | 0 | 0 |
+| New short reads with extra bases beyond the old edge | 19 | 14 |
+| Overhangs matching the new assembly exactly | 17 | 13 |
+| Nanopore reads with extra bases | 16 | 5 |
+| Additional sequence assembled | **480 bp** | **437 bp** |
 
-Both 150-bp reads align end to end and their mates fall inside NODE_8. **No retained read bridges either end.** Recruitment targeted NODE_3 and its matching long reads, so reads outside NODE_8 could have been missed. Testing that possibility requires recruiting against the two outer ends from the full runs.
+SPAdes returned **two pieces**. New NODE_2 matches original positions 1–3,012 exactly on the reverse strand. New NODE_1 matches positions 2,936–6,246 with substitutions at 6,088 and 6,109. The pieces share 77 bp, and NODE_1 also contains insertion sequence. Neither piece alone establishes a longer uninterrupted molecule. On remapping, 20 long and 18 short reads aligned across each old boundary. Two long reads link the left extension to the uninterrupted site.
+
+**End tests.** Neither end has an exact overlap with the other in either orientation. The only nonself BLASTN match among the 242 original contigs was 35 bp at positions 5,346–5,380. Across a simulated end-to-start junction, four Nanopore alignments reached just 4–12 bases onto the shorter side. No short read crossed it and no proper pair flanked it.
 
 ### Evidence for the insertion
+
+The table and linked junction file describe the original NODE_3 recruitment. The fresh scan also found 10 primary Nanopore alignments across the uninterrupted site and 17 exact short reads.
 
 | Junction | Nanopore reads reaching the NODE_3 interior | Exact Illumina reads |
 |---|---:|---:|
@@ -42,6 +55,8 @@ The 12 long reads counted here extend past the repeated ends into NODE_3 positio
 <details>
 <summary>Annotation, reconstruction and read counting</summary>
 
+For the second assembly, minimap2 2.26 (map-ont and sr) screened 11,139,186 Nanopore reads and 95,619,094 pairs. A hit by either mate retained the pair. We compared placements against the original 242 contigs plus the insertion candidate and circular PR6. We counted primary alignments at each outer edge with unaligned sequence beyond it. Hybrid SPAdes 4.3.0 used --only-assembler. We remapped to all 38 new contigs and tested circularity on midpoint-rotated NODE_8. The new and original assemblies have separate contig numbering.
+
 GeneMarkS-T 5.1 predicted coding sequences on both strands in prokaryotic mode with genetic code 11. We searched eight distinct protein sequences with HHsearch 3.2.0 against arCOG (ar18.ar14), then CDD (250308) for sequences without a qualifying arCOG hit. Assignments require probability ≥95% and E ≤0.001. E has a glutaredoxin-like domain match at residues 6–47. Neither F nor T had a qualifying hit in either database. The FASTA and gene table include each shared protein once per arrangement.
 
 The alignment shows one equivalent placement of the gap after NODE_8 base 2,936. Removing candidate bases 2,937–10,399 reproduces NODE_8 exactly. The boundaries below describe the source fragments, which share bases at the joins.
@@ -50,7 +65,7 @@ We compared NODE_3 with 242 hybrid SPAdes contigs using BLASTN on both strands (
 
 The first 132 bridge bases follow the reverse strand of hybrid NODE_4, adjacent to an 83-bp exact match to the end of NODE_3. We extended through SRR15988961 reads 5204914/1, 42484827/1 and reverse-complemented 5204914/2 with exact overlaps of 25, 18 and 64 bp. The last read overlaps the right flank by 34 bp.
 
-We remapped 308 [Nanopore reads](https://www.ncbi.nlm.nih.gov/sra/SRR15988950) and 318,758 Illumina pairs to all 242 hybrid contigs, including NODE_8, plus the candidate using minimap2 2.26 (map-ont and sr). These same reads informed reconstruction. The TSV counts primary alignments with aligned bases on both sides of each join. Left and uninterrupted reads must reach ≤2,927 and ≥2,937. Right reads must reach ≤10,398 and ≥10,402 to pass the three adjacent T bases. Bridge-start reads cross 9,957/9,958. A read can appear at two joins. Exact means a full read with zero edits or clipping. The outer-end comparison counts each primary alignment once across the two arrangements. The terminal reads are SRR15988961.46449318/2 (left) and SRR15988961.87544008/1 (right).
+We remapped 308 [Nanopore reads](https://www.ncbi.nlm.nih.gov/sra/SRR15988950) and 318,758 Illumina pairs to all 242 hybrid contigs, including NODE_8, plus the candidate using minimap2 2.26 (map-ont and sr). These same reads informed reconstruction. The TSV counts primary alignments with aligned bases on both sides of each join. Left and uninterrupted reads must reach ≤2,927 and ≥2,937. Right reads must reach ≤10,398 and ≥10,402 to pass the three adjacent T bases. Bridge-start reads cross 9,957/9,958. A read can appear at two joins. Exact means a full read with zero edits or clipping. The original outer-end comparison counts each primary alignment once across the two arrangements. The original terminal reads are SRR15988961.46449318/2 (left) and SRR15988961.87544008/1 (right).
 
 </details>
 
