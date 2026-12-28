@@ -4,6 +4,8 @@
 
 **Origin unresolved.** The uninterrupted NODE_8 has no convincing placement on the [PR6 chromosome](https://www.ncbi.nlm.nih.gov/nuccore/CP084167.1). Fresh reads extend both ends. They support a longer genomic region, with no evidence that the 6,246-bp sequence closes into a circle.
 
+[Download the joined NODE_8 FASTA without insertion](NODE_8_extended.fna) · Reconstruction preserving the original NODE_8 bases at both disagreements with the assembly graph.
+
 ![Aligned annotations of uninterrupted NODE_8 and the candidate insertion, with shared flanks A–F and inserted proteins T and R](NODE_8_genes.png)
 
 [NODE_8 without insertion](NODE_8_uninterrupted.fna) · [Both contigs](NODE_8_arrangements.fna) · [Proteins](NODE_8_proteins.faa) · [Gene annotations](NODE_8_genes.tsv) · [HHsearch hits](NODE_8_hits.tsv) · [Junction reads](junction_support.tsv) · [Combined HTML · download and open locally](NODE_3_read_map.html)
