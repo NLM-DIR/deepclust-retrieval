@@ -241,6 +241,202 @@
         ],
         "interpretation": "Local support for two arrangements. The insertion is not phased end to end. Host and mobility unresolved."
       },
+      "node_8_annotation": {
+        "files": [
+          "NODE_8_genes.tsv",
+          "NODE_8_hits.tsv",
+          "NODE_8_proteins.faa",
+          "NODE_8_genes.png"
+        ],
+        "input": "NODE_8_arrangements.fna",
+        "prediction": "GeneMarkS-T 5.1, --prok --gcode 11 --strand both",
+        "search": {
+          "tool": "HHsearch 3.2.0",
+          "arCOG": "ar18.ar14",
+          "CDD_fallback": "cdd.250308",
+          "probability_pct_min": 95,
+          "evalue_max": 0.001,
+          "distinct_arCOG_queries": 8,
+          "distinct_CDD_queries": 2,
+          "hit_rows_by_cds": 187
+        },
+        "predictions": {
+          "uninterrupted": 6,
+          "with_insertion": 8,
+          "identical_shared_proteins": 6,
+          "map_order": [
+            "ABCDEF",
+            "ABCDTREF"
+          ],
+          "labels": [
+            {
+              "map_label": "A",
+              "protein_id": "NODE_8_with_NODE_3_candidate_gene_7",
+              "length_aa": "140",
+              "assignment": "arCOG",
+              "family_id": "arCOG01803",
+              "probability_pct": "99.4",
+              "evalue": "3.8E-17"
+            },
+            {
+              "map_label": "B",
+              "protein_id": "NODE_8_with_NODE_3_candidate_gene_8",
+              "length_aa": "213",
+              "assignment": "arCOG",
+              "family_id": "arCOG06817",
+              "probability_pct": "99.8",
+              "evalue": "1.1E-24"
+            },
+            {
+              "map_label": "C",
+              "protein_id": "NODE_8_with_NODE_3_candidate_gene_9",
+              "length_aa": "267",
+              "assignment": "arCOG",
+              "family_id": "arCOG00169",
+              "probability_pct": "100.0",
+              "evalue": "5.5E-50"
+            },
+            {
+              "map_label": "D",
+              "protein_id": "NODE_8_with_NODE_3_candidate_gene_10",
+              "length_aa": "279",
+              "assignment": "arCOG",
+              "family_id": "arCOG00193",
+              "probability_pct": "100.0",
+              "evalue": "6.3E-79"
+            },
+            {
+              "map_label": "T",
+              "protein_id": "NODE_3_length_6932_cov_4.695259_1",
+              "length_aa": "2140",
+              "assignment": "unassigned",
+              "family_id": "",
+              "probability_pct": "",
+              "evalue": ""
+            },
+            {
+              "map_label": "R",
+              "protein_id": "NODE_8_with_NODE_3_candidate_gene_12",
+              "length_aa": "242",
+              "assignment": "arCOG",
+              "family_id": "arCOG03164",
+              "probability_pct": "100.0",
+              "evalue": "1.4E-37"
+            },
+            {
+              "map_label": "E",
+              "protein_id": "NODE_8_with_NODE_3_candidate_gene_13",
+              "length_aa": "306",
+              "assignment": "arCOG",
+              "family_id": "arCOG02607",
+              "probability_pct": "96.5",
+              "evalue": "1.1E-05"
+            },
+            {
+              "map_label": "F",
+              "protein_id": "NODE_8_with_NODE_3_candidate_gene_14",
+              "length_aa": "682",
+              "assignment": "unassigned",
+              "family_id": "",
+              "probability_pct": "",
+              "evalue": ""
+            }
+          ]
+        },
+        "coordinates": "1-based inclusive",
+        "alignment_gap_on_candidate": [
+          2937,
+          10399
+        ],
+        "target": {
+          "label": "T",
+          "candidate_cds": [
+            3125,
+            9547,
+            "-"
+          ],
+          "exact_original_protein": true
+        },
+        "putative_recombinase": {
+          "label": "R",
+          "candidate_cds": [
+            9589,
+            10317,
+            "-"
+          ],
+          "family": "arCOG03164",
+          "query_aa": [
+            1,
+            199
+          ],
+          "model_positions": [
+            4,
+            188
+          ],
+          "model_length": 204,
+          "aligned_columns": 185,
+          "previous_prediction_matches_aa": [
+            133,
+            242
+          ],
+          "uncertain_bridge_bases_in_cds": [
+            311,
+            340
+          ]
+        },
+        "outer_ends": {
+          "assembly": "hybrid SPAdes 4.3.0",
+          "edge": "200355",
+          "links_left_right": [
+            0,
+            0
+          ],
+          "graphs": [
+            "assembly_graph_after_simplification.gfa",
+            "assembly_graph_with_scaffolds.gfa"
+          ],
+          "read_set": "same retained reads and competitive mapping as node_8_arrangements.remap, primary alignments pooled across both forms",
+          "nearest_nanopore_distance_bp_left_right": [
+            326,
+            467
+          ],
+          "terminal_illumina_reads_left_right": [
+            1,
+            1
+          ],
+          "outside_bases_left_right": [
+            0,
+            0
+          ],
+          "left": {
+            "read": "SRR15988961.46449318/2",
+            "alignment": [
+              1,
+              150
+            ],
+            "mate": [
+              289,
+              438
+            ]
+          },
+          "right": {
+            "read": "SRR15988961.87544008/1",
+            "candidate_alignment": [
+              13560,
+              13709
+            ],
+            "candidate_mate": [
+              13076,
+              13225
+            ]
+          },
+          "partial_genes": [
+            "A",
+            "F"
+          ]
+        },
+        "interpretation": "Candidate mobile element. Neither mobility nor host established. No supported outward extension in the retained reads. The complete runs have not been screened against the new ends."
+      },
       "report": "reports/SRR15988961-NODE_3/README.md"
     },
     "asgard_genbank_unannotated_20261226": {

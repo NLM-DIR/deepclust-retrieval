@@ -1,0 +1,188 @@
+database	protein_id	family_id	rank	probability_pct	evalue	pvalue	score	ss	aligned_columns	query_start	query_end	model_start	model_end	model_length	passes_both	symbol	family_description	searched_as
+arCOG	NODE_8_uninterrupted_gene_1	arCOG01803	1	99.4	3.8E-17	2.9E-21	120.8	0.0	120	14	138	27	146	321	1	TauA	ABC-type nitrate/sulfonate/bicarbonate transport system, periplasmic component	NODE_8_uninterrupted_gene_1
+arCOG	NODE_8_uninterrupted_gene_2	arCOG06817	1	99.8	1.1E-24	8E-29	175.5	0.0	180	9	207	2	183	188	1	-	CopG/RHH family DNA binding protein	NODE_8_uninterrupted_gene_2
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00169	1	100.0	5.5E-50	4.2E-54	334.7	0.0	245	10	262	12	256	259	1	TauC	ABC-type nitrate/sulfonate/bicarbonate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00174	2	98.4	1E-10	7.9E-15	107.0	0.0	187	64	251	304	502	520	1	-	ABC-type anion transport system, duplicated permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00173	3	98.3	2E-10	1.5E-14	95.1	0.0	175	70	251	7	189	199	1	PhnE	ABC-type phosphate/phosphonate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00172	4	98.2	5E-10	3.8E-14	94.5	0.0	179	77	258	29	208	219	1	OpuBB	ABC-type proline/glycine betaine transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00170	5	98.2	8.1E-10	6.2E-14	95.5	0.0	157	62	220	84	240	278	1	ProW	ABC-type proline/glycine betaine transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00171	6	98.1	1.3E-09	9.7E-14	91.4	0.0	191	65	257	6	196	206	1	OpuBB	ABC-type proline/glycine betaine transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00174	7	97.8	1.2E-08	9.5E-13	93.1	0.0	184	66	249	7	202	520	1	-	ABC-type anion transport system, duplicated permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00164	8	97.3	2.8E-07	2.1E-11	76.9	0.0	123	73	195	55	195	262	1	CysU	ABC-type sulfate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00167	9	96.8	3.5E-06	2.7E-10	71.9	0.0	175	82	256	82	290	299	1	PstC	ABC-type phosphate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00748	10	96.7	4.1E-06	3.2E-10	69.7	0.0	160	52	212	64	230	291	1	DppC	ABC-type dipeptide/oligopeptide/nickel transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00168	11	96.7	4.2E-06	3.2E-10	70.9	0.0	117	81	198	71	201	283	1	PstA	ABC-type phosphate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00161	12	96.5	9.5E-06	7.2E-10	68.5	0.0	173	42	223	58	256	298	1	PotB	ABC-type spermidine/putrescine transport system, permease component I	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00749	13	96.5	1.2E-05	9.3E-10	71.1	0.0	162	89	257	273	451	459	1	DppC	ABC-type dipeptide/oligopeptide/nickel transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00162	14	96.4	1.4E-05	1.1E-09	66.4	0.0	172	28	206	29	210	269	1	PotC	ABC-type spermidine/putrescine transport system, permease component II	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00163	15	96.0	6E-05	4.5E-09	67.1	0.0	50	148	197	162	211	547	1	ThiP	ABC-type Fe3+ transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG01798	16	95.9	7.2E-05	5.5E-09	61.7	0.0	117	73	192	21	147	221	1	HisM	ABC-type amino acid transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00163	17	95.9	8.1E-05	6.2E-09	66.2	0.0	52	144	195	429	481	547	1	ThiP	ABC-type Fe3+ transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00159	18	95.4	0.00024	1.8E-08	58.6	0.0	136	65	204	71	216	282	1	UgpE	ABC-type sugar transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_3	arCOG00157	19	95.2	0.00034	2.6E-08	57.3	0.0	34	159	192	197	230	306	1	UgpA	ABC-type sugar transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00193	1	100.0	6.3E-79	4.8E-83	528.0	0.0	242	3	277	6	247	252	1	TauB	ABC-type nitrate/sulfonate/bicarbonate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00177	2	100.0	1.1E-54	8.5E-59	379.7	0.0	204	3	241	5	208	281	1	PotA	ABC-type spermidine/putrescine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00175	3	100.0	1.1E-53	8.2E-58	365.9	0.0	196	18	242	14	209	247	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00192	4	100.0	7.2E-49	5.5E-53	350.9	0.0	197	17	240	19	217	334	1	OpuBA	ABC-type proline/glycine betaine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00923	5	100.0	8.6E-49	6.6E-53	339.2	0.0	210	2	242	5	215	245	1	GlnQ	ABC-type polar amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00922	6	100.0	3.7E-48	2.8E-52	329.4	0.0	200	17	240	20	219	229	1	SalX	ABC-type antimicrobial peptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00196	7	100.0	7.8E-46	5.9E-50	319.2	0.0	195	18	241	15	209	313	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00231	8	100.0	3.1E-45	2.4E-49	318.3	0.0	197	17	241	18	224	254	1	PstB	ABC-type phosphate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00202	9	100.0	2.7E-44	2.1E-48	309.6	0.0	208	4	241	3	211	269	1	EcfA2	Energy-coupling factor transporter ATP-binding protein EcfA2	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00201	10	100.0	3E-44	2.3E-48	308.1	0.0	204	3	240	4	213	251	1	ZnuC	ABC-type Mn/Zn transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00180	11	100.0	8.7E-44	6.6E-48	306.5	0.0	190	22	240	15	204	231	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00191	12	100.0	1.3E-43	1E-47	321.3	0.0	199	18	239	42	240	398	1	ProV	ABC-type proline/glycine betaine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00185	13	100.0	2.8E-43	2.1E-47	317.7	0.0	196	18	241	267	463	493	1	GsiA	ABC-type glutathione transport system ATPase component, contains duplicated ATPase domain	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00185	14	100.0	1E-42	8E-47	313.9	0.0	210	4	241	4	219	493	1	GsiA	ABC-type glutathione transport system ATPase component, contains duplicated ATPase domain	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00194	15	100.0	1.1E-42	8.3E-47	287.2	0.0	197	7	242	9	205	223	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00184	16	100.0	3.6E-42	2.7E-46	304.8	0.0	200	17	240	28	231	326	1	AppF	ABC-type oligopeptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00198	17	100.0	3.4E-40	2.6E-44	282.8	0.0	208	4	241	3	212	256	1	FepC	ABC-type cobalamin/Fe3+-siderophores transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00206	18	100.0	9.1E-40	6.9E-44	282.7	0.0	200	4	241	6	214	254	1	PhnC	ABC-type phosphate/phosphonate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00203	19	100.0	1E-37	7.7E-42	273.1	0.0	209	4	241	5	215	275	1	EcfA2	Energy-coupling factor transporter ATP-binding protein EcfA2	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG02841	20	100.0	8.4E-37	6.4E-41	277.2	0.0	199	4	241	277	486	520	1	MdlB	ABC-type multidrug transport system, ATPase and permease component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00181	21	100.0	1.6E-35	1.2E-39	261.5	0.0	220	19	261	22	254	328	1	DppD	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00204	22	100.0	2.2E-35	1.6E-39	254.3	0.0	199	19	241	24	225	233	1	AppF	ABC-type oligopeptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00199	23	100.0	1.2E-34	8.9E-39	258.7	0.0	207	4	241	3	213	346	1	FepC	ABC-type cobalamin/Fe3+-siderophores transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00926	24	99.9	7.5E-34	5.7E-38	244.6	0.0	195	20	241	17	221	249	1	LivG	ABC-type branched-chain amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00924	25	99.9	1.3E-33	9.9E-38	241.4	0.0	195	18	242	15	210	234	1	LivF	ABC-type branched-chain amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00178	26	99.9	1.9E-33	1.5E-37	251.3	0.0	210	27	268	21	230	349	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00197	27	99.9	1.9E-33	1.5E-37	248.0	0.0	198	7	241	9	206	296	1	-	ABC-type uncharacterized transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00186	28	99.9	1.7E-29	1.3E-33	233.7	0.0	192	20	240	20	217	508	1	NupO	ABC-type guanosine uptake system NupNOPQ, ATPase component NupO	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00925	29	99.9	6.8E-29	5.2E-33	215.1	0.0	195	20	241	20	228	255	1	LivG	ABC-type branched-chain amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00182	30	99.9	7.7E-28	5.9E-32	213.3	0.0	218	20	260	22	251	314	1	DppD	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00210	31	99.9	1.8E-27	1.4E-31	205.2	0.0	189	14	242	38	226	247	1	TagH	ABC-type polysaccharide/polyol phosphate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG07874	32	99.9	2E-27	1.6E-31	205.1	0.0	195	17	252	21	219	245	1	DppF	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG05705	33	99.9	7.7E-27	5.9E-31	196.9	0.0	171	29	239	19	189	198	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00208	34	99.9	7.9E-27	6E-31	202.1	0.0	188	8	240	9	196	258	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00927	35	99.8	4.2E-26	3.2E-30	198.1	0.0	201	23	253	42	243	260	1	-	Uncharacterized ABC-type transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG05192	36	99.8	9.6E-26	7.3E-30	190.9	0.0	187	10	240	9	198	203	1	DppF	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00205	37	99.8	1.1E-24	8.3E-29	185.6	0.0	156	34	228	26	181	215	1	PotA	ABC-type spermidine/putrescine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00207	38	99.8	2.7E-24	2E-28	182.8	0.0	171	18	225	16	186	210	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG04236	39	99.8	2.3E-23	1.7E-27	178.7	0.0	205	17	251	13	229	242	1	SufC	Cysteine desulfurase activator ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00211	40	99.7	1.1E-22	8.3E-27	174.0	0.0	171	32	239	21	191	224	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00188	41	99.7	3.1E-22	2.3E-26	158.0	0.0	87	154	243	37	127	143	1	EcfA2	Energy-coupling factor transporter ATP-binding protein EcfA2	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG05270	42	99.7	1.4E-21	1.1E-25	170.3	0.0	196	17	240	22	227	268	1	ModF	ABC-type molybdenum transport system, ATPase component/photorepair protein PhrA	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00187	43	99.7	3.2E-21	2.4E-25	180.7	0.0	172	29	245	363	534	591	1	ABCE1	Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG05372	44	99.6	2.6E-20	1.9E-24	161.0	0.0	173	19	232	14	187	258	1	ZnuC	ABC-type Mn/Zn transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00183	45	99.4	6E-18	4.6E-22	149.4	0.0	200	14	241	21	225	314	1	DppD	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00187	46	99.4	9.7E-18	7.4E-22	157.0	0.0	192	30	244	97	290	591	1	ABCE1	Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00189	47	99.4	5E-17	3.8E-21	139.2	0.0	138	36	226	29	168	232	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00186	48	99.4	6.8E-17	5.2E-21	149.0	0.0	190	19	241	273	479	508	1	NupO	ABC-type guanosine uptake system NupNOPQ, ATPase component NupO	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG04297	49	99.3	3.6E-16	2.8E-20	146.3	0.0	179	17	234	433	616	635	1	-	ABC-type ATPase fused to a predicted acetyltransferase and Zn ribbon domain	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00195	50	99.2	1E-15	8E-20	129.9	0.0	157	36	244	27	183	219	1	PotA	ABC-type spermidine/putrescine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG04694	51	98.9	1.3E-13	1E-17	133.5	0.0	105	119	230	780	887	934	1	UvrA	Excinuclease ABC subunit A,  ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG03228	52	98.7	5.6E-12	4.3E-16	108.9	0.0	177	28	238	26	209	258	1	SalX	ABC-type antimicrobial peptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00368	53	97.9	7.4E-09	5.7E-13	94.3	0.0	85	158	244	767	855	865	1	SbcC	ATPase involved in DNA repair, SbcC	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG03239	54	97.7	2.7E-08	2E-12	81.6	0.0	71	161	232	205	275	322	1	-	ATPase, predicted component of PARIS/OLD/AbiL-like phage defense system	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00285	55	97.0	1.2E-06	9.2E-11	73.5	0.0	61	184	244	229	294	341	1	-	HerA helicase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG04694	56	96.8	3.7E-06	2.8E-10	81.2	0.0	108	119	228	427	544	934	1	UvrA	Excinuclease ABC subunit A,  ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG06724	57	96.1	4.3E-05	3.3E-09	64.9	0.0	70	162	236	137	208	246	1	-	Predicted ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00441	58	96.1	4.3E-05	3.3E-09	62.4	0.0	41	25	68	34	74	284	1	GvpN	MoxR-like ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG03242	59	95.9	7.8E-05	5.9E-09	50.4	0.0	21	33	53	25	45	51	1	RecF	Recombinational DNA repair ATPase RecF	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG03409	60	95.7	0.00012	9.2E-09	63.9	0.0	35	33	67	38	74	360	1	-	Predicted ATPase, AAA+ superfamily	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00368	61	95.7	0.00012	9.4E-09	66.0	0.0	22	31	52	22	43	865	1	SbcC	ATPase involved in DNA repair, SbcC	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG00417	62	95.3	0.00028	2.2E-08	56.3	0.0	48	22	69	13	61	227	1	RadB	RecA/RadA recombinase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG05410	63	95.3	0.00031	2.3E-08	62.6	0.0	75	153	228	294	370	388	1	AriA	Old/AbiL/PARIS defense system component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG05558	64	95.1	0.00039	2.9E-08	61.2	0.0	88	25	119	190	280	340	1	-	ATPase involved in pili biosynthesis	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG03241	65	95.0	0.00046	3.5E-08	59.3	0.0	88	158	248	266	355	387	1	-	ATPase AAA family, a component of Old/AbiL-like defense system	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG01037	66	95.0	0.00049	3.7E-08	54.5	0.0	21	34	54	2	22	179	1	Cmk	Cytidylate kinase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG01817	67	95.0	0.0005	3.8E-08	60.4	0.0	48	25	73	201	248	461	1	ArlI	ATPase involved in archaellum/pili biosynthesis	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG01746	68	94.7	0.0008	6.1E-08	60.6	0.0	156	30	243	259	428	457	0	-	Predicted ATPase of the ABC class	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_4	arCOG03167	69	94.6	0.00088	6.7E-08	55.5	0.0	47	24	70	29	78	430	0	-	ATPase, AAA+ superfamily fused to HTH and  PD-(DE)xK endonuclease domains	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_uninterrupted_gene_5	arCOG02607	1	96.5	1.1E-05	8.3E-10	58.6	0.0	42	6	47	4	45	86	1	GrxC	Glutaredoxin	NODE_8_uninterrupted_gene_5
+arCOG	NODE_8_uninterrupted_gene_5	arCOG01297	2	94.7	0.00079	6E-08	49.6	0.0	44	5	48	1	45	80	0	AhpF	Alkyl hydroperoxide reductase, large subunit	NODE_8_uninterrupted_gene_5
+arCOG	NODE_8_with_NODE_3_candidate_gene_7	arCOG01803	1	99.4	3.8E-17	2.9E-21	120.8	0.0	120	14	138	27	146	321	1	TauA	ABC-type nitrate/sulfonate/bicarbonate transport system, periplasmic component	NODE_8_uninterrupted_gene_1
+arCOG	NODE_8_with_NODE_3_candidate_gene_8	arCOG06817	1	99.8	1.1E-24	8E-29	175.5	0.0	180	9	207	2	183	188	1	-	CopG/RHH family DNA binding protein	NODE_8_uninterrupted_gene_2
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00169	1	100.0	5.5E-50	4.2E-54	334.7	0.0	245	10	262	12	256	259	1	TauC	ABC-type nitrate/sulfonate/bicarbonate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00174	2	98.4	1E-10	7.9E-15	107.0	0.0	187	64	251	304	502	520	1	-	ABC-type anion transport system, duplicated permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00173	3	98.3	2E-10	1.5E-14	95.1	0.0	175	70	251	7	189	199	1	PhnE	ABC-type phosphate/phosphonate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00172	4	98.2	5E-10	3.8E-14	94.5	0.0	179	77	258	29	208	219	1	OpuBB	ABC-type proline/glycine betaine transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00170	5	98.2	8.1E-10	6.2E-14	95.5	0.0	157	62	220	84	240	278	1	ProW	ABC-type proline/glycine betaine transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00171	6	98.1	1.3E-09	9.7E-14	91.4	0.0	191	65	257	6	196	206	1	OpuBB	ABC-type proline/glycine betaine transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00174	7	97.8	1.2E-08	9.5E-13	93.1	0.0	184	66	249	7	202	520	1	-	ABC-type anion transport system, duplicated permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00164	8	97.3	2.8E-07	2.1E-11	76.9	0.0	123	73	195	55	195	262	1	CysU	ABC-type sulfate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00167	9	96.8	3.5E-06	2.7E-10	71.9	0.0	175	82	256	82	290	299	1	PstC	ABC-type phosphate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00748	10	96.7	4.1E-06	3.2E-10	69.7	0.0	160	52	212	64	230	291	1	DppC	ABC-type dipeptide/oligopeptide/nickel transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00168	11	96.7	4.2E-06	3.2E-10	70.9	0.0	117	81	198	71	201	283	1	PstA	ABC-type phosphate transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00161	12	96.5	9.5E-06	7.2E-10	68.5	0.0	173	42	223	58	256	298	1	PotB	ABC-type spermidine/putrescine transport system, permease component I	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00749	13	96.5	1.2E-05	9.3E-10	71.1	0.0	162	89	257	273	451	459	1	DppC	ABC-type dipeptide/oligopeptide/nickel transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00162	14	96.4	1.4E-05	1.1E-09	66.4	0.0	172	28	206	29	210	269	1	PotC	ABC-type spermidine/putrescine transport system, permease component II	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00163	15	96.0	6E-05	4.5E-09	67.1	0.0	50	148	197	162	211	547	1	ThiP	ABC-type Fe3+ transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG01798	16	95.9	7.2E-05	5.5E-09	61.7	0.0	117	73	192	21	147	221	1	HisM	ABC-type amino acid transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00163	17	95.9	8.1E-05	6.2E-09	66.2	0.0	52	144	195	429	481	547	1	ThiP	ABC-type Fe3+ transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00159	18	95.4	0.00024	1.8E-08	58.6	0.0	136	65	204	71	216	282	1	UgpE	ABC-type sugar transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_9	arCOG00157	19	95.2	0.00034	2.6E-08	57.3	0.0	34	159	192	197	230	306	1	UgpA	ABC-type sugar transport system, permease component	NODE_8_uninterrupted_gene_3
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00193	1	100.0	6.3E-79	4.8E-83	528.0	0.0	242	3	277	6	247	252	1	TauB	ABC-type nitrate/sulfonate/bicarbonate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00177	2	100.0	1.1E-54	8.5E-59	379.7	0.0	204	3	241	5	208	281	1	PotA	ABC-type spermidine/putrescine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00175	3	100.0	1.1E-53	8.2E-58	365.9	0.0	196	18	242	14	209	247	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00192	4	100.0	7.2E-49	5.5E-53	350.9	0.0	197	17	240	19	217	334	1	OpuBA	ABC-type proline/glycine betaine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00923	5	100.0	8.6E-49	6.6E-53	339.2	0.0	210	2	242	5	215	245	1	GlnQ	ABC-type polar amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00922	6	100.0	3.7E-48	2.8E-52	329.4	0.0	200	17	240	20	219	229	1	SalX	ABC-type antimicrobial peptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00196	7	100.0	7.8E-46	5.9E-50	319.2	0.0	195	18	241	15	209	313	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00231	8	100.0	3.1E-45	2.4E-49	318.3	0.0	197	17	241	18	224	254	1	PstB	ABC-type phosphate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00202	9	100.0	2.7E-44	2.1E-48	309.6	0.0	208	4	241	3	211	269	1	EcfA2	Energy-coupling factor transporter ATP-binding protein EcfA2	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00201	10	100.0	3E-44	2.3E-48	308.1	0.0	204	3	240	4	213	251	1	ZnuC	ABC-type Mn/Zn transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00180	11	100.0	8.7E-44	6.6E-48	306.5	0.0	190	22	240	15	204	231	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00191	12	100.0	1.3E-43	1E-47	321.3	0.0	199	18	239	42	240	398	1	ProV	ABC-type proline/glycine betaine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00185	13	100.0	2.8E-43	2.1E-47	317.7	0.0	196	18	241	267	463	493	1	GsiA	ABC-type glutathione transport system ATPase component, contains duplicated ATPase domain	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00185	14	100.0	1E-42	8E-47	313.9	0.0	210	4	241	4	219	493	1	GsiA	ABC-type glutathione transport system ATPase component, contains duplicated ATPase domain	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00194	15	100.0	1.1E-42	8.3E-47	287.2	0.0	197	7	242	9	205	223	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00184	16	100.0	3.6E-42	2.7E-46	304.8	0.0	200	17	240	28	231	326	1	AppF	ABC-type oligopeptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00198	17	100.0	3.4E-40	2.6E-44	282.8	0.0	208	4	241	3	212	256	1	FepC	ABC-type cobalamin/Fe3+-siderophores transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00206	18	100.0	9.1E-40	6.9E-44	282.7	0.0	200	4	241	6	214	254	1	PhnC	ABC-type phosphate/phosphonate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00203	19	100.0	1E-37	7.7E-42	273.1	0.0	209	4	241	5	215	275	1	EcfA2	Energy-coupling factor transporter ATP-binding protein EcfA2	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG02841	20	100.0	8.4E-37	6.4E-41	277.2	0.0	199	4	241	277	486	520	1	MdlB	ABC-type multidrug transport system, ATPase and permease component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00181	21	100.0	1.6E-35	1.2E-39	261.5	0.0	220	19	261	22	254	328	1	DppD	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00204	22	100.0	2.2E-35	1.6E-39	254.3	0.0	199	19	241	24	225	233	1	AppF	ABC-type oligopeptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00199	23	100.0	1.2E-34	8.9E-39	258.7	0.0	207	4	241	3	213	346	1	FepC	ABC-type cobalamin/Fe3+-siderophores transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00926	24	99.9	7.5E-34	5.7E-38	244.6	0.0	195	20	241	17	221	249	1	LivG	ABC-type branched-chain amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00924	25	99.9	1.3E-33	9.9E-38	241.4	0.0	195	18	242	15	210	234	1	LivF	ABC-type branched-chain amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00178	26	99.9	1.9E-33	1.5E-37	251.3	0.0	210	27	268	21	230	349	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00197	27	99.9	1.9E-33	1.5E-37	248.0	0.0	198	7	241	9	206	296	1	-	ABC-type uncharacterized transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00186	28	99.9	1.7E-29	1.3E-33	233.7	0.0	192	20	240	20	217	508	1	NupO	ABC-type guanosine uptake system NupNOPQ, ATPase component NupO	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00925	29	99.9	6.8E-29	5.2E-33	215.1	0.0	195	20	241	20	228	255	1	LivG	ABC-type branched-chain amino acid transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00182	30	99.9	7.7E-28	5.9E-32	213.3	0.0	218	20	260	22	251	314	1	DppD	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00210	31	99.9	1.8E-27	1.4E-31	205.2	0.0	189	14	242	38	226	247	1	TagH	ABC-type polysaccharide/polyol phosphate transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG07874	32	99.9	2E-27	1.6E-31	205.1	0.0	195	17	252	21	219	245	1	DppF	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG05705	33	99.9	7.7E-27	5.9E-31	196.9	0.0	171	29	239	19	189	198	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00208	34	99.9	7.9E-27	6E-31	202.1	0.0	188	8	240	9	196	258	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00927	35	99.8	4.2E-26	3.2E-30	198.1	0.0	201	23	253	42	243	260	1	-	Uncharacterized ABC-type transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG05192	36	99.8	9.6E-26	7.3E-30	190.9	0.0	187	10	240	9	198	203	1	DppF	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00205	37	99.8	1.1E-24	8.3E-29	185.6	0.0	156	34	228	26	181	215	1	PotA	ABC-type spermidine/putrescine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00207	38	99.8	2.7E-24	2E-28	182.8	0.0	171	18	225	16	186	210	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG04236	39	99.8	2.3E-23	1.7E-27	178.7	0.0	205	17	251	13	229	242	1	SufC	Cysteine desulfurase activator ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00211	40	99.7	1.1E-22	8.3E-27	174.0	0.0	171	32	239	21	191	224	1	MalK	ABC-type sugar transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00188	41	99.7	3.1E-22	2.3E-26	158.0	0.0	87	154	243	37	127	143	1	EcfA2	Energy-coupling factor transporter ATP-binding protein EcfA2	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG05270	42	99.7	1.4E-21	1.1E-25	170.3	0.0	196	17	240	22	227	268	1	ModF	ABC-type molybdenum transport system, ATPase component/photorepair protein PhrA	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00187	43	99.7	3.2E-21	2.4E-25	180.7	0.0	172	29	245	363	534	591	1	ABCE1	Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG05372	44	99.6	2.6E-20	1.9E-24	161.0	0.0	173	19	232	14	187	258	1	ZnuC	ABC-type Mn/Zn transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00183	45	99.4	6E-18	4.6E-22	149.4	0.0	200	14	241	21	225	314	1	DppD	ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00187	46	99.4	9.7E-18	7.4E-22	157.0	0.0	192	30	244	97	290	591	1	ABCE1	Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00189	47	99.4	5E-17	3.8E-21	139.2	0.0	138	36	226	29	168	232	1	CcmA	ABC-type multidrug transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00186	48	99.4	6.8E-17	5.2E-21	149.0	0.0	190	19	241	273	479	508	1	NupO	ABC-type guanosine uptake system NupNOPQ, ATPase component NupO	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG04297	49	99.3	3.6E-16	2.8E-20	146.3	0.0	179	17	234	433	616	635	1	-	ABC-type ATPase fused to a predicted acetyltransferase and Zn ribbon domain	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00195	50	99.2	1E-15	8E-20	129.9	0.0	157	36	244	27	183	219	1	PotA	ABC-type spermidine/putrescine transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG04694	51	98.9	1.3E-13	1E-17	133.5	0.0	105	119	230	780	887	934	1	UvrA	Excinuclease ABC subunit A,  ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG03228	52	98.7	5.6E-12	4.3E-16	108.9	0.0	177	28	238	26	209	258	1	SalX	ABC-type antimicrobial peptide transport system, ATPase component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00368	53	97.9	7.4E-09	5.7E-13	94.3	0.0	85	158	244	767	855	865	1	SbcC	ATPase involved in DNA repair, SbcC	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG03239	54	97.7	2.7E-08	2E-12	81.6	0.0	71	161	232	205	275	322	1	-	ATPase, predicted component of PARIS/OLD/AbiL-like phage defense system	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00285	55	97.0	1.2E-06	9.2E-11	73.5	0.0	61	184	244	229	294	341	1	-	HerA helicase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG04694	56	96.8	3.7E-06	2.8E-10	81.2	0.0	108	119	228	427	544	934	1	UvrA	Excinuclease ABC subunit A,  ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG06724	57	96.1	4.3E-05	3.3E-09	64.9	0.0	70	162	236	137	208	246	1	-	Predicted ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00441	58	96.1	4.3E-05	3.3E-09	62.4	0.0	41	25	68	34	74	284	1	GvpN	MoxR-like ATPase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG03242	59	95.9	7.8E-05	5.9E-09	50.4	0.0	21	33	53	25	45	51	1	RecF	Recombinational DNA repair ATPase RecF	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG03409	60	95.7	0.00012	9.2E-09	63.9	0.0	35	33	67	38	74	360	1	-	Predicted ATPase, AAA+ superfamily	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00368	61	95.7	0.00012	9.4E-09	66.0	0.0	22	31	52	22	43	865	1	SbcC	ATPase involved in DNA repair, SbcC	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG00417	62	95.3	0.00028	2.2E-08	56.3	0.0	48	22	69	13	61	227	1	RadB	RecA/RadA recombinase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG05410	63	95.3	0.00031	2.3E-08	62.6	0.0	75	153	228	294	370	388	1	AriA	Old/AbiL/PARIS defense system component	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG05558	64	95.1	0.00039	2.9E-08	61.2	0.0	88	25	119	190	280	340	1	-	ATPase involved in pili biosynthesis	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG03241	65	95.0	0.00046	3.5E-08	59.3	0.0	88	158	248	266	355	387	1	-	ATPase AAA family, a component of Old/AbiL-like defense system	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG01037	66	95.0	0.00049	3.7E-08	54.5	0.0	21	34	54	2	22	179	1	Cmk	Cytidylate kinase	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG01817	67	95.0	0.0005	3.8E-08	60.4	0.0	48	25	73	201	248	461	1	ArlI	ATPase involved in archaellum/pili biosynthesis	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG01746	68	94.7	0.0008	6.1E-08	60.6	0.0	156	30	243	259	428	457	0	-	Predicted ATPase of the ABC class	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_10	arCOG03167	69	94.6	0.00088	6.7E-08	55.5	0.0	47	24	70	29	78	430	0	-	ATPase, AAA+ superfamily fused to HTH and  PD-(DE)xK endonuclease domains	NODE_8_uninterrupted_gene_4
+arCOG	NODE_8_with_NODE_3_candidate_gene_12	arCOG03164	1	100.0	1.4E-37	1.1E-41	259.8	0.0	185	1	199	4	188	204	1	-	Site-specific integrase-resolvase	NODE_8_with_NODE_3_candidate_gene_12
+arCOG	NODE_8_with_NODE_3_candidate_gene_12	arCOG03162	2	97.7	2E-08	1.5E-12	78.2	0.0	123	64	192	3	133	218	1	PinR	Site-specific recombinase, DNA invertase Pin homolog	NODE_8_with_NODE_3_candidate_gene_12
+arCOG	NODE_8_with_NODE_3_candidate_gene_12	arCOG14937	3	97.2	5.4E-07	4.1E-11	69.6	0.0	46	2	47	6	53	126	1	-	Transcriptional regulator, MerR HTH family	NODE_8_with_NODE_3_candidate_gene_12
+arCOG	NODE_8_with_NODE_3_candidate_gene_13	arCOG02607	1	96.5	1.1E-05	8.3E-10	58.6	0.0	42	6	47	4	45	86	1	GrxC	Glutaredoxin	NODE_8_uninterrupted_gene_5
+arCOG	NODE_8_with_NODE_3_candidate_gene_13	arCOG01297	2	94.7	0.00079	6E-08	49.6	0.0	44	5	48	1	45	80	0	AhpF	Alkyl hydroperoxide reductase, large subunit	NODE_8_uninterrupted_gene_5
