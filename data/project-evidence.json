@@ -53,6 +53,57 @@
           "arCOG": 1
         }
       },
+      "hybrid_followup": {
+        "nanopore_run": "SRR15988950",
+        "illumina_run": "SRR15988961",
+        "nanopore_scanned": 11139186,
+        "nanopore_recruited": 308,
+        "illumina_pairs_scanned": 95619094,
+        "illumina_pairs_recruited": 318758,
+        "illumina_pairs_direct_in_combined_search": 390,
+        "illumina_pairs_remapped_to_node_alone": 1171,
+        "cds_bp": 6423,
+        "cds_covered_bp": {
+          "nanopore": 6422,
+          "illumina": 6423
+        },
+        "nanopore_spanning_cds": 0,
+        "nanopore_median_depth": {
+          "cds": 6,
+          "positions_6621_7030": 171
+        },
+        "pr6": "CP084167.1",
+        "node_pairs_also_on_pr6": 0,
+        "nanopore_split_read": "SRR15988950.6787628/1",
+        "node_interval": [
+          4414,
+          4588
+        ],
+        "pr6_interval": [
+          2445027,
+          2446364
+        ],
+        "proper_pairs_flanking_circular_join": 0,
+        "hybrid_spades": "4.3.0",
+        "hybrid_contig": "NODE_7_length_6733_cov_5.054087",
+        "aligned_node_interval": [
+          50,
+          6781
+        ],
+        "substitutions": 8,
+        "inserted_bp": 1,
+        "protein_difference": "G2140R",
+        "position_203": {
+          "illumina": {
+            "C": 89,
+            "T": 17
+          },
+          "nanopore": {
+            "C": 77,
+            "T": 2
+          }
+        }
+      },
       "report": "reports/SRR15988961-NODE_3/README.md"
     },
     "asgard_genbank_unannotated_20261226": {
