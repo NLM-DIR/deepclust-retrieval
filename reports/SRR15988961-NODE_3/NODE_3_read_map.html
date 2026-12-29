@@ -17,23 +17,765 @@ summary{font-weight:600;color:#245775}details{margin-top:8px}pre{margin:4px 0;fo
 #dna{font:14px/1.65 ui-monospace,monospace;overflow:hidden;white-space:pre;padding:7px 0;border-block:1px solid #e0e7eb}
 #dna span{cursor:crosshair}mark{background:#ffdf8a;color:#172e3b}footer{padding:0 12px 10px}
 @media(max-width:680px){header,section{padding:12px}main{margin:8px auto}#dna{font-size:12px}#range{flex-basis:100%}.bar{gap:5px}}
-</style>
+#proteins{scroll-margin-top:20px}.annotate{font-weight:650;color:#006759;font-size:15px;display:inline-block;margin-top:10px}.proteinlist{columns:2;column-gap:28px;margin-top:10px}.protein{break-inside:avoid;border-top:1px solid #e2e9ed;margin:0}.protein summary{display:grid;grid-template-columns:25px 1fr 54px 86px;gap:5px;align-items:center;font-weight:500;color:#153849;line-height:1.25;padding:5px 1px}.protein summary:hover,.protein[open]{background:#eff8f6}.protein b,.protein code{color:#00675c}.protein code,.protein small{text-align:right;font-size:12px}.protein.none :is(span,b,code){color:#607782}.protein.CDD :is(b,code){color:#6656a4}.protein pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:240px}.proteinlist{column-fill:balance}.protein:nth-child(14){break-before:column}@media(max-width:990px){.protein:nth-child(14){break-before:auto}}#cds g:hover path{stroke:#172d38;stroke-width:2px}@media(max-width:990px){.proteinlist{columns:1}}@media(max-width:540px){.protein summary{grid-template-columns:22px 1fr 48px 73px;font-size:12px}.protein code{font-size:10px}}</style>
 <main>
 <header><div class="eyebrow">NODE_8 &nbsp; / &nbsp; TARGETED HYBRID ASSEMBLY &nbsp; / &nbsp; ROUND 2</div>
 <h1>NODE_8 reached 22,773 bp. Both ends remain open.</h1>
-<p>The assembly gained <b>5,773 bp on the left</b> and <b>3,752 bp on the right</b>. Neither tip has an outgoing continuation in the assembly graph. Nanopore reads extend past both tips, but no mapped short read crosses either tip. Of 9,525 added bases, 472 have weak long-read support.</p></header>
+<p>The assembly gained <b>5,773 bp on the left</b> and <b>3,752 bp on the right</b>. Neither tip has an outgoing continuation in the assembly graph. Nanopore reads extend past both tips, but no mapped short read crosses either tip. Of 9,525 added bases, 472 have weak long-read support.</p><a class="annotate" href="#proteins">View all 25 protein annotations ↓</a></header>
 <section><h2>Where does NODE_8 continue?</h2>
 <div class="scroll" id="graph"><svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="NODE_8 assembly graph" viewBox="0 0 1080 420" width="1080" style="min-width:820px"><text x="16" y="22" text-anchor="start" fill="#526c7a" font-size="12" font-weight="700">ALTERNATIVE PATHS ENTERING NODE_8</text><text x="16" y="325" text-anchor="start" fill="#526c7a" font-size="12" font-weight="700">ALTERNATIVE PATHS LEAVING NODE_8</text><text x="1065" y="22" text-anchor="end" fill="#00695f" font-size="14" font-weight="700">SPAdes path in teal    →    22,773 bp</text><rect x="10" y="186" width="1060" height="38" rx="7" fill="#e4f3ef"/><g role="button" tabindex="0" aria-label="1125- → 2709-   ·   3 long / 13 short" data-id="l0"><title>1125- → 2709-   ·   3 long / 13 short</title><path d="M526 205 L578 269" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M526 205 L578 269" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="1125- → 3259-   ·   5 long / 34 short" data-id="l1"><title>1125- → 3259-   ·   5 long / 34 short</title><path d="M526 205 L596 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M526 205 L596 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="1657- → 3433+   ·   0 long / 8 short" data-id="l2"><title>1657- → 3433+   ·   0 long / 8 short</title><path d="M974 241 L1040 205" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M974 241 L1040 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="1827- → 551-   ·   0 long / 9 short" data-id="l3"><title>1827- → 551-   ·   0 long / 9 short</title><path d="M790 205 L850 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M790 205 L850 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="1881- → 3137+   ·   2 long / 24 short" data-id="l4"><title>1881- → 3137+   ·   2 long / 24 short</title><path d="M660 205 L727 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M660 205 L727 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="2467- → 1125-   ·   3 long / 25 short" data-id="l5"><title>2467- → 1125-   ·   3 long / 25 short</title><path d="M456 144 L526 205" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M456 144 L526 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="2515+ → 4104-   ·   0 long / 11 short" data-id="l6"><title>2515+ → 4104-   ·   0 long / 11 short</title><path d="M69 161 L143 205" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M69 161 L143 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="2639+ → 3558+   ·   0 long / 7 short" data-id="l7"><title>2639+ → 3558+   ·   0 long / 7 short</title><path d="M641 300 L698 300" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M641 300 L698 300" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="2717- → 2849-   ·   0 long / 7 short" data-id="l8"><title>2717- → 2849-   ·   0 long / 7 short</title><path d="M885 269 L952 276" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M885 269 L952 276" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="2717- → 3550-   ·   0 long / 16 short" data-id="l9"><title>2717- → 3550-   ·   0 long / 16 short</title><path d="M885 269 L952 315" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M885 269 L952 315" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="2849- → 2567-   ·   1 long / 16 short" data-id="l10"><title>2849- → 2567-   ·   1 long / 16 short</title><path d="M952 276 L1037 276" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M952 276 L1037 276" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="2973+ → 3684-   ·   2 long / 5 short" data-id="l11"><title>2973+ → 3684-   ·   2 long / 5 short</title><path d="M33 56 L95 74" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M33 56 L95 74" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3039+ → 3037+   ·   0 long / 12 short" data-id="l12"><title>3039+ → 3037+   ·   0 long / 12 short</title><path d="M351 263 L418 263" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M351 263 L418 263" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3039+ → 3169-   ·   3 long / 13 short" data-id="l13"><title>3039+ → 3169-   ·   3 long / 13 short</title><path d="M351 263 L418 306" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M351 263 L418 306" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3137+ → 1827-   ·   0 long / 14 short" data-id="l14"><title>3137+ → 1827-   ·   0 long / 14 short</title><path d="M727 205 L790 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M727 205 L790 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3137+ → 3309-   ·   3 long / 12 short" data-id="l15"><title>3137+ → 3309-   ·   3 long / 12 short</title><path d="M727 205 L768 252" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M727 205 L768 252" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3197+ → 3137+   ·   5 long / 12 short" data-id="l16"><title>3197+ → 3137+   ·   5 long / 12 short</title><path d="M630 156 L727 205" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M630 156 L727 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3219+ → 3197+   ·   2 long / 4 short" data-id="l17"><title>3219+ → 3197+   ·   2 long / 4 short</title><path d="M486 95 L630 156" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M486 95 L630 156" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3219+ → 3562+   ·   0 long / 1 short" data-id="l18"><title>3219+ → 3562+   ·   0 long / 1 short</title><path d="M486 95 L543 87" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M486 95 L543 87" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3237+ → 3874+   ·   1 long / 18 short" data-id="l19"><title>3237+ → 3874+   ·   1 long / 18 short</title><path d="M265 142 L309 205" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M265 142 L309 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3259- → 1881-   ·   3 long / 19 short" data-id="l20"><title>3259- → 1881-   ·   3 long / 19 short</title><path d="M596 205 L660 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M596 205 L660 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3259- → 2639+   ·   3 long / 14 short" data-id="l21"><title>3259- → 2639+   ·   3 long / 14 short</title><path d="M596 205 L641 300" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M596 205 L641 300" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3309- → 4062+   ·   0 long / 13 short" data-id="l22"><title>3309- → 4062+   ·   0 long / 13 short</title><path d="M768 252 L829 252" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M768 252 L829 252" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3347+ → 3433+   ·   0 long / 1 short" data-id="l23"><title>3347+ → 3433+   ·   0 long / 1 short</title><path d="M975 205 L1040 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M975 205 L1040 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3359+ → 3950+   ·   1 long / 3 short" data-id="l24"><title>3359+ → 3950+   ·   1 long / 3 short</title><path d="M546 50 L606 50" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M546 50 L606 50" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3407+ → 3916-   ·   2 long / 15 short" data-id="l25"><title>3407+ → 3916-   ·   2 long / 15 short</title><path d="M151 74 L206 95" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M151 74 L206 95" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3465- → 3940+   ·   6 long / 27 short" data-id="l26"><title>3465- → 3940+   ·   6 long / 27 short</title><path d="M603 87 L668 70" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M603 87 L668 70" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3469- → 2467-   ·   0 long / 9 short" data-id="l27"><title>3469- → 2467-   ·   0 long / 9 short</title><path d="M381 144 L456 144" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M381 144 L456 144" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3550- → 1243-   ·   1 long / 13 short" data-id="l28"><title>3550- → 1243-   ·   1 long / 13 short</title><path d="M952 315 L1037 315" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M952 315 L1037 315" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3558+ → 4112-   ·   0 long / 31 short" data-id="l29"><title>3558+ → 4112-   ·   0 long / 31 short</title><path d="M698 300 L758 300" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M698 300 L758 300" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3562+ → 3465-   ·   3 long / 24 short" data-id="l30"><title>3562+ → 3465-   ·   3 long / 24 short</title><path d="M543 87 L603 87" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M543 87 L603 87" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3684- → 3407+   ·   3 long / 4 short" data-id="l31"><title>3684- → 3407+   ·   3 long / 4 short</title><path d="M95 74 L151 74" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M95 74 L151 74" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3690- → 3684-   ·   2 long / 12 short" data-id="l32"><title>3690- → 3684-   ·   2 long / 12 short</title><path d="M33 89 L95 74" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M33 89 L95 74" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3702- → 2251+   ·   0 long / 18 short" data-id="l33"><title>3702- → 2251+   ·   0 long / 18 short</title><path d="M382 205 L485 235" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M382 205 L485 235" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3702- → 3802-   ·   1 long / 5 short" data-id="l34"><title>3702- → 3802-   ·   1 long / 5 short</title><path d="M382 205 L455 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M382 205 L455 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3790+ → 1657-   ·   1 long / 8 short" data-id="l35"><title>3790+ → 1657-   ·   1 long / 8 short</title><path d="M908 205 L974 241" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M908 205 L974 241" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3790+ → 3347+   ·   1 long / 3 short" data-id="l36"><title>3790+ → 3347+   ·   1 long / 3 short</title><path d="M908 205 L975 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M908 205 L975 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3802- → 1125-   ·   2 long / 17 short" data-id="l37"><title>3802- → 1125-   ·   2 long / 17 short</title><path d="M455 205 L526 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M455 205 L526 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3874+ → 3039+   ·   0 long / 24 short" data-id="l38"><title>3874+ → 3039+   ·   0 long / 24 short</title><path d="M309 205 L351 263" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M309 205 L351 263" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3874+ → 3702-   ·   2 long / 34 short" data-id="l39"><title>3874+ → 3702-   ·   2 long / 34 short</title><path d="M309 205 L382 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M309 205 L382 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3916- → 3237+   ·   1 long / 15 short" data-id="l40"><title>3916- → 3237+   ·   1 long / 15 short</title><path d="M206 95 L265 142" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M206 95 L265 142" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3940+ → 3946+   ·   4 long / 28 short" data-id="l41"><title>3940+ → 3946+   ·   4 long / 28 short</title><path d="M668 70 L737 70" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M668 70 L737 70" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3946+ → 3952+   ·   1 long / 19 short" data-id="l42"><title>3946+ → 3952+   ·   1 long / 19 short</title><path d="M737 70 L801 135" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M737 70 L801 135" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3950+ → 3940+   ·   0 long / 1 short" data-id="l43"><title>3950+ → 3940+   ·   0 long / 1 short</title><path d="M606 50 L668 70" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M606 50 L668 70" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3952+ → 551-   ·   1 long / 30 short" data-id="l44"><title>3952+ → 551-   ·   1 long / 30 short</title><path d="M801 135 L850 205" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M801 135 L850 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="3976- → 4104-   ·   0 long / 7 short" data-id="l45"><title>3976- → 4104-   ·   0 long / 7 short</title><path d="M40 205 L143 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M40 205 L143 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="4050- → 3916-   ·   1 long / 18 short" data-id="l46"><title>4050- → 3916-   ·   1 long / 18 short</title><path d="M150 120 L206 95" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M150 120 L206 95" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="4102- → 4050-   ·   1 long / 8 short" data-id="l47"><title>4102- → 4050-   ·   1 long / 8 short</title><path d="M90 120 L150 120" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M90 120 L150 120" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="4104- → 3874+   ·   0 long / 40 short" data-id="l48"><title>4104- → 3874+   ·   0 long / 40 short</title><path d="M143 205 L309 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M143 205 L309 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="4112- → 4079-   ·   1 long / 11 short" data-id="l49"><title>4112- → 4079-   ·   1 long / 11 short</title><path d="M758 300 L817 300" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M758 300 L817 300" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="551- → 2717-   ·   1 long / 31 short" data-id="l50"><title>551- → 2717-   ·   1 long / 31 short</title><path d="M850 205 L885 269" stroke="#7893a1" stroke-width="3" stroke-dasharray="none"/><path d="M850 205 L885 269" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="551- → 3790+   ·   0 long / 9 short" data-id="l51"><title>551- → 3790+   ·   0 long / 9 short</title><path d="M850 205 L908 205" stroke="#08766b" stroke-width="3" stroke-dasharray="none"/><path d="M850 205 L908 205" stroke="transparent" stroke-width="15" stroke-dasharray="none"/></g><g role="button" tabindex="0" aria-label="1125-   ·   85 bp    ·   44.62×    ·   8 long / 51 short" data-id="n1125-"><title>1125-   ·   85 bp    ·   44.62×    ·   8 long / 51 short</title><rect x="505" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="526" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">8</text></g><g role="button" tabindex="0" aria-label="1243-   ·   516 bp    ·   5.33×    ·   18 long / 38 short" data-id="n1243-"><title>1243-   ·   516 bp    ·   5.33×    ·   18 long / 38 short</title><rect x="1016" y="304" width="42" height="22" rx="6" fill="#e3edf3"/><text x="1037" y="319" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">439</text></g><g role="button" tabindex="0" aria-label="1657-   ·   149 bp    ·   6.39×    ·   1 long / 16 short" data-id="n1657-"><title>1657-   ·   149 bp    ·   6.39×    ·   1 long / 16 short</title><rect x="953" y="230" width="42" height="22" rx="6" fill="#e3edf3"/><text x="974" y="245" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">72</text></g><g role="button" tabindex="0" aria-label="1827-   ·   93 bp    ·   12.31×    ·   0 long / 15 short" data-id="n1827-"><title>1827-   ·   93 bp    ·   12.31×    ·   0 long / 15 short</title><rect x="769" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="790" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">16</text></g><g role="button" tabindex="0" aria-label="1881-   ·   94 bp    ·   22.24×    ·   3 long / 24 short" data-id="n1881-"><title>1881-   ·   94 bp    ·   22.24×    ·   3 long / 24 short</title><rect x="639" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="660" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">17</text></g><g role="button" tabindex="0" aria-label="2251+   ·   398 bp    ·   5.83×    ·   6 long / 35 short" data-id="n2251+"><title>2251+   ·   398 bp    ·   5.83×    ·   6 long / 35 short</title><rect x="464" y="224" width="42" height="22" rx="6" fill="#e3edf3"/><text x="485" y="239" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">321</text></g><g role="button" tabindex="0" aria-label="2467-   ·   144 bp    ·   19.78×    ·   6 long / 33 short" data-id="n2467-"><title>2467-   ·   144 bp    ·   19.78×    ·   6 long / 33 short</title><rect x="435" y="133" width="42" height="22" rx="6" fill="#e3edf3"/><text x="456" y="148" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">67</text></g><g role="button" tabindex="0" aria-label="2515+   ·   352 bp    ·   6.1×    ·   5 long / 29 short" data-id="n2515+"><title>2515+   ·   352 bp    ·   6.1×    ·   5 long / 29 short</title><rect x="48" y="150" width="42" height="22" rx="6" fill="#e3edf3"/><text x="69" y="165" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">275</text></g><g role="button" tabindex="0" aria-label="2567-   ·   485 bp    ·   5.17×    ·   14 long / 39 short" data-id="n2567-"><title>2567-   ·   485 bp    ·   5.17×    ·   14 long / 39 short</title><rect x="1016" y="265" width="42" height="22" rx="6" fill="#e3edf3"/><text x="1037" y="280" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">408</text></g><g role="button" tabindex="0" aria-label="2639+   ·   161 bp    ·   10.26×    ·   6 long / 22 short" data-id="n2639+"><title>2639+   ·   161 bp    ·   10.26×    ·   6 long / 22 short</title><rect x="620" y="289" width="42" height="22" rx="6" fill="#e3edf3"/><text x="641" y="304" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">84</text></g><g role="button" tabindex="0" aria-label="2709-   ·   626 bp    ·   5.14×    ·   9 long / 48 short" data-id="n2709-"><title>2709-   ·   626 bp    ·   5.14×    ·   9 long / 48 short</title><rect x="557" y="258" width="42" height="22" rx="6" fill="#e3edf3"/><text x="578" y="273" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">549</text></g><g role="button" tabindex="0" aria-label="2717-   ·   153 bp    ·   29.2×    ·   2 long / 57 short" data-id="n2717-"><title>2717-   ·   153 bp    ·   29.2×    ·   2 long / 57 short</title><rect x="864" y="258" width="42" height="22" rx="6" fill="#e3edf3"/><text x="885" y="273" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">76</text></g><g role="button" tabindex="0" aria-label="2849-   ·   108 bp    ·   10.97×    ·   1 long / 17 short" data-id="n2849-"><title>2849-   ·   108 bp    ·   10.97×    ·   1 long / 17 short</title><rect x="931" y="265" width="42" height="22" rx="6" fill="#e3edf3"/><text x="952" y="280" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">31</text></g><g role="button" tabindex="0" aria-label="2973+   ·   356 bp    ·   5.23×    ·   8 long / 24 short" data-id="n2973+"><title>2973+   ·   356 bp    ·   5.23×    ·   8 long / 24 short</title><rect x="12" y="45" width="42" height="22" rx="6" fill="#e3edf3"/><text x="33" y="60" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">279</text></g><g role="button" tabindex="0" aria-label="3037+   ·   354 bp    ·   5.09×    ·   4 long / 26 short" data-id="n3037+"><title>3037+   ·   354 bp    ·   5.09×    ·   4 long / 26 short</title><rect x="397" y="252" width="42" height="22" rx="6" fill="#e3edf3"/><text x="418" y="267" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">277</text></g><g role="button" tabindex="0" aria-label="3039+   ·   131 bp    ·   25.81×    ·   7 long / 46 short" data-id="n3039+"><title>3039+   ·   131 bp    ·   25.81×    ·   7 long / 46 short</title><rect x="330" y="252" width="42" height="22" rx="6" fill="#e3edf3"/><text x="351" y="267" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">54</text></g><g role="button" tabindex="0" aria-label="3137+   ·   97 bp    ·   26.15×    ·   7 long / 44 short" data-id="n3137+"><title>3137+   ·   97 bp    ·   26.15×    ·   7 long / 44 short</title><rect x="706" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="727" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">20</text></g><g role="button" tabindex="0" aria-label="3169-   ·   392 bp    ·   5.03×    ·   5 long / 30 short" data-id="n3169-"><title>3169-   ·   392 bp    ·   5.03×    ·   5 long / 30 short</title><rect x="397" y="295" width="42" height="22" rx="6" fill="#e3edf3"/><text x="418" y="310" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">315</text></g><g role="button" tabindex="0" aria-label="3197+   ·   176 bp    ·   9.88×    ·   9 long / 23 short" data-id="n3197+"><title>3197+   ·   176 bp    ·   9.88×    ·   9 long / 23 short</title><rect x="609" y="145" width="42" height="22" rx="6" fill="#e3edf3"/><text x="630" y="160" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">99</text></g><g role="button" tabindex="0" aria-label="3219+   ·   442 bp    ·   2.31×    ·   13 long / 16 short" data-id="n3219+"><title>3219+   ·   442 bp    ·   2.31×    ·   13 long / 16 short</title><rect x="465" y="84" width="42" height="22" rx="6" fill="#e3edf3"/><text x="486" y="99" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">365</text></g><g role="button" tabindex="0" aria-label="3237+   ·   114 bp    ·   16.92×    ·   3 long / 24 short" data-id="n3237+"><title>3237+   ·   114 bp    ·   16.92×    ·   3 long / 24 short</title><rect x="244" y="131" width="42" height="22" rx="6" fill="#e3edf3"/><text x="265" y="146" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">37</text></g><g role="button" tabindex="0" aria-label="3259-   ·   82 bp    ·   33.6×    ·   6 long / 35 short" data-id="n3259-"><title>3259-   ·   82 bp    ·   33.6×    ·   6 long / 35 short</title><rect x="575" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="596" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">5</text></g><g role="button" tabindex="0" aria-label="3309-   ·   166 bp    ·   11.55×    ·   3 long / 28 short" data-id="n3309-"><title>3309-   ·   166 bp    ·   11.55×    ·   3 long / 28 short</title><rect x="747" y="241" width="42" height="22" rx="6" fill="#e3edf3"/><text x="768" y="256" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">89</text></g><g role="button" tabindex="0" aria-label="3347+   ·   958 bp    ·   3.49×    ·   12 long / 49 short" data-id="n3347+"><title>3347+   ·   958 bp    ·   3.49×    ·   12 long / 49 short</title><rect x="954" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="975" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">881</text></g><g role="button" tabindex="0" aria-label="3359+   ·   273 bp    ·   5.15×    ·   9 long / 17 short" data-id="n3359+"><title>3359+   ·   273 bp    ·   5.15×    ·   9 long / 17 short</title><rect x="525" y="39" width="42" height="22" rx="6" fill="#e3edf3"/><text x="546" y="54" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">196</text></g><g role="button" tabindex="0" aria-label="3407+   ·   124 bp    ·   6.47×    ·   5 long / 21 short" data-id="n3407+"><title>3407+   ·   124 bp    ·   6.47×    ·   5 long / 21 short</title><rect x="130" y="63" width="42" height="22" rx="6" fill="#e3edf3"/><text x="151" y="78" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">47</text></g><g role="button" tabindex="0" aria-label="3433+   ·   700 bp    ·   6.46×    ·   14 long / 69 short" data-id="n3433+"><title>3433+   ·   700 bp    ·   6.46×    ·   14 long / 69 short</title><rect x="1019" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="1040" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">623</text></g><g role="button" tabindex="0" aria-label="3465-   ·   86 bp    ·   25.11×    ·   7 long / 31 short" data-id="n3465-"><title>3465-   ·   86 bp    ·   25.11×    ·   7 long / 31 short</title><rect x="582" y="76" width="42" height="22" rx="6" fill="#e3edf3"/><text x="603" y="91" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">9</text></g><g role="button" tabindex="0" aria-label="3469-   ·   458 bp    ·   4.08×    ·   5 long / 38 short" data-id="n3469-"><title>3469-   ·   458 bp    ·   4.08×    ·   5 long / 38 short</title><rect x="360" y="133" width="42" height="22" rx="6" fill="#e3edf3"/><text x="381" y="148" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">381</text></g><g role="button" tabindex="0" aria-label="3550-   ·   104 bp    ·   11.78×    ·   1 long / 26 short" data-id="n3550-"><title>3550-   ·   104 bp    ·   11.78×    ·   1 long / 26 short</title><rect x="931" y="304" width="42" height="22" rx="6" fill="#e3edf3"/><text x="952" y="319" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">27</text></g><g role="button" tabindex="0" aria-label="3558+   ·   89 bp    ·   24.5×    ·   0 long / 36 short" data-id="n3558+"><title>3558+   ·   89 bp    ·   24.5×    ·   0 long / 36 short</title><rect x="677" y="289" width="42" height="22" rx="6" fill="#e3edf3"/><text x="698" y="304" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">12</text></g><g role="button" tabindex="0" aria-label="3562+   ·   118 bp    ·   5.1×    ·   4 long / 31 short" data-id="n3562+"><title>3562+   ·   118 bp    ·   5.1×    ·   4 long / 31 short</title><rect x="522" y="76" width="42" height="22" rx="6" fill="#e3edf3"/><text x="543" y="91" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">41</text></g><g role="button" tabindex="0" aria-label="3684-   ·   103 bp    ·   18.27×    ·   7 long / 22 short" data-id="n3684-"><title>3684-   ·   103 bp    ·   18.27×    ·   7 long / 22 short</title><rect x="74" y="63" width="42" height="22" rx="6" fill="#e3edf3"/><text x="95" y="78" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">26</text></g><g role="button" tabindex="0" aria-label="3690-   ·   352 bp    ·   5.68×    ·   5 long / 30 short" data-id="n3690-"><title>3690-   ·   352 bp    ·   5.68×    ·   5 long / 30 short</title><rect x="12" y="78" width="42" height="22" rx="6" fill="#e3edf3"/><text x="33" y="93" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">275</text></g><g role="button" tabindex="0" aria-label="3702-   ·   135 bp    ·   34.34×    ·   10 long / 65 short" data-id="n3702-"><title>3702-   ·   135 bp    ·   34.34×    ·   10 long / 65 short</title><rect x="361" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="382" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">58</text></g><g role="button" tabindex="0" aria-label="3790+   ·   2,256 bp    ·   13.18×    ·   33 long / 435 short" data-id="n3790+"><title>3790+   ·   2,256 bp    ·   13.18×    ·   33 long / 435 short</title><rect x="887" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="908" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">2179</text></g><g role="button" tabindex="0" aria-label="3802-   ·   13,025 bp    ·   12.0×    ·   105 long / 2266 short" data-id="n3802-"><title>3802-   ·   13,025 bp    ·   12.0×    ·   105 long / 2266 short</title><rect x="434" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="455" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">12948</text></g><g role="button" tabindex="0" aria-label="3874+   ·   123 bp    ·   69.8×    ·   4 long / 109 short" data-id="n3874+"><title>3874+   ·   123 bp    ·   69.8×    ·   4 long / 109 short</title><rect x="288" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="309" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">46</text></g><g role="button" tabindex="0" aria-label="3916-   ·   79 bp    ·   40.5×    ·   3 long / 35 short" data-id="n3916-"><title>3916-   ·   79 bp    ·   40.5×    ·   3 long / 35 short</title><rect x="185" y="84" width="42" height="22" rx="6" fill="#e3edf3"/><text x="206" y="99" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">2</text></g><g role="button" tabindex="0" aria-label="3940+   ·   109 bp    ·   39.91×    ·   13 long / 44 short" data-id="n3940+"><title>3940+   ·   109 bp    ·   39.91×    ·   13 long / 44 short</title><rect x="647" y="59" width="42" height="22" rx="6" fill="#e3edf3"/><text x="668" y="74" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">32</text></g><g role="button" tabindex="0" aria-label="3946+   ·   83 bp    ·   43.5×    ·   4 long / 29 short" data-id="n3946+"><title>3946+   ·   83 bp    ·   43.5×    ·   4 long / 29 short</title><rect x="716" y="59" width="42" height="22" rx="6" fill="#e3edf3"/><text x="737" y="74" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">6</text></g><g role="button" tabindex="0" aria-label="3950+   ·   112 bp    ·   7.17×    ·   3 long / 10 short" data-id="n3950+"><title>3950+   ·   112 bp    ·   7.17×    ·   3 long / 10 short</title><rect x="585" y="39" width="42" height="22" rx="6" fill="#e3edf3"/><text x="606" y="54" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">35</text></g><g role="button" tabindex="0" aria-label="3952+   ·   124 bp    ·   31.4×    ·   6 long / 47 short" data-id="n3952+"><title>3952+   ·   124 bp    ·   31.4×    ·   6 long / 47 short</title><rect x="780" y="124" width="42" height="22" rx="6" fill="#e3edf3"/><text x="801" y="139" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">47</text></g><g role="button" tabindex="0" aria-label="3976-   ·   5,853 bp    ·   11.31×    ·   46 long / 942 short" data-id="n3976-"><title>3976-   ·   5,853 bp    ·   11.31×    ·   46 long / 942 short</title><rect x="19" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="40" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">5853</text></g><g role="button" tabindex="0" aria-label="4050-   ·   110 bp    ·   19.67×    ·   5 long / 29 short" data-id="n4050-"><title>4050-   ·   110 bp    ·   19.67×    ·   5 long / 29 short</title><rect x="129" y="109" width="42" height="22" rx="6" fill="#e3edf3"/><text x="150" y="124" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">33</text></g><g role="button" tabindex="0" aria-label="4062+   ·   625 bp    ·   3.7×    ·   10 long / 42 short" data-id="n4062+"><title>4062+   ·   625 bp    ·   3.7×    ·   10 long / 42 short</title><rect x="808" y="241" width="42" height="22" rx="6" fill="#e3edf3"/><text x="829" y="256" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">548</text></g><g role="button" tabindex="0" aria-label="4079-   ·   449 bp    ·   9.48×    ·   9 long / 67 short" data-id="n4079-"><title>4079-   ·   449 bp    ·   9.48×    ·   9 long / 67 short</title><rect x="796" y="289" width="42" height="22" rx="6" fill="#e3edf3"/><text x="817" y="304" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">372</text></g><g role="button" tabindex="0" aria-label="4102-   ·   478 bp    ·   4.17×    ·   4 long / 32 short" data-id="n4102-"><title>4102-   ·   478 bp    ·   4.17×    ·   4 long / 32 short</title><rect x="69" y="109" width="42" height="22" rx="6" fill="#e3edf3"/><text x="90" y="124" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">401</text></g><g role="button" tabindex="0" aria-label="4104-   ·   193 bp    ·   31.79×    ·   8 long / 88 short" data-id="n4104-"><title>4104-   ·   193 bp    ·   31.79×    ·   8 long / 88 short</title><rect x="122" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="143" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">116</text></g><g role="button" tabindex="0" aria-label="4112-   ·   112 bp    ·   25.89×    ·   1 long / 46 short" data-id="n4112-"><title>4112-   ·   112 bp    ·   25.89×    ·   1 long / 46 short</title><rect x="737" y="289" width="42" height="22" rx="6" fill="#e3edf3"/><text x="758" y="304" text-anchor="middle" fill="#294b60" font-size="11" font-weight="650">35</text></g><g role="button" tabindex="0" aria-label="551-   ·   80 bp    ·   39.67×    ·   1 long / 41 short" data-id="n551-"><title>551-   ·   80 bp    ·   39.67×    ·   1 long / 41 short</title><rect x="829" y="194" width="42" height="22" rx="6" fill="#006f63"/><text x="850" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="650">3</text></g><g role="button" tabindex="0" aria-label="Left end" data-id="end0"><title>Left end</title><rect x="10" y="347" width="258" height="65" rx="7" fill="#eff4f7"/><text x="139" y="365" text-anchor="middle" fill="#3b5c68" font-size="12" font-weight="650">Left end</text><text x="139" y="386" text-anchor="middle" fill="#0b4e55" font-size="16" font-weight="700">9 clipped Nanopore</text><text x="139" y="404" text-anchor="middle" fill="#4b5d69" font-size="12" font-weight="500">up to 3,652 bp</text></g><g role="button" tabindex="0" aria-label="Left gain" data-id="gain0"><title>Left gain</title><rect x="277" y="347" width="258" height="65" rx="7" fill="#eef7f4"/><text x="406" y="365" text-anchor="middle" fill="#3b5c68" font-size="12" font-weight="650">Left gain</text><text x="406" y="386" text-anchor="middle" fill="#0b4e55" font-size="16" font-weight="700">+5,773 bp</text><text x="406" y="404" text-anchor="middle" fill="#4b5d69" font-size="12" font-weight="500">21 long / 18 short</text></g><g role="button" tabindex="0" aria-label="Right gain" data-id="gain1"><title>Right gain</title><rect x="544" y="347" width="258" height="65" rx="7" fill="#eef7f4"/><text x="673" y="365" text-anchor="middle" fill="#3b5c68" font-size="12" font-weight="650">Right gain</text><text x="673" y="386" text-anchor="middle" fill="#0b4e55" font-size="16" font-weight="700">+3,752 bp</text><text x="673" y="404" text-anchor="middle" fill="#4b5d69" font-size="12" font-weight="500">23 long / 49 short</text></g><g role="button" tabindex="0" aria-label="Right end" data-id="end1"><title>Right end</title><rect x="811" y="347" width="258" height="65" rx="7" fill="#eff4f7"/><text x="940" y="365" text-anchor="middle" fill="#3b5c68" font-size="12" font-weight="650">Right end</text><text x="940" y="386" text-anchor="middle" fill="#0b4e55" font-size="16" font-weight="700">12 clipped Nanopore</text><text x="940" y="404" text-anchor="middle" fill="#4b5d69" font-size="12" font-weight="500">up to 5,444 bp</text></g></svg></div>
 <p class="note">Boxes show bases added along each path after overlap removal. Select a box for orientation and depth, a line for reads crossing that link, or an end for clipped reads. Branches are alternatives. They do not establish complete molecules.</p>
 <details id="info"><summary id="pick">Select a segment or a junction to inspect its reads</summary><pre id="ids"></pre></details>
 </section>
 <section><div id="proteins">
-<h2>Proteins on the 22,773-bp main path</h2>
-<p class="note">GeneMark predicted 25 proteins. <b class="teal">15 arCOG</b> · <b style="color:#6656a4">1 CDD</b> · <b>9 unassigned</b>. The insertion site lies between genes 11 and 12. Select an arrow to see the protein and its matches.</p>
-<div class="scroll"><svg id="cds" viewBox="0 0 1080 114" style="width:100%;min-width:870px" aria-label="Predicted protein-coding genes on the uninterrupted main path"></svg></div>
-<div class="bar" id="geneTitle"></div>
-<p class="note" id="geneEvidence"></p>
-<details id="seqPanel"><summary id="seqLabel">Protein sequence and matches</summary><pre id="seqInfo"></pre></details></div></section>
+<h2>Protein annotations · 22,773-bp main path</h2>
+<p class="note">GeneMark predicted 25 proteins. <b class="teal">15 arCOG</b> · <b style="color:#6656a4">1 CDD</b> · <b>9 unassigned</b>. The insertion site lies between genes 11 and 12. Select a name or arrow for the FASTA and HHsearch evidence.</p>
+<div class="scroll"><svg id="cds" viewBox="0 0 1080 114" style="width:100%;min-width:870px" aria-label="Predicted protein-coding genes on the uninterrupted main path"><path d="M25 55 L1055 55" stroke="#97aebb"/><path d="M546.535590392131 20 L546.535590392131 100" stroke="#a04910"/><text x="546.535590392131" y="13" font-size="12" fill="#93430a" text-anchor="middle">Insertion site</text><text x="25" y="112" font-size="13" fill="#193748" text-anchor="start">1</text><text x="1055" y="112" font-size="13" fill="#193748" text-anchor="end">22,773 bp</text><g data-gene="1" tabindex="0" role="button" aria-label="Gene 1 · 3–374 (-) · 124 aa · stop missing · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, gamma subunit" style="cursor:pointer"><title>Gene 1 · 3–374 (-) · 124 aa · stop missing · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, gamma subunit</title><rect x="25.090457998507006" y="55" width="16.825187722302733" height="43" fill="transparent"/><path id="arrow1" d="M41.915645720809735 63 H31.090457998507002 V60 L25.090457998507002 69 L31.090457998507002 78 V75 H41.915645720809735 Z" fill="#00776b" stroke-width="1.8"/><text x="33.50305185965837" y="95" font-size="12" fill="#183c4e" text-anchor="middle">1</text></g><g data-gene="2" tabindex="0" role="button" aria-label="Gene 2 · 383–2,275 (-) · 630 aa · Indolepyruvate ferredoxin oxidoreductase, alpha and beta subunit" style="cursor:pointer"><title>Gene 2 · 383–2,275 (-) · 630 aa · Indolepyruvate ferredoxin oxidoreductase, alpha and beta subunit</title><rect x="42.27747771483774" y="55" width="85.6184955868792" height="43" fill="transparent"/><path id="arrow2" d="M127.89597330171695 63 H48.277477714837744 V60 L42.277477714837744 69 L48.277477714837744 78 V75 H127.89597330171695 Z" fill="#00776b" stroke-width="1.8"/><text x="85.08672550827734" y="95" font-size="12" fill="#183c4e" text-anchor="middle">2</text></g><g data-gene="3" tabindex="0" role="button" aria-label="Gene 3 · 2,540–3,871 (+) · 443 aa · Unassigned" style="cursor:pointer"><title>Gene 3 · 2,540–3,871 (+) · 443 aa · Unassigned</title><rect x="139.83642910464147" y="13" width="60.24502700566461" height="43" fill="transparent"/><path id="arrow3" d="M139.83642910464147 35 H194.08145611030608 V32 L200.08145611030608 41 L194.08145611030608 50 V47 H139.83642910464147 Z" fill="#7991a0" stroke-width="1.8"/><text x="169.95894260747377" y="25" font-size="12" fill="#183c4e" text-anchor="middle">3</text></g><g data-gene="4" tabindex="0" role="button" aria-label="Gene 4 · 3,982–4,773 (+) · 263 aa · NCAIR mutase (PurE)-related protein" style="cursor:pointer"><title>Gene 4 · 3,982–4,773 (+) · 263 aa · NCAIR mutase (PurE)-related protein</title><rect x="205.05664602819127" y="13" width="35.82136740877357" height="43" fill="transparent"/><path id="arrow4" d="M205.05664602819127 35 H234.87801343696484 V32 L240.87801343696484 41 L234.87801343696484 50 V47 H205.05664602819127 Z" fill="#00776b" stroke-width="1.8"/><text x="222.96732973257804" y="25" font-size="12" fill="#183c4e" text-anchor="middle">4</text></g><g data-gene="5" tabindex="0" role="button" aria-label="Gene 5 · 4,955–5,749 (+) · 264 aa · Unassigned" style="cursor:pointer"><title>Gene 5 · 4,955–5,749 (+) · 264 aa · Unassigned</title><rect x="249.06446230184866" y="13" width="35.95705440653407" height="43" fill="transparent"/><path id="arrow5" d="M249.0644623018487 35 H279.02151670838276 V32 L285.02151670838276 41 L279.02151670838276 50 V47 H249.0644623018487 Z" fill="#7991a0" stroke-width="1.8"/><text x="267.0429895051157" y="25" font-size="12" fill="#183c4e" text-anchor="middle">5</text></g><g data-gene="6" tabindex="0" role="button" aria-label="Gene 6 · 6,165–7,463 (+) · 432 aa · Unassigned" style="cursor:pointer"><title>Gene 6 · 6,165–7,463 (+) · 432 aa · Unassigned</title><rect x="303.791551398586" y="13" width="58.75247003029904" height="43" fill="transparent"/><path id="arrow6" d="M303.791551398586 35 H356.54402142888506 V32 L362.54402142888506 41 L356.54402142888506 50 V47 H303.791551398586 Z" fill="#7991a0" stroke-width="1.8"/><text x="333.16778641373554" y="25" font-size="12" fill="#183c4e" text-anchor="middle">6</text></g><g data-gene="7" tabindex="0" role="button" aria-label="Gene 7 · 7,434–7,886 (-) · 150 aa · Unassigned" style="cursor:pointer"><title>Gene 7 · 7,434–7,886 (-) · 150 aa · Unassigned</title><rect x="361.18715145128004" y="55" width="20.488736661836356" height="43" fill="transparent"/><path id="arrow7" d="M381.6758881131164 63 H367.18715145128004 V60 L361.18715145128004 69 L367.18715145128004 78 V75 H381.6758881131164 Z" fill="#7991a0" stroke-width="1.8"/><text x="371.4315197821982" y="95" font-size="12" fill="#183c4e" text-anchor="middle">7</text></g><g data-gene="8" tabindex="0" role="button" aria-label="Gene 8 · 8,054–9,016 (-) · 320 aa · ABC-type nitrate/sulfonate/bicarbonate transport system, periplasmic component" style="cursor:pointer"><title>Gene 8 · 8,054–9,016 (-) · 320 aa · ABC-type nitrate/sulfonate/bicarbonate transport system, periplasmic component</title><rect x="389.22913098845123" y="55" width="43.55552628112241" height="43" fill="transparent"/><path id="arrow8" d="M432.78465726957364 63 H395.22913098845123 V60 L389.22913098845123 69 L395.22913098845123 78 V75 H432.78465726957364 Z" fill="#00776b" stroke-width="1.8"/><text x="411.00689412901244" y="95" font-size="12" fill="#183c4e" text-anchor="middle">8</text></g><g data-gene="9" tabindex="0" role="button" aria-label="Gene 9 · 9,194–9,835 (+) · 213 aa · CopG/RHH family DNA binding protein" style="cursor:pointer"><title>Gene 9 · 9,194–9,835 (+) · 213 aa · CopG/RHH family DNA binding protein</title><rect x="440.79019013744346" y="13" width="29.037017520748236" height="43" fill="transparent"/><path id="arrow9" d="M440.79019013744346 35 H463.8272076581917 V32 L469.8272076581917 41 L463.8272076581917 50 V47 H440.79019013744346 Z" fill="#00776b" stroke-width="1.8"/><text x="455.3086988978176" y="25" font-size="12" fill="#183c4e" text-anchor="middle">9</text></g><g data-gene="10" tabindex="0" role="button" aria-label="Gene 10 · 9,852–10,655 (+) · 267 aa · ABC-type nitrate/sulfonate/bicarbonate transport system, permease component" style="cursor:pointer"><title>Gene 10 · 9,852–10,655 (+) · 267 aa · ABC-type nitrate/sulfonate/bicarbonate transport system, permease component</title><rect x="470.55087164624774" y="13" width="36.3641153998156" height="43" fill="transparent"/><path id="arrow10" d="M470.55087164624774 35 H500.91498704606335 V32 L506.91498704606335 41 L500.91498704606335 50 V47 H470.55087164624774 Z" fill="#00776b" stroke-width="1.8"/><text x="488.7329293461555" y="25" font-size="12" fill="#183c4e" text-anchor="middle">10</text></g><g data-gene="11" tabindex="0" role="button" aria-label="Gene 11 · 10,670–11,509 (+) · 279 aa · ABC-type nitrate/sulfonate/bicarbonate transport system, ATPase component" style="cursor:pointer"><title>Gene 11 · 10,670–11,509 (+) · 279 aa · ABC-type nitrate/sulfonate/bicarbonate transport system, ATPase component</title><rect x="507.54819303561237" y="13" width="37.992359372941564" height="43" fill="transparent"/><path id="arrow11" d="M507.54819303561237 35 H539.5405524085539 V32 L545.5405524085539 41 L539.5405524085539 50 V47 H507.54819303561237 Z" fill="#00776b" stroke-width="1.8"/><text x="526.5443727220832" y="25" font-size="12" fill="#183c4e" text-anchor="middle">11</text></g><g data-gene="12" tabindex="0" role="button" aria-label="Gene 12 · 11,545–12,465 (+) · 306 aa · Glutaredoxin" style="cursor:pointer"><title>Gene 12 · 11,545–12,465 (+) · 306 aa · Glutaredoxin</title><rect x="547.1235673824266" y="13" width="41.655908312475276" height="43" fill="transparent"/><path id="arrow12" d="M547.1235673824266 35 H582.7794756949019 V32 L588.7794756949019 41 L582.7794756949019 50 V47 H547.1235673824266 Z" fill="#00776b" stroke-width="1.8"/><text x="567.9515215386642" y="25" font-size="12" fill="#183c4e" text-anchor="middle">12</text></g><g data-gene="13" tabindex="0" role="button" aria-label="Gene 13 · 12,796–15,627 (+) · 943 aa · Unassigned" style="cursor:pointer"><title>Gene 13 · 12,796–15,627 (+) · 943 aa · Unassigned</title><rect x="603.7050454485575" y="13" width="128.08852588591753" height="43" fill="transparent"/><path id="arrow13" d="M603.7050454485575 35 H725.793571334475 V32 L731.793571334475 41 L725.793571334475 50 V47 H603.7050454485575 Z" fill="#7991a0" stroke-width="1.8"/><text x="667.7493083915163" y="25" font-size="12" fill="#183c4e" text-anchor="middle">13</text></g><g data-gene="14" tabindex="0" role="button" aria-label="Gene 14 · 15,685–16,182 (-) · 165 aa · Unassigned" style="cursor:pointer"><title>Gene 14 · 15,685–16,182 (-) · 165 aa · Unassigned</title><rect x="734.3716242919246" y="55" width="22.52404162824405" height="43" fill="transparent"/><path id="arrow14" d="M756.8956659201687 63 H740.3716242919246 V60 L734.3716242919246 69 L740.3716242919246 78 V75 H756.8956659201687 Z" fill="#7991a0" stroke-width="1.8"/><text x="745.6336451060466" y="95" font-size="12" fill="#183c4e" text-anchor="middle">14</text></g><g data-gene="15" tabindex="0" role="button" aria-label="Gene 15 · 16,360–17,445 (+) · 361 aa · Epoxyqueuosine reductase  QueG (queuosine biosynthesis)" style="cursor:pointer"><title>Gene 15 · 16,360–17,445 (+) · 361 aa · Epoxyqueuosine reductase  QueG (queuosine biosynthesis)</title><rect x="764.9011987880385" y="13" width="49.118693189303144" height="43" fill="transparent"/><path id="arrow15" d="M764.9011987880384 35 H808.0198919773416 V32 L814.0198919773416 41 L808.0198919773416 50 V47 H764.9011987880384 Z" fill="#00776b" stroke-width="1.8"/><text x="789.46054538269" y="25" font-size="12" fill="#183c4e" text-anchor="middle">15</text></g><g data-gene="16" tabindex="0" role="button" aria-label="Gene 16 · 17,642–17,869 (-) · 75 aa · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain" style="cursor:pointer"><title>Gene 16 · 17,642–17,869 (-) · 75 aa · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain</title><rect x="821.0408817459272" y="55" width="14" height="43" fill="transparent"/><path id="arrow16" d="M833.1969876608264 63 H827.2159047995433 V60 L822.8847758310279 69 L827.2159047995433 78 V75 H833.1969876608264 Z" fill="#00776b" stroke-width="1.8"/><text x="828.0408817459272" y="95" font-size="12" fill="#183c4e" text-anchor="middle">16</text></g><g data-gene="17" tabindex="0" role="button" aria-label="Gene 17 · 18,119–18,241 (-) · 40 aa · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain" style="cursor:pointer"><title>Gene 17 · 18,119–18,241 (-) · 40 aa · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain</title><rect x="840.2405919290388" y="55" width="14" height="43" fill="transparent"/><path id="arrow17" d="M850.0221753831291 63 H846.7955385763843 V60 L844.4590084749484 69 L846.7955385763843 78 V75 H850.0221753831291 Z" fill="#00776b" stroke-width="1.8"/><text x="847.2405919290388" y="95" font-size="12" fill="#183c4e" text-anchor="middle">17</text></g><g data-gene="18" tabindex="0" role="button" aria-label="Gene 18 · 18,305–18,526 (-) · 73 aa · Toxin-antitoxin addiction module toxin component MazF (an endoRNAse)" style="cursor:pointer"><title>Gene 18 · 18,305–18,526 (-) · 73 aa · Toxin-antitoxin addiction module toxin component MazF (an endoRNAse)</title><rect x="850.8920212532385" y="55" width="14" height="43" fill="transparent"/><path id="arrow18" d="M862.9124401703772 63 H857.0887542264962 V60 L852.8716023360997 69 L857.0887542264962 78 V75 H862.9124401703772 Z" fill="#00776b" stroke-width="1.8"/><text x="857.8920212532385" y="95" font-size="12" fill="#183c4e" text-anchor="middle">18</text></g><g data-gene="19" tabindex="0" role="button" aria-label="Gene 19 · 18,644–18,898 (-) · 84 aa · Antitoxin component MazE of the MazEF toxin-antitoxin module [Defense mechanisms]. " style="cursor:pointer"><title>Gene 19 · 18,644–18,898 (-) · 84 aa · Antitoxin component MazE of the MazEF toxin-antitoxin module [Defense mechanisms]. </title><rect x="866.9709304878584" y="55" width="14" height="43" fill="transparent"/><path id="arrow19" d="M879.7376278926799 63 H873.048258903087 V60 L868.2042330830369 69 L873.048258903087 78 V75 H879.7376278926799 Z" fill="#6656a4" stroke-width="1.8"/><text x="873.9709304878584" y="95" font-size="12" fill="#183c4e" text-anchor="middle">19</text></g><g data-gene="20" tabindex="0" role="button" aria-label="Gene 20 · 19,207–20,421 (-) · 404 aa · 3-phosphoglycerate kinase" style="cursor:pointer"><title>Gene 20 · 19,207–20,421 (-) · 404 aa · 3-phosphoglycerate kinase</title><rect x="893.6681596627584" y="55" width="54.95323409300488" height="43" fill="transparent"/><path id="arrow20" d="M948.6213937557634 63 H899.6681596627585 V60 L893.6681596627585 69 L899.6681596627585 78 V75 H948.6213937557634 Z" fill="#00776b" stroke-width="1.8"/><text x="921.1447767092609" y="95" font-size="12" fill="#183c4e" text-anchor="middle">20</text></g><g data-gene="21" tabindex="0" role="button" aria-label="Gene 21 · 20,664–21,137 (-) · 157 aa · Acetyltransferase (GNAT) family" style="cursor:pointer"><title>Gene 21 · 20,664–21,137 (-) · 157 aa · Acetyltransferase (GNAT) family</title><rect x="959.5668115751109" y="55" width="21.438545646159923" height="43" fill="transparent"/><path id="arrow21" d="M981.0053572212709 63 H965.5668115751109 V60 L959.5668115751109 69 L965.5668115751109 78 V75 H981.0053572212709 Z" fill="#00776b" stroke-width="1.8"/><text x="970.286084398191" y="95" font-size="12" fill="#183c4e" text-anchor="middle">21</text></g><g data-gene="22" tabindex="0" role="button" aria-label="Gene 22 · 21,149–21,583 (-) · 144 aa · Unassigned" style="cursor:pointer"><title>Gene 22 · 21,149–21,583 (-) · 144 aa · Unassigned</title><rect x="981.5028762130594" y="55" width="19.674614675273347" height="43" fill="transparent"/><path id="arrow22" d="M1001.1774908883327 63 H987.5028762130594 V60 L981.5028762130594 69 L987.5028762130594 78 V75 H1001.1774908883327 Z" fill="#7991a0" stroke-width="1.8"/><text x="991.3401835506961" y="95" font-size="12" fill="#183c4e" text-anchor="middle">22</text></g><g data-gene="23" tabindex="0" role="button" aria-label="Gene 23 · 21,595–21,846 (-) · 83 aa · Unassigned" style="cursor:pointer"><title>Gene 23 · 21,595–21,846 (-) · 83 aa · Unassigned</title><rect x="1000.3738637860624" y="55" width="14" height="43" fill="transparent"/><path id="arrow23" d="M1013.0727176920037 63 H1006.4620471611119 V60 L1001.6750098801213 69 L1006.4620471611119 78 V75 H1013.0727176920037 Z" fill="#7991a0" stroke-width="1.8"/><text x="1007.3738637860624" y="95" font-size="12" fill="#183c4e" text-anchor="middle">23</text></g><g data-gene="24" tabindex="0" role="button" aria-label="Gene 24 · 21,961–22,566 (+) · 201 aa · Putative protein-S-isoprenylcysteine methyltransferase" style="cursor:pointer"><title>Gene 24 · 21,961–22,566 (+) · 201 aa · Putative protein-S-isoprenylcysteine methyltransferase</title><rect x="1018.2288236069028" y="13" width="27.408773547622218" height="43" fill="transparent"/><path id="arrow24" d="M1018.2288236069029 35 H1039.637597154525 V32 L1045.637597154525 41 L1039.637597154525 50 V47 H1018.2288236069029 Z" fill="#00776b" stroke-width="1.8"/><text x="1031.933210380714" y="25" font-size="12" fill="#183c4e" text-anchor="middle">24</text></g><g data-gene="25" tabindex="0" role="button" aria-label="Gene 25 · 22,622–22,771 (-) · 49 aa · start uncertain · Unassigned" style="cursor:pointer"><title>Gene 25 · 22,622–22,771 (-) · 49 aa · start uncertain · Unassigned</title><rect x="1044.5173670574804" y="55" width="14" height="43" fill="transparent"/><path id="arrow25" d="M1054.909542001493 63 H1050.9746190664382 V60 L1048.1251921134676 69 L1050.9746190664382 78 V75 H1054.909542001493 Z" fill="#7991a0" stroke-width="1.8"/><text x="1051.5173670574804" y="95" font-size="12" fill="#183c4e" text-anchor="middle">25</text></g></svg></div>
+<div class="proteinlist"><details class="protein arCOG" id="g1"><summary><b>01</b><span>PorG · 2-oxoacid oxidoreductase γ (partial)</span><small>124 aa</small><code>arCOG01602</code></summary><pre>3–374 bp  (-)   stop missing
+arCOG arCOG01602 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, gamma subunit
+99.5% · E = 2.4E-18 · protein 4–120 · model 2–116 of 196 · 115 aligned columns
+
+&gt;NODE_8_main_gene_1
+MKNRINIAIVGLGGQGVITLANLIAATYHSLEKQVCFNEIHGLSQRGGSVQSLLAVNDNDCPVFALEDTD
+YLIGMEKLETLRYLYTSKSHPIVIMGNRYEIRNTVYFDLEHFPEEKDIDAEIRK</pre></details><details class="protein arCOG" id="g2"><summary><b>02</b><span>Indolepyruvate oxidoreductase α/β</span><small>630 aa</small><code>arCOG01609</code></summary><pre>383–2,275 bp  (-)   
+arCOG arCOG01609 · Indolepyruvate ferredoxin oxidoreductase, alpha and beta subunit
+100.0% · E = 2E-124 · protein 4–627 · model 4–613 of 617 · 595 aligned columns
+
+arCOG arCOG01612 · Indolepyruvate ferredoxin oxidoreductase, alpha and beta subunit
+100.0% · E = 2.1E-48 · protein 12–557 · model 6–495 of 497 · 484 aligned columns
+
+arCOG arCOG00289 · Nitroreductase
+98.1% · E = 1.1E-09 · protein 572–629 · model 3–64 of 271 · 56 aligned columns
+
+arCOG arCOG01605 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, delta subunit
+98.0% · E = 1.9E-09 · protein 572–628 · model 28–85 of 88 · 55 aligned columns
+
+arCOG arCOG02189 · HTH containing transcriptional regulator fused to ferredoxin domain
+98.0% · E = 3.5E-09 · protein 566–627 · model 170–231 of 253 · 62 aligned columns
+
+arCOG arCOG01543 · NADH dehydrogenase subunit I
+97.9% · E = 4.3E-09 · protein 570–628 · model 37–102 of 128 · 57 aligned columns
+
+arCOG arCOG00958 · Ferredoxin
+97.9% · E = 4.6E-09 · protein 574–628 · model 3–57 of 59 · 53 aligned columns
+
+arCOG arCOG00959 · Ferredoxin
+97.9% · E = 4.9E-09 · protein 571–627 · model 3–60 of 63 · 55 aligned columns
+
+arCOG arCOG02460 · Ferredoxin
+97.9% · E = 7.1E-09 · protein 570–627 · model 69–127 of 128 · 56 aligned columns
+
+arCOG arCOG01610 · Ferredoxin
+97.9% · E = 8.2E-09 · protein 574–626 · model 4–56 of 58 · 53 aligned columns
+
+arCOG arCOG04073 · MinD superfamily P-loop ATPase containing an inserted ferredoxin domain
+97.8% · E = 1.4E-08 · protein 543–627 · model 38–116 of 290 · 79 aligned columns
+
+arCOG arCOG02185 · Polyferredoxin
+97.7% · E = 1.9E-08 · protein 567–627 · model 22–83 of 162 · 59 aligned columns
+
+arCOG arCOG01599 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, beta subunit
+97.7% · E = 2.6E-08 · protein 379–557 · model 13–204 of 289 · 177 aligned columns
+
+arCOG arCOG02187 · Ferredoxin domain containing protein
+97.6% · E = 5.9E-08 · protein 571–628 · model 229–290 of 366 · 56 aligned columns
+
+arCOG arCOG02448 · Uncharacterized Fe-S center protein
+97.5% · E = 6.8E-08 · protein 561–628 · model 177–244 of 368 · 68 aligned columns
+
+arCOG arCOG02445 · Ferredoxin
+97.5% · E = 9.9E-08 · protein 572–627 · model 7–78 of 81 · 54 aligned columns
+
+arCOG arCOG02183 · Polyferredoxin
+97.5% · E = 1.1E-07 · protein 568–625 · model 114–172 of 352 · 56 aligned columns
+
+arCOG arCOG04117 · Ferredoxin
+97.4% · E = 1.3E-07 · protein 574–626 · model 4–56 of 57 · 53 aligned columns
+
+arCOG arCOG02449 · Flavodoxin fused to ferredoxin domain
+97.4% · E = 1.4E-07 · protein 571–629 · model 183–240 of 265 · 56 aligned columns
+
+arCOG arCOG02587 · Ferredoxin
+97.4% · E = 1.4E-07 · protein 572–628 · model 3–63 of 71 · 55 aligned columns
+
+arCOG arCOG02179 · Polyferredoxin
+97.3% · E = 2.4E-07 · protein 571–627 · model 124–181 of 252 · 55 aligned columns
+
+arCOG arCOG02772 · Polyferredoxin
+97.3% · E = 2.6E-07 · protein 572–627 · model 150–201 of 203 · 52 aligned columns
+
+arCOG arCOG04891 · Ferredoxin fused to HTH-domain transciptional regulator
+97.2% · E = 3.9E-07 · protein 575–628 · model 95–148 of 152 · 54 aligned columns
+
+arCOG arCOG01604 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, gamma and delta subunit
+97.2% · E = 4.1E-07 · protein 565–629 · model 29–108 of 111 · 65 aligned columns
+
+arCOG arCOG02236 · Heterodisulfide reductase, subunit A or related polyferredoxin
+97.2% · E = 4.7E-07 · protein 570–629 · model 571–630 of 776 · 60 aligned columns
+
+arCOG arCOG02180 · Polyferredoxin
+97.2% · E = 5.7E-07 · protein 554–628 · model 243–321 of 343 · 72 aligned columns
+
+arCOG arCOG01502 · Fe-S-cluster-containing hydrogenase component 2
+97.1% · E = 7.6E-07 · protein 599–628 · model 69–98 of 154 · 30 aligned columns
+
+arCOG arCOG02461 · Ferredoxin
+97.1% · E = 7.7E-07 · protein 574–628 · model 20–78 of 99 · 53 aligned columns
+
+arCOG arCOG04074 · Ferredoxin
+97.1% · E = 8.7E-07 · protein 578–625 · model 14–61 of 63 · 48 aligned columns
+
+arCOG arCOG02179 · Polyferredoxin
+97.1% · E = 9.6E-07 · protein 570–627 · model 190–247 of 252 · 58 aligned columns
+
+arCOG arCOG02182 · Polyferredoxin
+97.0% · E = 1.2E-06 · protein 572–628 · model 388–444 of 451 · 57 aligned columns
+
+arCOG arCOG02236 · Heterodisulfide reductase, subunit A or related polyferredoxin
+97.0% · E = 1.3E-06 · protein 548–629 · model 213–313 of 776 · 79 aligned columns
+
+arCOG arCOG01608 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, alpha subunit
+96.9% · E = 1.8E-06 · protein 9–184 · model 4–183 of 392 · 170 aligned columns
+
+arCOG arCOG02059 · Dissimilatory sulfite reductase (desulfoviridin), alpha and beta subunit
+96.9% · E = 1.8E-06 · protein 570–625 · model 157–212 of 292 · 56 aligned columns
+
+arCOG arCOG01614 · Sulfopyruvate decarboxylase alpha chain
+96.9% · E = 1.9E-06 · protein 404–551 · model 20–157 of 187 · 130 aligned columns
+
+arCOG arCOG00291 · Ferredoxin
+96.9% · E = 1.9E-06 · protein 571–627 · model 5–62 of 99 · 54 aligned columns
+
+arCOG arCOG02183 · Polyferredoxin
+96.9% · E = 2E-06 · protein 575–624 · model 42–98 of 352 · 48 aligned columns
+
+arCOG arCOG02618 · Ferredoxin
+96.9% · E = 2.4E-06 · protein 575–628 · model 6–62 of 69 · 52 aligned columns
+
+arCOG arCOG02588 · Ferredoxin
+96.9% · E = 2.5E-06 · protein 572–627 · model 2–64 of 66 · 56 aligned columns
+
+arCOG arCOG02061 · Coenzyme F420-reducing hydrogenase, beta subunit  fused to dissimilatory sulfite reductase
+96.8% · E = 3.1E-06 · protein 568–628 · model 483–542 of 617 · 60 aligned columns
+
+arCOG arCOG02235 · Heterodisulfide reductase, subunit A or related polyferredoxin
+96.7% · E = 4.2E-06 · protein 566–628 · model 567–629 of 647 · 63 aligned columns
+
+arCOG arCOG00292 · Ferredoxin domain containing protein
+96.7% · E = 4.2E-06 · protein 572–626 · model 4–77 of 80 · 53 aligned columns
+
+arCOG arCOG01998 · Acetolactate synthase large subunit or other thiamine pyrophosphate-requiring enzyme
+96.7% · E = 5.4E-06 · protein 395–551 · model 369–532 of 556 · 153 aligned columns
+
+arCOG arCOG00621 · Uncharacterized conserved DUF39 domain fused to ferredoxin domain
+96.7% · E = 5.5E-06 · protein 487–626 · model 249–369 of 415 · 111 aligned columns
+
+arCOG arCOG02185 · Polyferredoxin
+96.7% · E = 6E-06 · protein 568–627 · model 101–160 of 162 · 60 aligned columns
+
+arCOG arCOG02184 · Polyferredoxin
+96.7% · E = 6E-06 · protein 571–628 · model 86–145 of 204 · 57 aligned columns
+
+arCOG arCOG02183 · Polyferredoxin
+96.7% · E = 6.1E-06 · protein 568–627 · model 263–323 of 352 · 58 aligned columns
+
+arCOG arCOG02187 · Ferredoxin domain containing protein
+96.6% · E = 7.6E-06 · protein 575–627 · model 22–77 of 366 · 51 aligned columns
+
+arCOG arCOG02235 · Heterodisulfide reductase, subunit A or related polyferredoxin
+96.5% · E = 9.6E-06 · protein 570–626 · model 235–309 of 647 · 55 aligned columns
+
+arCOG arCOG02180 · Polyferredoxin
+96.5% · E = 1E-05 · protein 571–627 · model 186–252 of 343 · 55 aligned columns
+
+arCOG arCOG01601 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, beta subunit
+96.4% · E = 1.7E-05 · protein 371–557 · model 8–214 of 299 · 185 aligned columns
+
+arCOG arCOG02180 · Polyferredoxin
+96.4% · E = 1.9E-05 · protein 565–626 · model 18–90 of 343 · 60 aligned columns
+
+arCOG arCOG01999 · Pyruvate oxidase
+96.3% · E = 2E-05 · protein 394–549 · model 366–526 of 542 · 151 aligned columns
+
+arCOG arCOG02060 · Ferredoxin
+96.3% · E = 2.1E-05 · protein 577–626 · model 4–51 of 53 · 48 aligned columns
+
+arCOG arCOG02234 · Heterodisulfide reductase, subunit A, polyferredoxin
+96.3% · E = 2.1E-05 · protein 572–629 · model 96–171 of 426 · 56 aligned columns
+
+arCOG arCOG04548 · Ferredoxin
+96.3% · E = 2.4E-05 · protein 563–628 · model 30–104 of 109 · 66 aligned columns
+
+arCOG arCOG02181 · Polyferredoxin
+96.3% · E = 2.6E-05 · protein 572–629 · model 139–196 of 412 · 56 aligned columns
+
+arCOG arCOG00296 · Ferredoxin
+96.1% · E = 3.6E-05 · protein 570–627 · model 3–61 of 271 · 58 aligned columns
+
+arCOG arCOG01606 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, alpha subunit and gamma
+96.1% · E = 4E-05 · protein 6–297 · model 196–533 of 583 · 282 aligned columns
+
+arCOG arCOG00332 · Membrane associated Fe-S oxidoreductase subunit
+96.1% · E = 4.4E-05 · protein 571–623 · model 24–96 of 402 · 51 aligned columns
+
+arCOG arCOG01611 · Ferredoxin
+96.0% · E = 5.6E-05 · protein 575–624 · model 5–55 of 63 · 48 aligned columns
+
+arCOG arCOG02181 · Polyferredoxin
+95.9% · E = 6.9E-05 · protein 514–627 · model 145–263 of 412 · 108 aligned columns
+
+arCOG arCOG00187 · Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains
+95.9% · E = 8E-05 · protein 574–627 · model 6–69 of 591 · 52 aligned columns
+
+arCOG arCOG02182 · Polyferredoxin
+95.9% · E = 8.3E-05 · protein 571–625 · model 143–193 of 451 · 51 aligned columns
+
+arCOG arCOG01500 · Fe-S-cluster-containing formate dehydrogenase component
+95.8% · E = 8.5E-05 · protein 570–588 · model 4–22 of 180 · 19 aligned columns
+
+arCOG arCOG01500 · Fe-S-cluster-containing formate dehydrogenase component
+95.8% · E = 8.7E-05 · protein 569–626 · model 79–144 of 180 · 56 aligned columns
+
+arCOG arCOG02184 · Polyferredoxin
+95.8% · E = 9.7E-05 · protein 557–626 · model 20–85 of 204 · 64 aligned columns
+
+arCOG arCOG05466 · Ferredoxin domain containing protein
+95.8% · E = 0.0001 · protein 541–625 · model 214–298 of 300 · 84 aligned columns
+
+arCOG arCOG02650 · Coenzyme F420-reducing hydrogenase, beta subunit
+95.7% · E = 0.00012 · protein 571–624 · model 10–64 of 345 · 52 aligned columns
+
+arCOG arCOG04476 · Ferredoxin
+95.6% · E = 0.00017 · protein 574–626 · model 7–60 of 62 · 53 aligned columns
+
+arCOG arCOG00335 · L-lactate utilization protein LutB, contains ferredoxin domain
+95.4% · E = 0.00025 · protein 556–622 · model 288–371 of 389 · 61 aligned columns
+
+arCOG arCOG02182 · Polyferredoxin
+95.3% · E = 0.00028 · protein 560–625 · model 43–105 of 451 · 63 aligned columns
+
+arCOG arCOG00333 · CoB--CoM heterodisulfide reductase subunit D, GlpC family
+95.3% · E = 0.00031 · protein 575–623 · model 9–79 of 376 · 47 aligned columns
+
+arCOG arCOG01607 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, alpha subunit
+95.1% · E = 0.0004 · protein 9–167 · model 3–167 of 376 · 149 aligned columns
+
+arCOG arCOG02473 · Coenzyme F420-reducing hydrogenase, gamma subunit
+95.0% · E = 0.00046 · protein 466–622 · model 71–218 of 231 · 139 aligned columns
+
+arCOG arCOG03696 · Polyferredoxin
+95.0% · E = 0.00052 · protein 575–626 · model 443–499 of 516 · 52 aligned columns
+
+&gt;NODE_8_main_gene_2
+MLELDHNIKKKLIIGNHAVVQGLLQAKVGVTSAYPGTPSTEIQTELYKLSKKGKLYFEFSVNEKVAFEIA
+AASAMSGVRSAVIMKHVGLNVASDAMMAMAYFGVLGGMLLVVVDDPGCLSSQNEQDSRFWGRFAHLPVFE
+PSTNQEIIDMIQVAFELSEKYNQICILRLTNFTALNTSEVEYVPIEENLPHNGEFIRDINYQIPARYILH
+KNAHNKLLQFIDDERFTSLNPLIASNGKPQSSEKLIITHGAIYPVVAYLNDYYELNLPILKISAIHPLNE
+DLIQEMIKPFKYLYFIEELEPYLEREFLAIIGKNHLEQKVFGKKELEVPQENRIVAEALAIPFEHIKGDP
+TNSETFIPKIKPSLPFAPILTQKELVIPRTLPRLCDGCPHRGAFYVIKKATNYDDIIPSDIGCYALGQVP
+PVQVGDFWLCMGGGIGTALGFSITNDKPVIAVIGDGTFFHAGIPPLLDAVMHNRKITVAILDNYLTSMTG
+GQPTAGSPERIAPEQTQIDIEKLVKGCGVQWVKRVPVENIKENIKIFKEALAFDGPSVVIFTGICVIDLF
+RSQKIFEQGNKKVYIDQDKCTKCGTCLYDFSCPSILKYDGNFVINQNSCIACDLCINVCPVNAILIKGEK</pre></details><details class="protein none" id="g3"><summary><b>03</b><span>Unassigned</span><small>443 aa</small><code>—</code></summary><pre>2,540–3,871 bp  (+)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_3
+MVKKKLHGFIHFIKTRKYQIATFLIILGFAGSYTYSYLEQYTLIDSNWEYPINAQELTVENAAEWASDWF
+IRIVRSDGSYRYIYYLDKDSYSSSYSYLRHWGSVYSMIYYYQHNPYPELLKAVRKTIDWGLKYFTTFEND
+SSIGYFFYQYSSSSGGPALALMALTQYRQLTGDPRYDTYISKLSNFLLWMQESNGKIRSMYIYNGIVNGG
+EDNPFYPSESLLGLTLVYKLTGDNKYLTALQKAYVYYNNLDNFDYYASENTPFIPWSTSAFSELYQITGN
+YTYADFAFKMIDHRLKSQNIFEYYDKFGNNLLGCISRSVAVSSTLEGLGDCYAAAKMANDTTRMANYEYR
+MRIGIEWVLSLQMRYDQCKAMNLTHPERAFGGFRHSFEYSDNMTMRNDYTQHTLSALTKYLRFFPESVIN
+STVFRVPVKVNSSSDSHFLSKFE</pre></details><details class="protein arCOG" id="g4"><summary><b>04</b><span>PurE-related protein</span><small>263 aa</small><code>arCOG02465</code></summary><pre>3,982–4,773 bp  (+)   
+arCOG arCOG02465 · NCAIR mutase (PurE)-related protein
+100.0% · E = 1.5E-74 · protein 4–259 · model 2–256 of 260 · 255 aligned columns
+
+arCOG arCOG02464 · Phosphoribosylcarboxyaminoimidazole (NCAIR) mutase
+99.2% · E = 2.6E-15 · protein 125–258 · model 3–133 of 161 · 125 aligned columns
+
+&gt;NODE_8_main_gene_4
+MASLREILEQVKKGIVNITDAEKTIKLDYIENLDNLAQLDLRRHHRTGIPEVIFSETKDDQTLIKITKRI
+LENNHFALLSRVASSQYKILEENFSNLVGVDYYPHPEGRIALIIEDSYSIPKHEGLVGIITAGSSDRQVA
+EEARLILHYMGYSSFTSYDIGIAGMHRIFPPLIEMISKNVNVIICVAGMEGTLPGVVASLVDVPVIGVPT
+STGYGLGEKGIGALTTMLQSCSPGLAVVNIDNGFGAAVYASLILNQCFKNKSV</pre></details><details class="protein none" id="g5"><summary><b>05</b><span>Unassigned</span><small>264 aa</small><code>—</code></summary><pre>4,955–5,749 bp  (+)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_5
+MLVQTAESPAIQSLVIGGIIILIFLGISIMLLHRNRNRLAISLSLYFIFTALGLTVNFIYRLLELLGVLS
+FENSQDVVIFSVLNLITLYLTTIAGIHLLNFNLILFFSTKIFNKKRQLIVVLLYALILIGIFIIGFIPFN
+IGGESILGITWAEHPSPNQSSIVPYYNIYLGGYFIIMSQIVFIFILYYSTKITKKMGKNKYSKKYLRNII
+GILFFDLQLIGAFIANTFGSSVVARNIGLWFQLLFTIPGALFLAFGLRKEPEND</pre></details><details class="protein none" id="g6"><summary><b>06</b><span>Unassigned</span><small>432 aa</small><code>—</code></summary><pre>6,165–7,463 bp  (+)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_6
+MKEWSIEALHQIRKEKHKNLHIIDIINGHAYDYEPIFSSEEEALEKIKKDVMKLIEDTYDFFPGTVNFDS
+GMILCVFYHEKKKDMIGTIALYLFHERNVDYIELGLSLISKKYRKMGYQSVEARRIREFAYYFLRQGNPF
+YLSARMASATTQLQVQRGKMPNAQGKIVNVAYPKGFLSHYIANKDEQGNFLLEFGLFYDAWPTLDKIIKK
+KIFLPNIAKIKGFQIFQTEFRPDLEPVFHSIDITEDHYIKFENRKYSWTVIKPYLKIFGDFKSAKIIRHS
+IENAFFYSELAAPDKDHLAIAIESVESLNFLELIENRMKSINVTLQISDFSKEESMIANLTLMKILLENG
+FAPICIYDIKYVNKRIRVCLFSRWQHISLQPYFEFLHHYHSAFKIFWHDCRIQGLTWDPKIEVLDEEKIT
+GKILVERFKTIL</pre></details><details class="protein none" id="g7"><summary><b>07</b><span>Unassigned</span><small>150 aa</small><code>—</code></summary><pre>7,434–7,886 bp  (-)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_7
+MGILVTGIIFKGTILVDKKFYPEEGFISEEMLGDLFNGIFNFVNQTFHDDLNKFSIGNFPILLISRKLPS
+IGEQASNDPPILIFSIIEKDTNEKPVIDAMNSTLDQFFNRYSNFDIKSLKIKKFKKFAKRMEEIFSDLAL
+KLEDRFKALY</pre></details><details class="protein arCOG" id="g8"><summary><b>08</b><span>TauA · ABC transporter binding protein</span><small>320 aa</small><code>arCOG01803</code></summary><pre>8,054–9,016 bp  (-)   
+arCOG arCOG01803 · ABC-type nitrate/sulfonate/bicarbonate transport system, periplasmic component
+100.0% · E = 4.6E-38 · protein 14–288 · model 27–299 of 321 · 269 aligned columns
+
+arCOG arCOG01804 · Transcriptional regulator, contains HTH domain
+98.5% · E = 3E-11 · protein 12–284 · model 67–318 of 334 · 251 aligned columns
+
+arCOG arCOG01805 · ABC-type phosphate/phosphonate transport system, periplasmic component
+96.0% · E = 5.5E-05 · protein 69–216 · model 88–251 of 307 · 144 aligned columns
+
+&gt;NODE_8_main_gene_8
+MVAGIGIGIYYYDQNNADVRIGYLEGDLHQLAFYVAREQGLYQQENIKIQSVAFSNGGDVMTAFEASNRG
+IDMAYFGFAPALFHRFTNQAANITILAGVNVNGSALIVKNDPNIQTGEDLKGLTIAVPSRHNMQDFILSM
+ILNQSGLTYADINLTVGMAPSNMVLALQEGSIDGYIAWEPYCIKGTENNIGKYLYRSSDVWPNHPCCIIA
+SYNDFLNSDISTVKKVLKVHKEATEWILNNWNEAKQIAMDKMNLSEEQAALAMANIGYVYQMDLAQMELF
+VQKLVNLNDLISLDSPNIPSGSTTTTFIKWFVDPSILASV</pre></details><details class="protein arCOG" id="g9"><summary><b>09</b><span>CopG/RHH DNA-binding protein</span><small>213 aa</small><code>arCOG06817</code></summary><pre>9,194–9,835 bp  (+)   
+arCOG arCOG06817 · CopG/RHH family DNA binding protein
+99.8% · E = 1.1E-24 · protein 9–207 · model 2–183 of 188 · 180 aligned columns
+
+&gt;NODE_8_main_gene_9
+MPSSTNSIKKKHLHTTVSASTYEALKQLALQYGTISNVIEEALKLLKIRVHMLDDLKKSNLDEYQLWHLM
+RSDFNMLAVGRTTFLSYIDKIPTEPQENNNCIELIEWFYDNRPINRLTLYEILIAIKQIWIAGNYFWKVQ
+IKAQDETESDEFYAKKFEITFFYHFNQKTYGIYWSEYFKTVLEKPPINCHCQISLRNESFYMIITQNDKT
+NEK</pre></details><details class="protein arCOG" id="g10"><summary><b>10</b><span>TauC · ABC transporter permease</span><small>267 aa</small><code>arCOG00169</code></summary><pre>9,852–10,655 bp  (+)   
+arCOG arCOG00169 · ABC-type nitrate/sulfonate/bicarbonate transport system, permease component
+100.0% · E = 5.5E-50 · protein 10–262 · model 12–256 of 259 · 245 aligned columns
+
+arCOG arCOG00174 · ABC-type anion transport system, duplicated permease component
+98.4% · E = 1E-10 · protein 64–251 · model 304–502 of 520 · 187 aligned columns
+
+arCOG arCOG00173 · ABC-type phosphate/phosphonate transport system, permease component
+98.3% · E = 2E-10 · protein 70–251 · model 7–189 of 199 · 175 aligned columns
+
+arCOG arCOG00172 · ABC-type proline/glycine betaine transport system, permease component
+98.2% · E = 5E-10 · protein 77–258 · model 29–208 of 219 · 179 aligned columns
+
+arCOG arCOG00170 · ABC-type proline/glycine betaine transport system, permease component
+98.2% · E = 8.1E-10 · protein 62–220 · model 84–240 of 278 · 157 aligned columns
+
+arCOG arCOG00171 · ABC-type proline/glycine betaine transport system, permease component
+98.1% · E = 1.3E-09 · protein 65–257 · model 6–196 of 206 · 191 aligned columns
+
+arCOG arCOG00174 · ABC-type anion transport system, duplicated permease component
+97.8% · E = 1.2E-08 · protein 66–249 · model 7–202 of 520 · 184 aligned columns
+
+arCOG arCOG00164 · ABC-type sulfate transport system, permease component
+97.3% · E = 2.8E-07 · protein 73–195 · model 55–195 of 262 · 123 aligned columns
+
+arCOG arCOG00167 · ABC-type phosphate transport system, permease component
+96.8% · E = 3.5E-06 · protein 82–256 · model 82–290 of 299 · 175 aligned columns
+
+arCOG arCOG00748 · ABC-type dipeptide/oligopeptide/nickel transport system, permease component
+96.7% · E = 4.1E-06 · protein 52–212 · model 64–230 of 291 · 160 aligned columns
+
+arCOG arCOG00168 · ABC-type phosphate transport system, permease component
+96.7% · E = 4.2E-06 · protein 81–198 · model 71–201 of 283 · 117 aligned columns
+
+arCOG arCOG00161 · ABC-type spermidine/putrescine transport system, permease component I
+96.5% · E = 9.5E-06 · protein 42–223 · model 58–256 of 298 · 173 aligned columns
+
+arCOG arCOG00749 · ABC-type dipeptide/oligopeptide/nickel transport system, permease component
+96.5% · E = 1.2E-05 · protein 89–257 · model 273–451 of 459 · 162 aligned columns
+
+arCOG arCOG00162 · ABC-type spermidine/putrescine transport system, permease component II
+96.4% · E = 1.4E-05 · protein 28–206 · model 29–210 of 269 · 172 aligned columns
+
+arCOG arCOG00163 · ABC-type Fe3+ transport system, permease component
+96.0% · E = 6E-05 · protein 148–197 · model 162–211 of 547 · 50 aligned columns
+
+arCOG arCOG01798 · ABC-type amino acid transport system, permease component
+95.9% · E = 7.2E-05 · protein 73–192 · model 21–147 of 221 · 117 aligned columns
+
+arCOG arCOG00163 · ABC-type Fe3+ transport system, permease component
+95.9% · E = 8.1E-05 · protein 144–195 · model 429–481 of 547 · 52 aligned columns
+
+arCOG arCOG00159 · ABC-type sugar transport system, permease component
+95.4% · E = 0.00024 · protein 65–204 · model 71–216 of 282 · 136 aligned columns
+
+arCOG arCOG00157 · ABC-type sugar transport system, permease component
+95.2% · E = 0.00034 · protein 159–192 · model 197–230 of 306 · 34 aligned columns
+
+&gt;NODE_8_main_gene_10
+MKLKNRSKFKIILYYIAGFVIFIASWYFFVIILQLFTQGTRVVPYPHEAFKSFFLLLYTPIDGQTLLTHV
+IASLIRVFIGVFYAWIIAVPLGIVLALTPFLDHIFQPIIEMIRPIPPIAWIPFAIITFGLTTTSNAFIIF
+IGAFFPLFQNVYDGVRQSNVVYQDVARSLGANKIQVIWNVILPSITPNMLTGTKVAVGVGWMCVIAAEMM
+GISGAGIGYFINYMKNIGYYSHMVAGMLMIAIVGLLINFIFFLIEKYSLAWKYNSEN</pre></details><details class="protein arCOG" id="g11"><summary><b>11</b><span>TauB · ABC transporter ATPase</span><small>279 aa</small><code>arCOG00193</code></summary><pre>10,670–11,509 bp  (+)   
+arCOG arCOG00193 · ABC-type nitrate/sulfonate/bicarbonate transport system, ATPase component
+100.0% · E = 6.3E-79 · protein 3–277 · model 6–247 of 252 · 242 aligned columns
+
+arCOG arCOG00177 · ABC-type spermidine/putrescine transport system, ATPase component
+100.0% · E = 1.1E-54 · protein 3–241 · model 5–208 of 281 · 204 aligned columns
+
+arCOG arCOG00175 · ABC-type sugar transport system, ATPase component
+100.0% · E = 1.1E-53 · protein 18–242 · model 14–209 of 247 · 196 aligned columns
+
+arCOG arCOG00192 · ABC-type proline/glycine betaine transport system, ATPase component
+100.0% · E = 7.2E-49 · protein 17–240 · model 19–217 of 334 · 197 aligned columns
+
+arCOG arCOG00923 · ABC-type polar amino acid transport system, ATPase component
+100.0% · E = 8.6E-49 · protein 2–242 · model 5–215 of 245 · 210 aligned columns
+
+arCOG arCOG00922 · ABC-type antimicrobial peptide transport system, ATPase component
+100.0% · E = 3.7E-48 · protein 17–240 · model 20–219 of 229 · 200 aligned columns
+
+arCOG arCOG00196 · ABC-type multidrug transport system, ATPase component
+100.0% · E = 7.8E-46 · protein 18–241 · model 15–209 of 313 · 195 aligned columns
+
+arCOG arCOG00231 · ABC-type phosphate transport system, ATPase component
+100.0% · E = 3.1E-45 · protein 17–241 · model 18–224 of 254 · 197 aligned columns
+
+arCOG arCOG00202 · Energy-coupling factor transporter ATP-binding protein EcfA2
+100.0% · E = 2.7E-44 · protein 4–241 · model 3–211 of 269 · 208 aligned columns
+
+arCOG arCOG00201 · ABC-type Mn/Zn transport system, ATPase component
+100.0% · E = 3E-44 · protein 3–240 · model 4–213 of 251 · 204 aligned columns
+
+arCOG arCOG00180 · ABC-type sugar transport system, ATPase component
+100.0% · E = 8.7E-44 · protein 22–240 · model 15–204 of 231 · 190 aligned columns
+
+arCOG arCOG00191 · ABC-type proline/glycine betaine transport system, ATPase component
+100.0% · E = 1.3E-43 · protein 18–239 · model 42–240 of 398 · 199 aligned columns
+
+arCOG arCOG00185 · ABC-type glutathione transport system ATPase component, contains duplicated ATPase domain
+100.0% · E = 2.8E-43 · protein 18–241 · model 267–463 of 493 · 196 aligned columns
+
+arCOG arCOG00185 · ABC-type glutathione transport system ATPase component, contains duplicated ATPase domain
+100.0% · E = 1E-42 · protein 4–241 · model 4–219 of 493 · 210 aligned columns
+
+arCOG arCOG00194 · ABC-type multidrug transport system, ATPase component
+100.0% · E = 1.1E-42 · protein 7–242 · model 9–205 of 223 · 197 aligned columns
+
+arCOG arCOG00184 · ABC-type oligopeptide transport system, ATPase component
+100.0% · E = 3.6E-42 · protein 17–240 · model 28–231 of 326 · 200 aligned columns
+
+arCOG arCOG00198 · ABC-type cobalamin/Fe3+-siderophores transport system, ATPase component
+100.0% · E = 3.4E-40 · protein 4–241 · model 3–212 of 256 · 208 aligned columns
+
+arCOG arCOG00206 · ABC-type phosphate/phosphonate transport system, ATPase component
+100.0% · E = 9.1E-40 · protein 4–241 · model 6–214 of 254 · 200 aligned columns
+
+arCOG arCOG00203 · Energy-coupling factor transporter ATP-binding protein EcfA2
+100.0% · E = 1E-37 · protein 4–241 · model 5–215 of 275 · 209 aligned columns
+
+arCOG arCOG02841 · ABC-type multidrug transport system, ATPase and permease component
+100.0% · E = 8.4E-37 · protein 4–241 · model 277–486 of 520 · 199 aligned columns
+
+arCOG arCOG00181 · ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component
+100.0% · E = 1.6E-35 · protein 19–261 · model 22–254 of 328 · 220 aligned columns
+
+arCOG arCOG00204 · ABC-type oligopeptide transport system, ATPase component
+100.0% · E = 2.2E-35 · protein 19–241 · model 24–225 of 233 · 199 aligned columns
+
+arCOG arCOG00199 · ABC-type cobalamin/Fe3+-siderophores transport system, ATPase component
+100.0% · E = 1.2E-34 · protein 4–241 · model 3–213 of 346 · 207 aligned columns
+
+arCOG arCOG00926 · ABC-type branched-chain amino acid transport system, ATPase component
+99.9% · E = 7.5E-34 · protein 20–241 · model 17–221 of 249 · 195 aligned columns
+
+arCOG arCOG00924 · ABC-type branched-chain amino acid transport system, ATPase component
+99.9% · E = 1.3E-33 · protein 18–242 · model 15–210 of 234 · 195 aligned columns
+
+arCOG arCOG00178 · ABC-type sugar transport system, ATPase component
+99.9% · E = 1.9E-33 · protein 27–268 · model 21–230 of 349 · 210 aligned columns
+
+arCOG arCOG00197 · ABC-type uncharacterized transport system, ATPase component
+99.9% · E = 1.9E-33 · protein 7–241 · model 9–206 of 296 · 198 aligned columns
+
+arCOG arCOG00186 · ABC-type guanosine uptake system NupNOPQ, ATPase component NupO
+99.9% · E = 1.7E-29 · protein 20–240 · model 20–217 of 508 · 192 aligned columns
+
+arCOG arCOG00925 · ABC-type branched-chain amino acid transport system, ATPase component
+99.9% · E = 6.8E-29 · protein 20–241 · model 20–228 of 255 · 195 aligned columns
+
+arCOG arCOG00182 · ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component
+99.9% · E = 7.7E-28 · protein 20–260 · model 22–251 of 314 · 218 aligned columns
+
+arCOG arCOG00210 · ABC-type polysaccharide/polyol phosphate transport system, ATPase component
+99.9% · E = 1.8E-27 · protein 14–242 · model 38–226 of 247 · 189 aligned columns
+
+arCOG arCOG07874 · ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component
+99.9% · E = 2E-27 · protein 17–252 · model 21–219 of 245 · 195 aligned columns
+
+arCOG arCOG05705 · ABC-type sugar transport system, ATPase component
+99.9% · E = 7.7E-27 · protein 29–239 · model 19–189 of 198 · 171 aligned columns
+
+arCOG arCOG00208 · ABC-type multidrug transport system, ATPase component
+99.9% · E = 7.9E-27 · protein 8–240 · model 9–196 of 258 · 188 aligned columns
+
+arCOG arCOG00927 · Uncharacterized ABC-type transport system, ATPase component
+99.8% · E = 4.2E-26 · protein 23–253 · model 42–243 of 260 · 201 aligned columns
+
+arCOG arCOG05192 · ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component
+99.8% · E = 9.6E-26 · protein 10–240 · model 9–198 of 203 · 187 aligned columns
+
+arCOG arCOG00205 · ABC-type spermidine/putrescine transport system, ATPase component
+99.8% · E = 1.1E-24 · protein 34–228 · model 26–181 of 215 · 156 aligned columns
+
+arCOG arCOG00207 · ABC-type multidrug transport system, ATPase component
+99.8% · E = 2.7E-24 · protein 18–225 · model 16–186 of 210 · 171 aligned columns
+
+arCOG arCOG04236 · Cysteine desulfurase activator ATPase
+99.8% · E = 2.3E-23 · protein 17–251 · model 13–229 of 242 · 205 aligned columns
+
+arCOG arCOG00211 · ABC-type sugar transport system, ATPase component
+99.7% · E = 1.1E-22 · protein 32–239 · model 21–191 of 224 · 171 aligned columns
+
+arCOG arCOG00188 · Energy-coupling factor transporter ATP-binding protein EcfA2
+99.7% · E = 3.1E-22 · protein 154–243 · model 37–127 of 143 · 87 aligned columns
+
+arCOG arCOG05270 · ABC-type molybdenum transport system, ATPase component/photorepair protein PhrA
+99.7% · E = 1.4E-21 · protein 17–240 · model 22–227 of 268 · 196 aligned columns
+
+arCOG arCOG00187 · Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains
+99.7% · E = 3.2E-21 · protein 29–245 · model 363–534 of 591 · 172 aligned columns
+
+arCOG arCOG05372 · ABC-type Mn/Zn transport system, ATPase component
+99.6% · E = 2.6E-20 · protein 19–232 · model 14–187 of 258 · 173 aligned columns
+
+arCOG arCOG00183 · ABC-type dipeptide/oligopeptide/nickel transport system, ATPase component
+99.4% · E = 6E-18 · protein 14–241 · model 21–225 of 314 · 200 aligned columns
+
+arCOG arCOG00187 · Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains
+99.4% · E = 9.7E-18 · protein 30–244 · model 97–290 of 591 · 192 aligned columns
+
+arCOG arCOG00189 · ABC-type multidrug transport system, ATPase component
+99.4% · E = 5E-17 · protein 36–226 · model 29–168 of 232 · 138 aligned columns
+
+arCOG arCOG00186 · ABC-type guanosine uptake system NupNOPQ, ATPase component NupO
+99.4% · E = 6.8E-17 · protein 19–241 · model 273–479 of 508 · 190 aligned columns
+
+arCOG arCOG04297 · ABC-type ATPase fused to a predicted acetyltransferase and Zn ribbon domain
+99.3% · E = 3.6E-16 · protein 17–234 · model 433–616 of 635 · 179 aligned columns
+
+arCOG arCOG00195 · ABC-type spermidine/putrescine transport system, ATPase component
+99.2% · E = 1E-15 · protein 36–244 · model 27–183 of 219 · 157 aligned columns
+
+arCOG arCOG04694 · Excinuclease ABC subunit A,  ATPase
+98.9% · E = 1.3E-13 · protein 119–230 · model 780–887 of 934 · 105 aligned columns
+
+arCOG arCOG03228 · ABC-type antimicrobial peptide transport system, ATPase component
+98.7% · E = 5.6E-12 · protein 28–238 · model 26–209 of 258 · 177 aligned columns
+
+arCOG arCOG00368 · ATPase involved in DNA repair, SbcC
+97.9% · E = 7.4E-09 · protein 158–244 · model 767–855 of 865 · 85 aligned columns
+
+arCOG arCOG03239 · ATPase, predicted component of PARIS/OLD/AbiL-like phage defense system
+97.7% · E = 2.7E-08 · protein 161–232 · model 205–275 of 322 · 71 aligned columns
+
+arCOG arCOG00285 · HerA helicase
+97.0% · E = 1.2E-06 · protein 184–244 · model 229–294 of 341 · 61 aligned columns
+
+arCOG arCOG04694 · Excinuclease ABC subunit A,  ATPase
+96.8% · E = 3.7E-06 · protein 119–228 · model 427–544 of 934 · 108 aligned columns
+
+arCOG arCOG06724 · Predicted ATPase
+96.1% · E = 4.3E-05 · protein 162–236 · model 137–208 of 246 · 70 aligned columns
+
+arCOG arCOG00441 · MoxR-like ATPase
+96.1% · E = 4.3E-05 · protein 25–68 · model 34–74 of 284 · 41 aligned columns
+
+arCOG arCOG03242 · Recombinational DNA repair ATPase RecF
+95.9% · E = 7.8E-05 · protein 33–53 · model 25–45 of 51 · 21 aligned columns
+
+arCOG arCOG03409 · Predicted ATPase, AAA+ superfamily
+95.7% · E = 0.00012 · protein 33–67 · model 38–74 of 360 · 35 aligned columns
+
+arCOG arCOG00368 · ATPase involved in DNA repair, SbcC
+95.7% · E = 0.00012 · protein 31–52 · model 22–43 of 865 · 22 aligned columns
+
+arCOG arCOG00417 · RecA/RadA recombinase
+95.3% · E = 0.00028 · protein 22–69 · model 13–61 of 227 · 48 aligned columns
+
+arCOG arCOG05410 · Old/AbiL/PARIS defense system component
+95.3% · E = 0.00031 · protein 153–228 · model 294–370 of 388 · 75 aligned columns
+
+arCOG arCOG05558 · ATPase involved in pili biosynthesis
+95.1% · E = 0.00039 · protein 25–119 · model 190–280 of 340 · 88 aligned columns
+
+arCOG arCOG03241 · ATPase AAA family, a component of Old/AbiL-like defense system
+95.0% · E = 0.00046 · protein 158–248 · model 266–355 of 387 · 88 aligned columns
+
+arCOG arCOG01037 · Cytidylate kinase
+95.0% · E = 0.00049 · protein 34–54 · model 2–22 of 179 · 21 aligned columns
+
+arCOG arCOG01817 · ATPase involved in archaellum/pili biosynthesis
+95.0% · E = 0.0005 · protein 25–73 · model 201–248 of 461 · 48 aligned columns
+
+&gt;NODE_8_main_gene_11
+MFTIDIKSKSFSRPNHSENLVLKNILFKIEDQDFLSIIGPSGCGKTTLLRILAGFDQKFDGKILYLSNSS
+ESSEYNQYSLNPNKSTQKNSLENRQRQYKSLNSLGKVGYIPQEFSLFPWLTIEQNIRFGLNIKNIPKKEQ
+DVVVSRLLDLVGMGEYKDYLPKEISGGMQQKIAICRAIAINPTSNLIVMDEPFSALDSQTRNALQRDLLD
+IWKKQNLTIVFVTHNIDEATFLSKRVIVLSSNPASITREVRIDLAHPRDRTSLAFNNIRKELLSYVQKE</pre></details><details class="protein arCOG" id="g12"><summary><b>12</b><span>Glutaredoxin domain (42 aa)</span><small>306 aa</small><code>arCOG02607</code></summary><pre>11,545–12,465 bp  (+)   
+arCOG arCOG02607 · Glutaredoxin
+96.5% · E = 1.1E-05 · protein 6–47 · model 4–45 of 86 · 42 aligned columns
+
+&gt;NODE_8_main_gene_12
+VGNGMATVVLYTKSNCHRCSELKQWLQSHTIPFKEKSLEDPAILMQIIQDPLYINVHCQKQPCKIYPPVL
+YLPQSKTYIQNQLFSINGLRSTFLSNLFHLPLSQISQQNDQQILQKKSSQNSSHSPQNTTALPDSSSIRG
+TIAPKFCRNELVENLLRKYILAIGISRVGGDILYSIQIDKSLNMDLISQFISALSMFGEENLGKIDRILI
+QGLEIEMSVVTRFDLIFFVLFRAHMVQDHLDEESEKCLEKFFTQYQSLIKAKRTNRALYEDFDSEMCLSI
+QHFLVRIGILECVDCSLEIPILRERK</pre></details><details class="protein none" id="g13"><summary><b>13</b><span>Unassigned</span><small>943 aa</small><code>—</code></summary><pre>12,796–15,627 bp  (+)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_13
+MKNFVEIAKAQLQLDELQASCYELLLIKGKLTIGEVCAYKNLEQQTEYDKIKEILDQFVERGLAQKIPKA
+KGLVDVYFAIAPFEGFTKQLEELVQQMMKNRKYVEKGIEDLRDSTKSTMDSVKKNIGDIVRDNKQEINSL
+TDTQLDSINNSINSTLEEIKSQKQSSISTIESNISEITTKITSDLNKLSEESITEISKNKEETLQSSEQN
+KISLVNGLNENESKMEQHFEESKINYKDSIYSASESILRQHSENVNKINKSMDLWHQQAVNSFDKIEQES
+HVASEKMAKESTATIDAAFNGLKSEVFNQKDSVINHITETSRKTIENIEQKVNTNLSKIQELLTEQHASI
+ENQLKERNNSLSENIDTAKSQISSSVETLQNSFKENINQNTSNLDNTLQTGVKDFETQITEQKSTISNEF
+DSNIEILSEELDNLVLKIKEVSEQRKNSLKSTINVVKEKLNEKISKLMTTVNETATTFNTTLIEESRKLL
+TEIEQNLTSFTENIIKESDRLIDVSNKNSSEILSGMELMNQTIHSQFSESQKSFLTEFRTEFQSIIESFT
+KNIQNEVSSFENNIVNSVTGINKEINGISKSLNSSISKIKSSNTKTLKKNVDSFGSTLLDGTKTMKREIA
+ATIEASVQKNTSATNEIKEKITETINQSIRAIERGNEENKKSIESLSSTLAGNITKISKDIETNSHATLS
+STEKSIINSVKSVTDGFIETAKTHKSNLQDSIKSLNTGFLTVSDTIGEKSLNEYENTGKKFFKAVDTIEK
+VIYEPIKSAIEISDTYRKQFEGVWEDVKEMELLKAEGTWQIVTKQSIMTFLDAMVRRTKLHCLIVVPDMS
+LLPVKAIEQTKMRQKVTIACKITDKDLAKKLVEMDNIDLREVPDFPVNVFGANRDQEEAFYGPVTEKLDE
+MVCTITQQDELIKVIAEMLSSFYRGRSKKYLVS</pre></details><details class="protein none" id="g14"><summary><b>14</b><span>Unassigned</span><small>165 aa</small><code>—</code></summary><pre>15,685–16,182 bp  (-)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_14
+MNEQSRQQFKMIVVATENGLPLVSVKLDKNLKEEYLTPFFSSIHQYSDLGGLQSHQTNVIINDYEIVINR
+KDGLMLIGVFDKDMKKLSIMQDNMYKVLTLFKKMYQEELEAIQENKPVDMKIFKKFEFLIENAMQTYIQQ
+LKEDEENRDKGIFTKLISLFKKKPE</pre></details><details class="protein arCOG" id="g15"><summary><b>15</b><span>QueG reductase domain</span><small>361 aa</small><code>arCOG02740</code></summary><pre>16,360–17,445 bp  (+)   
+arCOG arCOG02740 · Epoxyqueuosine reductase  QueG (queuosine biosynthesis)
+99.9% · E = 1.8E-29 · protein 130–348 · model 4–227 of 233 · 201 aligned columns
+
+arCOG arCOG01604 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, gamma and delta subunit
+96.7% · E = 5.1E-06 · protein 283–344 · model 46–100 of 111 · 55 aligned columns
+
+arCOG arCOG01543 · NADH dehydrogenase subunit I
+96.6% · E = 8.1E-06 · protein 276–345 · model 39–96 of 128 · 56 aligned columns
+
+arCOG arCOG02185 · Polyferredoxin
+96.3% · E = 2.4E-05 · protein 267–349 · model 46–130 of 162 · 81 aligned columns
+
+arCOG arCOG02180 · Polyferredoxin
+96.1% · E = 4.8E-05 · protein 275–302 · model 186–213 of 343 · 28 aligned columns
+
+arCOG arCOG02449 · Flavodoxin fused to ferredoxin domain
+95.7% · E = 0.00011 · protein 198–345 · model 88–233 of 265 · 127 aligned columns
+
+arCOG arCOG01605 · Pyruvate:ferredoxin oxidoreductase or related 2-oxoacid:ferredoxin oxidoreductase, delta subunit
+95.7% · E = 0.00014 · protein 282–345 · model 34–79 of 88 · 46 aligned columns
+
+arCOG arCOG02059 · Dissimilatory sulfite reductase (desulfoviridin), alpha and beta subunit
+95.5% · E = 0.00018 · protein 277–345 · model 160–209 of 292 · 50 aligned columns
+
+arCOG arCOG02179 · Polyferredoxin
+95.5% · E = 0.00019 · protein 277–345 · model 126–176 of 252 · 51 aligned columns
+
+arCOG arCOG00958 · Ferredoxin
+95.3% · E = 0.0003 · protein 282–345 · model 7–51 of 59 · 45 aligned columns
+
+arCOG arCOG04891 · Ferredoxin fused to HTH-domain transciptional regulator
+95.3% · E = 0.00031 · protein 278–345 · model 94–142 of 152 · 49 aligned columns
+
+arCOG arCOG02650 · Coenzyme F420-reducing hydrogenase, beta subunit
+95.0% · E = 0.00049 · protein 271–348 · model 6–65 of 345 · 59 aligned columns
+
+arCOG arCOG00187 · Translation initiation and ribosome recycling factor ABCE1/RLI1, contains Fe-S and AAA+ ATPase domains
+95.0% · E = 0.00049 · protein 288–346 · model 19–65 of 591 · 47 aligned columns
+
+arCOG arCOG05744 · Fe-S-cluster-containing hydrogenase component 2
+95.0% · E = 0.00052 · protein 287–343 · model 43–82 of 164 · 40 aligned columns
+
+&gt;NODE_8_main_gene_15
+MSDFGLKKLEKTIKSLRFPAANPLTLNFLEKTRDMPNIVKSCEDSPEFGFLKIRNLLLNNPLDRIKYLNV
+MENMTDKFGWNDLWSQIITVPQIFGTAYGVYKQFQTLKANISIKSINDNSKQDLHHNSDNLWEKLLLYAK
+NRWGIYRIGFTRVPRELIIKGRHILFPYALVLIEEMKKDRIDTAPRAKAGFETIRVYNHLGKAVLDIAKW
+LRKHGIRCQPNHPLGGLVSYVPLAAKAGLGWQGMNGLLITPEFGQRQRIAPIYIEHPVFAYTDSTEHSWI
+EKYCRICKLCQKYCPPDAIQETKSVYKTNVETIGKLSRCLDPIKCHPQFNKMQGCSICVKVCPFSRGNEI
+FEKIKKQILEK</pre></details><details class="protein arCOG" id="g16"><summary><b>16</b><span>NfuA iron–sulfur binding domain</span><small>75 aa</small><code>arCOG03028</code></summary><pre>17,642–17,869 bp  (-)   
+arCOG arCOG03028 · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain
+99.9% · E = 4.6E-31 · protein 1–74 · model 1–73 of 75 · 72 aligned columns
+
+arCOG arCOG03026 · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain
+97.6% · E = 5.9E-08 · protein 4–73 · model 13–82 of 115 · 69 aligned columns
+
+arCOG arCOG03027 · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain
+96.4% · E = 1.5E-05 · protein 4–72 · model 11–79 of 122 · 68 aligned columns
+
+&gt;NODE_8_main_gene_16
+MSWKDNVTLVINQLRPSLQADGGDVEVLDISDDGIVKVELQGHCRGCPYSQMTLKNGIEQILKEKIPEVK
+EVINV</pre></details><details class="protein arCOG" id="g17"><summary><b>17</b><span>NfuA iron–sulfur binding domain</span><small>40 aa</small><code>arCOG03028</code></summary><pre>18,119–18,241 bp  (-)   
+arCOG arCOG03028 · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain
+99.3% · E = 1.3E-16 · protein 1–39 · model 35–73 of 75 · 39 aligned columns
+
+arCOG arCOG03026 · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain
+96.3% · E = 2.4E-05 · protein 1–38 · model 46–82 of 115 · 37 aligned columns
+
+arCOG arCOG03027 · Fe-S cluster biogenesis protein NfuA, 4Fe-4S-binding domain
+95.4% · E = 0.00026 · protein 1–38 · model 44–80 of 122 · 37 aligned columns
+
+&gt;NODE_8_main_gene_17
+VKVELQGHCCGCPYSRMTLKNRIEQILKEKIPEVNEVINV</pre></details><details class="protein arCOG" id="g18"><summary><b>18</b><span>MazF family</span><small>73 aa</small><code>arCOG03943</code></summary><pre>18,305–18,526 bp  (-)   
+arCOG arCOG03943 · Toxin-antitoxin addiction module toxin component MazF (an endoRNAse)
+98.6% · E = 1.4E-11 · protein 1–71 · model 35–111 of 114 · 70 aligned columns
+
+&gt;NODE_8_main_gene_18
+MNQYLQTIIIAPMTTKSHAYPTRIKLTFEGKVGWIVLDQIRTVDKKRIVKKLGTVDAQIISKIKELIREM
+FVD</pre></details><details class="protein CDD" id="g19"><summary><b>19</b><span>MazE family</span><small>84 aa</small><code>COG2336</code></summary><pre>18,644–18,898 bp  (-)   
+CDD COG2336 · Antitoxin component MazE of the MazEF toxin-antitoxin module [Defense mechanisms].
+97.9% · E = 2.1E-08 · protein 5–63 · model 2–60 of 80 · 57 aligned columns
+
+&gt;NODE_8_main_gene_19
+MEKIKTKLIQIGNSKGIRIPKYILERLNLHNKIELIIDEKAMQIHIKSDETPRKKWAEKFQQMHESGDDM
+LLIDDSLDLEEWDW</pre></details><details class="protein arCOG" id="g20"><summary><b>20</b><span>Phosphoglycerate kinase</span><small>404 aa</small><code>arCOG00496</code></summary><pre>19,207–20,421 bp  (-)   
+arCOG arCOG00496 · 3-phosphoglycerate kinase
+100.0% · E = 3.1E-84 · protein 5–401 · model 3–402 of 407 · 392 aligned columns
+
+&gt;NODE_8_main_gene_20
+MPEINFTKITDMDIKNKKILVRVDINSSIDLEKHEIRSDPRIKAILPALEALKEAAVVLIAHQSRFGKPD
+CIDLDLHAQRLNEYLGGRVKFVRDLFGDEAIAAIKALQPGEILLLNNVRLWKTETEVKSIEEAEQTELIT
+KLSPLFDYFVNDAFGAAHRAHVSLIGWPTICAGPTVERELKMVQKLFKPEKPSVWLVGGAKAWDKFQALS
+FNLENGSIDKALVCGLTAILILEAKGISMGDANKKFIADDLEAHKDEIRAVYEKYADSIELPLDLAYEEN
+GIRKEAPTKEAGALNVSTGDIGQKTIEKYKTILKEAKTIVANGPPGIFENENFKQSSFEIVEAMAAAADA
+GAFVAIGGGDMGAVAEMSGYGDKITISTGGGALLKILSGKDLPLLQVLRNKMPK</pre></details><details class="protein arCOG" id="g21"><summary><b>21</b><span>GNAT acetyltransferase family</span><small>157 aa</small><code>arCOG04971</code></summary><pre>20,664–21,137 bp  (-)   
+arCOG arCOG04971 · Acetyltransferase (GNAT) family
+99.8% · E = 3.1E-24 · protein 3–152 · model 11–167 of 173 · 150 aligned columns
+
+arCOG arCOG06544 · Acetyltransferase (GNAT) family
+98.5% · E = 2.5E-11 · protein 9–142 · model 20–170 of 181 · 134 aligned columns
+
+arCOG arCOG00833 · Acetyltransferase (GNAT) family
+96.4% · E = 1.5E-05 · protein 40–140 · model 44–131 of 151 · 85 aligned columns
+
+arCOG arCOG00826 · Acetyltransferase (GNAT) family
+96.0% · E = 5.7E-05 · protein 40–140 · model 56–148 of 158 · 90 aligned columns
+
+&gt;NODE_8_main_gene_21
+MIEISPLKPDHDFNGFDCGEKLINDFLKNESRNQQKWNISNIYVIYKDNKVIAYSALFSCHFRYKNEELN
+RKVRIPGICIGQLGVDKKYKKNGLGKYLIQHSISVANKIRKLVGCRIIYVEALENAKKYWERFNFKEIEK
+KGKNQFKMVFDINCNDE</pre></details><details class="protein none" id="g22"><summary><b>22</b><span>Unassigned</span><small>144 aa</small><code>—</code></summary><pre>21,149–21,583 bp  (-)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_22
+MAQIDSALYSNKEISIINSQSLSSYEVEKMEEKIEENIEIIKTNKDSIISDLEKYEYTSSSFIQPNPYFS
+NSFNQRDFYKYGQEELGIIYKTNIIEEELDKKAGDNLHNILFNYPKDPKQIKFIKDSINKFPEPSKPMKL
+DLDI</pre></details><details class="protein none" id="g23"><summary><b>23</b><span>Unassigned</span><small>83 aa</small><code>—</code></summary><pre>21,595–21,846 bp  (-)   
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_23
+MKSSLPKPSEKNYEGFLNLILKINSFPGVQKKNRILDLDMIFLGDKENMISLNDANQFIEKGHKYIIETF
+DSCITESLKKLIK</pre></details><details class="protein arCOG" id="g24"><summary><b>24</b><span>Prenylcysteine methyltransferase domain</span><small>201 aa</small><code>arCOG03580</code></summary><pre>21,961–22,566 bp  (+)   
+arCOG arCOG03580 · Putative protein-S-isoprenylcysteine methyltransferase
+99.5% · E = 3.6E-18 · protein 76–185 · model 4–116 of 118 · 109 aligned columns
+
+&gt;NODE_8_main_gene_24
+LIINLIFFAIFYSLSLSPVKQAQKIGKKAWKRCARYRMIASIFETITLINLILWAIFPIPNLFFPIFPKL
+WHALLTGILLLIPFGIIFSIGMRDAGKETMVPSEDTSLYTGIYKYVRHPQTIGEFPMWVIMGLMTNSWTA
+TLISLIFIIIYTPIMIKIEEADLVRRFGEKYIEYQRSTGCLFPKLSVFQKNEKNRKDQIKI</pre></details><details class="protein none" id="g25"><summary><b>25</b><span>Unassigned</span><small>49 aa</small><code>—</code></summary><pre>22,622–22,771 bp  (-)   start uncertain
+No arCOG or CDD match passed both thresholds.
+
+&gt;NODE_8_main_gene_25
+IAEKFKNHFTVEEIAQYKGQVDQFAPFSQFITAYFDQQEQLIQNFKSIL</pre></details></div></div>
+</section>
 <section><h2>NODE_8 with and without the insertion</h2>
 <p class="note" id="desc">The 7,463-bp insertion carries the 2,140-aa protein and a predicted recombinase. No single primary alignment spans both junctions. Competitive junction counts below are Nanopore / Illumina.</p>
 <div class="bar" style="justify-content:space-around"><button data-id="j0">Without insertion · 10 / 21</button><button data-id="j1">Left junction · 4 / 8</button><button data-id="j2">Right junction · 13 / 33</button></div><div class="scroll"><svg id="track" viewBox="0 0 1080 164" role="img" aria-label="Full gapped alignment with mapped depth. Select a base below."></svg></div>
@@ -176,16 +918,16 @@ $('cds').innerHTML=drawing;
 function gene(n,follow){
  const g=genes[n-1];
  genes.forEach(v=>$('arrow'+v.num).setAttribute('stroke',v===g?'#0e2137':'none'));
- const best=g.hits[0];
- $('geneTitle').innerHTML='<b>'+safe(header(g))+'</b> &nbsp; '+safe(best?g.db+' · '+g.fid+' · '+(best[5]<g.sz?'Region matching ':'Match to ')+g.desc:'Hypothetical protein');
- $('geneEvidence').textContent=best?'HHsearch residues '+best[6]+'–'+best[7]+' of '+g.sz+' · '+best[5]+' aligned positions · probability '+best[3]+'% · E = '+best[4]:'No arCOG or CDD match met both thresholds.';
- $('seqLabel').textContent='Protein FASTA and HHsearch evidence';
- $('seqInfo').textContent='>'+g.id+' '+g.a+'-'+g.b+' '+g.st+' '+g.sz+' aa\n'+g.aa.match(/.{1,70}/g).join('\n')+'\n\n'+(best?g.hits.map(h=>g.db+' '+h[0]+' · '+h[2]+'\nProtein '+h[6]+'–'+h[7]+' · model '+h[8]+'–'+h[9]+' of '+h[10]+' · '+h[3]+'% · E = '+h[4]).join('\n\n'):'Unassigned');
- if(follow){const at=Math.floor((g.a+g.b)/2);move(at+(at>P?I:0));$('seqPanel').open=true}
+ if(follow){
+  const at=Math.floor((g.a+g.b)/2);move(at+(at>P?I:0));
+  const entry=$('g'+n);
+  genes.forEach(h=>$('g'+h.num).open=(h.num===n));
+  entry.scrollIntoView({block:'nearest'});
+ }
 }
 document.querySelectorAll('[data-gene]').forEach(el=>{
  el.onclick=()=>gene(+el.dataset.gene,true);
  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}};
 });
-gene(11,true);$('seqPanel').open=false;move(P);
+gene(11,false);move(P);
 </script></html>
