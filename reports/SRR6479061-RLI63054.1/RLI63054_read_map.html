@@ -11,7 +11,7 @@
 <label>Upstream read support <select id="graphSupport"><option value="all">All primary placements</option><option value="0">Best on this arm alone</option><option value="1">Tied with another arm</option><option value="2">Better on another arm</option></select></label>
 <label>Plot <select id="graphPlot"><option value="separate">Separate incoming paths</option><option value="overlay">Overlay traces</option></select></label>
 <label>Range <select id="graphSpan"><option value="whole">Whole paths</option><option value="entry">Entry into 165+</option></select></label></div>
-<p class="guide">In each plot, the colored bar spans the predicted CDS and a red cap marks its stop. The long and short depth traces merge at 16245−. All three merge at 165+, where one gray trace continues downstream. Shared depth counts each mate once per base across the saved primary alignments. The vertical dashed line marks the first base of <b>165+</b>. In the graph below, thick arrows show CDSs, gray connectors link DNA segments, and the small gray plots show read depth.</p>
+<p class="guide">In each plot, the colored bar spans the predicted CDS and a red cap marks its stop. Follow the Short path across the middle row. At 16245− its purple depth trace becomes gray as the Long path joins. The Integrase path joins at 165+. Shared depth counts each mate once per base across the saved primary alignments. The vertical dashed line marks the first base of <b>165+</b>. In the graph below, thick arrows show CDSs, gray connectors link DNA segments, and the small gray plots show read depth.</p>
 <p id="graphReadout" role="status"></p></section>
 <section id="joined-781777" aria-label="Annotated assembly graph"><div id="joinHeader" hidden><h2>Upstream continuation · 32061+ → 781777+</h2>
 <p><b>32061+</b> contributes 1,191 upstream bases. The blue reverse-strand CDS runs from <b>781777+</b> into <b>32061+</b>. The dashed connector shows the NODE_6 consensus join (88/92 bp identical).</p>
@@ -155,8 +155,8 @@ openHash();window.addEventListener('pageshow',()=>{if(location.hash==='#joined-7
  function label(parent,x,y,text,size=16,color='#254954',extra={}) {
    return elem(parent,'text',{x,y,'font-size':size,fill:color,...extra},text);
  }
- function line(parent,x1,y1,x2,y2,color,dash='') {
-   return elem(parent,'line',{x1,y1,x2,y2,stroke:color,'stroke-dasharray':dash,'pointer-events':'none'});
+ function line(parent,x1,y1,x2,y2,color,dash='',attrs={}) {
+   return elem(parent,'line',{x1,y1,x2,y2,stroke:color,'stroke-dasharray':dash,'pointer-events':'none',...attrs});
  }
  function showBase(arm,w,i) {
    const nodes = w.nodes.filter(([,a,b]) => a <= i+1 && b >= i+1)
@@ -175,7 +175,7 @@ openHash();window.addEventListener('pageshow',()=>{if(location.hash==='#joined-7
      if (values[i]!==values[i-1]) d+='H'+px(i)+'V'+py(values[i]);
    }
    d+='H'+right.toFixed(2);
-   elem(parent,'path',{class:'depth-trace','data-walk':w.id,'data-arm':arm.name,d,fill:'none',stroke:ink,'stroke-width':1.65,'stroke-dasharray':dash,'pointer-events':'none'});
+   return elem(parent,'path',{class:'depth-trace','data-walk':w.id,'data-arm':arm.name,d,fill:'none',stroke:ink,'stroke-width':1.65,'stroke-dasharray':dash,'pointer-events':'none'});
  }
  function hitArea(parent,x,y,width,height,inspect,description) {
    const hit = elem(parent,'rect',{class:'depth-hit',x,y,width,height,fill:'transparent','aria-label':description});
@@ -205,6 +205,8 @@ openHash();window.addEventListener('pageshow',()=>{if(location.hash==='#joined-7
      status.textContent=n+' bp '+fmt(i+1)+' · '+shared[n][i]+'× shared DNA depth';
    }
    const rows=[];
+   const middleTop=overlay?-270:-210, middleBottom=overlay?-82:middleTop+56;
+   const yDepth=(depth,top,bottom)=>bottom-depth*(bottom-top)/scale;
    selected.forEach((w,k)=>{
      const arm=arms[k],row=elem(whole,'g',{class:'walk-row','data-arm':arm.name,'data-walk':w.id});
      const top=overlay?-270:-292+k*82,bottom=overlay?-82:top+56;
@@ -216,14 +218,21 @@ openHash();window.addEventListener('pageshow',()=>{if(location.hash==='#joined-7
        if (!overlay) elem(row,'rect',{x:x0,y:top,width:x1-x0,height:bottom-top,fill:'#fff'});
        for (const v of [0,scale/2,scale]){
          const y=bottom-v/scale*(bottom-top);
-         line(row,left,y,overlay?right:x1,y,'#bdcdcf',v?'3 4':'');
+         line(row,overlay?left:x0,y,overlay?right:x1,y,'#bdcdcf',v?'3 4':'');
          label(row,left-9,y+4,v+'×',13,'#405d64',{'text-anchor':'end'});
        }
      }
      const ly=overlay?-264+k*75:top+20;
      label(row,29,ly,arm.name+' path',arm.name==='Integrase'?17:21,arm.color,{'font-weight':700});
      label(row,29,ly+23,arm.size+' · '+w.id,16);
-     trace(row,arm,w,first,last,x0,x1,top,bottom,support,overlay?['','8 4','2 3'][k]:'');
+     const stroke=trace(row,arm,w,first,last,x0,x1,top,bottom,support,overlay?['','8 4','2 3'][k]:'');
+     const values=support==='all'?w.total:w.depth[Number(support)];
+     if(!overlay && x0-left>190 && !first){
+       const yStart=yDepth(values[0],top,bottom);
+       label(row,(left+x0)/2,top+33,'Before '+arm.name.toLowerCase()+' path',15,'#51626a',{'text-anchor':'middle'});
+       label(row,x0-9,yStart-5,'Start '+values[0]+'×',16,arm.color,{'text-anchor':'end','font-weight':650});
+       elem(row,'circle',{class:'depth-start',cx:x0,cy:yStart,r:3.4,fill:arm.color});
+     }
      // The CDS strip uses the same coordinates as the DNA trace. Its cap is the
      // boundary after the final base of the stop codon; never cap a clipped view.
      const cds=w.cds, c0=Math.max(first,cds.first-1), c1=Math.min(end+w.origin-1,cds.last-1);
@@ -235,26 +244,48 @@ openHash();window.addEventListener('pageshow',()=>{if(location.hash==='#joined-7
        if(c1===cds.last-1)elem(strip,'line',{class:'stop-cap',x1:xEnd,x2:xEnd,y1:y-4,y2:y+4,stroke:'#922f26','stroke-width':3});
        elem(strip,'title',{},arm.size+' CDS · path bp '+fmt(cds.first)+'–'+fmt(cds.last)+' · '+cds.stop+' stop');
      }
-     rows.push({row,arm,w,first,last,x0,x1,top,bottom});
+     rows.push({row,arm,w,first,last,x0,x1,top,bottom,stroke});
    });
    // Plot each shared interval once. At the three-way junction the 165+
    // coordinate system takes over, including its incoming 55-base overlap.
    const representative=selected[0];
    const sharedNodes=representative.nodes.filter(([n])=>Object.hasOwn(shared,n));
    const sharedRanges=[];
+   let previous=rows[1].stroke;
    for(let j=0;j<sharedNodes.length;j++){
      const [n,a,b]=sharedNodes[j], next=sharedNodes[j+1];
      const start=a-representative.origin;
      const first=Math.max(begin,start), last=Math.min(end,b-representative.origin,
        next?next[1]-representative.origin-1:Infinity);
      if(first>last)continue;
-     const top=overlay?-270:(n==='16245-'?-292:-210),bottom=overlay?-82:top+56;
+     const top=middleTop,bottom=middleBottom;
      const x0=xx(first),x1=xx(last+1);
      const group=elem(whole,'g',{class:'shared-span','data-node':n});
      elem(group,'rect',{x:x0,y:top,width:x1-x0,height:bottom-top,fill:overlay&&n==='16245-'?'none':'#fff'});
      for(const v of [0,scale/2,scale])line(group,x0,bottom-v/scale*(bottom-top),x1,bottom-v/scale*(bottom-top),'#bdcdcf',v?'3 4':'');
-     trace(group,sharedArm,poolFor(n,shared[n]),first-start,last-start,x0,x1,top,bottom,'all');
+     const stroke=trace(group,sharedArm,poolFor(n,shared[n]),first-start,last-start,x0,x1,top,bottom,'all');
+     // Close the per-base step exactly at the join, including depth changes
+     // from a single-path count to a pooled count. Keep it on the same scale.
+     const lastPoint=previous.getPointAtLength(previous.getTotalLength());
+     const firstPoint=stroke.getPointAtLength(0);
+     line(group,x0,lastPoint.y,x0,firstPoint.y,sharedArm.color,'',{
+       class:'join-step','stroke-width':1.65
+     });
+     previous=stroke;
      sharedRanges.push({group,n,start,first,last,x0,x1,top,bottom});
+   }
+   if(!overlay){
+     // Direction symbols sit between plot frames; they do not encode depth.
+     for(const [offset,from,to,name] of [
+       [sharedNodes[0][1]-representative.origin,rows[0].bottom+3,middleTop-8,'Long and short join'],
+       [0,rows[2].top-8,middleBottom+4,'Integrase joins']
+     ]){
+       const x=xx(offset), direction=Math.sign(to-from);
+       const marker=elem(whole,'g',{class:'lane-join','data-offset':offset});
+       line(marker,x,from,x,to,'#687c85','2 2');
+       elem(marker,'path',{d:'M'+(x-4)+' '+(to-5*direction)+' L'+x+' '+to+' L'+(x+4)+' '+(to-5*direction),fill:'none',stroke:'#536b75','stroke-width':1.6});
+       label(marker,x-9,(from+to)/2+4,name,14,'#405963',{'text-anchor':'end'});
+     }
    }
    if(!overlay&&right-xx(0)>95)label(whole,right,-222,'Shared DNA',14,'#394e58',{'text-anchor':'end','font-weight':650});
    const axisY=overlay?-82:-72;
