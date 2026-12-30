@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AA02 · SRR6479061 read alignment</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#182a30;font:15px/1.45 system-ui,sans-serif}main{max-width:1550px;margin:auto;padding:22px clamp(12px,3vw,52px) 40px}h1{font-size:clamp(23px,2.4vw,34px);line-height:1.1;margin:0 0 8px}p{margin:5px 0}header{margin-bottom:16px}.meta,.muted{color:#456068}.card{border:1px solid #c5d2ce;background:white;border-radius:7px;padding:14px 16px;margin-top:12px}h2{font-size:17px;margin:0 0 5px}.tools{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:9px 0}button,input{font:inherit}button{cursor:pointer;color:#164a48;border:1px solid #aabdb9;background:#fff;padding:4px 10px;border-radius:4px}button:hover,button:focus-visible{background:#e4f2ed}input[type=number]{width:6ch;box-sizing:content-box}input[type=search]{width:20ch}button,input{accent-color:#137065}.overview{max-width:680px;width:100%}#overview{width:100%;height:78px;display:block;touch-action:none;cursor:crosshair}.ends{display:flex;justify-content:space-between;color:#456068;font-size:12px}#rail{width:100%;height:18px;overflow-x:scroll;overflow-y:hidden;scrollbar-color:#4c8078 #e3ece8}#rail>div{height:1px}#alignment{--label:188px;--cw:9.2px;overflow:hidden}.row{display:grid;grid-template-columns:var(--label) 1fr;align-items:center;line-height:19px;min-height:19px}.label{padding-right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#394e54}.label button{font:12px ui-monospace,monospace;padding:0 2px;border:0;background:none;text-decoration:underline;color:#155b64}.strip{white-space:pre;font:600 14px/19px ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;display:flex}.cell{flex:0 0 var(--cw);width:var(--cw);text-align:center}.tick{position:relative;display:inline-block;overflow:visible;font:10px/18px ui-monospace,monospace;color:#44585b}.prot{color:#6b2378;background:#f2eaf6}.ext{color:#0b514e;background:#d6ebe6}.stop{background:#593164;color:#fff}.A{color:#13724f}.T{color:#ab332e}.C{color:#235fa0}.G{color:#7d4f08}.mismatch{background:#ffe0a1;color:#382900}.ins{background:#e7dbff;color:#4f2380}.del{color:#9b2a3d;background:#f7e4e8}.clip{color:#7b3e78;background:#f1dff2}.fixed{border-bottom:2px solid #829a96;padding-bottom:5px;margin-bottom:4px}.read:nth-child(even){background:#f3f6f5}.selected{outline:1px solid #a66d14;outline-offset:-1px}.legend{color:#435d61;font-size:13px;margin-bottom:8px}.key{padding:1px 4px}.seq{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}.small{font-size:13px}#detail{border-left:4px solid #416f69}details summary{cursor:pointer;color:#214f50}#msg{color:#99421c}fieldset{border:0;padding:0;margin:0}#rail:focus-visible{outline:2px solid #358578}@media(max-width:700px){#alignment{--label:148px}.card{padding:9px}.tools{gap:5px}main{padding:12px 6px}}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#182a30;font:15px/1.45 system-ui,sans-serif}main{max-width:1550px;margin:auto;padding:22px clamp(12px,3vw,52px) 40px}h1{font-size:clamp(23px,2.4vw,34px);line-height:1.1;margin:0 0 8px}p{margin:5px 0}header{margin-bottom:16px}.meta,.muted{color:#456068}.card{border:1px solid #c5d2ce;background:white;border-radius:7px;padding:14px 16px;margin-top:12px}h2{font-size:17px;margin:0 0 5px}.tools{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:9px 0}button,input{font:inherit}button{cursor:pointer;color:#164a48;border:1px solid #aabdb9;background:#fff;padding:4px 10px;border-radius:4px}button:hover,button:focus-visible{background:#e4f2ed}input[type=number]{width:6ch;box-sizing:content-box}input[type=search]{width:20ch}button,input{accent-color:#137065}.overview{max-width:680px;width:100%}#overview{width:100%;height:78px;display:block;touch-action:none;cursor:crosshair}.ends{display:flex;justify-content:space-between;color:#456068;font-size:12px}#alignment{--label:188px;--cw:9.2px;overflow-x:auto;overflow-y:hidden;overflow-anchor:none;scrollbar-color:#4c8078 #e3ece8}#viewport{position:sticky;left:0;cursor:grab;user-select:none}#alignment.panning #viewport{cursor:grabbing}.scrubber{display:flex;align-items:center;gap:12px;margin:6px 0;color:#375452;font-size:13px}.scrubber input{flex:1;min-width:0;cursor:ew-resize}.scrubber span{white-space:nowrap}.row{display:grid;grid-template-columns:var(--label) 1fr;align-items:center;line-height:19px;min-height:19px}.label{padding-right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#394e54}.label button{font:12px ui-monospace,monospace;padding:0 2px;border:0;background:none;text-decoration:underline;color:#155b64}.strip{white-space:pre;font:600 14px/19px ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;display:flex}.cell{flex:0 0 var(--cw);width:var(--cw);text-align:center}.tick{position:relative;display:inline-block;overflow:visible;font:10px/18px ui-monospace,monospace;color:#44585b}.prot{color:#6b2378;background:#f2eaf6}.ext{color:#0b514e;background:#d6ebe6}.stop{background:#593164;color:#fff}.A{color:#13724f}.T{color:#ab332e}.C{color:#235fa0}.G{color:#7d4f08}.mismatch{background:#ffe0a1;color:#382900}.ins{background:#e7dbff;color:#4f2380}.del{color:#9b2a3d;background:#f7e4e8}.clip{color:#7b3e78;background:#f1dff2}.fixed{border-bottom:2px solid #829a96;padding-bottom:5px;margin-bottom:4px}.read:nth-child(even){background:#f3f6f5}.selected{outline:1px solid #a66d14;outline-offset:-1px}.legend{color:#435d61;font-size:13px;margin-bottom:8px}.key{padding:1px 4px}.seq{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}.small{font-size:13px}#detail{border-left:4px solid #416f69}details summary{cursor:pointer;color:#214f50}#msg{color:#99421c}fieldset{border:0;padding:0;margin:0}#alignment:focus-visible{outline:2px solid #358578}@media(max-width:700px){#alignment{--label:148px}.card{padding:9px}.tools{gap:5px}main{padding:12px 6px}}
 </style></head><body><main>
 <header><h1>Reads on the extended RLI63054.1-like protein</h1><p class="meta">SRR6479061 · AA02 · metaSPAdes long path P01 · plus strand</p>
 <p><b>2,939 amino acids</b> encoded by P01 bases <b>1,034–9,853</b>, including the TAA stop. The first 494 residues extend upstream of the earlier 2,445-aa prediction. The corresponding 2,445-residue region differs at five amino acids.</p>
@@ -13,8 +13,9 @@
 <div class="tools"><button id="start">Start codon</button><button id="boundary">End of N-terminal extension</button><button id="stop">Stop codon</button><label>Go to aa <input id="aa" type="number" min="1" max="2939" value="1"></label><button id="go">Go</button><label>Read <input id="query" type="search" placeholder="SRR6479061.spot/mate" aria-label="Find read by ID"></label><button id="find">Find</button><span id="msg" role="status"></span></div>
 <p class="legend"><span class="key ext">N-terminal extension</span> · <span class="key prot">Translation</span> · <span class="key mismatch">Mismatch</span> · <span class="key ins">Insertion</span> · <span class="key del">Deletion −</span> · Select a read ID for its full sequence, strand and clips.</p>
 <p id="window" class="small"></p>
-<div id="rail" tabindex="0" aria-label="Scroll alignment horizontally"><div></div></div>
-<div id="alignment"><div class="fixed" id="fixed"></div><div id="reads"></div></div></section>
+<p class="small">Roll the mouse wheel over the bases or drag the alignment left and right. Drag the slider to move across the entire protein in one motion.</p>
+<label class="scrubber"><span>5′</span><input id="scrub" aria-label="Position along the full alignment" type="range" min="0" max="1" step="1" value="0"><span>3′</span></label>
+<div id="alignment" tabindex="0" role="region" aria-label="Read alignment, scroll horizontally"><div id="surface"><div id="viewport"><div class="fixed" id="fixed"></div><div id="reads"></div></div></div></div></section>
 <section id="detail" class="card" hidden><h2 id="detailTitle"></h2><p id="info"></p><p id="score"></p><p class="small">Full read in alignment orientation. Shading marks soft-clipped bases.</p><div class="seq" id="oriented"></div><details><summary>Original read, 5′ to 3′</summary><div class="seq" id="original"></div></details></section>
 <details class="card"><summary>Reference and mapping details</summary><p>AA02 is the GeneMarkS-T prediction on the P01 assembly path, translated using genetic code 11. The four assembled long paths have the same coding sequence. The extension boundary is between residues 494 and 495 (P01 bases 2,515 and 2,516).</p>
 <p>The saved run-wide screen examined 120,802,944 pairs. Pairs sharing a 19-mer with any of the 17 assembled paths were recruited and aligned with minimap2 2.26 in short-read mode. This page shows every saved P01 alignment with at least one aligned read base inside the CDS. Each of the 665 reads has one primary placement on P01. Both mates count where they overlap. Depth counts matches and mismatches, skipping deletions, insertions and clips. Read details compare the P01 score with the best recorded score on another arm. Reads shared between arms can contribute to depth.</p><p>All displayed DNA positions are 1-based P01 coordinates. Reference flanks are available where displayed reads extend beyond the CDS. Amino acid letters sit over the middle base of each codon. Depth is local support from overlapping short reads. No single read spans the full CDS.</p></details>
@@ -23,17 +24,72 @@
 function unpack(r){let i=r.start,j=0;r.b=new Map();r.ins=new Map();r.left=r.right=0;for(const m of r.cigar.matchAll(/(\d+)([MIDNSHP=X])/g)){const n=Number(m[1]),op=m[2];if('M=X'.includes(op)){for(let k=0;k<n;++k)r.b.set(i++,r.seq[j++])}else if(op==='D'){for(let k=0;k<n;k++)r.b.set(i++,'-')}else if(op==='I'){r.ins.set(i-1,r.seq.slice(j,j+n));insertWidth.set(i-1,Math.max(insertWidth.get(i-1)||0,n));j+=n}else if(op==='S'){if(j===0)r.left=n;else r.right=n;j+=n}else{throw Error('Unexpected CIGAR operation '+op)}}if(j!==r.seq.length||i-1!==r.end)throw Error(r.id)}
 D.reads.forEach(unpack);
 const cols=[],cIndex=new Map();for(let p=lo;p<=hi;p++){cIndex.set(p,cols.length);cols.push([p,0]);for(let n=1;n<=(insertWidth.get(p)||0);n++)cols.push([p,n])}
-const rail=get('rail'),ov=get('overview');function ncols(){return Math.max(10,Math.floor((get('alignment').clientWidth-parseFloat(getComputedStyle(get('alignment')).getPropertyValue('--label')))/cw))}
-function jump(p,context=0){const n=ncols();p=Math.max(lo,Math.min(hi,Math.round(p))); rail.scrollLeft=Math.max(0,Math.min(cols.length-n,cIndex.get(p)-context))*cw;draw()}
+const ov=get('overview');
+const alignment=get('alignment'), surface=get('surface'), viewport=get('viewport');
+const scrub=get('scrub');
+function setScrollGeometry(){
+  const width=alignment.clientWidth;
+  viewport.style.width=width+'px';
+  surface.style.width=(width+Math.max(0,cols.length-ncols())*cw)+'px';
+  const visibleColumns=ncols();
+  scrub.max=String(cols.length-visibleColumns);
+  // Keep the page stable while the visible set of reads changes under the mouse.
+  const changes=new Int32Array(cols.length+1);
+  for(const read of D.reads){
+    const end=cIndex.get(read.end)+(insertWidth.get(read.end)||0);
+    changes[Math.max(0,cIndex.get(read.start)-visibleColumns+1)]++;
+    changes[end+1]--;
+  }
+  let active=0, largest=0;
+  for(const change of changes){active+=change;largest=Math.max(largest,active)}
+  get('reads').style.minHeight=(largest*19)+'px';
+}
+function scrollColumn(index){
+  alignment.scrollLeft=Math.max(0,Math.min(Number(scrub.max),index))*cw;
+}
+scrub.addEventListener('input',()=>scrollColumn(Number(scrub.value)));
+alignment.addEventListener('wheel',event=>{
+  if(event.ctrlKey||event.metaKey)return;
+  const unit=event.deltaMode===1?19:event.deltaMode===2?alignment.clientWidth:1;
+  const delta=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY;
+  if(!delta)return;
+  const max=alignment.scrollWidth-alignment.clientWidth;
+  if((delta<0&&alignment.scrollLeft<=0)||(delta>0&&alignment.scrollLeft>=max))return;
+  event.preventDefault();
+  alignment.scrollLeft+=delta*unit;
+},{passive:false});
+let drag=null;
+alignment.addEventListener('pointerdown',event=>{
+  if(event.pointerType!=='mouse'||event.button!==0||event.target.closest('button')||!viewport.contains(event.target))return;
+  drag={id:event.pointerId,x:event.clientX,left:alignment.scrollLeft};
+  alignment.setPointerCapture(event.pointerId);
+  alignment.classList.add('panning');
+  event.preventDefault();
+});
+alignment.addEventListener('pointermove',event=>{
+  if(drag&&event.pointerId===drag.id)alignment.scrollLeft=drag.left+drag.x-event.clientX;
+});
+function endPan(event){
+  if(!drag||event.pointerId!==drag.id)return;
+  drag=null;
+  alignment.classList.remove('panning');
+  if(alignment.hasPointerCapture(event.pointerId))alignment.releasePointerCapture(event.pointerId);
+}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])alignment.addEventListener(name,endPan);
+function ncols(){return Math.max(10,Math.floor((get('alignment').clientWidth-parseFloat(getComputedStyle(get('alignment')).getPropertyValue('--label')))/cw))}
+function jump(p,context=0){const n=ncols();p=Math.max(lo,Math.min(hi,Math.round(p))); scrollColumn(cIndex.get(p)-context);draw()}
 function cell(char,css='',title=''){return '<span class="cell '+css+'"'+(title?' title="'+title+'"':'')+'>'+char+'</span>'}
 function row(parent,label,markup,isRead=false){let e=document.createElement('div');e.className='row'+(isRead?' read':'');let l=document.createElement('div');l.className='label';if(typeof label==='string')l.textContent=label;else l.append(label);let t=document.createElement('div');t.className='strip';t.innerHTML=markup;e.append(l,t);parent.append(e);return e}
-function draw(){const n=ncols();rail.firstElementChild.style.width=rail.clientWidth+(cols.length-n)*cw+'px';const idx=Math.max(0,Math.min(cols.length-n,Math.round(rail.scrollLeft/cw))),v=cols.slice(idx,idx+n);from=v[0][0];to=v.at(-1)[0];const fixed=get('fixed');fixed.replaceChildren();const a=document.createDocumentFragment(),mk=fn=>v.map(([p,k],i)=>fn(p,k,i)).join('');
+function draw(){const n=ncols();const idx=Math.max(0,Math.min(cols.length-n,Math.round(alignment.scrollLeft/cw))),v=cols.slice(idx,idx+n);from=v[0][0];to=v.at(-1)[0];scrub.value=idx;const fixed=get('fixed');fixed.replaceChildren();const a=document.createDocumentFragment(),mk=fn=>v.map(([p,k],i)=>fn(p,k,i)).join('');
 row(fixed,'P01 position',mk((p,k,j)=>cell(!k&&p%20===0&&j+6<v.length?'<span class="tick">'+F(p)+'</span>':' ')));
 row(fixed,'AA02 translation',mk((p,k)=>{const off=p-D.start; if(k||off<0||p>D.end)return cell(' ');const num=Math.floor(off/3)+1;return cell(off%3===1?(D.protein[num-1]||'*'):' ',num>2939?'stop':num<=494?'ext':'prot',(num>2939?'Stop':'AA '+num)+' · '+(D.start+3*(num-1))+'–'+(D.start+3*num-1))}));
 row(fixed,'P01 DNA  5′ → 3′',mk((p,k)=>cell(k?'·':D.ref[p-1],k?'ins':D.ref[p-1])));
 const rows=D.reads.filter(r=>r.start<=to&&r.end>=from);
 for(const r of rows){const btn=document.createElement('button');btn.textContent=r.id+' '+r.strand;btn.onclick=()=>showRead(r,true);const e=row(a,btn,mk((p,k)=>{const b=k?(r.ins.get(p)||'')[k-1]:r.b.get(p);return cell(b||' ',!b?'':k?'ins':b==='-'?'del':b!==D.ref[p-1]?'mismatch':b)}),true);if(r.id===selected)e.classList.add('selected')}
-get('reads').replaceChildren(a);get('window').textContent='P01 '+F(from)+'–'+F(to)+'  ·  '+rows.length+' read alignments in view';coverage()}
+get('reads').replaceChildren(a);const aaLo=Math.max(1,Math.floor((from-D.start)/3)+1),aaHi=Math.min(D.protein.length,Math.floor((to-D.start)/3)+1);
+const aaRange=aaHi>=aaLo?'AA02 residues '+F(aaLo)+'–'+F(aaHi)+' of '+F(D.protein.length):'Flanking DNA';
+scrub.setAttribute('aria-valuetext',aaRange+' · P01 '+from+'–'+to);
+get('window').textContent=aaRange+'  ·  P01 '+F(from)+'–'+F(to)+'  ·  '+rows.length+' read alignments in view';coverage()}
 function coverage(){const w=ov.clientWidth,h=78,dpr=window.devicePixelRatio||1; if(w<=0)return;ov.width=Math.round(w*dpr);ov.height=Math.round(h*dpr);const g=ov.getContext('2d');g.scale(dpr,dpr);const left=36,right=w-5,bottom=61,top=5,width=right-left;const xp=p=>left+width*(p-D.start)/(D.end-D.start);g.font='10px system-ui';for(const v of [0,16,32]){let y=bottom-v*(bottom-top)/32;g.fillStyle='#435957';g.fillText(v+'×',2,y+3);g.fillStyle='#dce3e0';g.fillRect(left,y,width,1)}
 for(let x=0;x<Math.ceil(width);x++){const start=Math.floor(x*D.depth.length/width),end=Math.min(D.depth.length,Math.max(start+1,Math.floor((x+1)*D.depth.length/width)));let low=32,high=0;for(let i=start;i<end;i++){low=Math.min(low,D.depth[i]);high=Math.max(high,D.depth[i])}g.fillStyle='#bad9d1';g.fillRect(left+x,bottom-high*(bottom-top)/32,1,high*(bottom-top)/32);g.fillStyle='#397b73';g.fillRect(left+x,bottom-low*(bottom-top)/32,1,low*(bottom-top)/32)}
 g.fillStyle='#278076';g.fillRect(left,66,xp(D.spanEnd)-left,4);const x=Math.max(left,Math.min(right-1,xp(from))),end=Math.max(left,Math.min(right,xp(to)));g.fillStyle='#1d293f33';g.fillRect(x,top,Math.max(2,end-x),bottom-top);g.strokeStyle='#1d293f';g.strokeRect(x,top,Math.max(2,end-x),bottom-top)}
@@ -43,5 +99,8 @@ ov.onpointerdown=e=>{ov.setPointerCapture(e.pointerId);moveOv(e)};ov.onpointermo
 get('start').onclick=()=>jump(D.start,9);get('boundary').onclick=()=>jump(D.spanEnd+1,Math.floor(ncols()/2));get('stop').onclick=()=>jump(D.end-1,Math.floor(ncols()/2));function goAA(){const a=get('aa').valueAsNumber;if(!(Number.isInteger(a)&&a>=1&&a<=D.protein.length)){get('aa').reportValidity();return}jump(D.start+(a-1)*3,9)}get('go').onclick=goAA;get('aa').onkeydown=e=>{if(e.key==='Enter')goAA()};
 function findRead(){const s=get('query').value.trim().replace(/^@/,'');let r=D.reads.find(r=>r.id===s)||D.reads.find(r=>r.id.replace('SRR6479061.','')===s);if(!r){get('msg').textContent='Enter an overlapping read ID including /1 or /2.';return}get('msg').textContent='';jump(r.start);showRead(r,false)}get('find').onclick=findRead;get('query').onkeydown=e=>{if(e.key==='Enter')findRead()};
 function fasta(kind){const protein=kind==='faa',seq=protein?D.protein:D.ref.slice(D.start-1,D.end),header='>SRR6479061_AA02 '+(protein?'RLI63054.1-like protein | 2939 aa':'CDS | 8820 nt | includes terminal stop')+' | P01:1034-9853 (+)';const url=URL.createObjectURL(new Blob([header+'\n'+seq.match(/.{1,70}/g).join('\n')+'\n'],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='SRR6479061_AA02.'+kind;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-get('faa').onclick=()=>fasta('faa');get('fna').onclick=()=>fasta('fna');rail.onscroll=draw;window.addEventListener('resize',()=>jump(from||D.start));draw();jump(D.start,9);
+get('faa').onclick=()=>fasta('faa');get('fna').onclick=()=>fasta('fna');alignment.addEventListener('scroll',draw);
+window.addEventListener('resize',()=>{setScrollGeometry();jump(from||D.start)});
+new ResizeObserver(()=>{const p=from||D.start;setScrollGeometry();jump(p)}).observe(alignment);
+setScrollGeometry();jump(D.start,9);
 </script></body></html>
