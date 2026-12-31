@@ -5,12 +5,14 @@ directory is required so stopped runs cannot contribute partial FASTQs.
 """
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import csv
 import gzip
 import hashlib
 import io
 from itertools import groupby
 import json
+from math import ceil
 from operator import itemgetter
 import os
 from pathlib import Path
@@ -270,10 +272,40 @@ def recover(cfg, out, stats, selected):
     log("Recovered", len(selected), "full contigs", kept, "nt")
 
 
-def recruit(cfg, p):
-    run = cfg["run"]
-    reference = "hit_contigs.fna"
-    reads = [
+@contextmanager
+def read_stream(command, *, stream_accession, directory, quality=None):
+    """Keep VDB settings private to this reader, including the temporary cache switch."""
+    if not stream_accession:
+        with sp.Popen(command, stdout=sp.PIPE) as proc:
+            yield proc
+        return
+    require(re.fullmatch(r"[SED]RR[0-9]+", command[-1]), "Expected an SRA accession")
+    require(hasattr(os, "memfd_create") and Path("/proc/self/fd").is_dir(),
+            "Accession streaming needs Linux in-memory VDB settings")
+    settings = (
+        '/repository/user/cache-disabled = "true"\n'
+        '/repository/user/main/public/cache-disabled = "true"\n'
+        '/repository/user/main/public/cache-enabled = "false"\n'
+        '/repository/user/main/public/disabled = "true"\n'
+    )
+    if quality is not None:
+        require(quality in ("ZR", "RZ"), "Use the VDB quality preference ZR or RZ")
+        settings += f'/libs/vdb/quality = "{quality}"\n'
+    with os.fdopen(os.memfd_create("sra-no-cache"), "w+") as config:
+        config.write(settings)
+        config.seek(0)
+        fd = config.fileno()
+        env = dict(os.environ, NCBI_SETTINGS=f"/proc/self/fd/{fd}")
+        # A nonempty or even empty NCBI_TMP_CACHE forces VDB to use disk.
+        env.pop("NCBI_TMP_CACHE", None)
+        with sp.Popen(command, cwd=directory, stdout=sp.PIPE, env=env, pass_fds=(fd,)) as proc:
+            yield proc
+        require(proc.returncode == 0,
+                f"SRA stream for {command[-1]} failed with exit {proc.returncode}")
+
+
+def read_command(cfg, *, stream_accession):
+    return [
         cfg["fastq"],
         "--split-spot",
         "--skip-technical",
@@ -282,8 +314,16 @@ def recruit(cfg, p):
         "--defline-qual",
         "+",
         "-Z",
-        cfg["sra_path"],
+        cfg["run"] if stream_accession else cfg["sra_path"],
     ]
+
+
+def recruit(cfg, p, *, stream_accession=False):
+    run = cfg["run"]
+    reference = cfg.get("recruitment_reference", "hit_contigs.fna")
+    require(reference in ("hit_contigs.fna", "tblastn_contigs.fna"),
+            "Use a hit-contig FASTA from this run")
+    reads = read_command(cfg, stream_accession=stream_accession)
     mapper = [
         cfg["minimap"],
         "-ax",
@@ -300,6 +340,9 @@ def recruit(cfg, p):
         p / "mapping_settings.json",
         dict(
             reads=reads,
+            read_source="accession" if stream_accession else "existing_file",
+            sra_disk_cache=False if stream_accession else None,
+            sra_quality=cfg.get("sra_quality") if stream_accession else None,
             minimap2=mapper,
             reference=reference,
             reference_sha256=digest(p / reference),
@@ -326,7 +369,8 @@ def recruit(cfg, p):
     with open(p / "mates_1.fastq", "xb", buffering=1048576) as m1, open(
         p / "mates_2.fastq", "xb", buffering=1048576
     ) as m2:
-        with sp.Popen(reads, stdout=sp.PIPE) as src, sp.Popen(
+        with read_stream(reads, stream_accession=stream_accession, directory=p,
+                         quality=cfg.get("sra_quality")) as src, sp.Popen(
             mapper, stdin=src.stdout, stdout=sp.PIPE, bufsize=1048576
         ) as align:
             src.stdout.close()
@@ -414,7 +458,7 @@ def recruit(cfg, p):
     return kept
 
 
-def hhsearch(cfg, name, seq):
+def hhsearch(cfg, name, seq, *, capture=False):
     cmd = [
         cfg["hhsearch"],
         "-i",
@@ -453,7 +497,7 @@ def hhsearch(cfg, name, seq):
             q and t and int(cols) <= min(t[-1][1] - t[0][0] + 1, q[-1][1] - q[0][0] + 1),
             "Invalid coordinates",
         )
-        yield dict(
+        hit = dict(
             hh_probability=probability,
             hh_evalue=evalue,
             hh_score=score,
@@ -463,6 +507,11 @@ def hhsearch(cfg, name, seq):
             profile_from=t[0][0],
             profile_to=t[-1][1],
         )
+        if capture:
+            hit["q"], hit["t"], hit["marks"] = aligned_sequences(section)
+            require(hit["q"].replace("-", "") == seq[hit["protein_from"]-1:hit["protein_to"]],
+                    "Query alignment differs from protein FASTA")
+        yield hit
 
 
 def crosscheck(cfg, out, selected):
@@ -498,7 +547,7 @@ def saute_length_args(cfg):
     return ["--min_hit_len", str(length)]
 
 
-def assemble(cfg, out, *, reads_dir=None):
+def assemble(cfg, out, *, reads_dir=None, extend_ends=False):
     if reads_dir is None:
         reads_dir = out
     cmd = [
@@ -512,6 +561,7 @@ def assemble(cfg, out, *, reads_dir=None):
         "--cores",
         str(cfg["workers"]),
         *saute_length_args(cfg),
+        *(["--extend_ends"] if extend_ends else []),
         "--gfa",
         str(out / "assembly.gfa"),
         "--all_variants",
@@ -525,9 +575,17 @@ def assemble(cfg, out, *, reads_dir=None):
     )
 
 
+def minimum_aligned_residues(cfg):
+    """A single alignment cannot cover more profile positions than query residues."""
+    return ceil(cfg["profile_columns"] * cfg["final_min_coverage"] / 100)
+
+
 def path_hits(cfg, name, sequence):
     """Score each stop-free stretch and retain one-based coordinates on the original path."""
+    minimum = minimum_aligned_residues(cfg)
     for part in re.finditer(r"[^*]+", sequence):
+        if part.end() - part.start() < minimum:
+            continue
         identifier = name if "*" not in sequence else f"{name}_from_{part.start() + 1}"
         for hit in hhsearch(cfg, identifier, part.group()):
             hit["protein_from"] += part.start()
@@ -547,11 +605,12 @@ def classify(cfg, out):
     return classify_proteins(cfg, out, translations(), "assembly.faa")
 
 
-def classify_proteins(cfg, out, proteins, fasta_name):
+def classify_proteins(cfg, out, proteins, fasta_name, *, alignments=None):
     """Score translated paths or original predicted proteins with the same profile rules."""
     baits = read_fasta(Path(cfg["bait_fasta"]))
     n = cfg["profile_columns"]
-    counts = {"accepted": 0, "rejected": 0}
+    minimum = minimum_aligned_residues(cfg)
+    counts = {"accepted": 0, "rejected": 0, "hhsearch_skipped_short": 0}
     with (out / fasta_name).open("x") as aa, (
         out / "accepted.faa"
     ).open("x") as ok, (out / "rejected.faa").open("x") as reject, (out / "classification.tsv").open(
@@ -564,19 +623,34 @@ def classify_proteins(cfg, out, proteins, fasta_name):
             require(seq, "Empty translation: " + header)
             stops = [str(i + 1) for i, aa_code in enumerate(seq) if aa_code == "*"]
             longest = max(map(len, seq.split("*")))
-            hit = max(path_hits(cfg, name, seq), key=itemgetter("aligned_columns"), default={})
+            if alignments is not None:
+                require(not stops, "Unexpected internal stop in a Prodigal prediction")
+            if longest < minimum:
+                counts["hhsearch_skipped_short"] += 1
+                candidates = ()
+            elif alignments is not None:
+                candidates = hhsearch(cfg, name, seq, capture=True)
+            else:
+                candidates = path_hits(cfg, name, seq)
+            hit = max(candidates, key=itemgetter("aligned_columns"), default={})
             cols = hit.get("aligned_columns", 0)
             reasons = []
             if stops:
                 reasons.append("internal stops at codons " + ", ".join(stops))
             if longest <= cfg["final_length_gt"]:
                 reasons.append(f"length <= {cfg['final_length_gt']} aa")
-            if not hit:
+            if longest < minimum:
+                reasons.append(f"HHsearch skipped (<{minimum} aa)")
+            elif not hit:
                 reasons.append("no profile hit")
             elif 100 * cols < cfg["final_min_coverage"] * n:
                 reasons.append(f"coverage < {cfg['final_min_coverage']}%")
             group = "rejected" if reasons else "accepted"
             counts[group] += 1
+            if alignments is not None and hit:
+                alignments.append(dict(hit, id=name, aa=len(seq), result=" / ".join(reasons) or group))
+                for field in ("q", "t", "marks"):
+                    del hit[field]
             rec = f">{name} {header}\n{seq}\n"
             aa.write(rec)
             (reject if reasons else ok).write(rec)
@@ -623,12 +697,6 @@ def run_reassembly(config):
     require(len(read_fasta(Path(cfg["bait_fasta"]))) == cfg["bait_count"], "Wrong number of baits")
     out.mkdir()
     dump(out / "settings.json", cfg)
-    log("Checking SRA", cfg["sra_path"])
-    require(
-        Path(cfg["sra_path"]).stat().st_size == cfg["sra_bytes"]
-        and digest(cfg["sra_path"], "md5") == cfg["sra_md5"],
-        "SRA verification failed",
-    )
     log("Predicting from live LOGAN", cfg["source_url"])
     stats = predict(cfg, out)
     selected, retained = discovery(cfg, out, stats)
@@ -647,3 +715,97 @@ def run_reassembly(config):
         result["status"] = "no recruited pairs" if selected else "no qualifying contigs"
     log("Complete", result)
     dump(out / "summary.json", result)
+
+def aligned_sequences(section):
+    """Remove double gaps used for template insertions and preserve actual query residues."""
+    lines = section.splitlines()
+    query, target, symbols = [], [], []
+    for i, line in enumerate(lines):
+        if not line.startswith("Q NODE_"):
+            continue
+        q = line.split()[3]
+        t = lines[i+3].split()[3]
+        require(lines[i+3].startswith("T Consensus") and len(q) == len(t), "Bad HHR block")
+        offset = line.index(q)
+        marks = lines[i+2][offset:offset+len(q)].ljust(len(q))
+        for a,b,m in zip(q,t,marks,strict=True):
+            if a in ".-" and b in ".-":
+                continue
+            query.append(a.replace(".","-"))
+            target.append(b.replace(".","-"))
+            symbols.append(m)
+    return "".join(query), "".join(target), "".join(symbols)
+
+
+def profile_reports(cfg, out, alignments, summary):
+    import html
+    from PIL import Image, ImageDraw, ImageFont
+    model = Path(cfg["database"]+"_hhm.ffdata").read_bytes().decode("ascii")
+    consensus = "".join(model.split(">Consensus\n",1)[1].split(">",1)[0].split()).replace("x","~")
+    n = cfg["profile_columns"]
+    require(len(consensus)==n, "Unexpected profile consensus")
+    hits = sorted(alignments, key=lambda h:(-h["aligned_columns"], float(h["hh_evalue"])))
+    depth = [0]*n
+    for h in hits:
+        start = h["profile_from"]-1
+        require(h["t"].replace("-","")==consensus[start:h["profile_to"]],"Profile mismatch")
+        h["positions"] = []
+        for a,b in zip(h["q"], h["t"], strict=True):
+            if b == "-":
+                continue
+            if a != "-":
+                depth[start]+=1
+                h["positions"].append(start)
+            start+=1
+        require(len(h["positions"])==h["aligned_columns"],"Miscounted aligned columns")
+    run = cfg["run"]
+    width=1600
+    height=365+max(1,len(hits))*27
+    image=Image.new("RGB",(width,height),"white")
+    draw=ImageDraw.Draw(image)
+    def label(x,y,text,size=16):
+        draw.text((x,y),str(text),font=fonts[size],fill="#15324a")
+    fonts={s:ImageFont.truetype(cfg["report_font"],s) for s in (16,20,28)}
+    label(38,20,run+"    /    HHsearch profile alignments",28)
+    skipped = summary.get("hhsearch_skipped_short", 0)
+    searched = summary["proteins"] - skipped
+    label(38,70,f"{len(hits)} of {searched} searched proteins with a reported hit. {skipped} too short to search. Peak depth {max(depth)}.",20)
+    left=245
+    scale=1002/n
+    for j,v in enumerate(depth):
+        if v:
+            draw.rectangle([left+j*scale,225-103*v/max(depth),left+(j+1)*scale-1,225],fill="#00756f")
+    for pos in [1,*range(50,n,50),n]:
+        x=left+(pos-1)*scale
+        label(x-6,233,pos)
+        draw.line((x,265,x,height-60),fill="#dae5ee")
+    label(38,268,"Contig / ORF");label(1260,268,"Coverage   Probability    E-value")
+    body=['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+          '<title>'+run+' protein alignments</title><style>body{font:16px/1.5 system-ui;color:#15324a;max-width:1150px;margin:auto;padding:18px}pre{overflow:auto;font:15px/1.4 monospace;background:#eef5f7;padding:15px}img{width:100%}b{color:#056862}article{border-top:1px solid #c5d9de}h3{overflow-wrap:anywhere}</style>',
+          f'<h1>{run} · HHsearch profile alignments</h1>',
+          f'<p>{summary["recruited_pairs"]:,} read pairs · {summary["spades_contigs"]:,} contigs · {summary["proteins"]:,} proteins · {len(hits):,} with alignments · {summary["accepted"]:,} accepted.</p>',
+          f'<p>HHsearch examined {searched:,} proteins and skipped {skipped:,} shorter than {minimum_aligned_residues(cfg)} aa.</p>',
+          '<p>Each protein is shown with its longest single alignment by residue pairs. Dashes are gaps. The profile uses ~ for weakly conserved positions. All reported probabilities are included.</p>',
+          '<img src="profile_hits.png" alt="Protein matches by profile position">']
+    for i,h in enumerate(hits):
+        y=300+i*27
+        name=h["id"].split("_")
+        label(38,y,"NODE_"+name[1]+" / "+name[-1])
+        cov=h["aligned_columns"]/n
+        label(1260,y,f"{cov:.1%}");label(1360,y,h["hh_probability"]+"%");label(1480,y,h["hh_evalue"])
+        for j in h["positions"]:
+            draw.rectangle([left+j*scale,y+2,left+(j+1)*scale-1,y+17],fill="#00756f")
+        body.append(f'<article><h3>{html.escape(h["id"])}</h3><p>{h["aa"]} aa · {h["aligned_columns"]}/{n} ({cov:.1%}) · probability {h["hh_probability"]}% · E-value {h["hh_evalue"]} · score {h["hh_score"]} · {html.escape(h["result"])}</p><pre>')
+        a,b=h["protein_from"],h["profile_from"]
+        for k in range(0,len(h["q"]),80):
+            q,t,m=(h[key][k:k+80] for key in ("q","t","marks"))
+            qa,tb=len(q)-q.count("-"),len(t)-t.count("-")
+            body.append(f'Protein   {str(a) if qa else "":>4} {q} {a+qa-1 if qa else ""}\n               {html.escape(m)}\n<b>Consensus {str(b) if tb else "":>4} {t} {b+tb-1 if tb else ""}</b>\n\n')
+            a+=qa
+            b+=tb
+        body.append("</pre></article>")
+    label(38,height-40,"Horizontal axis = profile position. Gaps do not contribute to depth. Sorted by aligned columns.")
+    with (out/"profile_hits.png").open("xb") as dest:
+        image.save(dest,format="PNG")
+    with (out/"profile_hits.html").open("x") as dest:
+        dest.write("".join(body)+"</html>")

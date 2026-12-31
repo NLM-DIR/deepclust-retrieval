@@ -54,7 +54,7 @@ On [SRR15988955](https://www.ncbi.nlm.nih.gov/sra/SRR15988955), Prodigal predict
 
 [Why a domain profile missed most of a long gene in LOGAN](logan-domain-vs-full-protein.md) compares the nine selected contigs with the complete GenBank coding sequence and a separate SPAdes assembly from the same run.
 
-**The search recovered nine domain-bearing contigs. SAUTE emitted no protein-coding paths.** This test establishes support for fragments. The full-length [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1) sequence remains unresolved in this experiment.
+**The search recovered nine domain-bearing contigs. Lowering SAUTE's minimum hit length recovered two exact pieces of [MCF2141045.1](https://www.ncbi.nlm.nih.gov/protein/MCF2141045.1).** Together they cover 702 of the 2,926 reference residues (24.0%). The full sequence remains unresolved in this experiment.
 
 The clean repeat used a fresh LOGAN stream. All 217,031 protein sequences, 13 PyHMMER results and nine selected contigs matched the benchmark. The PyHMMER search itself took 0.66 seconds. The following table gives sequence scores and E-values from PyHMMER, aligned columns in its best domain, and the lowest-E-value HHsearch alignment for each prediction. Column counts refer to the 334-position domain.
 
@@ -72,9 +72,19 @@ The clean repeat used a fresh LOGAN stream. All 217,031 protein sequences, 13 Py
 
 **Read recruitment.** Mapping the complete SRA Lite run to the nine contigs (4,629 nt total) took 910 seconds. Of 119,786,071 pairs, 1,209 were retained. Both mates mapped for 827 pairs and one mapped for 382. Both FASTQs have the same 1,209 distinct spot IDs.
 
-**Assembly.** SAUTE found 787 seed k-mers for MCF2141045.1 and zero for the other four targets. It completed with zero reported variants. Its cumulative extension counters showed 2,367 aligned nt and 2,443 total nt. These counters do not identify a single reconstructed sequence.
+**Default assembly.** SAUTE found 787 seed k-mers for MCF2141045.1 and zero for the other four targets. It completed with zero reported variants. Its cumulative extension counters showed 2,367 aligned nt and 2,443 total nt. These counters do not identify a single reconstructed sequence.
 
 **Two different 50% rules matter here.** SAUTE 1.3.0 uses [default target coverage of 0.5](https://github.com/ncbi/SKESA/blob/skesa.2.4.0_saute.1.3.0_2/saute_prot.cpp#L97-L98). With no minimum-length override, the [protein-target calculation](https://github.com/ncbi/SKESA/blob/skesa.2.4.0_saute.1.3.0_2/guidedassembler.hpp#L1015) requires 3 × 2,926 × 0.5 = **4,389 nt** for this bait. The observed extension work fell short of that threshold. The later HHsearch classification tests **167 of 334 domain positions**. No sequence reached that step, so the accepted and rejected sets are both empty. The result cannot establish whether the original full protein exists in the source organism.
+
+**Short-path test.** We repeated only assembly and classification with the same 1,209 pairs, five full baits, genetic code 11 and 12 CPUs. The sole change to SAUTE was `--min_hit_len 1`. The seed counts and cumulative extension counters stayed the same, but SAUTE now emitted three paths. Two translations matched the reference exactly at residues 1,805–2,429 and 2,723–2,799 (one-based, inclusive). The 293 residues between them and both ends remain unresolved. These matches support parts of the annotated sequence. They do not demonstrate continuity or expression of the full protein.
+
+| Path | DNA (nt) | Longest uninterrupted translation (aa) | Exact reference interval | Aligned domain positions |
+|---|---:|---:|---|---:|
+| 1 | 1,875 | 625 | 1,805–2,429 | 49/334 |
+| 2 | 231 | 77 | 2,723–2,799 | 37/334 |
+| 3 | 261 | 40 | No full-path match | 6/334 |
+
+All three paths were rejected. The third has stops at codons 41 and 60. The classifier preserves internal stops as `*`, reports the longest uninterrupted stretch in `length_aa`, and scores each stretch separately. Coordinates refer to the original translated path. An internal stop always triggers rejection, even if one stretch meets both size and coverage requirements.
 
 [Run measurements and settings](../data/project-evidence.json) are under `SRR15988955_pyhmmer_saute`. [Explore the score and E-value distributions](https://ftp.ncbi.nlm.nih.gov/pub/tolstoy/SRR15988955_profile_hits.html).
 
@@ -98,6 +108,8 @@ Use Python 3.11 with PyHMMER and Biopython. External programs are curl, zstd, Pr
 | HHsearch | `hhsearch`, `hhlib`, `database` (prefix), `database_sha256` (the `_hhm.ffdata` file), `hhsearch_options`, `hh_padding` |
 | Mapping and assembly | `fastq` (fastq-dump), `minimap`, `mapper_preset`, `mapping_workers`, `saute`, `bait_fasta`, `bait_fasta_sha256`, `bait_count`, `genetic_code` |
 | Output and validation | `output`, `workers`, `memory_bytes`, `final_length_gt`, `final_min_coverage` (percent) |
+
+The optional JSON field `"saute_min_hit_len": 1` passes `--min_hit_len 1` to `saute_prot`. It takes a positive integer in nucleotides. SAUTE uses the smaller of this length and its target-coverage threshold. Omit the field to retain the default target-coverage behavior. A value of 1 allows short paths through this length check. Other assembly filters and the final protein requirements still apply.
 
 Use `discovery.json` to check the database size and `profile_hits.tsv.gz` to inspect the sequence scores, best-domain coordinates and retention flag. `hhsearch_check.tsv` records the independent scoring pass. The FASTA of complete contigs is `hit_contigs.fna`. Check `mapping.json` before interpreting the recruited mates. `assembly.fna` and `assembly.faa` contain the paths and translations. `classification.tsv` links each variant to its source header and records all rejection reasons. `summary.json` records completion, including a distinct outcome if no pairs or no assembly paths were recovered.
 

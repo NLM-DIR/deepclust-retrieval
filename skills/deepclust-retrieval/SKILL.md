@@ -11,6 +11,18 @@ Use the E-value the user specifies. If the user leaves it open, choose an E-valu
 
 # DeepClust retrieval
 
+## Confirm where to run jobs
+
+Before starting a new analysis, assembly, or retry, ask the user where to run it unless the user has already specified the location for that exact job. State the chosen host or farm queue and verify it before launching. A previously used host, farm exception, or available resource is never a default for another job.
+
+If the requested host is unavailable, access is denied, or resources are insufficient, report the blocker. Ask again before switching hosts or submitting to a farm, even if a different location was approved earlier. Never silently fall back. A request to try a specific host supersedes earlier location choices. Keep separate workflows on their own explicitly approved hosts.
+
+## Stream SRA reads during recruitment
+
+For SRA read recruitment, pass the run accession to a streaming reader and pipe reads directly into the mapper. Disable persistent SRA caching for the job. Keep the requested recruited reads and both mates of selected pairs. Do not stage a whole run as an SRA, SRA Lite or FASTQ file, including temporary copies. Do not prefetch a run or download it to verify a checksum. Only an explicit request for a particular file or integrity check authorizes that operation.
+
+Before launching a saved workflow, check the code path for automatic downloads and checksum gates. If direct streaming fails, report the failure and ask before switching to a disk-based approach. Check the reader and mapper exit statuses and report how many reads or pairs were processed and retained.
+
 ## Remote LOGAN retrieval
 
 For LOGAN retrieval and run-level TBLASTN, read the requested release directly from the remote LOGAN source on each new request. Do not read from or populate a persistent local LOGAN cache. Retain requested full contigs, their source identifiers and the search results in the job output. For run-level TBLASTN, stream the requested S3 object through zstd decompression into TBLASTN with `-subject -`. Check the exit status of the S3 transfer, decompressor and TBLASTN before reporting results. For LOGAN50 c1.0 protein IDs, `scripts/deepclust/providers/logan/retrieve_logan50_contigs.py` streams by default. Supply `--fasta` and `--mapping`. A job-local `--checkpoint` is optional for resuming an interrupted retrieval. For a whole-run search, process every contig in the selected remote run.
@@ -42,7 +54,7 @@ requested; it is distinct from the FastME phylogram.
 
 ## Compute location and long-running processes
 
-Run on cbbdev12 unless the user explicitly requests a farm job. Do not submit work to the farm by default. Launch long-running processes with `nohup`, explicit durable log paths and a recorded PID, so they continue after the connection closes. Do not rely on a connection-owned foreground session; report the process, log and startup state.
+Follow the host confirmation rule above. Launch long-running processes with `nohup`, explicit durable log paths and a recorded PID, so they continue after the connection closes. Do not rely on a connection-owned foreground session. Report the process, log and startup state.
 
 ## S_EVE motif-filtered trees
 

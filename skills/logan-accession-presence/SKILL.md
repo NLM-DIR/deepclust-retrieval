@@ -5,6 +5,14 @@ description: Check whether SRA runs or SRA-derived protein accessions have LOGAN
 
 # LOGAN accession presence
 
+## Stream SRA reads during recruitment
+
+For SRA read recruitment, pass the run accession to a streaming reader and pipe reads directly into the mapper. Disable persistent SRA caching for the job. Keep the requested recruited reads and both mates of selected pairs. Do not stage a whole run as an SRA, SRA Lite or FASTQ file, including temporary copies. Do not prefetch a run or download it to verify a checksum. Only an explicit request for a particular file or integrity check authorizes that operation.
+
+Before launching a saved workflow, check the code path for automatic downloads and checksum gates. If direct streaming fails, report the failure and ask before switching to a disk-based approach. Check the reader and mapper exit statuses and report how many reads or pairs were processed and retained.
+
+## Check availability
+
 Do not run integrity checks unless the user explicitly requests them. Downloading
 or processing data does not itself authorize an integrity check.
 

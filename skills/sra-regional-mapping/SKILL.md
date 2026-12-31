@@ -5,6 +5,24 @@ description: Map SRA long reads or paired reads to a requested genomic interval,
 
 # Regional read mapping
 
+## Confirm where to run jobs
+
+Before starting a new analysis, assembly, or retry, ask the user where to run it unless the user has already specified the location for that exact job. State the chosen host or farm queue and verify it before launching. A previously used host, farm exception, or available resource is never a default for another job.
+
+If the requested host is unavailable, access is denied, or resources are insufficient, report the blocker. Ask again before switching hosts or submitting to a farm, even if a different location was approved earlier. Never silently fall back. A request to try a specific host supersedes earlier location choices. Keep separate workflows on their own explicitly approved hosts.
+
+## Deliver HTML reports
+
+Whenever the user requests HTML, include the full, clickable GitHub URL on one line in the final answer. For an approved GitHub Pages report, give the direct browser URL and verify that it serves the requested HTML and latest changes. Keep the existing report URL when updating it. For private GitHub content, use the full authorized repository file URL and explain any viewing limitation. If publication is blocked or unauthorized, say so explicitly. Never publish private data or invent a live link.
+
+## Stream SRA reads during recruitment
+
+For SRA read recruitment, pass the run accession to a streaming reader and pipe reads directly into the mapper. Disable persistent SRA caching for the job. Keep the requested recruited reads and both mates of selected pairs. Do not stage a whole run as an SRA, SRA Lite or FASTQ file, including temporary copies. Do not prefetch a run or download it to verify a checksum. Only an explicit request for a particular file or integrity check authorizes that operation.
+
+Before launching a saved workflow, check the code path for automatic downloads and checksum gates. If direct streaming fails, report the failure and ask before switching to a disk-based approach. Check the reader and mapper exit statuses and report how many reads or pairs were processed and retained.
+
+## Evaluate regional alignments
+
 Start with the biological question. Depth in a BAM made against an isolated window measures alignments recruited to that window. Establish which genomic copy the reads support before describing the peak as coverage of a locus. Agreement between depth counters on one BAM verifies counting alone.
 
 - Use the requested interval and flanks for candidate selection. Preserve the full, original read sequence, orientation and mate identifiers. Explain boundary clipping when a read extends outside the reference. Never trim off the sequence that could distinguish placements.

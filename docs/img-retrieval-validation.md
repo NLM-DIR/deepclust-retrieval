@@ -1,10 +1,18 @@
 ---
 title: "DeepClust: tests and validation"
 author: "DeepClust retrieval project"
-date: "14 December 2026"
+date: "23 December 2026"
 ---
 
 # Scope and outcome
+
+## LOGAN read recruitment from an SRA accession (23 December 2026)
+
+The paired `--run` workflow sends reads from `fastq-dump -Z` directly into minimap2. The reader takes an accession. Job-local VDB settings disable both persistent and temporary disk caching. A reader error stops the pipeline. The workflow also checks the mapper exit status, spot count and base count before assembly. It retains selected pairs for assembly and does not stage a full SRA archive or verify its checksum.
+
+Four tests in `tests/test_logan_sra_stream.py` passed using the actual SRR6478866 settings and LOGAN hit contigs. The tests checked the reader's cache settings, piped the first two spots into minimap2, rejected a local file in accession mode and confirmed that an invalid reader option caused failure. An independent system-call trace of the two-spot reader showed no file creation or write opens after both cache switches were set. This trace covers the short test. It cannot establish complete read recovery or protein identity.
+
+To repeat the tests, set `LOGAN_STREAM_SETTINGS` to the absolute path to the run's `settings.json`. Keep the corresponding `mapping_settings.json`, hit contigs and configured tools accessible. Run `python3 -B tests/test_logan_sra_stream.py -v` from the repository root. The tests contact NCBI only when explicitly enabled.
 
 ## LOGAN run streaming (14 December 2026)
 
