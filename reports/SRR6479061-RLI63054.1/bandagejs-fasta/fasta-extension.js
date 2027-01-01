@@ -1,5 +1,6 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=7'
-import { findCoveragePath } from './coverage-path.mjs?v=7'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=8'
+import { findCoveragePath } from './coverage-path.mjs?v=8'
+import { geneticCodes, translateCDS, longestORF } from './translate.mjs?v=8'
 
 // The upstream node-details renderer exposes its selected node and source.
 // Sequence extraction uses the GFA that was actually opened in the viewer.
@@ -33,6 +34,8 @@ css.textContent = `
   .graph-selection-route { max-height:80px; overflow:auto; overflow-wrap:anywhere; margin:3px 0; }
   .graph-selection-message { margin:4px 0; overflow-wrap:anywhere; }
   .graph-selection-message.error { color:#a11b1b; }
+  .graph-translation select, .graph-translation textarea { width:100%; box-sizing:border-box; }
+  .graph-translation textarea { min-height:95px; font:12px/1.3 monospace; resize:vertical; }
 `
 document.head.append(css)
 
@@ -98,8 +101,24 @@ selectionPanel.innerHTML=`<summary>Selected nodes (<span id="graph-selection-cou
   <div><button type="button" id="graph-copy-path" disabled>Copy path FASTA</button><button type="button" id="graph-clear-path" disabled>Clear path</button><button type="button" id="graph-clear-all">Clear selection</button></div>
   <p class="graph-selection-message">Selection order determines the path order. Select directly linked nodes to copy them, or find a path first. Reverse applies to selected-node copying; path orientation is inferred.</p>
   <details><summary>How path selection works</summary><p>At each fork, prefer the next node with higher coverage; compare later nodes when tied. Unknown or indistinguishable competing coverage is reported.</p></details>
+  <details class="graph-translation"><summary>Translate sequence</summary>
+    <label>Sequence <select id="translation-source"><option value="selected">Selected nodes, in order</option><option value="path">Marked coverage path</option></select></label>
+    <label>NCBI genetic code <select id="translation-code"></select></label>
+    <div><button type="button" id="translation-cds">Translate CDS</button><button type="button" id="translation-orf">Find longest ORF</button></div>
+    <p>CDS translates the chosen orientation from its first base. Longest ORF searches both strands for a start and stop codon; coordinates refer to the chosen nucleotide sequence.</p>
+    <textarea id="translation-result" aria-label="Protein FASTA" readonly></textarea>
+    <div><button type="button" id="translation-copy">Copy protein FASTA</button><button type="button" id="translation-download">Download protein FASTA</button></div>
+    <p id="translation-status" aria-live="polite"></p>
+  </details>
   <p id="graph-route" class="graph-selection-route"></p><p id="graph-selection-message" class="graph-selection-message" aria-live="polite"></p>`
 document.body.append(selectionPanel)
+const codeSelect=selectionPanel.querySelector('#translation-code')
+for (const [id,code] of Object.entries(geneticCodes)) {
+  const option=document.createElement('option');option.value=id
+  option.textContent=`${id}: ${code.name}${code.contextStop.length ? ' (context-dependent stops)' : ''}`
+  codeSelect.append(option)
+}
+codeSelect.value='11'
 const selectMode=selectionPanel.querySelector('#graph-select-mode')
 window.__bandageMultiSelectMode=selectMode.checked
 selectMode.addEventListener('change',() => {window.__bandageMultiSelectMode=selectMode.checked;refreshMarks()})
@@ -111,7 +130,15 @@ function selectionMessage(message, isError=false) {
 
 function invalidatePath() {
   searchController?.abort();searchController=undefined;route=[]
+  clearTranslation()
 }
+
+function clearTranslation() {
+  selectionPanel.querySelector('#translation-result').value=''
+  selectionPanel.querySelector('#translation-status').textContent=''
+}
+codeSelect.addEventListener('change',clearTranslation)
+selectionPanel.querySelector('#translation-source').addEventListener('change',clearTranslation)
 
 function refreshMarks() {
   const marks=new Map()
@@ -198,6 +225,30 @@ function selectionAction(id,fn) {
     try { await fn() } catch (error) { selectionMessage(error instanceof Error ? error.message : String(error),true) }
   })
 }
+function translationResult(findORF) {
+  clearTranslation()
+  const steps=selectionPanel.querySelector('#translation-source').value==='path' ? route : selected
+  if (!steps.length) throw new Error('Select linked nodes or mark a path first')
+  const sequence=joinSelection(sourceGraph(window.__bandageViewState.source.gfa),resolvedItems(steps))
+  const code=codeSelect.value, result=findORF ? longestORF(sequence,code) : translateCDS(sequence,code)
+  const name=findORF ? `longest_ORF code=${code} strand=${result.strand} positions=${result.begin}-${result.end}` : `selected_CDS code=${code}`
+  selectionPanel.querySelector('#translation-result').value=fastaRecord(name,result.protein)
+  const info=findORF ? `Longest complete ORF: ${result.begin}–${result.end} (${result.strand}), ${result.protein.length} aa.` :
+    `Translated ${result.protein.length} aa; start codon ${result.start ? 'present' : 'not found'}, terminal stop ${result.stop ? 'present' : 'not found'}, ${result.internalStops} internal stop(s), ${result.trailingBases} trailing base(s) ignored.`
+  selectionPanel.querySelector('#translation-status').textContent=info+(result.contextStop ? ' Context-dependent stop codons are treated as stops when finding ORFs.' : '')
+}
+selectionAction('#translation-cds',() => translationResult(false))
+selectionAction('#translation-orf',() => translationResult(true))
+selectionAction('#translation-copy',async () => {
+  const value=selectionPanel.querySelector('#translation-result').value
+  if (!value) throw new Error('Translate a sequence first')
+  await navigator.clipboard.writeText(value);selectionMessage('Copied protein FASTA')
+})
+selectionAction('#translation-download',() => {
+  const value=selectionPanel.querySelector('#translation-result').value
+  if (!value) throw new Error('Translate a sequence first')
+  download('translated_protein.faa',value)
+})
 selectionAction('#graph-copy-selected',() => copyCombined(selected,'selected_nodes'))
 selectionAction('#graph-copy-path',() => copyCombined(route,'coverage_path'))
 selectionAction('#graph-clear-path',() => {invalidatePath();renderSelection();selectionMessage('Path cleared')})
