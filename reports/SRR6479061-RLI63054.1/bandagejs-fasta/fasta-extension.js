@@ -1,4 +1,4 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection } from './fasta-lib.mjs?v=3'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=5'
 
 // The upstream node-details renderer exposes its selected node and source.
 // Sequence extraction uses the GFA that was actually opened in the viewer.
@@ -116,8 +116,21 @@ function install() {
   try {
     const annotations=annotationsFor(state.node,state.source)
     if (annotations.length) {
-      const info=document.createElement('p');info.className='fasta-annotation'
-      info.textContent=annotations.map(annotationText).join('\n\n');box.prepend(info)
+      const info=document.createElement('div');info.className='fasta-annotation'
+      for (const feature of annotations) {
+        const text=document.createElement('p');text.textContent=annotationText(feature);info.append(text)
+        const button=document.createElement('button');button.type='button';button.textContent=`Download ${feature.id} nucleotide FASTA`
+        button.addEventListener('click',event => {
+          event.stopPropagation()
+          try {
+            const seq=featureSequence(sourceGraph(state.source.gfa),feature)
+            download(`${String(feature.id).replace(/[^A-Za-z0-9_.-]/g,'_')}.fna`,fastaRecord(feature.id,seq))
+            notify(`Downloaded ${feature.id}: ${seq.length} bases`)
+          } catch (error) { notify(error instanceof Error ? error.message : String(error),true) }
+        })
+        info.append(button)
+      }
+      box.prepend(info)
     }
   } catch { /* Files without compatible annotation tags remain usable. */ }
   if (state.node.lengthCorrectionError) {
