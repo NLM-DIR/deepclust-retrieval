@@ -6,7 +6,7 @@
 
 ### Extended NODE_8 without the insertion
 
-[Joined FASTA](NODE_8_extended.fna) · [Six proteins](NODE_8_extended.faa) · [Annotations](NODE_8_extended.tsv) · [Interactive alignment · download HTML](NODE_3_read_map.html)
+[Joined FASTA](NODE_8_extended.fna) · [Six proteins](NODE_8_extended.faa) · [Annotations](NODE_8_extended.tsv)
 
 **7,163 bp** = 480 bp + the original 6,246 bp + 437 bp. The reverse complement of new NODE_2 and bases 7,785–11,532 of new NODE_1 share 77 bp (SPAdes edges 1701− and 1647−). The reconstruction preserves the two original bases that differ from the graph. No single read confirms the complete sequence.
 

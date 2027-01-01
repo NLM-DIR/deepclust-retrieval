@@ -610,8 +610,7 @@
         "files": [
           "NODE_8_extended.fna",
           "NODE_8_extended.tsv",
-          "NODE_8_extended.faa",
-          "NODE_3_read_map.html"
+          "NODE_8_extended.faa"
         ],
         "length_bp": 7163,
         "status": "Candidate reconstruction without insertion, preserving original NODE_8 bases",
