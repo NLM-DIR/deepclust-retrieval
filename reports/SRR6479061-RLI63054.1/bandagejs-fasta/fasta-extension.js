@@ -1,5 +1,5 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=6'
-import { findCoveragePath } from './coverage-path.mjs?v=6'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=7'
+import { findCoveragePath } from './coverage-path.mjs?v=7'
 
 // The upstream node-details renderer exposes its selected node and source.
 // Sequence extraction uses the GFA that was actually opened in the viewer.
@@ -24,7 +24,7 @@ css.textContent = `
   .fasta-list { padding-left:20px; margin:8px 0; max-height:150px; overflow:auto; }
   .fasta-list li { margin:4px 0; overflow-wrap:anywhere; }
   .fasta-list button { margin-left:6px; padding:2px 5px; }
-  .annotation-tooltip { position:fixed; z-index:10000; max-width:360px; padding:8px 10px; background:#fff; border:1px solid #455c70; border-radius:4px; box-shadow:0 2px 8px #0003; font:13px/1.4 system-ui,sans-serif; white-space:pre-wrap; pointer-events:none; }
+  .annotation-hover { max-width:360px; margin-top:6px; white-space:pre-wrap; }
   .fasta-annotation { font-size:13px; line-height:1.4; white-space:pre-wrap; }
   .graph-selection { position:fixed; z-index:90; top:48px; left:8px; width:min(345px,calc(100vw - 24px)); background:#fffffff2; border:1px solid #a7b5c0; border-radius:5px; padding:7px; box-shadow:0 2px 8px #0002; font:13px/1.4 system-ui,sans-serif; }
   .graph-selection summary { cursor:pointer; font-weight:600; }
@@ -278,24 +278,14 @@ if (panel) {
   install()
 }
 
-// Upstream exposes its hovered node to this extension. Show annotations only
-// while the pointer rests over a graph canvas, with the same text in details.
-const tooltip=document.createElement('div')
-tooltip.className='annotation-tooltip';tooltip.hidden=true;document.body.append(tooltip)
-let hoverTimer
-document.addEventListener('pointermove', event => {
-  clearTimeout(hoverTimer)
-  if (!(event.target instanceof Element) || !event.target.closest('canvas')) { tooltip.hidden=true; return }
-  const x=event.clientX,y=event.clientY
-  hoverTimer=setTimeout(() => {
-    const state=window.__bandageViewState
-    const node=state?.graph?.nodes?.find(n => n.id===state.hoveredNode)
-    let items=[]
-    try { items=annotationsFor(node,state?.source) } catch { items=[] }
-    if (!items.length) { tooltip.hidden=true; return }
-    tooltip.textContent=items.map(annotationText).join('\n\n');tooltip.hidden=false
-    tooltip.style.left=Math.min(x+14,window.innerWidth-tooltip.offsetWidth-8)+'px'
-    tooltip.style.top=Math.min(y+14,window.innerHeight-tooltip.offsetHeight-8)+'px'
-  },350)
-})
-document.addEventListener('pointerleave', () => {clearTimeout(hoverTimer);tooltip.hidden=true})
+// Append annotations to BandageJS's own hover card. Reusing it avoids two
+// independent tooltips with different pointer and dismissal behavior.
+window.__bandageAnnotationHtml=(node,source) => {
+  try {
+    const items=annotationsFor(node,source)
+    if (!items.length) return ''
+    const content=document.createElement('div');content.className='annotation-hover'
+    content.textContent=items.map(annotationText).join('\n\n')
+    return content.outerHTML
+  } catch { return '' }
+}
