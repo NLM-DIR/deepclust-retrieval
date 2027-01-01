@@ -1,0 +1,11 @@
+# BandageJS with FASTA export
+
+This directory contains a customized snapshot of [BandageJS](https://github.com/GMOD/BandageJS), distributed under GPL-3.0-or-later. The upstream license is in `LICENSE`. The upstream source revision is `1fa6d367df1daf70fcd6c111dc49caf400333760`.
+
+The page starts with the SRR6479061 cleaned regional k=25 GFA. The original Open command can load another GFA file or URL. GFA input remains in the browser when a local file is opened.
+
+Select a node to see the FASTA controls in its details panel. A node can be copied or downloaded, reversed, or added to a selection. Selected nodes can be downloaded as separate records or joined in selection order. Joining requires an oriented GFA link with an exact `M` overlap between each pair. The application checks the overlap sequence before joining.
+
+For a merged display node, the extension follows the original member segments and GFA links in order and removes overlaps. It reports an error when it cannot resolve one sequence. Folded nodes, unknown sequences and links with non-`M` CIGARs cannot be joined by this extension.
+
+`fasta-lib.mjs` contains sequence parsing, validation and FASTA generation. `fasta-extension.js` adds the controls. `app.js` is the upstream deployed bundle with one hook in its node-details renderer, exposing the selected node and the current source to the extension. `index.html` loads the extension and sets the initial graph. The remaining JavaScript, CSS and configuration files are the upstream deployed assets. The [upstream development guide](https://gmod.org/BandageJS/developing/) describes the source build and tests.

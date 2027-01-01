@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BandageJS</title>
+    <meta
+      name="description"
+      content="Draw a GFA pangenome or assembly graph in the browser: Bandage's force-directed layout compiled to wasm, plus reference-anchored layouts, bubbles and haplotype walks."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 22 C10 6 14 6 16 16 S24 28 28 10' fill='none' stroke='%232f6fd6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+if (!location.hash) {
+ const s={layout:{engine:"fmmm"},nodes:{encoding:{strokeWidth:{field:"depth",scale:{type:"linear",range:[2,10]}}}},transform:[{type:"merge"},{type:"unstrand"}],data:{url:"https://raw.githubusercontent.com/NLM-DIR/deepclust-retrieval/main/reports/SRR6479061-RLI63054.1/SRR6479061_regional_clean_k25.gfa",format:{type:"gfa"}}};
+ history.replaceState(null,"",location.pathname+location.search+"#spec="+encodeURIComponent(JSON.stringify(s))+"&view=5150.51%2C12887.3%2C0.0671602&node=605");
+}
+</script>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="fasta-extension.js"></script>
+  </head>
+  <body>
+    <header class="appbar">
+      <span class="brand">BandageJS</span>
+      <nav id="menus" aria-label="Menus"></nav>
+      <span id="stats"></span>
+      <form id="find-form" role="search" hidden>
+        <input
+          id="find"
+          type="search"
+          list="find-list"
+          placeholder="Find node"
+          aria-label="Find a node by name"
+          title="Find a node by name (/)"
+          autocomplete="off"
+          spellcheck="false"
+          autocapitalize="off"
+          enterkeyhint="search"
+        />
+        <datalist id="find-list"></datalist>
+      </form>
+      <form id="locate-form" role="search" hidden>
+        <button
+          id="locate-back"
+          type="button"
+          aria-label="Back half a window along the reference"
+          title="Back half a window along the reference"
+        >
+          ‹
+        </button>
+        <input
+          id="locate"
+          type="text"
+          placeholder="chr:start-end or gene"
+          aria-label="Go to a region or gene on the reference"
+          title="Go to a region or gene on the reference (g)"
+          autocomplete="off"
+          spellcheck="false"
+          autocapitalize="off"
+          enterkeyhint="go"
+        />
+        <button
+          id="locate-forward"
+          type="button"
+          aria-label="On half a window along the reference"
+          title="On half a window along the reference"
+        >
+          ›
+        </button>
+      </form>
+    </header>
+    <input
+      id="file"
+      type="file"
+      accept=".gfa,.rgfa,.gz,.txt,text/plain"
+      hidden
+    />
+    <main id="pane">
+      <canvas id="graph" aria-label="Graph drawing"></canvas>
+      <canvas id="tube" hidden></canvas>
+      <canvas id="hover"></canvas>
+      <svg id="overlay-svg" xmlns="http://www.w3.org/2000/svg">
+        <g id="overlay-marks"></g>
+        <g id="walk-rows"></g>
+        <g id="strip-locator"></g>
+      </svg>
+      <div id="overlay-html"></div>
+      <div id="facets" hidden></div>
+      <div id="legends"></div>
+      <button id="back" type="button" hidden></button>
+      <div class="corner">
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="zoom-fit" type="button" aria-label="Fit to window">
+            ⤢
+          </button>
+        </div>
+        <div id="caption" hidden></div>
+        <div id="hint">
+          <span class="for-mouse"
+            >Scroll or pinch to zoom · drag to pan · drag a node to move it<span
+              class="for-bubbles"
+            >
+              · click a bubble label to open it</span
+            >
+            · click a node for its details</span
+          >
+          <span class="for-touch"
+            >Pinch to zoom · drag to pan<span class="for-bubbles">
+              · tap a bubble label to open it</span
+            >
+            · tap a node for its details</span
+          >
+          <button id="hint-close" type="button" aria-label="Dismiss">✕</button>
+        </div>
+      </div>
+      <div id="info" hidden></div>
+      <aside id="details" aria-label="Node details" hidden></aside>
+      <div id="announce" class="visually-hidden" aria-live="polite"></div>
+      <div id="loading" hidden role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text"></span>
+        <span id="loading-time"></span>
+        <button id="cancel" type="button">Cancel</button>
+      </div>
+      <div id="toast" hidden role="alert">
+        <span id="toast-text"></span>
+        <span id="toast-actions"></span>
+        <button id="toast-close" type="button" aria-label="Dismiss">✕</button>
+      </div>
+      <div id="empty">
+        <p>Drop a GFA file anywhere on the page</p>
+        <button id="empty-open" type="button" class="primary">
+          Open a graph…
+        </button>
+      </div>
+    </main>
+    <section id="pass-bars" aria-label="Passes" hidden></section>
+    <section id="walk-strip" aria-label="Haplotype bars" hidden>
+      <svg id="strip-svg" xmlns="http://www.w3.org/2000/svg">
+        <g id="strip-bars"></g>
+        <g id="strip-marks"></g>
+        <g id="strip-labels"></g>
+      </svg>
+      <div id="strip-tip" hidden></div>
+      <div id="strip-key-cell">
+        <div id="strip-key"></div>
+        <div id="strip-key-reserve" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <dialog id="open-dialog">
+      <form method="dialog">
+        <h2>Open a graph</h2>
+        <p class="hint">
+          GFA 1, plain or gzipped, including rGFA tags and P or W lines for
+          paths and walks.
+        </p>
+        <section id="recent" hidden>
+          <h3>Recent</h3>
+          <ul id="recent-list"></ul>
+        </section>
+        <section>
+          <h3>From your computer</h3>
+          <p class="hint">Or drop the file anywhere on the page.</p>
+          <button id="open-file" type="button" class="primary">
+            Choose a GFA file…
+          </button>
+        </section>
+        <section>
+          <h3>From a url</h3>
+          <p class="hint">
+            A GFA, or a gfa-to-tabix <code>.walks.gz</code> (or gbz-base
+            <code>.gbz.db</code>) to cut a region from. The server has to allow
+            cross-origin reads. The page's address then links back to the graph.
+          </p>
+          <div class="inline">
+            <input
+              id="url"
+              type="text"
+              inputmode="url"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="https://…/graph.gfa"
+              aria-label="GFA url"
+            />
+            <button value="url">Open</button>
+          </div>
+        </section>
+        <section>
+          <h3>From a walk file</h3>
+          <p class="hint">
+            Cut a region out of a gfa-to-tabix walk file by range requests, such
+            as the HPRC release 2 graph's.
+          </p>
+          <button id="open-gbz" type="button">Cut a region…</button>
+        </section>
+        <menu>
+          <button type="button" data-dismiss>Close</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="guide-dialog" aria-labelledby="guide-title">
+      <form method="dialog">
+        <h2 id="guide-title">User guide</h2>
+        <section>
+          <h3>Mouse</h3>
+          <dl class="controls">
+            <dt>Scroll</dt>
+            <dd>Zoom about the pointer</dd>
+            <dt>Drag</dt>
+            <dd>Pan</dd>
+            <dt>Drag a node</dt>
+            <dd>Move it</dd>
+            <dt>Click a node</dt>
+            <dd>
+              Its details beside the drawing: where it lies, its links at each
+              end, the walks through it, its bubble and its genes. Click a
+              neighbour there to move to it
+            </dd>
+            <dt>Click a bubble label</dt>
+            <dd>Open the bubble on its own; Back returns</dd>
+            <dt>Click a walk's panel title</dt>
+            <dd>Highlight that walk alone, out of the side by side panels</dd>
+            <dt>Point at a bar under the graph</dt>
+            <dd>Ring its node in the drawing and tick each walk through it</dd>
+            <dt>Click a bar under the graph</dt>
+            <dd>Highlight its walk, or clear it</dd>
+            <dt>Point at a bar in the Haplotype rows layout</dt>
+            <dd>Name the node its walk passes there</dd>
+            <dt>Click a haplotype's bar in the Haplotype rows layout</dt>
+            <dd>
+              Select its walk, with a link to JBrowse, and for a haplotype drawn
+              as length only, a button that loads it in full
+            </dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Touch</h3>
+          <dl class="controls">
+            <dt>Pinch</dt>
+            <dd>Zoom</dd>
+            <dt>Drag</dt>
+            <dd>Pan</dd>
+            <dt>Tap a node</dt>
+            <dd>Select it</dd>
+            <dt>Tap a bubble label</dt>
+            <dd>Open the bubble on its own</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Keyboard</h3>
+          <dl class="controls">
+            <dt><kbd>+</kbd> <kbd>−</kbd></dt>
+            <dd>Zoom in and out</dd>
+            <dt><kbd>0</kbd></dt>
+            <dd>Fit the graph to the window</dd>
+            <dt><kbd>Escape</kbd></dt>
+            <dd>Deselect the node, or close a menu or dialog</dd>
+            <dt><kbd>Enter</kbd> on a bubble label</dt>
+            <dd>Open the bubble</dd>
+            <dt><kbd>/</kbd></dt>
+            <dd>
+              Find a node: type part of its name, Enter zooms to it and selects
+              it
+            </dd>
+            <dt><kbd>Escape</kbd> in Find node</dt>
+            <dd>Clear it</dd>
+            <dt><kbd>g</kbd></dt>
+            <dd>
+              Go to a region or gene on the reference: type
+              chr6:160,614,798-160,647,758 (1-based, as in JBrowse), one
+              position, or a gene's name, and Enter frames it. Outside the
+              window cut from a database, it cuts there instead. ‹ and › step
+              half a window along the reference
+            </dd>
+            <dt><kbd>?</kbd></dt>
+            <dd>This guide</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Reading the drawing</h3>
+          <dl class="controls">
+            <dt>Colour</dt>
+            <dd>
+              Where a node lies along the reference, as the key in the corner
+              shows; charcoal nodes are sequence not on its path, and a hollow
+              one shows only the length of sequence not read yet: click it for
+              its details and to load its haplotype in full. View → Colour picks
+              another scheme
+            </dd>
+            <dt>Width</dt>
+            <dd>Read depth, while Layout settings → Width by depth is on</dd>
+            <dt>Grey links</dt>
+            <dd>Join node ends, their arrowheads pointing the way they read</dd>
+            <dt>Arched links</dt>
+            <dd>
+              Deletions: a link that skips reference sequence, solid: link grey
+              in a graph with walks, near-black in one without. The key draws
+              its arch, “skips part of GRCh38 chr6”
+            </dd>
+            <dt>Small open arrow tips</dt>
+            <dd>
+              A line whose sequence continues outside the region, as the key
+              says
+            </dd>
+            <dt>Halos and their labels</dt>
+            <dd>
+              Bubbles, labelled by kind, such as “≤241 bp ins”; click a label to
+              open the bubble
+            </dd>
+            <dt>Gold outlines round a node</dt>
+            <dd>The exons of the gene whose name stands above them</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Genes</h3>
+          <p class="hint">
+            File → Reference genome says which assembly the graph's reference is
+            on, and so which genes it shows, and takes JBrowse configs to find
+            more. File → Open genes… draws the genes of your own GFF3, GTF or
+            BED file in their place, and View → Genes turns genes off and on.
+            See
+            <a
+              href="https://gmod.org/BandageJS/guide/#genes"
+              target="_blank"
+              rel="noopener"
+              >genes and reference assemblies</a
+            >.
+          </p>
+        </section>
+        <menu>
+          <button type="button" data-dismiss autofocus>Close</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="about-dialog" aria-labelledby="about-title">
+      <form method="dialog">
+        <h2 id="about-title">BandageJS</h2>
+        <p class="hint">
+          A pangenome and assembly graph viewer for the browser. It runs the
+          force-directed layout of
+          <a
+            href="https://rrwick.github.io/Bandage/"
+            target="_blank"
+            rel="noopener"
+            >Bandage</a
+          >
+          in wasm, and adds reference-anchored layouts, bubbles and haplotype
+          walks. Released under the GPL-3.0-or-later license.
+        </p>
+        <p class="hint">
+          <a href="https://gmod.org/BandageJS/" target="_blank" rel="noopener"
+            >Docs</a
+          >
+          ·
+          <a
+            href="https://github.com/GMOD/BandageJS"
+            target="_blank"
+            rel="noopener"
+            >Source on GitHub</a
+          >
+          ·
+          <a
+            href="https://github.com/GMOD/BandageJS/issues"
+            target="_blank"
+            rel="noopener"
+            >Report a problem</a
+          >
+        </p>
+        <menu>
+          <button type="button" data-dismiss autofocus>Close</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="layout-dialog" aria-labelledby="layout-title">
+      <form method="dialog">
+        <h2 id="layout-title">Layout settings</h2>
+        <div id="node-settings"></div>
+        <section id="force-settings">
+          <h3>Force-directed</h3>
+        </section>
+        <p class="hint" id="force-hint">
+          Quality, spacing and bubble spread apply to the force-directed layout.
+        </p>
+        <menu>
+          <button type="button" id="layout-reset">Reset</button>
+          <button class="primary" autofocus>Done</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="highlight-dialog" aria-labelledby="highlight-title">
+      <form method="dialog">
+        <h2 id="highlight-title">Colour highlighted haplotypes</h2>
+        <div id="highlight-rows"></div>
+        <menu>
+          <button class="primary" autofocus>Done</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="gbz-dialog">
+      <form method="dialog">
+        <h2>Cut a region</h2>
+        <p class="hint">
+          A <code>&lt;prefix&gt;.&lt;sample&gt;.walks.gz</code> from
+          <code>gfa-to-tabix --walks</code> with its
+          <code>.walks.gz.idx</code> beside it, or a gbz-base
+          <code>.gbz.db</code>. BandageJS reads either by range requests from
+          any server that allows cross-origin reads. The defaults are the HPRC
+          release 2 graph.
+        </p>
+        <label>Walk file <input id="gbz-db" type="url" required /></label>
+        <label id="gbz-index-field" hidden>
+          <span
+            >Haplotype index (optional; names each walk's sample in a
+            <code>.gbz.db</code>)</span
+          >
+          <input id="gbz-index" type="url" />
+        </label>
+        <p class="hint" id="gbz-status"></p>
+        <label>
+          Reference sample (optional; the file's first when empty)
+          <input id="gbz-ref" list="gbz-refs" placeholder="GRCh38" />
+          <datalist id="gbz-refs"></datalist>
+        </label>
+        <label>
+          Region on the reference
+          <input
+            id="gbz-region"
+            autofocus
+            placeholder="chr6:160,614,798-160,647,758"
+          />
+        </label>
+        <label>
+          Haplotypes (comma separated; empty is every one)
+          <input id="gbz-haplotypes" placeholder="HG00097,HG00133" />
+        </label>
+        <menu>
+          <button type="button" data-dismiss>Cancel</button>
+          <button value="open" class="primary">Cut</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="reference-dialog" aria-labelledby="reference-title">
+      <form method="dialog">
+        <h2 id="reference-title">Reference assembly</h2>
+        <p class="hint" id="reference-status"></p>
+        <label>
+          Genome
+          <input
+            id="genome-search"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+            placeholder="A name, an accession like GCF_000005845.2, or mm39"
+          />
+        </label>
+        <ul id="genome-results" aria-label="Genomes"></ul>
+        <p class="hint" id="genome-hint"></p>
+        <section id="reference-chosen" hidden>
+          <label id="reference-genes-row">
+            Genes
+            <select id="reference-genes"></select>
+          </label>
+          <div id="reference-contigs"></div>
+          <label class="check" id="reference-remember-row">
+            <input id="reference-remember" type="checkbox" checked />
+            <span id="reference-remember-text"></span>
+          </label>
+        </section>
+        <details id="reference-hubs">
+          <summary>Hubs</summary>
+          <p class="hint">
+            JBrowse <code>config.json</code> files the page finds genomes in,
+            first to last.
+          </p>
+          <ul id="hub-list"></ul>
+          <div class="inline">
+            <input
+              id="hub-url"
+              type="text"
+              inputmode="url"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="https://…/config.json"
+              aria-label="JBrowse config url"
+            />
+            <button id="hub-add" type="button">Add</button>
+          </div>
+        </details>
+        <menu>
+          <button type="button" data-dismiss>Cancel</button>
+          <button id="reference-apply" value="apply" class="primary">
+            Use this genome
+          </button>
+        </menu>
+      </form>
+    </dialog>
+  </body>
+</html>
