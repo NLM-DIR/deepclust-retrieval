@@ -6,7 +6,7 @@ The page starts with the SRR6479061 annotated, coverage-prioritized k=25 paths. 
 
 For this graph, node colors distinguish predicted genes; gray indicates unannotated sequence and purple indicates overlapping annotations. Node tooltips and the details panel read the `AN:Z:` JSON annotations embedded in the GFA. Source-node depth is retained as a length-weighted mean per compacted segment. See the adjacent `coverage_path/README.md` for evidence and limitations.
 
-Select a node to see the FASTA controls in its details panel. A node can be copied or downloaded, reversed, or added to a selection. Selected nodes can be downloaded as separate records or joined in selection order. Joining requires an oriented GFA link with an exact `M` overlap between each pair. The application checks the overlap sequence before joining.
+Select a node to see the FASTA controls in its details panel. A node can be copied or downloaded, reversed, or added to a selection. Where an annotation spans multiple nodes, its nucleotide FASTA can be downloaded using the feature button; the integrase CDS includes its stop codon. Selected nodes can be downloaded as separate records or joined in selection order. Joining requires an oriented GFA link with an exact `M` overlap between each pair. The application checks the overlap sequence before joining.
 
 For GFA input, merged-node lengths are corrected before layout by subtracting the verified overlaps between member segments. If a merged node cannot be resolved, its upstream length is retained and the selected-node panel warns that it may include overlaps.
 

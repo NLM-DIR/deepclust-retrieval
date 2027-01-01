@@ -14,7 +14,7 @@ export function reverseComplement(s) {
 }
 
 export function parseGFA(text) {
-  const nodes = new Map(), links = new Map(), annotations = new Map()
+  const nodes = new Map(), links = new Map(), paths = new Map(), annotations = new Map(), unavailableDepth = new Set()
   const add = (a, ao, b, bo, overlap) => {
     const k = key(a, ao, b, bo)
     if (!links.has(k)) links.set(k, new Set())
@@ -25,6 +25,7 @@ export function parseGFA(text) {
     if (f[0] === 'S' && f.length >= 3) {
       if (nodes.has(f[1])) throw new Error(`Duplicate GFA segment ${f[1]}`)
       nodes.set(f[1], f[2])
+      if (f.slice(3).includes('ND:Z:unavailable')) unavailableDepth.add(f[1])
       const tag = f.slice(3).find(value => value.startsWith('AN:Z:'))
       if (tag) {
         try { const data=JSON.parse(tag.slice(5)); if (Array.isArray(data)) annotations.set(f[1], data) } catch { /* AN can have another meaning in other GFAs */ }
@@ -34,10 +35,13 @@ export function parseGFA(text) {
       const overlap = match ? Number(match[1]) : null
       add(f[1], f[2], f[3], f[4], overlap)
       add(f[3], flip(f[4]), f[1], flip(f[2]), overlap)
+    } else if (f[0] === 'P' && f.length >= 3 && f[2] !== '*') {
+      const steps=f[2].split(',').map(s => ({id:s.slice(0,-1),sign:s.slice(-1)}))
+      if (steps.every(s => s.id && (s.sign === '+' || s.sign === '-'))) paths.set(f[1],steps)
     }
   }
   if (!nodes.size) throw new Error('No GFA 1 segment sequences found')
-  return { nodes, links, annotations }
+  return { nodes, links, paths, annotations, unavailableDepth }
 }
 
 const orient = (sequence, sign) => sign === '-' ? reverseComplement(sequence) : sequence.toUpperCase()
@@ -110,6 +114,25 @@ export function joinSelection(graph, selected) {
   return sequence
 }
 
+export function featureSequence(graph, feature) {
+  const name = feature.path === 'main' ? 'main' : feature.path === 'branch' ? 'trna_branch' : feature.id
+  const steps = graph.paths.get(name)
+  if (!steps?.length) throw new Error(`Path ${name} is not available in this GFA`)
+  const items=steps.map(step => {
+    const s=graph.nodes.get(step.id)
+    if (!s || s === '*') throw new Error(`Sequence is unavailable for segment ${step.id}`)
+    return {name:step.id, sequence:orient(s,step.sign), steps:[step]}
+  })
+  let sequence=joinSelection(graph,items)
+  // The branch path starts with the shared main segment; its feature
+  // coordinates instead begin immediately after that junction.
+  if (feature.path === 'branch') sequence=sequence.slice(items[0].sequence.length)
+  if (!Number.isInteger(feature.start) || !Number.isInteger(feature.end) || feature.start<1 || feature.end>sequence.length || feature.end<feature.start)
+    throw new Error('Feature coordinates fall outside its path')
+  sequence=sequence.slice(feature.start-1,feature.end)
+  return feature.strand === '-' ? reverseComplement(sequence) : sequence
+}
+
 // Correct lengths of merged GFA nodes before graph layout and rendering.
 // Keep upstream values for nodes that cannot be resolved, and flag those nodes
 // so the interface can distinguish them from verified lengths.
@@ -124,11 +147,13 @@ export function correctDrawnLengths(drawn, source) {
   let graph
   try { graph = parseGFA(text) } catch { return drawn }
   const nodes = drawn.graph.nodes.map(node => {
-    if (!Array.isArray(node.members) || node.members.length < 2) return node
+    const ids = node.members?.length ? node.members : [node.name]
+    const noDepth = ids.some(id => graph.unavailableDepth.has(id) || graph.unavailableDepth.has(String(id).replace(/[+-]$/, '')))
+    if (!Array.isArray(node.members) || node.members.length < 2) return noDepth ? { ...node, depthUnavailable: true } : node
     try {
-      return { ...node, length: resolveNode(graph, node).sequence.length }
+      return { ...node, length: resolveNode(graph, node).sequence.length, ...(noDepth ? {depthUnavailable:true} : {}) }
     } catch (error) {
-      return { ...node, lengthCorrectionError: error instanceof Error ? error.message : String(error) }
+      return { ...node, lengthCorrectionError: error instanceof Error ? error.message : String(error), ...(noDepth ? {depthUnavailable:true} : {}) }
     }
   })
   return { ...drawn, graph: { ...drawn.graph, nodes } }

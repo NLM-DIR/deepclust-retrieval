@@ -4,6 +4,28 @@
   "protein_names": {
     "AA02": "RLI63054.1-like long protein; local TnpB-like domain (arCOG00680)"
   },
+  "integrase": {
+    "id": "integrase_221",
+    "name": "Integrase, 221 aa; pooled-read graph branch",
+    "aa_length": 221,
+    "evidence": "Pooled-read all-kmer graph; exact 80-bp main-path anchor; branch depth unavailable; full-region phasing unconfirmed",
+    "query_id": "P13_221",
+    "query_start": 2399,
+    "coding_end": 3061,
+    "stop_end": 3064,
+    "anchor_end": 3106,
+    "main_overlap_start": 16761,
+    "shared_coding_bases": 35,
+    "first_node_offset": 6,
+    "pooled_nodes": [
+      "99284-", "99283-", "99282-", "99281-", "99280-", "99279-", "99278-", "1017739+",
+      "724780+", "724781+", "724782+", "724779-", "724778-", "1017735-", "1286614+",
+      "1277102+", "1277103+", "1277099-", "1286613-", "1277096-", "2547051-", "1277095-",
+      "1286612-", "1277093-", "1685036+", "1685038-", "1685037-", "2295462+", "1851526+",
+      "1851527+", "1154046-", "1154045-", "1851528+", "1851529+", "16108+", "2526526+",
+      "257767+", "257768+", "257769+", "16119-", "16118-", "16117-", "16116-", "16115-"
+    ]
+  },
   "features": [
     {
       "id": "tRNA-Thr", "kind": "tRNA", "name": "Predicted tRNA-Thr (ARAGORN)",
