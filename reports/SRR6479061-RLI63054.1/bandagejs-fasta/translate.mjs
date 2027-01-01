@@ -1,0 +1,55 @@
+import { geneticCodes } from './genetic-codes.mjs?v=8'
+import { reverseComplement } from './fasta-lib.mjs?v=8'
+
+export { geneticCodes }
+
+function clean(sequence) {
+  const s=sequence.toUpperCase().replace(/U/g,'T')
+  if (!s || /[^ACGTRYSWKMBDHVN]/.test(s)) throw new Error('Selected sequence contains unsupported nucleotide characters')
+  return s
+}
+function codeFor(id) {
+  const code=geneticCodes[id]
+  if (!code) throw new Error('Unknown genetic code')
+  return code
+}
+export function translateCDS(sequence, id) {
+  const s=clean(sequence), code=codeFor(id), limit=s.length-s.length%3
+  let protein=''
+  for (let i=0;i<limit;i+=3) {
+    const codon=s.slice(i,i+3), terminal=i+3===limit && s.length===limit
+    const aa=code.stop.includes(codon) && (terminal || !code.aa[codon]) ? '*' : (code.aa[codon] ?? 'X')
+    protein+=i===0 && code.start.includes(codon) ? 'M' : aa
+  }
+  return { protein:protein.replace(/\*$/, ''), trailingBases:s.length%3,
+    internalStops:(protein.match(/\*/g) || []).length-(protein.endsWith('*') ? 1 : 0),
+    start:code.start.includes(s.slice(0,3)), stop:protein.endsWith('*'),
+    contextStop:code.contextStop.length>0 }
+}
+export function longestORF(sequence, id) {
+  const s=clean(sequence), code=codeFor(id)
+  let best=null
+  for (const [strand,seq] of [['+',s],['-',reverseComplement(s)]]) {
+    for (let frame=0;frame<3;frame++) {
+      let first=null
+      for (let i=frame;i+3<=seq.length;i+=3) {
+        const codon=seq.slice(i,i+3)
+        if (first===null && code.start.includes(codon)) first=i
+        if (code.stop.includes(codon)) {
+          if (first!==null) {
+            const length=i+3-first
+            const begin=strand==='+' ? first+1 : s.length-(i+3)+1
+            const end=strand==='+' ? i+3 : s.length-first
+            if (!best || length>best.ntLength) {
+              const result=translateCDS(seq.slice(first,i+3),id)
+              best={...result,begin,end,strand,frame:frame+1,ntLength:length}
+            }
+          }
+          first=null
+        }
+      }
+    }
+  }
+  if (!best) throw new Error('No complete ORF with a start and stop codon was found on either strand')
+  return best
+}
