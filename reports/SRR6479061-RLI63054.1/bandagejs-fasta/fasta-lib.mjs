@@ -25,7 +25,14 @@ export function parseGFA(text) {
     if (f[0] === 'S' && f.length >= 3) {
       if (nodes.has(f[1])) throw new Error(`Duplicate GFA segment ${f[1]}`)
       nodes.set(f[1], f[2])
-      if (f.slice(3).includes('ND:Z:unavailable')) unavailableDepth.add(f[1])
+      // Match BandageJS's depth inputs: dp/DP or RC/FC/KC counts.
+      // Its display can fall back to 1 when none is supplied; that fallback
+      // must not be used as measured coverage for ranking paths.
+      const tags=f.slice(3), coverage=tags.some(tag => {
+        const [name,type,value]=tag.split(':',3)
+        return ['dp','DP','RC','FC','KC'].includes(name) && ['i','f'].includes(type) && Number(value)>0
+      })
+      if (tags.includes('ND:Z:unavailable') || !coverage) unavailableDepth.add(f[1])
       const tag = f.slice(3).find(value => value.startsWith('AN:Z:'))
       if (tag) {
         try { const data=JSON.parse(tag.slice(5)); if (Array.isArray(data)) annotations.set(f[1], data) } catch { /* AN can have another meaning in other GFAs */ }

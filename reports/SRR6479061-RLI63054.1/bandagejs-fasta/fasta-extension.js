@@ -1,10 +1,14 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=5'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=6'
+import { findCoveragePath } from './coverage-path.mjs?v=6'
 
 // The upstream node-details renderer exposes its selected node and source.
 // Sequence extraction uses the GFA that was actually opened in the viewer.
 let sourceData
 let graph
 let selected = []
+let route = []
+let selectedGraph
+let searchController
 let currentNodeKey = ''
 let reverse = false
 
@@ -22,6 +26,13 @@ css.textContent = `
   .fasta-list button { margin-left:6px; padding:2px 5px; }
   .annotation-tooltip { position:fixed; z-index:10000; max-width:360px; padding:8px 10px; background:#fff; border:1px solid #455c70; border-radius:4px; box-shadow:0 2px 8px #0003; font:13px/1.4 system-ui,sans-serif; white-space:pre-wrap; pointer-events:none; }
   .fasta-annotation { font-size:13px; line-height:1.4; white-space:pre-wrap; }
+  .graph-selection { position:fixed; z-index:90; top:48px; left:8px; width:min(345px,calc(100vw - 24px)); background:#fffffff2; border:1px solid #a7b5c0; border-radius:5px; padding:7px; box-shadow:0 2px 8px #0002; font:13px/1.4 system-ui,sans-serif; }
+  .graph-selection summary { cursor:pointer; font-weight:600; }
+  .graph-selection button { cursor:pointer; margin:3px 3px 3px 0; padding:3px 6px; }
+  .graph-selection-list { max-height:135px; overflow:auto; margin:4px 0; padding-left:24px; }
+  .graph-selection-route { max-height:80px; overflow:auto; overflow-wrap:anywhere; margin:3px 0; }
+  .graph-selection-message { margin:4px 0; overflow-wrap:anywhere; }
+  .graph-selection-message.error { color:#a11b1b; }
 `
 document.head.append(css)
 
@@ -29,7 +40,7 @@ function sourceGraph(raw) {
   if (raw !== sourceData) {
     sourceData = raw
     graph = undefined
-    selected = []
+    clearSelection()
   }
   if (!graph) {
     let text
@@ -76,21 +87,135 @@ function download(name, text) {
   setTimeout(() => URL.revokeObjectURL(url), 10000)
 }
 
-function renderList() {
-  const list=document.querySelector('#fasta-list')
-  const count=document.querySelector('#fasta-count')
-  if (!list || !count) return
-  list.replaceChildren()
-  count.textContent=String(selected.length)
+// A persistent control keeps the selection available while the node-details
+// panel changes. Node clicks use the same hit-testing as the upstream viewer.
+const selectionPanel=document.createElement('details')
+selectionPanel.className='graph-selection';selectionPanel.open=true
+selectionPanel.innerHTML=`<summary>Selected nodes (<span id="graph-selection-count">0</span>)</summary>
+  <label><input type="checkbox" id="graph-select-mode" checked> Click nodes to select or deselect</label>
+  <ol id="graph-selection-list" class="graph-selection-list"></ol>
+  <div><button type="button" id="graph-copy-selected">Copy selected FASTA</button><button type="button" id="graph-find-path">Find best-coverage path</button></div>
+  <div><button type="button" id="graph-copy-path" disabled>Copy path FASTA</button><button type="button" id="graph-clear-path" disabled>Clear path</button><button type="button" id="graph-clear-all">Clear selection</button></div>
+  <p class="graph-selection-message">Selection order determines the path order. Select directly linked nodes to copy them, or find a path first. Reverse applies to selected-node copying; path orientation is inferred.</p>
+  <details><summary>How path selection works</summary><p>At each fork, prefer the next node with higher coverage; compare later nodes when tied. Unknown or indistinguishable competing coverage is reported.</p></details>
+  <p id="graph-route" class="graph-selection-route"></p><p id="graph-selection-message" class="graph-selection-message" aria-live="polite"></p>`
+document.body.append(selectionPanel)
+const selectMode=selectionPanel.querySelector('#graph-select-mode')
+window.__bandageMultiSelectMode=selectMode.checked
+selectMode.addEventListener('change',() => {window.__bandageMultiSelectMode=selectMode.checked;refreshMarks()})
+
+function selectionMessage(message, isError=false) {
+  const el=selectionPanel.querySelector('#graph-selection-message')
+  el.textContent=message;el.classList.toggle('error',isError)
+}
+
+function invalidatePath() {
+  searchController?.abort();searchController=undefined;route=[]
+}
+
+function refreshMarks() {
+  const marks=new Map()
+  for (const step of route) marks.set(step.id,'path')
+  for (const item of selected) marks.set(item.id,'selected')
+  window.__bandageMarks=marks
+  window.__bandageMarksVersion=(window.__bandageMarksVersion ?? 0)+1
+  window.__bandageRefreshMarks?.()
+}
+
+function renderSelection() {
+  const state=window.__bandageViewState
+  const names=new Map((state?.graph?.nodes ?? []).map(node => [node.id,node.name]))
+  const list=selectionPanel.querySelector('#graph-selection-list');list.replaceChildren()
+  selectionPanel.querySelector('#graph-selection-count').textContent=String(selected.length)
   selected.forEach((item,index) => {
+    const name=names.get(item.id) ?? item.id
     const li=document.createElement('li')
-    li.append(document.createTextNode(`${item.name} (${item.sequence.length} bp)`))
-    const remove=document.createElement('button')
-    remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${item.name}`)
-    remove.addEventListener('click',() => {selected.splice(index,1);renderList()})
-    li.append(remove);list.append(li)
+    li.append(document.createTextNode(`${name}${item.reversed ? ' (reverse complement for copy)' : ''}`))
+    const rev=document.createElement('button');rev.type='button';rev.textContent='Reverse'
+    rev.setAttribute('aria-label',`Reverse ${name} for selected-node copying`)
+    rev.addEventListener('click',() => {item.reversed=!item.reversed;invalidatePath();renderSelection();selectionMessage('Node orientation changed')})
+    const remove=document.createElement('button');remove.type='button';remove.textContent='Remove'
+    remove.setAttribute('aria-label',`Remove ${name}`)
+    remove.addEventListener('click',() => {selected.splice(index,1);invalidatePath();renderSelection();selectionMessage('Node removed')})
+    li.append(rev,remove);list.append(li)
+  })
+  selectionPanel.querySelector('#graph-copy-path').disabled=!route.length
+  selectionPanel.querySelector('#graph-clear-path').disabled=!route.length
+  selectionPanel.querySelector('#graph-route').textContent=route.length
+    ? `Path (${route.length} nodes): ${route.map(s => `${names.get(s.id) ?? s.id}${s.direction==='-' ? '−' : '+'}`).join(' → ')}` : ''
+  refreshMarks()
+}
+
+function clearSelection() {
+  invalidatePath();selected=[];selectedGraph=undefined
+  renderSelection()
+}
+
+window.__bandageGraphChanged=(newGraph) => {
+  if (selectedGraph && selectedGraph!==newGraph) {
+    clearSelection();selectionMessage('Selection cleared because the graph changed')
+  }
+}
+
+window.__bandageNodeClicked=id => {
+  if (!selectMode.checked || !id) return
+  const state=window.__bandageViewState
+  if (!state?.graph?.nodes?.some(n => n.id===id)) return
+  if (state.source?.gfa !== sourceData) {
+    sourceData=state.source?.gfa;graph=undefined;clearSelection()
+  }
+  if (selectedGraph && selectedGraph!==state.graph) clearSelection()
+  selectedGraph=state.graph
+  const index=selected.findIndex(x => x.id===id)
+  if (index<0) selected.push({id,reversed:false});else selected.splice(index,1)
+  invalidatePath();renderSelection();selectionMessage(index<0 ? 'Node selected' : 'Node deselected')
+}
+
+function resolvedItems(steps) {
+  const state=window.__bandageViewState
+  if (!state?.graph || !state.source?.gfa) throw new Error('Open a GFA with sequences first')
+  const source=sourceGraph(state.source.gfa)
+  const nodes=new Map(state.graph.nodes.map(node => [node.id,node]))
+  return steps.map(step => {
+    const node=nodes.get(step.id)
+    if (!node) throw new Error(`Node ${step.id} is no longer in the graph`)
+    const item=resolveNode(source,node)
+    return step.direction==='-' || step.reversed ? reverseResolved(item) : item
   })
 }
+
+async function copyCombined(steps,name) {
+  if (!steps.length) throw new Error('Select at least one node')
+  const items=resolvedItems(steps)
+  const sequence=joinSelection(sourceGraph(window.__bandageViewState.source.gfa),items)
+  await navigator.clipboard.writeText(fastaRecord(name,sequence))
+  selectionMessage(`Copied ${sequence.length} bases as one FASTA record`)
+}
+
+function selectionAction(id,fn) {
+  selectionPanel.querySelector(id).addEventListener('click',async event => {
+    event.stopPropagation()
+    try { await fn() } catch (error) { selectionMessage(error instanceof Error ? error.message : String(error),true) }
+  })
+}
+selectionAction('#graph-copy-selected',() => copyCombined(selected,'selected_nodes'))
+selectionAction('#graph-copy-path',() => copyCombined(route,'coverage_path'))
+selectionAction('#graph-clear-path',() => {invalidatePath();renderSelection();selectionMessage('Path cleared')})
+selectionAction('#graph-clear-all',() => {clearSelection();selectionMessage('Selection cleared')})
+selectionAction('#graph-find-path',async () => {
+  const state=window.__bandageViewState
+  if (!state?.graph || state.graph!==selectedGraph) throw new Error('Select nodes on the current graph first')
+  invalidatePath();renderSelection()
+  const controller=new AbortController();searchController=controller
+  selectionMessage('Finding a coverage-prioritized path…')
+  try {
+    const found=await findCoveragePath(state.graph,selected.map(x => x.id),{signal:controller.signal})
+    if (searchController!==controller || state.graph!==selectedGraph) return
+    route=found;renderSelection();selectionMessage(`Marked a path through ${found.length} nodes`)
+  } catch (error) {
+    if (!controller.signal.aborted) throw error
+  } finally {if (searchController===controller) searchController=undefined}
+})
 
 function install() {
   const panel=document.querySelector('#details')
@@ -99,7 +224,7 @@ function install() {
   if (sourceData !== undefined && state.source?.gfa !== sourceData) {
     sourceData=undefined
     graph=undefined
-    selected=[]
+    clearSelection()
   }
   const key=String(state.node.id)
   if (key!==currentNodeKey) { currentNodeKey=key; reverse=false }
@@ -107,11 +232,7 @@ function install() {
   const box=document.createElement('section');box.className='fasta-actions'
   box.innerHTML=`<h3>FASTA</h3>
     <label><input type="checkbox" id="fasta-reverse"> Reverse complement</label>
-    <div class="fasta-buttons"><button type="button" id="fasta-copy">Copy node FASTA</button><button type="button" id="fasta-download">Download node FASTA</button><button type="button" id="fasta-add">Add node</button></div>
-    <details><summary>Selected nodes (<span id="fasta-count">0</span>)</summary>
-    <p class="fasta-message">Nodes are kept in selection order. Joined FASTA requires matching, oriented GFA links.</p>
-    <ol class="fasta-list" id="fasta-list"></ol>
-    <div class="fasta-buttons"><button type="button" id="fasta-records">Download separate FASTA</button><button type="button" id="fasta-join">Download joined path</button><button type="button" id="fasta-clear">Clear</button></div></details>
+    <div class="fasta-buttons"><button type="button" id="fasta-copy">Copy node FASTA</button><button type="button" id="fasta-download">Download node FASTA</button></div>
     <p id="fasta-message" class="fasta-message" aria-live="polite"></p>`
   try {
     const annotations=annotationsFor(state.node,state.source)
@@ -149,11 +270,6 @@ function install() {
   })
   action('#fasta-copy',async () => {const v=current();await navigator.clipboard.writeText(fastaRecord(v.name,v.sequence));notify(`Copied ${v.sequence.length} bases`)})
   action('#fasta-download',() => {const v=current();download(`${v.name.replace(/[^A-Za-z0-9_.-]/g,'_')}.fasta`,fastaRecord(v.name,v.sequence));notify(`Downloaded ${v.sequence.length} bases`)})
-  action('#fasta-add',() => {const v=current();selected.push(v);renderList();notify(`Added ${v.name}`)})
-  action('#fasta-records',() => {current();if (!selected.length) throw new Error('Add at least one node');download('selected_nodes.fasta',selected.map(v=>fastaRecord(v.name,v.sequence)).join(''));notify(`Downloaded ${selected.length} FASTA records`)})
-  action('#fasta-join',() => {current();const s=joinSelection(graph,selected);download('selected_path.fasta',fastaRecord('selected_path',s));notify(`Downloaded joined path of ${s.length} bases`)})
-  action('#fasta-clear',() => {selected=[];renderList();notify('Selection cleared')})
-  renderList()
 }
 
 const panel=document.querySelector('#details')
