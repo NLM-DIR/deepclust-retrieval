@@ -14,7 +14,7 @@ export function reverseComplement(s) {
 }
 
 export function parseGFA(text) {
-  const nodes = new Map(), links = new Map()
+  const nodes = new Map(), links = new Map(), annotations = new Map()
   const add = (a, ao, b, bo, overlap) => {
     const k = key(a, ao, b, bo)
     if (!links.has(k)) links.set(k, new Set())
@@ -25,6 +25,10 @@ export function parseGFA(text) {
     if (f[0] === 'S' && f.length >= 3) {
       if (nodes.has(f[1])) throw new Error(`Duplicate GFA segment ${f[1]}`)
       nodes.set(f[1], f[2])
+      const tag = f.slice(3).find(value => value.startsWith('AN:Z:'))
+      if (tag) {
+        try { const data=JSON.parse(tag.slice(5)); if (Array.isArray(data)) annotations.set(f[1], data) } catch { /* AN can have another meaning in other GFAs */ }
+      }
     } else if (f[0] === 'L' && f.length >= 6) {
       const match = /^(\d+)M$/.exec(f[5])
       const overlap = match ? Number(match[1]) : null
@@ -33,7 +37,7 @@ export function parseGFA(text) {
     }
   }
   if (!nodes.size) throw new Error('No GFA 1 segment sequences found')
-  return { nodes, links }
+  return { nodes, links, annotations }
 }
 
 const orient = (sequence, sign) => sign === '-' ? reverseComplement(sequence) : sequence.toUpperCase()

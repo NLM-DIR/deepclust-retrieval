@@ -1,4 +1,4 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection } from './fasta-lib.mjs?v=2'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection } from './fasta-lib.mjs?v=3'
 
 // The upstream node-details renderer exposes its selected node and source.
 // Sequence extraction uses the GFA that was actually opened in the viewer.
@@ -20,13 +20,12 @@ css.textContent = `
   .fasta-list { padding-left:20px; margin:8px 0; max-height:150px; overflow:auto; }
   .fasta-list li { margin:4px 0; overflow-wrap:anywhere; }
   .fasta-list button { margin-left:6px; padding:2px 5px; }
+  .annotation-tooltip { position:fixed; z-index:10000; max-width:360px; padding:8px 10px; background:#fff; border:1px solid #455c70; border-radius:4px; box-shadow:0 2px 8px #0003; font:13px/1.4 system-ui,sans-serif; white-space:pre-wrap; pointer-events:none; }
+  .fasta-annotation { font-size:13px; line-height:1.4; white-space:pre-wrap; }
 `
 document.head.append(css)
 
-function current() {
-  const current = window.__bandageFastaState
-  if (!current?.node || !current.source) throw new Error('Select a node first')
-  const raw = current.source.gfa
+function sourceGraph(raw) {
   if (raw !== sourceData) {
     sourceData = raw
     graph = undefined
@@ -40,8 +39,29 @@ function current() {
     else throw new Error('This source does not provide GFA sequences. Open a GFA file with sequences.')
     graph = parseGFA(text)
   }
-  const item = resolveNode(graph, current.node)
+  return graph
+}
+
+function current() {
+  const current = window.__bandageFastaState
+  if (!current?.node || !current.source) throw new Error('Select a node first')
+  const item = resolveNode(sourceGraph(current.source.gfa), current.node)
   return reverse ? reverseResolved(item) : item
+}
+
+function annotationsFor(node, source) {
+  if (!node || !source?.gfa) return []
+  const g=sourceGraph(source.gfa), names=node.members?.length ? node.members : [node.name]
+  const found=new Map()
+  for (const name of names) {
+    const id=g.nodes.has(name) ? name : String(name).replace(/[+-]$/, '')
+    for (const item of g.annotations.get(id) || []) found.set(item.path+'|'+item.id, item)
+  }
+  return [...found.values()]
+}
+
+function annotationText(a) {
+  return `${a.id} · ${a.name}\n${a.path} ${a.start}–${a.end} (${a.strand})${a.aa_length ? ` · ${a.aa_length} aa` : ''}${a.evidence ? `\n${a.evidence}` : ''}`
 }
 
 function notify(message, isError=false) {
@@ -92,6 +112,13 @@ function install() {
     <ol class="fasta-list" id="fasta-list"></ol>
     <div class="fasta-buttons"><button type="button" id="fasta-records">Download separate FASTA</button><button type="button" id="fasta-join">Download joined path</button><button type="button" id="fasta-clear">Clear</button></div></details>
     <p id="fasta-message" class="fasta-message" aria-live="polite"></p>`
+  try {
+    const annotations=annotationsFor(state.node,state.source)
+    if (annotations.length) {
+      const info=document.createElement('p');info.className='fasta-annotation'
+      info.textContent=annotations.map(annotationText).join('\n\n');box.prepend(info)
+    }
+  } catch { /* Files without compatible annotation tags remain usable. */ }
   if (state.node.lengthCorrectionError) {
     const warning=document.createElement('p')
     warning.className='fasta-message error'
@@ -120,3 +147,25 @@ if (panel) {
   new MutationObserver(install).observe(panel,{childList:true,subtree:false,attributes:true,attributeFilter:['hidden']})
   install()
 }
+
+// Upstream exposes its hovered node to this extension. Show annotations only
+// while the pointer rests over a graph canvas, with the same text in details.
+const tooltip=document.createElement('div')
+tooltip.className='annotation-tooltip';tooltip.hidden=true;document.body.append(tooltip)
+let hoverTimer
+document.addEventListener('pointermove', event => {
+  clearTimeout(hoverTimer)
+  if (!(event.target instanceof Element) || !event.target.closest('canvas')) { tooltip.hidden=true; return }
+  const x=event.clientX,y=event.clientY
+  hoverTimer=setTimeout(() => {
+    const state=window.__bandageViewState
+    const node=state?.graph?.nodes?.find(n => n.id===state.hoveredNode)
+    let items=[]
+    try { items=annotationsFor(node,state?.source) } catch { items=[] }
+    if (!items.length) { tooltip.hidden=true; return }
+    tooltip.textContent=items.map(annotationText).join('\n\n');tooltip.hidden=false
+    tooltip.style.left=Math.min(x+14,window.innerWidth-tooltip.offsetWidth-8)+'px'
+    tooltip.style.top=Math.min(y+14,window.innerHeight-tooltip.offsetHeight-8)+'px'
+  },350)
+})
+document.addEventListener('pointerleave', () => {clearTimeout(hoverTimer);tooltip.hidden=true})

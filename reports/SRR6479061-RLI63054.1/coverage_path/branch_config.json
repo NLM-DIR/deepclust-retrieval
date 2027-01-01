@@ -1,0 +1,22 @@
+{
+  "junction": "2527+",
+  "branch_start": "605+",
+  "protein_names": {
+    "AA02": "RLI63054.1-like long protein; local TnpB-like domain (arCOG00680)"
+  },
+  "features": [
+    {
+      "id": "tRNA-Thr", "kind": "tRNA", "name": "Predicted tRNA-Thr (ARAGORN)",
+      "start": 179, "end": 255, "strand": "-"
+    },
+    {
+      "id": "SAM-MT", "kind": "protein", "name": "Putative SAM-dependent methyltransferase; UCF11874.1 homolog",
+      "start": 244, "end": 1116, "strand": "-", "aa_length": 291,
+      "evidence": "TBLASTN 270 aa, 58.5% identity, E=1.03e-104; proposed ORF start"
+    },
+    {
+      "id": "tRNA-Tyr", "kind": "tRNA", "name": "Predicted tRNA-Tyr (ARAGORN)",
+      "start": 1145, "end": 1234, "strand": "-"
+    }
+  ]
+}

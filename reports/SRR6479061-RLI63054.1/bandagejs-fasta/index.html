@@ -15,12 +15,13 @@
     <link rel="stylesheet" href="style.css" />
     <script>
 if (!location.hash) {
- const s={layout:{engine:"fmmm"},nodes:{encoding:{strokeWidth:{field:"depth",scale:{type:"linear",range:[2,10]}}}},transform:[{type:"merge"},{type:"unstrand"}],data:{url:"https://raw.githubusercontent.com/NLM-DIR/deepclust-retrieval/main/reports/SRR6479061-RLI63054.1/SRR6479061_regional_clean_k25.gfa",format:{type:"gfa"}}};
- history.replaceState(null,"",location.pathname+location.search+"#spec="+encodeURIComponent(JSON.stringify(s))+"&view=5150.51%2C12887.3%2C0.0671602&node=605");
+ const colors=[["M001","#777777"],["M002","#0072B2"],["M003","#777777"],["M004","#D55E00"],["M005","#777777"],["M006","#009E73"],["M007","#663399"],["M008","#CC79A7"],["M009","#777777"],["M010","#E69F00"],["M011","#777777"],["M012","#332288"],["M013","#777777"],["M014","#44AA99"],["M015","#777777"],["M016","#AA4499"],["M017","#777777"],["M018","#882255"],["M019","#663399"],["M020","#117733"],["M021","#777777"],["M022","#999933"],["M023","#663399"],["M024","#661100"],["M025","#777777"],["M026","#6699CC"],["M027","#777777"],["M028","#777777"],["M029","#AA4466"],["M030","#777777"],["M031","#4477AA"],["M032","#777777"],["M033","#228833"],["M034","#663399"],["M035","#EE6677"],["M036","#663399"],["M037","#66CCEE"],["M038","#663399"],["M039","#CCBB44"],["M040","#777777"],["M041","#AA3377"],["M042","#777777"],["M043","#BBBBBB"],["M044","#777777"],["M045","#44AAFF"],["M046","#777777"],["M047","#994400"],["M048","#777777"],["M049","#006666"],["M050","#777777"],["M051","#774488"],["M052","#777777"],["B001","#777777"],["B002","#CC3311"],["B003","#663399"],["B004","#332244"],["B005","#777777"],["B006","#779933"],["B007","#777777"]];
+ const s={layout:{engine:"fmmm"},nodes:{encoding:{color:{field:"node",scale:{type:"ordinal",domain:colors.flatMap(x=>[x[0]+"+",x[0]+"-"]),range:colors.flatMap(x=>[x[1],x[1]])}},strokeWidth:{field:"depth",scale:{type:"linear",range:[2,10]}}}},transform:[{type:"unstrand"}],data:{url:"https://raw.githubusercontent.com/NLM-DIR/deepclust-retrieval/main/reports/SRR6479061-RLI63054.1/coverage_path/SRR6479061_k25_best_annotated.gfa",format:{type:"gfa"}}};
+ history.replaceState(null,"",location.pathname+location.search+"#spec="+encodeURIComponent(JSON.stringify(s)));
 }
 </script>
-    <script type="module" src="app.js?v=2"></script>
-    <script type="module" src="fasta-extension.js?v=2"></script>
+    <script type="module" src="app.js?v=3"></script>
+    <script type="module" src="fasta-extension.js?v=3"></script>
   </head>
   <body>
     <header class="appbar">
