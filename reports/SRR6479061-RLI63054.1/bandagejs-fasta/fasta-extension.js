@@ -61,7 +61,8 @@ function annotationsFor(node, source) {
 }
 
 function annotationText(a) {
-  return `${a.id} · ${a.name}\n${a.path} ${a.start}–${a.end} (${a.strand})${a.aa_length ? ` · ${a.aa_length} aa` : ''}${a.evidence ? `\n${a.evidence}` : ''}`
+  const path = a.path === 'branch' ? 'branch after junction' : a.path
+  return `${a.id} · ${a.name}\n${path} ${a.start}–${a.end} (${a.strand})${a.aa_length ? ` · ${a.aa_length} aa` : ''}${a.evidence ? `\n${a.evidence}` : ''}`
 }
 
 function notify(message, isError=false) {
