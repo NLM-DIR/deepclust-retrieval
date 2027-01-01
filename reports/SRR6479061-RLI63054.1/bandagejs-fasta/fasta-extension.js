@@ -1,4 +1,4 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection } from './fasta-lib.mjs'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection } from './fasta-lib.mjs?v=2'
 
 // The upstream node-details renderer exposes its selected node and source.
 // Sequence extraction uses the GFA that was actually opened in the viewer.
@@ -92,6 +92,12 @@ function install() {
     <ol class="fasta-list" id="fasta-list"></ol>
     <div class="fasta-buttons"><button type="button" id="fasta-records">Download separate FASTA</button><button type="button" id="fasta-join">Download joined path</button><button type="button" id="fasta-clear">Clear</button></div></details>
     <p id="fasta-message" class="fasta-message" aria-live="polite"></p>`
+  if (state.node.lengthCorrectionError) {
+    const warning=document.createElement('p')
+    warning.className='fasta-message error'
+    warning.textContent='Merged length could not be verified from GFA links; the displayed length may include overlaps.'
+    box.prepend(warning)
+  }
   const position=panel.querySelector('.details-actions')
   if (position) position.after(box);else panel.append(box)
   box.querySelector('#fasta-reverse').checked=reverse

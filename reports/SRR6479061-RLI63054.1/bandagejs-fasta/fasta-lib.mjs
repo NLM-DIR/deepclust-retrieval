@@ -105,3 +105,27 @@ export function joinSelection(graph, selected) {
   }
   return sequence
 }
+
+// Correct lengths of merged GFA nodes before graph layout and rendering.
+// Keep upstream values for nodes that cannot be resolved, and flag those nodes
+// so the interface can distinguish them from verified lengths.
+export function correctDrawnLengths(drawn, source) {
+  const raw = source?.gfa
+  if (!drawn?.graph?.nodes || raw == null) return drawn
+  let text
+  if (typeof raw === 'string') text = raw
+  else if (raw instanceof Uint8Array) text = new TextDecoder().decode(raw)
+  else if (raw instanceof ArrayBuffer) text = new TextDecoder().decode(new Uint8Array(raw))
+  else return drawn
+  let graph
+  try { graph = parseGFA(text) } catch { return drawn }
+  const nodes = drawn.graph.nodes.map(node => {
+    if (!Array.isArray(node.members) || node.members.length < 2) return node
+    try {
+      return { ...node, length: resolveNode(graph, node).sequence.length }
+    } catch (error) {
+      return { ...node, lengthCorrectionError: error instanceof Error ? error.message : String(error) }
+    }
+  })
+  return { ...drawn, graph: { ...drawn.graph, nodes } }
+}
