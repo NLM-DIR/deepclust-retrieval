@@ -1,6 +1,6 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=8'
-import { findCoveragePath } from './coverage-path.mjs?v=8'
-import { geneticCodes, translateCDS, longestORF } from './translate.mjs?v=8'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=9'
+import { findCoveragePath } from './coverage-path.mjs?v=9'
+import { geneticCodes, longestStopFree, longestORF } from './translate.mjs?v=9'
 
 // The upstream node-details renderer exposes its selected node and source.
 // Sequence extraction uses the GFA that was actually opened in the viewer.
@@ -104,8 +104,8 @@ selectionPanel.innerHTML=`<summary>Selected nodes (<span id="graph-selection-cou
   <details class="graph-translation"><summary>Translate sequence</summary>
     <label>Sequence <select id="translation-source"><option value="selected">Selected nodes, in order</option><option value="path">Marked coverage path</option></select></label>
     <label>NCBI genetic code <select id="translation-code"></select></label>
-    <div><button type="button" id="translation-cds">Translate CDS</button><button type="button" id="translation-orf">Find longest ORF</button></div>
-    <p>CDS translates the chosen orientation from its first base. Longest ORF searches both strands for a start and stop codon; coordinates refer to the chosen nucleotide sequence.</p>
+    <div><button type="button" id="translation-cds">Longest without stops</button><button type="button" id="translation-orf">Find longest complete ORF</button></div>
+    <p>Both buttons search all six frames. The stop-free stretch can be partial; the complete ORF requires a start and stop codon. Coordinates refer to the chosen nucleotide sequence.</p>
     <textarea id="translation-result" aria-label="Protein FASTA" readonly></textarea>
     <div><button type="button" id="translation-copy">Copy protein FASTA</button><button type="button" id="translation-download">Download protein FASTA</button></div>
     <p id="translation-status" aria-live="polite"></p>
@@ -230,12 +230,12 @@ function translationResult(findORF) {
   const steps=selectionPanel.querySelector('#translation-source').value==='path' ? route : selected
   if (!steps.length) throw new Error('Select linked nodes or mark a path first')
   const sequence=joinSelection(sourceGraph(window.__bandageViewState.source.gfa),resolvedItems(steps))
-  const code=codeSelect.value, result=findORF ? longestORF(sequence,code) : translateCDS(sequence,code)
-  const name=findORF ? `longest_ORF code=${code} strand=${result.strand} positions=${result.begin}-${result.end}` : `selected_CDS code=${code}`
+  const code=codeSelect.value, result=findORF ? longestORF(sequence,code) : longestStopFree(sequence,code)
+  const name=`${findORF ? 'longest_ORF' : 'longest_stop_free'} code=${code} strand=${result.strand} frame=${result.frame} positions=${result.begin}-${result.end}`
   selectionPanel.querySelector('#translation-result').value=fastaRecord(name,result.protein)
-  const info=findORF ? `Longest complete ORF: ${result.begin}–${result.end} (${result.strand}), ${result.protein.length} aa.` :
-    `Translated ${result.protein.length} aa; start codon ${result.start ? 'present' : 'not found'}, terminal stop ${result.stop ? 'present' : 'not found'}, ${result.internalStops} internal stop(s), ${result.trailingBases} trailing base(s) ignored.`
-  selectionPanel.querySelector('#translation-status').textContent=info+(result.contextStop ? ' Context-dependent stop codons are treated as stops when finding ORFs.' : '')
+  const info=`${findORF ? 'Longest complete ORF' : 'Longest stop-free stretch'}: ${result.begin}–${result.end} (${result.strand}), frame ${result.frame}, ${result.protein.length} aa.`
+  const tie=result.ties>1 ? ` ${result.ties} stretches tie for longest; showing the first.` : ''
+  selectionPanel.querySelector('#translation-status').textContent=info+tie+(result.contextStop ? ' Context-dependent stop codons are treated as stops.' : '')
 }
 selectionAction('#translation-cds',() => translationResult(false))
 selectionAction('#translation-orf',() => translationResult(true))
