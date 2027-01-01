@@ -1,5 +1,5 @@
-import { geneticCodes } from './genetic-codes.mjs?v=8'
-import { reverseComplement } from './fasta-lib.mjs?v=8'
+import { geneticCodes } from './genetic-codes.mjs?v=9'
+import { reverseComplement } from './fasta-lib.mjs?v=9'
 
 export { geneticCodes }
 
@@ -25,6 +25,31 @@ export function translateCDS(sequence, id) {
     internalStops:(protein.match(/\*/g) || []).length-(protein.endsWith('*') ? 1 : 0),
     start:code.start.includes(s.slice(0,3)), stop:protein.endsWith('*'),
     contextStop:code.contextStop.length>0 }
+}
+export function longestStopFree(sequence, id) {
+  const s=clean(sequence), code=codeFor(id)
+  let best=null, ties=0
+  for (const [strand,seq] of [['+',s],['-',reverseComplement(s)]]) {
+    for (let frame=0;frame<3;frame++) {
+      let start=frame, protein=''
+      const consider = end => {
+        if (!protein.length) return
+        const beginCoord=strand==='+' ? start+1 : s.length-end+1
+        const endCoord=strand==='+' ? end : s.length-start
+        const candidate={protein,begin:beginCoord,end:endCoord,strand,frame:frame+1,contextStop:code.contextStop.length>0}
+        if (!best || protein.length>best.protein.length) {best=candidate;ties=1}
+        else if (protein.length===best.protein.length) ties++
+      }
+      for (let i=frame;i+3<=seq.length;i+=3) {
+        const codon=seq.slice(i,i+3)
+        if (code.stop.includes(codon)) {consider(i);start=i+3;protein=''}
+        else protein+=code.aa[codon] ?? 'X'
+      }
+      consider(start+protein.length*3)
+    }
+  }
+  if (!best) throw new Error('No stop-free codon found in the selected sequence')
+  return {...best,ties}
 }
 export function longestORF(sequence, id) {
   const s=clean(sequence), code=codeFor(id)
