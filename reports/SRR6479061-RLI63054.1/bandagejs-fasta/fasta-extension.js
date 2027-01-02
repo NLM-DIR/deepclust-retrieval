@@ -1,4 +1,4 @@
-import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=9'
+import { parseGFA, resolveNode, reverseResolved, fastaRecord, joinSelection, featureSequence } from './fasta-lib.mjs?v=10'
 import { findCoveragePath } from './coverage-path.mjs?v=9'
 import { geneticCodes, longestStopFree, longestORF } from './translate.mjs?v=9'
 
@@ -75,7 +75,7 @@ function annotationsFor(node, source) {
 }
 
 function annotationText(a) {
-  const path = a.path === 'branch' ? 'branch after junction' : a.path
+  const path = a.path === 'branch' ? 'branch after junction' : a.path === 'trna_branch' ? 'A path' : a.path
   return `${a.id} · ${a.name}\n${path} ${a.start}–${a.end} (${a.strand})${a.aa_length ? ` · ${a.aa_length} aa` : ''}${a.evidence ? `\n${a.evidence}` : ''}`
 }
 
