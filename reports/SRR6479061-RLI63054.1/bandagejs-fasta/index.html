@@ -19,9 +19,9 @@ if (!location.hash) {
  const s={layout:{engine:"fmmm"},nodes:{encoding:{color:{field:"node",scale:{type:"ordinal",domain:colors.flatMap(x=>[x[0]+"+",x[0]+"-"]),range:colors.flatMap(x=>[x[1],x[1]])}},strokeWidth:{field:"depth",scale:{type:"linear",range:[2,10]}}}},transform:[{type:"unstrand"}],data:{url:"https://raw.githubusercontent.com/NLM-DIR/deepclust-retrieval/main/reports/SRR6479061-RLI63054.1/coverage_path/SRR6479061_k25_best_annotated.gfa?revision=b007-annotations",format:{type:"gfa"}}};
  const params=new URLSearchParams(location.search);
  if (params.get("graph")==="A") {
-   s.data.url=new URL("../coverage_path/SRR6479061_k25_A_branch.gfa?revision=full-annotated-a1",location.href).href;
-   const aColors=colors.filter(([id])=>!id.startsWith("B") || id<="B009")
-     .map(([id,color])=>[id,id.startsWith("B") && id!=="B002" ? "#777777" : color]);
+   s.data.url=new URL("../coverage_path/SRR6479061_k25_A_branch.gfa?revision=path-17393",location.href).href;
+   const aColors=colors.filter(([id])=>(id.startsWith("M") && id<="M029") || (id.startsWith("B") && id<="B007"))
+     .map(([id,color])=>[id,id==="M027" ? "#6699CC" : id.startsWith("B") && id!=="B002" ? "#777777" : color]);
    s.nodes.encoding.color.scale.domain=aColors.flatMap(([id])=>[id+"+",id+"-"]);
    s.nodes.encoding.color.scale.range=aColors.flatMap(([,color])=>[color,color]);
  }
