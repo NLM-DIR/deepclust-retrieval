@@ -1,0 +1,146 @@
+{
+  "source_nodes": 59346,
+  "reference_anchor_nodes": 1357,
+  "returning_branch_nodes": 433,
+  "selected_nodes": 1790,
+  "reference_edges": 1346,
+  "returning_branch_edges": 828,
+  "bubble_filter": {
+    "multiple_boundaries": 60,
+    "returning_bubbles": 388,
+    "no_directed_connection": 1,
+    "wrong_reference_order": 1
+  },
+  "read_counts": {
+    "region_pairs.fastq.gz": 65240,
+    "region_unpaired.fastq.gz": 15
+  },
+  "reference_anchored_chunks": {
+    "SRR6479061_main": [
+      {
+        "kmer_start": 1,
+        "kmer_end": 1153,
+        "segments": 31
+      },
+      {
+        "kmer_start": 1173,
+        "kmer_end": 4539,
+        "segments": 76
+      },
+      {
+        "kmer_start": 4565,
+        "kmer_end": 6920,
+        "segments": 129
+      },
+      {
+        "kmer_start": 6923,
+        "kmer_end": 6929,
+        "segments": 1
+      },
+      {
+        "kmer_start": 6934,
+        "kmer_end": 9666,
+        "segments": 140
+      },
+      {
+        "kmer_start": 9676,
+        "kmer_end": 16981,
+        "segments": 383
+      },
+      {
+        "kmer_start": 16992,
+        "kmer_end": 19437,
+        "segments": 59
+      },
+      {
+        "kmer_start": 19463,
+        "kmer_end": 23063,
+        "segments": 113
+      },
+      {
+        "kmer_start": 23089,
+        "kmer_end": 27597,
+        "segments": 117
+      }
+    ],
+    "SRR6479061_trna_branch": [
+      {
+        "kmer_start": 1,
+        "kmer_end": 1153,
+        "segments": 31
+      },
+      {
+        "kmer_start": 1173,
+        "kmer_end": 4539,
+        "segments": 76
+      },
+      {
+        "kmer_start": 4565,
+        "kmer_end": 6920,
+        "segments": 129
+      },
+      {
+        "kmer_start": 6923,
+        "kmer_end": 6929,
+        "segments": 1
+      },
+      {
+        "kmer_start": 6934,
+        "kmer_end": 9666,
+        "segments": 140
+      },
+      {
+        "kmer_start": 9676,
+        "kmer_end": 17272,
+        "segments": 414
+      },
+      {
+        "kmer_start": 17298,
+        "kmer_end": 21943,
+        "segments": 180
+      },
+      {
+        "kmer_start": 21969,
+        "kmer_end": 23981,
+        "segments": 50
+      },
+      {
+        "kmer_start": 24007,
+        "kmer_end": 24929,
+        "segments": 47
+      }
+    ]
+  },
+  "reference_transferred_protein_ids": [
+    "AA01",
+    "AA02",
+    "AA03",
+    "AS1",
+    "A_gene14",
+    "A_gene15",
+    "A_gene16",
+    "A_gene17",
+    "EXT04",
+    "EXT05",
+    "EXT06",
+    "EXT07",
+    "EXT08",
+    "EXT09",
+    "EXT10",
+    "EXT11",
+    "EXT12",
+    "EXT13",
+    "EXT14",
+    "MW01",
+    "MW02",
+    "MW03",
+    "MW04",
+    "MW05",
+    "MW06",
+    "MW07",
+    "MW08",
+    "MW09",
+    "UP1",
+    "tRNA-Thr"
+  ]
+}

@@ -1,0 +1,55 @@
+id	chunk	start	end	strand	aa_length	internal_stops	name	reference_gene	reference_path	identity	aligned_aa	evalue	bitscore
+graph_gene_1	SRR6479061_main_part1	1	393	-	131	0	Unassigned predicted protein	MW01	main	100.0	106	5.77e-78	217.0
+graph_gene_2	SRR6479061_main_part1	509	1276	-	255	0	Unassigned predicted protein	MW02	main	99.608	255	0.0	514.0
+graph_gene_3	SRR6479061_main_part2	2	133	-	44	0	Unassigned predicted protein	MW02	main	97.727	44	5.89e-27	89.0
+graph_gene_4	SRR6479061_main_part2	272	598	-	108	0	Unassigned predicted protein	MW03	main	100.0	108	7.97e-80	221.0
+graph_gene_5	SRR6479061_main_part2	595	1431	-	278	0	Unassigned predicted protein	MW04	main	100.0	278	0.0	548.0
+graph_gene_6	SRR6479061_main_part2	1436	1993	-	185	0	Unassigned predicted protein	MW05	main	100.0	185	5.05e-136	369.0
+graph_gene_7	SRR6479061_main_part2	1995	2897	-	300	0	Unassigned predicted protein	MW06	main	100.0	300	0.0	615.0
+graph_gene_8	SRR6479061_main_part2	2904	3419	-	171	0	Unassigned predicted protein	MW07	main	100.0	153	9.47e-98	271.0
+graph_gene_9	SRR6479061_main_part3	1	207	-	68	0	Unassigned predicted protein	MW08	main	98.529	68	4.82e-46	132.0
+graph_gene_10	SRR6479061_main_part3	210	539	-	109	0	Unassigned predicted protein	MW09	main	100.0	109	7.65e-26	85.1
+graph_gene_11	SRR6479061_main_part3	533	1684	-	383	0	arCOG: Cyclin domain containing protein, homolog of TFIIB (arCOG05559)	UP1	main	100.0	383	0.0	780.0
+graph_gene_12	SRR6479061_main_part3	1946	2209	-	87	0	Unassigned predicted protein	AS1	main	100.0	87	4.42e-42	124.0
+graph_gene_13	SRR6479061_main_part3	2184	2420	+	79	0	arCOG: ATP-dependent 26S proteasome regulatory subunit (arCOG01306); CDD: ATP-dependent 26S proteasome regulatory subunit (COG1222)	AA01	main	98.734	79	4.39e-46	143.0
+graph_gene_14	SRR6479061_main_part4	2	109	+	36	0	arCOG: ATP-dependent 26S proteasome regulatory subunit (arCOG01306); CDD: ATP-dependent 26S proteasome regulatory subunit (COG1222)	AA01	main	91.667	36	8.33e-21	73.2
+graph_gene_15	SRR6479061_main_part5	1	1068	+	355	0	arCOG: ATP-dependent 26S proteasome regulatory subunit (arCOG01306); CDD: ATP-dependent 26S proteasome regulatory subunit (COG1222)	AA01	main	99.437	355	0.0	629.0
+graph_gene_16	SRR6479061_main_part5	1123	2811	+	563	0	RLI63054.1-like long protein; local TnpB-like domain (arCOG00680)	AA02	main	100.0	563	0.0	1164.0
+graph_gene_17	SRR6479061_main_part6	1	7146	+	2381	0	RLI63054.1-like long protein; local TnpB-like domain (arCOG00680)	AA02	main	100.0	2366	0.0	4604.0
+graph_gene_18	SRR6479061_main_part7	100	840	-	246	0	Unassigned predicted protein	AA03	main	100.0	246	0.0	502.0
+graph_gene_19	SRR6479061_main_part7	1033	1827	+	264	0	arCOG: FAD:protein FMN transferase or related FAD binding protein (arCOG04376); CDD: Uncharacterized conserved protein, UPF0280 family, ApbE superfamily (COG2122)	EXT04	main	100.0	264	0.0	504.0
+graph_gene_20	SRR6479061_main_part7	1833	2039	-	68	0	arCOG: Ferredoxin (arCOG02460); CDD: MinD superfamily P-loop ATPase, contains an inserted ferredoxin domain (COG1149)	EXT05	main	100.0	68	5.04e-51	145.0
+graph_gene_21	SRR6479061_main_part7	2023	2514	-	163	0	arCOG: Homocysteine biosynthesis enzyme, synthesizes homocysteine from aspartate semialdehyde and hydrogen sulfide, fused to CBS domain (arCOG00620); CDD: Sulfur incorporation enzyme MA1821 (anaerobic homocysteine biosynthesis), HcyBio/DUF39 family (COG1900)	EXT06	main	99.387	163	6.86e-118	330.0
+graph_gene_22	SRR6479061_main_part8	1	669	-	223	0	arCOG: Homocysteine biosynthesis enzyme, synthesizes homocysteine from aspartate semialdehyde and hydrogen sulfide, fused to CBS domain (arCOG00620); CDD: Sulfur incorporation enzyme MA1821 (anaerobic homocysteine biosynthesis), HcyBio/DUF39 family (COG1900)	EXT06	main	99.552	223	5.60e-166	454.0
+graph_gene_23	SRR6479061_main_part8	666	2195	-	509	0	arCOG: Aspartokinase (arCOG00861); CDD: AAK_AK-HSDH-like: Amino Acid Kinase Superfamily (AAK), AK-HSDH-like; this family includes the N-terminal catalytic domain of aspartokinase (AK) of the bifunctional enzyme AK- homoserine dehydrogenase (HSDH) (cd04243)	EXT07	main	100.0	509	0.0	961.0
+graph_gene_24	SRR6479061_main_part8	2192	3457	-	421	0	arCOG: Aspartate-semialdehyde dehydrogenase (arCOG00494); CDD: aspartate-semialdehyde dehydrogenase (non-peptidoglycan organisms) (TIGR00978)	EXT08	main	100.0	421	0.0	794.0
+graph_gene_25	SRR6479061_main_part8	3566	3685	-	39	0	Unassigned predicted protein	EXT09	main	100.0	39	5.24e-25	77.8
+graph_gene_26	SRR6479061_main_part9	24	143	-	39	0	Unassigned predicted protein	EXT09	main	100.0	39	5.24e-25	77.8
+graph_gene_27	SRR6479061_main_part9	190	525	-	111	0	arCOG: Molybdopterin converting factor, small subunit (arCOG00536); CDD: Molybdopterin synthase sulfur carrier subunit MoaD (COG1977)	EXT10	main	100.0	111	2.64e-79	220.0
+graph_gene_28	SRR6479061_main_part9	541	1734	-	397	0	arCOG: Radical SAM superfamily enzyme (arCOG02616); CDD: tungsten cofactor oxidoreducase radical SAM maturase (TIGR04317)	EXT11	main	100.0	397	0.0	811.0
+graph_gene_29	SRR6479061_main_part9	2009	3844	-	611	0	arCOG: Aldehyde:ferredoxin oxidoreductase (arCOG00706); CDD: Aldehyde:ferredoxin oxidoreductase (COG2414)	EXT12	main	100.0	611	0.0	1215.0
+graph_gene_30	SRR6479061_main_part9	3988	4089	+	33	0	Unassigned predicted protein	EXT13	main	100.0	33	5.84e-20	64.7
+graph_gene_31	SRR6479061_main_part9	4169	4360	+	63	0	Unassigned predicted protein	EXT14	main	100.0	63	1.36e-45	131.0
+graph_gene_32	SRR6479061_trna_branch_part1	1	393	-	131	0	Unassigned predicted protein	MW01	main	100.0	106	5.77e-78	217.0
+graph_gene_33	SRR6479061_trna_branch_part1	509	1276	-	255	0	Unassigned predicted protein	MW02	main	99.608	255	0.0	514.0
+graph_gene_34	SRR6479061_trna_branch_part2	2	133	-	44	0	Unassigned predicted protein	MW02	main	97.727	44	5.89e-27	89.0
+graph_gene_35	SRR6479061_trna_branch_part2	272	598	-	108	0	Unassigned predicted protein	MW03	main	100.0	108	7.97e-80	221.0
+graph_gene_36	SRR6479061_trna_branch_part2	595	1431	-	278	0	Unassigned predicted protein	MW04	main	100.0	278	0.0	548.0
+graph_gene_37	SRR6479061_trna_branch_part2	1436	1993	-	185	0	Unassigned predicted protein	MW05	main	100.0	185	5.05e-136	369.0
+graph_gene_38	SRR6479061_trna_branch_part2	1995	2897	-	300	0	Unassigned predicted protein	MW06	main	100.0	300	0.0	615.0
+graph_gene_39	SRR6479061_trna_branch_part2	2904	3419	-	171	0	Unassigned predicted protein	MW07	main	100.0	153	9.47e-98	271.0
+graph_gene_40	SRR6479061_trna_branch_part3	1	207	-	68	0	Unassigned predicted protein	MW08	main	98.529	68	4.82e-46	132.0
+graph_gene_41	SRR6479061_trna_branch_part3	210	539	-	109	0	Unassigned predicted protein	MW09	main	100.0	109	7.65e-26	85.1
+graph_gene_42	SRR6479061_trna_branch_part3	533	1684	-	383	0	arCOG: Cyclin domain containing protein, homolog of TFIIB (arCOG05559)	UP1	main	100.0	383	0.0	780.0
+graph_gene_43	SRR6479061_trna_branch_part3	1946	2209	-	87	0	Unassigned predicted protein	AS1	main	100.0	87	4.42e-42	124.0
+graph_gene_44	SRR6479061_trna_branch_part3	2184	2420	+	79	0	arCOG: ATP-dependent 26S proteasome regulatory subunit (arCOG01306); CDD: ATP-dependent 26S proteasome regulatory subunit (COG1222)	AA01	main	98.734	79	4.39e-46	143.0
+graph_gene_45	SRR6479061_trna_branch_part4	2	109	+	36	0	arCOG: ATP-dependent 26S proteasome regulatory subunit (arCOG01306); CDD: ATP-dependent 26S proteasome regulatory subunit (COG1222)	AA01	main	91.667	36	8.33e-21	73.2
+graph_gene_46	SRR6479061_trna_branch_part5	1	1068	+	355	0	arCOG: ATP-dependent 26S proteasome regulatory subunit (arCOG01306); CDD: ATP-dependent 26S proteasome regulatory subunit (COG1222)	AA01	main	99.437	355	0.0	629.0
+graph_gene_47	SRR6479061_trna_branch_part5	1123	2811	+	563	0	RLI63054.1-like long protein; local TnpB-like domain (arCOG00680)	AA02	main	100.0	563	0.0	1164.0
+graph_gene_48	SRR6479061_trna_branch_part6	1	7146	+	2381	0	RLI63054.1-like long protein; local TnpB-like domain (arCOG00680)	AA02	main	100.0	2366	0.0	4604.0
+graph_gene_49	SRR6479061_trna_branch_part7	149	2365	+	738	0	Peptidase family C25 candidate	A_gene14	trna_branch	100.0	738	0.0	1474.0
+graph_gene_50	SRR6479061_trna_branch_part7	2421	3041	+	206	0	Unassigned predicted protein	A_gene15	trna_branch	100.0	191	2.19e-136	372.0
+graph_gene_51	SRR6479061_trna_branch_part7	3022	4641	-	539	0	NAD+ synthetase (NadE) candidate	A_gene16	trna_branch	100.0	539	0.0	1110.0
+graph_gene_52	SRR6479061_trna_branch_part8	2	166	+	54	0	Unassigned predicted protein						
+graph_gene_53	SRR6479061_trna_branch_part8	133	2064	-	643	0	DNA polymerase PolB1 candidate (partial)	A_gene17	trna_branch	100.0	643	0.0	1254.0
+graph_gene_54	SRR6479061_trna_branch_part9	3	974	-	324	0	DNA polymerase PolB1 candidate (partial)	A_gene17	trna_branch	99.383	324	0.0	594.0
