@@ -1,0 +1,27 @@
+H	VN:Z:1.0	DS:Z:SRR6479061 cleaned regional k25, A at +209. +1 follows main base 16999. QMYW01000046.1 matches +14..394 in reverse. Two downstream variants are unphased. DP is mean 25-mer count ending in each segment across regional reads, including unpaired reads.
+S	B001	AGAAAAAATAATCATTGTAGGTGCTATTAAATTTTTTTTTA	LN:i:41	DP:f:2.529412	CL:Z:#087F69	AN:Z:[]	DS:Z:A branch +1..41
+S	B002	TTATAATGAAAAATTCATTGAACCATTTTCTAAGGATTTGATTTAGTATTCATAAAAAATTTATTTAAAATCAACGAATCTAAAGAATTAAACGGTGATAGAAGCCAAAAATA	LN:i:113	DP:f:4.849558	CL:Z:#087F69	AN:Z:[]	DS:Z:A branch +42..154
+S	B003	TGGAGCCAGTAAAGGGGATTGAACCCTTGACCTGCTGA	LN:i:38	DP:f:7.236842	CL:Z:#C35517	AN:Z:[{"id":"tRNA-Thr","kind":"tRNA","name":"Predicted tRNA-Thr (ARAGORN, TGT)","start":155,"end":230,"strand":"-","path":"A_branch"}]	DS:Z:A branch +155..192
+S	B004	TTACAAGTCAGCCGCT	LN:i:16	DP:f:96.187500	CL:Z:#C35517	AN:Z:[{"id":"tRNA-Thr","kind":"tRNA","name":"Predicted tRNA-Thr (ARAGORN, TGT)","start":155,"end":230,"strand":"-","path":"A_branch"}]	DS:Z:A branch +193..208
+S	A209	ATAGCCACTAAGCCATACTGGC	LN:i:22	DP:f:7.681818	CL:Z:#168341	AN:Z:[{"id":"tRNA-Thr","kind":"tRNA","name":"Predicted tRNA-Thr (ARAGORN, TGT)","start":155,"end":230,"strand":"-","path":"A_branch"}]	DS:Z:A branch +209..230 starting with read-supported A
+S	B006	AGTATCTGGTAA	LN:i:12	DP:f:5.500000	CL:Z:#24699A	AN:Z:[]	DS:Z:A branch +231..242
+S	INS10	TAATCTAAAAGTGTTTTTAAGTGAGGGTAATA	LN:i:32	DP:f:2.875000	CL:Z:#24699A	AN:Z:[]	DS:Z:A branch +243..274 includes TAATCTAAAA at +243..252
+S	B008	ACATTTCAGAGCATTAAAAATTT	LN:i:23	DP:f:2.478261	CL:Z:#24699A	AN:Z:[]	DS:Z:A branch +275..297
+S	G298	GTGATATAACTGCTGAATGTGGGAA	LN:i:25	DP:f:1.000000	CL:Z:#24699A	AN:Z:[]	DS:Z:A branch +298..322 G at +298, reference allele
+S	B010	TCCCAATAAGCCACACCAATTTGCTTTTAAAATTACCCTCAAGTTCTTCATAAGGTACGCACTTATATCTTT	LN:i:72	DP:f:1.375000	CL:Z:#24699A	AN:Z:[]	DS:Z:A branch +323..394
+S	DEL10	GTGTTTTTAAGTGAGGGTAATA	LN:i:22	DP:f:1.000000	CL:Z:#8548A0	AN:Z:[]	DS:Z:Alternative skips +243..252 and rejoins after +274
+S	T298	TTGATATAACTGCTGAATGTGGGAA	LN:i:25	DP:f:1.000000	CL:Z:#8548A0	AN:Z:[]	DS:Z:Alternative T at +298, rejoins after +322
+L	B001	+	B002	+	0M
+L	B002	+	B003	+	0M
+L	B003	+	B004	+	0M
+L	B004	+	A209	+	0M
+L	A209	+	B006	+	0M
+L	B006	+	INS10	+	0M
+L	INS10	+	B008	+	0M
+L	B008	+	G298	+	0M
+L	G298	+	B010	+	0M
+L	B006	+	DEL10	+	0M
+L	DEL10	+	B008	+	0M
+L	B008	+	T298	+	0M
+L	T298	+	B010	+	0M
+P	A_branch	B001+,B002+,B003+,B004+,A209+,B006+,INS10+,B008+,G298+,B010+	*	DS:Z:QMYW-compatible walk from +14. Disagreement at +298 and a 10-base length variant are retained as alternatives.
