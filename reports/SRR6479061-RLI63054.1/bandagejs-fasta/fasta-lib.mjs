@@ -122,7 +122,7 @@ export function joinSelection(graph, selected) {
 }
 
 export function featureSequence(graph, feature) {
-  const name = feature.path === 'main' ? 'main' : feature.path === 'branch' ? 'trna_branch' : feature.id
+  const name = feature.path === 'branch' ? 'trna_branch' : graph.paths.has(feature.path) ? feature.path : feature.id
   const steps = graph.paths.get(name)
   if (!steps?.length) throw new Error(`Path ${name} is not available in this GFA`)
   const items=steps.map(step => {
