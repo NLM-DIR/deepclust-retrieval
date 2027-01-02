@@ -93,7 +93,7 @@ function download(name, text) {
 // A persistent control keeps the selection available while the node-details
 // panel changes. Node clicks use the same hit-testing as the upstream viewer.
 const selectionPanel=document.createElement('details')
-selectionPanel.className='graph-selection';selectionPanel.open=true
+selectionPanel.className='graph-selection';selectionPanel.open=new URLSearchParams(location.search).get('graph')!=='A'
 selectionPanel.innerHTML=`<summary>Selected nodes (<span id="graph-selection-count">0</span>)</summary>
   <label><input type="checkbox" id="graph-select-mode" checked> Click nodes to select or deselect</label>
   <ol id="graph-selection-list" class="graph-selection-list"></ol>

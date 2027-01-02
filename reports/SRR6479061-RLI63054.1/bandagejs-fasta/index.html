@@ -20,9 +20,10 @@ if (!location.hash) {
  const params=new URLSearchParams(location.search);
  if (params.get("graph")==="A") {
    s.sites={small:{show:true}};
-   s.data.url=new URL("../coverage_path/SRR6479061_k25_A_branch.gfa?revision=two-paths-16999",location.href).href;
+   s.data.url=new URL("../coverage_path/SRR6479061_k25_A_branch.gfa?revision=two-paths-a8033",location.href).href;
    const aColors=colors.filter(([id])=>id.startsWith("M") || (id.startsWith("B") && id<="B007"))
      .map(([id,color])=>[id,id==="M027" ? "#6699CC" : id.startsWith("B") && id!=="B002" ? "#777777" : color]);
+   aColors.push(...[["B008","#777777"],["B009","#0072B2"],["B010","#777777"],["B011","#D55E00"],["B012","#663399"],["B013","#009E73"],["B014","#777777"],["B015","#CC79A7"],["B016","#777777"]]);
    s.nodes.encoding.color.scale.domain=aColors.flatMap(([id])=>[id+"+",id+"-"]);
    s.nodes.encoding.color.scale.range=aColors.flatMap(([,color])=>[color,color]);
  }
@@ -31,7 +32,7 @@ if (!location.hash) {
 }
 </script>
     <script type="module" src="app.js?v=9"></script>
-    <script type="module" src="fasta-extension.js?v=10"></script>
+    <script type="module" src="fasta-extension.js?v=11"></script>
   </head>
   <body>
     <header class="appbar">
