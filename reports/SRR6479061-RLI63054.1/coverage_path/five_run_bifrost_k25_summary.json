@@ -142,5 +142,11 @@
     "MW09",
     "UP1",
     "tRNA-Thr"
-  ]
+  ],
+  "display_filter": {
+    "description": "Only nodes and links traversed by either reference path; alternative bubbles removed; existing gaps preserved.",
+    "nodes": 1357,
+    "directed_link_records": 2692,
+    "path_fragments": 18
+  }
 }
